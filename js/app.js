@@ -190,8 +190,43 @@
   }
 
   /* ---------- scoring (word-level compare) ---------- */
+  // The recogniser often writes a phrase differently from the book text
+  // ("I am" for "I'm", "cup of" for "cuppa", "1" for "one"), even when the
+  // user said the line correctly. Expand both sides to the same plain form
+  // before comparing, so a correct reading is not penalised for the
+  // recogniser's spelling.
+  var SPOKEN_FORMS = {
+    "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is",
+    "it's": "it is", "we're": "we are", "they're": "they are",
+    "that's": "that is", "there's": "there is", "here's": "here is",
+    "what's": "what is", "who's": "who is", "let's": "let us",
+    "don't": "do not", "doesn't": "does not", "didn't": "did not",
+    "can't": "can not", "won't": "will not",
+    "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not",
+    "haven't": "have not", "hasn't": "has not", "hadn't": "had not",
+    "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not",
+    "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have",
+    "i'll": "i will", "you'll": "you will", "he'll": "he will", "she'll": "she will",
+    "we'll": "we will", "they'll": "they will",
+    "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would",
+    "we'd": "we would", "they'd": "they would",
+    "gonna": "going to", "wanna": "want to", "gotta": "got to",
+    "kinda": "kind of", "sorta": "sort of", "yeah": "yes", "yep": "yes",
+    "cuppa": "cup of", "brekkie": "breakfast",
+    "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
+    "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten",
+    "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen",
+    "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen",
+    "19": "nineteen", "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty",
+    "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety", "100": "hundred"
+  };
+  function expandForms(s) {
+    return String(s || "").toLowerCase().replace(/[a-z']+|\d+/g, function (w) {
+      return SPOKEN_FORMS[w] || w;
+    });
+  }
   function normWords(s) {
-    return String(s || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
+    return expandForms(s).replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
   }
   function scoreText(spoken, target) {
     var t = normWords(target), s = normWords(spoken);
@@ -201,6 +236,23 @@
     var hit = words.filter(function (x) { return x.ok; }).length;
     var score = t.length ? Math.round((hit / t.length) * 100) : 0;
     return { score: score, words: words };
+  }
+  // Score every recognition alternative and keep the best: the recogniser's
+  // first guess is often wrong on accented speech while a later guess is
+  // right. `result` is one SpeechRecognitionResult (list of alternatives).
+  function bestScore(result, target) {
+    var best = { heard: "", score: -1, result: null };
+    for (var i = 0; i < (result || []).length; i++) {
+      var heard = (result[i] && result[i].transcript) || "";
+      if (!heard) continue;
+      var r = scoreText(heard, target);
+      if (r.score > best.score) best = { heard: heard, score: r.score, result: r };
+    }
+    if (best.score < 0) {
+      var r0 = scoreText("", target);
+      best = { heard: "", score: r0.score, result: r0 };
+    }
+    return best;
   }
 
   /* ---------- gating ---------- */
@@ -609,12 +661,13 @@
     var rec = new SR();
     rec.lang = accent === "en-GB" ? "en-GB" : "en-US";
     rec.interimResults = false;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = 5;
     var finished = false;
     rec.onresult = function (ev) {
       finished = true;
-      var heard = ev.results[0][0].transcript || "";
-      var r = scoreText(heard, line.en);
+      var b = bestScore(ev.results[0], line.en);
+      var heard = b.heard;
+      var r = b.result;
       out.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
         r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
       Store.recordActivity();
@@ -695,13 +748,14 @@
       rec.lang = accent === "en-GB" ? "en-GB" : "en-US";
       rec.continuous = true;
       rec.interimResults = false;
-      rec.maxAlternatives = 1;
+      rec.maxAlternatives = 5;
       rec.onresult = function (ev) {
         for (var k = ev.resultIndex; k < ev.results.length; k++) {
           if (!ev.results[k].isFinal) continue;
-          var heard = (ev.results[k][0] && ev.results[k][0].transcript) || "";
+          var b = bestScore(ev.results[k], d.lines[cur].en);
+          var heard = b.heard;
           if (cur >= d.lines.length) continue;
-          var r = scoreText(heard, d.lines[cur].en);
+          var r = b.result;
           scores[cur] = r.score;
           var cell = rows[cur].querySelector("[data-full-score]");
           cell.innerHTML = "سمعك: <span class='ltr'>“" + esc(heard) + "”</span> — درجتك: <b>" + r.score + "%</b> — " +
@@ -924,7 +978,7 @@
     el: el, esc: esc, toast: toast, navigate: navigate,
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, speak: speak,
-    scoreText: scoreText, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    scoreText: scoreText, bestScore: bestScore, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,

@@ -41,13 +41,14 @@
     var rec = new SR();
     rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
     rec.interimResults = false;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = 5;
     var finished = false;
     if (outEl) outEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
     rec.onresult = function (ev) {
       finished = true;
-      var heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
-      var r = App.scoreText(heard, target);
+      var b = App.bestScore(ev.results[0], target);
+      var heard = b.heard;
+      var r = b.result;
       if (outEl) {
         outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
           r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
