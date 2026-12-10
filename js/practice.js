@@ -1,0 +1,1339 @@
+// KALIMA website — practice module (v1). Vanilla JS, no libraries.
+// Uses only window.KALIMA, window.Auth, window.Store and window.App helpers.
+// Free tier: first 3 dialogues per book (App.isFree). Non-subscribers only
+// ever train on free dialogues; locked content is never shown to them.
+(function () {
+  "use strict";
+
+  var App = window.App, Store = window.Store, Auth = window.Auth;
+  function K() { return window.KALIMA || {}; }
+  function esc(s) { return App.esc(s); }
+  function mkEl(tag, cls, html) { return App.el(tag, cls, html); }
+  function subscribed() { return !!(App && App.isSubscribed && App.isSubscribed()); }
+  function signedIn() { return !!(Auth && Auth.user); }
+
+  // Dialogues this user may train on: everything for subscribers, free only otherwise.
+  function pool() {
+    var all = K().content || [];
+    if (subscribed()) return all.slice();
+    return all.filter(function (d) { return App.isFree(d); });
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pickN(a, n) { return shuffle(a).slice(0, n); }
+  function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
+  function wordsOf(s) { return norm(s).split(" ").filter(Boolean); }
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function srSupported() { return !!SR; }
+  function srNote() {
+    return '<p class="card" style="background:#fff8e1">🎙️ المتصفح ده مش بيدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الموبايل. لحد ما تدعمه، اسمع وكرر بصوت عالٍ من غير درجة.</p>';
+  }
+  // Record once and score against target text. Calls done({heard, result} | null on error).
+  function recordOnce(target, outEl, done) {
+    if (!SR) { if (outEl) outEl.innerHTML = srNote(); if (done) done(null); return; }
+    var rec = new SR();
+    rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    if (outEl) outEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
+    rec.onresult = function (ev) {
+      var heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+      var r = App.scoreText(heard, target);
+      if (outEl) {
+        outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
+          r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+      }
+      if (done) done({ heard: heard, result: r });
+      try { Store.recordActivity(); } catch (e) {}
+    };
+    rec.onerror = function () {
+      if (outEl) outEl.textContent = "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
+      if (done) done(null);
+    };
+    try { rec.start(); } catch (e) {
+      if (outEl) outEl.textContent = "التسجيل مشتغلش في المتصفح ده.";
+      if (done) done(null);
+    }
+  }
+
+  // Shared header for a mode run: title + dialogue info + "حوار تاني" + back link.
+  function modeHead(container, mode, d, onNext) {
+    var h = mkEl("div", "card");
+    h.innerHTML = "<p class='muted'><a href='#/practice'>← كل التدريبات</a> · " + esc(mode.titleAr) + "</p>" +
+      "<h2>" + esc(mode.titleAr) + " — " + esc(d.titleAr || d.titleEn) + "</h2>" +
+      '<p class="ltr muted">' + esc(d.titleEn) + " · " + esc(d.section.ar || "") + "</p>" +
+      (d.situationAr ? "<p>" + esc(d.situationAr) + "</p>" : "");
+    var row = mkEl("div");
+    row.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+    var next = mkEl("button", "btn btn-gold", "🔀 حوار تاني");
+    next.addEventListener("click", onNext);
+    var open = mkEl("a", "btn btn-ghost", "افتح الحوار كامل");
+    open.href = "#/dialogue/" + d.id;
+    row.appendChild(next); row.appendChild(open);
+    h.appendChild(row);
+    container.appendChild(h);
+    return h;
+  }
+  // Scene image for a dialogue (if any).
+  function sceneImg(d) {
+    var m = (K().media || {})[d.id] || {};
+    if (!m.scene) return null;
+    var img = mkEl("img", "scene");
+    img.src = m.scene; img.alt = d.titleEn;
+    img.onerror = function () { img.style.display = "none"; };
+    return img;
+  }
+  // One line row: speaker, EN/AR, play button, optional record button.
+  function lineRow(d, i, opts) {
+    opts = opts || {};
+    var line = d.lines[i];
+    var row = mkEl("div", "line-row");
+    row.innerHTML =
+      '<div class="speaker-badge">' + esc(line.speaker) + (line.speakerAr ? " · " + esc(line.speakerAr) : "") + " " + (line.gender === "female" ? "👩" : "👨") + "</div>" +
+      '<div class="line-en">' + esc(line.en) + "</div>" +
+      (opts.hideAr ? "" : '<div class="line-ar">' + esc(line.ar) + "</div>") +
+      (line.tr ? '<div class="line-tr">' + esc(line.tr) + "</div>" : "") +
+      '<div class="line-actions">' +
+      '<button class="audio-btn" data-play="' + i + '">🔊 اسمع</button>' +
+      (opts.record ? '<button class="audio-btn" data-rec="' + i + '">🎙️ سجّل وقارن</button>' : "") +
+      "</div><div class='rec-result small'></div>";
+    row.querySelector("[data-play]").addEventListener("click", function (ev) { App.playLine(d, i, ev.currentTarget); });
+    if (opts.record) {
+      row.querySelector("[data-rec]").addEventListener("click", function () { App.recordLine(d, i, row); });
+    }
+    return row;
+  }
+  // MCQ block (same pattern as app.js dialogue view). onAnswer(ok) fires once per question.
+  function mcqBox(q, onAnswer) {
+    var box = mkEl("div", "card");
+    var title = q.promptAr || q.q || "اختار الإجابة الصح";
+    box.innerHTML = "<p><b>" + esc(title) + "</b>" +
+      (q.q && q.promptAr ? "<br><span class='ltr small'>" + esc(q.q) + "</span>" : "") + "</p>";
+    var fb = mkEl("div", "quiz-feedback");
+    var answered = false;
+    q.opts.forEach(function (opt, oi) {
+      var b = mkEl("button", "quiz-opt ltr", esc(opt));
+      b.addEventListener("click", function () {
+        if (answered) return;
+        answered = true;
+        var ok = oi === q.correct;
+        box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
+          x.disabled = true;
+          if (xj === q.correct) x.classList.add("opt-correct");
+          else if (x === b) x.classList.add("opt-wrong");
+        });
+        fb.textContent = ok ? "✓ صح! أحسنت" : "✗ الإجابة الصح مظللة بالأخضر";
+        fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+        if (onAnswer) onAnswer(ok);
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    return box;
+  }
+  function finishCard(container, title, bodyHtml, extraBtns) {
+    var c = mkEl("div", "card center");
+    c.innerHTML = "<h3>" + esc(title) + "</h3>" + bodyHtml;
+    (extraBtns || []).forEach(function (b) { c.appendChild(b); });
+    container.appendChild(c);
+    return c;
+  }
+
+  /* ================= MODES ================= */
+  var MODES = [
+    { id: "listen-repeat", titleEn: "Listen & Repeat", titleAr: "اسمع وكرر", skill: "Listening", desc: "اسمع كل سطر وكرره بصوت عالٍ — وسجّل نفسك لو حابب.", icon: "👂" },
+    { id: "shadow", titleEn: "Shadow the Scene", titleAr: "قلّد المشهد", skill: "Speaking", desc: "اسمع الحوار كامل وقلّده سطر بسطر من غير ما تشوف الترجمة الأول.", icon: "🎭" },
+    { id: "record-compare", titleEn: "Record & Compare", titleAr: "سجّل وقارن", skill: "Speaking", desc: "سجّل كل سطر بصوتك وخد درجتك كلمة كلمة.", icon: "🎙️" },
+    { id: "quiz", titleEn: "Dialogue Quiz", titleAr: "أسئلة الحوار", skill: "Reading", desc: "أسئلة فهم على الحوار — اختار الإجابة الصح.", icon: "❓" },
+    { id: "fill-blank", titleEn: "Fill in the Blank", titleAr: "املأ الفراغ", skill: "Writing", desc: "كمّل الجملة بنفسك وقارنها بالنموذج.", icon: "✍️" },
+    { id: "make-own", titleEn: "Make It Your Own", titleAr: "اكتبها بنفسك", skill: "Writing", desc: "جرّب الموقف بكلامك أنت من حياتك اليومية.", icon: "🗣️" },
+    { id: "phrasal-drill", titleEn: "Phrasal Verb Drill", titleAr: "تحدّي الأفعال المركبة", skill: "Vocabulary", desc: "بطاقات سريعة: الفعل الأول، والمعنى يبان لما تدوس.", icon: "⚡" },
+    { id: "idiom-drill", titleEn: "Idiom Drill", titleAr: "تحدّي التعابير", skill: "Vocabulary", desc: "بطاقات التعابير الإنجليزية ومعانيها بالعربي.", icon: "💡" },
+    { id: "order-dialogue", titleEn: "Order the Dialogue", titleAr: "رتّب الحوار", skill: "Reading", desc: "الأسطر متلخبطة — دوس عليها بالترتيب الصح.", icon: "🔢" },
+    { id: "zen", titleEn: "Zen Practice", titleAr: "تدرّب على دفعات", skill: "Mixed", desc: "٥ حوارات ورا بعض بأسئلة سريعة، وبعدين أعد الغلط بس.", icon: "🧘" },
+    { id: "read-aloud", titleEn: "Read Aloud", titleAr: "اقرأ بصوت عالٍ", skill: "Speaking", desc: "اقرأ الجملة بصوت عالٍ وخد درجتك كلمة كلمة.", icon: "📖" },
+    { id: "repeat-sentence", titleEn: "Repeat the Sentence", titleAr: "كرر الجملة", skill: "Listening", desc: "اسمع الجملة مرة واحدة، وبعدين كررها من ذاكرتك.", icon: "🔁" },
+    { id: "vocab-review", titleEn: "Vocabulary Review", titleAr: "مراجعة المفردات", skill: "Vocabulary", desc: "بطاقات كل الأفعال المركبة والتعابير — ٢٠ في الصفحة.", icon: "🃏" },
+    { id: "challenge", titleEn: "Challenge Test", titleAr: "اختبار التحدي", skill: "Mixed", desc: "اختبار مختلط ١٤ سؤال من كل الكتب — قراءة وكتابة واستماع ونطق.", icon: "🏆" },
+  ];
+  function modeById(id) {
+    for (var i = 0; i < MODES.length; i++) if (MODES[i].id === id) return MODES[i];
+    return null;
+  }
+
+  /* ---------- hub ---------- */
+  function renderHub(el) {
+    el.appendChild(mkEl("h2", "section-title", "تدرّب 🏋️"));
+    el.appendChild(mkEl("p", "muted", "١٤ وضع تدريب على الحوارات. اختار الوضع اللي يناسبك — والتدريبات بتستخدم الحوارات المجانية ليك (أول ٣ في كل كتاب) لو لسه مش مشترك."));
+    if (!signedIn()) {
+      var n = mkEl("p", "card center", "👋 <a href='#/auth'>سجّل دخول</a> عشان تقدّمك ودرجاتك يتحفظوا في حسابك.");
+      el.appendChild(n);
+    }
+    var grid = mkEl("div", "grid grid-2");
+    MODES.forEach(function (m) {
+      var card = mkEl("div", "card mode-card");
+      card.innerHTML = "<div style='font-size:1.8rem'>" + m.icon + "</div><h3>" + esc(m.titleAr) + "</h3>" +
+        "<p class='ltr small muted'>" + esc(m.titleEn) + " · " + esc(m.skill) + "</p><p class='muted'>" + esc(m.desc) + "</p>";
+      card.addEventListener("click", function () {
+        if (m.id === "vocab-review") { App.navigate("vocab"); return; }
+        if (m.id === "challenge") { App.navigate("challenge"); return; }
+        App.navigate("practice/" + m.id);
+      });
+      grid.appendChild(card);
+    });
+    el.appendChild(grid);
+    var hint = mkEl("div", "card center");
+    hint.innerHTML = "<h3>مش عارف تبدأ منين؟ 🎲</h3><p class='muted'>دوس هنا وهنختار لك حوار عشوائي من الحوارات المتاحة ليك وتبدأ تسمع وتكرر.</p>";
+    var rnd = mkEl("button", "btn btn-gold", "حوار عشوائي — اسمع وكرر");
+    rnd.addEventListener("click", function () { App.navigate("practice/listen-repeat"); });
+    hint.appendChild(rnd);
+    el.appendChild(hint);
+  }
+
+  /* ---------- mode runners ---------- */
+  function renderMode(el, modeId) {
+    var mode = modeById(modeId);
+    if (!mode) { renderHub(el); return; }
+    if (mode.id === "vocab-review") { App.navigate("vocab"); return; }
+    if (mode.id === "challenge") { App.navigate("challenge"); return; }
+    el.innerHTML = "";
+    var run = RUNNERS[mode.id];
+    if (run) run(el, mode);
+  }
+
+  function rerun(el, mode, fn) {
+    el.innerHTML = "";
+    fn(el, mode);
+  }
+
+  var RUNNERS = {};
+
+  // --- listen-repeat ---
+  RUNNERS["listen-repeat"] = function (el, mode) {
+    var d = pickOne(pool());
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["listen-repeat"]); });
+    var img = sceneImg(d); if (img) el.appendChild(img);
+    var ctrl = mkEl("div", "card");
+    ctrl.innerHTML = '<button class="btn btn-teal" id="btn-all">▶ اسمع الحوار كامل</button> ' +
+      '<button class="btn btn-ghost" id="btn-stop">⏹ إيقاف</button> ' +
+      '<span class="small muted">اسمع كل سطر، وبعدين كرره بصوت عالٍ. زر 🎙️ يسجّلك ويقارن نطقك.</span>';
+    el.appendChild(ctrl);
+    ctrl.querySelector("#btn-all").addEventListener("click", function () {
+      App.playAll(d, function (i) {
+        el.querySelectorAll(".line-row").forEach(function (r, j) { r.classList.toggle("active", j === i); });
+      });
+    });
+    ctrl.querySelector("#btn-stop").addEventListener("click", function () {
+      App.stopAudio();
+      el.querySelectorAll(".line-row").forEach(function (r) { r.classList.remove("active"); });
+    });
+    d.lines.forEach(function (line, i) { el.appendChild(lineRow(d, i, { record: true })); });
+    var done = mkEl("div", "card center");
+    done.innerHTML = '<button class="btn btn-gold" id="btn-done">✓ خلّصت الحوار ده</button>';
+    done.querySelector("#btn-done").addEventListener("click", function () {
+      Store.markComplete(d.id, 100).then(function () { App.toast("✓ اتسجّل إنك خلّصت الحوار"); });
+    });
+    el.appendChild(done);
+  };
+
+  // --- shadow ---
+  RUNNERS["shadow"] = function (el, mode) {
+    var d = pickOne(pool());
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["shadow"]); });
+    var img = sceneImg(d); if (img) el.appendChild(img);
+    var intro = mkEl("div", "card");
+    intro.innerHTML = "<p>🎭 <b>ازاي تقلّد المشهد:</b> الترجمة العربي مخفية. اسمع كل سطر وقلّده بنفس النبرة والسرعة، وبعدين دوس «أظهر الترجمة» لو احتجتها.</p>" +
+      '<p><button class="btn btn-teal" id="btn-all">▶ شغّل الحوار كامل وقلّد</button> ' +
+      '<button class="btn btn-ghost" id="btn-ar">👁️ أظهر / أخفي الترجمة</button></p>';
+    el.appendChild(intro);
+    var list = mkEl("div");
+    d.lines.forEach(function (line, i) {
+      var row = lineRow(d, i, { hideAr: true });
+      row.querySelector(".line-ar") && row.querySelector(".line-ar").remove();
+      list.appendChild(row);
+    });
+    el.appendChild(list);
+    intro.querySelector("#btn-all").addEventListener("click", function () {
+      App.playAll(d, function (i) {
+        list.querySelectorAll(".line-row").forEach(function (r, j) { r.classList.toggle("active", j === i); });
+      });
+    });
+    intro.querySelector("#btn-ar").addEventListener("click", function () {
+      d.lines.forEach(function (line, i) {
+        var row = list.querySelectorAll(".line-row")[i];
+        var ar = row.querySelector(".line-ar");
+        if (ar) { ar.remove(); return; }
+        var div = mkEl("div", "line-ar", esc(line.ar));
+        row.insertBefore(div, row.querySelector(".line-actions"));
+      });
+    });
+  };
+
+  // --- record-compare ---
+  RUNNERS["record-compare"] = function (el, mode) {
+    var d = pickOne(pool());
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["record-compare"]); });
+    if (!srSupported()) el.appendChild(mkEl("div", "", srNote()));
+    var scores = {};
+    d.lines.forEach(function (line, i) {
+      var row = mkEl("div", "line-row");
+      row.innerHTML =
+        '<div class="speaker-badge">' + esc(line.speaker) + " " + (line.gender === "female" ? "👩" : "👨") + "</div>" +
+        '<div class="line-en">' + esc(line.en) + "</div>" +
+        '<div class="line-ar">' + esc(line.ar) + "</div>" +
+        '<div class="line-actions"><button class="audio-btn" data-play="' + i + '">🔊 اسمع</button>' +
+        '<button class="audio-btn" data-rec="' + i + '">🎙️ سجّل</button></div>' +
+        "<div class='rec-result small'></div>";
+      row.querySelector("[data-play]").addEventListener("click", function (ev) { App.playLine(d, i, ev.currentTarget); });
+      row.querySelector("[data-rec]").addEventListener("click", function () {
+        var out = row.querySelector(".rec-result");
+        recordOnce(line.en, out, function (res) {
+          if (res) {
+            scores[i] = res.result.score;
+            var vals = Object.keys(scores).map(function (k) { return scores[k]; });
+            var avg = Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
+            avgEl.textContent = "متوسط درجاتك لحد دلوقتي: " + avg + "% (" + vals.length + "/" + d.lines.length + " أسطر)";
+            if (vals.length === d.lines.length) Store.markComplete(d.id, avg);
+          }
+        });
+      });
+      el.appendChild(row);
+    });
+    var avgEl = mkEl("p", "card center", "سجّل أول سطر عشان تشوف متوسط درجاتك هنا.");
+    el.appendChild(avgEl);
+  };
+
+  // --- quiz ---
+  RUNNERS["quiz"] = function (el, mode) {
+    var cands = pool().filter(function (d) { return d.q1 || d.q3; });
+    var d = pickOne(cands);
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["quiz"]); });
+    var qs = [d.q1, d.q3].filter(Boolean);
+    var total = qs.length, correct = 0, answered = 0;
+    var scoreEl = mkEl("p", "card center", "جاوب على " + total + " سؤال — درجتك هتظهر هنا.");
+    el.appendChild(scoreEl);
+    qs.forEach(function (q) {
+      el.appendChild(mcqBox(q, function (ok) {
+        answered++;
+        if (ok) correct++;
+        if (answered === total) {
+          var pct = Math.round((correct / total) * 100);
+          scoreEl.innerHTML = "درجتك: <b>" + correct + "/" + total + " (" + pct + "%)</b> " + (pct === 100 ? "🎉 ممتاز!" : pct >= 50 ? "👍 كويس، كمّل!" : "💪 حاول تاني بحوار تاني");
+          Store.markComplete(d.id, pct);
+        }
+      }));
+    });
+  };
+
+  // --- fill-blank ---
+  RUNNERS["fill-blank"] = function (el, mode) {
+    var cands = pool().filter(function (d) { return d.q2; });
+    var d = pickOne(cands.length ? cands : pool());
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["fill-blank"]); });
+    var card = mkEl("div", "card");
+    var blanked = null;
+    if (d.q2) {
+      card.innerHTML = "<h3>✍️ املأ الفراغ</h3><p><b>" + esc(d.q2.ar || "") + "</b></p>" +
+        (d.q2.en ? "<p class='ltr muted'>" + esc(d.q2.en) + "</p>" : "");
+    } else {
+      // Fallback: blank one word out of a line.
+      var li = Math.floor(Math.random() * d.lines.length);
+      var ws = d.lines[li].en.split(/\s+/);
+      var bi = 1 + Math.floor(Math.random() * Math.max(1, ws.length - 1));
+      var target = (ws[bi] || "").replace(/[^A-Za-z']/g, "");
+      blanked = { line: d.lines[li], word: target, idx: bi };
+      var shown = ws.slice(); shown[bi] = "________";
+      card.innerHTML = "<h3>✍️ املأ الفراغ</h3><p>كمّل الكلمة الناقصة في الجملة دي:</p>" +
+        '<p class="ltr" style="font-size:1.15rem"><b>' + esc(shown.join(" ")) + "</b></p>" +
+        '<p class="muted">' + esc(d.lines[li].ar) + "</p>";
+    }
+    card.innerHTML += '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="fb-in" placeholder="اكتب إجابتك هنا"><button class="btn btn-teal" id="fb-btn">تحقق</button></div>' +
+      '<p class="quiz-feedback" id="fb-fb"></p>';
+    if (d.sentences && d.sentences.length) {
+      card.innerHTML += "<p class='small muted'>💡 تلميح — جملة نموذج من الحوار: <span class='ltr'>“" + esc(d.sentences[0].en) + "”</span><br>" + esc(d.sentences[0].ar) + "</p>";
+    }
+    el.appendChild(card);
+    card.querySelector("#fb-btn").addEventListener("click", function () {
+      var v = card.querySelector("#fb-in").value.trim();
+      var fb = card.querySelector("#fb-fb");
+      if (!v) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
+      if (blanked) {
+        var ok = norm(v) === norm(blanked.word);
+        fb.innerHTML = ok ? "✓ صح! الكلمة هي <b class='ltr'>" + esc(blanked.word) + "</b>" :
+          "الجملة الكاملة: <span class='ltr'>“" + esc(blanked.line.en) + "”</span><br>" + esc(blanked.line.ar);
+        fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+      } else {
+        fb.textContent = "✓ اتسجّلت! قارن جملتك بالنموذج في قسم الجمل تحت.";
+        fb.className = "quiz-feedback ok";
+      }
+      try { Store.recordActivity(); } catch (e) {}
+    });
+  };
+
+  // --- make-own ---
+  RUNNERS["make-own"] = function (el, mode) {
+    var cands = pool().filter(function (d) { return d.tryit; });
+    var d = pickOne(cands.length ? cands : pool());
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["make-own"]); });
+    var card = mkEl("div", "card");
+    if (d.tryit) {
+      card.innerHTML = "<h3>🗣️ جرّبها بنفسك</h3><p><b>" + esc(d.tryit.promptAr) + "</b></p>" +
+        "<p class='ltr'>" + esc(d.tryit.promptEn) + "</p>";
+    } else if (d.phrasals && d.phrasals.length) {
+      var p0 = d.phrasals[0];
+      card.innerHTML = "<h3>🗣️ جرّبها بنفسك</h3><p><b>اكتب جملة من حياتك باستخدام الفعل المركب «" + esc(p0.verb) + "» (" + esc(p0.meaningAr) + ")</b></p>" +
+        "<p class='ltr small muted'>Example: “" + esc(p0.example || "") + "”</p>";
+    } else {
+      card.innerHTML = "<h3>🗣️ جرّبها بنفسك</h3><p><b>اكتب جملة من حياتك عن موقف «" + esc(d.titleAr) + "»</b></p>";
+    }
+    card.innerHTML += '<textarea id="mo-in" rows="3" placeholder="اكتب جملتك هنا بالإنجليزي..."></textarea>' +
+      '<p><button class="btn btn-teal" id="mo-btn">حفظ جملتي</button></p><p class="quiz-feedback" id="mo-fb"></p>';
+    if (d.tryit) {
+      card.innerHTML += "<p class='muted'>مثال للرد: <span class='ltr'>" + esc(d.tryit.replyEn) + "</span><br>" + esc(d.tryit.replyAr) + "</p>";
+    }
+    el.appendChild(card);
+    card.querySelector("#mo-btn").addEventListener("click", function () {
+      var v = card.querySelector("#mo-in").value.trim();
+      var fb = card.querySelector("#mo-fb");
+      if (!v) { fb.textContent = "اكتب جملتك الأول"; fb.className = "quiz-feedback no"; return; }
+      Store.set("tryit:" + d.id, { text: v, at: Date.now() }).then(function () {
+        fb.textContent = "✓ اتحفظت! قارنها بالمثال فوق — وجرّب تقولها بصوت عالٍ كمان.";
+        fb.className = "quiz-feedback ok";
+        try { Store.recordActivity(); } catch (e) {}
+      });
+    });
+  };
+
+  // --- flashcard drills (phrasal / idiom) ---
+  function flashDrill(el, mode, kind) {
+    var items = [];
+    pool().forEach(function (d) {
+      (kind === "pv" ? (d.phrasals || []) : (d.idioms || [])).forEach(function (x) {
+        items.push({ d: d, x: x });
+      });
+    });
+    if (!items.length) { App.showUpgrade(); return; }
+    items = shuffle(items);
+    var state = { i: 0, revealed: false, known: 0, total: items.length };
+    Store.get("vocab", {}).then(function (v) {
+      state.known = items.filter(function (it) {
+        var key = (kind === "pv" ? "pv:" : "id:") + (kind === "pv" ? it.x.verb : it.x.idiom);
+        return v[key] === "known";
+      }).length;
+      render();
+    });
+    function render() {
+      el.innerHTML = "";
+      modeHead(el, mode, items[state.i].d, function () { rerun(el, mode, function (e2, m2) { flashDrill(e2, m2, kind); }); });
+      var head = mkEl("p", "card center", "بطاقة " + (state.i + 1) + " من " + state.total + " · عارف " + state.known + " لحد دلوقتي");
+      el.appendChild(head);
+      var it = items[state.i], x = it.x;
+      var front = kind === "pv" ? x.verb : x.idiom;
+      var card = mkEl("div", "flash-card");
+      card.innerHTML = '<div class="verb">' + esc(front) + "</div>" +
+        (state.revealed
+          ? '<div class="meaning">' + esc(x.meaningAr || x.meaningEn || "") + "</div>" +
+            (x.example ? '<div class="ltr small muted">“' + esc(x.example) + "”</div>" : "")
+          : '<div class="muted">دوس على البطاقة عشان تشوف المعنى والمثال</div>');
+      card.style.cursor = "pointer";
+      card.addEventListener("click", function () { state.revealed = !state.revealed; render(); });
+      el.appendChild(card);
+      var row = mkEl("div");
+      row.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:.8rem;flex-wrap:wrap";
+      function mark(st, label) {
+        var b = mkEl("button", "btn " + (st === "known" ? "btn-teal" : "btn-ghost"), label);
+        b.addEventListener("click", function () {
+          var key = (kind === "pv" ? "pv:" : "id:") + front;
+          Store.markVocab(key, st).then(function () {
+            if (st === "known") state.known++;
+            state.i = (state.i + 1) % state.total;
+            state.revealed = false;
+            render();
+          });
+        });
+        return b;
+      }
+      row.appendChild(mark("known", "✓ أعرفها"));
+      row.appendChild(mark("unknown", "لسه مش عارفها"));
+      var skip = mkEl("button", "btn btn-ghost", "تخطَّ →");
+      skip.addEventListener("click", function () { state.i = (state.i + 1) % state.total; state.revealed = false; render(); });
+      row.appendChild(skip);
+      el.appendChild(row);
+      el.appendChild(mkEl("p", "small muted center", "من حوار: " + esc(it.d.titleAr) + " · <a href='#/dialogue/" + it.d.id + "'>افتح الحوار</a>"));
+    }
+    render();
+  }
+  RUNNERS["phrasal-drill"] = function (el, mode) { flashDrill(el, mode, "pv"); };
+  RUNNERS["idiom-drill"] = function (el, mode) { flashDrill(el, mode, "id"); };
+
+  // --- order-dialogue ---
+  RUNNERS["order-dialogue"] = function (el, mode) {
+    var cands = pool().filter(function (d) { return d.lines.length >= 4; });
+    var d = pickOne(cands);
+    if (!d) { App.showUpgrade(); return; }
+    modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["order-dialogue"]); });
+    var n = Math.min(6, d.lines.length);
+    var correct = d.lines.slice(0, n);
+    var shuffled = shuffle(correct);
+    var chosen = [];
+    el.appendChild(mkEl("p", "card", "🔢 الأسطر دي متلخبطة — دوس عليها بالترتيب الصح اللي حصلت بيه في الحوار."));
+    var btnWrap = mkEl("div");
+    el.appendChild(btnWrap);
+    var seqWrap = mkEl("div", "card");
+    seqWrap.innerHTML = "<h4>ترتيبك:</h4>";
+    var seqList = mkEl("div");
+    seqWrap.appendChild(seqList);
+    el.appendChild(seqWrap);
+    var fb = mkEl("p", "quiz-feedback");
+    el.appendChild(fb);
+    function renderBtns() {
+      btnWrap.innerHTML = "";
+      shuffled.forEach(function (line, si) {
+        if (chosen.indexOf(si) !== -1) return;
+        var b = mkEl("button", "quiz-opt ltr", esc(line.en));
+        b.addEventListener("click", function () {
+          chosen.push(si);
+          seqList.appendChild(mkEl("p", "ltr", (chosen.length) + ". " + esc(line.en)));
+          renderBtns();
+          if (chosen.length === n) check();
+        });
+        btnWrap.appendChild(b);
+      });
+    }
+    function check() {
+      var ok = 0;
+      chosen.forEach(function (si, pos) { if (shuffled[si] === correct[pos]) ok++; });
+      var pct = Math.round((ok / n) * 100);
+      fb.innerHTML = (ok === n ? "🎉 ممتاز! الترتيب كله صح!" : "جبت " + ok + " من " + n + " في مكانها الصح.") +
+        "<br>الترتيب الصح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc(l.en); }).join("<br>");
+      fb.className = "quiz-feedback " + (ok === n ? "ok" : "no");
+      Store.markComplete(d.id, pct);
+    }
+    var reset = mkEl("button", "btn btn-ghost", "↺ ابدأ من الأول");
+    reset.addEventListener("click", function () { chosen = []; seqList.innerHTML = ""; fb.textContent = ""; renderBtns(); });
+    el.appendChild(reset);
+    renderBtns();
+  };
+
+  // --- zen: 5 dialogues, one quiz question each, retry only the wrong ones ---
+  RUNNERS["zen"] = function (el, mode) {
+    var cands = shuffle(pool().filter(function (d) { return d.q1 || d.q3; })).slice(0, 5);
+    if (!cands.length) { App.showUpgrade(); return; }
+    var wrong = [];
+    var idx = 0, score = 0, total = 0;
+    var head = mkEl("div", "card");
+    head.innerHTML = "<h2>🧘 " + esc(mode.titleAr) + "</h2><p class='muted'>٥ حوارات ورا بعض، سؤال سريع على كل حوار. في الآخر هنعيد الغلط بس.</p>";
+    el.appendChild(head);
+    var prog = mkEl("p", "muted");
+    el.appendChild(prog);
+    var stage = mkEl("div");
+    el.appendChild(stage);
+    function runRound(list, roundLabel) {
+      idx = 0; score = 0; total = list.length; wrong = [];
+      prog.textContent = roundLabel + " — سؤال " + (idx + 1) + " من " + total;
+      next();
+    }
+    function next() {
+      stage.innerHTML = "";
+      if (idx >= total) { finish(); return; }
+      var d = cands[idx];
+      prog.textContent = "سؤال " + (idx + 1) + " من " + total + " — «" + d.titleAr + "»";
+      var q = d.q1 || d.q3;
+      var box = mcqBox(q, function (ok) {
+        if (ok) score++; else wrong.push(d);
+        setTimeout(function () { idx++; next(); }, 900);
+      });
+      stage.appendChild(box);
+      var open = mkEl("p", "small muted center", "<a href='#/dialogue/" + d.id + "' target='_blank'>راجع الحوار قبل ما تجاوب ↗</a>");
+      stage.appendChild(open);
+    }
+    function finish() {
+      stage.innerHTML = "";
+      var pct = total ? Math.round((score / total) * 100) : 0;
+      var html = "درجتك: <b>" + score + "/" + total + " (" + pct + "%)</b>";
+      if (wrong.length) html += "<br>غلطت في " + wrong.length + " — دوس تحت عشان تعيد الغلط بس.";
+      else html += "<br>🎉 ولا غلطة! ممتاز.";
+      var c = finishCard(stage, "خلّصت الدفعة ✅", html);
+      if (wrong.length) {
+        var retry = mkEl("button", "btn btn-gold", "أعد الغلط بس (" + wrong.length + ")");
+        retry.addEventListener("click", function () { cands = wrong.slice(); runRound(cands, "إعادة الغلط"); });
+        c.appendChild(retry);
+      }
+      var again = mkEl("button", "btn btn-ghost", "دفعة جديدة 🔀");
+      again.addEventListener("click", function () { rerun(el, mode, RUNNERS["zen"]); });
+      c.appendChild(again);
+      try { Store.recordActivity(); } catch (e) {}
+    }
+    runRound(cands, "الدفعة");
+  };
+
+  // --- read-aloud ---
+  RUNNERS["read-aloud"] = function (el, mode) {
+    var d = pickOne(pool());
+    if (!d) { App.showUpgrade(); return; }
+    var li = 0;
+    function renderLine() {
+      el.innerHTML = "";
+      modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["read-aloud"]); });
+      if (!srSupported()) el.appendChild(mkEl("div", "", srNote()));
+      var line = d.lines[li];
+      var card = mkEl("div", "card center");
+      card.innerHTML = '<p class="muted">' + esc(line.speaker) + " يقول:</p>" +
+        '<p class="ltr" style="font-size:1.5rem;font-weight:700;line-height:1.6">' + esc(line.en) + "</p>" +
+        '<p class="muted">' + esc(line.ar) + "</p>" +
+        '<p><button class="btn btn-teal" id="ra-listen">🔊 اسمعها الأول</button> ' +
+        '<button class="btn btn-gold" id="ra-rec">🎙️ اقرأها بصوت عالٍ</button></p>' +
+        '<div class="rec-result" id="ra-out"></div>';
+      el.appendChild(card);
+      card.querySelector("#ra-listen").addEventListener("click", function (ev) { App.playLine(d, li, ev.currentTarget); });
+      card.querySelector("#ra-rec").addEventListener("click", function () {
+        recordOnce(line.en, card.querySelector("#ra-out"), function (res) {
+          if (res && res.result.score >= 80) Store.markComplete(d.id, res.result.score);
+        });
+      });
+      var row = mkEl("div");
+      row.style.cssText = "display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap";
+      var next = mkEl("button", "btn btn-ghost", "جملة تانية من نفس الحوار →");
+      next.addEventListener("click", function () { li = (li + 1) % d.lines.length; renderLine(); });
+      row.appendChild(next);
+      el.appendChild(row);
+    }
+    renderLine();
+  };
+
+  // --- repeat-sentence ---
+  RUNNERS["repeat-sentence"] = function (el, mode) {
+    var d = pickOne(pool());
+    if (!d) { App.showUpgrade(); return; }
+    var li = Math.floor(Math.random() * d.lines.length);
+    function render() {
+      el.innerHTML = "";
+      modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["repeat-sentence"]); });
+      if (!srSupported()) el.appendChild(mkEl("div", "", srNote()));
+      var line = d.lines[li];
+      var card = mkEl("div", "card center");
+      card.innerHTML = "<p>🔁 اسمع الجملة <b>مرة واحدة</b>، وبعدين كررها من ذاكرتك من غير ما تشوفها.</p>" +
+        '<p><button class="btn btn-teal" id="rs-play">▶ اسمع الجملة</button> ' +
+        '<button class="btn btn-ghost" id="rs-show">👁️ أظهر الجملة</button></p>' +
+        '<p class="ltr" id="rs-text" style="display:none;font-size:1.3rem;font-weight:700">' + esc(line.en) + "</p>" +
+        '<p><button class="btn btn-gold" id="rs-rec">🎙️ كررها دلوقتي</button></p>' +
+        '<div class="rec-result" id="rs-out"></div>';
+      el.appendChild(card);
+      var played = false;
+      card.querySelector("#rs-play").addEventListener("click", function (ev) {
+        played = true;
+        App.playLine(d, li, ev.currentTarget);
+      });
+      card.querySelector("#rs-show").addEventListener("click", function () {
+        var t = card.querySelector("#rs-text");
+        t.style.display = t.style.display === "none" ? "block" : "none";
+      });
+      card.querySelector("#rs-rec").addEventListener("click", function () {
+        if (!played) { App.toast("اسمع الجملة الأول 🎧"); return; }
+        recordOnce(line.en, card.querySelector("#rs-out"), function (res) {
+          if (res && res.result.score >= 80) Store.markComplete(d.id, res.result.score);
+        });
+      });
+      var next = mkEl("button", "btn btn-ghost", "جملة تانية →");
+      next.addEventListener("click", function () { li = (li + 1) % d.lines.length; played = false; render(); });
+      el.appendChild(next);
+    }
+    render();
+  };
+
+  /* ================= PLACEMENT (16 questions, CEFR) ================= */
+  function levelFor(score) {
+    if (score <= 4) return "A1";
+    if (score <= 8) return "A2";
+    if (score <= 11) return "B1";
+    if (score <= 14) return "B2";
+    return "C1";
+  }
+  function levelAr(l) {
+    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم" }[l] || l;
+  }
+  function renderPlacement(el) {
+    el.innerHTML = "";
+    el.appendChild(mkEl("h2", "section-title", "اختبر مستواك 🎯"));
+    el.appendChild(mkEl("p", "muted", "١٦ سؤال — استماع، قراءة، مفردات، قواعد. حوالي ٥ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
+    var all = pool();
+    var start = mkEl("div", "card center");
+    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على الحوارات المتاحة ليك.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
+    el.appendChild(start);
+
+    function buildQuestions() {
+      var qs = [];
+      var shuffled = shuffle(all);
+      // 4 listening: play a line, "What did the speaker say?" + 3 distractor lines.
+      var listenPool = shuffled.filter(function (d) { return d.lines.length; }).slice(0, 4);
+      listenPool.forEach(function (d) {
+        var li = Math.floor(Math.random() * d.lines.length);
+        var line = d.lines[li];
+        var distract = pickN(all.filter(function (x) { return x.id !== d.id; })
+          .map(function (x) { return pickOne(x.lines).en; }), 3);
+        var opts = shuffle([line.en].concat(distract));
+        qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li,
+          prompt: "اسمع الجملة، وبعدين اختار اللي اتقال بالظبط:", opts: opts, correct: opts.indexOf(line.en), audio: true });
+      });
+      // 4 reading: q3 MCQs.
+      pickN(all.filter(function (d) { return d.q3; }), 4).forEach(function (d) {
+        qs.push({ skill: "Reading", skillAr: "قراءة", d: d, prompt: d.q3.promptAr || d.q3.q,
+          promptEn: d.q3.q, opts: d.q3.opts.slice(), correct: d.q3.correct });
+      });
+      // 4 vocabulary: correct phrasal-verb meaning (Arabic options).
+      var pvAll = [];
+      all.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push(p); }); });
+      pickN(pvAll, 4).forEach(function (p) {
+        var distract = pickN(pvAll.filter(function (x) { return x.meaningAr !== p.meaningAr; })
+          .map(function (x) { return x.meaningAr; }), 3);
+        var opts = shuffle([p.meaningAr].concat(distract));
+        qs.push({ skill: "Vocab", skillAr: "مفردات", prompt: "معنى الفعل المركب «" + p.verb + "» إيه؟" + (p.example ? " — مثال: “" + p.example + "”" : ""),
+          opts: opts, correct: opts.indexOf(p.meaningAr) });
+      });
+      // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
+      pickN(all.filter(function (d) { return d.lines.length; }), 4).forEach(function (d) {
+        var li = Math.floor(Math.random() * d.lines.length);
+        var line = d.lines[li];
+        var ws = line.en.split(/\s+/);
+        var cands = ws.map(function (w, i) { return { w: w, i: i }; })
+          .filter(function (o) { return o.i > 0 && o.w.replace(/[^A-Za-z']/g, "").length >= 4; });
+        if (!cands.length) return;
+        var pick = cands[Math.floor(Math.random() * cands.length)];
+        var target = pick.w.replace(/[^A-Za-z']/g, "");
+        var shown = ws.slice(); shown[pick.i] = "________";
+        var others = [];
+        all.forEach(function (x) { x.lines.forEach(function (l) { l.en.split(/\s+/).forEach(function (w) {
+          var c = w.replace(/[^A-Za-z']/g, "");
+          if (c.length >= 4 && norm(c) !== norm(target) && others.indexOf(c) === -1) others.push(c);
+        }); }); });
+        var opts = shuffle([target].concat(pickN(others, 3)));
+        qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: shown.join(" "),
+          opts: opts, correct: opts.indexOf(target) });
+      });
+      return shuffle(qs).slice(0, 16);
+    }
+
+    start.querySelector("#pl-start").addEventListener("click", function () {
+      var qs = buildQuestions();
+      if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "مفيش أسئلة كفاية متاحة — جرّب بعد الاشتراك.")); return; }
+      var idx = 0, answers = [];
+      var stage = mkEl("div");
+      el.innerHTML = "";
+      el.appendChild(mkEl("h2", "section-title", "اختبر مستواك 🎯"));
+      el.appendChild(stage);
+      function show() {
+        stage.innerHTML = "";
+        if (idx >= qs.length) { finish(); return; }
+        var q = qs[idx];
+        var prog = mkEl("div", "progress-bar");
+        prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
+        stage.appendChild(prog);
+        stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skillAr));
+        var box = mkEl("div", "card");
+        box.innerHTML = "<p><b>" + esc(q.prompt) + "</b></p>" +
+          (q.promptEn ? "<p class='ltr'>" + esc(q.promptEn) + "</p>" : "");
+        if (q.audio) {
+          var pb = mkEl("button", "btn btn-teal", "🔊 اسمع الجملة");
+          pb.addEventListener("click", function (ev) { App.playLine(q.d, q.li, ev.currentTarget); });
+          box.appendChild(pb);
+          box.appendChild(mkEl("p", "small muted", "اسمعها كذا مرة لو احتجت، وبعدين اختار."));
+        }
+        var fb = mkEl("div", "quiz-feedback");
+        var answered = false;
+        q.opts.forEach(function (opt, oi) {
+          var b = mkEl("button", "quiz-opt ltr", esc(opt));
+          b.addEventListener("click", function () {
+            if (answered) return;
+            answered = true;
+            var ok = oi === q.correct;
+            answers.push({ skill: q.skill, ok: ok });
+            box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
+              x.disabled = true;
+              if (xj === q.correct) x.classList.add("opt-correct");
+              else if (x === b) x.classList.add("opt-wrong");
+            });
+            fb.textContent = ok ? "✓ صح!" : "✗ الإجابة الصح مظللة بالأخضر";
+            fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+            var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "شوف النتيجة 🏁" : "السؤال اللي بعده →");
+            next.addEventListener("click", function () { idx++; show(); });
+            box.appendChild(next);
+          });
+          box.appendChild(b);
+        });
+        box.appendChild(fb);
+        stage.appendChild(box);
+      }
+      function finish() {
+        var score = answers.filter(function (a) { return a.ok; }).length;
+        var level = levelFor(score);
+        var skills = ["Listening", "Reading", "Vocab", "Grammar"];
+        var skillNames = { Listening: "استماع", Reading: "قراءة", Vocab: "مفردات", Grammar: "قواعد" };
+        var breakdown = skills.map(function (s) {
+          var tot = answers.filter(function (a) { return a.skill === s; }).length;
+          var ok = answers.filter(function (a) { return a.skill === s && a.ok; }).length;
+          return { s: s, ok: ok, tot: tot };
+        });
+        var recBook = { A1: "vol1", A2: "vol2-1", B1: "vol2-3", B2: "vol2-5", C1: "vol3" }[level];
+        var recDay = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }[level];
+        var book = (K().books || []).filter(function (b) { return b.id === recBook; })[0];
+        Store.savePlacement(level, Math.round((score / answers.length) * 100));
+        var html = "<p style='font-size:2rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
+          "<p>جبت <b>" + score + " من " + answers.length + "</b> صح (" + Math.round((score / answers.length) * 100) + "%)</p>" +
+          breakdown.map(function (b) {
+            var pct = b.tot ? Math.round((b.ok / b.tot) * 100) : 0;
+            return "<p>" + skillNames[b.s] + " — " + b.ok + "/" + b.tot + "</p><div class='progress-bar'><div style='width:" + pct + "%'></div></div>";
+          }).join("") +
+          (book ? "<p>📚 نرشّح لك تبدأ من: <b>" + esc(book.titleAr) + "</b> — <a href='#/book/" + book.id + "'>افتح الكتاب</a></p>" : "") +
+          "<p>🗓️ في خطة الـ ٣٠ يوم، ابدأ من <a href='#/plan'>اليوم " + recDay + "</a>.</p>";
+        var c = finishCard(stage, "نتيجتك 🎉", html);
+        var again = mkEl("button", "btn btn-ghost", "عيد الاختبار ↺");
+        again.addEventListener("click", function () { renderPlacement(el); });
+        c.appendChild(again);
+        try { Store.recordActivity(); } catch (e) {}
+      }
+      show();
+    });
+  }
+
+  /* ================= VOCAB ================= */
+  function renderVocab(el) {
+    el.innerHTML = "";
+    el.appendChild(mkEl("h2", "section-title", "كلماتي 🃏"));
+    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من الحوارات المتاحة ليك — ٢٠ في الصفحة. دوس «أعرفها» أو «لسه» عشان نحفظ تقدّمك."));
+    var tab = "pv";
+    var page = 0;
+    var PER = 20;
+    var wrap = mkEl("div");
+    el.appendChild(wrap);
+    function items() {
+      var out = [];
+      pool().forEach(function (d) {
+        if (tab === "pv") (d.phrasals || []).forEach(function (p) { out.push({ kind: "pv", d: d, front: p.verb, meaning: p.meaningAr, example: p.example }); });
+        else (d.idioms || []).forEach(function (x) { out.push({ kind: "id", d: d, front: x.idiom, meaning: x.meaningAr || x.meaningEn, example: x.example }); });
+      });
+      return out;
+    }
+    function render() {
+      wrap.innerHTML = "";
+      var tabs = mkEl("div", "tabs");
+      [["pv", "⚡ الأفعال المركبة"], ["id", "💡 التعابير"]].forEach(function (t) {
+        var b = mkEl("button", "btn btn-ghost" + (tab === t[0] ? " tab-active" : ""), t[1]);
+        b.addEventListener("click", function () { tab = t[0]; page = 0; render(); });
+        tabs.appendChild(b);
+      });
+      wrap.appendChild(tabs);
+      var all = items();
+      var pages = Math.max(1, Math.ceil(all.length / PER));
+      if (page >= pages) page = pages - 1;
+      Store.get("vocab", {}).then(function (v) {
+        var known = all.filter(function (it) { return v[(it.kind === "pv" ? "pv:" : "id:") + it.front] === "known"; }).length;
+        var counts = mkEl("p", "muted", "عارف " + known + " من " + all.length + " " + (tab === "pv" ? "فعل مركب" : "تعبير") + " · صفحة " + (page + 1) + " من " + pages);
+        wrap.appendChild(counts);
+        all.slice(page * PER, page * PER + PER).forEach(function (it) {
+          var key = (it.kind === "pv" ? "pv:" : "id:") + it.front;
+          var card = mkEl("div", "flash-card");
+          card.innerHTML = '<div class="verb">' + esc(it.front) + "</div>" +
+            '<div class="meaning">' + esc(it.meaning || "") + "</div>" +
+            (it.example ? '<div class="ltr small muted">“' + esc(it.example) + "”</div>" : "") +
+            '<div class="small muted">من حوار: ' + esc(it.d.titleAr) + "</div>";
+          var row = mkEl("div");
+          row.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:.5rem";
+          var cur = v[key];
+          var bk = mkEl("button", "btn " + (cur === "known" ? "btn-teal" : "btn-ghost"), "✓ أعرفها");
+          bk.addEventListener("click", function () { Store.markVocab(key, "known").then(render); });
+          var bu = mkEl("button", "btn " + (cur === "unknown" ? "btn-gold" : "btn-ghost"), "لسه");
+          bu.addEventListener("click", function () { Store.markVocab(key, "unknown").then(render); });
+          row.appendChild(bk); row.appendChild(bu);
+          card.appendChild(row);
+          wrap.appendChild(card);
+        });
+        var pager = mkEl("div");
+        pager.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:1rem";
+        var prev = mkEl("button", "btn btn-ghost", "← اللي قبلها");
+        prev.disabled = page === 0;
+        prev.addEventListener("click", function () { page--; render(); });
+        var next = mkEl("button", "btn btn-ghost", "اللي بعدها →");
+        next.disabled = page >= pages - 1;
+        next.addEventListener("click", function () { page++; render(); });
+        pager.appendChild(prev); pager.appendChild(next);
+        wrap.appendChild(pager);
+        if (!subscribed()) {
+          wrap.appendChild(mkEl("p", "small muted center", "دي بس مفردات الحوارات المجانية — باقي المفردات (من كل الـ ٢٢٩ حوار) للمشتركين. <a href='#/membership'>اشترك — $٤٫٩٩/شهر</a>"));
+        }
+      });
+    }
+    render();
+  }
+
+  /* ================= PTE ================= */
+  function renderPTE(el) {
+    el.innerHTML = "";
+    el.appendChild(mkEl("h2", "section-title", "بنك PTE 🎓"));
+    el.appendChild(mkEl("p", "muted", "٧٥ سؤال بصيغة اختبار PTE الحقيقي — تدرّب على نفس أنواع الأسئلة والتوقيت."));
+    var section = "All", type = "All";
+    var wrap = mkEl("div");
+    el.appendChild(wrap);
+    var pte = K().pte || [];
+    var sections = ["All", "Speaking", "Listening", "Reading", "Writing"];
+    function allowedItems() {
+      return pte.filter(function (it) {
+        if (subscribed()) return true;
+        if (!it.dialogueId) return true; // generic prompt, not dialogue content
+        var d = K().byId[it.dialogueId];
+        return !d || App.isFree(d);
+      });
+    }
+    function render() {
+      wrap.innerHTML = "";
+      Store.get("pte", {}).then(function (done) {
+        var doneCount = Object.keys(done).length;
+        wrap.appendChild(mkEl("p", "muted", "حلّيت " + doneCount + " من ٧٥ سؤال."));
+        var tabs = mkEl("div", "tabs");
+        sections.forEach(function (s) {
+          var b = mkEl("button", "btn btn-ghost" + (section === s ? " tab-active" : ""), s === "All" ? "الكل" : s);
+          b.addEventListener("click", function () { section = s; type = "All"; render(); });
+          tabs.appendChild(b);
+        });
+        wrap.appendChild(tabs);
+        var items = allowedItems().filter(function (it) { return section === "All" || it.section === section; });
+        var types = ["All"].concat(items.map(function (it) { return it.type; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
+        var sel = mkEl("select");
+        sel.style.cssText = "width:100%;padding:.6rem;margin:.6rem 0";
+        types.forEach(function (t) {
+          var o = document.createElement("option");
+          o.value = t; o.textContent = t === "All" ? "كل الأنواع" : t;
+          if (t === type) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", function () { type = sel.value; render(); });
+        wrap.appendChild(sel);
+        var list = items.filter(function (it) { return type === "All" || it.type === type; });
+        if (!list.length) wrap.appendChild(mkEl("p", "card center", "مفيش أسئلة هنا لسه."));
+        list.forEach(function (it) {
+          var card = mkEl("div", "card");
+          card.innerHTML = "<h3>" + esc(it.titleEn) + "</h3>" +
+            '<p class="muted">' + esc(it.titleAr || "") + " · " + esc(it.section) + " · " + esc(it.type) +
+            (it.time ? " · " + esc(it.time) : "") + "</p>" +
+            (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "");
+          var b = mkEl("button", "btn btn-teal", "ابدأ السؤال");
+          b.addEventListener("click", function () { runPTEItem(el, it); });
+          card.appendChild(b);
+          wrap.appendChild(card);
+        });
+        if (!subscribed() && allowedItems().length < pte.length) {
+          wrap.appendChild(mkEl("p", "small muted center", "بعض الأسئلة مخفية لأنها من حوارات للمشتركين — <a href='#/membership'>اشترك عشان تفتح بنك PTE كامل ($٤٫٩٩/شهر)</a>."));
+        }
+      });
+    }
+    render();
+  }
+
+  function playPTEAudio(item, btn) {
+    if (item.audio) {
+      var a = new Audio(item.audio);
+      if (btn) btn.classList.add("playing");
+      a.onended = function () { if (btn) btn.classList.remove("playing"); };
+      a.onerror = function () {
+        if (btn) btn.classList.remove("playing");
+        // fall back to dialogue line TTS / MP3 via App if we can locate it
+        var d = item.dialogueId && K().byId[item.dialogueId];
+        if (d) {
+          var li = 0;
+          if (item.lineId) {
+            d.lines.forEach(function (l, i) { if (l.id === item.lineId) li = i; });
+          }
+          App.playLine(d, li, btn);
+        } else if (item.promptEn) { App.speak(item.promptEn, {}); }
+      };
+      a.play().catch(function () { if (btn) btn.classList.remove("playing"); });
+    } else if (item.dialogueId && K().byId[item.dialogueId]) {
+      var d2 = K().byId[item.dialogueId];
+      var li2 = 0;
+      if (item.lineId) d2.lines.forEach(function (l, i) { if (l.id === item.lineId) li2 = i; });
+      App.playLine(d2, li2, btn);
+    } else if (item.promptEn) { App.speak(item.promptEn, {}); }
+  }
+
+  function runPTEItem(el, item) {
+    el.innerHTML = "";
+    el.appendChild(mkEl("p", "muted", "<a href='#/pte'>← بنك PTE</a> · " + esc(item.section) + " · " + esc(item.type)));
+    el.appendChild(mkEl("h2", "section-title", item.titleEn));
+    if (item.promptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
+    if (item.time) el.appendChild(mkEl("p", "small muted", "⏱ " + esc(item.time)));
+    var card = mkEl("div", "card");
+    el.appendChild(card);
+    var out = mkEl("div");
+    el.appendChild(out);
+    function save(score, note) {
+      Store.savePTE(item.id, score).then(function () {
+        out.innerHTML = "<p class='quiz-feedback ok'>✓ اتحفظت درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" +
+          "<p><a class='btn btn-gold' href='#/pte'>السؤال اللي بعده ←</a></p>";
+        try { Store.recordActivity(); } catch (e) {}
+      });
+    }
+    function recordBlock(target, label) {
+      card.innerHTML = "<p class='ltr' style='font-size:1.25rem;font-weight:700;line-height:1.6'>" + esc(item.promptEn) + "</p>" +
+        '<p><button class="btn btn-gold" id="pte-rec">🎙️ ' + esc(label || "سجّل إجابتك") + "</button></p>" +
+        '<div class="rec-result" id="pte-out"></div>';
+      if (!srSupported()) card.appendChild(mkEl("div", "", srNote()));
+      card.querySelector("#pte-rec").addEventListener("click", function () {
+        var o = card.querySelector("#pte-out");
+        if (target) {
+          recordOnce(target, o, function (res) {
+            if (res) save(res.result.score);
+          });
+        } else {
+          // No target text: record, show transcript, self-assessed save.
+          if (!SR) { o.innerHTML = srNote(); return; }
+          var rec = new SR();
+          rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
+          rec.interimResults = false;
+          o.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
+          rec.onresult = function (ev) {
+            var heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+            var n = wordsOf(heard).length;
+            o.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>عدد الكلمات: <b>" + n + "</b>";
+            var ok = mkEl("button", "btn btn-teal", "✓ راضي عن محاولتي — احفظها");
+            ok.addEventListener("click", function () { save(100, "تقييم ذاتي — محاولة مكتملة"); });
+            o.appendChild(ok);
+          };
+          rec.onerror = function () { o.textContent = "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني."; };
+          try { rec.start(); } catch (e) { o.textContent = "التسجيل مشتغلش في المتصفح ده."; }
+        }
+      });
+    }
+
+    switch (item.type) {
+      case "Read Aloud":
+        card.innerHTML = "<p class='muted'>اقرأ الجملة دي بصوت عالٍ زي ما هي مكتوبة.</p>";
+        recordBlock(item.promptEn, "اقرأ بصوت عالٍ");
+        break;
+      case "Repeat Sentence": {
+        card.innerHTML = "<p class='muted'>اسمع الجملة، وبعدين كررها من ذاكرتك.</p>" +
+          '<p><button class="btn btn-teal" id="pte-play">▶ اسمع الجملة</button></p>';
+        var played = false;
+        card.querySelector("#pte-play").addEventListener("click", function (ev) { played = true; playPTEAudio(item, ev.currentTarget); });
+        var rb = mkEl("button", "btn btn-gold", "🎙️ كررها دلوقتي");
+        rb.addEventListener("click", function () {
+          if (!played) { App.toast("اسمع الجملة الأول 🎧"); return; }
+          var o = mkEl("div", "rec-result");
+          card.appendChild(o);
+          recordOnce(item.promptEn, o, function (res) { if (res) save(res.result.score); });
+        });
+        card.appendChild(rb);
+        if (!srSupported()) card.appendChild(mkEl("div", "", srNote()));
+        break;
+      }
+      case "Describe Image": {
+        var d = item.dialogueId && K().byId[item.dialogueId];
+        var img = d ? sceneImg(d) : null;
+        if (img) card.appendChild(img);
+        card.innerHTML += "<p class='muted'>" + esc(item.promptEn) + "</p>";
+        recordBlock(null, "اوصف الصورة بصوتك");
+        break;
+      }
+      case "Re-tell Lecture": {
+        card.innerHTML = "<p class='muted'>" + esc(item.promptEn) + "</p>" +
+          '<p><button class="btn btn-teal" id="pte-play">▶ اسمع الحوار</button></p>';
+        card.querySelector("#pte-play").addEventListener("click", function (ev) { playPTEAudio(item, ev.currentTarget); });
+        recordBlock(null, "أعد الحكاية بكلماتك");
+        break;
+      }
+      case "Answer Short Question":
+      case "Fill in the Blanks (R&W)":
+      case "Fill in the Blanks (Listening)": {
+        var isListen = item.type === "Fill in the Blanks (Listening)";
+        card.innerHTML = "<p class='ltr' style='font-size:1.2rem;font-weight:700'>" + esc(item.promptEn) + "</p>" +
+          (isListen ? '<p><button class="btn btn-teal" id="pte-play">▶ اسمع الجملة</button></p>' : "") +
+          '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="pte-in" placeholder="اكتب إجابتك هنا"><button class="btn btn-teal" id="pte-check">تحقق</button></div>' +
+          '<p class="quiz-feedback" id="pte-fb"></p>';
+        if (isListen) card.querySelector("#pte-play").addEventListener("click", function (ev) { playPTEAudio(item, ev.currentTarget); });
+        card.querySelector("#pte-check").addEventListener("click", function () {
+          var v = card.querySelector("#pte-in").value.trim();
+          var fb = card.querySelector("#pte-fb");
+          if (!v) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
+          var ok = norm(v) === norm(item.answer) || norm(item.answer || "").indexOf(norm(v)) !== -1 && norm(v).length > 1;
+          fb.innerHTML = ok ? "✓ صح! الإجابة: <b class='ltr'>" + esc(item.answer || "") + "</b>"
+            : "✗ الإجابة الصح: <b class='ltr'>" + esc(item.answer || "") + "</b>";
+          fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+          save(ok ? 100 : 0);
+        });
+        break;
+      }
+      case "Summarize Written Text":
+      case "Write Essay": {
+        var isEssay = item.type === "Write Essay";
+        var min = isEssay ? 150 : 10, max = isEssay ? 300 : 20;
+        card.innerHTML = "<p class='ltr'>" + esc(item.promptEn) + "</p>" +
+          '<p class="muted">' + (isEssay ? "اكتب ٢٠٠–٣٠٠ كلمة." : "لخّص في جملة واحدة (١٠–٢٠ كلمة).") + "</p>" +
+          '<textarea id="pte-ta" rows="6" placeholder="اكتب هنا..."></textarea>' +
+          '<p><span id="pte-wc" class="small muted">٠ كلمة</span> ' +
+          '<button class="btn btn-teal" id="pte-save">حفظ وتقييم أولي</button></p>' +
+          '<p class="quiz-feedback" id="pte-fb"></p>';
+        var ta = card.querySelector("#pte-ta");
+        ta.addEventListener("input", function () {
+          card.querySelector("#pte-wc").textContent = wordsOf(ta.value).length + " كلمة";
+        });
+        card.querySelector("#pte-save").addEventListener("click", function () {
+          var n = wordsOf(ta.value).length;
+          var fb = card.querySelector("#pte-fb");
+          if (n < 3) { fb.textContent = "اكتب أكتر من كده الأول"; fb.className = "quiz-feedback no"; return; }
+          var score = n >= min && n <= max ? 100 : (n >= min * 0.6 ? 70 : 40);
+          fb.textContent = "درجة أولية حسب عدد الكلمات (" + n + " كلمة — المطلوب " + min + "–" + max + "): " + score + "%";
+          fb.className = "quiz-feedback ok";
+          Store.set("pte-text:" + item.id, { text: ta.value, at: Date.now() }).then(function () { save(score, "تقييم أولي بعدد الكلمات"); });
+        });
+        break;
+      }
+      case "Multiple Choice (Reading)": {
+        var opts = (item.options || []).slice();
+        var correct = opts.indexOf(item.answer);
+        card.innerHTML = "<p class='ltr' style='font-size:1.1rem'>" + esc(item.promptEn) + "</p>";
+        var fb2 = mkEl("div", "quiz-feedback");
+        var done2 = false;
+        opts.forEach(function (opt, oi) {
+          var b = mkEl("button", "quiz-opt ltr", esc(opt));
+          b.addEventListener("click", function () {
+            if (done2) return;
+            done2 = true;
+            var ok = oi === correct;
+            card.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
+              x.disabled = true;
+              if (xj === correct) x.classList.add("opt-correct");
+              else if (x === b) x.classList.add("opt-wrong");
+            });
+            fb2.textContent = ok ? "✓ صح!" : "✗ الإجابة الصح مظللة بالأخضر";
+            fb2.className = "quiz-feedback " + (ok ? "ok" : "no");
+            save(ok ? 100 : 0);
+          });
+          card.appendChild(b);
+        });
+        card.appendChild(fb2);
+        break;
+      }
+      case "Re-order Paragraphs": {
+        var d3 = item.dialogueId && K().byId[item.dialogueId];
+        var correctOrder = [];
+        if (d3) {
+          // Correct order = the dialogue's own line order, filtered to the given lines.
+          correctOrder = d3.lines.filter(function (l) { return (item.options || []).indexOf(l.en) !== -1; }).map(function (l) { return l.en; });
+        }
+        if (correctOrder.length < 2) correctOrder = (item.options || []).slice();
+        var shuffled3 = shuffle(item.options || []);
+        var chosen3 = [];
+        card.innerHTML = "<p class='muted'>دوس على الأسطر بالترتيب الصح.</p>";
+        var seq = mkEl("div");
+        card.appendChild(seq);
+        var fb3 = mkEl("div", "quiz-feedback");
+        shuffled3.forEach(function (line) {
+          var b = mkEl("button", "quiz-opt ltr", esc(line));
+          b.addEventListener("click", function () {
+            if (chosen3.indexOf(line) !== -1) return;
+            chosen3.push(line);
+            b.disabled = true;
+            seq.appendChild(mkEl("p", "ltr", chosen3.length + ". " + esc(line)));
+            if (chosen3.length === shuffled3.length) {
+              var okN = 0;
+              chosen3.forEach(function (l, i) { if (l === correctOrder[i]) okN++; });
+              var pct = Math.round((okN / shuffled3.length) * 100);
+              fb3.innerHTML = (okN === shuffled3.length ? "🎉 الترتيب كله صح!" : "جبت " + okN + " من " + shuffled3.length + " في مكانها الصح.") +
+                "<br>الترتيب الصح:<br>" + correctOrder.map(function (l, i) { return (i + 1) + ". " + esc(l); }).join("<br>");
+              fb3.className = "quiz-feedback " + (okN === shuffled3.length ? "ok" : "no");
+              save(pct);
+            }
+          });
+          card.appendChild(b);
+        });
+        card.appendChild(fb3);
+        break;
+      }
+      default: {
+        card.innerHTML = "<p class='ltr'>" + esc(item.promptEn) + "</p><p class='muted'>نوع السؤال ده لسه بيتطوّر — جرّب سؤال تاني.</p>";
+        break;
+      }
+    }
+  }
+
+  /* ================= CHALLENGE (14 questions) ================= */
+  function renderChallenge(el) {
+    el.innerHTML = "";
+    el.appendChild(mkEl("h2", "section-title", "اختبار التحدي 🏆"));
+    el.appendChild(mkEl("p", "muted", "١٤ سؤال مختلط من كل الكتب: ٦ أسئلة فهم، ٤ املأ الفراغ (أفعال مركبة)، ٢ رتّب الحوار بعد ما تسمعه، ٢ سجّل وقارن. النتيجة بتتحفظ في تقدّمك."));
+    var start = mkEl("div", "card center");
+    start.innerHTML = "<p>جاهز؟ خد نفس عميق وابدأ 😄</p><button class='btn btn-gold' id='ch-start'>ابدأ التحدي</button>";
+    el.appendChild(start);
+
+    function build() {
+      var all = pool();
+      var qs = [];
+      // 6 MCQ from q1/q3
+      pickN(all.filter(function (d) { return d.q1 || d.q3; }), 6).forEach(function (d) {
+        var q = d.q1 || d.q3;
+        qs.push({ kind: "mcq", skill: "Reading", d: d, q: q });
+      });
+      // 4 fill-in-blank: blank a phrasal verb in its example sentence
+      var pvOk = [];
+      all.forEach(function (d) {
+        (d.phrasals || []).forEach(function (p) {
+          if (p.example && p.example.toLowerCase().indexOf(p.verb.toLowerCase()) !== -1) pvOk.push(p);
+        });
+      });
+      pickN(pvOk, 4).forEach(function (p) {
+        var others = pickN(pvOk.filter(function (x) { return x.verb !== p.verb; }).map(function (x) { return x.verb; }), 3);
+        var opts = shuffle([p.verb].concat(others));
+        var shown = p.example.replace(new RegExp(p.verb.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "________");
+        qs.push({ kind: "fib", skill: "Writing", shown: shown, verb: p.verb, opts: opts, correct: opts.indexOf(p.verb) });
+      });
+      // 2 order-the-dialogue (listen first)
+      pickN(all.filter(function (d) { return d.lines.length >= 4; }), 2).forEach(function (d) {
+        qs.push({ kind: "order", skill: "Listening", d: d });
+      });
+      // 2 record-and-compare lines
+      pickN(all.filter(function (d) { return d.lines.length; }), 2).forEach(function (d) {
+        var li = Math.floor(Math.random() * d.lines.length);
+        qs.push({ kind: "record", skill: "Speaking", d: d, li: li });
+      });
+      return shuffle(qs);
+    }
+
+    start.querySelector("#ch-start").addEventListener("click", function () {
+      var qs = build();
+      if (qs.length < 6) { el.appendChild(mkEl("p", "card center", "مفيش أسئلة كفاية متاحة — جرّب بعد الاشتراك.")); return; }
+      var idx = 0, results = []; // {skill, score(0-100) | null if skipped}
+      var stage = mkEl("div");
+      el.innerHTML = "";
+      el.appendChild(mkEl("h2", "section-title", "اختبار التحدي 🏆"));
+      el.appendChild(stage);
+      function show() {
+        stage.innerHTML = "";
+        if (idx >= qs.length) { finish(); return; }
+        var q = qs[idx];
+        var prog = mkEl("div", "progress-bar");
+        prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
+        stage.appendChild(prog);
+        stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skill));
+        var box = mkEl("div", "card");
+        stage.appendChild(box);
+        function next(score) { results.push({ skill: q.skill, score: score }); idx++; show(); }
+        if (q.kind === "mcq") {
+          var qb = mcqBox(q.q, function (ok) {
+            setTimeout(function () { next(ok ? 100 : 0); }, 900);
+          });
+          var hint = mkEl("p", "muted", "من حوار «" + esc(q.d.titleAr) + "»");
+          qb.insertBefore(hint, qb.firstChild);
+          stage.appendChild(qb);
+        } else if (q.kind === "fib") {
+          box.innerHTML = "<p><b>كمّل الجملة بالفعل المركب الصح:</b></p><p class='ltr' style='font-size:1.15rem'>" + esc(q.shown) + "</p>";
+          var fb = mkEl("div", "quiz-feedback");
+          q.opts.forEach(function (opt, oi) {
+            var b = mkEl("button", "quiz-opt ltr", esc(opt));
+            b.addEventListener("click", function () {
+              var ok = oi === q.correct;
+              box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
+                x.disabled = true;
+                if (xj === q.correct) x.classList.add("opt-correct");
+                else if (x === b) x.classList.add("opt-wrong");
+              });
+              fb.textContent = ok ? "✓ صح!" : "✗ الفعل الصح مظلل بالأخضر";
+              fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+              setTimeout(function () { next(ok ? 100 : 0); }, 900);
+            });
+            box.appendChild(b);
+          });
+          box.appendChild(fb);
+        } else if (q.kind === "order") {
+          var n = Math.min(4, q.d.lines.length);
+          var correct = q.d.lines.slice(0, n);
+          var shuffled = shuffle(correct);
+          var chosen = [];
+          box.innerHTML = "<p><b>اسمع الحوار الأول، وبعدين رتّب الأسطر:</b> «" + esc(q.d.titleAr) + "»</p>" +
+            '<p><button class="btn btn-teal" id="ch-play">▶ اسمع أول ' + n + " أسطر</button></p>";
+          box.querySelector("#ch-play").addEventListener("click", function () {
+            var chain = Promise.resolve();
+            correct.forEach(function (l, i) { chain = chain.then(function () { return App.playLine(q.d, i); }); });
+          });
+          var seq = mkEl("div");
+          box.appendChild(seq);
+          shuffled.forEach(function (line) {
+            var b = mkEl("button", "quiz-opt ltr", esc(line.en));
+            b.addEventListener("click", function () {
+              if (chosen.indexOf(line) !== -1) return;
+              chosen.push(line);
+              b.disabled = true;
+              seq.appendChild(mkEl("p", "ltr", chosen.length + ". " + esc(line.en)));
+              if (chosen.length === n) {
+                var okN = 0;
+                chosen.forEach(function (l, i) { if (l === correct[i]) okN++; });
+                setTimeout(function () { next(Math.round((okN / n) * 100)); }, 600);
+              }
+            });
+            box.appendChild(b);
+          });
+        } else if (q.kind === "record") {
+          var line = q.d.lines[q.li];
+          box.innerHTML = "<p><b>اسمع الجملة وسجّلها بصوتك:</b></p>" +
+            '<p class="ltr" style="font-size:1.2rem;font-weight:700">' + esc(line.en) + "</p>" +
+            '<p><button class="btn btn-teal" id="ch-listen">🔊 اسمع</button> ' +
+            '<button class="btn btn-gold" id="ch-rec">🎙️ سجّل</button></p>' +
+            '<div class="rec-result" id="ch-out"></div>' +
+            '<p><button class="btn btn-ghost" id="ch-skip">تخطَّ السؤال ده</button></p>';
+          if (!srSupported()) box.appendChild(mkEl("div", "", srNote()));
+          box.querySelector("#ch-listen").addEventListener("click", function (ev) { App.playLine(q.d, q.li, ev.currentTarget); });
+          box.querySelector("#ch-rec").addEventListener("click", function () {
+            recordOnce(line.en, box.querySelector("#ch-out"), function (res) {
+              if (res) setTimeout(function () { next(res.result.score); }, 900);
+            });
+          });
+          box.querySelector("#ch-skip").addEventListener("click", function () { next(null); });
+        }
+      }
+      function finish() {
+        var scored = results.filter(function (r) { return r.score != null; });
+        var avg = scored.length ? Math.round(scored.reduce(function (a, r) { return a + r.score; }, 0) / scored.length) : 0;
+        var skills = ["Reading", "Writing", "Listening", "Speaking"];
+        var skillNames = { Reading: "قراءة", Writing: "كتابة", Listening: "استماع", Speaking: "نطق" };
+        var html = "<p style='font-size:1.6rem'>نتيجتك الكلية: <b class='gold'>" + avg + "%</b></p>" +
+          "<p class='muted'>(" + scored.length + " سؤال محسوب" + (results.length - scored.length ? " · " + (results.length - scored.length) + " متخطَّى" : "") + ")</p>" +
+          skills.map(function (s) {
+            var rs = scored.filter(function (r) { return r.skill === s; });
+            if (!rs.length) return "<p>" + skillNames[s] + ": — (مفيش أسئلة)</p>";
+            var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+            return "<p>" + skillNames[s] + " — " + a + "%</p><div class='progress-bar'><div style='width:" + a + "%'></div></div>";
+          }).join("");
+        Store.set("challenge", { score: avg, at: Date.now() });
+        var c = finishCard(stage, "نتيجة التحدي 🏆", html);
+        var again = mkEl("button", "btn btn-gold", "عيد التحدي ↺");
+        again.addEventListener("click", function () { renderChallenge(el); });
+        var home = mkEl("a", "btn btn-ghost", "ارجع للتدريبات");
+        home.href = "#/practice";
+        c.appendChild(again); c.appendChild(home);
+        try { Store.recordActivity(); } catch (e) {}
+      }
+      show();
+    });
+  }
+
+  window.Practice = {
+    MODES: MODES,
+    renderHub: renderHub,
+    renderMode: renderMode,
+    renderPlacement: renderPlacement,
+    renderVocab: renderVocab,
+    renderPTE: renderPTE,
+    renderChallenge: renderChallenge,
+  };
+})();

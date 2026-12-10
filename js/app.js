@@ -1,0 +1,711 @@
+// KALIMA website — core app (v1). Vanilla JS SPA, hash router.
+// Data: content.json (229 dialogues), media.json, pte.json, plan.json.
+// Practice views (hub/modes/placement/vocab/PTE/challenge) live in js/practice.js.
+(function () {
+  "use strict";
+  var CFG = window.KALIMA_CONFIG;
+  var FREE_N = CFG.FREE_PER_SECTION;
+  var view = document.getElementById("view");
+  var nav = document.getElementById("mainnav");
+  var chip = document.getElementById("userchip");
+
+  window.KALIMA = window.KALIMA || {};
+  KALIMA.config = CFG;
+  KALIMA.subscription = CFG.SUBSCRIPTION;
+  KALIMA.books = CFG.BOOKS;
+
+  var accent = localStorage.getItem("kalima_accent") || "en-GB";
+  var audioEl = null;
+  var stopAll = false;
+
+  /* ---------- tiny helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function toast(msg) {
+    var t = document.querySelector(".toast");
+    if (t) t.remove();
+    t = el("div", "toast", esc(msg));
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3200);
+  }
+  function navigate(route) { location.hash = "#/" + route; }
+  function bookOf(id) { return CFG.BOOKS.find(function (b) { return b.id === id; }); }
+  function byId(id) { return KALIMA.byId[id]; }
+  function dialoguesOf(bookId) { return KALIMA.byBook[bookId] || []; }
+  function isFree(d) { return d.num <= FREE_N; }
+  function isSubscribed() { return !!(window.Auth && Auth.user && Auth.user.subscribed); }
+  function isLocked(d) { return !isSubscribed() && !isFree(d); }
+  function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("ar-EG"); } catch (e) { return ""; } }
+
+  /* ---------- speech ---------- */
+  function pickVoice(lang, gender) {
+    if (!("speechSynthesis" in window)) return null;
+    var vs = window.speechSynthesis.getVoices() || [];
+    if (!vs.length) return null;
+    var bad = /ana|child|junior|baby|kid/i;
+    var pool = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(lang.slice(0, 2).toLowerCase()) === 0 && !bad.test(v.name); });
+    if (!pool.length) pool = vs.filter(function (v) { return !bad.test(v.name); });
+    if (!pool.length) pool = vs;
+    var exact = pool.filter(function (v) { return v.lang === lang; });
+    if (exact.length) pool = exact;
+    var g = (gender === "female") ? /female|woman|samantha|zira|google uk english female|karen|moira|tessa|fiona|veena|australian female/i
+                                  : /male|man|daniel|google uk english male|alex|fred|australian male/i;
+    var match = pool.filter(function (v) { return g.test(v.name); });
+    return (match[0] || pool[0] || null);
+  }
+  function speak(text, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve) {
+      if (!("speechSynthesis" in window)) { resolve(false); return; }
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = opts.lang || (accent === "en-GB" ? "en-GB" : "en-US");
+        var v = pickVoice(u.lang, opts.gender);
+        if (v) u.voice = v;
+        u.rate = 0.95;
+        u.onend = function () { resolve(true); };
+        u.onerror = function () { resolve(false); };
+        window.speechSynthesis.speak(u);
+        setTimeout(function () { resolve(true); }, Math.max(4000, text.length * 160));
+      } catch (e) { resolve(false); }
+    });
+  }
+  function stopAudio() {
+    stopAll = true;
+    try { if (audioEl) { audioEl.pause(); audioEl.src = ""; } } catch (e) {}
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    document.querySelectorAll(".audio-btn.playing").forEach(function (b) { b.classList.remove("playing"); });
+  }
+
+  /* ---------- audio playback (MP3 -> TTS fallback) ---------- */
+  function playLine(d, i, btn) {
+    stopAll = false;
+    var line = d.lines[i];
+    var media = KALIMA.media[d.id] || {};
+    var urls = media.audio && media.audio[accent];
+    var url = urls ? urls[i] : null;
+    if (btn) btn.classList.add("playing");
+    return new Promise(function (resolve) {
+      function done(ok) { if (btn) btn.classList.remove("playing"); resolve(ok); }
+      function tts() { speak(line.en, { gender: line.gender }).then(done); }
+      if (!url) { tts(); return; }
+      try {
+        if (!audioEl) audioEl = new Audio();
+        audioEl.pause();
+        audioEl.src = url;
+        audioEl.onended = function () { done(true); };
+        audioEl.onerror = function () { tts(); };
+        var p = audioEl.play();
+        if (p && p.catch) p.catch(function () { tts(); });
+      } catch (e) { tts(); }
+    });
+  }
+  function playAll(d, onLine) {
+    stopAll = false;
+    var chain = Promise.resolve();
+    d.lines.forEach(function (line, i) {
+      chain = chain.then(function () {
+        if (stopAll) return;
+        if (onLine) onLine(i);
+        var btn = document.querySelector('[data-line-btn="' + i + '"]');
+        return playLine(d, i, btn);
+      });
+    });
+    return chain.then(function () { if (onLine) onLine(-1); });
+  }
+
+  /* ---------- scoring (word-level compare) ---------- */
+  function normWords(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
+  }
+  function scoreText(spoken, target) {
+    var t = normWords(target), s = normWords(spoken);
+    var set = {};
+    s.forEach(function (w) { set[w] = true; });
+    var words = t.map(function (w) { return { w: w, ok: !!set[w] }; });
+    var hit = words.filter(function (x) { return x.ok; }).length;
+    var score = t.length ? Math.round((hit / t.length) * 100) : 0;
+    return { score: score, words: words };
+  }
+
+  /* ---------- gating ---------- */
+  function requireAccess(d) {
+    if (!window.Auth || !Auth.user) {
+      toast("سجّل دخول الأول عشان تفتح الحوارات");
+      navigate("auth");
+      return false;
+    }
+    if (isLocked(d)) { showUpgrade(d); return false; }
+    return true;
+  }
+  function showUpgrade(d) {
+    var sub = CFG.SUBSCRIPTION;
+    var html = '<div class="lock-card">' +
+      '<div style="font-size:2.4rem">🔒</div>' +
+      '<h2>الحوار ده للمشتركين</h2>' +
+      (d ? "<p>«" + esc(d.titleEn) + "» — " + esc(d.titleAr) + "</p>" : "") +
+      "<p>أول " + FREE_N + " حوارات في كل قسم مجاناً. باقي الحوارات والتدريبات الكاملة بالاشتراك الشهري.</p>" +
+      '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
+      '<p class="muted">اشتراك شهري — إلغاء في أي وقت. الدفع لسه متوصلش: مزوّد الدفع (مثل Stripe) لسه متحددش، فالاشتراك هيتفعّل أول ما نوصّل الدفع.</p>' +
+      '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
+      '<p class="small muted">الكتب نفسها (PDF/EPUB) بتتباع منفصلة على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip</a>.</p>' +
+      "</div>";
+    view.innerHTML = html;
+    document.getElementById("btn-subscribe").addEventListener("click", function () {
+      Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
+        toast("تمام! سجّلنا اهتمامك — هنبلّغك أول ما الدفع يتوصّل");
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- shared bits ---------- */
+  function bookCard(b) {
+    var ds = dialoguesOf(b.id);
+    var card = el("div", "card book-card");
+    card.innerHTML =
+      "<h3>" + esc(b.titleAr) + "</h3>" +
+      '<p class="ltr small muted">' + esc(b.titleEn) + "</p>" +
+      "<p>" + esc(b.blurbAr) + "</p>" +
+      "<p><span class='chip'>" + ds.length + " حوار</span>" +
+      "<span class='badge-free'>" + FREE_N + " مجاناً</span></p>" +
+      '<p><span class="price">الكتاب على Payhip: $' + b.payhipPrice.toFixed(2) + "</span> " +
+      '<a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">اشترِ الكتاب</a></p>' +
+      '<button class="btn btn-teal btn-block">افتح الحوارات</button>';
+    card.addEventListener("click", function () { navigate("book/" + b.id); });
+    return card;
+  }
+  function dlgRow(d, opts) {
+    opts = opts || {};
+    var media = KALIMA.media[d.id] || {};
+    var locked = isLocked(d);
+    var row = el("div", "dlg-row" + (locked ? " locked" : ""));
+    row.innerHTML =
+      '<img src="' + esc(media.scene || "") + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+      '<div class="t"><b>' + esc(d.titleAr || d.titleEn) + '</b>' +
+      '<span class="ltr">' + esc(d.titleEn) + "</span><br>" +
+      '<span>' + esc(d.section.ar || "") + " · " + d.lines.length + " أسطر</span></div>" +
+      (opts.done ? '<span class="done-mark">✓ تم</span>' : "") +
+      (locked ? '<span class="badge-lock">🔒 مشتركين</span>' : '<span class="badge-free">مجاني</span>');
+    row.addEventListener("click", function () {
+      if (!requireAccess(d)) return;
+      navigate("dialogue/" + d.id);
+    });
+    return row;
+  }
+  function setActiveNav(route) {
+    var top = (route || "home").split("/")[0];
+    nav.querySelectorAll(".nav-link").forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-route") === top);
+    });
+  }
+  function updateChip() {
+    var u = window.Auth && Auth.user;
+    if (!u) {
+      chip.innerHTML = '<a class="btn btn-gold" href="#/auth" style="padding:.35em .9em">دخول / تسجيل</a>';
+      return;
+    }
+    chip.innerHTML = "<span>👤 " + esc(u.name || u.email) + "</span> " +
+      (u.provider === "demo" ? '<span class="demo-badge">وضع تجريبي</span>' : "") +
+      (u.subscribed ? '<span class="badge-sub">مشترك</span>' : '<span class="badge-free">مجاني</span>') +
+      ' <button class="btn btn-ghost" id="btn-logout" style="padding:.3em .8em">خروج</button>';
+    document.getElementById("btn-logout").addEventListener("click", function () {
+      Auth.signOut().then(function () { toast("تم تسجيل الخروج"); navigate("home"); });
+    });
+  }
+
+  /* ---------- views ---------- */
+  function vHome() {
+    var day = new Date().getDate();
+    var pick = KALIMA.content[(day * 7) % KALIMA.content.length];
+    var hero = el("div", "hero");
+    hero.innerHTML =
+      "<h1>اتعلّم إنجليزي من مواقف حقيقية مصوّرة 🎬</h1>" +
+      "<p>٢٢٩ حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. أول " + FREE_N + " حوارات في كل قسم مجاناً، والباقي باشتراك شهري $٤٫٩٩.</p>" +
+      '<div class="cta-row"><a class="btn btn-gold" href="#/books">ابدأ من كتبي 📚</a>' +
+      '<a class="btn btn-ghost" href="#/placement" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)">اختبر مستواك 🎯</a></div>';
+    view.appendChild(hero);
+
+    var stats = el("div", "grid grid-3");
+    view.appendChild(stats);
+    Store.getStats().then(function (s) {
+      stats.innerHTML =
+        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة</div></div>' +
+        '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " (" + s.placement.score + "%)" : "") + "</div></div>";
+    });
+
+    var h2 = el("h2", "section-title", "حوار اليوم المقترح");
+    view.appendChild(h2);
+    view.appendChild(dlgRow(pick));
+
+    var h3 = el("h2", "section-title", "ابدأ من هنا");
+    view.appendChild(h3);
+    var grid = el("div", "grid grid-2");
+    [["#/books", "📚", "كتبي", "تصفّح الـ ٨ كتب وافتح الحوارات"],
+     ["#/practice", "🏋️", "تدرّب", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
+     ["#/placement", "🎯", "اختبر مستواك", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
+     ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
+     ["#/vocab", "🃏", "كلماتي", "بطاقات الأفعال المركبة والتعابير"],
+     ["#/pte", "🎓", "بنك PTE", "٧٥ سؤال بصيغة اختبار PTE الحقيقي"]]
+      .forEach(function (c) {
+        var card = el("div", "card mode-card");
+        card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='muted'>" + c[3] + "</p>";
+        card.addEventListener("click", function () { location.hash = c[0]; });
+        grid.appendChild(card);
+      });
+    view.appendChild(grid);
+    if (window.Auth && Auth.isDemo) {
+      var note = el("p", "small muted center", "وضع تجريبي: إعدادات Firebase لسه متملتش — الحسابات والتقدّم بيتحفظوا في المتصفح ده بس لحد ما نوصّل Firebase.");
+      view.appendChild(note);
+    }
+  }
+
+  function vBooks() {
+    view.appendChild(el("h2", "section-title", "كتبي — ٨ كتب · ٢٢٩ حوار"));
+    view.appendChild(el("p", "muted", "أول " + FREE_N + " حوارات في كل كتاب مجاناً بعد التسجيل. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    var grid = el("div", "grid grid-books");
+    CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
+    view.appendChild(grid);
+  }
+
+  function vBook(bookId) {
+    var b = bookOf(bookId);
+    if (!b) { vHome(); return; }
+    view.appendChild(el("h2", "section-title", b.titleAr));
+    view.appendChild(el("p", "muted ltr", b.titleEn + " — " + b.blurbEn));
+    var ds = dialoguesOf(bookId);
+    Store.get("completed", {}).then(function (done) {
+      ds.forEach(function (d) { view.appendChild(dlgRow(d, { done: !!done[d.id] })); });
+      var sub = el("div", "card center");
+      sub.innerHTML = "<p>خلّصت المجاني؟ كمّل باقي الـ " + ds.length + " حوار بالاشتراك الشهري.</p>" +
+        '<a class="btn btn-gold" href="#/membership">اشترك — $٤٫٩٩/شهر</a>';
+      view.appendChild(sub);
+    });
+  }
+
+  function vDialogue(id) {
+    var d = byId(id);
+    if (!d) { vHome(); return; }
+    if (!requireAccess(d)) return;
+    var media = KALIMA.media[id] || {};
+    Store.recordActivity();
+    var head = el("div", "card");
+    head.innerHTML =
+      "<p class='muted'>" + esc(d.section.ar) + " · " + esc(bookOf(d.book).titleAr) + "</p>" +
+      "<h2>" + esc(d.titleAr || d.titleEn) + "</h2>" +
+      '<p class="ltr">' + esc(d.titleEn) + "</p>" +
+      "<p>" + esc(d.situationAr || "") + "</p>" +
+      '<p class="muted ltr">' + esc(d.situationEn || "") + "</p>";
+    view.appendChild(head);
+
+    // video (try candidates in order) or scene image
+    var vw = el("div", "video-wrap");
+    view.appendChild(vw);
+    var vids = media.video || [];
+    var vi = 0;
+    function tryVideo() {
+      vw.innerHTML = "";
+      if (vi >= vids.length) {
+        var img = el("img", "scene");
+        img.src = media.scene || "";
+        img.alt = d.titleEn;
+        vw.appendChild(img);
+        return;
+      }
+      var v = document.createElement("video");
+      v.src = vids[vi];
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      v.muted = true;
+      v.loop = true;
+      v.addEventListener("error", function () { vi++; tryVideo(); });
+      v.addEventListener("loadeddata", function () { /* first frame shows as poster */ });
+      vw.appendChild(v);
+    }
+    tryVideo();
+
+    // controls
+    var ctrl = el("div", "card");
+    ctrl.innerHTML =
+      '<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">' +
+      '<button class="btn btn-teal" id="btn-playall">▶ اسمع الحوار كامل</button>' +
+      '<button class="btn btn-ghost" id="btn-stop">⏹ إيقاف</button>' +
+      '<span class="accent-toggle"><button id="acc-gb" class="' + (accent === "en-GB" ? "on" : "") + '">🇬🇧 بريطاني</button>' +
+      '<button id="acc-us" class="' + (accent === "en-US" ? "on" : "") + '">🇺🇸 أمريكي</button></span>' +
+      '<span class="small muted" id="audio-note"></span></div>';
+    view.appendChild(ctrl);
+    var note = ctrl.querySelector("#audio-note");
+    if (!media.audio) note.textContent = "ملاحظة: الحوار ده لسه ملوش تسجيل بشري — الصوت من جهازك (TTS).";
+    ctrl.querySelector("#btn-playall").addEventListener("click", function () {
+      var v = vw.querySelector("video");
+      if (v) { v.play().catch(function () {}); }
+      playAll(d, function (i) {
+        document.querySelectorAll(".line-row").forEach(function (r, j) { r.classList.toggle("active", j === i); });
+        if (i < 0 && v) v.pause();
+      });
+    });
+    ctrl.querySelector("#btn-stop").addEventListener("click", function () {
+      stopAudio();
+      var v = vw.querySelector("video");
+      if (v) v.pause();
+      document.querySelectorAll(".line-row").forEach(function (r) { r.classList.remove("active"); });
+    });
+    ctrl.querySelector("#acc-gb").addEventListener("click", function () { setAccent("en-GB"); });
+    ctrl.querySelector("#acc-us").addEventListener("click", function () { setAccent("en-US"); });
+
+    // lines
+    d.lines.forEach(function (line, i) {
+      var row = el("div", "line-row");
+      row.innerHTML =
+        '<div class="speaker-badge">' + esc(line.speaker) + (line.speakerAr ? " · " + esc(line.speakerAr) : "") + " " + (line.gender === "female" ? "👩" : "👨") + "</div>" +
+        '<div class="line-en">' + esc(line.en) + "</div>" +
+        '<div class="line-ar">' + esc(line.ar) + "</div>" +
+        (line.tr ? '<div class="line-tr">' + esc(line.tr) + "</div>" : "") +
+        '<div class="line-actions">' +
+        '<button class="audio-btn" data-line-btn="' + i + '">🔊 اسمع</button>' +
+        '<button class="audio-btn" data-rec-btn="' + i + '">🎙️ سجّل وقارن</button>' +
+        "</div><div class='rec-result small'></div>";
+      row.querySelector("[data-line-btn]").addEventListener("click", function (ev) { playLine(d, i, ev.currentTarget); });
+      row.querySelector("[data-rec-btn]").addEventListener("click", function (ev) { recordLine(d, i, row); });
+      view.appendChild(row);
+    });
+
+    // quiz + extras
+    if (d.q1 || d.q3) {
+      var qcard = el("div", "card");
+      qcard.innerHTML = "<h3>❓ أسئلة الحوار</h3>";
+      view.appendChild(qcard);
+      [d.q1, d.q3].forEach(function (q, qi) {
+        if (!q) return;
+        var box = el("div");
+        box.innerHTML = "<p><b>" + esc(q.promptAr || q.q || "اختار الإجابة الصح") + "</b>" + (q.q && q.promptAr ? "<br><span class='ltr small'>" + esc(q.q) + "</span>" : "") + "</p>";
+        var fb = el("div", "quiz-feedback");
+        q.opts.forEach(function (opt, oi) {
+          var b = el("button", "quiz-opt ltr", esc(opt));
+          b.addEventListener("click", function () {
+            var ok = oi === q.correct;
+            box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
+              x.disabled = true;
+              if (xj === q.correct) x.classList.add("opt-correct");
+              else if (x === b) x.classList.add("opt-wrong");
+            });
+            fb.textContent = ok ? "✓ صح! أحسنت" : "✗ جرّب تاني — الإجابة الصح مظللة بالأخضر";
+            fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+            if (ok) Store.recordActivity();
+          });
+          box.appendChild(b);
+        });
+        box.appendChild(fb);
+        qcard.appendChild(box);
+      });
+    }
+    if (d.q2) {
+      var q2 = el("div", "card");
+      q2.innerHTML = "<h3>✍️ املأ الفراغ</h3><p>" + esc(d.q2.ar || "") + "</p>" +
+        (d.q2.en ? "<p class='ltr muted'>" + esc(d.q2.en) + "</p>" : "") +
+        '<div style="display:flex;gap:.5rem"><input id="q2-in" placeholder="اكتب إجابتك هنا"><button class="btn btn-teal" id="q2-btn">تحقق</button></div>' +
+        '<p class="quiz-feedback" id="q2-fb"></p><p class="small muted">تلميح: الجملة دي من قسم "Make it your own" — اكتب جملة من حياتك بالفعل أو التعبير.</p>';
+      view.appendChild(q2);
+      q2.querySelector("#q2-btn").addEventListener("click", function () {
+        var v = q2.querySelector("#q2-in").value.trim();
+        var fb = q2.querySelector("#q2-fb");
+        if (!v) { fb.textContent = "اكتب إجابة الأول"; return; }
+        fb.textContent = "✓ اتسجّلت! قارن جملتك بالنموذج في قسم الجمل تحت.";
+        fb.className = "quiz-feedback ok";
+        Store.recordActivity();
+      });
+    }
+    if (d.sentences && d.sentences.length) {
+      var sc = el("div", "card");
+      sc.innerHTML = "<h3>💬 جمل مهمة من الحوار</h3>" + d.sentences.map(function (s) {
+        return "<p><span class='ltr'><b>" + esc(s.en) + "</b></span><br>" + esc(s.ar) +
+          (s.gloss && s.gloss.length ? "<br><span class='small muted'>" + s.gloss.map(function (g) { return esc(g.en) + " = " + esc(g.ar); }).join(" · ") + "</span>" : "") + "</p>";
+      }).join("");
+      view.appendChild(sc);
+    }
+    if ((d.phrasals && d.phrasals.length) || (d.idioms && d.idioms.length)) {
+      var vc = el("div", "card");
+      var h = "<h3>📖 مفردات الحوار</h3>";
+      if (d.phrasals && d.phrasals.length) {
+        h += "<h4>الأفعال المركبة</h4>" + d.phrasals.map(function (p) {
+          return "<p><b class='ltr'>" + esc(p.verb) + "</b> — " + esc(p.meaningAr) +
+            (p.example ? "<br><span class='ltr small muted'>“" + esc(p.example) + "”</span>" : "") + "</p>";
+        }).join("");
+      }
+      if (d.idioms && d.idioms.length) {
+        h += "<h4>التعابير (Idioms)</h4>" + d.idioms.map(function (x) {
+          return "<p><b class='ltr'>" + esc(x.idiom) + "</b> — " + esc(x.meaningAr) +
+            (x.meaningEn ? " <span class='small muted ltr'>(" + esc(x.meaningEn) + ")</span>" : "") +
+            (x.example ? "<br><span class='ltr small muted'>“" + esc(x.example) + "”</span>" : "") + "</p>";
+        }).join("");
+      }
+      vc.innerHTML = h;
+      view.appendChild(vc);
+    }
+    if (d.tryit) {
+      var tc = el("div", "card");
+      tc.innerHTML = "<h3>🗣️ جرّبها بنفسك (Make it your own)</h3><p><b>" + esc(d.tryit.promptAr) + "</b></p>" +
+        "<p class='ltr'>" + esc(d.tryit.promptEn) + "</p>" +
+        "<p class='muted'>مثال للرد: <span class='ltr'>" + esc(d.tryit.replyEn) + "</span><br>" + esc(d.tryit.replyAr) + "</p>" +
+        '<textarea id="tryit-in" rows="2" placeholder="اكتب جملتك هنا..."></textarea>' +
+        '<p><button class="btn btn-teal" id="tryit-btn">حفظ جملتي</button></p><p class="quiz-feedback" id="tryit-fb"></p>';
+      view.appendChild(tc);
+      tc.querySelector("#tryit-btn").addEventListener("click", function () {
+        var v = tc.querySelector("#tryit-in").value.trim();
+        var fb = tc.querySelector("#tryit-fb");
+        if (!v) { fb.textContent = "اكتب جملتك الأول"; return; }
+        fb.textContent = "✓ اتحفظت في تقدّمك";
+        fb.className = "quiz-feedback ok";
+        Store.recordActivity();
+      });
+    }
+    var done = el("div", "card center");
+    done.innerHTML = '<button class="btn btn-gold" id="btn-done">✓ خلّصت الحوار ده</button> ' +
+      '<a class="btn btn-ghost" href="#/practice">كمّل تدريب</a>';
+    view.appendChild(done);
+    done.querySelector("#btn-done").addEventListener("click", function () {
+      Store.markComplete(d.id, 100).then(function () { toast("✓ اتسجّل إنك خلّصت الحوار"); });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function setAccent(a) {
+    accent = a;
+    localStorage.setItem("kalima_accent", a);
+    var g = document.getElementById("acc-gb"), u = document.getElementById("acc-us");
+    if (g) g.classList.toggle("on", a === "en-GB");
+    if (u) u.classList.toggle("on", a === "en-US");
+    toast(a === "en-GB" ? "الصوت: بريطاني 🇬🇧" : "الصوت: أمريكي 🇺🇸");
+  }
+
+  function recordLine(d, i, row) {
+    var line = d.lines[i];
+    var out = row.querySelector(".rec-result");
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { out.innerHTML = "المتصفح ده مش بيدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الموبايل."; return; }
+    out.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... قول: <b class="ltr">' + esc(line.en) + "</b>";
+    var rec = new SR();
+    rec.lang = accent === "en-GB" ? "en-GB" : "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = function (ev) {
+      var heard = ev.results[0][0].transcript || "";
+      var r = scoreText(heard, line.en);
+      out.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
+        r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+      Store.recordActivity();
+    };
+    rec.onerror = function () { out.textContent = "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني."; };
+    rec.onend = function () {};
+    try { rec.start(); } catch (e) { out.textContent = "التسجيل مشتغلش في المتصفح ده."; }
+  }
+
+  function vProgress() {
+    view.appendChild(el("h2", "section-title", "تقدّمي"));
+    Store.getStats().then(function (s) {
+      var pct = s.totalDialogues ? Math.round((s.completedCount / s.totalDialogues) * 100) : 0;
+      var c = el("div", "grid grid-3");
+      c.innerHTML =
+        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة (' + pct + '%)</div><div class="progress-bar"><div style="width:' + pct + '%"></div></div></div>' +
+        '<div class="stat-card"><div class="num">' + s.avgScore + '%</div><div>متوسط درجاتك</div></div>' +
+        '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
+        '<div class="stat-card"><div class="num">' + s.vocabKnown + '</div><div>كلمات عارفها (' + s.vocabTotal + ' متعلّمة)</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " · " + s.placement.score + "% · " + fmtDate(s.placement.at) : "") + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + s.pteDone + '/75</div><div>أسئلة PTE محلولة</div></div>';
+      view.appendChild(c);
+      var perBook = el("div", "card");
+      var h = "<h3>التقدّم حسب الكتاب</h3>";
+      Store.get("completed", {}).then(function (done) {
+        CFG.BOOKS.forEach(function (b) {
+          var ds = dialoguesOf(b.id);
+          var n = ds.filter(function (d) { return done[d.id]; }).length;
+          var p = ds.length ? Math.round((n / ds.length) * 100) : 0;
+          h += "<p>" + esc(b.titleAr) + " — " + n + "/" + ds.length + "</p><div class='progress-bar' style='margin-bottom:.6rem'><div style='width:" + p + "%'></div></div>";
+        });
+        perBook.innerHTML = h;
+      });
+      view.appendChild(perBook);
+    });
+  }
+
+  function vMembership() {
+    var sub = CFG.SUBSCRIPTION;
+    var u = window.Auth && Auth.user;
+    var wrap = el("div");
+    wrap.innerHTML =
+      "<h2 class='section-title'>اشتراكي</h2>" +
+      '<div class="grid grid-2">' +
+      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>أول ' + FREE_N + ' حوارات في كل قسم (' + (FREE_N * CFG.BOOKS.length) + ' حوار)</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
+      (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجاناً</a></p>') + "</div>" +
+      '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
+      "<ul><li>كل الـ ٢٢٩ حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك PTE كامل (٧٥ سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
+      '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
+      '<p class="small muted">الدفع لسه متوصلش — مزوّد الدفع (مثل Stripe) لسه متحددش. دوس اشترك وهنسجّل اهتمامك ونبلّغك أول ما الدفع يتفعّل. مفيش أي خصم هيتم دلوقتي.</p></div>' +
+      "</div>" +
+      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) بتتباع منفصلة على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $٨٫٩٩، الأجزاء $٦٫٩٩–$٧٫٩٩، المجموعة الكاملة $٢٤٫٩٩. الاشتراك الشهري للموقع حاجة منفصلة عن شراء الكتب.</p></div>';
+    view.appendChild(wrap);
+    document.getElementById("btn-sub").addEventListener("click", function () {
+      Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
+        toast("تمام! سجّلنا اهتمامك بالاشتراك — هنبلّغك أول ما الدفع يتوصّل");
+      });
+    });
+  }
+
+  function vAuth() {
+    var wrap = el("div", "card form-card");
+    wrap.innerHTML =
+      "<h2 class='center'>أهلاً بيك في KALIMA 👋</h2>" +
+      (window.Auth && Auth.isDemo ? "<p class='small muted center'>وضع تجريبي: إعدادات Firebase لسه متملتش — حسابك هيتحفظ في المتصفح ده بس.</p>" : "") +
+      '<div class="tabs"><button class="btn btn-ghost tab-active" id="tab-in">دخول</button> <button class="btn btn-ghost" id="tab-up">حساب جديد</button></div>' +
+      '<label>الاسم (للحساب الجديد)</label><input id="f-name" placeholder="اسمك">' +
+      '<label>الإيميل</label><input id="f-email" type="email" placeholder="name@email.com" dir="ltr" style="text-align:left">' +
+      '<label>كلمة السر (٦ حروف على الأقل)</label><input id="f-pass" type="password" placeholder="••••••" dir="ltr" style="text-align:left">' +
+      '<p class="form-error" id="f-err"></p>' +
+      '<button class="btn btn-gold btn-block" id="f-go">دخول</button>';
+    view.appendChild(wrap);
+    var mode = "in";
+    var go = wrap.querySelector("#f-go");
+    function setMode(m) {
+      mode = m;
+      wrap.querySelector("#tab-in").classList.toggle("tab-active", m === "in");
+      wrap.querySelector("#tab-up").classList.toggle("tab-active", m === "up");
+      go.textContent = m === "in" ? "دخول" : "اعمل حسابي";
+    }
+    wrap.querySelector("#tab-in").addEventListener("click", function () { setMode("in"); });
+    wrap.querySelector("#tab-up").addEventListener("click", function () { setMode("up"); });
+    go.addEventListener("click", function () {
+      var err = wrap.querySelector("#f-err");
+      err.textContent = "";
+      var email = wrap.querySelector("#f-email").value;
+      var pass = wrap.querySelector("#f-pass").value;
+      var name = wrap.querySelector("#f-name").value;
+      var p = mode === "in" ? Auth.signIn(email, pass) : Auth.signUp(email, pass, name);
+      go.disabled = true;
+      p.then(function (u) {
+        toast("أهلاً " + (u.name || "") + " 👋");
+        navigate("home");
+      }).catch(function (e) {
+        err.textContent = e && e.message ? e.message : "حصلت مشكلة — حاول تاني";
+      }).finally(function () { go.disabled = false; });
+    });
+  }
+
+  function vPlan() {
+    view.appendChild(el("h2", "section-title", "خطتي — ٣٠ يوم"));
+    view.appendChild(el("p", "muted", "كل يوم حوارين وتدريبين. أيام المراجعة ٧ و١٤ و٢١، واليوم ٣٠ اختبار نهائي وشهادة."));
+    Store.get("planDay", 1).then(function (day) {
+      KALIMA.plan.forEach(function (d) {
+        var card = el("div", "card");
+        var isToday = d.day === day;
+        card.innerHTML = "<h3>اليوم " + d.day + (isToday ? " — 👈 النهاردة" : "") + ": " + esc(d.titleAr) + "</h3>" +
+          '<p class="muted">' + esc(d.focusAr) + "</p>" +
+          (d.dialogues || []).map(function (id) {
+            var dd = byId(id);
+            return dd ? "<p>📖 <a href='#/dialogue/" + id + "'>" + esc(dd.titleAr) + "</a></p>" : "";
+          }).join("") +
+          "<p>" + (d.tasks || []).map(function (t) { return "<span class='chip'>" + esc(t) + "</span>"; }).join("") + "</p>" +
+          (d.kind === "diagnostic" ? '<a class="btn btn-teal" href="#/placement">ابدأ الاختبار</a> ' : "") +
+          (d.kind === "review" ? '<a class="btn btn-teal" href="#/vocab">راجع كلماتك</a> <a class="btn btn-ghost" href="#/challenge">اختبار قصير</a> ' : "") +
+          (d.kind === "final" ? '<a class="btn btn-gold" href="#/challenge">الاختبار النهائي</a> ' : "") +
+          (isToday ? "" : '<button class="btn btn-ghost" data-setday="' + d.day + '">ابدأ من اليوم ده</button>');
+        var sd = card.querySelector("[data-setday]");
+        if (sd) sd.addEventListener("click", function () { Store.set("planDay", d.day).then(function () { toast("خطتك بقت من اليوم " + d.day); vPlan(); }); });
+        view.appendChild(card);
+      });
+    });
+  }
+
+  /* ---------- router ---------- */
+  function render() {
+    stopAudio();
+    var hash = (location.hash || "#/home").replace(/^#\/?/, "");
+    var parts = hash.split("/");
+    var route = parts[0] || "home";
+    var arg = parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null;
+    view.innerHTML = "";
+    setActiveNav(route);
+    if (!KALIMA.content) { view.innerHTML = '<div class="card center"><p>… جاري تحميل المحتوى</p></div>'; return; }
+    switch (route) {
+      case "home": vHome(); break;
+      case "books": vBooks(); break;
+      case "book": vBook(arg); break;
+      case "dialogue": vDialogue(arg); break;
+      case "progress": vProgress(); break;
+      case "membership": vMembership(); break;
+      case "auth": vAuth(); break;
+      case "plan": vPlan(); break;
+      case "practice":
+        if (window.Practice) { if (arg) Practice.renderMode(view, arg); else Practice.renderHub(view); }
+        else view.innerHTML = '<div class="card center"><p>وضع التدريب لسه بيتحمّل...</p></div>';
+        break;
+      case "placement":
+        if (window.Practice) Practice.renderPlacement(view); else vHome();
+        break;
+      case "vocab":
+        if (window.Practice) Practice.renderVocab(view); else vHome();
+        break;
+      case "pte":
+        if (window.Practice) Practice.renderPTE(view); else vHome();
+        break;
+      case "challenge":
+        if (window.Practice && Practice.renderChallenge) Practice.renderChallenge(view);
+        else if (window.Practice) Practice.renderPlacement(view);
+        else vHome();
+        break;
+      default: vHome();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function loadData() {
+    return Promise.all([
+      fetch("data/content.json").then(function (r) { return r.json(); }),
+      fetch("data/media.json").then(function (r) { return r.json(); }),
+      fetch("data/pte.json").then(function (r) { return r.json(); }),
+      fetch("data/plan.json").then(function (r) { return r.json(); }),
+    ]).then(function (all) {
+      KALIMA.content = all[0];
+      KALIMA.media = all[1];
+      KALIMA.pte = all[2];
+      KALIMA.plan = all[3];
+      KALIMA.byId = {};
+      KALIMA.byBook = {};
+      KALIMA.content.forEach(function (d) {
+        KALIMA.byId[d.id] = d;
+        (KALIMA.byBook[d.book] = KALIMA.byBook[d.book] || []).push(d);
+      });
+    });
+  }
+
+  /* ---------- public API ---------- */
+  window.App = {
+    el: el, esc: esc, toast: toast, navigate: navigate,
+    isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
+    showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, speak: speak,
+    scoreText: scoreText, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    accent: function () { return accent; },
+    bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,
+  };
+
+  window.addEventListener("hashchange", render);
+  if (window.Auth) Auth.onChange(updateChip);
+  updateChip();
+  loadData().then(function () {
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+    render();
+  }).catch(function (e) {
+    view.innerHTML = '<div class="card center"><p>⚠️ المحتوى متحملش — اتأكد إنك فاتح الموقع من سيرفر (مش file:// مباشرة).</p><p class="small muted">' + esc(e.message || e) + "</p></div>";
+  });
+})();
