@@ -1,0 +1,727 @@
+[
+  {
+    "verb": "hammer out",
+    "meaningAr": "يتوصّل إلى اتفاق بعد مفاوضات شاقّة",
+    "example": "After three long meetings, they finally hammered out a deal on the new contract."
+  },
+  {
+    "verb": "iron out",
+    "meaningAr": "يسوّي الخلافات أو المشكلات الصغيرة",
+    "example": "We still need to iron out a few details before we sign the agreement."
+  },
+  {
+    "verb": "thrash out",
+    "meaningAr": "يناقش بعمق حتّى يصل إلى حلّ",
+    "example": "The team stayed late to thrash out the budget problems."
+  },
+  {
+    "verb": "farm out",
+    "meaningAr": "يوكّل عملًا إلى جهة خارجيّة",
+    "example": "The company decided to farm out its cleaning to a local firm."
+  },
+  {
+    "verb": "buy out",
+    "meaningAr": "يشتري حصّة شريك بالكامل",
+    "example": "Her brother bought her out, so now she owns the café alone."
+  },
+  {
+    "verb": "phase out",
+    "meaningAr": "يتخلّص تدريجيًا من شيء",
+    "example": "The factory will phase out plastic packaging by next year."
+  },
+  {
+    "verb": "follow through on",
+    "meaningAr": "يُكمل ما وعد به",
+    "example": "He promised to help, but he never followed through on it."
+  },
+  {
+    "verb": "circle back",
+    "meaningAr": "يعود إلى موضوع لاحقًا",
+    "example": "Let's circle back to the pricing question after lunch."
+  },
+  {
+    "verb": "loop in",
+    "meaningAr": "يُشرك شخصًا في الموضوع",
+    "example": "Please loop me in on any changes to the schedule."
+  },
+  {
+    "verb": "weigh in",
+    "meaningAr": "يُدلي برأيه في نقاش",
+    "example": "The director finally weighed in on the hiring decision."
+  },
+  {
+    "verb": "stand by",
+    "meaningAr": "يلتزم بما قاله ويدافع عنه",
+    "example": "I stand by what I said yesterday."
+  },
+  {
+    "verb": "back up",
+    "meaningAr": "يدعم شخصًا أو يحفظ نسخة احتياطيّة",
+    "example": "Could you back me up in the meeting if they question the numbers?"
+  },
+  {
+    "verb": "step in",
+    "meaningAr": "يتدخّل لوقف مشكلة",
+    "example": "When the argument got heated, the supervisor stepped in."
+  },
+  {
+    "verb": "hand over",
+    "meaningAr": "يسلّم شيئًا إلى شخص آخر",
+    "example": "He handed over the keys and wished us luck."
+  },
+  {
+    "verb": "air out",
+    "meaningAr": "يهوّي المكان",
+    "example": "Open the windows and air out the flat after painting."
+  },
+  {
+    "verb": "soak up",
+    "meaningAr": "يمتصّ أو يستمتع بأجواء المكان",
+    "example": "We spent the afternoon by the beach, soaking up the sun."
+  },
+  {
+    "verb": "rinse off",
+    "meaningAr": "يشطف بالماء",
+    "example": "Rinse off the sand before you come inside."
+  },
+  {
+    "verb": "wipe down",
+    "meaningAr": "يمسح سطحًا لتنظيفه",
+    "example": "She wiped down the kitchen table after dinner."
+  },
+  {
+    "verb": "stock up on",
+    "meaningAr": "يخزّن كميّة من شيء",
+    "example": "We stocked up on rice and lentils before the storm."
+  },
+  {
+    "verb": "load up",
+    "meaningAr": "يحمّل السيّارة أو نفسه بأشياء",
+    "example": "They loaded up the car and set off at dawn."
+  },
+  {
+    "verb": "pack away",
+    "meaningAr": "يرتّب الأشياء في مكانها",
+    "example": "Pack away the winter clothes; summer is here."
+  },
+  {
+    "verb": "clear out",
+    "meaningAr": "يفرغ مكانًا من الأشياء",
+    "example": "We cleared out the garage over the weekend."
+  },
+  {
+    "verb": "throw out",
+    "meaningAr": "يرمي شيئًا",
+    "example": "Don't throw out those old photos; keep them in a box."
+  },
+  {
+    "verb": "fold up",
+    "meaningAr": "يطوي شيئًا",
+    "example": "He folded up the chairs after the guests left."
+  },
+  {
+    "verb": "hang up",
+    "meaningAr": "يعلّق شيئًا",
+    "example": "Hang up your coat by the door."
+  },
+  {
+    "verb": "lay out",
+    "meaningAr": "يجهّز الأشياء مرتّبة",
+    "example": "She laid out her clothes for the interview the night before."
+  },
+  {
+    "verb": "fix up",
+    "meaningAr": "يصلح أو يجدّد مكانًا",
+    "example": "They bought an old house and fixed it up over two years."
+  },
+  {
+    "verb": "do up",
+    "meaningAr": "يجدّد غرفة أو مكانًا",
+    "example": "She did up the spare room as a small office."
+  },
+  {
+    "verb": "open up to",
+    "meaningAr": "يبوح بمشاعره لشخص",
+    "example": "It took her months to open up to her new friend."
+  },
+  {
+    "verb": "lean on",
+    "meaningAr": "يعتمد على شخص في وقت الشدّة",
+    "example": "You can lean on me whenever things get hard."
+  },
+  {
+    "verb": "warm up to",
+    "meaningAr": "يألف شخصًا تدريجيًا",
+    "example": "The new neighbours were shy at first, but we warmed up to them quickly."
+  },
+  {
+    "verb": "patch things up",
+    "meaningAr": "يصلح علاقة متوتّرة",
+    "example": "After the argument, they met for coffee and patched things up."
+  },
+  {
+    "verb": "make up with",
+    "meaningAr": "يتصالح مع شخص",
+    "example": "She made up with her sister after a week of silence."
+  },
+  {
+    "verb": "fall out with",
+    "meaningAr": "يتشاجر مع شخص وتبرد العلاقة",
+    "example": "He fell out with his best friend over money."
+  },
+  {
+    "verb": "get along with",
+    "meaningAr": "ينسجم مع شخص",
+    "example": "Do you get along with your new flatmates?"
+  },
+  {
+    "verb": "catch up with",
+    "meaningAr": "يلحق بآخر أخبار شخص",
+    "example": "We met for lunch to catch up with each other."
+  },
+  {
+    "verb": "look up to",
+    "meaningAr": "يحترم شخصًا ويقتدي به",
+    "example": "The younger players all look up to the captain."
+  },
+  {
+    "verb": "turn to",
+    "meaningAr": "يلجأ إلى شخص لطلب المساعدة",
+    "example": "When she felt lost, she turned to her grandmother for advice."
+  },
+  {
+    "verb": "check in on",
+    "meaningAr": "يطمئنّ على شخص",
+    "example": "I check in on my elderly neighbour every morning."
+  },
+  {
+    "verb": "come down with",
+    "meaningAr": "يُصاب بمرض",
+    "example": "She came down with a bad cold after the trip."
+  },
+  {
+    "verb": "pass out",
+    "meaningAr": "يُغمى عليه",
+    "example": "He felt dizzy and nearly passed out in the heat."
+  },
+  {
+    "verb": "throw up",
+    "meaningAr": "يتقيّأ",
+    "example": "The baby threw up all over the clean blanket."
+  },
+  {
+    "verb": "splash out on",
+    "meaningAr": "ينفق بسخاء على شيء",
+    "example": "For their anniversary, they splashed out on a fancy dinner."
+  },
+  {
+    "verb": "fork out",
+    "meaningAr": "يدفع مبلغًا كبيرًا على مضض",
+    "example": "We had to fork out four hundred dollars for the car repair."
+  },
+  {
+    "verb": "save up for",
+    "meaningAr": "يدّخر من أجل شيء",
+    "example": "She's saving up for a trip to Egypt next summer."
+  },
+  {
+    "verb": "pay off",
+    "meaningAr": "يؤتي ثماره بعد جهد",
+    "example": "Years of evening classes finally paid off when she got the promotion."
+  },
+  {
+    "verb": "hunt for",
+    "meaningAr": "يبحث عن شيء بجدّ",
+    "example": "She spent the whole morning hunting for her lost keys."
+  },
+  {
+    "verb": "shop around",
+    "meaningAr": "يقارن الأسعار قبل الشراء",
+    "example": "Before buying the laptop, shop around online for the best price."
+  },
+  {
+    "verb": "pull in",
+    "meaningAr": "يصل إلى المحطّة (قطار أو حافلة)",
+    "example": "The train pulled in exactly on time."
+  },
+  {
+    "verb": "pull out",
+    "meaningAr": "يغادر المحطّة",
+    "example": "The bus pulled out of the station at nine."
+  },
+  {
+    "verb": "get in",
+    "meaningAr": "يصل إلى مكان",
+    "example": "What time does your flight get in tonight?"
+  },
+  {
+    "verb": "find out",
+    "meaningAr": "يكتشف معلومة",
+    "example": "I just found out that the library closes early on Fridays."
+  },
+  {
+    "verb": "read out",
+    "meaningAr": "يقرأ شيئًا بصوت عالٍ",
+    "example": "The teacher read out the names of the winners."
+  },
+  {
+    "verb": "light up",
+    "meaningAr": "يضيء وجهه فرحًا",
+    "example": "Her face lit up when she saw the surprise."
+  },
+  {
+    "verb": "break out",
+    "meaningAr": "يندلع فجأة (حريق أو مرض)",
+    "example": "A fire broke out in the old warehouse last night."
+  },
+  {
+    "verb": "burst out",
+    "meaningAr": "ينفجر ضاحكًا أو باكيًا",
+    "example": "Everyone burst out laughing at the joke."
+  },
+  {
+    "verb": "hold on",
+    "meaningAr": "ينتظر قليلًا أو يتمسّك",
+    "example": "Hold on a minute — I'm almost ready."
+  },
+  {
+    "verb": "let go of",
+    "meaningAr": "يتخلّى عن شيء أو شخص",
+    "example": "It's time to let go of that old grudge."
+  },
+  {
+    "verb": "move on",
+    "meaningAr": "يتجاوز الماضي ويمضي قدمًا",
+    "example": "After the divorce, it took her a year to move on."
+  },
+  {
+    "verb": "give in",
+    "meaningAr": "يستسلم بعد مقاومة",
+    "example": "After hours of begging, the father finally gave in."
+  },
+  {
+    "verb": "give up on",
+    "meaningAr": "يتخلّى عن أمل في شيء",
+    "example": "Never give up on your dreams."
+  },
+  {
+    "verb": "show up",
+    "meaningAr": "يحضر إلى مكان",
+    "example": "He showed up an hour late, without apologising."
+  },
+  {
+    "verb": "end up",
+    "meaningAr": "ينتهي به الحال إلى",
+    "example": "We missed the bus and ended up walking home."
+  },
+  {
+    "verb": "keep up with",
+    "meaningAr": "يواكب شيئًا",
+    "example": "It's hard to keep up with all the new technology."
+  },
+  {
+    "verb": "catch on",
+    "meaningAr": "يفهم بسرعة أو ينتشر",
+    "example": "The new slang caught on among teenagers within weeks."
+  },
+  {
+    "verb": "get across",
+    "meaningAr": "يوصّل فكرة إلى الآخرين",
+    "example": "He struggled to get his point across in English."
+  },
+  {
+    "verb": "come across",
+    "meaningAr": "يعثر على شيء صدفة",
+    "example": "I came across an old diary in the attic."
+  },
+  {
+    "verb": "run across",
+    "meaningAr": "يصادف شخصًا أو شيئًا",
+    "example": "I ran across my cousin at the airport."
+  },
+  {
+    "verb": "cope with",
+    "meaningAr": "يتأقلم مع وضع صعب",
+    "example": "He's learning to cope with the night shifts."
+  },
+  {
+    "verb": "look forward to",
+    "meaningAr": "يتطلّع إلى شيء بفرح",
+    "example": "We're looking forward to the holiday."
+  },
+  {
+    "verb": "get used to",
+    "meaningAr": "يعتاد على شيء",
+    "example": "It took a while to get used to the cold winters."
+  },
+  {
+    "verb": "be used to",
+    "meaningAr": "معتاد على شيء",
+    "example": "She is used to getting up at five in the morning."
+  },
+  {
+    "verb": "go ahead",
+    "meaningAr": "يمضي قدمًا في فعل شيء",
+    "example": "Go ahead and start without me."
+  },
+  {
+    "verb": "go on",
+    "meaningAr": "يستمرّ أو يحدث",
+    "example": "The meeting went on for three hours."
+  },
+  {
+    "verb": "hold up",
+    "meaningAr": "يؤخّر شيئًا",
+    "example": "Traffic held us up for an hour."
+  },
+  {
+    "verb": "kick off",
+    "meaningAr": "يبدأ حدثًا",
+    "example": "The festival kicks off with a parade on Friday."
+  },
+  {
+    "verb": "wrap up",
+    "meaningAr": "ينهي شيئًا ويختتمه",
+    "example": "Let's wrap up the meeting in five minutes."
+  },
+  {
+    "verb": "sum up",
+    "meaningAr": "يلخّص النقاط الرئيسيّة",
+    "example": "To sum up, we need more time and more money."
+  },
+  {
+    "verb": "boil down to",
+    "meaningAr": "يتلخّص الأمر في",
+    "example": "In the end, it all boils down to trust."
+  },
+  {
+    "verb": "pile up",
+    "meaningAr": "يتراكم (أعمال أو فواتير)",
+    "example": "The bills piled up while he was in hospital."
+  },
+  {
+    "verb": "back down",
+    "meaningAr": "يتراجع عن موقفه",
+    "example": "The company refused to back down over the pay dispute."
+  },
+  {
+    "verb": "give way to",
+    "meaningAr": "يفسح المجال لشيء جديد",
+    "example": "The old market gave way to a shopping mall."
+  },
+  {
+    "verb": "make way for",
+    "meaningAr": "يفسح الطريق لشيء",
+    "example": "They knocked down the wall to make way for a bigger kitchen."
+  },
+  {
+    "verb": "side with",
+    "meaningAr": "ينحاز إلى طرف",
+    "example": "In the argument, most of the family sided with the mother."
+  },
+  {
+    "verb": "stick to",
+    "meaningAr": "يلتزم بخطّة أو قرار",
+    "example": "Stick to the plan and don't improvise."
+  },
+  {
+    "verb": "live up to",
+    "meaningAr": "يرقى إلى مستوى التوقّعات",
+    "example": "The film didn't live up to its trailer."
+  },
+  {
+    "verb": "look back on",
+    "meaningAr": "يسترجع ذكريات الماضي",
+    "example": "Looking back on those years, I realise how lucky I was."
+  },
+  {
+    "verb": "look ahead",
+    "meaningAr": "يتطلّع إلى المستقبل",
+    "example": "It's time to look ahead and plan the next five years."
+  },
+  {
+    "verb": "lose out",
+    "meaningAr": "يخسر فرصة لصالح آخرين",
+    "example": "If you wait, you'll lose out to faster buyers."
+  },
+  {
+    "verb": "opt out of",
+    "meaningAr": "يختار عدم المشاركة",
+    "example": "You can opt out of the mailing list at any time."
+  },
+  {
+    "verb": "drop out of",
+    "meaningAr": "يترك الدراسة",
+    "example": "He dropped out of university in his second year."
+  },
+  {
+    "verb": "sign up for",
+    "meaningAr": "يسجّل في دورة أو خدمة",
+    "example": "I signed up for an evening Arabic course."
+  },
+  {
+    "verb": "show off",
+    "meaningAr": "يستعرض شيئًا بفخر",
+    "example": "He loves showing off his new car."
+  },
+  {
+    "verb": "take after",
+    "meaningAr": "يشبه قريبًا في الطباع أو الشكل",
+    "example": "She takes after her mother in every way."
+  },
+  {
+    "verb": "take to",
+    "meaningAr": "يألف شيئًا بسرعة",
+    "example": "The baby took to swimming straight away."
+  },
+  {
+    "verb": "grow up",
+    "meaningAr": "يكبر وينشأ في مكان",
+    "example": "She grew up in a small village near Alexandria."
+  },
+  {
+    "verb": "shut down",
+    "meaningAr": "يغلق محلًا أو جهازًا نهائيًا",
+    "example": "The shop shut down after thirty years."
+  },
+  {
+    "verb": "close down",
+    "meaningAr": "يغلق نهائيًا",
+    "example": "The factory closed down last winter."
+  },
+  {
+    "verb": "tear down",
+    "meaningAr": "يهدم مبنًى",
+    "example": "They tore down the old cinema to build flats."
+  },
+  {
+    "verb": "take apart",
+    "meaningAr": "يفكّك شيئًا",
+    "example": "He took the radio apart to see what was wrong."
+  },
+  {
+    "verb": "put on",
+    "meaningAr": "يرتدي ملابس أو يشغّل جهازًا",
+    "example": "Put on your jacket; it's cold outside."
+  },
+  {
+    "verb": "dress up",
+    "meaningAr": "يرتدي ملابس أنيقة",
+    "example": "We dressed up for the wedding."
+  },
+  {
+    "verb": "turn out",
+    "meaningAr": "يتبيّن في النهاية",
+    "example": "It turned out that the train was delayed by an hour."
+  },
+  {
+    "verb": "check up on",
+    "meaningAr": "يتفقّد شخصًا أو شيئًا",
+    "example": "The nurse checks up on the patients every hour."
+  },
+  {
+    "verb": "catch up on",
+    "meaningAr": "يلحق بما فاته من عمل أو نوم",
+    "example": "I spent the weekend catching up on sleep."
+  },
+  {
+    "verb": "dig into",
+    "meaningAr": "يبدأ بقوّة أو يبحث بعمق",
+    "example": "Let's dig into the report after lunch."
+  },
+  {
+    "verb": "dig up",
+    "meaningAr": "يكتشف معلومات قديمة",
+    "example": "The reporter dug up an old scandal from the nineties."
+  },
+  {
+    "verb": "dress down",
+    "meaningAr": "يوبّخ شخصًا بشدّة",
+    "example": "The manager dressed him down in front of everyone."
+  },
+  {
+    "verb": "drop in on",
+    "meaningAr": "يزور شخصًا فجأة",
+    "example": "We dropped in on our cousins on the way home."
+  },
+  {
+    "verb": "ease off",
+    "meaningAr": "يخفّ تدريجيًا",
+    "example": "The rain finally eased off by evening."
+  },
+  {
+    "verb": "fall behind",
+    "meaningAr": "يتأخّر عن الركب",
+    "example": "He fell behind in class after the illness."
+  },
+  {
+    "verb": "fall through",
+    "meaningAr": "يفشل خطّة ولا تتمّ",
+    "example": "The deal fell through at the last minute."
+  },
+  {
+    "verb": "fit in",
+    "meaningAr": "يندمج مع جماعة أو يتّسع لمكان",
+    "example": "She fits in well with the new team."
+  },
+  {
+    "verb": "get ahead",
+    "meaningAr": "يتقدّم وينجح في الحياة",
+    "example": "Working hard is the only way to get ahead here."
+  },
+  {
+    "verb": "get away with",
+    "meaningAr": "يفلت من عقاب خطأ",
+    "example": "He cheated on the test and got away with it."
+  },
+  {
+    "verb": "get back to",
+    "meaningAr": "يعود للتواصل مع شخص",
+    "example": "I'll get back to you by Friday."
+  },
+  {
+    "verb": "get by",
+    "meaningAr": "يتدبّر أمره بما لديه",
+    "example": "We get by on one salary, just barely."
+  },
+  {
+    "verb": "get on with",
+    "meaningAr": "ينسجم مع شخص أو يواصل عملًا",
+    "example": "She gets on well with her new colleagues."
+  },
+  {
+    "verb": "get through to",
+    "meaningAr": "ينجح في التواصل مع شخص",
+    "example": "I couldn't get through to him on the phone."
+  },
+  {
+    "verb": "give back",
+    "meaningAr": "يعيد شيئًا إلى صاحبه",
+    "example": "Please give back the book when you finish it."
+  },
+  {
+    "verb": "keep on",
+    "meaningAr": "يستمرّ في فعل شيء",
+    "example": "Keep on practising every day and you'll improve."
+  },
+  {
+    "verb": "knock out",
+    "meaningAr": "ينهك شخصًا تمامًا",
+    "example": "The long walk knocked me out; I slept ten hours."
+  },
+  {
+    "verb": "look after",
+    "meaningAr": "يعتني بشخص أو شيء",
+    "example": "She looks after her grandmother every weekend."
+  },
+  {
+    "verb": "mix up",
+    "meaningAr": "يخلط بين شيئين",
+    "example": "People always mix us up; we're twins."
+  },
+  {
+    "verb": "nod off",
+    "meaningAr": "يغفو قليلًا",
+    "example": "He nodded off during the boring lecture."
+  },
+  {
+    "verb": "pick out",
+    "meaningAr": "يختار شيئًا من بين أشياء",
+    "example": "She picked out a dress for the party."
+  },
+  {
+    "verb": "put down",
+    "meaningAr": "يضع شيئًا أو يسجّل اسمًا",
+    "example": "Put down your name on the list."
+  },
+  {
+    "verb": "put forward",
+    "meaningAr": "يقترح فكرة أو خطّة",
+    "example": "He put forward a new plan for the school."
+  },
+  {
+    "verb": "put out",
+    "meaningAr": "يطفئ نارًا أو يزعج شخصًا",
+    "example": "The firemen put out the fire quickly."
+  },
+  {
+    "verb": "run away",
+    "meaningAr": "يهرب من مكان",
+    "example": "The dog ran away and we searched for hours."
+  },
+  {
+    "verb": "sit down",
+    "meaningAr": "يجلس",
+    "example": "Sit down and tell me everything."
+  },
+  {
+    "verb": "stand out",
+    "meaningAr": "يتميّز عن الآخرين",
+    "example": "Her red dress really stands out in the crowd."
+  },
+  {
+    "verb": "take in",
+    "meaningAr": "يستوعب شيئًا أو يستضيف شخصًا",
+    "example": "The view from the balcony is hard to take in all at once."
+  },
+  {
+    "verb": "talk over",
+    "meaningAr": "يناقش موضوعًا",
+    "example": "Let's talk it over before we decide."
+  },
+  {
+    "verb": "think over",
+    "meaningAr": "يفكّر مليًا في أمر",
+    "example": "Think it over and let me know tomorrow."
+  },
+  {
+    "verb": "try out",
+    "meaningAr": "يجرّب شيئًا جديدًا",
+    "example": "I want to try out the new restaurant downtown."
+  },
+  {
+    "verb": "turn into",
+    "meaningAr": "يتحوّل إلى شيء آخر",
+    "example": "The small shop turned into a famous brand."
+  },
+  {
+    "verb": "watch out",
+    "meaningAr": "ينتبه ويحذر",
+    "example": "Watch out! The floor is wet."
+  },
+  {
+    "verb": "break in",
+    "meaningAr": "يقتحم مكانًا",
+    "example": "Someone broke in through the back window last night."
+  },
+  {
+    "verb": "bring back",
+    "meaningAr": "يعيد شيئًا أو يسترجع ذكريات",
+    "example": "This song brings back so many memories."
+  },
+  {
+    "verb": "come back",
+    "meaningAr": "يعود إلى مكان",
+    "example": "Come back home before dark, please."
+  },
+  {
+    "verb": "cut off",
+    "meaningAr": "يقطع اتّصالًا أو إمدادًا",
+    "example": "They cut off the electricity because the bill wasn't paid."
+  },
+  {
+    "verb": "go back",
+    "meaningAr": "يعود إلى مكان كان فيه",
+    "example": "Let's go back to the hotel; I'm tired."
+  },
+  {
+    "verb": "hold back",
+    "meaningAr": "يكبح مشاعره أو يمتنع",
+    "example": "She held back her tears during the speech."
+  },
+  {
+    "verb": "look back",
+    "meaningAr": "يتذكّر الماضي",
+    "example": "I often look back and smile at those school days."
+  }
+]

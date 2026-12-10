@@ -17,6 +17,11 @@
   var accent = localStorage.getItem("kalima_accent") || "en-GB";
   var audioEl = null;
   var stopAll = false;
+  // Generation token for all audio playback (Task G): bumped by
+  // stopAudio(). Every playLine/speak callback checks it and stays silent
+  // when stale, so stopping can never START audio (the old src="" onerror
+  // -> tts() leak) and a stale playAll chain step can never resume.
+  var audioGen = 0;
 
   /* ---------- tiny helpers ---------- */
   function esc(s) {
@@ -108,8 +113,11 @@
   }
   function speak(text, opts) {
     opts = opts || {};
+    var gen = audioGen; // captured now; re-checked after voices load —
+    // a stop during voicesReady() must not speak afterwards.
     return voicesReady().then(function () {
       return new Promise(function (resolve) {
+        if (gen !== audioGen) { resolve(false); return; }
         if (!("speechSynthesis" in window)) { resolve(false); return; }
         try {
           window.speechSynthesis.cancel();
@@ -128,8 +136,18 @@
   }
   function stopAudio() {
     stopAll = true;
+    audioGen++; // invalidate every in-flight playLine/speak callback
     pauseVideo();
-    try { if (audioEl) { audioEl.pause(); audioEl.src = ""; } } catch (e) {}
+    try {
+      if (audioEl) {
+        // Detach FIRST: setting src="" fires onerror, whose old handler
+        // called tts() — stopping itself started the line speaking.
+        audioEl.onended = null;
+        audioEl.onerror = null;
+        audioEl.pause();
+        audioEl.src = "";
+      }
+    } catch (e) {}
     try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
     document.querySelectorAll(".audio-btn.playing, .btn.playing").forEach(function (b) { b.classList.remove("playing"); });
   }
@@ -151,17 +169,28 @@
   }
 
   /* ---------- audio playback (MP3 -> TTS fallback) ---------- */
-  function playLine(d, i, btn) {
-    stopAll = false;
+  function playLine(d, i, btn, gen) {
+    // gen: callers in a playAll chain pass the chain's generation; a
+    // direct user play (no gen) starts a fresh generation and clears the
+    // stop flag. A stale chain step (gen != audioGen) does NOTHING — it
+    // must not reset stopAll or restart audio after a stop.
+    if (gen == null) { gen = ++audioGen; stopAll = false; }
+    if (gen !== audioGen) return Promise.resolve(false);
+    if (btn) btn.classList.add("playing");
     playVideo();
     var line = d.lines[i];
     var media = KALIMA.media[d.id] || {};
     var urls = media.audio && media.audio[accent];
     var url = urls ? urls[i] : null;
-    if (btn) btn.classList.add("playing");
     return new Promise(function (resolve) {
-      function done(ok) { if (btn) btn.classList.remove("playing"); resolve(ok); }
-      function tts() { speak(line.en, { gender: line.gender }).then(done); }
+      var finished = false;
+      var ttsStarted = false;
+      function done(ok) { if (finished) return; finished = true; if (btn) btn.classList.remove("playing"); resolve(ok); }
+      function tts() {
+        if (ttsStarted) return; ttsStarted = true;
+        if (gen !== audioGen) { done(false); return; } // stopped: stay silent
+        speak(line.en, { gender: line.gender }).then(done);
+      }
       if (!url) { tts(); return; }
       try {
         if (!audioEl) audioEl = new Audio();
@@ -174,16 +203,40 @@
       } catch (e) { tts(); }
     });
   }
+  // Play a raw MP3 URL through the SHARED audio element with the same
+  // generation-token guard as playLine (Task G). playPTEAudio used to
+  // create its own `new Audio()` here, which stopAudio() could never stop
+  // — audio leaked into the next item after navigation. Resolves false on
+  // error (caller falls back); never resolves after a stop, so stopping
+  // can never trigger the caller's fallback speech.
+  function playUrl(url, btn) {
+    var gen = ++audioGen; stopAll = false;
+    if (btn) btn.classList.add("playing");
+    return new Promise(function (resolve) {
+      var finished = false;
+      function done(ok) { if (finished) return; finished = true; if (btn) btn.classList.remove("playing"); resolve(ok); }
+      try {
+        if (!audioEl) audioEl = new Audio();
+        audioEl.pause();
+        audioEl.src = url;
+        audioEl.onended = function () { done(true); };
+        audioEl.onerror = function () { done(false); };
+        var p = audioEl.play();
+        if (p && p.catch) p.catch(function () { done(false); });
+      } catch (e) { done(false); }
+    });
+  }
   function playAll(d, onLine) {
+    var gen = ++audioGen; // this chain's generation; a stop bumps it
     stopAll = false;
     playAllActive = true;
     var chain = Promise.resolve();
     d.lines.forEach(function (line, i) {
       chain = chain.then(function () {
-        if (stopAll) return;
+        if (stopAll || gen !== audioGen) return; // stopped: never resume
         if (onLine) onLine(i);
         var btn = document.querySelector('[data-line-btn="' + i + '"]');
-        return playLine(d, i, btn);
+        return playLine(d, i, btn, gen);
       });
     });
     return chain.then(function () { playAllActive = false; pauseVideo(); if (onLine) onLine(-1); });
@@ -256,6 +309,11 @@
       best = { heard: "", score: r0.score, result: r0 };
     }
     return best;
+  }
+  // Western digits -> Arabic-Indic digits, for counts shown in Arabic text
+  // (e.g. bank size). Keeps counts dynamic: they follow the loaded data.
+  function arDigits(n) {
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
   }
 
   /* ---------- gating ---------- */
@@ -346,7 +404,44 @@
   }
 
   /* ---------- views ---------- */
+  // Count-up animation for the home stats strip (Task K): the final numbers
+  // are already rendered in the HTML, so if IntersectionObserver or
+  // requestAnimationFrame is missing the strip simply stays static — never
+  // blank, never wrong. Fires once, the first time the strip scrolls in.
+  function animateStats(strip) {
+    if (!strip || !("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
+    var nums = strip.querySelectorAll(".stats-num[data-n]");
+    if (!nums.length) return;
+    var done = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (done || !e.isIntersecting) return;
+        done = true;
+        io.disconnect();
+        var t0 = null;
+        function frame(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 800);
+          var eased = 1 - Math.pow(1 - p, 2);
+          nums.forEach(function (n) {
+            var target = parseInt(n.getAttribute("data-n"), 10) || 0;
+            n.textContent = arDigits(Math.round(target * eased));
+          });
+          if (p < 1) window.requestAnimationFrame(frame);
+          else nums.forEach(function (n) { n.textContent = arDigits(parseInt(n.getAttribute("data-n"), 10) || 0); });
+        }
+        window.requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.3 });
+    io.observe(strip);
+  }
+
   function vHome() {
+    // Task M: new-user onboarding slot — the FIRST thing on the home page.
+    // Filled asynchronously below (banner while no placement is saved, level
+    // chip once there is one); empty until then, so nothing flashes.
+    var onboard = el("div", "onboard-slot");
+    view.appendChild(onboard);
     var day = new Date().getDate();
     // Daily pick must always be a FREE dialogue (first FREE_N per book),
     // so a visitor without a subscription can actually open it.
@@ -356,11 +451,37 @@
     hero.innerHTML =
       "<h1>اتعلّم إنجليزي من مواقف حقيقية مصوّرة 🎬</h1>" +
       "<p class='en-sub'>Learn English from real-life situations</p>" +
-      "<p>٢٢٩ حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. أول " + FREE_N + " حوارات في كل قسم مجاناً، والباقي باشتراك شهري $٤٫٩٩.</p>" +
-      "<p class='en-sub'>229 everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. First " + FREE_N + " dialogues per section free, the rest $4.99/month.</p>" +
+      "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. أول " + FREE_N + " حوارات في كل قسم مجاناً، والباقي باشتراك شهري $٤٫٩٩.</p>" +
+      "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. First " + FREE_N + " dialogues per section free, the rest $4.99/month.</p>" +
       '<div class="cta-row"><a class="btn btn-gold" href="#/books">ابدأ من كتبي 📚</a>' +
       '<a class="btn btn-ghost" href="#/placement" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)">اختبر مستواك 🎯</a></div>';
     view.appendChild(hero);
+
+    // Task K: site statistics strip — every number is computed LIVE from
+    // the loaded data, never hardcoded, so the strip grows automatically
+    // with later merges (175 now -> 675 -> 2,675) with no code change.
+    // Phrasal verbs / idioms use the same distinct-count dedup as Task I.
+    var siteStats = el("div", "stats-strip");
+    var pvCount = 0, idCount = 0, seenPv = {}, seenId = {};
+    (KALIMA.content || []).forEach(function (d) {
+      (d.phrasals || []).forEach(function (p) { var k = String(p.verb || "").trim().toLowerCase(); if (k && !seenPv[k]) { seenPv[k] = true; pvCount++; } });
+      (d.idioms || []).forEach(function (x) { var k = String(x.idiom || "").trim().toLowerCase(); if (k && !seenId[k]) { seenId[k] = true; idCount++; } });
+    });
+    (KALIMA.phrasalsExtra || []).forEach(function (p) { var k = String(p.verb || "").trim().toLowerCase(); if (k && !seenPv[k]) { seenPv[k] = true; pvCount++; } });
+    function statCell(num, ar, en) {
+      return '<div class="stats-cell"><div class="stats-num" data-n="' + num + '">' + arDigits(num) + '</div><div class="stats-label">' + ar + '</div><div class="en-sub">' + en + '</div></div>';
+    }
+    var cells = statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions") +
+      statCell(pvCount, "فعل مركب", "Phrasal verbs") +
+      statCell(idCount, "تعبير", "Idioms") +
+      statCell((KALIMA.content || []).length, "حوار", "Dialogues");
+    // Daily phrases: shown automatically once that data ships; hidden until then.
+    if (KALIMA.phrases && KALIMA.phrases.length) {
+      cells += statCell(KALIMA.phrases.length, "جملة محادثة يومية", "Daily phrases");
+    }
+    siteStats.innerHTML = cells;
+    view.appendChild(siteStats);
+    animateStats(siteStats);
 
     var stats = el("div", "grid grid-3");
     view.appendChild(stats);
@@ -369,6 +490,33 @@
         '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة</div><div class="en-sub">Dialogues completed</div></div>' +
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div><div class="en-sub">Day streak</div></div>' +
         '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " (" + s.placement.score + "%)" : "") + '</div><div class="en-sub">Your level</div></div>';
+      // Task M: onboarding banner / level chip.
+      Store.get("onboardDismissed", null).then(function (dismissed) {
+        if (s.placement) {
+          // Saved placement → compact chip: level + stage wording + the
+          // stage button (same destination as the results screen) + retake.
+          var lvl = s.placement.level;
+          var stageMap = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }; // fallback; source of truth is Practice.stageDayFor
+          var dayN = (window.Practice && Practice.stageDayFor) ? Practice.stageDayFor(lvl) : (stageMap[lvl] || 1);
+          onboard.innerHTML = "<div class='level-chip'>" +
+            "<span>🎯 مستواك: <b>" + esc(lvl) + "</b> — ابدأ من هذه المرحلة</span>" +
+            "<span class='en-sub'>Your level: <b>" + esc(lvl) + "</b> — start from this stage.</span>" +
+            "<a class='btn btn-gold' href='#/plan/day-" + dayN + "'>ابدأ مرحلتك ←</a>" +
+            "<a class='level-retake' href='#/placement'>عيد الاختبار ↺</a></div>";
+        } else if (!dismissed) {
+          onboard.innerHTML = "<div class='onboard-banner'>" +
+            "<button class='onboard-dismiss' id='onboard-x' aria-label='إغلاق'>×</button>" +
+            "<p class='onboard-ar'>لا تعرف من أين تبدأ؟</p>" +
+            "<p class='onboard-ar2'>ابدأ أولاً بتحديد مستواك</p>" +
+            "<p class='en-sub'>Don't know where to start? Find your level first.</p>" +
+            "<a class='btn btn-gold onboard-cta' href='#/placement'>🎯 حدّد مستواك الآن</a>" +
+            "<p class='en-sub'>Find your level now</p></div>";
+          var x = document.getElementById("onboard-x");
+          if (x) x.addEventListener("click", function () {
+            Store.set("onboardDismissed", { at: Date.now() }).then(function () { onboard.innerHTML = ""; }, function () { onboard.innerHTML = ""; });
+          });
+        }
+      });
     });
 
     var h2 = el("h2", "section-title", "حوار اليوم المقترح");
@@ -385,7 +533,7 @@
      ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
-     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", "٧٥ سؤال تدريب على اختبارات IELTS وTOEFL وPTE"]]
+     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات IELTS وTOEFL وPTE"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
         card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
@@ -401,7 +549,7 @@
   }
 
   function vBooks() {
-    view.appendChild(el("h2", "section-title", "كتبي — ٨ كتب · ٢٢٩ حوار"));
+    view.appendChild(el("h2", "section-title", "كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار"));
     view.appendChild(el("p", "muted", "أول " + FREE_N + " حوارات في كل كتاب مجاناً — افتحها من غير حساب. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
@@ -660,31 +808,78 @@
     return "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
   }
 
+  // Session-based per-line recording: the user may pause mid-sentence, so
+  // recognition runs continuously (auto-restart on pause) and NOTHING is
+  // scored until the user presses "خلّصت التسجيل" — or the restarts run out.
+  // A pause must never trigger scoring on a partial sentence.
   function recordLine(d, i, row) {
     var line = d.lines[i];
     var out = row.querySelector(".rec-result");
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { out.innerHTML = "المتصفح ده مش بيدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الموبايل."; return; }
-    out.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... قول: <b class="ltr">' + esc(line.en) + "</b>";
     var rec = new SR();
     rec.lang = accent === "en-GB" ? "en-GB" : "en-US";
-    rec.interimResults = false;
+    rec.continuous = true;
+    rec.interimResults = true;
     rec.maxAlternatives = 5;
-    var finished = false;
-    rec.onresult = function (ev) {
-      finished = true;
-      var b = bestScore(ev.results[0], line.en);
-      var heard = b.heard;
-      var r = b.result;
+    var finals = [], restarts = 0, active = true, finished = false;
+    out.innerHTML = "";
+    var statusEl = document.createElement("div");
+    statusEl.className = "rec-live";
+    statusEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... قول: <b class="ltr">' + esc(line.en) + "</b>";
+    var doneBtn = document.createElement("button");
+    doneBtn.className = "btn btn-gold";
+    doneBtn.textContent = "⏹ خلّصت التسجيل — احسب درجتي";
+    out.appendChild(statusEl);
+    out.appendChild(doneBtn);
+    function heardSoFar() { return finals.join(" ").replace(/\s+/g, " ").trim(); }
+    function showLive(interim) {
+      var h = heardSoFar();
+      statusEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... ' +
+        (h || interim ? '<span class="ltr">“' + esc(h + (interim ? (h ? " " : "") + interim : "")) + '”</span>' : "قول: <b class='ltr'>" + esc(line.en) + "</b>");
+    }
+    function finishSession() {
+      if (finished) return;
+      finished = true; active = false;
+      try { rec.stop(); } catch (e) {}
+      var heard = heardSoFar();
+      if (!heard) { out.textContent = "ما وصلناش صوت — حاول تاني."; return; }
+      var r = scoreText(heard, line.en);
       out.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
         r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
       Store.recordActivity();
+    }
+    doneBtn.addEventListener("click", function () { finishSession(); });
+    function startRec() {
+      try { rec.start(); } catch (e) { finishSession(); }
+    }
+    rec.onresult = function (ev) {
+      if (finished) return;
+      for (var k = ev.resultIndex; k < ev.results.length; k++) {
+        var res = ev.results[k];
+        if (res.isFinal) {
+          var b = bestScore(res, line.en);
+          if (b.heard) finals.push(b.heard);
+          showLive("");
+        } else {
+          showLive((res[0] && res[0].transcript) || "");
+        }
+      }
     };
-    rec.onerror = function (ev) { finished = true; out.textContent = srErrorMessage(ev); };
+    rec.onerror = function (ev) {
+      var code = (ev && ev.error) || "";
+      if (code === "no-speech" || code === "aborted") return; // keep listening; onend restarts
+      if (finished) return;
+      finished = true; active = false;
+      try { rec.stop(); } catch (e) {}
+      out.textContent = srErrorMessage(ev);
+    };
     rec.onend = function () {
-      if (!finished) { finished = true; out.textContent = "ما وصلناش صوت — حاول تاني."; }
+      if (!active || finished) return;
+      if (restarts < 10) { restarts++; startRec(); }
+      else finishSession();
     };
-    try { rec.start(); } catch (e) { out.textContent = "التسجيل مشتغلش في المتصفح ده."; }
+    startRec();
   }
 
   // Full-dialogue record & repeat ("دورك الآن"): one continuous mic session.
@@ -815,7 +1010,7 @@
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
         '<div class="stat-card"><div class="num">' + s.vocabKnown + '</div><div>كلمات عارفها (' + s.vocabTotal + ' متعلّمة)</div></div>' +
         '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " · " + s.placement.score + "% · " + fmtDate(s.placement.at) : "") + '</div></div>' +
-        '<div class="stat-card"><div class="num">' + s.pteDone + '/75</div><div>أسئلة بنك الامتحانات محلولة</div></div>';
+        '<div class="stat-card"><div class="num">' + s.pteDone + '/' + (KALIMA.pte || []).length + '</div><div>أسئلة بنك الامتحانات محلولة</div></div>';
       view.appendChild(c);
       var perBook = el("div", "card");
       var h = "<h3>التقدّم حسب الكتاب</h3>";
@@ -842,7 +1037,7 @@
       '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>أول ' + FREE_N + ' حوارات في كل قسم (' + (FREE_N * CFG.BOOKS.length) + ' حوار)</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجاناً</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
-      "<ul><li>كل الـ ٢٢٩ حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (٧٥ سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
+      "<ul><li>كل الـ " + arDigits((KALIMA.content || []).length) + " حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
       '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p class="small muted">الدفع لسه متوصلش — مزوّد الدفع (مثل Stripe) لسه متحددش. دوس اشترك وهنسجّل اهتمامك ونبلّغك أول ما الدفع يتفعّل. مفيش أي خصم هيتم دلوقتي.</p></div>' +
       "</div>" +
@@ -894,13 +1089,25 @@
     });
   }
 
-  function vPlan() {
+  // Deep link #/plan/day-N (from the placement stage button / home level
+  // chip): jump straight to that stage's day, remember it as the current
+  // day, and highlight + scroll to its card. An invalid day is ignored.
+  function vPlan(dayArg) {
     view.appendChild(el("h2", "section-title", "خطتي — ٣٠ يوم"));
     view.appendChild(el("p", "muted", "كل يوم حوارين وتدريبين. أيام المراجعة ٧ و١٤ و٢١، واليوم ٣٠ اختبار نهائي وشهادة."));
-    Store.get("planDay", 1).then(function (day) {
+    var deepDay = null;
+    if (dayArg) {
+      var m = /^day-(\d+)$/.exec(dayArg);
+      if (m) { var n = parseInt(m[1], 10); if (n >= 1 && n <= 30) deepDay = n; }
+    }
+    var wantDay = deepDay != null
+      ? Store.set("planDay", deepDay).then(function () { return deepDay; }, function () { return deepDay; })
+      : Store.get("planDay", 1);
+    wantDay.then(function (day) {
       KALIMA.plan.forEach(function (d) {
         var card = el("div", "card");
         var isToday = d.day === day;
+        if (isToday && deepDay != null) card.className = "card plan-day-target";
         card.innerHTML = "<h3>اليوم " + d.day + (isToday ? " — 👈 النهاردة" : "") + ": " + esc(d.titleAr) + "</h3>" +
           '<p class="muted">' + esc(d.focusAr) + "</p>" +
           (d.dialogues || []).map(function (id) {
@@ -915,6 +1122,7 @@
         var sd = card.querySelector("[data-setday]");
         if (sd) sd.addEventListener("click", function () { Store.set("planDay", d.day).then(function () { toast("خطتك بقت من اليوم " + d.day); vPlan(); }); });
         view.appendChild(card);
+        if (isToday && deepDay != null) { try { card.scrollIntoView(); } catch (e) {} }
       });
     });
   }
@@ -937,7 +1145,7 @@
       case "progress": vProgress(); break;
       case "membership": vMembership(); break;
       case "auth": vAuth(); break;
-      case "plan": vPlan(); break;
+      case "plan": vPlan(arg); break;
       case "practice":
         if (window.Practice) { if (arg) Practice.renderMode(view, arg); else Practice.renderHub(view); }
         else view.innerHTML = '<div class="card center"><p>وضع التدريب لسه بيتحمّل...</p></div>';
@@ -980,6 +1188,7 @@
       fetch("data/media.json").then(function (r) { return r.json(); }),
       fetch("data/pte.json").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
+      fetch("data/phrasals-extra.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -996,6 +1205,9 @@
       KALIMA.media = all[1];
       KALIMA.pte = all[2];
       KALIMA.plan = all[3];
+      // Extra original phrasal verbs (round 3.1, Task I): merged into the
+      // vocab section only; a missing file degrades to an empty list.
+      KALIMA.phrasalsExtra = all[4] || [];
       KALIMA.byId = {};
       KALIMA.byBook = {};
       KALIMA.content.forEach(function (d) {
@@ -1009,8 +1221,8 @@
   window.App = {
     el: el, esc: esc, toast: toast, navigate: navigate,
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
-    showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, speak: speak,
-    scoreText: scoreText, bestScore: bestScore, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, playUrl: playUrl, speak: speak,
+    scoreText: scoreText, bestScore: bestScore, arDigits: arDigits, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,

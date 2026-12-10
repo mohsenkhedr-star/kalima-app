@@ -7,6 +7,10 @@
 
   var App = window.App, Store = window.Store, Auth = window.Auth;
   function K() { return window.KALIMA || {}; }
+  // Stop any playing audio before replacing audio-bearing content in-page.
+  // (The hash router in app.js already stops on navigation; these cover
+  // in-page re-renders, which never did — audio leaked into the next item.)
+  function stopAudio() { if (App && App.stopAudio) App.stopAudio(); }
   function esc(s) { return App.esc(s); }
   function mkEl(tag, cls, html) { return App.el(tag, cls, html); }
   function subscribed() { return !!(App && App.isSubscribed && App.isSubscribed()); }
@@ -35,43 +39,96 @@
   function srNote() {
     return '<p class="card" style="background:#fff8e1">🎙️ المتصفح ده مش بيدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الموبايل. لحد ما تدعمه، اسمع وكرر بصوت عالٍ من غير درجة.</p>';
   }
-  // Record once and score against target text. Calls done({heard, result} | null on error).
+  // Session-based recording: the user may pause mid-sentence, so recognition
+  // runs continuously (auto-restart on pause) and NOTHING is scored until
+  // the user presses the "خلّصت التسجيل" button — or the restarts run out.
+  // A pause must never trigger scoring on a partial sentence.
+  // Calls done({heard, result} | null on error / nothing heard) exactly once.
+  // target may be null (free speech: no scoring, result is null).
   function recordOnce(target, outEl, done) {
     if (!SR) { if (outEl) outEl.innerHTML = srNote(); if (done) done(null); return; }
     var rec = new SR();
     rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
-    rec.interimResults = false;
+    rec.continuous = true;
+    rec.interimResults = true;
     rec.maxAlternatives = 5;
-    var finished = false;
-    if (outEl) outEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
-    rec.onresult = function (ev) {
-      finished = true;
-      var b = App.bestScore(ev.results[0], target);
-      var heard = b.heard;
-      var r = b.result;
+    var finals = [], restarts = 0, active = true, finished = false;
+    var statusEl = null, doneBtn = null;
+    if (outEl) {
+      outEl.innerHTML = "";
+      statusEl = document.createElement("div");
+      statusEl.className = "rec-live";
+      statusEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
+      doneBtn = document.createElement("button");
+      doneBtn.className = "btn btn-gold";
+      doneBtn.textContent = target ? "⏹ خلّصت التسجيل — احسب درجتي" : "⏹ خلّصت التسجيل";
+      outEl.appendChild(statusEl);
+      outEl.appendChild(doneBtn);
+    }
+    function heardSoFar() { return finals.join(" ").replace(/\s+/g, " ").trim(); }
+    function showLive(interim) {
+      if (!statusEl) return;
+      var h = heardSoFar();
+      statusEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... ' +
+        (h || interim ? '<span class="ltr">“' + esc(h + (interim ? (h ? " " : "") + interim : "")) + '”</span>' : "اتكلم");
+    }
+    function finishSession() {
+      if (finished) return;
+      finished = true; active = false;
+      try { rec.stop(); } catch (e) {}
+      var heard = heardSoFar();
+      if (!heard) {
+        if (outEl) outEl.textContent = "ما وصلناش صوت — حاول تاني.";
+        if (done) done(null);
+        return;
+      }
+      var r = target ? App.scoreText(heard, target) : null;
       if (outEl) {
-        outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
-          r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+        if (r) {
+          outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
+            r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+        } else {
+          outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span>";
+        }
       }
       if (done) done({ heard: heard, result: r });
       try { Store.recordActivity(); } catch (e) {}
-    };
-    rec.onerror = function (ev) {
-      finished = true;
+    }
+    function finishError(ev) {
+      if (finished) return;
+      finished = true; active = false;
+      try { rec.stop(); } catch (e) {}
       if (outEl) outEl.textContent = App.srErrorMessage ? App.srErrorMessage(ev) : "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
       if (done) done(null);
-    };
-    rec.onend = function () {
-      if (!finished) {
-        finished = true;
-        if (outEl) outEl.textContent = "ما وصلناش صوت — حاول تاني.";
-        if (done) done(null);
+    }
+    if (doneBtn) doneBtn.addEventListener("click", function () { finishSession(); });
+    function startRec() {
+      try { rec.start(); } catch (e) { finishSession(); }
+    }
+    rec.onresult = function (ev) {
+      if (finished) return;
+      for (var k = ev.resultIndex; k < ev.results.length; k++) {
+        var res = ev.results[k];
+        if (res.isFinal) {
+          var b = target ? App.bestScore(res, target) : { heard: (res[0] && res[0].transcript) || "" };
+          if (b.heard) finals.push(b.heard);
+          showLive("");
+        } else {
+          showLive((res[0] && res[0].transcript) || "");
+        }
       }
     };
-    try { rec.start(); } catch (e) {
-      if (outEl) outEl.textContent = "التسجيل مشتغلش في المتصفح ده.";
-      if (done) done(null);
-    }
+    rec.onerror = function (ev) {
+      var code = (ev && ev.error) || "";
+      if (code === "no-speech" || code === "aborted") return; // keep listening; onend restarts
+      finishError(ev);
+    };
+    rec.onend = function () {
+      if (!active || finished) return;
+      if (restarts < 10) { restarts++; startRec(); }
+      else finishSession();
+    };
+    startRec();
   }
 
   // Shared header for a mode run: title + dialogue info + "حوار تاني" + back link.
@@ -181,6 +238,7 @@
 
   /* ---------- hub ---------- */
   function renderHub(el) {
+    stopAudio();
     el.appendChild(mkEl("h2", "section-title", "تدرّب 🏋️"));
     el.appendChild(mkEl("p", "muted", "١٤ وضع تدريب على الحوارات. اختار الوضع اللي يناسبك — والتدريبات بتستخدم الحوارات المجانية ليك (أول ٣ في كل كتاب) لو لسه مش مشترك."));
     // No sign-in needed anywhere here: progress saves in this browser.
@@ -210,6 +268,7 @@
 
   /* ---------- mode runners ---------- */
   function renderMode(el, modeId) {
+    stopAudio();
     var mode = modeById(modeId);
     if (!mode) { renderHub(el); return; }
     if (mode.id === "vocab-review") { App.navigate("vocab"); return; }
@@ -220,6 +279,7 @@
   }
 
   function rerun(el, mode, fn) {
+    stopAudio();
     el.innerHTML = "";
     fn(el, mode);
   }
@@ -597,6 +657,7 @@
     if (!d) { App.showUpgrade(); return; }
     var li = 0;
     function renderLine() {
+      stopAudio();
       el.innerHTML = "";
       modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["read-aloud"]); });
       if (!srSupported()) el.appendChild(mkEl("div", "", srNote()));
@@ -631,6 +692,7 @@
     if (!d) { App.showUpgrade(); return; }
     var li = Math.floor(Math.random() * d.lines.length);
     function render() {
+      stopAudio();
       el.innerHTML = "";
       modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["repeat-sentence"]); });
       if (!srSupported()) el.appendChild(mkEl("div", "", srNote()));
@@ -668,13 +730,39 @@
   /* ================= PLACEMENT (20 questions, CEFR) ================= */
   var PLACEMENT_SKILLS = ["Listening", "Reading", "Vocab", "Grammar", "Speaking", "Writing"];
   var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Vocab: "مفردات", Grammar: "قواعد", Speaking: "تحدث", Writing: "كتابة" };
+  // Level descriptions in formal Arabic (فصحى) + English — used on the
+  // placement result screen. The rest of the site stays in Egyptian dialect.
   var LEVEL_DESC = {
-    A1: "بتقدر تفهم وتقول جمل بسيطة جداً في مواقف مألوفة.",
-    A2: "بتقدر تتعامل مع مواقف يومية بسيطة وتفهم جمل واضحة.",
-    B1: "بتقدر تتكلم عن مواضيع مألوفة وتفهم النقاط الأساسية.",
-    B2: "بتقدر تتكلم بطلاقة نسبية وتفهم نصوص أصعب.",
-    C1: "بتقدر تستخدم الإنجليزية بمرونة ودقة في مواقف معقدة."
+    A1: "يمكنك فهم الجمل البسيطة جداً والتحدث بها في مواقف مألوفة.",
+    A2: "يمكنك التعامل مع المواقف اليومية البسيطة وفهم الجمل الواضحة.",
+    B1: "يمكنك التحدث عن المواضيع المألوفة وفهم النقاط الأساسية.",
+    B2: "يمكنك التحدث بطلاقة نسبية وفهم النصوص الأكثر صعوبة.",
+    C1: "يمكنك استخدام اللغة الإنجليزية بمرونة ودقة في المواقف المعقدة."
   };
+  var LEVEL_DESC_EN = {
+    A1: "You can understand and use very simple sentences in familiar situations.",
+    A2: "You can handle simple everyday situations and understand clear sentences.",
+    B1: "You can talk about familiar topics and understand the main points.",
+    B2: "You can speak with relative fluency and understand more difficult texts.",
+    C1: "You can use English flexibly and accurately in complex situations."
+  };
+  // Bilingual per-question explanation (placement only): formal Arabic first,
+  // English underneath. ok: correct verdict; wrong: verdict + correct answer.
+  // detailAr/detailEn carry the question-specific explanation.
+  function explainHtml(ok, correctText, detailAr, detailEn) {
+    var verdictAr = ok ? "إجابة صحيحة. أحسنت."
+      : "إجابة غير صحيحة." + (correctText ? " الإجابة الصحيحة هي: «" + esc(correctText) + "»" : "");
+    var verdictEn = ok ? "Correct answer. Well done."
+      : "Incorrect." + (correctText ? " The correct answer is: “" + esc(correctText) + "”" : "");
+    return "<div class='explain-block'><p class='explain-verdict " + (ok ? "ok" : "no") + "'>" + verdictAr + "</p>" +
+      "<p class='explain-en'>" + verdictEn + "</p>" +
+      (detailAr ? "<p>" + detailAr + "</p>" : "") +
+      (detailEn ? "<p class='explain-en ltr'>" + detailEn + "</p>" : "") + "</div>";
+  }
+  function skipExplainHtml() {
+    return "<div class='explain-block'><p>تم تخطي هذا السؤال، ولن يُحتسب في النتيجة.</p>" +
+      "<p class='explain-en'>This question was skipped and will not count toward your result.</p></div>";
+  }
   // A quiz object is usable only with >=2 non-empty string options and an
   // integer `correct` index inside the options — same rule as the loadData
   // sanitizer in app.js, checked again here so a bad question can never
@@ -689,6 +777,12 @@
     return Number.isInteger(q.correct) && q.correct >= 0 && q.correct < opts.length;
   }
   // Levels by percentage (scale-free, so the test can grow or shrink).
+  // 30-day plan start day per CEFR level — the "stage" a user starts from
+  // after the placement test. Single source of truth: used by the results
+  // screen and by the home level chip. Books are never the starting point.
+  function stageDayFor(level) {
+    return { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }[level] || 1;
+  }
   function levelFor(pct) {
     if (pct < 30) return "A1";
     if (pct < 50) return "A2";
@@ -696,7 +790,7 @@
     if (pct < 85) return "B2";
     return "C1";
   }
-  // Writing prompts (2 of 4 are picked at random each run).
+  // Writing prompts (2 of 12 are picked at random each run).
   var WRITING_PROMPTS = [
     { ar: "اكتب رسالة قصيرة لزميلك في الشغل تأكّد فيها اجتماع بكرة الساعة ١٠ وتطلب منه يجيب التقرير.",
       en: "Write a short message to a colleague confirming the meeting tomorrow at 10 and asking them to bring the report.",
@@ -709,7 +803,31 @@
       keywords: ["teacher", "tomorrow", "class", "homework"], minWords: 12 },
     { ar: "اكتب جملتين أو تلاتة عن اللي عملته في عطلة نهاية الأسبوع اللي فاتت.",
       en: "Write 2–3 sentences describing what you did last weekend.",
-      keywords: ["weekend", "went", "saturday", "sunday"], minWords: 12 }
+      keywords: ["weekend", "went", "saturday", "sunday"], minWords: 12 },
+    { ar: "اكتب رسالة قصيرة لعيادة الدكتور تطلب فيها موعدًا يوم الثلاثاء الساعة ٤، وتشرح إن عندك ألم في ضهرك.",
+      en: "Write a short message to a doctor's clinic asking for an appointment on Tuesday at 4, explaining you have back pain.",
+      keywords: ["doctor", "appointment", "tuesday", "pain"], minWords: 12 },
+    { ar: "اكتب جملتين أو تلاتة عن خطتك لعطلة الصيف: فين هتروح ومع مين وهتعمل إيه.",
+      en: "Write 2–3 sentences about your summer holiday plan: where you will go, who with, and what you will do.",
+      keywords: ["holiday", "summer", "go", "plan"], minWords: 12 },
+    { ar: "اكتب رسالة قصيرة لمحل تشتكي فيها إن التليفون اللي اشتريته مش شغال وتطلب تبديله أو استرجاع فلوسك.",
+      en: "Write a short message to a shop complaining that the phone you bought does not work and asking for a replacement or a refund.",
+      keywords: ["phone", "work", "refund", "shop"], minWords: 12 },
+    { ar: "اكتب رسالة شكر قصيرة لصديقك اللي ساعدك تنقل لبيتك الجديد.",
+      en: "Write a short thank-you message to a friend who helped you move to your new house.",
+      keywords: ["thank", "helped", "move", "friend"], minWords: 12 },
+    { ar: "اكتب جملتين أو تلاتة تقدّم بيهم نفسك لوظيفة، وتقول خبرتك وليه عايز الشغل ده.",
+      en: "Write 2–3 sentences introducing yourself for a job, saying what your experience is and why you want the job.",
+      keywords: ["job", "experience", "apply", "work"], minWords: 12 },
+    { ar: "اكتب جملتين أو تلاتة توصف بيهم مدينتك: إيه أحسن حاجة فيها وليه بتحب تعيش فيها.",
+      en: "Write 2–3 sentences describing your city: what is the best thing about it and why you like living there.",
+      keywords: ["city", "live", "like", "best"], minWords: 12 },
+    { ar: "اكتب رسالة قصيرة لصديقك تقول له إنك اشتريت له هدية لعيد ميلاده وإمتى هتقابله تديهاله.",
+      en: "Write a short message to a friend saying you bought them a birthday gift and when you will meet them to give it.",
+      keywords: ["gift", "birthday", "bought", "meet"], minWords: 12 },
+    { ar: "اكتب رسالة قصيرة لصاحب الشقة تبلّغه إن الحنفية في المطبخ بتسرّب وتطلب منه يصلّحها.",
+      en: "Write a short message to your landlord reporting that the kitchen tap is leaking and asking them to fix it.",
+      keywords: ["landlord", "kitchen", "leaking", "fix"], minWords: 12 }
   ];
   // Score a writing attempt: 60% keyword coverage + 40% length.
   // Returns {score, n, found, total} — labelled "تقييم أولي" in the UI.
@@ -724,30 +842,50 @@
   function levelAr(l) {
     return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم" }[l] || l;
   }
+  function levelEn(l) {
+    return { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced" }[l] || l;
+  }
   function renderPlacement(el) {
+    stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "اختبر مستواك 🎯"));
     el.appendChild(mkEl("p", "muted", "٢٠ سؤال — استماع، قراءة، مفردات، قواعد، تحدث، كتابة. حوالي ٧ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
-    var all = pool();
     var start = mkEl("div", "card center");
-    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على الحوارات المتاحة ليك.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
+    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
     el.appendChild(start);
 
     function buildQuestions() {
+      // Task L: the test is a diagnostic built from single lines, single
+      // quiz items and single verbs — NOT full-dialogue access — so it
+      // draws from ALL 229 dialogues, not just the free pool. A guest still
+      // cannot open a locked dialogue page (gating is untouched).
+      // No duplicate inside one run: a dialogue, line, verb or quiz used by
+      // one skill never reappears in another skill in the same run.
       var qs = [];
-      var shuffled = shuffle(all);
+      var allDlg = K().content || [];
+      var shuffled = shuffle(allDlg);
+      var usedDlg = {}, usedVerbs = {}, usedLines = {};
+      function markDlg(d) { usedDlg[d.id] = true; }
+      function freeDlg(d) { return !usedDlg[d.id]; }
+      function lineKey(en) { return norm(en); }
+      function longLinesOf(d) {
+        return d.lines.map(function (l, i) { return { l: l, i: i }; })
+          .filter(function (o) { return o.l.en && o.l.en.trim().length >= 10 && !usedLines[lineKey(o.l.en)]; });
+      }
       // 4 listening: play a line, "What did the speaker say?" + 3 distractor lines.
       // Only lines with real content (>= 10 chars) are used.
       var listenPool = shuffled.filter(function (d) {
-        return d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
+        return freeDlg(d) && d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
       }).slice(0, 4);
       listenPool.forEach(function (d) {
-        var longLines = d.lines.map(function (l, i) { return { l: l, i: i }; })
-          .filter(function (o) { return o.l.en && o.l.en.trim().length >= 10; });
+        var longLines = longLinesOf(d);
+        if (!longLines.length) return;
         var pick = longLines[Math.floor(Math.random() * longLines.length)];
         var line = pick.l, li = pick.i;
-        var distract = pickN(all.filter(function (x) { return x.id !== d.id; })
-          .map(function (x) { return pickOne(x.lines).en; }), 3);
+        markDlg(d); usedLines[lineKey(line.en)] = true;
+        var distract = pickN(allDlg.filter(function (x) { return x.id !== d.id && freeDlg(x); })
+          .map(function (x) { return pickOne(x.lines); }).filter(function (l) { return l && l.en && !usedLines[lineKey(l.en)] && norm(l.en) !== lineKey(line.en); })
+          .map(function (l) { return l.en; }), 3);
         var opts = shuffle([line.en].concat(distract));
         qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li,
           prompt: "اسمع الجملة، وبعدين اختار اللي اتقال بالظبط:", opts: opts, correct: opts.indexOf(line.en), audio: true });
@@ -755,51 +893,58 @@
       // 4 reading: q3 MCQs — only valid quiz objects (defence in depth: the
       // loadData sanitizer already dropped malformed ones, but never trust
       // the data blindly here either).
-      pickN(all.filter(function (d) { return validQuiz(d.q3); }), 4).forEach(function (d) {
+      pickN(allDlg.filter(function (d) { return validQuiz(d.q3) && freeDlg(d); }), 4).forEach(function (d) {
+        markDlg(d);
         qs.push({ skill: "Reading", skillAr: "قراءة", d: d, prompt: d.q3.promptAr || d.q3.q,
           promptEn: d.q3.q, opts: d.q3.opts.slice(), correct: d.q3.correct });
       });
       // 4 vocabulary: correct phrasal-verb meaning (Arabic options).
       var pvAll = [];
-      all.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push(p); }); });
-      pickN(pvAll, 4).forEach(function (p) {
-        var distract = pickN(pvAll.filter(function (x) { return x.meaningAr !== p.meaningAr; })
-          .map(function (x) { return x.meaningAr; }), 3);
+      allDlg.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push({ p: p, d: d }); }); });
+      pickN(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 4).forEach(function (e) {
+        var p = e.p;
+        usedVerbs[lineKey(p.verb)] = true; markDlg(e.d);
+        var distract = pickN(pvAll.filter(function (x) { return x.p.meaningAr !== p.meaningAr; })
+          .map(function (x) { return x.p.meaningAr; }), 3);
         var opts = shuffle([p.meaningAr].concat(distract));
         qs.push({ skill: "Vocab", skillAr: "مفردات", prompt: "معنى الفعل المركب «" + p.verb + "» إيه؟" + (p.example ? " — مثال: “" + p.example + "”" : ""),
-          opts: opts, correct: opts.indexOf(p.meaningAr) });
+          opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
-      pickN(all.filter(function (d) { return d.lines.length; }), 4).forEach(function (d) {
-        var li = Math.floor(Math.random() * d.lines.length);
-        var line = d.lines[li];
+      pickN(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; }), 4).forEach(function (d) {
+        var avail = longLinesOf(d);
+        if (!avail.length) return;
+        var line = avail[Math.floor(Math.random() * avail.length)].l;
         var ws = line.en.split(/\s+/);
         var cands = ws.map(function (w, i) { return { w: w, i: i }; })
           .filter(function (o) { return o.i > 0 && o.w.replace(/[^A-Za-z']/g, "").length >= 4; });
         if (!cands.length) return;
+        markDlg(d); usedLines[lineKey(line.en)] = true;
         var pick = cands[Math.floor(Math.random() * cands.length)];
         var target = pick.w.replace(/[^A-Za-z']/g, "");
         var shown = ws.slice(); shown[pick.i] = "________";
         var others = [];
-        all.forEach(function (x) { x.lines.forEach(function (l) { l.en.split(/\s+/).forEach(function (w) {
+        allDlg.forEach(function (x) { x.lines.forEach(function (l) { l.en.split(/\s+/).forEach(function (w) {
           var c = w.replace(/[^A-Za-z']/g, "");
           if (c.length >= 4 && norm(c) !== norm(target) && others.indexOf(c) === -1) others.push(c);
         }); }); });
         var opts = shuffle([target].concat(pickN(others, 3)));
+        var completed = ws.slice(); completed[pick.i] = target;
         qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: shown.join(" "),
-          opts: opts, correct: opts.indexOf(target) });
+          opts: opts, correct: opts.indexOf(target), target: target, completed: completed.join(" ") });
       });
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
-      pickN(all.filter(function (d) {
-        return d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
+      pickN(allDlg.filter(function (d) {
+        return freeDlg(d) && d.lines.length && longLinesOf(d).length;
       }), 2).forEach(function (d) {
-        var longLines = d.lines.map(function (l, i) { return { l: l, i: i }; })
-          .filter(function (o) { return o.l.en && o.l.en.trim().length >= 10; });
+        var longLines = longLinesOf(d);
+        if (!longLines.length) return;
         var pick = longLines[Math.floor(Math.random() * longLines.length)];
+        markDlg(d); usedLines[lineKey(pick.l.en)] = true;
         qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: pick.i,
           prompt: "قول الجملة دي بصوتك:", promptEn: pick.l.en, speak: true });
       });
-      // 2 writing: free-text prompts (2 of 4, random), scored on keywords + length.
+      // 2 writing: free-text prompts (2 of 12, random), scored on keywords + length.
       pickN(WRITING_PROMPTS, 2).forEach(function (p) {
         qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en,
           keywords: p.keywords, minWords: p.minWords, write: true });
@@ -816,6 +961,7 @@
       el.appendChild(mkEl("h2", "section-title", "اختبر مستواك 🎯"));
       el.appendChild(stage);
       function show() {
+        stopAudio();
         stage.innerHTML = "";
         if (idx >= qs.length) { finish(); return; }
         var q = qs[idx];
@@ -824,7 +970,7 @@
         stage.appendChild(prog);
         stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skillAr));
         var box = mkEl("div", "card");
-        box.innerHTML = "<p><b>" + esc(q.prompt) + "</b></p>" +
+        box.innerHTML = "<p class='quiz-q'><b>" + esc(q.prompt) + "</b></p>" +
           (q.promptEn ? "<p class='ltr'>" + esc(q.promptEn) + "</p>" : "");
         if (q.audio) {
           // Listen button with a VISIBLE playing state (same treatment as the
@@ -880,12 +1026,21 @@
           recBtn.addEventListener("click", function () {
             if (doneSpeak) return;
             recordOnce(q.promptEn, out, function (res) {
-              if (!res) return; // error text already shown; retry or skip
+              if (!res) {
+                // No score (error / nothing heard): the message is already in
+                // `out`; remind him the skip button still moves him forward.
+                fb.innerHTML = "<div class='explain-block'><p>لم يتم تسجيل إجابة. يمكنك المحاولة مرة أخرى، أو الضغط على «تخطَّ السؤال ده» للمتابعة.</p>" +
+                  "<p class='explain-en'>No answer was recorded. You can try again, or press “Skip this question” to continue.</p></div>";
+                return;
+              }
               doneSpeak = true;
               var sc = res.result.score;
-              answers.push({ skill: q.skill, ok: sc >= 70, score: sc });
-              fb.innerHTML = "درجتك: <b>" + sc + "%</b>" + (sc >= 70 ? " ✓ ممتاز!" : " — حاول تقولها أوضح المرة الجاية");
-              fb.className = "quiz-feedback " + (sc >= 70 ? "ok" : "no");
+              var okSpeak = sc >= 70;
+              answers.push({ skill: q.skill, ok: okSpeak, score: sc });
+              fb.innerHTML = explainHtml(okSpeak, null,
+                "درجتك في النطق: <b>" + sc + "%</b>." + (okSpeak ? "" : " حاول مرة أخرى بنطق أوضح."),
+                "Your pronunciation score: <b>" + sc + "%</b>." + (okSpeak ? "" : " Try again with clearer pronunciation."));
+              fb.className = "quiz-feedback " + (okSpeak ? "ok" : "no");
               recBtn.disabled = true; skipBtn.disabled = true;
               goNext();
             });
@@ -894,7 +1049,7 @@
             if (doneSpeak) return;
             doneSpeak = true;
             answers.push({ skill: q.skill, ok: false, score: null, skipped: true });
-            fb.textContent = "تخطّيت السؤال ده — مش محسوب في النتيجة.";
+            fb.innerHTML = skipExplainHtml();
             recBtn.disabled = true; skipBtn.disabled = true;
             goNext();
           });
@@ -922,10 +1077,12 @@
             if (!text.trim()) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
             doneWrite = true;
             var r = scoreWriting(text, q);
-            answers.push({ skill: q.skill, ok: r.score >= 60, score: r.score });
-            fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> — كتبت " + r.n + " كلمة، ولقينا " + r.found.length + " من " + r.total + " كلمات مفتاحية (" + esc(r.found.join(", ") || "—") + ")." +
-              (r.score >= 60 ? " ✓ كويس!" : " — حاول تضيف تفاصيل أكتر والكلمات المطلوبة.");
-            fb.className = "quiz-feedback " + (r.score >= 60 ? "ok" : "no");
+            var okWrite = r.score >= 60;
+            answers.push({ skill: q.skill, ok: okWrite, score: r.score });
+            fb.innerHTML = explainHtml(okWrite, null,
+              "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية (" + esc(r.found.join(", ") || "—") + ")." + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل والكلمات المطلوبة."),
+              "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words and used " + r.found.length + " of " + r.total + " keywords (" + esc(r.found.join(", ") || "—") + ")." + (okWrite ? "" : " Try adding more detail and the required keywords."));
+            fb.className = "quiz-feedback " + (okWrite ? "ok" : "no");
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
             goNext();
           });
@@ -933,7 +1090,7 @@
             if (doneWrite) return;
             doneWrite = true;
             answers.push({ skill: q.skill, ok: false, score: null, skipped: true });
-            fb.textContent = "تخطّيت السؤال ده — مش محسوب في النتيجة.";
+            fb.innerHTML = skipExplainHtml();
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
             goNext();
           });
@@ -959,7 +1116,26 @@
               if (xj === q.correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
-            fb.textContent = ok ? "✓ صح!" : "✗ الإجابة الصح مظللة بالأخضر";
+            var correctText, detailAr, detailEn;
+            if (q.skill === "Listening") {
+              var heardLine = q.d.lines[q.li];
+              correctText = heardLine.en;
+              detailAr = "الترجمة: «" + heardLine.ar + "»";
+              detailEn = "";
+            } else if (q.skill === "Reading") {
+              correctText = q.opts[q.correct];
+              detailAr = "السؤال: " + (q.promptEn || "");
+              detailEn = "Question: " + (q.promptEn || "");
+            } else if (q.skill === "Vocab") {
+              correctText = q.opts[q.correct];
+              detailAr = q.example ? "مثال على الاستخدام: «" + q.example + "»" : "";
+              detailEn = q.example ? "Example: “" + q.example + "”" : "";
+            } else { // Grammar
+              correctText = q.completed;
+              detailAr = "الكلمة الناقصة هي: «" + q.target + "»";
+              detailEn = "The missing word is: “" + q.target + "”";
+            }
+            fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn);
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             goNext();
           });
@@ -976,21 +1152,94 @@
         var total = scored.length;
         var pct = total ? Math.round((correct / total) * 100) : 0;
         var level = levelFor(pct);
-        var recBook = { A1: "vol1", A2: "vol2-1", B1: "vol2-3", B2: "vol2-5", C1: "vol3" }[level];
-        var recDay = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }[level];
-        var book = (K().books || []).filter(function (b) { return b.id === recBook; })[0];
+        var recDay = stageDayFor(level);
         Store.savePlacement(level, pct);
-        var C = 2 * Math.PI * 54;
-        var ringOff = Math.round(C * (1 - pct / 100) * 10) / 10;
         var skippedN = answers.length - total;
-        var html = "<div class='score-ring-wrap'>" +
-          "<svg class='score-ring-svg' viewBox='0 0 120 120'>" +
-          "<circle class='ring-bg' cx='60' cy='60' r='54'/>" +
-          "<circle class='ring-fg' cx='60' cy='60' r='54' style='stroke-dasharray:" + C.toFixed(1) + ";stroke-dashoffset:" + C.toFixed(1) + "' data-target='" + ringOff + "'/>" +
-          "</svg><div class='score-ring-num'>" + pct + "%</div></div>" +
+        // ---- 3D donut pie: one slice per skill, sized by that skill's share
+        // of TOTAL EARNED points (sum of numeric scores). A skill with 0
+        // earned gets no slice but stays in the legend. The 3D effect is a
+        // darker copy of the same slices shifted down beneath the main pie.
+        var PIE_COLORS = { Listening: "#0e7490", Reading: "#c9a227", Vocab: "#2e7d32", Grammar: "#6d28d9", Speaking: "#dc2626", Writing: "#ea580c" };
+        var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Vocab: "Vocabulary", Grammar: "Grammar", Speaking: "Speaking", Writing: "Writing" };
+        function darken(hex, f) {
+          var n = parseInt(hex.slice(1), 16);
+          var r = Math.round(((n >> 16) & 255) * (1 - f));
+          var g = Math.round(((n >> 8) & 255) * (1 - f));
+          var b = Math.round((n & 255) * (1 - f));
+          return "rgb(" + r + "," + g + "," + b + ")";
+        }
+        function polar(cx, cy, r, deg) {
+          var a = (deg - 90) * Math.PI / 180;
+          return [Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10];
+        }
+        function donutSlice(cx, cy, rO, rI, a0, a1) {
+          if (a1 - a0 >= 359.99) {
+            return "M " + (cx - rO) + " " + cy + " A " + rO + " " + rO + " 0 1 0 " + (cx + rO) + " " + cy +
+              " A " + rO + " " + rO + " 0 1 0 " + (cx - rO) + " " + cy + " Z " +
+              "M " + (cx - rI) + " " + cy + " A " + rI + " " + rI + " 0 1 0 " + (cx + rI) + " " + cy +
+              " A " + rI + " " + rI + " 0 1 0 " + (cx - rI) + " " + cy + " Z";
+          }
+          var p1 = polar(cx, cy, rO, a0), p2 = polar(cx, cy, rO, a1), p3 = polar(cx, cy, rI, a1), p4 = polar(cx, cy, rI, a0);
+          var large = (a1 - a0) > 180 ? 1 : 0;
+          return "M " + p1.join(" ") + " A " + rO + " " + rO + " 0 " + large + " 1 " + p2.join(" ") +
+            " L " + p3.join(" ") + " A " + rI + " " + rI + " 0 " + large + " 0 " + p4.join(" ") + " Z";
+        }
+        var earned = {};
+        PLACEMENT_SKILLS.forEach(function (s) {
+          earned[s] = answers.filter(function (a) { return a.skill === s && a.score != null; })
+            .reduce(function (x, a) { return x + a.score; }, 0);
+        });
+        var totalEarned = PLACEMENT_SKILLS.reduce(function (x, s) { return x + earned[s]; }, 0);
+        var pieSvg = (function () {
+          var cx = 60, cy = 58, rO = 50, rI = 28, lift = 9;
+          var slices = [], angle = 0;
+          if (totalEarned > 0) {
+            PLACEMENT_SKILLS.forEach(function (s) {
+              if (!earned[s]) return;
+              var span = earned[s] / totalEarned * 360;
+              slices.push({ s: s, a0: angle, a1: angle + span });
+              angle += span;
+            });
+          }
+          var main = "", dark = "";
+          if (!slices.length) {
+            var grey = donutSlice(cx, cy, rO, rI, 0, 360);
+            main = "<path class='pie-slice pie-empty' d='" + grey + "' fill='#d8d3c4' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
+            dark = "<path d='" + grey + "' fill='#b9b3a1' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
+          } else {
+            slices.forEach(function (sl) {
+              var d = donutSlice(cx, cy, rO, rI, sl.a0, sl.a1);
+              main += "<path class='pie-slice' data-skill='" + sl.s + "' d='" + d + "' fill='" + PIE_COLORS[sl.s] + "' stroke='#fff' stroke-width='1'/>";
+              dark += "<path d='" + d + "' fill='" + darken(PIE_COLORS[sl.s], 0.35) + "' stroke='#fff' stroke-width='1'/>";
+            });
+          }
+          return "<div class='pie-wrap'><svg class='results-pie' viewBox='0 0 120 128'>" +
+            "<g transform='translate(0," + lift + ")'>" + dark + "</g>" + main +
+            "<ellipse cx='60' cy='24' rx='32' ry='9' fill='#fff' opacity='0.18'/>" +
+            "<text x='60' y='63' class='pie-num'>" + pct + "%</text>" +
+            "<text x='60' y='79' class='pie-num-sub'>النتيجة</text>" +
+            "</svg></div>";
+        })();
+        var legend = "<div class='pie-legend'>" + PLACEMENT_SKILLS.map(function (s) {
+          var rs = answers.filter(function (a) { return a.skill === s && a.score != null; });
+          var label;
+          if (!rs.length) label = "متخطَّى";
+          else {
+            var av = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+            var okN = rs.filter(function (r) { return r.ok; }).length;
+            label = av + "% (" + okN + "/" + rs.length + ")";
+          }
+          return "<div class='pie-legend-row'><span class='pie-swatch' style='background:" + PIE_COLORS[s] + "'></span>" +
+            "<span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</span><span class='pie-score'>" + label + "</span></div>";
+        }).join("") + "</div>";
+        var html = pieSvg +
           "<p style='font-size:1.6rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
+          "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
           "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
-          "<p>جبت <b>" + correct + " من " + total + "</b> صح (" + pct + "%)" + (skippedN ? " · " + skippedN + " سؤال متخطَّى" : "") + "</p>" +
+          "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
+          "<p>أجبت إجابة صحيحة عن <b>" + correct + " من أصل " + total + "</b> سؤال (" + pct + "%)" + (skippedN ? " · تم تخطي " + skippedN + " سؤال" : "") + "</p>" +
+          "<p class='muted ltr'>You answered <b>" + correct + " out of " + total + "</b> questions correctly (" + pct + "%)." + (skippedN ? " " + skippedN + " question" + (skippedN > 1 ? "s" : "") + " skipped." : "") + "</p>" +
+          legend +
           PLACEMENT_SKILLS.map(function (s) {
             var rs = answers.filter(function (a) { return a.skill === s && a.score != null; });
             if (!rs.length) return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div></div>";
@@ -999,16 +1248,18 @@
             return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
               "<div class='progress-bar'><div data-w='" + a + "' style='width:0%'></div></div></div>";
           }).join("") +
-          (book ? "<p>📚 نرشّح لك تبدأ من: <b>" + esc(book.titleAr) + "</b> — <a href='#/book/" + book.id + "'>افتح الكتاب</a></p>" : "") +
-          "<p>🗓️ في خطة الـ ٣٠ يوم، ابدأ من <a href='#/plan'>اليوم " + recDay + "</a>.</p>";
+          "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
+          "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
+          "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك ←</a></p>" +
+          "<p class='muted ltr'>Start your stage</p>" +
+          "<p>🗓️ في خطة الثلاثين يوماً، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
+          "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>";
         var c = finishCard(stage, "نتيجتك 🎉", html);
         var again = mkEl("button", "btn btn-ghost", "عيد الاختبار ↺");
         again.addEventListener("click", function () { renderPlacement(el); });
         c.appendChild(again);
-        // Animate the ring + skill bars now that they are in the DOM.
+        // Animate the skill bars now that they are in the DOM.
         setTimeout(function () {
-          var ring = c.querySelector(".ring-fg");
-          if (ring) ring.style.strokeDashoffset = ring.getAttribute("data-target");
           c.querySelectorAll(".skill-bar-row .progress-bar > div[data-w]").forEach(function (bar) {
             bar.style.width = bar.getAttribute("data-w") + "%";
           });
@@ -1020,70 +1271,157 @@
   }
 
   /* ================= VOCAB ================= */
+  // Task I: the vocab list uses ALL dialogues, regardless of subscription —
+  // the material is meant to be rich and visible. Dialogue access itself
+  // stays gated (pool() / first 3 free per section); only this list is open.
   function renderVocab(el) {
+    stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "كلماتي 🃏"));
-    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من الحوارات المتاحة ليك — ٢٠ في الصفحة. دوس «أعرفها» أو «لسه» عشان نحفظ تقدّمك."));
+    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من كل الحوارات — ٢٠ في الصفحة. دوس «أعرفها» أو «لسه» عشان نحفظ تقدّمك."));
     var tab = "pv";
     var page = 0;
     var PER = 20;
+    var query = "";
+    var bookFilter = "all";
     var wrap = mkEl("div");
     el.appendChild(wrap);
-    function items() {
-      var out = [];
-      pool().forEach(function (d) {
-        if (tab === "pv") (d.phrasals || []).forEach(function (p) { out.push({ kind: "pv", d: d, front: p.verb, meaning: p.meaningAr, example: p.example }); });
-        else (d.idioms || []).forEach(function (x) { out.push({ kind: "id", d: d, front: x.idiom, meaning: x.meaningAr || x.meaningEn, example: x.example }); });
+    var listWrap = null;
+    function normKey(s) { return String(s || "").trim().toLowerCase(); }
+    // Distinct items for the active tab, deduped by verb/idiom. A verb that
+    // appears in several books is listed ONCE, but keeps every book it
+    // appears in, so the book filter shows it under each of its books.
+    function allItems() {
+      var out = [], seen = {};
+      (K().content || []).forEach(function (d) {
+        if (tab === "pv") (d.phrasals || []).forEach(function (p) {
+          var k = normKey(p.verb);
+          if (!k) return;
+          if (seen[k]) { if (seen[k].books.indexOf(d.book) === -1) seen[k].books.push(d.book); return; }
+          var it = { kind: "pv", d: d, front: p.verb, meaning: p.meaningAr, example: p.example, book: d.book, books: [d.book] };
+          seen[k] = it; out.push(it);
+        });
+        else (d.idioms || []).forEach(function (x) {
+          var k = normKey(x.idiom);
+          if (!k) return;
+          if (seen[k]) { if (seen[k].books.indexOf(d.book) === -1) seen[k].books.push(d.book); return; }
+          var it2 = { kind: "id", d: d, front: x.idiom, meaning: x.meaningAr || x.meaningEn, example: x.example, book: d.book, books: [d.book] };
+          seen[k] = it2; out.push(it2);
+        });
+      });
+      if (tab === "pv") (K().phrasalsExtra || []).forEach(function (p) {
+        var k = normKey(p.verb);
+        if (!k || seen[k]) return; seen[k] = true;
+        out.push({ kind: "pv", d: null, front: p.verb, meaning: p.meaningAr, example: p.example, book: "extra", books: ["extra"], extra: true });
       });
       return out;
     }
+    function totals() {
+      var pv = 0, id = 0, seenPv = {}, seenId = {};
+      (K().content || []).forEach(function (d) {
+        (d.phrasals || []).forEach(function (p) { var k = normKey(p.verb); if (k && !seenPv[k]) { seenPv[k] = true; pv++; } });
+        (d.idioms || []).forEach(function (x) { var k = normKey(x.idiom); if (k && !seenId[k]) { seenId[k] = true; id++; } });
+      });
+      (K().phrasalsExtra || []).forEach(function (p) { var k = normKey(p.verb); if (k && !seenPv[k]) { seenPv[k] = true; pv++; } });
+      return { pv: pv, id: id };
+    }
+    function filtered() {
+      var q = query.trim().toLowerCase();
+      return allItems().filter(function (it) {
+        if (bookFilter !== "all" && it.books.indexOf(bookFilter) === -1) return false;
+        if (!q) return true;
+        return normKey(it.front).indexOf(q) !== -1 ||
+          String(it.meaning || "").toLowerCase().indexOf(q) !== -1 ||
+          String(it.example || "").toLowerCase().indexOf(q) !== -1;
+      });
+    }
     function render() {
       wrap.innerHTML = "";
+      // Prominent count header: full distinct totals, both tabs.
+      var t = totals();
+      wrap.appendChild(mkEl("p", "vocab-count", "⚡ " + App.arDigits(t.pv) + " فعل مركب · 💡 " + App.arDigits(t.id) + " تعبير"));
       var tabs = mkEl("div", "tabs");
-      [["pv", "⚡ الأفعال المركبة"], ["id", "💡 التعابير"]].forEach(function (t) {
-        var b = mkEl("button", "btn btn-ghost" + (tab === t[0] ? " tab-active" : ""), t[1]);
-        b.addEventListener("click", function () { tab = t[0]; page = 0; render(); });
+      [["pv", "⚡ الأفعال المركبة"], ["id", "💡 التعابير"]].forEach(function (tt) {
+        var b = mkEl("button", "btn btn-ghost" + (tab === tt[0] ? " tab-active" : ""), tt[1]);
+        b.addEventListener("click", function () { tab = tt[0]; page = 0; render(); });
         tabs.appendChild(b);
       });
       wrap.appendChild(tabs);
-      var all = items();
+      // Search + book filter. They live outside listWrap so typing never
+      // loses focus when the list re-renders.
+      var tools = mkEl("div", "vocab-tools");
+      var search = mkEl("input", "vocab-search");
+      search.type = "search";
+      search.placeholder = "ابحث بالفعل أو المعنى أو المثال…";
+      search.setAttribute("aria-label", "بحث في المفردات");
+      search.value = query;
+      search.addEventListener("input", function () { query = search.value; page = 0; renderList(); });
+      tools.appendChild(search);
+      var sel = mkEl("select", "vocab-filter");
+      sel.setAttribute("aria-label", "تصفية حسب الكتاب");
+      var optAll = mkEl("option", "", "كل الكتب");
+      optAll.value = "all";
+      sel.appendChild(optAll);
+      (K().books || []).forEach(function (b) {
+        var o = mkEl("option", "", esc(b.titleAr || b.id));
+        o.value = b.id;
+        sel.appendChild(o);
+      });
+      var optExtra = mkEl("option", "", "✦ إضافة KALIMA");
+      optExtra.value = "extra";
+      sel.appendChild(optExtra);
+      sel.value = bookFilter;
+      sel.addEventListener("change", function () { bookFilter = sel.value; page = 0; renderList(); });
+      tools.appendChild(sel);
+      wrap.appendChild(tools);
+      listWrap = mkEl("div");
+      wrap.appendChild(listWrap);
+      renderList();
+    }
+    function renderList() {
+      if (!listWrap) return;
+      listWrap.innerHTML = "";
+      var all = filtered();
       var pages = Math.max(1, Math.ceil(all.length / PER));
       if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
       Store.get("vocab", {}).then(function (v) {
         var known = all.filter(function (it) { return v[(it.kind === "pv" ? "pv:" : "id:") + it.front] === "known"; }).length;
-        var counts = mkEl("p", "muted", "عارف " + known + " من " + all.length + " " + (tab === "pv" ? "فعل مركب" : "تعبير") + " · صفحة " + (page + 1) + " من " + pages);
-        wrap.appendChild(counts);
+        var counts = mkEl("p", "muted", "عارف " + App.arDigits(known) + " من " + App.arDigits(all.length) + " " + (tab === "pv" ? "فعل مركب" : "تعبير") + " · صفحة " + App.arDigits(page + 1) + " من " + App.arDigits(pages));
+        listWrap.appendChild(counts);
+        if (!all.length) {
+          listWrap.appendChild(mkEl("p", "card center", "مفيش نتائج مطابقة — جرّب كلمة تانية أو غيّر الفلتر."));
+        }
         all.slice(page * PER, page * PER + PER).forEach(function (it) {
           var key = (it.kind === "pv" ? "pv:" : "id:") + it.front;
-          var card = mkEl("div", "flash-card");
-          card.innerHTML = '<div class="verb">' + esc(it.front) + "</div>" +
-            '<div class="meaning">' + esc(it.meaning || "") + "</div>" +
-            (it.example ? '<div class="ltr small muted">“' + esc(it.example) + "”</div>" : "") +
-            '<div class="small muted">من حوار: ' + esc(it.d.titleAr) + "</div>";
+          var card = mkEl("div", "flash-card vocab-card");
+          card.innerHTML = '<div class="vocab-verb">' + esc(it.front) + "</div>" +
+            '<div class="vocab-meaning">' + esc(it.meaning || "") + "</div>" +
+            (it.example ? '<div class="vocab-example">“' + esc(it.example) + "”</div>" : "") +
+            (it.extra
+              ? '<div class="vocab-source"><span class="vocab-badge">✦ إضافة KALIMA</span></div>'
+              : '<div class="vocab-source">من حوار: ' + esc(it.d.titleAr) + "</div>");
           var row = mkEl("div");
-          row.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:.5rem";
+          row.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:.5rem;flex-wrap:wrap";
           var cur = v[key];
           var bk = mkEl("button", "btn " + (cur === "known" ? "btn-teal" : "btn-ghost"), "✓ أعرفها");
-          bk.addEventListener("click", function () { Store.markVocab(key, "known").then(render); });
+          bk.addEventListener("click", function () { Store.markVocab(key, "known").then(renderList); });
           var bu = mkEl("button", "btn " + (cur === "unknown" ? "btn-gold" : "btn-ghost"), "لسه");
-          bu.addEventListener("click", function () { Store.markVocab(key, "unknown").then(render); });
+          bu.addEventListener("click", function () { Store.markVocab(key, "unknown").then(renderList); });
           row.appendChild(bk); row.appendChild(bu);
           card.appendChild(row);
-          wrap.appendChild(card);
+          listWrap.appendChild(card);
         });
         var pager = mkEl("div");
         pager.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:1rem";
         var prev = mkEl("button", "btn btn-ghost", "← اللي قبلها");
         prev.disabled = page === 0;
-        prev.addEventListener("click", function () { page--; render(); });
+        prev.addEventListener("click", function () { page--; renderList(); });
         var next = mkEl("button", "btn btn-ghost", "اللي بعدها →");
         next.disabled = page >= pages - 1;
-        next.addEventListener("click", function () { page++; render(); });
+        next.addEventListener("click", function () { page++; renderList(); });
         pager.appendChild(prev); pager.appendChild(next);
-        wrap.appendChild(pager);
-        if (!subscribed()) {
-          wrap.appendChild(mkEl("p", "small muted center", "دي بس مفردات الحوارات المجانية — باقي المفردات (من كل الـ ٢٢٩ حوار) للمشتركين. <a href='#/membership'>اشترك — $٤٫٩٩/شهر</a>"));
-        }
+        listWrap.appendChild(pager);
       });
     }
     render();
@@ -1091,9 +1429,10 @@
 
   /* ================= EXAM BANK ================= */
   function renderPTE(el) {
+    stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "بنك التدريب على الامتحانات 🎓"));
-    el.appendChild(mkEl("p", "muted", "٧٥ سؤال تدريب على اختبارات IELTS وTOEFL وPTE — تحدث، استماع، قراءة، كتابة."));
+    el.appendChild(mkEl("p", "muted", App.arDigits((K().pte || []).length) + " سؤال تدريب على اختبارات IELTS وTOEFL وPTE — تحدث، استماع، قراءة، كتابة."));
     var section = "All", type = "All";
     var wrap = mkEl("div");
     el.appendChild(wrap);
@@ -1111,7 +1450,7 @@
       wrap.innerHTML = "";
       Store.get("pte", {}).then(function (done) {
         var doneCount = Object.keys(done).length;
-        wrap.appendChild(mkEl("p", "muted", "حلّيت " + doneCount + " من ٧٥ سؤال."));
+        wrap.appendChild(mkEl("p", "muted", "حلّيت " + App.arDigits(doneCount) + " من " + App.arDigits(pte.length) + " سؤال."));
         var tabs = mkEl("div", "tabs");
         sections.forEach(function (s) {
           var b = mkEl("button", "btn btn-ghost" + (section === s ? " tab-active" : ""), s === "All" ? "الكل" : s);
@@ -1133,14 +1472,14 @@
         wrap.appendChild(sel);
         var list = items.filter(function (it) { return type === "All" || it.type === type; });
         if (!list.length) wrap.appendChild(mkEl("p", "card center", "مفيش أسئلة هنا لسه."));
-        list.forEach(function (it) {
+        list.forEach(function (it, li) {
           var card = mkEl("div", "card");
           card.innerHTML = "<h3>" + esc(it.titleEn) + "</h3>" +
             '<p class="muted">' + esc(it.titleAr || "") + " · " + esc(it.section) + " · " + esc(it.type) +
             (it.time ? " · " + esc(it.time) : "") + "</p>" +
             (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "");
           var b = mkEl("button", "btn btn-teal", "ابدأ السؤال");
-          b.addEventListener("click", function () { runPTEItem(el, it); });
+          b.addEventListener("click", function () { runPTEItem(el, it, list, li); });
           card.appendChild(b);
           wrap.appendChild(card);
         });
@@ -1154,12 +1493,11 @@
 
   function playPTEAudio(item, btn) {
     if (item.audio) {
-      var a = new Audio(item.audio);
-      if (btn) btn.classList.add("playing");
-      a.onended = function () { if (btn) btn.classList.remove("playing"); };
-      a.onerror = function () {
-        if (btn) btn.classList.remove("playing");
-        // fall back to dialogue line TTS / MP3 via App if we can locate it
+      // Routed through the shared element (App.playUrl) so stopAudio()
+      // can stop it; on a real load error, fall back to the dialogue line
+      // or the prompt read aloud. A stop never triggers the fallback.
+      App.playUrl(item.audio, btn).then(function (ok) {
+        if (ok) return;
         var d = item.dialogueId && K().byId[item.dialogueId];
         if (d) {
           var li = 0;
@@ -1168,8 +1506,7 @@
           }
           App.playLine(d, li, btn);
         } else if (item.promptEn) { App.speak(item.promptEn, {}); }
-      };
-      a.play().catch(function () { if (btn) btn.classList.remove("playing"); });
+      });
     } else if (item.dialogueId && K().byId[item.dialogueId]) {
       var d2 = K().byId[item.dialogueId];
       var li2 = 0;
@@ -1178,7 +1515,8 @@
     } else if (item.promptEn) { App.speak(item.promptEn, {}); }
   }
 
-  function runPTEItem(el, item) {
+  function runPTEItem(el, item, list, idx) {
+    stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("p", "muted", "<a href='#/exam'>← بنك التدريب على الامتحانات</a> · " + esc(item.section) + " · " + esc(item.type)));
     el.appendChild(mkEl("h2", "section-title", item.titleEn));
@@ -1190,8 +1528,15 @@
     el.appendChild(out);
     function save(score, note) {
       Store.savePTE(item.id, score).then(function () {
-        out.innerHTML = "<p class='quiz-feedback ok'>✓ اتحفظت درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" +
-          "<p><a class='btn btn-gold' href='#/exam'>السؤال اللي بعده ←</a></p>";
+        // "Next question" opens the NEXT item in the same bank-list order;
+        // on the last item it goes back to the bank instead.
+        var hasNext = list && idx != null && idx + 1 < list.length;
+        var nextHtml = hasNext
+          ? "<p><button class='btn btn-gold' id='pte-next'>السؤال اللي بعده →</button> <a class='btn btn-ghost' href='#/exam'>رجوع للبنك ←</a></p>"
+          : "<p><a class='btn btn-gold' href='#/exam'>رجوع للبنك ←</a></p>";
+        out.innerHTML = "<p class='quiz-feedback ok'>✓ اتحفظت درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" + nextHtml;
+        var nb = out.querySelector("#pte-next");
+        if (nb) nb.addEventListener("click", function () { runPTEItem(el, list[idx + 1], list, idx + 1); });
         try { Store.recordActivity(); } catch (e) {}
       });
     }
@@ -1207,22 +1552,17 @@
             if (res) save(res.result.score);
           });
         } else {
-          // No target text: record, show transcript, self-assessed save.
+          // No target text: session-based recording (pauses don't cut it off),
+          // show transcript on Done, self-assessed save.
           if (!SR) { o.innerHTML = srNote(); return; }
-          var rec = new SR();
-          rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
-          rec.interimResults = false;
-          o.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
-          rec.onresult = function (ev) {
-            var heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
-            var n = wordsOf(heard).length;
-            o.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>عدد الكلمات: <b>" + n + "</b>";
+          recordOnce(null, o, function (res) {
+            if (!res) return; // error / no-speech text already shown
+            var n = wordsOf(res.heard).length;
+            o.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>عدد الكلمات: <b>" + n + "</b>";
             var ok = mkEl("button", "btn btn-teal", "✓ راضي عن محاولتي — احفظها");
             ok.addEventListener("click", function () { save(100, "تقييم ذاتي — محاولة مكتملة"); });
             o.appendChild(ok);
-          };
-          rec.onerror = function (ev) { o.textContent = App.srErrorMessage ? App.srErrorMessage(ev) : "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني."; };
-          try { rec.start(); } catch (e) { o.textContent = "التسجيل مشتغلش في المتصفح ده."; }
+          });
         }
       });
     }
@@ -1338,7 +1678,13 @@
       case "Re-order Paragraphs": {
         var d3 = item.dialogueId && K().byId[item.dialogueId];
         var correctOrder = [];
-        if (d3) {
+        // The stored `answer` IS the correct order. Batch 1 stored
+        // `options` shuffled while `answer` holds the right order, so
+        // falling back to options order scored every correct attempt
+        // wrong — prefer answer whenever it exists.
+        if (item.answer && item.answer.length >= 2) {
+          correctOrder = item.answer.slice();
+        } else if (d3) {
           // Correct order = the dialogue's own line order, filtered to the given lines.
           correctOrder = d3.lines.filter(function (l) { return (item.options || []).indexOf(l.en) !== -1; }).map(function (l) { return l.en; });
         }
@@ -1380,6 +1726,7 @@
 
   /* ================= CHALLENGE (14 questions) ================= */
   function renderChallenge(el) {
+    stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "اختبار التحدي 🏆"));
     el.appendChild(mkEl("p", "muted", "١٤ سؤال مختلط من كل الكتب: ٦ أسئلة فهم، ٤ املأ الفراغ (أفعال مركبة)، ٢ رتّب الحوار بعد ما تسمعه، ٢ سجّل وقارن. النتيجة بتتحفظ في تقدّمك."));
@@ -1429,6 +1776,7 @@
       el.appendChild(mkEl("h2", "section-title", "اختبار التحدي 🏆"));
       el.appendChild(stage);
       function show() {
+        stopAudio();
         stage.innerHTML = "";
         if (idx >= qs.length) { finish(); return; }
         var q = qs[idx];
@@ -1545,5 +1893,6 @@
     renderVocab: renderVocab,
     renderPTE: renderPTE,
     renderChallenge: renderChallenge,
+    stageDayFor: stageDayFor,
   };
 })();
