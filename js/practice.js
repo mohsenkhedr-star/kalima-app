@@ -43,8 +43,10 @@
     rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
     rec.interimResults = false;
     rec.maxAlternatives = 1;
+    var finished = false;
     if (outEl) outEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
     rec.onresult = function (ev) {
+      finished = true;
       var heard = (ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
       var r = App.scoreText(heard, target);
       if (outEl) {
@@ -54,9 +56,17 @@
       if (done) done({ heard: heard, result: r });
       try { Store.recordActivity(); } catch (e) {}
     };
-    rec.onerror = function () {
-      if (outEl) outEl.textContent = "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
+    rec.onerror = function (ev) {
+      finished = true;
+      if (outEl) outEl.textContent = App.srErrorMessage ? App.srErrorMessage(ev) : "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
       if (done) done(null);
+    };
+    rec.onend = function () {
+      if (!finished) {
+        finished = true;
+        if (outEl) outEl.textContent = "ما وصلناش صوت — حاول تاني.";
+        if (done) done(null);
+      }
     };
     try { rec.start(); } catch (e) {
       if (outEl) outEl.textContent = "التسجيل مشتغلش في المتصفح ده.";
@@ -747,10 +757,41 @@
         box.innerHTML = "<p><b>" + esc(q.prompt) + "</b></p>" +
           (q.promptEn ? "<p class='ltr'>" + esc(q.promptEn) + "</p>" : "");
         if (q.audio) {
+          // Listen button with a VISIBLE playing state (same treatment as the
+          // dialogue listen buttons): while playing it shows "⏸ إيقاف" with
+          // the gold playing style, and clicking it again stops playback.
+          // The promise from playLine tells us whether any sound was actually
+          // produced (MP3, else device voice); if neither worked, an Arabic
+          // failure note is shown instead of silence.
           var pb = mkEl("button", "btn btn-teal", "🔊 اسمع الجملة");
-          pb.addEventListener("click", function (ev) { App.playLine(q.d, q.li, ev.currentTarget); });
+          var listenNote = mkEl("p", "small muted listen-note", "اسمعها كذا مرة لو احتجت، وبعدين اختار.");
+          var playing = false, playToken = 0;
+          pb.addEventListener("click", function () {
+            if (playing) {
+              playToken++; // invalidate the in-flight promise so its late resolve can't reset the new state
+              playing = false;
+              App.stopAudio();
+              pb.textContent = "🔊 اسمع الجملة";
+              pb.classList.remove("playing");
+              listenNote.textContent = "اسمعها كذا مرة لو احتجت، وبعدين اختار.";
+              return;
+            }
+            playing = true;
+            var token = ++playToken;
+            pb.textContent = "⏸ إيقاف";
+            pb.classList.add("playing");
+            listenNote.textContent = "▶️ بيشغّل الجملة دلوقتي...";
+            App.playLine(q.d, q.li, pb).then(function (ok) {
+              if (token !== playToken) return; // superseded by a newer play/stop
+              playing = false;
+              pb.textContent = "🔊 اسمع الجملة";
+              pb.classList.remove("playing");
+              if (!ok) listenNote.textContent = "⚠️ الصوت مشتغلش — اتأكد إن الصوت مفتوح في جهازك وحاول تاني، أو جرّب من Chrome.";
+              else listenNote.textContent = "اسمعها كذا مرة لو احتجت، وبعدين اختار.";
+            });
+          });
           box.appendChild(pb);
-          box.appendChild(mkEl("p", "small muted", "اسمعها كذا مرة لو احتجت، وبعدين اختار."));
+          box.appendChild(listenNote);
         }
         var fb = mkEl("div", "quiz-feedback");
         var answered = false;
@@ -1011,7 +1052,7 @@
             ok.addEventListener("click", function () { save(100, "تقييم ذاتي — محاولة مكتملة"); });
             o.appendChild(ok);
           };
-          rec.onerror = function () { o.textContent = "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني."; };
+          rec.onerror = function (ev) { o.textContent = App.srErrorMessage ? App.srErrorMessage(ev) : "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني."; };
           try { rec.start(); } catch (e) { o.textContent = "التسجيل مشتغلش في المتصفح ده."; }
         }
       });

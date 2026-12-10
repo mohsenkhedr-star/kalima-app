@@ -112,6 +112,10 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .audio-btn { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: .2em .8em; font-size: .85rem; }
 .audio-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
 .audio-btn.playing { background: var(--gold-2); border-color: var(--gold-2); }
+/* Same gold playing state for .btn buttons (placement listen, PTE/challenge
+   play buttons): playLine() adds .playing to any button it is given, and
+   without this rule the state was invisible on .btn (defect B). */
+.btn.playing { background: var(--gold-2); border-color: var(--gold-2); color: var(--teal); }
 .accent-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .accent-toggle button { border: none; background: #fff; padding: .35em .9em; font-weight: 700; }
 .accent-toggle button.on { background: var(--teal); color: #fff; }

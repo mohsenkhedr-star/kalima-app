@@ -84,7 +84,7 @@
     stopAll = true;
     try { if (audioEl) { audioEl.pause(); audioEl.src = ""; } } catch (e) {}
     try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
-    document.querySelectorAll(".audio-btn.playing").forEach(function (b) { b.classList.remove("playing"); });
+    document.querySelectorAll(".audio-btn.playing, .btn.playing").forEach(function (b) { b.classList.remove("playing"); });
   }
 
   /* ---------- audio playback (MP3 -> TTS fallback) ---------- */
@@ -139,12 +139,12 @@
   }
 
   /* ---------- gating ---------- */
+  // Free dialogues (first FREE_N per book) open WITHOUT an account — viewing
+  // lines, playing audio/video and doing the quiz need no sign-in.
+  // Only locked dialogues (4th+) show the paywall, and no sign-in is needed
+  // to see it. Saving progress / marking complete still needs an account and
+  // prompts for sign-in only when the visitor tries to save (see vDialogue).
   function requireAccess(d) {
-    if (!window.Auth || !Auth.user) {
-      toast("سجّل دخول الأول عشان تفتح الحوارات");
-      navigate("auth");
-      return false;
-    }
     if (isLocked(d)) { showUpgrade(d); return false; }
     return true;
   }
@@ -227,7 +227,10 @@
   /* ---------- views ---------- */
   function vHome() {
     var day = new Date().getDate();
-    var pick = KALIMA.content[(day * 7) % KALIMA.content.length];
+    // Daily pick must always be a FREE dialogue (first FREE_N per book),
+    // so a visitor without a subscription can actually open it.
+    var freePool = KALIMA.content.filter(function (d) { return isFree(d); });
+    var pick = freePool[(day * 7) % freePool.length];
     var hero = el("div", "hero");
     hero.innerHTML =
       "<h1>اتعلّم إنجليزي من مواقف حقيقية مصوّرة 🎬</h1>" +
@@ -273,7 +276,7 @@
 
   function vBooks() {
     view.appendChild(el("h2", "section-title", "كتبي — ٨ كتب · ٢٢٩ حوار"));
-    view.appendChild(el("p", "muted", "أول " + FREE_N + " حوارات في كل كتاب مجاناً بعد التسجيل. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("p", "muted", "أول " + FREE_N + " حوارات في كل كتاب مجاناً — افتحها من غير حساب. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
     view.appendChild(grid);
@@ -325,6 +328,9 @@
       }
       var v = document.createElement("video");
       v.src = vids[vi];
+      // Show the scene picture as poster while the video loads,
+      // instead of a black box with a buffering indicator.
+      if (media.scene) v.poster = media.scene;
       v.controls = true;
       v.playsInline = true;
       v.preload = "metadata";
@@ -381,6 +387,9 @@
       row.querySelector("[data-rec-btn]").addEventListener("click", function (ev) { recordLine(d, i, row); });
       view.appendChild(row);
     });
+
+    // full-dialogue record & repeat ("دورك الآن")
+    view.appendChild(recordFullDialogue(d));
 
     // quiz + extras
     if (d.q1 || d.q3) {
@@ -476,6 +485,12 @@
       '<a class="btn btn-ghost" href="#/practice">كمّل تدريب</a>';
     view.appendChild(done);
     done.querySelector("#btn-done").addEventListener("click", function () {
+      // Saving progress needs an account — prompt only when the visitor tries it.
+      if (!window.Auth || !Auth.user) {
+        toast("سجّل دخول عشان نحفظ إنك خلّصت الحوار في حسابك");
+        navigate("auth");
+        return;
+      }
       Store.markComplete(d.id, 100).then(function () { toast("✓ اتسجّل إنك خلّصت الحوار"); });
     });
     window.scrollTo(0, 0);
@@ -490,6 +505,22 @@
     toast(a === "en-GB" ? "الصوت: بريطاني 🇬🇧" : "الصوت: أمريكي 🇺🇸");
   }
 
+  // Human Arabic message for a SpeechRecognition error, telling the user
+  // what to do. "not-allowed" (mic blocked) is the common one: the user must
+  // allow the mic in the browser (lock icon next to the address bar).
+  function srErrorMessage(ev) {
+    var code = (ev && ev.error) || "";
+    if (code === "not-allowed" || code === "service-not-allowed")
+      return "الميكروفون مش مسموح — فعّل إذن الميكروفون من إعدادات المتصفح (دوس على أيقونة القفل 🔒 جنب عنوان الموقع واسمح بالميكروفون) وحاول تاني.";
+    if (code === "no-speech")
+      return "ما سمعناش صوت — اتكلم بصوت أوضح وقرّب من الميكروفون وحاول تاني.";
+    if (code === "audio-capture")
+      return "مفيش ميكروفون متوصل بالجهاز ده — وصّل ميكروفون وحاول تاني.";
+    if (code === "network")
+      return "خدمة التعرّف على الصوت محتاجة إنترنت — اتأكد إنك متصل بالإنترنت وحاول تاني.";
+    return "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
+  }
+
   function recordLine(d, i, row) {
     var line = d.lines[i];
     var out = row.querySelector(".rec-result");
@@ -500,16 +531,135 @@
     rec.lang = accent === "en-GB" ? "en-GB" : "en-US";
     rec.interimResults = false;
     rec.maxAlternatives = 1;
+    var finished = false;
     rec.onresult = function (ev) {
+      finished = true;
       var heard = ev.results[0][0].transcript || "";
       var r = scoreText(heard, line.en);
       out.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
         r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
       Store.recordActivity();
     };
-    rec.onerror = function () { out.textContent = "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني."; };
-    rec.onend = function () {};
+    rec.onerror = function (ev) { finished = true; out.textContent = srErrorMessage(ev); };
+    rec.onend = function () {
+      if (!finished) { finished = true; out.textContent = "ما وصلناش صوت — حاول تاني."; }
+    };
     try { rec.start(); } catch (e) { out.textContent = "التسجيل مشتغلش في المتصفح ده."; }
+  }
+
+  // Full-dialogue record & repeat ("دورك الآن"): one continuous mic session.
+  // The user speaks the lines in order; each line is scored as it is heard,
+  // then the average for the whole dialogue is shown. Chrome stops
+  // recognition after a pause, so the session restarts itself while live.
+  function recordFullDialogue(d) {
+    var card = el("div", "card");
+    card.innerHTML =
+      "<h3>🗣️ دورك الآن — سجّل الحوار كامل</h3>" +
+      "<p class='muted'>دوس «ابدأ التسجيل» وقول أسطر الحوار ورا بعض بنفس الترتيب. هنسمعك سطر سطر ونديك درجة على كل سطر ومتوسط للحوار كله.</p>";
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      card.innerHTML += '<p class="quiz-feedback no">المتصفح ده مش بيدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الموبايل.</p>';
+      return card;
+    }
+    var list = el("div");
+    d.lines.forEach(function (line, i) {
+      var r = el("div", "line-row full-rec-row");
+      r.innerHTML =
+        '<div class="speaker-badge">' + esc(line.speaker) + " " + (line.gender === "female" ? "👩" : "👨") + "</div>" +
+        '<div class="line-en">' + esc(line.en) + "</div>" +
+        '<div class="line-ar">' + esc(line.ar) + "</div>" +
+        '<div class="rec-result small" data-full-score="' + i + '">—</div>';
+      list.appendChild(r);
+    });
+    card.appendChild(list);
+    var ctrl = el("div");
+    ctrl.innerHTML =
+      '<p><button class="btn btn-gold" id="fullrec-start">🎙️ ابدأ التسجيل</button> ' +
+      '<button class="btn btn-ghost" id="fullrec-stop" disabled>⏹ إيقاف</button></p>' +
+      '<div class="rec-result" id="fullrec-out"></div>' +
+      '<p class="quiz-feedback" id="fullrec-avg"></p>';
+    card.appendChild(ctrl);
+    var startBtn = ctrl.querySelector("#fullrec-start");
+    var stopBtn = ctrl.querySelector("#fullrec-stop");
+    var out = ctrl.querySelector("#fullrec-out");
+    var avgEl = ctrl.querySelector("#fullrec-avg");
+    var rows = list.querySelectorAll(".full-rec-row");
+    var scores = {};
+    var cur = 0, active = false, rec = null, restarts = 0, sessionDone = false;
+    function markRow(i) {
+      rows.forEach(function (r, j) { r.classList.toggle("active", j === i && active); });
+    }
+    function showAvg() {
+      var vals = Object.keys(scores).map(function (k) { return scores[k]; });
+      if (!vals.length) return;
+      var avg = Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
+      avgEl.textContent = "متوسط درجاتك للحوار: " + avg + "% (" + vals.length + "/" + d.lines.length + " أسطر)";
+      avgEl.className = "quiz-feedback " + (avg >= 80 ? "ok" : "no");
+      if (vals.length === d.lines.length) {
+        if (window.Auth && Auth.user) Store.markComplete(d.id, avg);
+        else avgEl.textContent += " — سجّل دخول عشان نحفظ الدرجة في حسابك.";
+      }
+    }
+    function finishSession(msg) {
+      active = false;
+      sessionDone = true;
+      try { if (rec) rec.stop(); } catch (e) {}
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      markRow(-1);
+      if (msg) out.textContent = msg;
+      showAvg();
+    }
+    function startRec() {
+      rec = new SR();
+      rec.lang = accent === "en-GB" ? "en-GB" : "en-US";
+      rec.continuous = true;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = function (ev) {
+        for (var k = ev.resultIndex; k < ev.results.length; k++) {
+          if (!ev.results[k].isFinal) continue;
+          var heard = (ev.results[k][0] && ev.results[k][0].transcript) || "";
+          if (cur >= d.lines.length) continue;
+          var r = scoreText(heard, d.lines[cur].en);
+          scores[cur] = r.score;
+          var cell = rows[cur].querySelector("[data-full-score]");
+          cell.innerHTML = "سمعك: <span class='ltr'>“" + esc(heard) + "”</span> — درجتك: <b>" + r.score + "%</b> — " +
+            r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+          cur++;
+          markRow(cur);
+          if (cur >= d.lines.length) { finishSession("🎉 خلّصت الحوار كامل — دي درجاتك:"); return; }
+          out.innerHTML = '<span class="rec-dot"></span> قول السطر اللي بعده: <b class="ltr">' + esc(d.lines[cur].en) + "</b>";
+        }
+      };
+      rec.onerror = function (ev) {
+        var code = (ev && ev.error) || "";
+        if (code === "no-speech") return; // keep listening; onend restarts
+        if (code === "aborted") return; // we stopped it ourselves
+        finishSession(srErrorMessage(ev));
+      };
+      rec.onend = function () {
+        if (!active || sessionDone) return;
+        if (cur >= d.lines.length) { finishSession(); return; }
+        if (restarts < 10) {
+          restarts++;
+          try { startRec(); } catch (e) { finishSession("التسجيل وقف — حاول تاني."); }
+        } else finishSession("التسجيل وقف — حاول تاني.");
+      };
+      try { rec.start(); } catch (e) { finishSession("التسجيل مشتغلش في المتصفح ده."); }
+    }
+    startBtn.addEventListener("click", function () {
+      scores = {}; cur = 0; restarts = 0; sessionDone = false; active = true;
+      rows.forEach(function (r) { r.querySelector("[data-full-score]").textContent = "—"; });
+      avgEl.textContent = "";
+      out.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... قول السطر الأول: <b class="ltr">' + esc(d.lines[0].en) + "</b>";
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      markRow(0);
+      startRec();
+    });
+    stopBtn.addEventListener("click", function () { finishSession("⏹ وقفت التسجيل — دي درجاتك لحد دلوقتي:"); });
+    return card;
   }
 
   function vProgress() {
@@ -695,6 +845,7 @@
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, speak: speak,
     scoreText: scoreText, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,
   };
