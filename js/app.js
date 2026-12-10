@@ -46,50 +46,114 @@
   function isLocked(d) { return !isSubscribed() && !isFree(d); }
   function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("ar-EG"); } catch (e) { return ""; } }
 
-  /* ---------- speech ---------- */
+  /* ---------- speech (device TTS fallback — only for lines with no MP3) ---------- */
+  // Voices load asynchronously: getVoices() is often empty on first call, and
+  // picking fresh per line lets the voice drift (on Windows Chrome the old
+  // default male voice kept taking over). So: wait for voices once, prefer
+  // young Google/Microsoft voices, never share one voice between genders,
+  // and keep the choice stable per (language, gender) for the whole session.
+  var voiceCache = {}; // "en-GB/female" -> voice (only non-null choices cached)
+  var voicesPromise = null;
+  function voicesReady() {
+    if (voicesPromise) return voicesPromise;
+    voicesPromise = new Promise(function (resolve) {
+      if (!("speechSynthesis" in window)) { resolve([]); return; }
+      var vs = [];
+      try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      if (vs.length) { resolve(vs); return; }
+      var done = false;
+      function fin() {
+        if (done) return;
+        done = true;
+        try { resolve(window.speechSynthesis.getVoices() || []); } catch (e) { resolve([]); }
+      }
+      try { window.speechSynthesis.addEventListener("voiceschanged", fin); } catch (e) {}
+      setTimeout(fin, 1200);
+    });
+    return voicesPromise;
+  }
+  var BAD_VOICE = /ana|child|junior|baby|kid|whisper/i;
+  var VOICE_PREF = {
+    female: [/google uk english female/i, /google us english female/i, /zira/i, /samantha/i, /female|woman/i],
+    male: [/google uk english male/i, /google us english male/i, /\bmark\b/i, /daniel/i, /david/i, /male|\bman\b/i]
+  };
   function pickVoice(lang, gender) {
-    if (!("speechSynthesis" in window)) return null;
-    var vs = window.speechSynthesis.getVoices() || [];
+    var key = lang + "/" + (gender === "female" ? "female" : "male");
+    if (voiceCache[key]) return voiceCache[key];
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
     if (!vs.length) return null;
-    var bad = /ana|child|junior|baby|kid/i;
-    var pool = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(lang.slice(0, 2).toLowerCase()) === 0 && !bad.test(v.name); });
-    if (!pool.length) pool = vs.filter(function (v) { return !bad.test(v.name); });
-    if (!pool.length) pool = vs;
+    var pool = vs.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(lang.slice(0, 2).toLowerCase()) === 0 && !BAD_VOICE.test(v.name); });
+    if (!pool.length) pool = vs.filter(function (v) { return !BAD_VOICE.test(v.name); });
+    if (!pool.length) pool = vs.slice();
     var exact = pool.filter(function (v) { return v.lang === lang; });
     if (exact.length) pool = exact;
-    var g = (gender === "female") ? /female|woman|samantha|zira|google uk english female|karen|moira|tessa|fiona|veena|australian female/i
-                                  : /male|man|daniel|google uk english male|alex|fred|australian male/i;
-    var match = pool.filter(function (v) { return g.test(v.name); });
-    return (match[0] || pool[0] || null);
+    // Never reuse the voice already chosen for the other gender.
+    var otherKey = lang + "/" + (gender === "female" ? "male" : "female");
+    var other = voiceCache[otherKey];
+    var avail = pool;
+    if (other) {
+      var rest = pool.filter(function (v) { return v.voiceURI !== other.voiceURI && v.name !== other.name; });
+      if (rest.length) avail = rest;
+    }
+    var prefs = VOICE_PREF[gender === "female" ? "female" : "male"];
+    var choice = null;
+    for (var p = 0; p < prefs.length && !choice; p++) {
+      var m = avail.filter(function (v) { return prefs[p].test(v.name); });
+      if (m.length) choice = m[0];
+    }
+    if (!choice) choice = avail[0] || null;
+    if (choice) voiceCache[key] = choice;
+    return choice;
   }
   function speak(text, opts) {
     opts = opts || {};
-    return new Promise(function (resolve) {
-      if (!("speechSynthesis" in window)) { resolve(false); return; }
-      try {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = opts.lang || (accent === "en-GB" ? "en-GB" : "en-US");
-        var v = pickVoice(u.lang, opts.gender);
-        if (v) u.voice = v;
-        u.rate = 0.95;
-        u.onend = function () { resolve(true); };
-        u.onerror = function () { resolve(false); };
-        window.speechSynthesis.speak(u);
-        setTimeout(function () { resolve(true); }, Math.max(4000, text.length * 160));
-      } catch (e) { resolve(false); }
+    return voicesReady().then(function () {
+      return new Promise(function (resolve) {
+        if (!("speechSynthesis" in window)) { resolve(false); return; }
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = opts.lang || (accent === "en-GB" ? "en-GB" : "en-US");
+          var v = pickVoice(u.lang, opts.gender);
+          if (v) u.voice = v;
+          u.rate = 0.95;
+          u.onend = function () { resolve(true); };
+          u.onerror = function () { resolve(false); };
+          window.speechSynthesis.speak(u);
+          setTimeout(function () { resolve(true); }, Math.max(4000, text.length * 160));
+        } catch (e) { resolve(false); }
+      });
     });
   }
   function stopAudio() {
     stopAll = true;
+    pauseVideo();
     try { if (audioEl) { audioEl.pause(); audioEl.src = ""; } } catch (e) {}
     try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
     document.querySelectorAll(".audio-btn.playing, .btn.playing").forEach(function (b) { b.classList.remove("playing"); });
   }
 
+  /* ---------- dialogue video sync ---------- */
+  // The dialogue video is a silent looped clip: it must move whenever ANY
+  // dialogue audio plays (full play-all AND per-line listen), and stop when
+  // playback stops or ends — otherwise line-by-line listening is a still
+  // picture with sound. No-ops on pages without a video (practice modes).
+  var playAllActive = false;
+  function dialogueVideo() { return document.querySelector(".video-wrap video"); }
+  function playVideo() {
+    var v = dialogueVideo();
+    if (v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  }
+  function pauseVideo() {
+    var v = dialogueVideo();
+    if (v) { try { v.pause(); } catch (e) {} }
+  }
+
   /* ---------- audio playback (MP3 -> TTS fallback) ---------- */
   function playLine(d, i, btn) {
     stopAll = false;
+    playVideo();
     var line = d.lines[i];
     var media = KALIMA.media[d.id] || {};
     var urls = media.audio && media.audio[accent];
@@ -112,6 +176,7 @@
   }
   function playAll(d, onLine) {
     stopAll = false;
+    playAllActive = true;
     var chain = Promise.resolve();
     d.lines.forEach(function (line, i) {
       chain = chain.then(function () {
@@ -121,7 +186,7 @@
         return playLine(d, i, btn);
       });
     });
-    return chain.then(function () { if (onLine) onLine(-1); });
+    return chain.then(function () { playAllActive = false; pauseVideo(); if (onLine) onLine(-1); });
   }
 
   /* ---------- scoring (word-level compare) ---------- */
@@ -142,8 +207,9 @@
   // Free dialogues (first FREE_N per book) open WITHOUT an account — viewing
   // lines, playing audio/video and doing the quiz need no sign-in.
   // Only locked dialogues (4th+) show the paywall, and no sign-in is needed
-  // to see it. Saving progress / marking complete still needs an account and
-  // prompts for sign-in only when the visitor tries to save (see vDialogue).
+  // to see it. Saving progress needs no account either: guests save locally
+  // in this browser (Store "guest" bucket); signing in (header button,
+  // optional) only syncs progress across devices once Firebase is live.
   function requireAccess(d) {
     if (isLocked(d)) { showUpgrade(d); return false; }
     return true;
@@ -320,7 +386,9 @@
     function tryVideo() {
       vw.innerHTML = "";
       if (vi >= vids.length) {
-        var img = el("img", "scene");
+        // No video at all: animate the scene picture (slow Ken Burns pan)
+        // so the page never looks dead while the audio plays.
+        var img = el("img", "scene kenburns");
         img.src = media.scene || "";
         img.alt = d.titleEn;
         vw.appendChild(img);
@@ -347,6 +415,7 @@
     ctrl.innerHTML =
       '<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">' +
       '<button class="btn btn-teal" id="btn-playall">▶ اسمع الحوار كامل</button>' +
+      '<button class="btn btn-gold" id="btn-record">🎙️ سجّل صوتك</button>' +
       '<button class="btn btn-ghost" id="btn-stop">⏹ إيقاف</button>' +
       '<span class="accent-toggle"><button id="acc-gb" class="' + (accent === "en-GB" ? "on" : "") + '">🇬🇧 بريطاني</button>' +
       '<button id="acc-us" class="' + (accent === "en-US" ? "on" : "") + '">🇺🇸 أمريكي</button></span>' +
@@ -361,6 +430,16 @@
         document.querySelectorAll(".line-row").forEach(function (r, j) { r.classList.toggle("active", j === i); });
         if (i < 0 && v) v.pause();
       });
+    });
+    // Prominent record button: scrolls to the full-dialogue record card
+    // ("دورك الآن") and starts it, so recording is unmissable.
+    ctrl.querySelector("#btn-record").addEventListener("click", function () {
+      var card = document.getElementById("fullrec-card");
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+        var s = document.getElementById("fullrec-start");
+        if (s && !s.disabled) s.click();
+      }
     });
     ctrl.querySelector("#btn-stop").addEventListener("click", function () {
       stopAudio();
@@ -383,7 +462,11 @@
         '<button class="audio-btn" data-line-btn="' + i + '">🔊 اسمع</button>' +
         '<button class="audio-btn" data-rec-btn="' + i + '">🎙️ سجّل وقارن</button>' +
         "</div><div class='rec-result small'></div>";
-      row.querySelector("[data-line-btn]").addEventListener("click", function (ev) { playLine(d, i, ev.currentTarget); });
+      row.querySelector("[data-line-btn]").addEventListener("click", function (ev) {
+        // Single-line listen: the video plays with the line and pauses when
+        // it ends (unless a full play-all chain is running).
+        playLine(d, i, ev.currentTarget).then(function () { if (!playAllActive) pauseVideo(); });
+      });
       row.querySelector("[data-rec-btn]").addEventListener("click", function (ev) { recordLine(d, i, row); });
       view.appendChild(row);
     });
@@ -485,12 +568,8 @@
       '<a class="btn btn-ghost" href="#/practice">كمّل تدريب</a>';
     view.appendChild(done);
     done.querySelector("#btn-done").addEventListener("click", function () {
-      // Saving progress needs an account — prompt only when the visitor tries it.
-      if (!window.Auth || !Auth.user) {
-        toast("سجّل دخول عشان نحفظ إنك خلّصت الحوار في حسابك");
-        navigate("auth");
-        return;
-      }
+      // No account needed: guests save locally in this browser (Store guest
+      // bucket); signing in only syncs later. Never prompt for sign-in here.
       Store.markComplete(d.id, 100).then(function () { toast("✓ اتسجّل إنك خلّصت الحوار"); });
     });
     window.scrollTo(0, 0);
@@ -553,6 +632,7 @@
   // recognition after a pause, so the session restarts itself while live.
   function recordFullDialogue(d) {
     var card = el("div", "card");
+    card.id = "fullrec-card";
     card.innerHTML =
       "<h3>🗣️ دورك الآن — سجّل الحوار كامل</h3>" +
       "<p class='muted'>دوس «ابدأ التسجيل» وقول أسطر الحوار ورا بعض بنفس الترتيب. هنسمعك سطر سطر ونديك درجة على كل سطر ومتوسط للحوار كله.</p>";
@@ -596,8 +676,8 @@
       avgEl.textContent = "متوسط درجاتك للحوار: " + avg + "% (" + vals.length + "/" + d.lines.length + " أسطر)";
       avgEl.className = "quiz-feedback " + (avg >= 80 ? "ok" : "no");
       if (vals.length === d.lines.length) {
-        if (window.Auth && Auth.user) Store.markComplete(d.id, avg);
-        else avgEl.textContent += " — سجّل دخول عشان نحفظ الدرجة في حسابك.";
+        // Always save — guests save locally, no sign-in prompt.
+        Store.markComplete(d.id, avg).then(function () { avgEl.textContent += " — اتحفظت في تقدّمك ✓"; });
       }
     }
     function finishSession(msg) {

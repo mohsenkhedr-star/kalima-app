@@ -102,6 +102,10 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .video-wrap { position: relative; border-radius: var(--radius); overflow: hidden; background: #000; margin-bottom: 1rem; }
 .video-wrap video { width: 100%; display: block; max-height: 420px; object-fit: cover; }
 .video-wrap img.scene { width: 100%; display: block; max-height: 420px; object-fit: cover; }
+/* Ken Burns fallback: when a dialogue has no video at all, the scene picture
+   slowly pans/zooms so the page never looks dead while the audio plays. */
+.video-wrap img.scene.kenburns { animation: kenburns 26s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
 .line-row { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; margin-bottom: .6rem; background: #fff; }
 .line-row.active { border-color: var(--gold); background: #fffdf0; }
 .line-row .speaker-badge { font-weight: 800; color: var(--teal); font-size: .9rem; }

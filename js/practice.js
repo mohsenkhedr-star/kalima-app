@@ -10,7 +10,6 @@
   function esc(s) { return App.esc(s); }
   function mkEl(tag, cls, html) { return App.el(tag, cls, html); }
   function subscribed() { return !!(App && App.isSubscribed && App.isSubscribed()); }
-  function signedIn() { return !!(Auth && Auth.user); }
 
   // Dialogues this user may train on: everything for subscribers, free only otherwise.
   function pool() {
@@ -183,10 +182,10 @@
   function renderHub(el) {
     el.appendChild(mkEl("h2", "section-title", "تدرّب 🏋️"));
     el.appendChild(mkEl("p", "muted", "١٤ وضع تدريب على الحوارات. اختار الوضع اللي يناسبك — والتدريبات بتستخدم الحوارات المجانية ليك (أول ٣ في كل كتاب) لو لسه مش مشترك."));
-    if (!signedIn()) {
-      var n = mkEl("p", "card center", "👋 <a href='#/auth'>سجّل دخول</a> عشان تقدّمك ودرجاتك يتحفظوا في حسابك.");
-      el.appendChild(n);
-    }
+    // No sign-in needed anywhere here: progress saves in this browser.
+    // Signing in (header button, optional) only syncs it across devices
+    // once Firebase is live.
+    el.appendChild(mkEl("p", "card center", "💡 تقدّمك ودرجاتك بيتحفظوا في المتصفح ده من غير حساب. لو عايز يتزامنوا على أجهزتك بعدين، سجّل دخول من الزرار اللي فوق — اختياري."));
     var grid = mkEl("div", "grid grid-2");
     MODES.forEach(function (m) {
       var card = mkEl("div", "card mode-card");
