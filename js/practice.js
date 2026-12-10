@@ -851,10 +851,15 @@
   // Bilingual per-question explanation (placement only): formal Arabic first,
   // English underneath. ok: correct verdict; wrong: verdict + correct answer.
   // detailAr/detailEn carry the question-specific explanation.
-  function explainHtml(ok, correctText, detailAr, detailEn) {
-    var verdictAr = ok ? "إجابة صحيحة. أحسنت."
+  // Round 3.5 (fix 3): `neutral` is for scored free-text answers (writing):
+  // a preliminary assessment is not a right/wrong answer, so it must never
+  // be labelled "Correct"/"Incorrect" (or صح/غلط).
+  function explainHtml(ok, correctText, detailAr, detailEn, neutral) {
+    var verdictAr = neutral ? "تقييم أولي لإجابتك."
+      : ok ? "إجابة صحيحة. أحسنت."
       : "إجابة غير صحيحة." + (correctText ? " الإجابة الصحيحة هي: «" + esc(correctText) + "»" : "");
-    var verdictEn = ok ? "Correct answer. Well done."
+    var verdictEn = neutral ? "Preliminary assessment of your answer."
+      : ok ? "Correct answer. Well done."
       : "Incorrect." + (correctText ? " The correct answer is: “" + esc(correctText) + "”" : "");
     return "<div class='explain-block'><p class='explain-verdict " + (ok ? "ok" : "no") + "'>" + verdictAr + "</p>" +
       "<p class='explain-en'>" + verdictEn + "</p>" +
@@ -1385,8 +1390,24 @@
       pickN(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 4).forEach(function (e) {
         var p = e.p;
         usedVerbs[lineKey(p.verb)] = true; markDlg(e.d);
-        var distract = pickN(pvAll.filter(function (x) { return x.p.meaningAr !== p.meaningAr; })
-          .map(function (x) { return x.p.meaningAr; }), 3);
+        // Round 3.5 (additional find): distractors must be unambiguous —
+        // never another meaning of the SAME verb (47 verbs carry several
+        // distinct meanings: "look into" is both "يتحقق من" and "يبحث في",
+        // so a distractor "يبحث في" next to the correct "يتحقق من" gave
+        // the question two defensible answers), and never a duplicate of
+        // the correct meaning text (56 meanings are shared by 2+ verbs —
+        // clicking the duplicate copy would score wrong although its text
+        // is identical to the correct answer).
+        var seenMeanings = {};
+        seenMeanings[p.meaningAr] = true;
+        var distractPool = [];
+        pvAll.forEach(function (x) {
+          if (norm(x.p.verb) === norm(p.verb)) return;
+          if (seenMeanings[x.p.meaningAr]) return;
+          seenMeanings[x.p.meaningAr] = true;
+          distractPool.push(x.p.meaningAr);
+        });
+        var distract = pickN(distractPool, 3);
         var opts = shuffle([p.meaningAr].concat(distract));
         qs.push({ skill: "Vocab", skillAr: "مفردات", prompt: "معنى الفعل المركب «" + p.verb + "» إيه؟" + (p.example ? " — مثال: “" + p.example + "”" : ""),
           opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
@@ -1565,10 +1586,18 @@
             var r = scoreWriting(text, q);
             var okWrite = r.score >= 60;
             answers.push({ skill: q.skill, ok: okWrite, score: r.score });
+            // Round 3.5 (fix 2): list the EXPECTED keywords, so the user can
+            // see what was missing — the old parenthetical showed only the
+            // keywords found, i.e. "(—)" when none were used. The keyword
+            // list is English, so it rides in an .ltr span (bidi safety).
+            // Round 3.5 (fix 3): neutral verdict (5th arg) + neutral
+            // feedback class — a preliminary score is never "Correct" or
+            // "Incorrect", and never gets the red/green right/wrong styling.
             fb.innerHTML = explainHtml(okWrite, null,
-              "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية (" + esc(r.found.join(", ") || "—") + ")." + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل والكلمات المطلوبة."),
-              "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words and used " + r.found.length + " of " + r.total + " keywords (" + esc(r.found.join(", ") || "—") + ")." + (okWrite ? "" : " Try adding more detail and the required keywords."));
-            fb.className = "quiz-feedback " + (okWrite ? "ok" : "no");
+              "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc(q.keywords.join(", ")) + "</span>." + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل والكلمات المطلوبة."),
+              "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words and used " + r.found.length + " of " + r.total + " keywords. Expected keywords: " + esc(q.keywords.join(", ")) + "." + (okWrite ? "" : " Try adding more detail and the required keywords."),
+              true);
+            fb.className = "quiz-feedback";
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
             goNext();
           });
