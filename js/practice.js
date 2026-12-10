@@ -665,13 +665,61 @@
     render();
   };
 
-  /* ================= PLACEMENT (16 questions, CEFR) ================= */
-  function levelFor(score) {
-    if (score <= 4) return "A1";
-    if (score <= 8) return "A2";
-    if (score <= 11) return "B1";
-    if (score <= 14) return "B2";
+  /* ================= PLACEMENT (20 questions, CEFR) ================= */
+  var PLACEMENT_SKILLS = ["Listening", "Reading", "Vocab", "Grammar", "Speaking", "Writing"];
+  var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Vocab: "مفردات", Grammar: "قواعد", Speaking: "تحدث", Writing: "كتابة" };
+  var LEVEL_DESC = {
+    A1: "بتقدر تفهم وتقول جمل بسيطة جداً في مواقف مألوفة.",
+    A2: "بتقدر تتعامل مع مواقف يومية بسيطة وتفهم جمل واضحة.",
+    B1: "بتقدر تتكلم عن مواضيع مألوفة وتفهم النقاط الأساسية.",
+    B2: "بتقدر تتكلم بطلاقة نسبية وتفهم نصوص أصعب.",
+    C1: "بتقدر تستخدم الإنجليزية بمرونة ودقة في مواقف معقدة."
+  };
+  // A quiz object is usable only with >=2 non-empty string options and an
+  // integer `correct` index inside the options — same rule as the loadData
+  // sanitizer in app.js, checked again here so a bad question can never
+  // reach the test even if the data changes.
+  function validQuiz(q) {
+    if (!q || typeof q !== "object") return false;
+    var opts = q.opts;
+    if (!Array.isArray(opts) || opts.length < 2) return false;
+    for (var i = 0; i < opts.length; i++) {
+      if (typeof opts[i] !== "string" || !opts[i].trim()) return false;
+    }
+    return Number.isInteger(q.correct) && q.correct >= 0 && q.correct < opts.length;
+  }
+  // Levels by percentage (scale-free, so the test can grow or shrink).
+  function levelFor(pct) {
+    if (pct < 30) return "A1";
+    if (pct < 50) return "A2";
+    if (pct < 70) return "B1";
+    if (pct < 85) return "B2";
     return "C1";
+  }
+  // Writing prompts (2 of 4 are picked at random each run).
+  var WRITING_PROMPTS = [
+    { ar: "اكتب رسالة قصيرة لزميلك في الشغل تأكّد فيها اجتماع بكرة الساعة ١٠ وتطلب منه يجيب التقرير.",
+      en: "Write a short message to a colleague confirming the meeting tomorrow at 10 and asking them to bring the report.",
+      keywords: ["meeting", "tomorrow", "10", "report"], minWords: 12 },
+    { ar: "اكتب جملتين أو تلاتة تعرّف بيهم نفسك لجار جديد.",
+      en: "Write 2–3 sentences introducing yourself to a new neighbour.",
+      keywords: ["name", "moved", "live", "neighbour"], minWords: 12 },
+    { ar: "اكتب إيميل قصير لمدرّسك تشرح فيه إنك مش هتقدر تحضر حصة بكرة وتطلب منه الواجب.",
+      en: "Write a short email to your teacher explaining you cannot attend tomorrow's class and asking for the homework.",
+      keywords: ["teacher", "tomorrow", "class", "homework"], minWords: 12 },
+    { ar: "اكتب جملتين أو تلاتة عن اللي عملته في عطلة نهاية الأسبوع اللي فاتت.",
+      en: "Write 2–3 sentences describing what you did last weekend.",
+      keywords: ["weekend", "went", "saturday", "sunday"], minWords: 12 }
+  ];
+  // Score a writing attempt: 60% keyword coverage + 40% length.
+  // Returns {score, n, found, total} — labelled "تقييم أولي" in the UI.
+  function scoreWriting(text, prompt) {
+    var t = norm(text).replace(/\bneighbor\b/g, "neighbour");
+    var n = wordsOf(t).length;
+    var found = prompt.keywords.filter(function (k) { return (" " + t + " ").indexOf(" " + k + " ") !== -1; });
+    var kwPart = prompt.keywords.length ? (found.length / prompt.keywords.length) * 60 : 60;
+    var lenPart = (n >= prompt.minWords && n <= 60) ? 40 : (n >= 8 ? 28 : 16);
+    return { score: Math.round(kwPart + lenPart), n: n, found: found, total: prompt.keywords.length };
   }
   function levelAr(l) {
     return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم" }[l] || l;
@@ -679,7 +727,7 @@
   function renderPlacement(el) {
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "اختبر مستواك 🎯"));
-    el.appendChild(mkEl("p", "muted", "١٦ سؤال — استماع، قراءة، مفردات، قواعد. حوالي ٥ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
+    el.appendChild(mkEl("p", "muted", "٢٠ سؤال — استماع، قراءة، مفردات، قواعد، تحدث، كتابة. حوالي ٧ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
     var all = pool();
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على الحوارات المتاحة ليك.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
@@ -689,18 +737,25 @@
       var qs = [];
       var shuffled = shuffle(all);
       // 4 listening: play a line, "What did the speaker say?" + 3 distractor lines.
-      var listenPool = shuffled.filter(function (d) { return d.lines.length; }).slice(0, 4);
+      // Only lines with real content (>= 10 chars) are used.
+      var listenPool = shuffled.filter(function (d) {
+        return d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
+      }).slice(0, 4);
       listenPool.forEach(function (d) {
-        var li = Math.floor(Math.random() * d.lines.length);
-        var line = d.lines[li];
+        var longLines = d.lines.map(function (l, i) { return { l: l, i: i }; })
+          .filter(function (o) { return o.l.en && o.l.en.trim().length >= 10; });
+        var pick = longLines[Math.floor(Math.random() * longLines.length)];
+        var line = pick.l, li = pick.i;
         var distract = pickN(all.filter(function (x) { return x.id !== d.id; })
           .map(function (x) { return pickOne(x.lines).en; }), 3);
         var opts = shuffle([line.en].concat(distract));
         qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li,
           prompt: "اسمع الجملة، وبعدين اختار اللي اتقال بالظبط:", opts: opts, correct: opts.indexOf(line.en), audio: true });
       });
-      // 4 reading: q3 MCQs.
-      pickN(all.filter(function (d) { return d.q3; }), 4).forEach(function (d) {
+      // 4 reading: q3 MCQs — only valid quiz objects (defence in depth: the
+      // loadData sanitizer already dropped malformed ones, but never trust
+      // the data blindly here either).
+      pickN(all.filter(function (d) { return validQuiz(d.q3); }), 4).forEach(function (d) {
         qs.push({ skill: "Reading", skillAr: "قراءة", d: d, prompt: d.q3.promptAr || d.q3.q,
           promptEn: d.q3.q, opts: d.q3.opts.slice(), correct: d.q3.correct });
       });
@@ -734,7 +789,22 @@
         qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: shown.join(" "),
           opts: opts, correct: opts.indexOf(target) });
       });
-      return shuffle(qs).slice(0, 16);
+      // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
+      pickN(all.filter(function (d) {
+        return d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
+      }), 2).forEach(function (d) {
+        var longLines = d.lines.map(function (l, i) { return { l: l, i: i }; })
+          .filter(function (o) { return o.l.en && o.l.en.trim().length >= 10; });
+        var pick = longLines[Math.floor(Math.random() * longLines.length)];
+        qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: pick.i,
+          prompt: "قول الجملة دي بصوتك:", promptEn: pick.l.en, speak: true });
+      });
+      // 2 writing: free-text prompts (2 of 4, random), scored on keywords + length.
+      pickN(WRITING_PROMPTS, 2).forEach(function (p) {
+        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en,
+          keywords: p.keywords, minWords: p.minWords, write: true });
+      });
+      return shuffle(qs);
     }
 
     start.querySelector("#pl-start").addEventListener("click", function () {
@@ -794,6 +864,88 @@
           box.appendChild(listenNote);
         }
         var fb = mkEl("div", "quiz-feedback");
+        function goNext() {
+          var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "شوف النتيجة 🏁" : "السؤال اللي بعده →");
+          next.addEventListener("click", function () { idx++; show(); });
+          box.appendChild(next);
+        }
+        if (q.speak) {
+          // Speaking: say the line aloud; scored by recordOnce (bestScore).
+          // ok = score >= 70. Skipped questions are excluded from the result.
+          if (!srSupported()) box.appendChild(mkEl("div", "", srNote()));
+          var recBtn = mkEl("button", "btn btn-gold", "🎙️ سجّل الجملة");
+          var skipBtn = mkEl("button", "btn btn-ghost", "تخطَّ السؤال ده");
+          var out = mkEl("div", "rec-result");
+          var doneSpeak = false;
+          recBtn.addEventListener("click", function () {
+            if (doneSpeak) return;
+            recordOnce(q.promptEn, out, function (res) {
+              if (!res) return; // error text already shown; retry or skip
+              doneSpeak = true;
+              var sc = res.result.score;
+              answers.push({ skill: q.skill, ok: sc >= 70, score: sc });
+              fb.innerHTML = "درجتك: <b>" + sc + "%</b>" + (sc >= 70 ? " ✓ ممتاز!" : " — حاول تقولها أوضح المرة الجاية");
+              fb.className = "quiz-feedback " + (sc >= 70 ? "ok" : "no");
+              recBtn.disabled = true; skipBtn.disabled = true;
+              goNext();
+            });
+          });
+          skipBtn.addEventListener("click", function () {
+            if (doneSpeak) return;
+            doneSpeak = true;
+            answers.push({ skill: q.skill, ok: false, score: null, skipped: true });
+            fb.textContent = "تخطّيت السؤال ده — مش محسوب في النتيجة.";
+            recBtn.disabled = true; skipBtn.disabled = true;
+            goNext();
+          });
+          var rowS = mkEl("div");
+          rowS.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+          rowS.appendChild(recBtn); rowS.appendChild(skipBtn);
+          box.appendChild(rowS);
+          box.appendChild(out);
+          box.appendChild(fb);
+          stage.appendChild(box);
+          return;
+        }
+        if (q.write) {
+          // Writing: free text, scored on keywords + length (تقييم أولي).
+          // ok = score >= 60. Skippable, like speaking.
+          var ta = mkEl("textarea", "");
+          ta.placeholder = "اكتب إجابتك بالإنجليزي هنا...";
+          ta.rows = 4;
+          var submit = mkEl("button", "btn btn-gold", "✓ قيّم إجابتي");
+          var skipW = mkEl("button", "btn btn-ghost", "تخطَّ السؤال ده");
+          var doneWrite = false;
+          submit.addEventListener("click", function () {
+            if (doneWrite) return;
+            var text = ta.value;
+            if (!text.trim()) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
+            doneWrite = true;
+            var r = scoreWriting(text, q);
+            answers.push({ skill: q.skill, ok: r.score >= 60, score: r.score });
+            fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> — كتبت " + r.n + " كلمة، ولقينا " + r.found.length + " من " + r.total + " كلمات مفتاحية (" + esc(r.found.join(", ") || "—") + ")." +
+              (r.score >= 60 ? " ✓ كويس!" : " — حاول تضيف تفاصيل أكتر والكلمات المطلوبة.");
+            fb.className = "quiz-feedback " + (r.score >= 60 ? "ok" : "no");
+            ta.disabled = true; submit.disabled = true; skipW.disabled = true;
+            goNext();
+          });
+          skipW.addEventListener("click", function () {
+            if (doneWrite) return;
+            doneWrite = true;
+            answers.push({ skill: q.skill, ok: false, score: null, skipped: true });
+            fb.textContent = "تخطّيت السؤال ده — مش محسوب في النتيجة.";
+            ta.disabled = true; submit.disabled = true; skipW.disabled = true;
+            goNext();
+          });
+          box.appendChild(ta);
+          var rowW = mkEl("div");
+          rowW.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+          rowW.appendChild(submit); rowW.appendChild(skipW);
+          box.appendChild(rowW);
+          box.appendChild(fb);
+          stage.appendChild(box);
+          return;
+        }
         var answered = false;
         q.opts.forEach(function (opt, oi) {
           var b = mkEl("button", "quiz-opt ltr", esc(opt));
@@ -801,7 +953,7 @@
             if (answered) return;
             answered = true;
             var ok = oi === q.correct;
-            answers.push({ skill: q.skill, ok: ok });
+            answers.push({ skill: q.skill, ok: ok, score: ok ? 100 : 0 });
             box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
               x.disabled = true;
               if (xj === q.correct) x.classList.add("opt-correct");
@@ -809,9 +961,7 @@
             });
             fb.textContent = ok ? "✓ صح!" : "✗ الإجابة الصح مظللة بالأخضر";
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
-            var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "شوف النتيجة 🏁" : "السؤال اللي بعده →");
-            next.addEventListener("click", function () { idx++; show(); });
-            box.appendChild(next);
+            goNext();
           });
           box.appendChild(b);
         });
@@ -819,24 +969,35 @@
         stage.appendChild(box);
       }
       function finish() {
-        var score = answers.filter(function (a) { return a.ok; }).length;
-        var level = levelFor(score);
-        var skills = ["Listening", "Reading", "Vocab", "Grammar"];
-        var skillNames = { Listening: "استماع", Reading: "قراءة", Vocab: "مفردات", Grammar: "قواعد" };
-        var breakdown = skills.map(function (s) {
-          var tot = answers.filter(function (a) { return a.skill === s; }).length;
-          var ok = answers.filter(function (a) { return a.skill === s && a.ok; }).length;
-          return { s: s, ok: ok, tot: tot };
-        });
+        // Skipped questions (score null) are excluded from the average and
+        // from the level — never divide by zero.
+        var scored = answers.filter(function (a) { return a.score != null; });
+        var correct = answers.filter(function (a) { return a.ok; }).length;
+        var total = scored.length;
+        var pct = total ? Math.round((correct / total) * 100) : 0;
+        var level = levelFor(pct);
         var recBook = { A1: "vol1", A2: "vol2-1", B1: "vol2-3", B2: "vol2-5", C1: "vol3" }[level];
         var recDay = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }[level];
         var book = (K().books || []).filter(function (b) { return b.id === recBook; })[0];
-        Store.savePlacement(level, Math.round((score / answers.length) * 100));
-        var html = "<p style='font-size:2rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
-          "<p>جبت <b>" + score + " من " + answers.length + "</b> صح (" + Math.round((score / answers.length) * 100) + "%)</p>" +
-          breakdown.map(function (b) {
-            var pct = b.tot ? Math.round((b.ok / b.tot) * 100) : 0;
-            return "<p>" + skillNames[b.s] + " — " + b.ok + "/" + b.tot + "</p><div class='progress-bar'><div style='width:" + pct + "%'></div></div>";
+        Store.savePlacement(level, pct);
+        var C = 2 * Math.PI * 54;
+        var ringOff = Math.round(C * (1 - pct / 100) * 10) / 10;
+        var skippedN = answers.length - total;
+        var html = "<div class='score-ring-wrap'>" +
+          "<svg class='score-ring-svg' viewBox='0 0 120 120'>" +
+          "<circle class='ring-bg' cx='60' cy='60' r='54'/>" +
+          "<circle class='ring-fg' cx='60' cy='60' r='54' style='stroke-dasharray:" + C.toFixed(1) + ";stroke-dashoffset:" + C.toFixed(1) + "' data-target='" + ringOff + "'/>" +
+          "</svg><div class='score-ring-num'>" + pct + "%</div></div>" +
+          "<p style='font-size:1.6rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
+          "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
+          "<p>جبت <b>" + correct + " من " + total + "</b> صح (" + pct + "%)" + (skippedN ? " · " + skippedN + " سؤال متخطَّى" : "") + "</p>" +
+          PLACEMENT_SKILLS.map(function (s) {
+            var rs = answers.filter(function (a) { return a.skill === s && a.score != null; });
+            if (!rs.length) return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div></div>";
+            var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+            var okN = rs.filter(function (r) { return r.ok; }).length;
+            return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
+              "<div class='progress-bar'><div data-w='" + a + "' style='width:0%'></div></div></div>";
           }).join("") +
           (book ? "<p>📚 نرشّح لك تبدأ من: <b>" + esc(book.titleAr) + "</b> — <a href='#/book/" + book.id + "'>افتح الكتاب</a></p>" : "") +
           "<p>🗓️ في خطة الـ ٣٠ يوم، ابدأ من <a href='#/plan'>اليوم " + recDay + "</a>.</p>";
@@ -844,6 +1005,14 @@
         var again = mkEl("button", "btn btn-ghost", "عيد الاختبار ↺");
         again.addEventListener("click", function () { renderPlacement(el); });
         c.appendChild(again);
+        // Animate the ring + skill bars now that they are in the DOM.
+        setTimeout(function () {
+          var ring = c.querySelector(".ring-fg");
+          if (ring) ring.style.strokeDashoffset = ring.getAttribute("data-target");
+          c.querySelectorAll(".skill-bar-row .progress-bar > div[data-w]").forEach(function (bar) {
+            bar.style.width = bar.getAttribute("data-w") + "%";
+          });
+        }, 60);
         try { Store.recordActivity(); } catch (e) {}
       }
       show();
@@ -920,11 +1089,11 @@
     render();
   }
 
-  /* ================= PTE ================= */
+  /* ================= EXAM BANK ================= */
   function renderPTE(el) {
     el.innerHTML = "";
-    el.appendChild(mkEl("h2", "section-title", "بنك PTE 🎓"));
-    el.appendChild(mkEl("p", "muted", "٧٥ سؤال بصيغة اختبار PTE الحقيقي — تدرّب على نفس أنواع الأسئلة والتوقيت."));
+    el.appendChild(mkEl("h2", "section-title", "بنك التدريب على الامتحانات 🎓"));
+    el.appendChild(mkEl("p", "muted", "٧٥ سؤال تدريب على اختبارات الإنجليزية الدولية — تحدث، استماع، قراءة، كتابة."));
     var section = "All", type = "All";
     var wrap = mkEl("div");
     el.appendChild(wrap);
@@ -976,7 +1145,7 @@
           wrap.appendChild(card);
         });
         if (!subscribed() && allowedItems().length < pte.length) {
-          wrap.appendChild(mkEl("p", "small muted center", "بعض الأسئلة مخفية لأنها من حوارات للمشتركين — <a href='#/membership'>اشترك عشان تفتح بنك PTE كامل ($٤٫٩٩/شهر)</a>."));
+          wrap.appendChild(mkEl("p", "small muted center", "بعض الأسئلة مخفية لأنها من حوارات للمشتركين — <a href='#/membership'>اشترك عشان تفتح بنك التدريب على الامتحانات كامل ($٤٫٩٩/شهر)</a>."));
         }
       });
     }
@@ -1011,7 +1180,7 @@
 
   function runPTEItem(el, item) {
     el.innerHTML = "";
-    el.appendChild(mkEl("p", "muted", "<a href='#/pte'>← بنك PTE</a> · " + esc(item.section) + " · " + esc(item.type)));
+    el.appendChild(mkEl("p", "muted", "<a href='#/exam'>← بنك التدريب على الامتحانات</a> · " + esc(item.section) + " · " + esc(item.type)));
     el.appendChild(mkEl("h2", "section-title", item.titleEn));
     if (item.promptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
     if (item.time) el.appendChild(mkEl("p", "small muted", "⏱ " + esc(item.time)));
@@ -1022,7 +1191,7 @@
     function save(score, note) {
       Store.savePTE(item.id, score).then(function () {
         out.innerHTML = "<p class='quiz-feedback ok'>✓ اتحفظت درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" +
-          "<p><a class='btn btn-gold' href='#/pte'>السؤال اللي بعده ←</a></p>";
+          "<p><a class='btn btn-gold' href='#/exam'>السؤال اللي بعده ←</a></p>";
         try { Store.recordActivity(); } catch (e) {}
       });
     }

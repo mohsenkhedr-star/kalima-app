@@ -1,6 +1,6 @@
 // KALIMA website — core app (v1). Vanilla JS SPA, hash router.
 // Data: content.json (229 dialogues), media.json, pte.json, plan.json.
-// Practice views (hub/modes/placement/vocab/PTE/challenge) live in js/practice.js.
+// Practice views (hub/modes/placement/vocab/exam bank/challenge) live in js/practice.js.
 (function () {
   "use strict";
   var CFG = window.KALIMA_CONFIG;
@@ -242,7 +242,10 @@
   // right. `result` is one SpeechRecognitionResult (list of alternatives).
   function bestScore(result, target) {
     var best = { heard: "", score: -1, result: null };
-    for (var i = 0; i < (result || []).length; i++) {
+    // SpeechRecognitionResult is array-like (length + indexed alternatives);
+    // tolerate a bare single-alternative object too.
+    var n = result && typeof result.length === "number" ? result.length : (result && result[0] ? 1 : 0);
+    for (var i = 0; i < n; i++) {
       var heard = (result[i] && result[i].transcript) || "";
       if (!heard) continue;
       var r = scoreText(heard, target);
@@ -352,7 +355,9 @@
     var hero = el("div", "hero");
     hero.innerHTML =
       "<h1>اتعلّم إنجليزي من مواقف حقيقية مصوّرة 🎬</h1>" +
+      "<p class='en-sub'>Learn English from real-life situations</p>" +
       "<p>٢٢٩ حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. أول " + FREE_N + " حوارات في كل قسم مجاناً، والباقي باشتراك شهري $٤٫٩٩.</p>" +
+      "<p class='en-sub'>229 everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. First " + FREE_N + " dialogues per section free, the rest $4.99/month.</p>" +
       '<div class="cta-row"><a class="btn btn-gold" href="#/books">ابدأ من كتبي 📚</a>' +
       '<a class="btn btn-ghost" href="#/placement" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)">اختبر مستواك 🎯</a></div>';
     view.appendChild(hero);
@@ -361,27 +366,29 @@
     view.appendChild(stats);
     Store.getStats().then(function (s) {
       stats.innerHTML =
-        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة</div></div>' +
-        '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
-        '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " (" + s.placement.score + "%)" : "") + "</div></div>";
+        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة</div><div class="en-sub">Dialogues completed</div></div>' +
+        '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div><div class="en-sub">Day streak</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " (" + s.placement.score + "%)" : "") + '</div><div class="en-sub">Your level</div></div>';
     });
 
     var h2 = el("h2", "section-title", "حوار اليوم المقترح");
     view.appendChild(h2);
+    view.appendChild(el("p", "en-sub", "Suggested dialogue of the day"));
     view.appendChild(dlgRow(pick));
 
     var h3 = el("h2", "section-title", "ابدأ من هنا");
     view.appendChild(h3);
+    view.appendChild(el("p", "en-sub", "Start here"));
     var grid = el("div", "grid grid-2");
-    [["#/books", "📚", "كتبي", "تصفّح الـ ٨ كتب وافتح الحوارات"],
-     ["#/practice", "🏋️", "تدرّب", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
-     ["#/placement", "🎯", "اختبر مستواك", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
-     ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
-     ["#/vocab", "🃏", "كلماتي", "بطاقات الأفعال المركبة والتعابير"],
-     ["#/pte", "🎓", "بنك PTE", "٧٥ سؤال بصيغة اختبار PTE الحقيقي"]]
+    [["#/books", "📚", "كتبي", "My Books", "تصفّح الـ ٨ كتب وافتح الحوارات"],
+     ["#/practice", "🏋️", "تدرّب", "Practice", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
+     ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
+     ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
+     ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
+     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", "٧٥ سؤال تدريب على اختبارات الإنجليزية الدولية — تحدث، استماع، قراءة، كتابة"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
-        card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='muted'>" + c[3] + "</p>";
+        card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
         card.addEventListener("click", function () { location.hash = c[0]; });
         grid.appendChild(card);
       });
@@ -389,6 +396,7 @@
     if (window.Auth && Auth.isDemo) {
       var note = el("p", "small muted center", "وضع تجريبي: إعدادات Firebase لسه متملتش — الحسابات والتقدّم بيتحفظوا في المتصفح ده بس لحد ما نوصّل Firebase.");
       view.appendChild(note);
+      view.appendChild(el("p", "en-sub center", "Demo mode: Firebase settings are not filled in yet — accounts and progress are saved in this browser only until Firebase is connected."));
     }
   }
 
@@ -807,7 +815,7 @@
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
         '<div class="stat-card"><div class="num">' + s.vocabKnown + '</div><div>كلمات عارفها (' + s.vocabTotal + ' متعلّمة)</div></div>' +
         '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " · " + s.placement.score + "% · " + fmtDate(s.placement.at) : "") + '</div></div>' +
-        '<div class="stat-card"><div class="num">' + s.pteDone + '/75</div><div>أسئلة PTE محلولة</div></div>';
+        '<div class="stat-card"><div class="num">' + s.pteDone + '/75</div><div>أسئلة بنك الامتحانات محلولة</div></div>';
       view.appendChild(c);
       var perBook = el("div", "card");
       var h = "<h3>التقدّم حسب الكتاب</h3>";
@@ -834,7 +842,7 @@
       '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>أول ' + FREE_N + ' حوارات في كل قسم (' + (FREE_N * CFG.BOOKS.length) + ' حوار)</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجاناً</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
-      "<ul><li>كل الـ ٢٢٩ حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك PTE كامل (٧٥ سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
+      "<ul><li>كل الـ ٢٢٩ حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (٧٥ سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
       '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p class="small muted">الدفع لسه متوصلش — مزوّد الدفع (مثل Stripe) لسه متحددش. دوس اشترك وهنسجّل اهتمامك ونبلّغك أول ما الدفع يتفعّل. مفيش أي خصم هيتم دلوقتي.</p></div>' +
       "</div>" +
@@ -940,7 +948,7 @@
       case "vocab":
         if (window.Practice) Practice.renderVocab(view); else vHome();
         break;
-      case "pte":
+      case "exam":
         if (window.Practice) Practice.renderPTE(view); else vHome();
         break;
       case "challenge":
@@ -953,6 +961,19 @@
     window.scrollTo(0, 0);
   }
 
+  // A quiz object (q1/q3) is usable only with >=2 non-empty string options
+  // and an integer `correct` index inside the options. Malformed data is
+  // nulled in loadData so no quiz consumer can render garbage.
+  function isValidQuiz(q) {
+    if (!q || typeof q !== "object") return false;
+    var opts = q.opts;
+    if (!Array.isArray(opts) || opts.length < 2) return false;
+    for (var i = 0; i < opts.length; i++) {
+      if (typeof opts[i] !== "string" || !opts[i].trim()) return false;
+    }
+    return Number.isInteger(q.correct) && q.correct >= 0 && q.correct < opts.length;
+  }
+
   function loadData() {
     return Promise.all([
       fetch("data/content.json").then(function (r) { return r.json(); }),
@@ -961,6 +982,17 @@
       fetch("data/plan.json").then(function (r) { return r.json(); }),
     ]).then(function (all) {
       KALIMA.content = all[0];
+      // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
+      // dialogue quiz, quiz modes, challenge and placement never render
+      // garbage option buttons (e.g. the old Part 03/06 q3s whose opts were
+      // the question split into single characters).
+      var dropped = 0;
+      KALIMA.content.forEach(function (d) {
+        ["q1", "q3"].forEach(function (f) {
+          if (d[f] && !isValidQuiz(d[f])) { d[f] = null; dropped++; }
+        });
+      });
+      if (dropped) console.warn("KALIMA: dropped " + dropped + " invalid quiz object(s) (q1/q3).");
       KALIMA.media = all[1];
       KALIMA.pte = all[2];
       KALIMA.plan = all[3];
@@ -978,7 +1010,7 @@
     el: el, esc: esc, toast: toast, navigate: navigate,
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, speak: speak,
-    scoreText: scoreText, bestScore: bestScore, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    scoreText: scoreText, bestScore: bestScore, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,
