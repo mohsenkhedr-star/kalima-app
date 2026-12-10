@@ -1093,7 +1093,7 @@
   function renderPTE(el) {
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "بنك التدريب على الامتحانات 🎓"));
-    el.appendChild(mkEl("p", "muted", "٧٥ سؤال تدريب على اختبارات الإنجليزية الدولية — تحدث، استماع، قراءة، كتابة."));
+    el.appendChild(mkEl("p", "muted", "٧٥ سؤال تدريب على اختبارات IELTS وTOEFL وPTE — تحدث، استماع، قراءة، كتابة."));
     var section = "All", type = "All";
     var wrap = mkEl("div");
     el.appendChild(wrap);

@@ -385,7 +385,7 @@
      ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
-     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", "٧٥ سؤال تدريب على اختبارات الإنجليزية الدولية — تحدث، استماع، قراءة، كتابة"]]
+     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", "٧٥ سؤال تدريب على اختبارات IELTS وTOEFL وPTE"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
         card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
