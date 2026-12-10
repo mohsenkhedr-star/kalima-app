@@ -33,7 +33,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); bord
 .gold { color: var(--gold); }
 .small { font-size: .92rem; }
 .center { text-align: center; }
-[dir="ltr"] .ltr { direction: ltr; text-align: left; }
+/* English text inside the RTL page: .ltr must actually set LTR + left
+   alignment on its own. (Round 3.2 bug 12: the old selector scoped .ltr
+   under a dir=ltr ancestor, which never matches on this dir=rtl page, so
+   every .ltr English sentence — incl. the exam-bank card — rendered
+   right-aligned.) */
+.ltr { direction: ltr; text-align: left; }
 
 /* header / nav */
 header.topbar {
@@ -209,8 +214,13 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .pie-wrap { text-align: center; margin: .5rem auto 1rem; max-width: 340px; }
 .results-pie { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; animation: pieIn .6s ease; }
 @keyframes pieIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
-.pie-num { font-size: 2.2rem; font-weight: 800; fill: var(--teal); }
-.pie-num-sub { font-size: .95rem; fill: var(--muted); }
+/* Round 3.2 (bug 1): the donut centre % must fit INSIDE the hole at every
+   score. The old 2.2rem "100%" (~82 user units) was wider than the 56-unit
+   hole and — with no text-anchor — started at the centre and ran right,
+   overlapping the ring and the caption. 1.15rem + text-anchor:middle keeps
+   even "100%" (~43 units) inside, with the caption clear below it. */
+.pie-num { font-size: 1.15rem; font-weight: 800; fill: var(--teal); text-anchor: middle; }
+.pie-num-sub { font-size: .8rem; fill: var(--muted); text-anchor: middle; }
 .pie-legend { text-align: start; max-width: 340px; margin: 0 auto 1rem; }
 .pie-legend-row { display: flex; align-items: center; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; }
 .pie-legend-row:last-child { border-bottom: none; }
@@ -258,4 +268,36 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .level-chip .en-sub { margin: 0; }
 .level-retake { color: var(--muted); font-size: .95rem; }
 /* Placement stage deep link: highlight the target plan day. */
+/* Round 3.2 (bug 8): the fixed header overlaps the top of the target day
+   when jumping via #/plan/day-N — scroll-margin keeps the whole card
+   below the sticky header. */
+.plan-day-card { scroll-margin-top: 90px; }
 .plan-day-target { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- round 3.2 — per-skill feedback + equivalents table (bugs 4, N) ---------- */
+.skill-feedback { font-size: 1rem; font-weight: 700; color: var(--teal); margin: .4rem 0 .1rem; line-height: 1.6; }
+.skill-feedback-en { font-size: .95rem; color: var(--muted); margin: 0 0 .3rem; line-height: 1.6; }
+/* CEFR equivalents table: 4 columns, compact, fits 360px (scrolls inside
+   the card only if a very narrow screen still overflows). */
+.equiv-table-wrap { overflow-x: auto; margin: .6rem 0; }
+.equiv-table { width: 100%; border-collapse: collapse; font-size: .98rem; line-height: 1.5; }
+.equiv-table th, .equiv-table td { border: 1px solid var(--line); padding: .45em .5em; text-align: center; }
+.equiv-table th { background: var(--teal); color: #fff; }
+.equiv-table th .small { color: #bcd8d2; }
+.equiv-user-row td { background: var(--gold-soft); font-weight: 800; }
+.equiv-note { display: block; font-size: .78rem; color: var(--muted); font-weight: 400; line-height: 1.4; }
+
+/* ---------- round 3.2 — per-skill improvement guidance (task O) ---------- */
+.skill-guide { border-top: 1px dashed var(--line); margin-top: .5rem; padding-top: .5rem; }
+.skill-guide-title { font-weight: 800; color: var(--teal); margin: .2rem 0; font-size: 1.02rem; }
+.skill-guide-en { font-size: .95rem; color: var(--muted); margin: .1rem 0 .3rem; line-height: 1.6; }
+.skill-guide p { margin: .25rem 0; line-height: 1.6; }
+.skill-guide-links { display: flex; flex-wrap: wrap; gap: .4rem .8rem; max-width: 100%; }
+.skill-guide-links a { white-space: normal; }
+
+/* ---------- round 3.2 — playback speed control ---------- */
+/* Small inline selector next to listen/play buttons. The site sets
+   select{width:100%} globally, so this overrides back to auto — otherwise
+   the control would stretch full-width and break the row at 360px. */
+.speed-ctl { display: inline-flex; align-items: center; gap: .3rem; font-size: .92rem; font-weight: 700; color: var(--teal); white-space: nowrap; }
+.speed-select { width: auto; min-width: 0; padding: .3em .5em; font-size: .95rem; }

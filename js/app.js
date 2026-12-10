@@ -23,6 +23,56 @@
   // -> tts() leak) and a stale playAll chain step can never resume.
   var audioGen = 0;
 
+  // Playback speed (round 3.2): 1 / 0.75 / 0.5, applied to MP3 playback
+  // (audioEl.playbackRate) and to the TTS fallback (utterance.rate).
+  // Persisted in Store ("playbackSpeed") and mirrored in localStorage
+  // ("kalima_speed") so it is available synchronously at play time and
+  // survives reloads. Default 1x.
+  var SPEEDS = [1, 0.75, 0.5];
+  var playRate = 1;
+  try {
+    var savedRate = parseFloat(localStorage.getItem("kalima_speed") || "1");
+    if (SPEEDS.indexOf(savedRate) !== -1) playRate = savedRate;
+  } catch (e) {}
+  // Reconcile with the Store value once it loads (setPlayRate writes both,
+  // so they agree in practice — but Store is the canonical record).
+  if (window.Store) {
+    try {
+      Store.get("playbackSpeed", null).then(function (v) {
+        var r = parseFloat(v);
+        if (SPEEDS.indexOf(r) !== -1 && r !== playRate) { playRate = r; syncSpeedSelectors(); }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function setPlayRate(r) {
+    r = parseFloat(r);
+    if (SPEEDS.indexOf(r) === -1) r = 1;
+    playRate = r;
+    try { localStorage.setItem("kalima_speed", String(r)); } catch (e) {}
+    if (window.Store) { try { Store.set("playbackSpeed", r); } catch (e) {} }
+    if (audioEl) { try { audioEl.playbackRate = r; } catch (e) {} }
+    syncSpeedSelectors();
+  }
+  function getPlayRate() { return playRate; }
+  function speedLabel(r) { return r === 1 ? "عادي 1×" : (r === 0.75 ? "بطيء 0.75×" : "أبطأ 0.5×"); }
+  // One shared speed selector, rendered next to every listen/play button
+  // (dialogue lines, placement listening, exam-bank listening/speaking).
+  // A single delegated change listener keeps every copy in sync, so a
+  // choice made in one place applies everywhere, including later renders.
+  function speedSelectorHtml() {
+    return '<label class="speed-ctl">السرعة: <select class="speed-select" aria-label="سرعة التشغيل">' +
+      SPEEDS.map(function (r) {
+        return '<option value="' + r + '"' + (r === playRate ? " selected" : "") + ">" + speedLabel(r) + "</option>";
+      }).join("") + "</select></label>";
+  }
+  function syncSpeedSelectors() {
+    document.querySelectorAll(".speed-select").forEach(function (s) { s.value = String(playRate); });
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t && t.classList && t.classList.contains("speed-select")) setPlayRate(t.value);
+  });
+
   /* ---------- tiny helpers ---------- */
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -125,7 +175,7 @@
           u.lang = opts.lang || (accent === "en-GB" ? "en-GB" : "en-US");
           var v = pickVoice(u.lang, opts.gender);
           if (v) u.voice = v;
-          u.rate = 0.95;
+          u.rate = playRate; // round 3.2: the chosen playback speed (1 / 0.75 / 0.5)
           u.onend = function () { resolve(true); };
           u.onerror = function () { resolve(false); };
           window.speechSynthesis.speak(u);
@@ -196,6 +246,7 @@
         if (!audioEl) audioEl = new Audio();
         audioEl.pause();
         audioEl.src = url;
+        audioEl.playbackRate = playRate; // round 3.2: chosen playback speed
         audioEl.onended = function () { done(true); };
         audioEl.onerror = function () { tts(); };
         var p = audioEl.play();
@@ -219,6 +270,7 @@
         if (!audioEl) audioEl = new Audio();
         audioEl.pause();
         audioEl.src = url;
+        audioEl.playbackRate = playRate; // round 3.2: chosen playback speed
         audioEl.onended = function () { done(true); };
         audioEl.onerror = function () { done(false); };
         var p = audioEl.play();
@@ -404,38 +456,9 @@
   }
 
   /* ---------- views ---------- */
-  // Count-up animation for the home stats strip (Task K): the final numbers
-  // are already rendered in the HTML, so if IntersectionObserver or
-  // requestAnimationFrame is missing the strip simply stays static — never
-  // blank, never wrong. Fires once, the first time the strip scrolls in.
-  function animateStats(strip) {
-    if (!strip || !("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
-    var nums = strip.querySelectorAll(".stats-num[data-n]");
-    if (!nums.length) return;
-    var done = false;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (done || !e.isIntersecting) return;
-        done = true;
-        io.disconnect();
-        var t0 = null;
-        function frame(ts) {
-          if (t0 === null) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 800);
-          var eased = 1 - Math.pow(1 - p, 2);
-          nums.forEach(function (n) {
-            var target = parseInt(n.getAttribute("data-n"), 10) || 0;
-            n.textContent = arDigits(Math.round(target * eased));
-          });
-          if (p < 1) window.requestAnimationFrame(frame);
-          else nums.forEach(function (n) { n.textContent = arDigits(parseInt(n.getAttribute("data-n"), 10) || 0); });
-        }
-        window.requestAnimationFrame(frame);
-      });
-    }, { threshold: 0.3 });
-    io.observe(strip);
-  }
-
+  // Round 3.2 (bug 10): the stats strip renders its final live numbers
+  // immediately, with NO count-up animation — the animation showed wrong
+  // intermediate values on load. animateStats was removed entirely.
   function vHome() {
     // Task M: new-user onboarding slot — the FIRST thing on the home page.
     // Filled asynchronously below (banner while no placement is saved, level
@@ -481,7 +504,6 @@
     }
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
-    animateStats(siteStats);
 
     var stats = el("div", "grid grid-3");
     view.appendChild(stats);
@@ -533,7 +555,7 @@
      ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
-     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات IELTS وTOEFL وPTE"]]
+     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و<bdi>TOEFL</bdi> و<bdi>PTE</bdi>"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
         card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
@@ -578,12 +600,16 @@
     var media = KALIMA.media[id] || {};
     Store.recordActivity();
     var head = el("div", "card");
+    // Round 3.2 (bug 9): show the title ONCE. The head used to render the
+    // title in Arabic (h2) AND in English (a line below), and for 96/229
+    // dialogues the "situation" paragraphs repeat the title verbatim too —
+    // so the same words appeared two or three times. Now: one h2, and the
+    // situation lines render only when they actually add new text.
     head.innerHTML =
       "<p class='muted'>" + esc(d.section.ar) + " · " + esc(bookOf(d.book).titleAr) + "</p>" +
       "<h2>" + esc(d.titleAr || d.titleEn) + "</h2>" +
-      '<p class="ltr">' + esc(d.titleEn) + "</p>" +
-      "<p>" + esc(d.situationAr || "") + "</p>" +
-      '<p class="muted ltr">' + esc(d.situationEn || "") + "</p>";
+      ((d.situationAr && d.situationAr !== d.titleAr && d.situationAr !== d.titleEn) ? "<p>" + esc(d.situationAr) + "</p>" : "") +
+      ((d.situationEn && d.situationEn !== d.titleEn && d.situationEn !== d.titleAr) ? '<p class="muted ltr">' + esc(d.situationEn) + "</p>" : "");
     view.appendChild(head);
 
     // video (try candidates in order) or scene image
@@ -623,6 +649,7 @@
     ctrl.innerHTML =
       '<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">' +
       '<button class="btn btn-teal" id="btn-playall">▶ اسمع الحوار كامل</button>' +
+      speedSelectorHtml() +
       '<button class="btn btn-gold" id="btn-record">🎙️ سجّل صوتك</button>' +
       '<button class="btn btn-ghost" id="btn-stop">⏹ إيقاف</button>' +
       '<span class="accent-toggle"><button id="acc-gb" class="' + (accent === "en-GB" ? "on" : "") + '">🇬🇧 بريطاني</button>' +
@@ -668,6 +695,7 @@
         (line.tr ? '<div class="line-tr">' + esc(line.tr) + "</div>" : "") +
         '<div class="line-actions">' +
         '<button class="audio-btn" data-line-btn="' + i + '">🔊 اسمع</button>' +
+        speedSelectorHtml() +
         '<button class="audio-btn" data-rec-btn="' + i + '">🎙️ سجّل وقارن</button>' +
         "</div><div class='rec-result small'></div>";
       row.querySelector("[data-line-btn]").addEventListener("click", function (ev) {
@@ -1105,9 +1133,9 @@
       : Store.get("planDay", 1);
     wantDay.then(function (day) {
       KALIMA.plan.forEach(function (d) {
-        var card = el("div", "card");
+        var card = el("div", "card plan-day-card");
         var isToday = d.day === day;
-        if (isToday && deepDay != null) card.className = "card plan-day-target";
+        if (isToday && deepDay != null) card.className = "card plan-day-card plan-day-target";
         card.innerHTML = "<h3>اليوم " + d.day + (isToday ? " — 👈 النهاردة" : "") + ": " + esc(d.titleAr) + "</h3>" +
           '<p class="muted">' + esc(d.focusAr) + "</p>" +
           (d.dialogues || []).map(function (id) {
@@ -1223,6 +1251,7 @@
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, playUrl: playUrl, speak: speak,
     scoreText: scoreText, bestScore: bestScore, arDigits: arDigits, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    getPlayRate: getPlayRate, setPlayRate: setPlayRate, speedSelectorHtml: speedSelectorHtml,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,
