@@ -85,6 +85,15 @@
    "i've", "you've", "we've", "they've", "i'll", "you'll", "he'll", "she'll",
    "we'll", "they'll", "i'd", "you'd", "he'd", "she'd", "we'd", "they'd"
   ].forEach(function (w) { GRAMMAR_STOP[w] = true; });
+  // Round 3.4 (fix 4): hyphenated compounds ("sister-city") must never
+  // collapse into a glued-together non-word — the hyphen becomes a space,
+  // so the word is "sister city". Curly apostrophes (’ U+2019, used all
+  // over the dialogue data) are normalised to straight ones FIRST — without
+  // that, "you’re" became "youre", which dodged the GRAMMAR_STOP list
+  // (it holds "you're") and could be blanked as a nonsense target.
+  function cleanWord(w) {
+    return String(w || "").replace(/[\u2018\u2019]/g, "'").replace(/-/g, " ").replace(/[^A-Za-z' ]/g, "").replace(/\s+/g, " ").trim();
+  }
   // Blank one content word in a sentence. Returns
   // {shown, target, completed, opts} or null when no good blank exists.
   function blankGrammar(sent, allDlg) {
@@ -95,13 +104,13 @@
     var cands = ws.map(function (w, i) { return { w: w, i: i }; })
       .filter(function (o) {
         if (o.i === 0 || o.i === ws.length - 1) return false; // never first/last word
-        var c = o.w.replace(/[^A-Za-z']/g, "");
+        var c = cleanWord(o.w);
         if (c.length < 4) return false;
         return !GRAMMAR_STOP[c.toLowerCase()];
       });
     if (!cands.length) return null;
     var pick = cands[Math.floor(Math.random() * cands.length)];
-    var target = pick.w.replace(/[^A-Za-z']/g, "");
+    var target = cleanWord(pick.w);
     // Keep the blanked word's trailing punctuation (e.g. "tea," ->
     // "________,") so the prompt stays a complete punctuated sentence.
     var trailingPunct = (pick.w.match(/[.!?,;:]+$/) || [""])[0];
@@ -109,7 +118,7 @@
     var lowerTarget = target === target.toLowerCase();
     var others = [];
     (allDlg || []).forEach(function (x) { x.lines.forEach(function (l) { l.en.split(/\s+/).forEach(function (w) {
-      var c = w.replace(/[^A-Za-z']/g, "");
+      var c = cleanWord(w);
       if (c.length < 4) return;
       if (norm(c) === norm(target) || others.indexOf(c) !== -1) return;
       if (GRAMMAR_STOP[c.toLowerCase()]) return;
@@ -927,7 +936,13 @@
   function scoreWriting(text, prompt) {
     var t = norm(text).replace(/\bneighbor\b/g, "neighbour");
     var n = wordsOf(t).length;
-    var found = prompt.keywords.filter(function (k) { return (" " + t + " ").indexOf(" " + k + " ") !== -1; });
+    // Round 3.4: a keyword also counts in possessive form ("tomorrow's
+    // class" counts for "tomorrow") — the strict word-boundary check
+    // docked 15 points for a correct answer. (Found by run 2: the teacher
+    // prompt's mirror answer scored 85 instead of 100.)
+    var found = prompt.keywords.filter(function (k) {
+      return (" " + t + " ").indexOf(" " + k + " ") !== -1 || (" " + t + " ").indexOf(" " + k + "'s ") !== -1;
+    });
     var kwPart = prompt.keywords.length ? (found.length / prompt.keywords.length) * 60 : 60;
     var lenPart = (n >= prompt.minWords && n <= 60) ? 40 : (n >= 8 ? 28 : 16);
     return { score: Math.round(kwPart + lenPart), n: n, found: found, total: prompt.keywords.length };
@@ -1174,6 +1189,10 @@
   // labelled sub-line. A2/A1 have NO official 0–120 mapping, so their
   // main value says so explicitly — the dash never sits next to a
   // range that looks invented.
+  // Round 3.4 (fix 1): the A2/A1 main value now scopes the "not defined"
+  // to the 0–120 scale — "غير محدد رسمياً على مقياس 0–120" — because
+  // the 1–6 values ARE official ETS new-scale mappings; only the 0–120
+  // mapping is unpublished for A2/A1.
   var CEFR_EQUIV = {
     C2: { ielts: "8.5–9.0", toefl: { range: "114–120", scale: "6.0" }, pte: "85–90" },
     C1: { ielts: "7.0–8.0", toefl: { range: "95–113", scale: "5.0–5.5" }, pte: "76–84" },
@@ -1188,7 +1207,7 @@
     return v;
   }
   function toeflCell(t) {
-    var main = t.range ? t.range : "غير محدد رسمياً (0–120)";
+    var main = t.range ? t.range : "غير محدد رسمياً على مقياس 0–120";
     return main + "<span class='equiv-note'>المقياس الجديد (1–6): " + t.scale + "</span>";
   }
   var equivHtml = "<h3>مستواك يعادل تقريباً:</h3>" +
@@ -1271,7 +1290,25 @@
       renderPlacementResults(stage2, saved, function () { renderPlacement(el); });
     }
     Store.get("placementResult", null).then(function (saved) {
-      if (!saved || !saved.level || !Array.isArray(saved.answers)) return;
+      if (!saved || !saved.level || !Array.isArray(saved.answers)) {
+        // Round 3.4 (fix 6): legacy save — level + % only (pre-3.3 profile),
+        // no full result record. Show a retake-only card: no "شوف النتيجة",
+        // because the per-skill result was never saved.
+        Store.get("placement", null).then(function (legacy) {
+          if (!legacy || !legacy.level) return;
+          var whenL = "";
+          try { whenL = new Date(legacy.at).toLocaleDateString("ar-EG"); } catch (e) {}
+          var pctL = (legacy.score != null) ? legacy.score + "%" : "";
+          var cardL = mkEl("div", "card center");
+          cardL.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
+            "<p>مستواك: <b class='gold'>" + esc(legacy.level) + " — " + esc(levelAr(legacy.level)) + "</b>" + (pctL ? " · " + pctL : "") + (whenL ? " · " + esc(whenL) : "") + "</p>" +
+            "<p class='muted'>نتيجتك دي من اختبار قديم، والنتيجة الكاملة مش محفوظة — عيد الاختبار عشان تشوف التفاصيل.</p>" +
+            "<p><button class='btn btn-gold' id='pl-retake-legacy'>عيد الاختبار ↺</button></p>";
+          el.appendChild(cardL);
+          cardL.querySelector("#pl-retake-legacy").addEventListener("click", function () { renderPlacement(el); });
+        });
+        return;
+      }
       var when = "";
       try { when = new Date(saved.at).toLocaleDateString("ar-EG"); } catch (e) {}
       var card = mkEl("div", "card center");
@@ -1355,7 +1392,12 @@
           opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
-      pickN(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; }), 4).forEach(function (d) {
+      // Round 3.4: keep trying dialogues until 4 are built (or the pool
+      // runs out) — a dialogue whose lines yield no good blank must not
+      // shrink the test below 20 questions.
+      var grammarBuilt = 0;
+      shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; })).forEach(function (d) {
+        if (grammarBuilt >= 4) return;
         var avail = longLinesOf(d);
         if (!avail.length) return;
         var line = avail[Math.floor(Math.random() * avail.length)].l;
@@ -1372,6 +1414,7 @@
         markDlg(d); usedLines[lineKey(line.en)] = true;
         qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: bg.shown,
           opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed });
+        grammarBuilt++;
       });
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
       pickN(allDlg.filter(function (d) {
