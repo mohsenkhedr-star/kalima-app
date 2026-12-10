@@ -286,6 +286,10 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .equiv-table th .small { color: #bcd8d2; }
 .equiv-user-row td { background: var(--gold-soft); font-weight: 800; }
 .equiv-note { display: block; font-size: .78rem; color: var(--muted); font-weight: 400; line-height: 1.4; }
+/* Round 3.3 (bug 3): a button that looks like an inline link — used for
+   the exam-bank breadcrumb and other in-page "back" actions, where a real
+   <a href="#/..."> would be dead (same-route hash, no hashchange fires). */
+.link-btn { background: none; border: none; padding: 0; margin: 0; font: inherit; color: var(--teal, #0e7490); text-decoration: underline; cursor: pointer; }
 
 /* ---------- round 3.2 — per-skill improvement guidance (task O) ---------- */
 .skill-guide { border-top: 1px dashed var(--line); margin-top: .5rem; padding-top: .5rem; }

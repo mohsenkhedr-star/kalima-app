@@ -4,7 +4,6 @@
 (function () {
   "use strict";
   var CFG = window.KALIMA_CONFIG;
-  var FREE_N = CFG.FREE_PER_SECTION;
   var view = document.getElementById("view");
   var nav = document.getElementById("mainnav");
   var chip = document.getElementById("userchip");
@@ -17,6 +16,16 @@
   var accent = localStorage.getItem("kalima_accent") || "en-GB";
   var audioEl = null;
   var stopAll = false;
+  // Round 3.3 (bug 6): safety caps for audio that never reports back.
+  // If neither onend nor onerror fires, the listen button must not stay
+  // stuck on "⏸ إيقاف" — the cap resolves the play as failure so the
+  // button resets and the failure note shows. TTS_SAFETY_MS scales with
+  // the chosen playback speed at the call site (slow speech legitimately
+  // takes longer). Both are testable via window.App (the harness sets
+  // them short). Defaults: TTS 10s (longest line is 108 chars ≈ 7s of
+  // speech at 1x), MP3 30s (a dialogue-line clip is only a few seconds).
+  var TTS_SAFETY_MS = 10000;
+  var AUDIO_SAFETY_MS = 30000;
   // Generation token for all audio playback (Task G): bumped by
   // stopAudio(). Every playLine/speak callback checks it and stays silent
   // when stale, so stopping can never START audio (the old src="" onerror
@@ -96,9 +105,28 @@
   function bookOf(id) { return CFG.BOOKS.find(function (b) { return b.id === id; }); }
   function byId(id) { return KALIMA.byId[id]; }
   function dialoguesOf(bookId) { return KALIMA.byBook[bookId] || []; }
-  function isFree(d) { return d.num <= FREE_N; }
+  // Task P (round 3.3): FREE = 25% of each book, DETERMINISTIC mixed
+  // spread — every 4th dialogue by position within its book (num is 1..N
+  // unique per book), so the free set covers all sections/topics, not just
+  // the start. Same set on every load, for every user — never Math.random.
+  // 58 free of 229 (25.3%): vol1 22, vol2-1 4, vol2-2 5, vol2-3 5,
+  // vol2-4 4, vol2-5 5, vol2-6 5, vol3 8.
+  function isFree(d) { return ((d.num - 1) % CFG.FREE_EVERY) === 0; }
   function isSubscribed() { return !!(window.Auth && Auth.user && Auth.user.subscribed); }
   function isLocked(d) { return !isSubscribed() && !isFree(d); }
+  function freeDialogueCount() { return (KALIMA.content || []).filter(isFree).length; }
+  // Task P (round 3.3): free bank items = deterministic 25% spread within
+  // EACH item type, by ID order within the type (every 4th item). 49 free
+  // of 175 (28%): each of the 11 types is 25–30% free. Replaces the old
+  // dialogue-linked gating (practice.js allowedItems).
+  function isBankItemFree(it) {
+    var pte = KALIMA.pte || [];
+    var same = pte.filter(function (x) { return x.type === it.type; });
+    same.sort(function (a, b) { return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0); });
+    for (var i = 0; i < same.length; i++) if (same[i].id === it.id) return i % 4 === 0;
+    return false;
+  }
+  function freeBankCount() { return (KALIMA.pte || []).filter(isBankItemFree).length; }
   function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("ar-EG"); } catch (e) { return ""; } }
 
   /* ---------- speech (device TTS fallback — only for lines with no MP3) ---------- */
@@ -176,10 +204,25 @@
           var v = pickVoice(u.lang, opts.gender);
           if (v) u.voice = v;
           u.rate = playRate; // round 3.2: the chosen playback speed (1 / 0.75 / 0.5)
-          u.onend = function () { resolve(true); };
-          u.onerror = function () { resolve(false); };
+          var settled = false;
+          function settle(ok) {
+            if (settled) return; settled = true;
+            clearTimeout(estTimer); clearTimeout(safeTimer);
+            resolve(ok);
+          }
+          u.onend = function () { settle(true); };
+          u.onerror = function () { settle(false); };
           window.speechSynthesis.speak(u);
-          setTimeout(function () { resolve(true); }, Math.max(4000, text.length * 160));
+          // "Probably finished" estimate (unchanged): some voices never
+          // fire onend for long lines — assume the line played through.
+          var estTimer = setTimeout(function () { settle(true); }, Math.max(4000, text.length * 160));
+          // Round 3.3 (bug 6): HARD safety cap — if neither onend nor
+          // onerror fires at all (dead TTS, no audio device), the listen
+          // button must not stay stuck on "⏸ إيقاف": resolve as failure
+          // so the button resets and the failure note shows. Scales with
+          // the chosen speed, because slow speech legitimately takes
+          // longer. Testable via App.TTS_SAFETY_MS (harness sets it short).
+          var safeTimer = setTimeout(function () { settle(false); }, TTS_SAFETY_MS / (playRate || 1));
         } catch (e) { resolve(false); }
       });
     });
@@ -235,9 +278,11 @@
     return new Promise(function (resolve) {
       var finished = false;
       var ttsStarted = false;
-      function done(ok) { if (finished) return; finished = true; if (btn) btn.classList.remove("playing"); resolve(ok); }
+      var mp3Timer = null;
+      function done(ok) { if (finished) return; finished = true; if (mp3Timer) clearTimeout(mp3Timer); if (btn) btn.classList.remove("playing"); resolve(ok); }
       function tts() {
         if (ttsStarted) return; ttsStarted = true;
+        if (mp3Timer) { clearTimeout(mp3Timer); mp3Timer = null; }
         if (gen !== audioGen) { done(false); return; } // stopped: stay silent
         speak(line.en, { gender: line.gender }).then(done);
       }
@@ -249,6 +294,9 @@
         audioEl.playbackRate = playRate; // round 3.2: chosen playback speed
         audioEl.onended = function () { done(true); };
         audioEl.onerror = function () { tts(); };
+        // Round 3.3 (bug 6): safety cap — an MP3 that never ends or errors
+        // (stalled load, dead audio) must not leave the button stuck.
+        mp3Timer = setTimeout(function () { done(false); }, AUDIO_SAFETY_MS);
         var p = audioEl.play();
         if (p && p.catch) p.catch(function () { tts(); });
       } catch (e) { tts(); }
@@ -265,7 +313,8 @@
     if (btn) btn.classList.add("playing");
     return new Promise(function (resolve) {
       var finished = false;
-      function done(ok) { if (finished) return; finished = true; if (btn) btn.classList.remove("playing"); resolve(ok); }
+      var mp3Timer = null;
+      function done(ok) { if (finished) return; finished = true; if (mp3Timer) clearTimeout(mp3Timer); if (btn) btn.classList.remove("playing"); resolve(ok); }
       try {
         if (!audioEl) audioEl = new Audio();
         audioEl.pause();
@@ -273,6 +322,9 @@
         audioEl.playbackRate = playRate; // round 3.2: chosen playback speed
         audioEl.onended = function () { done(true); };
         audioEl.onerror = function () { done(false); };
+        // Round 3.3 (bug 6): same safety cap as playLine — a clip that
+        // never ends/errors must not leave the button stuck.
+        mp3Timer = setTimeout(function () { done(false); }, AUDIO_SAFETY_MS);
         var p = audioEl.play();
         if (p && p.catch) p.catch(function () { done(false); });
       } catch (e) { done(false); }
@@ -369,12 +421,13 @@
   }
 
   /* ---------- gating ---------- */
-  // Free dialogues (first FREE_N per book) open WITHOUT an account — viewing
-  // lines, playing audio/video and doing the quiz need no sign-in.
-  // Only locked dialogues (4th+) show the paywall, and no sign-in is needed
-  // to see it. Saving progress needs no account either: guests save locally
-  // in this browser (Store "guest" bucket); signing in (header button,
-  // optional) only syncs progress across devices once Firebase is live.
+  // Free dialogues (every 4th per book — 25%, Task P) open WITHOUT an
+  // account — viewing lines, playing audio/video and doing the quiz need
+  // no sign-in. Only locked dialogues show the paywall, and no sign-in is
+  // needed to see it. Saving progress needs no account either: guests save
+  // locally in this browser (Store "guest" bucket); signing in (header
+  // button, optional) only syncs progress across devices once Firebase
+  // is live.
   function requireAccess(d) {
     if (isLocked(d)) { showUpgrade(d); return false; }
     return true;
@@ -385,7 +438,7 @@
       '<div style="font-size:2.4rem">🔒</div>' +
       '<h2>الحوار ده للمشتركين</h2>' +
       (d ? "<p>«" + esc(d.titleEn) + "» — " + esc(d.titleAr) + "</p>" : "") +
-      "<p>أول " + FREE_N + " حوارات في كل قسم مجاناً. باقي الحوارات والتدريبات الكاملة بالاشتراك الشهري.</p>" +
+      "<p>٢٥٪ من الحوارات في كل كتاب مجاناً — كل حوار رابع (" + arDigits(freeDialogueCount()) + " حوار مجاني من أصل " + arDigits((KALIMA.content || []).length) + "). باقي الحوارات والتدريبات الكاملة بالاشتراك الشهري.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
       '<p class="muted">اشتراك شهري — إلغاء في أي وقت. الدفع لسه متوصلش: مزوّد الدفع (مثل Stripe) لسه متحددش، فالاشتراك هيتفعّل أول ما نوصّل الدفع.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
@@ -409,7 +462,7 @@
       '<p class="ltr small muted">' + esc(b.titleEn) + "</p>" +
       "<p>" + esc(b.blurbAr) + "</p>" +
       "<p><span class='chip'>" + ds.length + " حوار</span>" +
-      "<span class='badge-free'>" + FREE_N + " مجاناً</span></p>" +
+      "<span class='badge-free'>" + ds.filter(isFree).length + " مجاناً</span></p>" +
       '<p><span class="price">الكتاب على Payhip: $' + b.payhipPrice.toFixed(2) + "</span> " +
       '<a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">اشترِ الكتاب</a></p>' +
       '<button class="btn btn-teal btn-block">افتح الحوارات</button>';
@@ -466,16 +519,16 @@
     var onboard = el("div", "onboard-slot");
     view.appendChild(onboard);
     var day = new Date().getDate();
-    // Daily pick must always be a FREE dialogue (first FREE_N per book),
-    // so a visitor without a subscription can actually open it.
+    // Daily pick must always be a FREE dialogue (every 4th per book — 25%,
+    // Task P), so a visitor without a subscription can actually open it.
     var freePool = KALIMA.content.filter(function (d) { return isFree(d); });
     var pick = freePool[(day * 7) % freePool.length];
     var hero = el("div", "hero");
     hero.innerHTML =
       "<h1>اتعلّم إنجليزي من مواقف حقيقية مصوّرة 🎬</h1>" +
       "<p class='en-sub'>Learn English from real-life situations</p>" +
-      "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. أول " + FREE_N + " حوارات في كل قسم مجاناً، والباقي باشتراك شهري $٤٫٩٩.</p>" +
-      "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. First " + FREE_N + " dialogues per section free, the rest $4.99/month.</p>" +
+      "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. ٢٥٪ من الحوارات مجاناً في كل كتاب، والباقي باشتراك شهري $٤٫٩٩.</p>" +
+      "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. 25% of the dialogues in every book free, the rest $4.99/month.</p>" +
       '<div class="cta-row"><a class="btn btn-gold" href="#/books">ابدأ من كتبي 📚</a>' +
       '<a class="btn btn-ghost" href="#/placement" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)">اختبر مستواك 🎯</a></div>';
     view.appendChild(hero);
@@ -555,7 +608,7 @@
      ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
-     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و<bdi>TOEFL</bdi> و<bdi>PTE</bdi>"]]
+     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
         card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
@@ -572,7 +625,7 @@
 
   function vBooks() {
     view.appendChild(el("h2", "section-title", "كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار"));
-    view.appendChild(el("p", "muted", "أول " + FREE_N + " حوارات في كل كتاب مجاناً — افتحها من غير حساب. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("p", "muted", "٢٥٪ من الحوارات في كل كتاب مجاناً (كل حوار رابع) — افتحها من غير حساب. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
     view.appendChild(grid);
@@ -1062,7 +1115,7 @@
     wrap.innerHTML =
       "<h2 class='section-title'>اشتراكي</h2>" +
       '<div class="grid grid-2">' +
-      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>أول ' + FREE_N + ' حوارات في كل قسم (' + (FREE_N * CFG.BOOKS.length) + ' حوار)</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
+      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٢٥٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجاناً</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
       "<ul><li>كل الـ " + arDigits((KALIMA.content || []).length) + " حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
@@ -1249,15 +1302,34 @@
   window.App = {
     el: el, esc: esc, toast: toast, navigate: navigate,
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
+    isBankItemFree: isBankItemFree, freeBankCount: freeBankCount, freeDialogueCount: freeDialogueCount,
+    get TTS_SAFETY_MS() { return TTS_SAFETY_MS; },
+    set TTS_SAFETY_MS(v) { TTS_SAFETY_MS = v; },
+    get AUDIO_SAFETY_MS() { return AUDIO_SAFETY_MS; },
+    set AUDIO_SAFETY_MS(v) { AUDIO_SAFETY_MS = v; },
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, playUrl: playUrl, speak: speak,
     scoreText: scoreText, bestScore: bestScore, arDigits: arDigits, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
     getPlayRate: getPlayRate, setPlayRate: setPlayRate, speedSelectorHtml: speedSelectorHtml,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,
+    lastNavWasBack: false, // round 3.3 (bug 2): set by the hashchange wrapper below
   };
 
-  window.addEventListener("hashchange", render);
+  // Round 3.3 (bug 2): tell a real Back/forward apart from a fresh
+  // navigation. A Back press fires popstate AND hashchange (popstate
+  // first); a link click, menu tap or location.hash assignment fires
+  // hashchange only. renderPlacement() restores the saved results only
+  // on a Back/forward return — a fresh navigation to #/placement always
+  // shows the intro, so a placement run started by navigation is never
+  // hijacked by a stale flag.
+  var backNav = false;
+  window.addEventListener("popstate", function () { backNav = true; });
+  window.addEventListener("hashchange", function () {
+    window.App.lastNavWasBack = backNav;
+    backNav = false;
+    render();
+  });
   if (window.Auth) Auth.onChange(updateChip);
   updateChip();
   loadData().then(function () {

@@ -1,7 +1,8 @@
 // KALIMA website — practice module (v1). Vanilla JS, no libraries.
 // Uses only window.KALIMA, window.Auth, window.Store and window.App helpers.
-// Free tier: first 3 dialogues per book (App.isFree). Non-subscribers only
-// ever train on free dialogues; locked content is never shown to them.
+// Free tier: 25% of the dialogues in each book (App.isFree — every 4th)
+// and 25% of the exam bank per type (App.isBankItemFree). Non-subscribers
+// only ever train on free content; locked content is never shown to them.
 (function () {
   "use strict";
 
@@ -41,6 +42,85 @@
     var m = String(en || "").match(/[^.!?]+[.!?]+["'”)]?/g);
     if (!m) return [String(en || "")];
     return m.map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  // Round 3.3 (bug 7): grammar fill-in-the-blank. The old builder blanked
+  // ANY word >= 4 letters, so it blanked function words ("from" in "I took
+  // both from the shelf") and sentence-final subordinate verbs ("means" in
+  // "...what the repeat authorisation means"), producing unnatural prompts
+  // with wrong-part-of-speech distractors ("Most", "nonessential").
+  // Rules now: blank only a CONTENT word (never a function word), never the
+  // first or last word of the sentence (the blank needs a continuation to
+  // constrain it); the sentence must start with a capital and end with
+  // terminal punctuation. Distractors match the target's case class (a
+  // lowercase target never gets a capitalised distractor like "Most"),
+  // are never function words, and are within +/-3 letters of the target's
+  // length, so the options are plausible words of the same rough class.
+  var GRAMMAR_STOP = {};
+  ["the", "a", "an",
+   "i", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us", "them",
+   "my", "your", "his", "its", "our", "their", "this", "that", "these", "those",
+   "who", "whom", "whose", "what", "which", "when", "where", "why", "how",
+   "all", "any", "some", "none", "no", "both", "each", "every", "either", "neither",
+   "one", "ones", "myself", "yourself", "himself", "herself", "itself", "ourselves", "themselves",
+   "from", "under", "over", "on", "in", "at", "to", "of", "for", "with", "by", "about",
+   "into", "through", "after", "before", "between", "among", "against", "without",
+   "within", "upon", "off", "out", "up", "down", "per", "via", "near", "behind",
+   "beside", "below", "above", "across", "along", "around", "beyond", "during",
+   "inside", "outside", "toward", "towards", "until", "onto",
+   "am", "is", "are", "was", "were", "be", "been", "being",
+   "have", "has", "had", "having", "do", "does", "did", "doing",
+   "will", "would", "shall", "should", "can", "could", "may", "might", "must",
+   "and", "but", "or", "nor", "so", "yet", "because", "if", "although", "though",
+   "while", "whereas", "since", "unless", "once", "as", "than", "then",
+   "not", "very", "just", "really", "still", "also", "even", "only", "quite",
+   "rather", "too", "such", "more", "most", "much", "many", "few", "little",
+   "own", "same", "other", "another", "here", "there", "now", "today",
+   "tomorrow", "yesterday", "always", "never", "sometimes", "often", "usually",
+   "already", "ever",
+   "don't", "doesn't", "didn't", "can't", "won't", "isn't", "aren't", "wasn't",
+   "weren't", "haven't", "hasn't", "hadn't", "couldn't", "wouldn't", "shouldn't",
+   "i'm", "you're", "he's", "she's", "it's", "we're", "they're", "that's",
+   "there's", "here's", "what's", "who's", "let's",
+   "i've", "you've", "we've", "they've", "i'll", "you'll", "he'll", "she'll",
+   "we'll", "they'll", "i'd", "you'd", "he'd", "she'd", "we'd", "they'd"
+  ].forEach(function (w) { GRAMMAR_STOP[w] = true; });
+  // Blank one content word in a sentence. Returns
+  // {shown, target, completed, opts} or null when no good blank exists.
+  function blankGrammar(sent, allDlg) {
+    var s = String(sent || "").trim();
+    if (!/^[A-Z]/.test(s) || !/[.!?]["'”)]?$/.test(s)) return null;
+    var ws = s.split(/\s+/);
+    if (ws.length < 4) return null;
+    var cands = ws.map(function (w, i) { return { w: w, i: i }; })
+      .filter(function (o) {
+        if (o.i === 0 || o.i === ws.length - 1) return false; // never first/last word
+        var c = o.w.replace(/[^A-Za-z']/g, "");
+        if (c.length < 4) return false;
+        return !GRAMMAR_STOP[c.toLowerCase()];
+      });
+    if (!cands.length) return null;
+    var pick = cands[Math.floor(Math.random() * cands.length)];
+    var target = pick.w.replace(/[^A-Za-z']/g, "");
+    // Keep the blanked word's trailing punctuation (e.g. "tea," ->
+    // "________,") so the prompt stays a complete punctuated sentence.
+    var trailingPunct = (pick.w.match(/[.!?,;:]+$/) || [""])[0];
+    var shown = ws.slice(); shown[pick.i] = "________" + trailingPunct;
+    var lowerTarget = target === target.toLowerCase();
+    var others = [];
+    (allDlg || []).forEach(function (x) { x.lines.forEach(function (l) { l.en.split(/\s+/).forEach(function (w) {
+      var c = w.replace(/[^A-Za-z']/g, "");
+      if (c.length < 4) return;
+      if (norm(c) === norm(target) || others.indexOf(c) !== -1) return;
+      if (GRAMMAR_STOP[c.toLowerCase()]) return;
+      if (lowerTarget && c !== c.toLowerCase()) return;
+      if (Math.abs(c.length - target.length) > 3) return;
+      others.push(c);
+    }); }); });
+    if (others.length < 3) return null;
+    var opts = shuffle([target].concat(pickN(others, 3)));
+    var completed = ws.slice(); completed[pick.i] = target + trailingPunct;
+    return { shown: shown.join(" "), target: target, completed: completed.join(" "), opts: opts };
   }
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -858,6 +938,313 @@
   function levelEn(l) {
     return { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced" }[l] || l;
   }
+  // Round 3.3 (bug 2): the placement RESULTS screen, extracted from
+  // finish() so it can render from a live run OR from a saved result
+  // (Store "placementResult"). `result` = {level, pct, correct, total,
+  // skippedN, recDay, answers: [{skill, ok, score, skipped?}], at}.
+  // `onRetake` re-renders the placement intro (retake button).
+  function renderPlacementResults(container, result, onRetake) {
+    var level = result.level, pct = result.pct, correct = result.correct,
+        total = result.total, skippedN = result.skippedN, recDay = result.recDay;
+    // Back from a guidance link must land back on THIS screen, not the
+    // intro: any link clicked inside the results arms a session flag that
+    // renderPlacement() reads (and clears) on its next render. Buttons
+    // (e.g. retake) do not arm it.
+    container.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest("a")) {
+        try { sessionStorage.setItem("kalima_show_placement_results", "1"); } catch (e) {}
+      }
+    });
+  // ---- 3D donut pie: one slice per skill, sized by that skill's share
+  // of TOTAL EARNED points (sum of numeric scores). A skill with 0
+  // earned gets no slice but stays in the legend. The 3D effect is a
+  // darker copy of the same slices shifted down beneath the main pie.
+  var PIE_COLORS = { Listening: "#0e7490", Reading: "#c9a227", Vocab: "#2e7d32", Grammar: "#6d28d9", Speaking: "#dc2626", Writing: "#ea580c" };
+  var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Vocab: "Vocabulary", Grammar: "Grammar", Speaking: "Speaking", Writing: "Writing" };
+  function darken(hex, f) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.round(((n >> 16) & 255) * (1 - f));
+    var g = Math.round(((n >> 8) & 255) * (1 - f));
+    var b = Math.round((n & 255) * (1 - f));
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  function polar(cx, cy, r, deg) {
+    var a = (deg - 90) * Math.PI / 180;
+    return [Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10];
+  }
+  function donutSlice(cx, cy, rO, rI, a0, a1) {
+    if (a1 - a0 >= 359.99) {
+      return "M " + (cx - rO) + " " + cy + " A " + rO + " " + rO + " 0 1 0 " + (cx + rO) + " " + cy +
+        " A " + rO + " " + rO + " 0 1 0 " + (cx - rO) + " " + cy + " Z " +
+        "M " + (cx - rI) + " " + cy + " A " + rI + " " + rI + " 0 1 0 " + (cx + rI) + " " + cy +
+        " A " + rI + " " + rI + " 0 1 0 " + (cx - rI) + " " + cy + " Z";
+    }
+    var p1 = polar(cx, cy, rO, a0), p2 = polar(cx, cy, rO, a1), p3 = polar(cx, cy, rI, a1), p4 = polar(cx, cy, rI, a0);
+    var large = (a1 - a0) > 180 ? 1 : 0;
+    return "M " + p1.join(" ") + " A " + rO + " " + rO + " 0 " + large + " 1 " + p2.join(" ") +
+      " L " + p3.join(" ") + " A " + rI + " " + rI + " 0 " + large + " 0 " + p4.join(" ") + " Z";
+  }
+  var earned = {};
+  PLACEMENT_SKILLS.forEach(function (s) {
+    earned[s] = result.answers.filter(function (a) { return a.skill === s && a.score != null; })
+      .reduce(function (x, a) { return x + a.score; }, 0);
+  });
+  var totalEarned = PLACEMENT_SKILLS.reduce(function (x, s) { return x + earned[s]; }, 0);
+  var pieSvg = (function () {
+    var cx = 60, cy = 58, rO = 50, rI = 28, lift = 9;
+    var slices = [], angle = 0;
+    if (totalEarned > 0) {
+      PLACEMENT_SKILLS.forEach(function (s) {
+        if (!earned[s]) return;
+        var span = earned[s] / totalEarned * 360;
+        slices.push({ s: s, a0: angle, a1: angle + span });
+        angle += span;
+      });
+    }
+    var main = "", dark = "";
+    if (!slices.length) {
+      var grey = donutSlice(cx, cy, rO, rI, 0, 360);
+      main = "<path class='pie-slice pie-empty' d='" + grey + "' fill='#d8d3c4' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
+      dark = "<path d='" + grey + "' fill='#b9b3a1' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
+    } else {
+      slices.forEach(function (sl) {
+        var d = donutSlice(cx, cy, rO, rI, sl.a0, sl.a1);
+        main += "<path class='pie-slice' data-skill='" + sl.s + "' d='" + d + "' fill='" + PIE_COLORS[sl.s] + "' stroke='#fff' stroke-width='1'/>";
+        dark += "<path d='" + d + "' fill='" + darken(PIE_COLORS[sl.s], 0.35) + "' stroke='#fff' stroke-width='1'/>";
+      });
+    }
+    return "<div class='pie-wrap'><svg class='results-pie' viewBox='0 0 120 128'>" +
+      "<g transform='translate(0," + lift + ")'>" + dark + "</g>" + main +
+      "<ellipse cx='60' cy='24' rx='32' ry='9' fill='#fff' opacity='0.18'/>" +
+      "<text x='60' y='62' text-anchor='middle' class='pie-num'>" + pct + "%</text>" +
+      "<text x='60' y='76' text-anchor='middle' class='pie-num-sub'>النتيجة</text>" +
+      "</svg></div>";
+  })();
+  var legend = "<div class='pie-legend'>" + PLACEMENT_SKILLS.map(function (s) {
+    var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
+    var label;
+    if (!rs.length) label = "متخطَّى";
+    else {
+      var av = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+      var okN = rs.filter(function (r) { return r.ok; }).length;
+      label = av + "% (" + okN + "/" + rs.length + ")";
+    }
+    return "<div class='pie-legend-row'><span class='pie-swatch' style='background:" + PIE_COLORS[s] + "'></span>" +
+      "<span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</span><span class='pie-score'>" + label + "</span></div>";
+  }).join("") + "</div>";
+  // Round 3.2 (bug 4): one short formal-Arabic + English feedback
+  // sentence per skill, reflecting that skill's result.
+  function skillFeedback(avg, skipped) {
+    if (skipped) return { ar: "تم تخطي هذه المهارة، ولن تُحتسب في النتيجة — جرّبها في المرة القادمة.", en: "This skill was skipped and does not count toward your result — try it next time." };
+    if (avg >= 70) return { ar: "أداء قوي في هذه المهارة — واصل التقدم بنفس المستوى.", en: "Strong performance in this skill — keep it up." };
+    if (avg >= 40) return { ar: "أداء مقبول في هذه المهارة — يحتاج إلى مزيد من التدريب.", en: "Fair performance in this skill — it needs more practice." };
+    return { ar: "هذه المهارة تحتاج إلى تركيز وتدريب إضافي.", en: "This skill needs focused practice." };
+  }
+  // Round 3.2 (task O): per-skill improvement guidance — actionable,
+  // computed from THIS run's per-skill scores, with links to real
+  // in-site content at the user's level (the plan day's dialogues).
+  // Days 1/7/14/21/30 have no dialogues (diagnostic/review/final),
+  // so dialoguesNear walks outward from the day until it finds some.
+  function dialoguesNear(day, n) {
+    var out = [], seen = {};
+    var order = [day];
+    for (var k = 1; k < 30; k++) { order.push(day + k); order.push(day - k); }
+    order.forEach(function (dd) {
+      if (out.length >= n) return;
+      var e = (K().plan || []).filter(function (pd) { return pd.day === dd; })[0];
+      ((e && e.dialogues) || []).forEach(function (id) {
+        if (out.length < n && !seen[id] && K().byId[id]) { seen[id] = true; out.push(K().byId[id]); }
+      });
+    });
+    return out;
+  }
+  var levelDialogues = dialoguesNear(recDay, 2);
+  if (!levelDialogues.length) levelDialogues = (K().content || []).filter(function (d) { return App.isFree(d); }).slice(0, 2);
+  var harderDialogues = dialoguesNear(Math.min(30, recDay + 5), 1);
+  if (!harderDialogues.length) harderDialogues = levelDialogues.slice();
+  // Round 3.3 (bug 4): a guest must never be sent to a LOCKED
+  // dialogue — the recommended next step would hit the paywall.
+  // Guests get FREE dialogues (App.isFree) at their level: the
+  // plan-day dialogues first, then free dialogues from the same
+  // book, then any free dialogue (content order — deterministic).
+  // Subscribers keep the plan dialogues as-is (locked allowed).
+  function freeDialoguesNear(day, n) {
+    var out = [], seen = {};
+    function push(d) { if (d && App.isFree(d) && !seen[d.id]) { seen[d.id] = true; out.push(d); } }
+    var near = dialoguesNear(day, 10);
+    near.forEach(push);
+    if (out.length < n) {
+      var bookIds = {};
+      near.forEach(function (d) { bookIds[d.book] = true; });
+      (K().content || []).forEach(function (d) { if (out.length < n && bookIds[d.book]) push(d); });
+      (K().content || []).forEach(function (d) { if (out.length < n) push(d); });
+    }
+    return out.slice(0, n);
+  }
+  if (!App.isSubscribed()) {
+    levelDialogues = freeDialoguesNear(recDay, 2);
+    harderDialogues = freeDialoguesNear(Math.min(30, recDay + 5), 1);
+  }
+  var GUIDE_TEXT = {
+    Listening: {
+      weak: { ar: "استمع إلى الحوارين التاليين وكرر كل سطر بصوت عالٍ بعد سماعه، ثم أعد الاستماع دون قراءة الترجمة.", en: "Listen to the two dialogues below and repeat each line aloud after hearing it, then listen again without reading the translation." },
+      medium: { ar: "استمع إلى الحوار التالي دون قراءة الترجمة أولاً، وكرر الأسطر التي فاتتك حتى تسمعها بوضوح.", en: "Listen to the dialogue below without reading the translation first, and repeat the lines you missed until you hear them clearly." },
+      strong: { ar: "أداء ممتاز في الاستماع — تحدَّ نفسك بحوار أصعب وبأسئلة بنك الامتحانات.", en: "Excellent listening — challenge yourself with a harder dialogue and the exam bank." },
+      skipped: { ar: "تم تخطي مهارة الاستماع في هذا الاختبار — جرّبها الآن بالاستماع والتكرار.", en: "Listening was skipped in this test — try it now with listen and repeat." }
+    },
+    Reading: {
+      weak: { ar: "اقرأ الحوارين التاليين ببطء، ولاحظ كيف تُستخدم الكلمات في سياقها، ثم أجب عن أسئلة الفهم على كل حوار.", en: "Read the two dialogues below slowly, notice how words are used in context, then answer the comprehension questions on each dialogue." },
+      medium: { ar: "اقرأ الحوار التالي بتركيز، وحدد الفكرة الرئيسية قبل الإجابة عن الأسئلة.", en: "Read the dialogue below carefully, identify the main idea before answering the questions." },
+      strong: { ar: "أداء ممتاز في القراءة — تحدَّ نفسك بحوار أصعب وبأسئلة القراءة في بنك الامتحانات.", en: "Excellent reading — challenge yourself with a harder dialogue and the reading questions in the exam bank." },
+      skipped: { ar: "تم تخطي مهارة القراءة في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الحوارات.", en: "Reading was skipped in this test — try it now with the comprehension questions on the dialogues." }
+    },
+    Vocab: {
+      weak: { ar: "راجع بطاقات الأفعال المركبة والتعابير، واحفظ خمسة أفعال جديدة كل يوم مع أمثلتها، ولاحظها في الحوار التالي.", en: "Review the phrasal-verb and idiom cards, learn five new verbs a day with their examples, and notice them in the dialogue below." },
+      medium: { ar: "راجع الأفعال المركبة التي أخطأت فيها، وتدرّب عليها بالبطاقات السريعة.", en: "Review the phrasal verbs you got wrong, and drill them with the flashcards." },
+      strong: { ar: "أداء ممتاز في المفردات — تحدَّ نفسك بتعابير جديدة وبالاختبار المختلط.", en: "Excellent vocabulary — challenge yourself with new idioms and the mixed challenge test." },
+      skipped: { ar: "تم تخطي مهارة المفردات في هذا الاختبار — جرّبها الآن ببطاقات الأفعال المركبة.", en: "Vocabulary was skipped in this test — try it now with the phrasal-verb cards." }
+    },
+    Grammar: {
+      weak: { ar: "تدرّب على أسئلة الحوار واملأ الفراغ، ولاحظ ترتيب الكلمات في كل جملة من الحوار التالي.", en: "Practise the dialogue questions and fill-in-the-blank exercises, and notice the word order in each sentence of the dialogue below." },
+      medium: { ar: "أعد أسئلة القواعد التي أخطأت فيها، وركز على الكلمة الناقصة في كل جملة.", en: "Redo the grammar questions you got wrong, focusing on the missing word in each sentence." },
+      strong: { ar: "أداء ممتاز في القواعد — تحدَّ نفسك بالاختبار المختلط وبأسئلة بنك الامتحانات.", en: "Excellent grammar — challenge yourself with the mixed challenge test and the exam bank." },
+      skipped: { ar: "تم تخطي مهارة القواعد في هذا الاختبار — جرّبها الآن بتمارين املأ الفراغ.", en: "Grammar was skipped in this test — try it now with the fill-in-the-blank exercises." }
+    },
+    Speaking: {
+      weak: { ar: "سجّل كل سطر بصوتك وقارن نطقك بالنموذج، وكرر الأسطر التي حصلت فيها على درجة منخفضة، وابدأ بالحوار التالي.", en: "Record each line in your own voice and compare your pronunciation with the model, repeat the lines you scored low on, and start with the dialogue below." },
+      medium: { ar: "سجّل الحوار التالي سطراً سطراً، وركز على نطق الكلمات التي صعُبت عليك.", en: "Record the dialogue below line by line, focusing on the words you found hard to pronounce." },
+      strong: { ar: "أداء ممتاز في التحدث — تحدَّ نفسك بتقليد المشهد كاملاً وبالاختبار المختلط.", en: "Excellent speaking — challenge yourself by shadowing the whole scene and taking the mixed challenge test." },
+      skipped: { ar: "تم تخطي مهارة التحدث في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
+    },
+    Writing: {
+      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على أسئلة الكتابة في بنك الامتحانات، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise the writing questions in the exam bank, and start with the dialogue below." },
+      medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك أنت، ثم راجع عدد الكلمات والكلمات المفتاحية.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords." },
+      strong: { ar: "أداء ممتاز في الكتابة — تحدَّ نفسك بالاختبار المختلط وبأسئلة الكتابة في بنك الامتحانات.", en: "Excellent writing — challenge yourself with the mixed challenge test and the writing questions in the exam bank." },
+      skipped: { ar: "تم تخطي مهارة الكتابة في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
+    }
+  };
+  function guideLinks(s, band) {
+    var d0 = levelDialogues[0], d1 = levelDialogues[1], hd = harderDialogues[0];
+    function dl(d) { return d ? { href: "#/dialogue/" + d.id, label: d.titleAr } : null; }
+    var L = {
+      Listening: { weak: [dl(d0), dl(d1), { href: "#/practice/listen-repeat", label: "اسمع وكرر" }],
+                   medium: [dl(d0), { href: "#/practice/listen-repeat", label: "اسمع وكرر" }],
+                   strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
+                   skipped: [{ href: "#/practice/listen-repeat", label: "اسمع وكرر" }] },
+      Reading: { weak: [dl(d0), dl(d1), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
+                 medium: [dl(d0), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
+                 strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
+                 skipped: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }] },
+      Vocab: { weak: [{ href: "#/vocab", label: "كلماتي" }, { href: "#/practice/phrasal-drill", label: "تحدّي الأفعال المركبة" }, dl(d0)],
+               medium: [{ href: "#/vocab", label: "كلماتي" }, { href: "#/practice/phrasal-drill", label: "تحدّي الأفعال المركبة" }],
+               strong: [{ href: "#/practice/idiom-drill", label: "تحدّي التعابير" }, { href: "#/challenge", label: "اختبار التحدي" }],
+               skipped: [{ href: "#/vocab", label: "كلماتي" }] },
+      Grammar: { weak: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }, dl(d0)],
+                 medium: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }],
+                 strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/exam", label: "بنك الامتحانات" }],
+                 skipped: [{ href: "#/practice/fill-blank", label: "املأ الفراغ" }] },
+      Speaking: { weak: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }, dl(d0), { href: "#/exam", label: "بنك الامتحانات" }],
+                  medium: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }, dl(d0)],
+                  strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/practice/shadow", label: "قلّد المشهد" }],
+                  skipped: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }] },
+      Writing: { weak: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/exam", label: "بنك الامتحانات" }, dl(d0)],
+                 medium: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/exam", label: "بنك الامتحانات" }],
+                 strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/exam", label: "بنك الامتحانات" }],
+                 skipped: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }] }
+    };
+    return (L[s][band] || []).filter(Boolean);
+  }
+  function guideHtml(s, rs, avg, okN) {
+    var band = !rs.length ? "skipped" : (okN === 0 || avg < 50) ? "weak" : (avg < 70 ? "medium" : "strong");
+    var t = GUIDE_TEXT[s][band];
+    var links = guideLinks(s, band);
+    return "<div class='skill-guide'>" +
+      "<p class='skill-guide-title'>كيف تحسّن هذه المهارة؟</p>" +
+      "<p class='skill-guide-en ltr'>How to improve this skill?</p>" +
+      "<p>" + t.ar + "</p>" +
+      "<p class='skill-guide-en ltr'>" + t.en + "</p>" +
+      "<p class='skill-guide-links'>" + links.map(function (l) { return "<a href='" + l.href + "'>" + esc(l.label) + "</a>"; }).join(" · ") + "</p></div>";
+  }
+  // from each test maker's official CEFR alignment. Where a test maker
+  // publishes no mapping, the cell shows "—" + "غير محدد رسمياً" —
+  // never an invented number.
+  // Round 3.3 (bug 5): the TOEFL cell is labelled, not parenthetical.
+  // The 0–120 range is the main value; the new 1–6 scale is a clearly
+  // labelled sub-line. A2/A1 have NO official 0–120 mapping, so their
+  // main value says so explicitly — the dash never sits next to a
+  // range that looks invented.
+  var CEFR_EQUIV = {
+    C2: { ielts: "8.5–9.0", toefl: { range: "114–120", scale: "6.0" }, pte: "85–90" },
+    C1: { ielts: "7.0–8.0", toefl: { range: "95–113", scale: "5.0–5.5" }, pte: "76–84" },
+    B2: { ielts: "5.5–6.5", toefl: { range: "72–94", scale: "4.0–4.5" }, pte: "59–75" },
+    B1: { ielts: "4.0–5.0", toefl: { range: "42–71", scale: "3.0–3.5" }, pte: "43–58" },
+    A2: { ielts: null, toefl: { range: null, scale: "2.0–2.5" }, pte: "30–42" },
+    A1: { ielts: null, toefl: { range: null, scale: "1.0–1.5" }, pte: "10–29" }
+  };
+  var EQUIV_ORDER = ["C2", "C1", "B2", "B1", "A2", "A1"];
+  function equivCell(v) {
+    if (v == null) return "—<span class='equiv-note'>غير محدد رسمياً</span>";
+    return v;
+  }
+  function toeflCell(t) {
+    var main = t.range ? t.range : "غير محدد رسمياً (0–120)";
+    return main + "<span class='equiv-note'>المقياس الجديد (1–6): " + t.scale + "</span>";
+  }
+  var equivHtml = "<h3>مستواك يعادل تقريباً:</h3>" +
+    "<p class='muted ltr'>Your level is approximately equivalent to:</p>" +
+    "<div class='equiv-table-wrap'><table class='equiv-table'>" +
+    "<thead><tr><th>المستوى<br><span class='small'>CEFR</span></th><th>IELTS<br><span class='small'>الدرجة الكلية</span></th><th>TOEFL iBT<br><span class='small'>0–120</span></th><th>PTE Academic<br><span class='small'>10–90</span></th></tr></thead><tbody>" +
+    EQUIV_ORDER.map(function (lv) {
+      var e = CEFR_EQUIV[lv];
+      return "<tr" + (lv === level ? " class='equiv-user-row'" : "") + "><td><b>" + lv + "</b>" + (lv === level ? " ← مستواك" : "") + "</td>" +
+        "<td>" + equivCell(e.ielts) + "</td>" +
+        "<td>" + toeflCell(e.toefl) + "</td>" +
+        "<td>" + e.pte + "</td></tr>";
+    }).join("") + "</tbody></table></div>" +
+    "<p class='muted'>هذه درجات تقريبية مكافئة حسب جداول المطابقة الرسمية لكل اختبار مع الإطار الأوروبي المرجعي (CEFR)، وليست توقعاً لدرجتك الفعلية في الاختبار — فكل اختبار له معاييره وشكله الخاص.</p>" +
+    "<p class='muted ltr'>Approximate equivalents from each test maker's official CEFR alignment — not a prediction of your actual test score. Each test has its own format and criteria.</p>";
+  var html = pieSvg +
+    "<p style='font-size:1.6rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
+    "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
+    "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
+    "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
+    "<p>أجبت إجابة صحيحة عن <b>" + correct + " من أصل " + total + "</b> سؤال (" + pct + "%)" + (skippedN ? " · تم تخطي " + skippedN + " سؤال" : "") + "</p>" +
+    "<p class='muted ltr'>You answered <b>" + correct + " out of " + total + "</b> questions correctly (" + pct + "%)." + (skippedN ? " " + skippedN + " question" + (skippedN > 1 ? "s" : "") + " skipped." : "") + "</p>" +
+    legend +
+    PLACEMENT_SKILLS.map(function (s) {
+      var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
+      if (!rs.length) {
+        var fbSk = skillFeedback(0, true);
+        return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div>" +
+          "<p class='skill-feedback'>" + fbSk.ar + "</p><p class='skill-feedback-en ltr'>" + fbSk.en + "</p>" + guideHtml(s, rs, 0, 0) + "</div>";
+      }
+      var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+      var okN = rs.filter(function (r) { return r.ok; }).length;
+      var fb = skillFeedback(a, false);
+      return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
+        "<div class='progress-bar'><div data-w='" + a + "' style='width:0%'></div></div>" +
+        "<p class='skill-feedback'>" + fb.ar + "</p><p class='skill-feedback-en ltr'>" + fb.en + "</p>" + guideHtml(s, rs, a, okN) + "</div>";
+    }).join("") +
+    equivHtml +
+    "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
+    "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
+    "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك ←</a></p>" +
+    "<p class='muted ltr'>Start your stage</p>" +
+    "<p>🗓️ في خطة الثلاثين يوماً، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
+    "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>";
+  var c = finishCard(container, "نتيجتك 🎉", html);
+  var again = mkEl("button", "btn btn-ghost", "عيد الاختبار ↺");
+  again.addEventListener("click", function () { if (onRetake) onRetake(); });
+  c.appendChild(again);
+  // Animate the skill bars now that they are in the DOM.
+  setTimeout(function () {
+    c.querySelectorAll(".skill-bar-row .progress-bar > div[data-w]").forEach(function (bar) {
+      bar.style.width = bar.getAttribute("data-w") + "%";
+    });
+  }, 60);
+  }
+
   function renderPlacement(el) {
     stopAudio();
     el.innerHTML = "";
@@ -866,6 +1253,47 @@
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
     el.appendChild(start);
+
+    // Round 3.3 (bug 2): the last completed result survives navigation and
+    // reload. The intro shows a "نتيجتك الأخيرة" card (level, %, date)
+    // with "شوف النتيجة" (restores the FULL results screen — pie,
+    // equivalents table, per-skill feedback + guidance) and "عيد الاختبار"
+    // (retake). Coming Back from a guidance link restores the results
+    // screen directly: the results screen arms a session flag on any link
+    // click inside it. The flag is read INSIDE the Store.get callback
+    // below (not at render start), so it is consumed only when the saved
+    // result is actually in hand to restore.
+    function showSavedResults(saved) {
+      el.innerHTML = "";
+      el.appendChild(mkEl("h2", "section-title", "اختبر مستواك 🎯"));
+      var stage2 = mkEl("div");
+      el.appendChild(stage2);
+      renderPlacementResults(stage2, saved, function () { renderPlacement(el); });
+    }
+    Store.get("placementResult", null).then(function (saved) {
+      if (!saved || !saved.level || !Array.isArray(saved.answers)) return;
+      var when = "";
+      try { when = new Date(saved.at).toLocaleDateString("ar-EG"); } catch (e) {}
+      var card = mkEl("div", "card center");
+      card.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
+        "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>" +
+        "<p><button class='btn btn-gold' id='pl-show-last'>شوف النتيجة</button> " +
+        "<button class='btn btn-ghost' id='pl-retake'>عيد الاختبار ↺</button></p>";
+      el.appendChild(card);
+      card.querySelector("#pl-show-last").addEventListener("click", function () { showSavedResults(saved); });
+      card.querySelector("#pl-retake").addEventListener("click", function () { renderPlacement(el); });
+      // Restore the full results ONLY on a real Back/forward return
+      // (App.lastNavWasBack — popstate fired before this hashchange).
+      // A fresh navigation to #/placement always shows the intro; the
+      // flag stays armed so a later Back still restores the results.
+      var backToResults = false;
+      try {
+        backToResults = !!(window.App && window.App.lastNavWasBack) &&
+          sessionStorage.getItem("kalima_show_placement_results") === "1";
+        if (backToResults) sessionStorage.removeItem("kalima_show_placement_results");
+      } catch (e) {}
+      if (backToResults) showSavedResults(saved);
+    });
 
     function buildQuestions() {
       // Task L: the test is a diagnostic built from single lines, single
@@ -934,30 +1362,16 @@
         // Round 3.2 (bug 6): build from ONE sentence only — blanking a word
         // out of a two-sentence line produced a garbled prompt
         // ("This part ________ Do you need the original document?").
-        var sents = splitSentences(line.en).filter(function (s) { return s.split(/\s+/).length >= 4; });
-        if (!sents.length) sents = splitSentences(line.en);
-        var sent = sents[Math.floor(Math.random() * sents.length)];
-        var ws = sent.split(/\s+/);
-        var cands = ws.map(function (w, i) { return { w: w, i: i }; })
-          .filter(function (o) { return o.i > 0 && o.w.replace(/[^A-Za-z']/g, "").length >= 4; });
-        if (!cands.length) return;
+        // Round 3.3 (bug 7): blankGrammar() blanks only a content word,
+        // never first/last, with same-class distractors — try each
+        // sentence until one yields a good blank.
+        var sents = shuffle(splitSentences(line.en).filter(function (s) { return s.split(/\s+/).length >= 4; }));
+        var bg = null;
+        for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg);
+        if (!bg) return;
         markDlg(d); usedLines[lineKey(line.en)] = true;
-        var pick = cands[Math.floor(Math.random() * cands.length)];
-        var target = pick.w.replace(/[^A-Za-z']/g, "");
-        // Keep the blanked word's trailing punctuation (e.g. "tea?" ->
-        // "________?") so the prompt stays a complete punctuated sentence
-        // even when the blank is the last word of the sentence.
-        var trailingPunct = (pick.w.match(/[.!?,;:]+$/) || [""])[0];
-        var shown = ws.slice(); shown[pick.i] = "________" + trailingPunct;
-        var others = [];
-        allDlg.forEach(function (x) { x.lines.forEach(function (l) { l.en.split(/\s+/).forEach(function (w) {
-          var c = w.replace(/[^A-Za-z']/g, "");
-          if (c.length >= 4 && norm(c) !== norm(target) && others.indexOf(c) === -1) others.push(c);
-        }); }); });
-        var opts = shuffle([target].concat(pickN(others, 3)));
-        var completed = ws.slice(); completed[pick.i] = target + trailingPunct;
-        qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: shown.join(" "),
-          opts: opts, correct: opts.indexOf(target), target: target, completed: completed.join(" ") });
+        qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: bg.shown,
+          opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed });
       });
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
       pickN(allDlg.filter(function (d) {
@@ -1188,264 +1602,17 @@
         var pct = total ? Math.round((correct / total) * 100) : 0;
         var level = levelFor(pct);
         var recDay = stageDayFor(level);
-        Store.savePlacement(level, pct);
         var skippedN = answers.length - total;
-        // ---- 3D donut pie: one slice per skill, sized by that skill's share
-        // of TOTAL EARNED points (sum of numeric scores). A skill with 0
-        // earned gets no slice but stays in the legend. The 3D effect is a
-        // darker copy of the same slices shifted down beneath the main pie.
-        var PIE_COLORS = { Listening: "#0e7490", Reading: "#c9a227", Vocab: "#2e7d32", Grammar: "#6d28d9", Speaking: "#dc2626", Writing: "#ea580c" };
-        var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Vocab: "Vocabulary", Grammar: "Grammar", Speaking: "Speaking", Writing: "Writing" };
-        function darken(hex, f) {
-          var n = parseInt(hex.slice(1), 16);
-          var r = Math.round(((n >> 16) & 255) * (1 - f));
-          var g = Math.round(((n >> 8) & 255) * (1 - f));
-          var b = Math.round((n & 255) * (1 - f));
-          return "rgb(" + r + "," + g + "," + b + ")";
-        }
-        function polar(cx, cy, r, deg) {
-          var a = (deg - 90) * Math.PI / 180;
-          return [Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10];
-        }
-        function donutSlice(cx, cy, rO, rI, a0, a1) {
-          if (a1 - a0 >= 359.99) {
-            return "M " + (cx - rO) + " " + cy + " A " + rO + " " + rO + " 0 1 0 " + (cx + rO) + " " + cy +
-              " A " + rO + " " + rO + " 0 1 0 " + (cx - rO) + " " + cy + " Z " +
-              "M " + (cx - rI) + " " + cy + " A " + rI + " " + rI + " 0 1 0 " + (cx + rI) + " " + cy +
-              " A " + rI + " " + rI + " 0 1 0 " + (cx - rI) + " " + cy + " Z";
-          }
-          var p1 = polar(cx, cy, rO, a0), p2 = polar(cx, cy, rO, a1), p3 = polar(cx, cy, rI, a1), p4 = polar(cx, cy, rI, a0);
-          var large = (a1 - a0) > 180 ? 1 : 0;
-          return "M " + p1.join(" ") + " A " + rO + " " + rO + " 0 " + large + " 1 " + p2.join(" ") +
-            " L " + p3.join(" ") + " A " + rI + " " + rI + " 0 " + large + " 0 " + p4.join(" ") + " Z";
-        }
-        var earned = {};
-        PLACEMENT_SKILLS.forEach(function (s) {
-          earned[s] = answers.filter(function (a) { return a.skill === s && a.score != null; })
-            .reduce(function (x, a) { return x + a.score; }, 0);
-        });
-        var totalEarned = PLACEMENT_SKILLS.reduce(function (x, s) { return x + earned[s]; }, 0);
-        var pieSvg = (function () {
-          var cx = 60, cy = 58, rO = 50, rI = 28, lift = 9;
-          var slices = [], angle = 0;
-          if (totalEarned > 0) {
-            PLACEMENT_SKILLS.forEach(function (s) {
-              if (!earned[s]) return;
-              var span = earned[s] / totalEarned * 360;
-              slices.push({ s: s, a0: angle, a1: angle + span });
-              angle += span;
-            });
-          }
-          var main = "", dark = "";
-          if (!slices.length) {
-            var grey = donutSlice(cx, cy, rO, rI, 0, 360);
-            main = "<path class='pie-slice pie-empty' d='" + grey + "' fill='#d8d3c4' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
-            dark = "<path d='" + grey + "' fill='#b9b3a1' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
-          } else {
-            slices.forEach(function (sl) {
-              var d = donutSlice(cx, cy, rO, rI, sl.a0, sl.a1);
-              main += "<path class='pie-slice' data-skill='" + sl.s + "' d='" + d + "' fill='" + PIE_COLORS[sl.s] + "' stroke='#fff' stroke-width='1'/>";
-              dark += "<path d='" + d + "' fill='" + darken(PIE_COLORS[sl.s], 0.35) + "' stroke='#fff' stroke-width='1'/>";
-            });
-          }
-          return "<div class='pie-wrap'><svg class='results-pie' viewBox='0 0 120 128'>" +
-            "<g transform='translate(0," + lift + ")'>" + dark + "</g>" + main +
-            "<ellipse cx='60' cy='24' rx='32' ry='9' fill='#fff' opacity='0.18'/>" +
-            "<text x='60' y='62' text-anchor='middle' class='pie-num'>" + pct + "%</text>" +
-            "<text x='60' y='76' text-anchor='middle' class='pie-num-sub'>النتيجة</text>" +
-            "</svg></div>";
-        })();
-        var legend = "<div class='pie-legend'>" + PLACEMENT_SKILLS.map(function (s) {
-          var rs = answers.filter(function (a) { return a.skill === s && a.score != null; });
-          var label;
-          if (!rs.length) label = "متخطَّى";
-          else {
-            var av = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
-            var okN = rs.filter(function (r) { return r.ok; }).length;
-            label = av + "% (" + okN + "/" + rs.length + ")";
-          }
-          return "<div class='pie-legend-row'><span class='pie-swatch' style='background:" + PIE_COLORS[s] + "'></span>" +
-            "<span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</span><span class='pie-score'>" + label + "</span></div>";
-        }).join("") + "</div>";
-        // Round 3.2 (bug 4): one short formal-Arabic + English feedback
-        // sentence per skill, reflecting that skill's result.
-        function skillFeedback(avg, skipped) {
-          if (skipped) return { ar: "تم تخطي هذه المهارة، ولن تُحتسب في النتيجة — جرّبها في المرة القادمة.", en: "This skill was skipped and does not count toward your result — try it next time." };
-          if (avg >= 70) return { ar: "أداء قوي في هذه المهارة — واصل التقدم بنفس المستوى.", en: "Strong performance in this skill — keep it up." };
-          if (avg >= 40) return { ar: "أداء مقبول في هذه المهارة — يحتاج إلى مزيد من التدريب.", en: "Fair performance in this skill — it needs more practice." };
-          return { ar: "هذه المهارة تحتاج إلى تركيز وتدريب إضافي.", en: "This skill needs focused practice." };
-        }
-        // Round 3.2 (task O): per-skill improvement guidance — actionable,
-        // computed from THIS run's per-skill scores, with links to real
-        // in-site content at the user's level (the plan day's dialogues).
-        // Days 1/7/14/21/30 have no dialogues (diagnostic/review/final),
-        // so dialoguesNear walks outward from the day until it finds some.
-        function dialoguesNear(day, n) {
-          var out = [], seen = {};
-          var order = [day];
-          for (var k = 1; k < 30; k++) { order.push(day + k); order.push(day - k); }
-          order.forEach(function (dd) {
-            if (out.length >= n) return;
-            var e = (K().plan || []).filter(function (pd) { return pd.day === dd; })[0];
-            ((e && e.dialogues) || []).forEach(function (id) {
-              if (out.length < n && !seen[id] && K().byId[id]) { seen[id] = true; out.push(K().byId[id]); }
-            });
-          });
-          return out;
-        }
-        var levelDialogues = dialoguesNear(recDay, 2);
-        if (!levelDialogues.length) levelDialogues = (K().content || []).filter(function (d) { return App.isFree(d); }).slice(0, 2);
-        var harderDialogues = dialoguesNear(Math.min(30, recDay + 5), 1);
-        if (!harderDialogues.length) harderDialogues = levelDialogues.slice();
-        var GUIDE_TEXT = {
-          Listening: {
-            weak: { ar: "استمع إلى الحوارين التاليين وكرر كل سطر بصوت عالٍ بعد سماعه، ثم أعد الاستماع دون قراءة الترجمة.", en: "Listen to the two dialogues below and repeat each line aloud after hearing it, then listen again without reading the translation." },
-            medium: { ar: "استمع إلى الحوار التالي دون قراءة الترجمة أولاً، وكرر الأسطر التي فاتتك حتى تسمعها بوضوح.", en: "Listen to the dialogue below without reading the translation first, and repeat the lines you missed until you hear them clearly." },
-            strong: { ar: "أداء ممتاز في الاستماع — تحدَّ نفسك بحوار أصعب وبأسئلة بنك الامتحانات.", en: "Excellent listening — challenge yourself with a harder dialogue and the exam bank." },
-            skipped: { ar: "تم تخطي مهارة الاستماع في هذا الاختبار — جرّبها الآن بالاستماع والتكرار.", en: "Listening was skipped in this test — try it now with listen and repeat." }
-          },
-          Reading: {
-            weak: { ar: "اقرأ الحوارين التاليين ببطء، ولاحظ كيف تُستخدم الكلمات في سياقها، ثم أجب عن أسئلة الفهم على كل حوار.", en: "Read the two dialogues below slowly, notice how words are used in context, then answer the comprehension questions on each dialogue." },
-            medium: { ar: "اقرأ الحوار التالي بتركيز، وحدد الفكرة الرئيسية قبل الإجابة عن الأسئلة.", en: "Read the dialogue below carefully, identify the main idea before answering the questions." },
-            strong: { ar: "أداء ممتاز في القراءة — تحدَّ نفسك بحوار أصعب وبأسئلة القراءة في بنك الامتحانات.", en: "Excellent reading — challenge yourself with a harder dialogue and the reading questions in the exam bank." },
-            skipped: { ar: "تم تخطي مهارة القراءة في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الحوارات.", en: "Reading was skipped in this test — try it now with the comprehension questions on the dialogues." }
-          },
-          Vocab: {
-            weak: { ar: "راجع بطاقات الأفعال المركبة والتعابير، واحفظ خمسة أفعال جديدة كل يوم مع أمثلتها، ولاحظها في الحوار التالي.", en: "Review the phrasal-verb and idiom cards, learn five new verbs a day with their examples, and notice them in the dialogue below." },
-            medium: { ar: "راجع الأفعال المركبة التي أخطأت فيها، وتدرّب عليها بالبطاقات السريعة.", en: "Review the phrasal verbs you got wrong, and drill them with the flashcards." },
-            strong: { ar: "أداء ممتاز في المفردات — تحدَّ نفسك بتعابير جديدة وبالاختبار المختلط.", en: "Excellent vocabulary — challenge yourself with new idioms and the mixed challenge test." },
-            skipped: { ar: "تم تخطي مهارة المفردات في هذا الاختبار — جرّبها الآن ببطاقات الأفعال المركبة.", en: "Vocabulary was skipped in this test — try it now with the phrasal-verb cards." }
-          },
-          Grammar: {
-            weak: { ar: "تدرّب على أسئلة الحوار واملأ الفراغ، ولاحظ ترتيب الكلمات في كل جملة من الحوار التالي.", en: "Practise the dialogue questions and fill-in-the-blank exercises, and notice the word order in each sentence of the dialogue below." },
-            medium: { ar: "أعد أسئلة القواعد التي أخطأت فيها، وركز على الكلمة الناقصة في كل جملة.", en: "Redo the grammar questions you got wrong, focusing on the missing word in each sentence." },
-            strong: { ar: "أداء ممتاز في القواعد — تحدَّ نفسك بالاختبار المختلط وبأسئلة بنك الامتحانات.", en: "Excellent grammar — challenge yourself with the mixed challenge test and the exam bank." },
-            skipped: { ar: "تم تخطي مهارة القواعد في هذا الاختبار — جرّبها الآن بتمارين املأ الفراغ.", en: "Grammar was skipped in this test — try it now with the fill-in-the-blank exercises." }
-          },
-          Speaking: {
-            weak: { ar: "سجّل كل سطر بصوتك وقارن نطقك بالنموذج، وكرر الأسطر التي حصلت فيها على درجة منخفضة، وابدأ بالحوار التالي.", en: "Record each line in your own voice and compare your pronunciation with the model, repeat the lines you scored low on, and start with the dialogue below." },
-            medium: { ar: "سجّل الحوار التالي سطراً سطراً، وركز على نطق الكلمات التي صعُبت عليك.", en: "Record the dialogue below line by line, focusing on the words you found hard to pronounce." },
-            strong: { ar: "أداء ممتاز في التحدث — تحدَّ نفسك بتقليد المشهد كاملاً وبالاختبار المختلط.", en: "Excellent speaking — challenge yourself by shadowing the whole scene and taking the mixed challenge test." },
-            skipped: { ar: "تم تخطي مهارة التحدث في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
-          },
-          Writing: {
-            weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على أسئلة الكتابة في بنك الامتحانات، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise the writing questions in the exam bank, and start with the dialogue below." },
-            medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك أنت، ثم راجع عدد الكلمات والكلمات المفتاحية.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords." },
-            strong: { ar: "أداء ممتاز في الكتابة — تحدَّ نفسك بالاختبار المختلط وبأسئلة الكتابة في بنك الامتحانات.", en: "Excellent writing — challenge yourself with the mixed challenge test and the writing questions in the exam bank." },
-            skipped: { ar: "تم تخطي مهارة الكتابة في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
-          }
-        };
-        function guideLinks(s, band) {
-          var d0 = levelDialogues[0], d1 = levelDialogues[1], hd = harderDialogues[0];
-          function dl(d) { return d ? { href: "#/dialogue/" + d.id, label: d.titleAr } : null; }
-          var L = {
-            Listening: { weak: [dl(d0), dl(d1), { href: "#/practice/listen-repeat", label: "اسمع وكرر" }],
-                         medium: [dl(d0), { href: "#/practice/listen-repeat", label: "اسمع وكرر" }],
-                         strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
-                         skipped: [{ href: "#/practice/listen-repeat", label: "اسمع وكرر" }] },
-            Reading: { weak: [dl(d0), dl(d1), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
-                       medium: [dl(d0), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
-                       strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
-                       skipped: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }] },
-            Vocab: { weak: [{ href: "#/vocab", label: "كلماتي" }, { href: "#/practice/phrasal-drill", label: "تحدّي الأفعال المركبة" }, dl(d0)],
-                     medium: [{ href: "#/vocab", label: "كلماتي" }, { href: "#/practice/phrasal-drill", label: "تحدّي الأفعال المركبة" }],
-                     strong: [{ href: "#/practice/idiom-drill", label: "تحدّي التعابير" }, { href: "#/challenge", label: "اختبار التحدي" }],
-                     skipped: [{ href: "#/vocab", label: "كلماتي" }] },
-            Grammar: { weak: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }, dl(d0)],
-                       medium: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }],
-                       strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/exam", label: "بنك الامتحانات" }],
-                       skipped: [{ href: "#/practice/fill-blank", label: "املأ الفراغ" }] },
-            Speaking: { weak: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }, dl(d0), { href: "#/exam", label: "بنك الامتحانات" }],
-                        medium: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }, dl(d0)],
-                        strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/practice/shadow", label: "قلّد المشهد" }],
-                        skipped: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }] },
-            Writing: { weak: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/exam", label: "بنك الامتحانات" }, dl(d0)],
-                       medium: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/exam", label: "بنك الامتحانات" }],
-                       strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/exam", label: "بنك الامتحانات" }],
-                       skipped: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }] }
-          };
-          return (L[s][band] || []).filter(Boolean);
-        }
-        function guideHtml(s, rs, avg, okN) {
-          var band = !rs.length ? "skipped" : (okN === 0 || avg < 50) ? "weak" : (avg < 70 ? "medium" : "strong");
-          var t = GUIDE_TEXT[s][band];
-          var links = guideLinks(s, band);
-          return "<div class='skill-guide'>" +
-            "<p class='skill-guide-title'>كيف تحسّن هذه المهارة؟</p>" +
-            "<p class='skill-guide-en ltr'>How to improve this skill?</p>" +
-            "<p>" + t.ar + "</p>" +
-            "<p class='skill-guide-en ltr'>" + t.en + "</p>" +
-            "<p class='skill-guide-links'>" + links.map(function (l) { return "<a href='" + l.href + "'>" + esc(l.label) + "</a>"; }).join(" · ") + "</p></div>";
-        }
-        // from each test maker's official CEFR alignment. Where a test maker
-        // publishes no mapping, the cell shows "—" + "غير محدد رسمياً" —
-        // never an invented number.
-        var CEFR_EQUIV = {
-          C2: { ielts: "8.5–9.0", toefl: "114–120 (6.0)", pte: "85–90" },
-          C1: { ielts: "7.0–8.0", toefl: "95–113 (5.0–5.5)", pte: "76–84" },
-          B2: { ielts: "5.5–6.5", toefl: "72–94 (4.0–4.5)", pte: "59–75" },
-          B1: { ielts: "4.0–5.0", toefl: "42–71 (3.0–3.5)", pte: "43–58" },
-          A2: { ielts: null, toefl: "— (2.0–2.5)", pte: "30–42" },
-          A1: { ielts: null, toefl: "— (1.0–1.5)", pte: "10–29" }
-        };
-        var EQUIV_ORDER = ["C2", "C1", "B2", "B1", "A2", "A1"];
-        function equivCell(v, naNote) {
-          if (v == null) return "—<span class='equiv-note'>غير محدد رسمياً</span>";
-          if (naNote) return v + "<span class='equiv-note'>غير محدد رسمياً (0–120)</span>";
-          return v;
-        }
-        var equivHtml = "<h3>مستواك يعادل تقريباً:</h3>" +
-          "<p class='muted ltr'>Your level is approximately equivalent to:</p>" +
-          "<div class='equiv-table-wrap'><table class='equiv-table'>" +
-          "<thead><tr><th>المستوى<br><span class='small'>CEFR</span></th><th>IELTS<br><span class='small'>الدرجة الكلية</span></th><th>TOEFL iBT<br><span class='small'>0–120</span></th><th>PTE Academic<br><span class='small'>10–90</span></th></tr></thead><tbody>" +
-          EQUIV_ORDER.map(function (lv) {
-            var e = CEFR_EQUIV[lv];
-            return "<tr" + (lv === level ? " class='equiv-user-row'" : "") + "><td><b>" + lv + "</b>" + (lv === level ? " ← مستواك" : "") + "</td>" +
-              "<td>" + equivCell(e.ielts) + "</td>" +
-              "<td>" + equivCell(e.toefl, lv === "A2" || lv === "A1") + "</td>" +
-              "<td>" + e.pte + "</td></tr>";
-          }).join("") + "</tbody></table></div>" +
-          "<p class='muted'>هذه درجات تقريبية مكافئة حسب جداول المطابقة الرسمية لكل اختبار مع الإطار الأوروبي المرجعي (CEFR)، وليست توقعاً لدرجتك الفعلية في الاختبار — فكل اختبار له معاييره وشكله الخاص.</p>" +
-          "<p class='muted ltr'>Approximate equivalents from each test maker's official CEFR alignment — not a prediction of your actual test score. Each test has its own format and criteria.</p>";
-        var html = pieSvg +
-          "<p style='font-size:1.6rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
-          "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
-          "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
-          "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
-          "<p>أجبت إجابة صحيحة عن <b>" + correct + " من أصل " + total + "</b> سؤال (" + pct + "%)" + (skippedN ? " · تم تخطي " + skippedN + " سؤال" : "") + "</p>" +
-          "<p class='muted ltr'>You answered <b>" + correct + " out of " + total + "</b> questions correctly (" + pct + "%)." + (skippedN ? " " + skippedN + " question" + (skippedN > 1 ? "s" : "") + " skipped." : "") + "</p>" +
-          legend +
-          PLACEMENT_SKILLS.map(function (s) {
-            var rs = answers.filter(function (a) { return a.skill === s && a.score != null; });
-            if (!rs.length) {
-              var fbSk = skillFeedback(0, true);
-              return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div>" +
-                "<p class='skill-feedback'>" + fbSk.ar + "</p><p class='skill-feedback-en ltr'>" + fbSk.en + "</p>" + guideHtml(s, rs, 0, 0) + "</div>";
-            }
-            var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
-            var okN = rs.filter(function (r) { return r.ok; }).length;
-            var fb = skillFeedback(a, false);
-            return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
-              "<div class='progress-bar'><div data-w='" + a + "' style='width:0%'></div></div>" +
-              "<p class='skill-feedback'>" + fb.ar + "</p><p class='skill-feedback-en ltr'>" + fb.en + "</p>" + guideHtml(s, rs, a, okN) + "</div>";
-          }).join("") +
-          equivHtml +
-          "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
-          "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
-          "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك ←</a></p>" +
-          "<p class='muted ltr'>Start your stage</p>" +
-          "<p>🗓️ في خطة الثلاثين يوماً، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
-          "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>";
-        var c = finishCard(stage, "نتيجتك 🎉", html);
-        var again = mkEl("button", "btn btn-ghost", "عيد الاختبار ↺");
-        again.addEventListener("click", function () { renderPlacement(el); });
-        c.appendChild(again);
-        // Animate the skill bars now that they are in the DOM.
-        setTimeout(function () {
-          c.querySelectorAll(".skill-bar-row .progress-bar > div[data-w]").forEach(function (bar) {
-            bar.style.width = bar.getAttribute("data-w") + "%";
-          });
-        }, 60);
+        var result = { level: level, pct: pct, correct: correct, total: total,
+          skippedN: skippedN, recDay: recDay, answers: answers, at: Date.now() };
+        Store.savePlacement(level, pct);
+        // Round 3.3 (bug 2): save the FULL result so the results screen
+        // (pie, equivalents, per-skill feedback + guidance) can be restored
+        // after navigation or reload — returning to #/placement no longer
+        // means retaking the whole test.
+        if (Store.savePlacementResult) Store.savePlacementResult(result);
+        renderPlacementResults(stage, result, function () { renderPlacement(el); });
+        try { Store.recordActivity(); } catch (e) {}
         try { Store.recordActivity(); } catch (e) {}
       }
       show();
@@ -1455,7 +1622,7 @@
   /* ================= VOCAB ================= */
   // Task I: the vocab list uses ALL dialogues, regardless of subscription —
   // the material is meant to be rich and visible. Dialogue access itself
-  // stays gated (pool() / first 3 free per section); only this list is open.
+  // stays gated (pool() / 25% free per book); only this list is open.
   function renderVocab(el) {
     stopAudio();
     el.innerHTML = "";
@@ -1614,20 +1781,16 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", "بنك التدريب على الامتحانات 🎓"));
-    el.appendChild(mkEl("p", "muted", App.arDigits((K().pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و<bdi>TOEFL</bdi> و<bdi>PTE</bdi> — تحدث، استماع، قراءة، كتابة."));
+    el.appendChild(mkEl("p", "muted", App.arDigits((K().pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi> — تحدث، استماع، قراءة، كتابة."));
     var section = "All", type = "All";
     var wrap = mkEl("div");
     el.appendChild(wrap);
     var pte = K().pte || [];
     var sections = ["All", "Speaking", "Listening", "Reading", "Writing"];
-    function allowedItems() {
-      return pte.filter(function (it) {
-        if (subscribed()) return true;
-        if (!it.dialogueId) return true; // generic prompt, not dialogue content
-        var d = K().byId[it.dialogueId];
-        return !d || App.isFree(d);
-      });
-    }
+    // Task P (round 3.3): the bank lists ALL items. A guest may open the
+    // free 25% (App.isBankItemFree — every 4th item within each type);
+    // locked items show the lock treatment instead of a start button.
+    function itemFree(it) { return subscribed() || App.isBankItemFree(it); }
     function render() {
       wrap.innerHTML = "";
       Store.get("pte", {}).then(function (done) {
@@ -1640,7 +1803,7 @@
           tabs.appendChild(b);
         });
         wrap.appendChild(tabs);
-        var items = allowedItems().filter(function (it) { return section === "All" || it.section === section; });
+        var items = pte.filter(function (it) { return section === "All" || it.section === section; });
         var types = ["All"].concat(items.map(function (it) { return it.type; }).filter(function (v, i, a) { return a.indexOf(v) === i; }));
         var sel = mkEl("select");
         sel.style.cssText = "width:100%;padding:.6rem;margin:.6rem 0";
@@ -1656,17 +1819,25 @@
         if (!list.length) wrap.appendChild(mkEl("p", "card center", "مفيش أسئلة هنا لسه."));
         list.forEach(function (it, li) {
           var card = mkEl("div", "card");
+          var locked = !itemFree(it);
           card.innerHTML = "<h3>" + esc(it.titleEn) + "</h3>" +
             '<p class="muted">' + esc(it.titleAr || "") + " · " + esc(it.section) + " · " + esc(it.type) +
             (it.time ? " · " + esc(it.time) : "") + "</p>" +
-            (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "");
-          var b = mkEl("button", "btn btn-teal", "ابدأ السؤال");
-          b.addEventListener("click", function () { runPTEItem(el, it, list, li); });
-          card.appendChild(b);
+            (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "") +
+            (locked ? "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" : "");
+          if (locked) {
+            var sub = mkEl("a", "btn btn-gold", "اشترك عشان تفتح السؤال ده — $٤٫٩٩/شهر");
+            sub.href = "#/membership";
+            card.appendChild(sub);
+          } else {
+            var b = mkEl("button", "btn btn-teal", "ابدأ السؤال");
+            b.addEventListener("click", function () { runPTEItem(el, it, list, li); });
+            card.appendChild(b);
+          }
           wrap.appendChild(card);
         });
-        if (!subscribed() && allowedItems().length < pte.length) {
-          wrap.appendChild(mkEl("p", "small muted center", "بعض الأسئلة مخفية لأنها من حوارات للمشتركين — <a href='#/membership'>اشترك عشان تفتح بنك التدريب على الامتحانات كامل ($٤٫٩٩/شهر)</a>."));
+        if (!subscribed()) {
+          wrap.appendChild(mkEl("p", "small muted center", App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits(pte.length) + " — <a href='#/membership'>اشترك عشان تفتح بنك التدريب على الامتحانات كامل ($٤٫٩٩/شهر)</a>."));
         }
       });
     }
@@ -1699,8 +1870,39 @@
 
   function runPTEItem(el, item, list, idx) {
     stopAudio();
+    // Task P: a locked item can never be opened by a guest — not from the
+    // list (no start button there) and not via "next question". Show the
+    // lock card instead of the item.
+    if (!subscribed() && !App.isBankItemFree(item)) {
+      el.innerHTML = "";
+      var price = ((window.KALIMA && KALIMA.subscription && KALIMA.subscription.price) || 4.99);
+      var lock = mkEl("div", "card center");
+      lock.innerHTML = "<div style='font-size:2.4rem'>🔒</div>" +
+        "<h2>السؤال ده للمشتركين</h2>" +
+        "<p>«" + esc(item.titleEn) + "»</p>" +
+        "<p>بنك التدريب على الامتحانات فيه " + App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits((K().pte || []).length) + " — والباقي بالاشتراك الشهري.</p>" +
+        "<div class='price-tag'>$" + price.toFixed(2) + " <small>/ شهر</small></div>" +
+        "<p class='muted'>اشتراك شهري — إلغاء في أي وقت. الدفع لسه متوصلش: مزوّد الدفع (مثل Stripe) لسه متحددش، فالاشتراك هيتفعّل أول ما نوصّل الدفع.</p>" +
+        "<p><button class='btn btn-gold' id='pte-lock-sub'>اشترك — $" + price.toFixed(2) + "/شهر</button></p>" +
+        "<p><button class='btn btn-ghost' id='pte-lock-back'>رجوع للبنك ←</button></p>";
+      el.appendChild(lock);
+      lock.querySelector("#pte-lock-sub").addEventListener("click", function () {
+        Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
+          App.toast("تمام! سجّلنا اهتمامك — هنبلّغك أول ما الدفع يتوصّل");
+        });
+      });
+      lock.querySelector("#pte-lock-back").addEventListener("click", function () { renderPTE(el); });
+      return;
+    }
     el.innerHTML = "";
-    el.appendChild(mkEl("p", "muted", "<a href='#/exam'>← بنك التدريب على الامتحانات</a> · " + esc(item.section) + " · " + esc(item.type)));
+    // Round 3.3 (bug 3): this page is rendered INSIDE the #/exam route, so
+    // an <a href='#/exam'> never changes the hash and never fires
+    // hashchange — the breadcrumb was dead. It is now a real button that
+    // re-renders the bank list.
+    var crumb = mkEl("p", "muted");
+    crumb.innerHTML = "<button class='link-btn' id='pte-crumb'>← بنك التدريب على الامتحانات</button> · " + esc(item.section) + " · " + esc(item.type);
+    el.appendChild(crumb);
+    crumb.querySelector("#pte-crumb").addEventListener("click", function () { renderPTE(el); });
     el.appendChild(mkEl("h2", "section-title", item.titleEn));
     if (item.promptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
     if (item.time) el.appendChild(mkEl("p", "small muted", "⏱ " + esc(item.time)));
@@ -1711,14 +1913,25 @@
     function save(score, note) {
       Store.savePTE(item.id, score).then(function () {
         // "Next question" opens the NEXT item in the same bank-list order;
-        // on the last item it goes back to the bank instead.
-        var hasNext = list && idx != null && idx + 1 < list.length;
+        // for a guest it SKIPS locked items (they may not open them); on
+        // the last openable item it goes back to the bank instead.
+        // (The old "رجوع للبنك" was a dead #/exam anchor — bug 3 — now a
+        // real button that re-renders the list.)
+        var nextIdx = -1;
+        if (list) {
+          for (var j = (idx == null ? -1 : idx) + 1; j < list.length; j++) {
+            if (subscribed() || App.isBankItemFree(list[j])) { nextIdx = j; break; }
+          }
+        }
+        var hasNext = nextIdx !== -1;
         var nextHtml = hasNext
-          ? "<p><button class='btn btn-gold' id='pte-next'>السؤال اللي بعده →</button> <a class='btn btn-ghost' href='#/exam'>رجوع للبنك ←</a></p>"
-          : "<p><a class='btn btn-gold' href='#/exam'>رجوع للبنك ←</a></p>";
+          ? "<p><button class='btn btn-gold' id='pte-next'>السؤال اللي بعده →</button> <button class='btn btn-ghost' id='pte-back'>رجوع للبنك ←</button></p>"
+          : "<p><button class='btn btn-gold' id='pte-back'>رجوع للبنك ←</button></p>";
         out.innerHTML = "<p class='quiz-feedback ok'>✓ اتحفظت درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" + nextHtml;
         var nb = out.querySelector("#pte-next");
-        if (nb) nb.addEventListener("click", function () { runPTEItem(el, list[idx + 1], list, idx + 1); });
+        if (nb) nb.addEventListener("click", function () { runPTEItem(el, list[nextIdx], list, nextIdx); });
+        var bb = out.querySelector("#pte-back");
+        if (bb) bb.addEventListener("click", function () { renderPTE(el); });
         try { Store.recordActivity(); } catch (e) {}
       });
     }
@@ -2088,5 +2301,6 @@
     renderChallenge: renderChallenge,
     stageDayFor: stageDayFor,
     splitSentences: splitSentences,
+    blankGrammar: blankGrammar, // round 3.3 (bug 7) — unit-testable blanker
   };
 })();

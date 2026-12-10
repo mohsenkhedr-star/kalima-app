@@ -1,7 +1,8 @@
 // Progress store. Firestore when Firebase is configured AND the user is
 // signed in with Firebase; otherwise localStorage (per-account key).
 // Keys: completed {id:{score,at}}, vocab {key:'known'|'unknown'},
-// streak {last, days}, placement {level,score,at}, pte {id:score},
+// streak {last, days}, placement {level,score,at}, placementResult {full
+// result incl. per-skill answers}, pte {id:score},
 // planDay number, interest {subscribe:true} (local only).
 (function () {
   var cache = null; // in-memory copy of the progress object
@@ -86,6 +87,15 @@
     savePlacement: function (level, score) {
       return ensureCache().then(function (c) {
         c.placement = { level: level, score: score, at: Date.now() };
+        return persist();
+      });
+    },
+    // Round 3.3 (bug 2): the FULL placement result — level, %, per-skill
+    // answers, counts and timestamp — so #/placement can restore the whole
+    // results screen (pie, equivalents, guidance) after navigation or reload.
+    savePlacementResult: function (result) {
+      return ensureCache().then(function (c) {
+        c.placementResult = result;
         return persist();
       });
     },
