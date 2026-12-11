@@ -402,10 +402,13 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .report-idinfo { flex: 1; min-width: 180px; }
 .report-idinfo p { margin: .2rem 0; }
 .report-level { font-size: 1.35rem; }
-.overall-badge { width: 150px; flex-shrink: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.18); text-align: center; align-self: flex-start; }
+/* Round 3.16: Overall Score SHIELD — flat top, rounded bottom, modelled
+   on the PTE report shield (KALIMA branding only, never Pearson's).
+   The shield is the hero display of the overall number. */
+.overall-badge { width: 150px; flex-shrink: 0; border-radius: 10px 10px 75px 75px / 10px 10px 55px 55px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.18); text-align: center; align-self: flex-start; }
 .overall-badge-head { background: var(--teal); color: #fff; font-size: .95rem; font-weight: 700; padding: .45rem .4rem; line-height: 1.4; }
 .overall-badge-head span { display: block; font-size: .8rem; font-weight: 400; direction: ltr; }
-.overall-badge-num { background: #A5007D; color: #fff; font-size: 2.6rem; font-weight: 800; padding: .5rem 0 .7rem; }
+.overall-badge-num { background: #A5007D; color: #fff; font-size: 2.9rem; font-weight: 800; padding: .55rem 0 .85rem; }
 /* Four skill pies: grid of 4 (2 on narrow screens). */
 .results-pies { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: .6rem 0; }
 @media (max-width: 560px) { .results-pies { grid-template-columns: repeat(2, 1fr); } }

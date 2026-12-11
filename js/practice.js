@@ -1530,8 +1530,11 @@
   // highlighted bilingual chip (e.g. "متمكن · Proficient"), derived from
   // the displayed overall % via the existing levelFor mapping. Site
   // level names only — never Competent / Professional / Fluent.
+  // Round 3.16: the % number itself moved OUT of this line — it now
+  // lives only in the Overall Score shield in the identity row (the
+  // hero display), so the line carries the label + level badge only.
   var overallSiteLevel = siteLevelForCeFR(level);
-  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score: <b>" + pct + "%</b> <span class='overall-level-badge'>" + SITE_LEVELS[overallSiteLevel].ar + " · " + SITE_LEVELS[overallSiteLevel].en + "</span></p>" +
+  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score <span class='overall-level-badge'>" + SITE_LEVELS[overallSiteLevel].ar + " · " + SITE_LEVELS[overallSiteLevel].en + "</span></p>" +
     "<p class='score-ref muted'>درجتك نسبة مئوية (من 0 إلى 100%) من اختبار تحديد المستوى الخاص بـ KALIMA، بصيغة أسئلة PTE — والمكافئات التقريبية في IELTS و TOEFL و PTE موضحة في جدول المستويات أدناه. هذه ليست درجة رسمية من PTE أو IELTS أو TOEFL.</p>" +
     "<p class='score-ref muted ltr'>Your score is a percentage (0–100%) from KALIMA's own placement test, in PTE format — approximate IELTS, TOEFL and PTE equivalents are in the levels table below. This is not an official PTE, IELTS or TOEFL score.</p>" +
     "<div class='levels-legend'><p><b>المستويات · Levels:</b> " + ["Basic", "Intermediate", "Proficient", "Superior"].map(function (l) { var s = SITE_LEVELS[l]; var t = s.ar + " · " + s.en + " (" + s.cefr + ")"; return l === siteLevelForCeFR(level) ? "<b class='gold'>" + t + "</b>" : t; }).join(" · ") + "</p></div>";
