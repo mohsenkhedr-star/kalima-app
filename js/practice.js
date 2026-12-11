@@ -892,6 +892,35 @@
     return "<div class='explain-block'><p>تم تخطي هذا السؤال، ولن يُحتسب في النتيجة.</p>" +
       "<p class='explain-en'>This question was skipped and will not count toward your result.</p></div>";
   }
+  // Round 3.13: question kind + short label, shared by the per-answer
+  // detail records (detailed mistakes report) and by skipped answers.
+  // Kinds are mutually exclusive, same branch order as the MCQ feedback.
+  function qKind(q) {
+    if (q.speak) return q.speakKind ? "speak-open" : "speak-line";
+    if (q.write) return "write";
+    if (q.hiw) return "hiw";
+    if (q.reorder) return "reorder";
+    if (q.smw) return "smw";
+    if (q.audio) return "listen";
+    if (q.passage) return "passage";
+    if (q.prompt && q.prompt.indexOf("معنى الفعل المركب") !== -1) return "vocab";
+    return "grammar";
+  }
+  function qShortLabel(q) {
+    if (q.speak) {
+      if (q.speakKind === "situation") return "الموقف: " + (q.situationAr || q.promptEn || "");
+      if (q.speakKind === "image") return "صِف الصورة";
+      return q.promptEn || q.prompt || "";
+    }
+    if (q.write) return q.prompt || "";
+    if (q.hiw) return q.spoken || "";
+    if (q.reorder) return "ترتيب فقرة";
+    if (q.smw) return q.audioText || "";
+    if (q.audio) return (q.d && q.d.lines[q.li]) ? q.d.lines[q.li].en : (q.prompt || "");
+    if (q.passage) return q.promptEn || q.prompt || "";
+    if (qKind(q) === "vocab") return q.prompt || "";
+    return q.promptEn || q.prompt || "";
+  }
   // A quiz object is usable only with >=2 non-empty string options and an
   // integer `correct` index inside the options — same rule as the loadData
   // sanitizer in app.js, checked again here so a bad question can never
@@ -1274,16 +1303,17 @@
         try { sessionStorage.setItem("kalima_show_placement_results", "1"); } catch (e) {}
       }
     });
-  // ---- donut pie: one slice per skill, sized by that skill's share
-  // of TOTAL EARNED points (sum of numeric scores). A skill with 0
-  // earned gets no slice but stays in the legend.
-  // Round 3.10 (fix 2): the pie is ONE flat donut. The old 3D effect
-  // (a darker copy of the slices shifted 9 units down) read on screen
-  // as a SECOND pie chart stacked under the first — exactly what Mohsen
-  // reported ("مكرر واحد وراه واحد تاني"). The shifted copy is gone;
-  // the DOM already had exactly one .results-pie, so this was purely
-  // the shadow layer. The gloss ellipse stays — it is inside the pie.
-  var PIE_COLORS = { Listening: "#0e7490", Reading: "#c9a227", Speaking: "#dc2626", Writing: "#ea580c" };
+  // ---- Round 3.13: PTE-score-report style results. Four pie charts —
+  // one per skill — each a single flat donut filled proportionally in
+  // ITS OWN colour (Listening navy, Reading lime, Speaking grey,
+  // Writing magenta — the same colours in the pies, the breakdown bars
+  // and the detailed-report accents). The old single pie (slices = share
+  // of total earned points) and the legend are gone: each pie now shows
+  // its own skill's percentage inside, with the skill name below it.
+  // Round 3.10 lesson still applies: NO 3D/shadow layer — a shifted
+  // darker copy once read as a second pie. The gloss ellipse stays —
+  // it is inside the pie.
+  var SKILL_COLORS = { Listening: "#1F3864", Reading: "#C6D92E", Speaking: "#595959", Writing: "#A5007D" };
   var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Speaking: "Speaking", Writing: "Writing" };
   function polar(cx, cy, r, deg) {
     var a = (deg - 90) * Math.PI / 180;
@@ -1301,52 +1331,239 @@
     return "M " + p1.join(" ") + " A " + rO + " " + rO + " 0 " + large + " 1 " + p2.join(" ") +
       " L " + p3.join(" ") + " A " + rI + " " + rI + " 0 " + large + " 0 " + p4.join(" ") + " Z";
   }
-  var earned = {};
-  PLACEMENT_SKILLS.forEach(function (s) {
-    earned[s] = result.answers.filter(function (a) { return a.skill === s && a.score != null; })
-      .reduce(function (x, a) { return x + a.score; }, 0);
-  });
-  var totalEarned = PLACEMENT_SKILLS.reduce(function (x, s) { return x + earned[s]; }, 0);
-  var pieSvg = (function () {
+  // Per-skill average (null when the skill was fully skipped).
+  function skillAvg(s) {
+    var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
+    if (!rs.length) return null;
+    return Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+  }
+  function skillPie(s) {
     var cx = 60, cy = 58, rO = 50, rI = 28;
-    var slices = [], angle = 0;
-    if (totalEarned > 0) {
-      PLACEMENT_SKILLS.forEach(function (s) {
-        if (!earned[s]) return;
-        var span = earned[s] / totalEarned * 360;
-        slices.push({ s: s, a0: angle, a1: angle + span });
-        angle += span;
-      });
-    }
-    var main = "";
-    if (!slices.length) {
-      var grey = donutSlice(cx, cy, rO, rI, 0, 360);
-      main = "<path class='pie-slice pie-empty' d='" + grey + "' fill='#d8d3c4' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
+    var av = skillAvg(s);
+    var main;
+    if (av == null || av <= 0) {
+      main = "<path class='pie-slice pie-empty' d='" + donutSlice(cx, cy, rO, rI, 0, 360) + "' fill='#d8d3c4' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
+    } else if (av >= 100) {
+      main = "<path class='pie-slice' data-skill='" + s + "' d='" + donutSlice(cx, cy, rO, rI, 0, 360) + "' fill='" + SKILL_COLORS[s] + "' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>";
     } else {
-      slices.forEach(function (sl) {
-        var d = donutSlice(cx, cy, rO, rI, sl.a0, sl.a1);
-        main += "<path class='pie-slice' data-skill='" + sl.s + "' d='" + d + "' fill='" + PIE_COLORS[sl.s] + "' stroke='#fff' stroke-width='1'/>";
-      });
+      var span = av / 100 * 360;
+      main = "<path class='pie-slice pie-empty' d='" + donutSlice(cx, cy, rO, rI, 0, 360) + "' fill='#e8e4d6' fill-rule='evenodd' stroke='#fff' stroke-width='1'/>" +
+        "<path class='pie-slice' data-skill='" + s + "' d='" + donutSlice(cx, cy, rO, rI, 0, span) + "' fill='" + SKILL_COLORS[s] + "' stroke='#fff' stroke-width='1'/>";
     }
-    return "<div class='pie-wrap'><svg class='results-pie' viewBox='0 0 120 116'>" +
+    var centre = av == null
+      ? "<text x='60' y='62' text-anchor='middle' class='pie-num pie-num-skip'>متخطَّى</text>"
+      : "<text x='60' y='62' text-anchor='middle' class='pie-num'>" + av + "%</text>";
+    return "<div class='pie-cell'>" +
+      "<div class='pie-wrap pie-wrap-sm'><svg class='results-pie' viewBox='0 0 120 116' data-skill='" + s + "'>" +
       main +
       "<ellipse cx='60' cy='24' rx='32' ry='9' fill='#fff' opacity='0.18'/>" +
-      "<text x='60' y='62' text-anchor='middle' class='pie-num'>" + pct + "%</text>" +
-      "<text x='60' y='76' text-anchor='middle' class='pie-num-sub'>النتيجة</text>" +
-      "</svg></div>";
-  })();
-  var legend = "<div class='pie-legend'>" + PLACEMENT_SKILLS.map(function (s) {
-    var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
-    var label;
-    if (!rs.length) label = "متخطَّى";
-    else {
-      var av = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
-      var okN = rs.filter(function (r) { return r.ok; }).length;
-      label = av + "% (" + okN + "/" + rs.length + ")";
+      centre +
+      "</svg></div>" +
+      "<p class='pie-cell-name'><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</p>" +
+      "</div>";
+  }
+  var piesHtml = "<div class='results-pies'>" + PLACEMENT_SKILLS.map(skillPie).join("") + "</div>";
+  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية: <b>" + pct + "%</b></p>" +
+    "<p class='muted ltr'>Overall score: <b>" + pct + "%</b></p>";
+  // ---- Skills Breakdown: horizontal bars per skill in the skill
+  // colours, with a vertical marker line at the overall score
+  // ("78 Overall" style). The label sits ABOVE each bar (not beside
+  // it), so every track spans the same full width and the marker at
+  // right: overall% aligns with all of them. The bars fill from the
+  // inline-start side (right on this RTL page); the marker line sits
+  // at the same right: overall% point.
+  function breakdownHtml() {
+    var rows = PLACEMENT_SKILLS.map(function (s) {
+      var av = skillAvg(s);
+      var label = av == null ? "متخطَّى" : av + "%";
+      return "<div class='breakdown-row'>" +
+        "<div class='breakdown-row-label'><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" +
+        "<span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</span><b>" + label + "</b></div>" +
+        "<div class='breakdown-track'><span class='breakdown-fill' data-w='" + (av == null ? 0 : av) + "' style='width:0%;background:" + SKILL_COLORS[s] + "'></span></div>" +
+        "</div>";
+    }).join("");
+    var labRight = Math.min(92, Math.max(8, pct));
+    return "<div class='breakdown'>" +
+      "<h3>تفصيل المهارات · Skills Breakdown</h3>" +
+      "<p class='muted ltr'>Skills Breakdown</p>" +
+      "<div class='breakdown-chart'>" +
+      "<div class='breakdown-marker-label' style='right:" + labRight + "%'>" + pct + "% · الإجمالي · Overall</div>" +
+      rows +
+      "<div class='breakdown-marker' style='right:" + pct + "%'></div>" +
+      "</div></div>";
+  }
+  // ---- Round 3.13 §2: detailed per-section report — counts table per
+  // skill + the mistakes with their corrections. Built from the
+  // per-answer `detail` records (see the answers.push sites). A restored
+  // result from before 3.13 has no detail records: the counts still
+  // render (skill/ok/score exist), but the mistakes area shows the
+  // "not saved" note instead of invented content.
+  function mistakeHtml(a) {
+    var d = a.detail || {};
+    function L(ar, en, val, ltr) {
+      var v = ltr ? "<span class='ltr'>“" + esc(val) + "”</span>" : "«" + esc(val) + "»";
+      return "<p><b>" + ar + "</b> " + v + "</p><p class='detail-en'><b>" + en + "</b> " + v + "</p>";
     }
-    return "<div class='pie-legend-row'><span class='pie-swatch' style='background:" + PIE_COLORS[s] + "'></span>" +
-      "<span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</span><span class='pie-score'>" + label + "</span></div>";
-  }).join("") + "</div>";
+    var h = "<div class='detail-mistake'>";
+    if (d.kind === "listen") {
+      h += L("السؤال:", "Question:", "استمع إلى الجملة، ثم اختر ما قيل بالضبط.", false);
+      h += L("الجملة الصحيحة:", "Correct sentence:", d.line || "", true);
+      if (d.lineAr) h += "<p><b>الترجمة:</b> «" + esc(d.lineAr) + "»</p>";
+      h += L("إجابتك:", "Your answer:", d.chosen || "", true);
+      h += L("التصحيح:", "Correction:", d.correct || "", true);
+    } else if (d.kind === "vocab") {
+      h += L("السؤال:", "Question:", "ما معنى الفعل المركب «" + (d.verb || "") + "»؟", false);
+      if (d.example) h += L("مثال:", "Example:", d.example, true);
+      h += L("إجابتك:", "Your answer:", d.chosen || "", false);
+      h += L("التصحيح:", "Correction:", d.correct || "", false);
+    } else if (d.kind === "grammar") {
+      h += L("الجملة:", "Sentence:", d.shown || "", true);
+      h += L("إجابتك:", "Your answer:", d.chosen || "", true);
+      h += L("التصحيح — الكلمة الصحيحة:", "Correction — the correct word:", d.target || "", true);
+      h += L("الجملة الكاملة:", "Completed sentence:", d.completed || "", true);
+    } else if (d.kind === "passage") {
+      h += "<p><b>الفقرة:</b> " + esc(d.passageTitle || "") + " (" + esc(d.passageLevelAr || d.passageLevel || "") + ")</p>";
+      h += L("السؤال:", "Question:", d.question || "", true);
+      h += L("إجابتك:", "Your answer:", d.chosen || "", true);
+      h += L("التصحيح:", "Correction:", d.correct || "", true);
+    } else if (d.kind === "smw") {
+      h += L("الجملة:", "Sentence:", (d.audioText || "") + " …", true);
+      h += L("إجابتك:", "Your answer:", d.chosen || "", true);
+      h += L("التصحيح — الكلمة الناقصة:", "Correction — the missing word:", d.missing || "", true);
+      h += L("الجملة الكاملة:", "Full sentence:", (d.audioText || "") + " " + (d.missing || ""), true);
+    } else if (d.kind === "hiw") {
+      var changedWords = (d.changed || []).map(function (ci) { return d.shown[ci]; });
+      var pickedWords = (d.picked || []).map(function (pi) { return d.shown[pi]; });
+      var missed = (d.changed || []).filter(function (ci) { return (d.picked || []).indexOf(ci) === -1; }).map(function (ci) { return d.shown[ci]; });
+      h += L("الجملة الصحيحة (ما سُمع):", "Correct sentence (what was heard):", d.spoken || "", true);
+      h += "<p><b>الكلمات التي ضغطت عليها:</b> " + (pickedWords.length ? pickedWords.map(function (w) { return "«" + esc(w) + "»"; }).join("، ") : "لم تضغط على أي كلمة") + "</p>";
+      h += "<p class='detail-en'><b>Words you clicked:</b> " + (pickedWords.length ? pickedWords.map(function (w) { return "“" + esc(w) + "”"; }).join(", ") : "You clicked no words") + "</p>";
+      h += "<p><b>التصحيح — الكلمات المختلفة:</b> " + changedWords.map(function (w) { return "«" + esc(w) + "»"; }).join("، ") + "</p>";
+      h += "<p class='detail-en'><b>Correction — the different words:</b> " + changedWords.map(function (w) { return "“" + esc(w) + "”"; }).join(", ") + "</p>";
+      if (missed.length) h += "<p><b>الكلمات التي فاتتك:</b> " + missed.map(function (w) { return "«" + esc(w) + "»"; }).join("، ") + "</p>";
+    } else if (d.kind === "reorder") {
+      h += "<p><b>السؤال:</b> رتّب هذه الجمل بالترتيب الصحيح.</p><p class='detail-en'><b>Question:</b> Put the sentences in the correct order.</p>";
+      h += "<p><b>ترتيبك:</b></p><ol class='ltr'>" + (d.chosen || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
+      h += "<p><b>التصحيح — الترتيب الصحيح:</b></p><ol class='ltr'>" + (d.answer || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
+      h += "<p>وضعت " + d.inPlace + " من " + (d.answer || []).length + " في موضعها الصحيح.</p>";
+      h += "<p class='detail-en'>You placed " + d.inPlace + " of " + (d.answer || []).length + " in the right position.</p>";
+    } else if (d.kind === "speak-line") {
+      h += L("الجملة المطلوبة:", "Line to say:", d.line || "", true);
+      h += "<p><b>ما قلته:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "لم يُسمع كلام واضح") + "</p>";
+      h += "<p class='detail-en'><b>What you said:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "No clear speech was heard") + "</p>";
+      h += "<p><b>درجتك:</b> " + d.score + "% — التصحيح هو الجملة المطلوبة نفسها، تدرّب على نطقها.</p>";
+      h += "<p class='detail-en'><b>Your score:</b> " + d.score + "% — the correction is the line itself; practise pronouncing it.</p>";
+    } else if (d.kind === "speak-open") {
+      if (d.situation) {
+        h += L("الموقف:", "Situation:", d.situation, true);
+        if (d.situationAr) h += "<p><b>الموقف:</b> " + esc(d.situationAr) + "</p>";
+      } else {
+        h += "<p><b>السؤال:</b> صِف هذه الصورة بصوتك.</p><p class='detail-en'><b>Question:</b> Describe this image aloud.</p>";
+      }
+      h += "<p><b>ما قلته:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "لم يُسمع كلام واضح") + "</p>";
+      h += "<p class='detail-en'><b>What you said:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "No clear speech was heard") + "</p>";
+      if (d.model) h += L("التصحيح — إجابة مقترحة:", "Correction — model answer:", d.model, true);
+      else h += "<p><b>التصحيح:</b> لا توجد إجابة نموذجية واحدة — راجع الكلمات المطلوبة: <span class='ltr'>" + esc((d.keywords || []).join(", ")) + "</span>.</p>";
+      h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
+    } else if (d.kind === "write") {
+      h += "<p><b>الموضوع:</b> " + esc(d.promptAr || "") + "</p><p class='detail-en'><b>Prompt:</b> " + esc(d.promptEn || "") + "</p>";
+      h += "<p><b>إجابتك:</b> <span class='ltr'>“" + esc(d.text || "") + "”</span></p><p class='detail-en'><b>Your answer:</b> <span class='ltr'>“" + esc(d.text || "") + "”</span></p>";
+      h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
+      h += "<p><b>التصحيح — الكلمات المطلوبة:</b> <span class='ltr'>" + esc((d.keywords || []).join(", ")) + "</span></p>";
+      h += "<p><b>الكلمات التي استخدمتها:</b> " + ((d.found || []).length ? "<span class='ltr'>" + esc(d.found.join(", ")) + "</span>" : "لم تستخدم أي كلمة مطلوبة") + " (" + (d.found || []).length + " من " + d.total + ")</p>";
+    } else {
+      h += "<p><b>إجابتك:</b> " + esc(d.chosen || d.heard || d.text || "—") + "</p>";
+      h += "<p><b>التصحيح:</b> " + esc(d.correct || d.model || "—") + "</p>";
+    }
+    return h + "</div>";
+  }
+  function detailReportHtml() {
+    var hasDetail = result.answers.some(function (a) { return !!a.detail; });
+    var out = "<div class='detail-report'><h3>تقرير تفصيلي بالأخطاء · Detailed Mistakes Report</h3>" +
+      "<p class='muted ltr'>Detailed report — questions, results and corrections per skill.</p>";
+    if (!hasDetail) {
+      out += "<p class='muted'>التقرير التفصيلي بالأخطاء غير محفوظ لهذا الاختبار القديم — أعد الاختبار لرؤية تقرير الأخطاء.</p>" +
+        "<p class='muted ltr'>The detailed mistakes report was not saved for this older test — retake the test to see it.</p>";
+    }
+    out += PLACEMENT_SKILLS.map(function (s) {
+      var as = result.answers.filter(function (a) { return a.skill === s; });
+      var scored = as.filter(function (a) { return a.score != null; });
+      var okN = scored.filter(function (a) { return a.ok; }).length;
+      var wrong = scored.filter(function (a) { return !a.ok; });
+      var skipped = as.filter(function (a) { return a.skipped; });
+      var sec = "<div class='detail-skill' style='border-inline-start:4px solid " + SKILL_COLORS[s] + "'>" +
+        "<h4><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</h4>" +
+        "<div class='detail-table-wrap'><table class='detail-table'><thead><tr>" +
+        "<th>عدد الأسئلة<br><span class='small'>Questions</span></th>" +
+        "<th>صحيحة<br><span class='small'>Correct</span></th>" +
+        "<th>خاطئة<br><span class='small'>Wrong</span></th>" +
+        "<th>تم تخطيها<br><span class='small'>Skipped</span></th>" +
+        "</tr></thead><tbody><tr><td>" + as.length + "</td><td>" + okN + "</td><td>" + wrong.length + "</td><td>" + skipped.length + "</td></tr></tbody></table></div>";
+      if (skipped.length) {
+        var labels = skipped.map(function (a) { return (a.detail && a.detail.label) || ""; }).filter(Boolean);
+        sec += "<p class='detail-skipped'>تم تخطي: " + (labels.length ? esc(labels.join("، ")) : skipped.length + " أسئلة") + "</p>" +
+          "<p class='detail-en'>Skipped questions are not counted in the result.</p>";
+      }
+      sec += "<p class='detail-mistakes-title'>الأخطاء والتصحيح · Mistakes &amp; corrections:</p>";
+      if (!hasDetail) {
+        sec += "<p class='muted'>التفاصيل غير محفوظة لهذا الاختبار القديم.</p>";
+      } else if (!wrong.length) {
+        sec += "<p class='detail-no-mistakes'>✓ لا توجد أخطاء في هذا القسم.</p><p class='detail-en'>No mistakes in this section.</p>";
+      } else {
+        sec += wrong.map(mistakeHtml).join("");
+      }
+      return sec + "</div>";
+    }).join("");
+    return out + "</div>";
+  }
+  // ---- Round 3.13 §1b: PTE-report style header. Mint band with the
+  // KALIMA wordmark + tagline (our own branding — never Pearson's), and
+  // below it the identity row: the editable photo square, the level +
+  // date, and the Overall Score badge (teal header + big number).
+  var when = "";
+  try { when = new Date(result.at).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
+  var headerHtml = "<div class='report-header'>" +
+    "<div class='report-brand'><span class='report-brand-name'>KALIMA</span>" +
+    "<span class='report-brand-sub'>English · تعلّم الإنجليزية كما تُقال</span>" +
+    "<span class='report-brand-sub ltr'>Learn English as it's spoken</span></div>" +
+    "<div class='report-title'>تقرير النتيجة<span class='report-title-en'>Placement Score Report</span></div>" +
+    "</div>";
+  // Photo square markup is shared: App.profilePhotoSquareHtml (app.js)
+  // — empty by default, never a default stranger's photo, never
+  // Mohsen's photo; the user clicks to upload their own.
+  var identityHtml = "<div class='report-identity'>" +
+    "<div class='report-photo' id='report-photo'>" + App.profilePhotoSquareHtml(null) + "</div>" +
+    "<div class='report-idinfo'>" +
+    "<p class='report-level'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
+    "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
+    "<p class='muted'>اختبار تحديد المستوى · ٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة</p>" +
+    (when ? "<p class='muted'>تاريخ الاختبار: " + esc(when) + "</p>" : "") +
+    "</div>" +
+    "<div class='overall-badge'>" +
+    "<div class='overall-badge-head'>النتيجة الإجمالية<span>Overall Score</span></div>" +
+    "<div class='overall-badge-num'>" + pct + "%</div>" +
+    "</div></div>";
+  // Test Information grid — only real KALIMA data from this run.
+  var testInfoHtml = "<div class='test-info'><h3>معلومات الاختبار · Test Information</h3>" +
+    "<p class='muted ltr'>Test Information</p>" +
+    "<div class='test-info-grid'>" +
+    "<div><span>تاريخ الاختبار · Test date</span><b>" + esc(when || "—") + "</b></div>" +
+    "<div><span>عدد الأسئلة · Questions</span><b>" + total + "</b></div>" +
+    "<div><span>إجابات صحيحة · Correct</span><b>" + correct + "</b></div>" +
+    "<div><span>تم تخطيها · Skipped</span><b>" + skippedN + "</b></div>" +
+    "<div><span>المستوى · Level</span><b>" + level + " — " + levelAr(level) + "</b></div>" +
+    "<div><span>ابدأ من اليوم · Start from day</span><b>اليوم " + recDay + "</b></div>" +
+    "</div></div>";
+  // Photo square wiring lives in App.wireProfilePhoto (app.js, shared
+  // with the profile view): it fills the saved account photo and binds
+  // upload/remove. The photo lives in the Store cache under
+  // "profilePhoto" (per-account localStorage; Firestore sync rides along
+  // via Store.persist when Firebase is configured) — the UI never
+  // touches the storage backend directly.
+  function wireReportPhoto(cardEl) {
+    var box = cardEl.querySelector("#report-photo");
+    if (box && window.App && App.wireProfilePhoto) App.wireProfilePhoto(box);
+  }
   // Round 3.2 (bug 4): one short formal-Arabic + English feedback
   // sentence per skill, reflecting that skill's result.
   function skillFeedback(avg, skipped) {
@@ -1502,29 +1719,37 @@
     }).join("") + "</tbody></table></div>" +
     "<p class='muted'>هذه درجات تقريبية مكافئة حسب جداول المطابقة الرسمية لكل اختبار مع الإطار الأوروبي المرجعي (CEFR)، وليست توقعًا لدرجتك الفعلية في الاختبار — فكل اختبار له معاييره وشكله الخاص.</p>" +
     "<p class='muted ltr'>Approximate equivalents from each test maker's official CEFR alignment — not a prediction of your actual test score. Each test has its own format and criteria.</p>";
-  var html = pieSvg +
-    "<p style='font-size:1.6rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
-    "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
+  // Round 3.13: PTE-report layout — mint header band + identity row
+  // (photo square, level/date, Overall badge), then the four pies with
+  // the overall % below them, the Skills Breakdown bars, the per-skill
+  // feedback + guides, the detailed mistakes report, the CEFR
+  // equivalents, the Test Information grid, and the stage CTA.
+  var html = headerHtml + identityHtml +
     "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
     "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
+    "<h3>المهارات التواصلية · Communicative Skills</h3>" +
+    "<p class='muted ltr'>Communicative Skills</p>" +
+    piesHtml +
+    overallHtml +
     "<p>أجبت إجابة صحيحة عن <b>" + correct + " من أصل " + total + "</b> سؤال (" + pct + "%)" + (skippedN ? " · تم تخطي " + skippedN + " سؤال" : "") + "</p>" +
     "<p class='muted ltr'>You answered <b>" + correct + " out of " + total + "</b> questions correctly (" + pct + "%)." + (skippedN ? " " + skippedN + " question" + (skippedN > 1 ? "s" : "") + " skipped." : "") + "</p>" +
-    legend +
+    breakdownHtml() +
     PLACEMENT_SKILLS.map(function (s) {
       var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
       if (!rs.length) {
         var fbSk = skillFeedback(0, true);
-        return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div>" +
+        return "<div class='skill-bar-row'><div class='skill-bar-label'><span><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span> " + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div>" +
           "<p class='skill-feedback'>" + fbSk.ar + "</p><p class='skill-feedback-en ltr'>" + fbSk.en + "</p>" + guideHtml(s, rs, 0, 0) + "</div>";
       }
       var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
       var okN = rs.filter(function (r) { return r.ok; }).length;
       var fb = skillFeedback(a, false);
-      return "<div class='skill-bar-row'><div class='skill-bar-label'><span>" + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
-        "<div class='progress-bar'><div data-w='" + a + "' style='width:0%'></div></div>" +
+      return "<div class='skill-bar-row'><div class='skill-bar-label'><span><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span> " + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
         "<p class='skill-feedback'>" + fb.ar + "</p><p class='skill-feedback-en ltr'>" + fb.en + "</p>" + guideHtml(s, rs, a, okN) + "</div>";
     }).join("") +
+    detailReportHtml() +
     equivHtml +
+    testInfoHtml +
     "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
     "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
     "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
@@ -1532,12 +1757,13 @@
     "<p>🗓️ في خطة الثلاثين يومًا، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
     "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>";
   var c = finishCard(container, "نتيجتك 🎉", html);
+  wireReportPhoto(c);
   var again = mkEl("button", "btn btn-ghost", "أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺");
   again.addEventListener("click", function () { if (onRetake) onRetake(); });
   c.appendChild(again);
-  // Animate the skill bars now that they are in the DOM.
+  // Animate the breakdown bars now that they are in the DOM.
   setTimeout(function () {
-    c.querySelectorAll(".skill-bar-row .progress-bar > div[data-w]").forEach(function (bar) {
+    c.querySelectorAll(".breakdown-fill[data-w]").forEach(function (bar) {
       bar.style.width = bar.getAttribute("data-w") + "%";
     });
   }, 60);
@@ -1554,8 +1780,9 @@
 
     // Round 3.3 (bug 2): the last completed result survives navigation and
     // reload. The intro shows a "نتيجتك الأخيرة" card (level, %, date)
-    // with "اعرض النتيجة" (restores the FULL results screen — pie,
-    // equivalents table, per-skill feedback + guidance) and "أعد الاختبار"
+    // with "اعرض النتيجة" (restores the FULL results screen — four pies,
+    // breakdown, detailed report, equivalents table, per-skill feedback
+    // + guidance) and "أعد الاختبار"
     // (retake). Coming Back from a guidance link restores the results
     // screen directly: the results screen arms a session flag on any link
     // click inside it. The flag is read INSIDE the Store.get callback
@@ -1694,7 +1921,7 @@
         var distract = pickN(distractPool, 3);
         var opts = shuffle([p.meaningAr].concat(distract));
         qs.push({ skill: "Reading", skillAr: "قراءة", prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?",
-          opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
+          verb: p.verb, opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
       // Round 3.11: grammar is a CATEGORY, not a skill — these count under
@@ -1923,7 +2150,14 @@
                 sc = res.result.score;
                 okSpeak = sc >= 70;
               }
-              answers.push({ skill: q.skill, ok: okSpeak, score: sc });
+              // Round 3.13: record the answer detail for the detailed
+              // mistakes report — transcript vs expected line/model.
+              // Never invent a correction: the correction IS the line (or
+              // the model answer for open responses).
+              answers.push({ skill: q.skill, ok: okSpeak, score: sc,
+                detail: q.speakKeywords
+                  ? { kind: "speak-open", situation: q.speakKind === "situation" ? q.promptEn : null, situationAr: q.situationAr || null, dialogueId: q.dialogueId || null, heard: res.heard || "", keywords: q.speakKeywords.slice(), model: q.model || null, score: sc }
+                  : { kind: "speak-line", line: q.promptEn, lineAr: (q.d && q.d.lines[q.li]) ? q.d.lines[q.li].ar : "", heard: res.heard || "", score: sc } });
               fb.innerHTML = explainHtml(okSpeak, null,
                 "درجتك في النطق: <b>" + sc + "%</b>." + (q.model ? " إجابة مقترحة: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " حاول مرة أخرى بنطق أوضح."),
                 "Your pronunciation score: <b>" + sc + "%</b>." + (q.model ? " Model answer: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " Try again with clearer pronunciation."));
@@ -1935,7 +2169,8 @@
           skipBtn.addEventListener("click", function () {
             if (doneSpeak) return;
             doneSpeak = true;
-            answers.push({ skill: q.skill, ok: false, score: null, skipped: true });
+            answers.push({ skill: q.skill, ok: false, score: null, skipped: true,
+              detail: { kind: qKind(q), skipped: true, label: qShortLabel(q) } });
             fb.innerHTML = skipExplainHtml();
             recBtn.disabled = true; skipBtn.disabled = true;
             goNext();
@@ -1971,7 +2206,8 @@
             doneWrite = true;
             var r = scoreWriting(text, q);
             var okWrite = r.score >= 60;
-            answers.push({ skill: q.skill, ok: okWrite, score: r.score });
+            answers.push({ skill: q.skill, ok: okWrite, score: r.score,
+              detail: { kind: "write", promptAr: q.prompt, promptEn: q.promptEn, text: text, score: r.score, found: (r.found || []).slice(), total: r.total, keywords: q.keywords.slice() } });
             // Round 3.5 (fix 2): list the EXPECTED keywords, so the user can
             // see what was missing — the old parenthetical showed only the
             // keywords found, i.e. "(—)" when none were used. The keyword
@@ -1990,7 +2226,8 @@
           skipW.addEventListener("click", function () {
             if (doneWrite) return;
             doneWrite = true;
-            answers.push({ skill: q.skill, ok: false, score: null, skipped: true });
+            answers.push({ skill: q.skill, ok: false, score: null, skipped: true,
+              detail: { kind: "write", skipped: true, label: q.prompt } });
             fb.innerHTML = skipExplainHtml();
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
             goNext();
@@ -2038,7 +2275,8 @@
             var falsePos = Object.keys(picked).filter(function (k) { return q.changed.indexOf(+k) === -1; }).length;
             var sc = Math.max(0, Math.round((hits - falsePos) / q.changed.length * 100));
             var okH = sc >= 70;
-            answers.push({ skill: q.skill, ok: okH, score: sc });
+            answers.push({ skill: q.skill, ok: okH, score: sc,
+              detail: { kind: "hiw", spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: Object.keys(picked).map(function (k) { return +k; }), score: sc } });
             hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip, ci) {
               chip.disabled = true;
               if (q.changed.indexOf(ci) !== -1) chip.classList.add("hiw-changed");
@@ -2085,7 +2323,8 @@
             roChosen.forEach(function (si, pos) { if (roShuffled[si] === q.answer[pos]) okN++; });
             var okR = okN === q.answer.length;
             var scR = Math.round(okN / q.answer.length * 100);
-            answers.push({ skill: q.skill, ok: okR, score: scR });
+            answers.push({ skill: q.skill, ok: okR, score: scR,
+              detail: { kind: "reorder", answer: q.answer.slice(), chosen: roChosen.map(function (si) { return roShuffled[si]; }), inPlace: okN } });
             fb.innerHTML = explainHtml(okR, q.answer.join(" "),
               "درجتك: <b>" + scR + "%</b>. وضعت " + okN + " من " + q.answer.length + " في موضعها الصحيح. الترتيب الصحيح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
               "Your score: <b>" + scR + "%</b>. You placed " + okN + " of " + q.answer.length + " in the right position. Correct order:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"));
@@ -2142,7 +2381,6 @@
             if (pb) { pb.textContent = "🔊 استمع إلى الجملة"; pb.classList.remove("playing"); }
             if (listenNote) listenNote.textContent = "استمع إليها عدة مرات إن احتجت، ثم اختر.";
             var ok = oi === q.correct;
-            answers.push({ skill: q.skill, ok: ok, score: ok ? 100 : 0 });
             box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
               x.disabled = true;
               if (xj === q.correct) x.classList.add("opt-correct");
@@ -2154,29 +2392,37 @@
             // detail (a vocab question would lose its example). The kinds
             // are mutually exclusive: smw / audio (line-listen) / vocab
             // prompt / passage / grammar (target + completed).
-            var correctText, detailAr, detailEn;
+            var correctText, detailAr, detailEn, qDetail;
             if (q.smw) {
               correctText = q.missing;
               detailAr = "الكلمة الناقصة هي: «" + q.missing + "»";
               detailEn = "The missing word is: “" + q.missing + "”";
+              qDetail = { kind: "smw", audioText: q.audioText, missing: q.missing, chosen: opt, correct: q.missing };
             } else if (q.audio) {
               var heardLine = q.d.lines[q.li];
               correctText = heardLine.en;
               detailAr = "الترجمة: «" + heardLine.ar + "»";
               detailEn = "";
+              qDetail = { kind: "listen", line: heardLine.en, lineAr: heardLine.ar, chosen: opt, correct: heardLine.en };
             } else if (q.prompt && q.prompt.indexOf("معنى الفعل المركب") !== -1) { // 3.12: prompt now starts "ما معنى…" — match anywhere, not just at 0
               correctText = q.opts[q.correct];
               detailAr = q.example ? "مثال على الاستخدام: «" + q.example + "»" : "";
               detailEn = q.example ? "Example: “" + q.example + "”" : "";
+              qDetail = { kind: "vocab", verb: q.verb || "", example: q.example || "", chosen: opt, correct: q.opts[q.correct] };
             } else if (q.passage) {
               correctText = q.opts[q.correct];
               detailAr = "السؤال: " + (q.promptEn || q.prompt);
               detailEn = "Question: " + (q.promptEn || q.prompt);
+              qDetail = { kind: "passage", passageTitle: q.passageTitle, passageLevel: q.passageLevel, passageLevelAr: q.passageLevelAr, question: q.promptEn, chosen: opt, correct: q.opts[q.correct] };
             } else { // grammar fill-in-blank (q.target / q.completed)
               correctText = q.completed;
               detailAr = "الكلمة الناقصة هي: «" + q.target + "»";
               detailEn = "The missing word is: “" + q.target + "”";
+              qDetail = { kind: "grammar", shown: q.promptEn, target: q.target, completed: q.completed, chosen: opt, correct: q.target };
             }
+            // Round 3.13: record the answer detail for the detailed
+            // mistakes report (question + chosen answer + correct answer).
+            answers.push({ skill: q.skill, ok: ok, score: ok ? 100 : 0, detail: qDetail });
             fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn);
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             goNext();

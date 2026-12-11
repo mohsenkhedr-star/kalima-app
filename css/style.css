@@ -232,9 +232,10 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .explain-verdict { font-weight: 800; color: var(--teal); }
 .explain-block.is-wrong .explain-verdict { color: var(--bad); }
 .explain-en { color: var(--muted); direction: ltr; text-align: left; font-size: 1rem; }
-/* Results pie: pure-SVG donut, 6 skill slices, centre hole with the
-   overall %. Round 3.10: single flat donut — the old darker extruded
-   layer shifted down read as a second pie, so it was removed. */
+/* Results pies (round 3.13): four flat donuts, one per skill, each filled
+   proportionally in its own colour. Round 3.10: single flat donut — the
+   old darker extruded layer shifted down read as a second pie, so it was
+   removed. */
 .pie-wrap { text-align: center; margin: .5rem auto 1rem; max-width: 340px; }
 .results-pie { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; animation: pieIn .6s ease; }
 @keyframes pieIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
@@ -244,13 +245,7 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
    overlapping the ring and the caption. 1.15rem + text-anchor:middle keeps
    even "100%" (~43 units) inside, with the caption clear below it. */
 .pie-num { font-size: 1.15rem; font-weight: 800; fill: var(--teal); text-anchor: middle; }
-.pie-num-sub { font-size: .8rem; fill: var(--muted); text-anchor: middle; }
-.pie-legend { text-align: start; max-width: 340px; margin: 0 auto 1rem; }
-.pie-legend-row { display: flex; align-items: center; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; }
-.pie-legend-row:last-child { border-bottom: none; }
 .pie-swatch { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
-.pie-legend-row .pie-name { flex: 1; min-width: 0; }
-.pie-score { font-weight: 800; color: var(--teal); white-space: nowrap; }
 /* Live-region for the recommendation line on the results screen. */
 .rec-live { font-size: 1.06rem; line-height: 1.75; }
 
@@ -385,3 +380,73 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
    the control would stretch full-width and break the row at 360px. */
 .speed-ctl { display: inline-flex; align-items: center; gap: .3rem; font-size: .92rem; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .speed-select { width: auto; min-width: 0; padding: .3em .5em; font-size: .95rem; }
+
+/* ---------- round 3.13 — PTE-report style placement results ---------- */
+/* Mint header band: KALIMA wordmark + tagline (site gold/teal identity). */
+.report-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; background: #d8efe2; border: 1px solid #bfe3cf; border-radius: 12px; padding: .9rem 1.1rem; margin: .6rem 0 1rem; }
+.report-brand { display: flex; flex-direction: column; line-height: 1.35; }
+.report-brand-name { font-size: 1.7rem; font-weight: 800; color: var(--gold); letter-spacing: .06em; }
+.report-brand-sub { font-size: .95rem; color: var(--teal); }
+.report-title { font-size: 1.25rem; font-weight: 800; color: var(--teal); text-align: end; }
+.report-title-en { display: block; font-size: .95rem; font-weight: 700; color: var(--muted); direction: ltr; }
+/* Identity row: photo square | level + date | Overall badge. */
+.report-identity { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem; margin: 0 0 1rem; }
+.report-photo { position: relative; width: 120px; aspect-ratio: 1; flex-shrink: 0; align-self: flex-start; }
+.report-photo-btn { width: 100%; height: 100%; padding: 0; border: 2px dashed #b9c4c9; border-radius: 8px; background: #f7f7f5; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.report-photo-btn:hover { border-color: var(--gold); }
+.report-photo-empty { display: flex; flex-direction: column; align-items: center; gap: .25rem; font-size: 1rem; font-weight: 700; color: var(--muted); }
+.report-photo-empty .report-photo-hint-en { font-size: .85rem; font-weight: 400; direction: ltr; }
+.report-photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.report-photo-remove { position: absolute; top: -8px; inset-inline-end: -8px; width: 26px; height: 26px; border-radius: 50%; border: none; background: #b91c1c; color: #fff; font-size: .85rem; cursor: pointer; line-height: 1; }
+.report-photo-err { color: var(--bad); font-size: .9rem; margin-top: .4rem; }
+.report-idinfo { flex: 1; min-width: 180px; }
+.report-idinfo p { margin: .2rem 0; }
+.report-level { font-size: 1.35rem; }
+.overall-badge { width: 150px; flex-shrink: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.18); text-align: center; align-self: flex-start; }
+.overall-badge-head { background: var(--teal); color: #fff; font-size: .95rem; font-weight: 700; padding: .45rem .4rem; line-height: 1.4; }
+.overall-badge-head span { display: block; font-size: .8rem; font-weight: 400; direction: ltr; }
+.overall-badge-num { background: #A5007D; color: #fff; font-size: 2.6rem; font-weight: 800; padding: .5rem 0 .7rem; }
+/* Four skill pies: grid of 4 (2 on narrow screens). */
+.results-pies { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: .6rem 0; }
+@media (max-width: 560px) { .results-pies { grid-template-columns: repeat(2, 1fr); } }
+.pie-cell { text-align: center; }
+.pie-cell .pie-wrap-sm { max-width: 150px; margin: 0 auto; }
+.pie-cell .results-pie { max-width: 150px; }
+.pie-cell .pie-num { fill: var(--ink); }
+.pie-num-skip { font-size: .85rem; }
+.pie-cell-name { font-weight: 700; margin: .3rem 0 0; font-size: 1rem; }
+.pie-cell-name .pie-swatch, .skill-bar-label .pie-swatch, .detail-skill h4 .pie-swatch, .breakdown-row-label .pie-swatch { display: inline-block; vertical-align: -3px; margin-inline-end: .35rem; }
+.results-overall { font-size: 1.35rem; text-align: center; margin: .4rem 0 0; }
+/* Skills Breakdown bars + overall marker line. */
+.breakdown { margin: 1.2rem 0; }
+.breakdown-chart { position: relative; padding-top: 1.7em; }
+.breakdown-marker-label { position: absolute; top: 0; transform: translateX(50%); font-size: .85rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.breakdown-marker { position: absolute; top: 1.7em; bottom: 0; width: 3px; background: #64748b; margin-right: -1.5px; }
+.breakdown-row { margin-bottom: .55rem; }
+.breakdown-row-label { display: flex; align-items: center; gap: .5rem; font-size: 1rem; margin-bottom: .2rem; }
+.breakdown-row-label b { margin-inline-start: auto; }
+.breakdown-track { display: block; height: 12px; background: #e8e4d6; border-radius: 6px; overflow: hidden; }
+.breakdown-fill { display: block; height: 100%; border-radius: 6px; transition: width 1s ease; }
+/* Detailed mistakes report. */
+.detail-report { margin: 1.4rem 0; }
+.detail-skill { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; margin-bottom: 1rem; background: #fff; }
+.detail-skill h4 { margin: 0 0 .6rem; font-size: 1.15rem; }
+.detail-table-wrap { overflow-x: auto; }
+.detail-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 1.05rem; }
+.detail-table th, .detail-table td { border: 1px solid var(--line); padding: .45rem .6rem; }
+.detail-table th { background: var(--gold-soft); }
+.detail-skipped { margin: .5rem 0 0; font-size: .98rem; }
+.detail-en { color: var(--muted); direction: ltr; text-align: left; font-size: 1rem; }
+.detail-mistakes-title { font-weight: 800; margin: .9rem 0 .4rem; }
+.detail-mistake { border-top: 1px dashed var(--line); padding: .6rem 0; }
+.detail-mistake p { margin: .2rem 0; }
+.detail-mistake ol { margin: .3rem 0 .3rem 1.4rem; }
+.detail-no-mistakes { font-weight: 700; color: var(--teal); }
+/* Test Information grid. */
+.test-info { margin: 1.4rem 0; }
+.test-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem; }
+.test-info-grid > div { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; background: #fffdf0; }
+.test-info-grid span { display: block; font-size: .9rem; color: var(--muted); margin-bottom: .15rem; }
+.test-info-grid b { font-size: 1.05rem; }
+/* Account photo in the header chip (profile). */
+.chip-photo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; vertical-align: -6px; margin-inline-end: .25rem; }

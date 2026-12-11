@@ -561,6 +561,19 @@
     document.getElementById("btn-logout").addEventListener("click", function () {
       Auth.signOut().then(function () { toast("تم تسجيل الخروج"); navigate("home"); });
     });
+    // Round 3.13 §1b: show the account photo (if uploaded) in the
+    // profile chip, replacing the generic person glyph.
+    getProfilePhoto().then(function (photo) {
+      var u2 = window.Auth && Auth.user;
+      if (!photo || !u2 || !document.body.contains(chip)) return;
+      var name = chip.querySelector("span");
+      if (!name) return;
+      name.textContent = "";
+      var img = document.createElement("img");
+      img.className = "chip-photo"; img.src = photo; img.alt = "صورتك · Your photo";
+      name.appendChild(img);
+      name.appendChild(document.createTextNode(" " + (u2.name || u2.email)));
+    });
   }
 
   /* ---------- views ---------- */
@@ -1185,8 +1198,10 @@
       '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p class="small muted">الدفع لم يُوصَّل بعد — لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد. اضغط «اشترك» وسنسجّل اهتمامك ونُبلغك فور تفعيل الدفع. لن يتم أي خصم الآن.</p></div>' +
       "</div>" +
-      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $٨٫٩٩، الأجزاء $٦٫٩٩–$٧٫٩٩، المجموعة الكاملة $٢٤٫٩٩. الاشتراك الشهري للموقع منفصل عن شراء الكتب.</p></div>';
+      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $٨٫٩٩، الأجزاء $٦٫٩٩–$٧٫٩٩، المجموعة الكاملة $٢٤٫٩٩. الاشتراك الشهري للموقع منفصل عن شراء الكتب.</p></div>' +
+      (u ? '<div class="card"><h3>📷 صورتك · Your photo</h3><p class="muted">صورتك تظهر في تقرير نتيجة اختبار تحديد المستوى وفي حسابك. اضغط على المربع لرفع صورة من جهازك — وإلا يبقى فارغًا.</p><div class="report-photo" id="profile-photo">' + profilePhotoSquareHtml(null) + '</div></div>' : "");
     view.appendChild(wrap);
+    if (u) wireProfilePhoto(wrap.querySelector("#profile-photo"));
     document.getElementById("btn-sub").addEventListener("click", function () {
       Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
         toast("تم! سجّلنا اهتمامك بالاشتراك — سنُبلغك فور توصيل الدفع");
@@ -1726,8 +1741,8 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=3.12").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/phrases-meta.json?v=3.12").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=3.13").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json?v=3.13").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -1779,6 +1794,85 @@
   // in the RTL line. Used for nav, section titles and key buttons.
   function bi(ar, en) { return esc(ar) + " <span class='en-gloss'>· <bdi>" + esc(en) + "</bdi></span>"; }
 
+  // Round 3.13 §1b: account photo. Stored in the Store cache under
+  // "profilePhoto" (per-account localStorage key; Firestore sync rides
+  // along via Store.persist when Firebase is configured) — the UI never
+  // touches the storage backend directly, so real auth replaces demo
+  // storage without changing the UI. The photo is downscaled to a small
+  // JPEG (max 256px, quality 0.8) so it stays tiny in localStorage.
+  function getProfilePhoto() { return Store.get("profilePhoto", null); }
+  function setProfilePhoto(dataUrl) { return Store.set("profilePhoto", dataUrl); }
+  function readPhotoFile(file) {
+    return new Promise(function (resolve) {
+      if (!file || !/^image\//.test(file.type || "")) { resolve(null); return; }
+      var reader = new FileReader();
+      reader.onerror = function () { resolve(null); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { resolve(null); };
+        img.onload = function () {
+          try {
+            var max = 256, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            var scale = Math.min(1, max / Math.max(w, h));
+            var cv = document.createElement("canvas");
+            cv.width = Math.max(1, Math.round(w * scale));
+            cv.height = Math.max(1, Math.round(h * scale));
+            cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+            resolve(cv.toDataURL("image/jpeg", 0.8));
+          } catch (e) { resolve(null); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  // The account-photo square — shared by the placement results header
+  // and the profile (membership) view. Empty by default (never a default
+  // stranger's photo, never Mohsen's photo); the user clicks it to browse
+  // and upload their own picture.
+  function profilePhotoSquareHtml(photo) {
+    var inner = photo
+      ? "<img class='report-photo-img' src='" + esc(photo) + "' alt='صورتك · Your photo'>"
+      : "<span class='report-photo-empty'>📷<span>أضف صورتك</span><span class='report-photo-hint-en'>Add your photo</span></span>";
+    return "<button class='report-photo-btn' type='button' aria-label='أضف صورتك · Add your photo'>" + inner + "</button>" +
+      "<input type='file' class='report-photo-input' accept='image/*' hidden>" +
+      (photo ? "<button class='report-photo-remove' type='button' aria-label='إزالة الصورة · Remove photo'>✕</button>" : "");
+  }
+  function wireProfilePhoto(box) {
+    if (!box || !window.Store) return;
+    function render(photo) {
+      if (!document.body.contains(box)) return;
+      box.innerHTML = profilePhotoSquareHtml(photo);
+      bind();
+    }
+    function bind() {
+      var btn = box.querySelector(".report-photo-btn");
+      var input = box.querySelector(".report-photo-input");
+      var rm = box.querySelector(".report-photo-remove");
+      if (btn && input) btn.addEventListener("click", function () { input.click(); });
+      if (input) input.addEventListener("change", function () {
+        var f = input.files && input.files[0];
+        if (!f) return;
+        readPhotoFile(f).then(function (dataUrl) {
+          if (!document.body.contains(box)) return;
+          if (!dataUrl) {
+            box.insertAdjacentHTML("beforeend", "<p class='report-photo-err'>تعذّر تحميل هذه الصورة — جرّب صورة أخرى.</p>");
+            try { input.value = ""; } catch (e) {}
+            return;
+          }
+          setProfilePhoto(dataUrl).then(function () { render(dataUrl); updateChip(); });
+        });
+      });
+      if (rm) rm.addEventListener("click", function () {
+        setProfilePhoto(null).then(function () { render(null); updateChip(); });
+      });
+    }
+    getProfilePhoto().then(function (photo) {
+      if (!document.body.contains(box)) return;
+      if (photo) render(photo); else bind();
+    });
+  }
+
   /* ---------- public API ---------- */
   window.App = {
     el: el, esc: esc, bi: bi, toast: toast, navigate: navigate,
@@ -1796,6 +1890,9 @@
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },
     bookOf: bookOf, byId: byId, dialoguesOf: dialoguesOf,
+    getProfilePhoto: getProfilePhoto, setProfilePhoto: setProfilePhoto,
+    readPhotoFile: readPhotoFile, profilePhotoSquareHtml: profilePhotoSquareHtml,
+    wireProfilePhoto: wireProfilePhoto,
     lastNavWasBack: false, // round 3.3 (bug 2): set by the hashchange wrapper below
   };
 
