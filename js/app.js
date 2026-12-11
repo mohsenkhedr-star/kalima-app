@@ -1404,23 +1404,29 @@
     window.scrollTo(0, 0);
   }
 
-  // Single phrase page — the route the Volume 4 PDFs link to
-  // (#/phrase/DP-XXXX). Attempts auto-play on load (opened from a PDF
+  // Single phrase page (#/phrase/DP-XXXX). Book readers use
+  // #/book-phrase/DP-XXXX (same page, no paywall — see the `free`
+  // flag below); the Volume 4 PDFs should link to the book route.
+  // Attempts auto-play on load (opened from a PDF
   // link tap); if the browser blocks autoplay, the big ▶ stays visible
   // and one tap plays it — the hint line is always shown, so a silent
   // blocked attempt never looks like a broken button.
-  function vPhrase(id) {
+  // `free` (book routes) skips the paywall gate entirely: a reader who
+  // tapped ▶ in a Volume 4 PDF owns the book, so the phrase just plays.
+  function vPhrase(id, free) {
     var p = phraseById(id);
     if (!p) { vHome(); return; }
-    if (!isSubscribed() && !isPhraseFree(p)) { showPhraseUpgrade(p); return; }
+    if (!free && !isSubscribed() && !isPhraseFree(p)) { showPhraseUpgrade(p); return; }
     var cat = phrasesOfCat(p.category);
     var idx = -1;
     for (var i = 0; i < cat.length; i++) if (cat[i].id === p.id) idx = i;
     var prev = idx > 0 ? cat[idx - 1] : null;
     var next = idx >= 0 && idx < cat.length - 1 ? cat[idx + 1] : null;
+    var base = free ? "#/book-phrase/" : "#/phrase/";
     var head = el("div", "card center phrase-page");
     head.innerHTML =
       "<p class='muted'><a href='#/phrases/" + encodeURIComponent(p.category) + "'>" + esc(catName(p.category)) + "</a> · جملة " + esc(p.id) + "</p>" +
+      (free ? "<p class='small muted'>📖 من كتاب KALIMA — الجزء الأول · مجانية من الكتاب</p>" : "") +
       '<button class="phrase-big-play" id="ph-big-play" aria-label="اسمع الجملة">▶</button>' +
       '<div class="phrase-en-big ltr">' + esc(p.en) + "</div>" +
       (p.tr ? '<div class="line-tr phrase-tr-big">' + esc(p.tr) + "</div>" : "") +
@@ -1448,9 +1454,9 @@
     play(); // auto-play attempt on load (PDF link tap)
     var nav2 = el("div", "card center");
     nav2.innerHTML =
-      (prev ? '<a class="btn btn-ghost" href="#/phrase/' + prev.id + '">← الجملة اللي قبلها</a> ' : "") +
+      (prev ? '<a class="btn btn-ghost" href="' + base + prev.id + '">← الجملة اللي قبلها</a> ' : "") +
       '<a class="btn btn-teal" href="#/phrases/' + encodeURIComponent(p.category) + '">كل جمل ' + esc(catName(p.category)) + "</a> " +
-      (next ? '<a class="btn btn-ghost" href="#/phrase/' + next.id + '">الجملة اللي بعدها →</a>' : "");
+      (next ? '<a class="btn btn-ghost" href="' + base + next.id + '">الجملة اللي بعدها →</a>' : "");
     view.appendChild(nav2);
     window.scrollTo(0, 0);
   }
@@ -1463,7 +1469,10 @@
               because phrase IDs interleave across categories: a numeric
               range like DP-001–DP-102 would also cover other categories'
               phrases. A single ID is a one-item list.) */
-  function vListen(arg) {
+  // `free` (book routes) plays every listed phrase — nothing is skipped
+  // as locked and no paywall is shown, even if all of them are locked
+  // on the site: a reader who tapped a PDF page band owns the book.
+  function vListen(arg, free) {
     var items = [];
     var mode = "range";
     if (arg && arg.indexOf(",") !== -1) {
@@ -1491,18 +1500,21 @@
       if (!items.length) { vPhrases(); return; }
     }
     var freeIdx = [];
-    for (var i = 0; i < items.length; i++) if (isSubscribed() || isPhraseFree(items[i])) freeIdx.push(i);
+    for (var i = 0; i < items.length; i++) if (free || isSubscribed() || isPhraseFree(items[i])) freeIdx.push(i);
     if (!freeIdx.length) { showPhraseUpgrade(items[0]); return; }
-    var lockedCount = items.length - freeIdx.length;
+    var lockedCount = free ? 0 : items.length - freeIdx.length;
 
     var head = el("div", "card center");
     head.innerHTML =
       "<p class='muted'>اسمع الصفحة · " + (mode === "list"
         ? "قائمة جمل محددة"
         : "من " + esc(items[0].id) + " إلى " + esc(items[items.length - 1].id)) + "</p>" +
+      (free ? "<p class='small muted'>📖 من كتاب KALIMA — الجزء الأول · مجانية من الكتاب</p>" : "") +
       "<h2>🎧 اسمع جمل الصفحة دي</h2>" +
-      "<p class='muted'>" + arDigits(items.length) + " جملة · " + arDigits(freeIdx.length) + " مجانية تُسمع هنا" +
-      (lockedCount ? " · " + arDigits(lockedCount) + " جملة للمشتركين مش هتتقال في التشغيل" : "") + "</p>" +
+      "<p class='muted'>" + arDigits(items.length) + " جملة" +
+      (free ? " · كلها مجانية من الكتاب" :
+        " · " + arDigits(freeIdx.length) + " مجانية تُسمع هنا" +
+        (lockedCount ? " · " + arDigits(lockedCount) + " جملة للمشتركين مش هتتقال في التشغيل" : "")) + "</p>" +
       "<p class='small muted'>لو الصوت مشتغلش لوحده، دوس زر التشغيل ▶ — الصوت بصوت إنجليزي بريطاني من جهازك.</p>";
     view.appendChild(head);
 
@@ -1556,7 +1568,7 @@
         '<div class="phrase-ar-big">' + esc(p.ar) + "</div>" +
         (p.note ? "<p class='small muted'>" + esc(p.note) + "</p>" : "");
       progEl.textContent = "الجملة " + arDigits(freeIdx[pos] + 1) + " من " + arDigits(items.length) +
-        " · بتسمع " + arDigits(pos + 1) + " من " + arDigits(freeIdx.length) + " مجانية";
+        (free ? "" : " · بتسمع " + arDigits(pos + 1) + " من " + arDigits(freeIdx.length) + " مجانية");
       barEl.style.width = Math.round(((freeIdx[pos] + 1) / items.length) * 100) + "%";
       var rows = listCard.querySelectorAll(".listen-row");
       for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("active", i === freeIdx[pos]);
@@ -1633,6 +1645,9 @@
       case "phrases": vPhrases(arg); break;
       case "phrase": vPhrase(arg); break;
       case "listen": vListen(arg); break;
+      // Book routes (Volume 4 PDF links): same players, no paywall.
+      case "book-phrase": vPhrase(arg, true); break;
+      case "book-listen": vListen(arg, true); break;
       case "progress": vProgress(); break;
       case "membership": vMembership(); break;
       case "auth": vAuth(); break;
