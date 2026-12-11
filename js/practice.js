@@ -846,9 +846,14 @@
     render();
   };
 
-  /* ================= PLACEMENT (20 questions, CEFR) ================= */
-  var PLACEMENT_SKILLS = ["Listening", "Reading", "Vocab", "Grammar", "Speaking", "Writing"];
-  var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Vocab: "مفردات", Grammar: "قواعد", Speaking: "تحدث", Writing: "كتابة" };
+  /* ================= PLACEMENT (25 questions, 4 skills, CEFR) ================= */
+  // Round 3.11: English has FOUR skills — Listening, Reading, Speaking,
+  // Writing. Vocabulary and Grammar are CATEGORIES, not skills: vocab
+  // questions count under Reading (vocabulary in context) and grammar
+  // questions under Writing (grammar accuracy in writing). The test is
+  // still 25 questions; only the grouping changed.
+  var PLACEMENT_SKILLS = ["Listening", "Reading", "Speaking", "Writing"];
+  var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Speaking: "تحدث", Writing: "كتابة" };
   // Level descriptions in formal Arabic (فصحى) + English — used on the
   // placement result screen. The rest of the site stays in Egyptian dialect.
   var LEVEL_DESC = {
@@ -1278,8 +1283,8 @@
   // reported ("مكرر واحد وراه واحد تاني"). The shifted copy is gone;
   // the DOM already had exactly one .results-pie, so this was purely
   // the shadow layer. The gloss ellipse stays — it is inside the pie.
-  var PIE_COLORS = { Listening: "#0e7490", Reading: "#c9a227", Vocab: "#2e7d32", Grammar: "#6d28d9", Speaking: "#dc2626", Writing: "#ea580c" };
-  var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Vocab: "Vocabulary", Grammar: "Grammar", Speaking: "Speaking", Writing: "Writing" };
+  var PIE_COLORS = { Listening: "#0e7490", Reading: "#c9a227", Speaking: "#dc2626", Writing: "#ea580c" };
+  var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Speaking: "Speaking", Writing: "Writing" };
   function polar(cx, cy, r, deg) {
     var a = (deg - 90) * Math.PI / 180;
     return [Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10];
@@ -1403,22 +1408,10 @@
       skipped: { ar: "تم تخطي مهارة الاستماع في هذا الاختبار — جرّبها الآن بالاستماع والتكرار.", en: "Listening was skipped in this test — try it now with listen and repeat." }
     },
     Reading: {
-      weak: { ar: "اقرأ الفقرة ببطء، ودوّر على الإجابة جوّا الفقرة نفسها قبل ما تختار، وبعدين جرّب أسئلة الفهم على الحوارات.", en: "Read the passage slowly, find the answer inside the passage itself before choosing, then try the comprehension questions on the dialogues." },
-      medium: { ar: "اقرأ الفقرة بتركيز، وحدد الفكرة الرئيسية قبل الإجابة عن الأسئلة.", en: "Read the passage carefully and identify the main idea before answering the questions." },
-      strong: { ar: "أداء ممتاز في القراءة — تحدَّ نفسك بفقرة أصعب وبأسئلة القراءة في بنك الامتحانات.", en: "Excellent reading — challenge yourself with a harder passage and the reading questions in the exam bank." },
+      weak: { ar: "اقرأ الفقرة ببطء، ودوّر على الإجابة جوّا الفقرة نفسها قبل ما تختار، وبعدين راجع بطاقات الأفعال المركبة والتعابير — احفظ خمسة أفعال جديدة كل يوم مع أمثلتها ولاحظها في الحوارات.", en: "Read the passage slowly and find the answer inside the passage itself before choosing. Then review the phrasal-verb and idiom cards — learn five new verbs a day with their examples and notice them in the dialogues." },
+      medium: { ar: "اقرأ الفقرة بتركيز، وحدد الفكرة الرئيسية قبل الإجابة عن الأسئلة، وراجع الأفعال المركبة التي أخطأت فيها بالبطاقات السريعة.", en: "Read the passage carefully and identify the main idea before answering the questions, and drill the phrasal verbs you got wrong with the flashcards." },
+      strong: { ar: "أداء ممتاز في القراءة — تحدَّ نفسك بفقرة أصعب وبأسئلة القراءة في بنك الامتحانات، وبتعابير جديدة.", en: "Excellent reading — challenge yourself with a harder passage and the reading questions in the exam bank, and with new idioms." },
       skipped: { ar: "تم تخطي مهارة القراءة في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الفقرات.", en: "Reading was skipped in this test — try it now with the passage comprehension questions." }
-    },
-    Vocab: {
-      weak: { ar: "راجع بطاقات الأفعال المركبة والتعابير، واحفظ خمسة أفعال جديدة كل يوم مع أمثلتها، ولاحظها في الحوار التالي.", en: "Review the phrasal-verb and idiom cards, learn five new verbs a day with their examples, and notice them in the dialogue below." },
-      medium: { ar: "راجع الأفعال المركبة التي أخطأت فيها، وتدرّب عليها بالبطاقات السريعة.", en: "Review the phrasal verbs you got wrong, and drill them with the flashcards." },
-      strong: { ar: "أداء ممتاز في المفردات — تحدَّ نفسك بتعابير جديدة وبالاختبار المختلط.", en: "Excellent vocabulary — challenge yourself with new idioms and the mixed challenge test." },
-      skipped: { ar: "تم تخطي مهارة المفردات في هذا الاختبار — جرّبها الآن ببطاقات الأفعال المركبة.", en: "Vocabulary was skipped in this test — try it now with the phrasal-verb cards." }
-    },
-    Grammar: {
-      weak: { ar: "تدرّب على أسئلة الحوار واملأ الفراغ، ولاحظ ترتيب الكلمات في كل جملة من الحوار التالي.", en: "Practise the dialogue questions and fill-in-the-blank exercises, and notice the word order in each sentence of the dialogue below." },
-      medium: { ar: "أعد أسئلة القواعد التي أخطأت فيها، وركز على الكلمة الناقصة في كل جملة.", en: "Redo the grammar questions you got wrong, focusing on the missing word in each sentence." },
-      strong: { ar: "أداء ممتاز في القواعد — تحدَّ نفسك بالاختبار المختلط وبأسئلة بنك الامتحانات.", en: "Excellent grammar — challenge yourself with the mixed challenge test and the exam bank." },
-      skipped: { ar: "تم تخطي مهارة القواعد في هذا الاختبار — جرّبها الآن بتمارين املأ الفراغ.", en: "Grammar was skipped in this test — try it now with the fill-in-the-blank exercises." }
     },
     Speaking: {
       weak: { ar: "سجّل كل سطر بصوتك وقارن نطقك بالنموذج، وكرر الأسطر التي حصلت فيها على درجة منخفضة، وابدأ بالحوار التالي.", en: "Record each line in your own voice and compare your pronunciation with the model, repeat the lines you scored low on, and start with the dialogue below." },
@@ -1427,8 +1420,8 @@
       skipped: { ar: "تم تخطي مهارة التحدث في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
     },
     Writing: {
-      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على أسئلة الكتابة في بنك الامتحانات، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise the writing questions in the exam bank, and start with the dialogue below." },
-      medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك أنت، ثم راجع عدد الكلمات والكلمات المفتاحية.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords." },
+      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على املأ الفراغ عشان ترتيب الكلمات والقواعد، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise fill-in-the-blank for word order and grammar, and start with the dialogue below." },
+      medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك أنت، ثم راجع عدد الكلمات والكلمات المفتاحية، وأعد أسئلة املأ الفراغ التي أخطأت فيها.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords, and redo the fill-in-the-blank questions you got wrong." },
       strong: { ar: "أداء ممتاز في الكتابة — تحدَّ نفسك بالاختبار المختلط وبأسئلة الكتابة في بنك الامتحانات.", en: "Excellent writing — challenge yourself with the mixed challenge test and the writing questions in the exam bank." },
       skipped: { ar: "تم تخطي مهارة الكتابة في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
     }
@@ -1442,23 +1435,15 @@
                    strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
                    skipped: [{ href: "#/practice/listen-repeat", label: "اسمع وكرر" }] },
       Reading: { weak: [dl(d0), dl(d1), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
-                 medium: [dl(d0), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
+                 medium: [dl(d0), { href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/vocab", label: "كلماتي" }],
                  strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
                  skipped: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }] },
-      Vocab: { weak: [{ href: "#/vocab", label: "كلماتي" }, { href: "#/practice/phrasal-drill", label: "تحدّي الأفعال المركبة" }, dl(d0)],
-               medium: [{ href: "#/vocab", label: "كلماتي" }, { href: "#/practice/phrasal-drill", label: "تحدّي الأفعال المركبة" }],
-               strong: [{ href: "#/practice/idiom-drill", label: "تحدّي التعابير" }, { href: "#/challenge", label: "اختبار التحدي" }],
-               skipped: [{ href: "#/vocab", label: "كلماتي" }] },
-      Grammar: { weak: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }, dl(d0)],
-                 medium: [{ href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }],
-                 strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/exam", label: "بنك الامتحانات" }],
-                 skipped: [{ href: "#/practice/fill-blank", label: "املأ الفراغ" }] },
       Speaking: { weak: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }, dl(d0), { href: "#/exam", label: "بنك الامتحانات" }],
                   medium: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }, dl(d0)],
                   strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/practice/shadow", label: "قلّد المشهد" }],
                   skipped: [{ href: "#/practice/record-compare", label: "سجّل وقارن" }] },
-      Writing: { weak: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/exam", label: "بنك الامتحانات" }, dl(d0)],
-                 medium: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/exam", label: "بنك الامتحانات" }],
+      Writing: { weak: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }, dl(d0)],
+                 medium: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }, { href: "#/practice/fill-blank", label: "املأ الفراغ" }, { href: "#/exam", label: "بنك الامتحانات" }],
                  strong: [{ href: "#/challenge", label: "اختبار التحدي" }, { href: "#/exam", label: "بنك الامتحانات" }],
                  skipped: [{ href: "#/practice/make-own", label: "اكتبها بنفسك" }] }
     };
@@ -1562,7 +1547,7 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
-    el.appendChild(mkEl("p", "muted", "٢٠ سؤال — استماع، قراءة، مفردات، قواعد، تحدث، كتابة. حوالي ٧ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
+    el.appendChild(mkEl("p", "muted", "٢٥ سؤال — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
     el.appendChild(start);
@@ -1681,7 +1666,9 @@
             opts: rOpts, correct: rOpts.indexOf(rq.opts[rq.correct]) });
         });
       });
-      // 4 vocabulary: correct phrasal-verb meaning (Arabic options).
+      // 4 vocabulary-in-context: correct phrasal-verb meaning (Arabic options).
+      // Round 3.11: vocabulary is a CATEGORY, not a skill — these count
+      // under Reading (understanding words in context is reading).
       var pvAll = [];
       allDlg.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push({ p: p, d: d }); }); });
       pickN(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 4).forEach(function (e) {
@@ -1706,13 +1693,16 @@
         });
         var distract = pickN(distractPool, 3);
         var opts = shuffle([p.meaningAr].concat(distract));
-        qs.push({ skill: "Vocab", skillAr: "مفردات", prompt: "معنى الفعل المركب «" + p.verb + "» إيه؟" + (p.example ? " — مثال: “" + p.example + "”" : ""),
+        qs.push({ skill: "Reading", skillAr: "قراءة", prompt: "معنى الفعل المركب «" + p.verb + "» إيه؟" + (p.example ? " — مثال: “" + p.example + "”" : ""),
           opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
+      // Round 3.11: grammar is a CATEGORY, not a skill — these count under
+      // Writing (grammar accuracy is part of writing; the writing rubric
+      // already scores Grammar as one of its 5 criteria).
       // Round 3.4: keep trying dialogues until 4 are built (or the pool
       // runs out) — a dialogue whose lines yield no good blank must not
-      // shrink the test below 20 questions.
+      // shrink the test below 25 questions.
       var grammarBuilt = 0;
       shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; })).forEach(function (d) {
         if (grammarBuilt >= 4) return;
@@ -1730,7 +1720,7 @@
         for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg);
         if (!bg) return;
         markDlg(d); usedLines[lineKey(line.en)] = true;
-        qs.push({ skill: "Grammar", skillAr: "قواعد", prompt: "كمّل الكلمة الناقصة:", promptEn: bg.shown,
+        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: "كمّل الكلمة الناقصة:", promptEn: bg.shown,
           opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed });
         grammarBuilt++;
       });
@@ -1751,9 +1741,11 @@
           keywords: p.keywords, minWords: p.minWords, write: true });
       });
       // Round 3.10 (fix 8): five more PTE-style types — 1 of each per run.
-      // The test grows 20 -> 25 questions, as approved. Final counts:
-      // Listening 6 (4 + SMW + HIW), Reading 5 (4 passages + reorder),
-      // Vocab 4, Grammar 4, Speaking 4 (2 + situation + image), Writing 2.
+      // The test grows 20 -> 25 questions, as approved. Final counts
+      // (round 3.11 — FOUR skills only):
+      // Listening 6 (4 + SMW + HIW), Reading 9 (4 passages + reorder + 4
+      // vocab-in-context), Speaking 4 (2 + situation + image), Writing 6
+      // (4 grammar + 2 writing prompts).
       // (a) Select Missing Word (Listening): TTS reads the sentence
       // without its final word, then a beep; pick the missing word.
       var smw = pickOne(SMW_ITEMS);
@@ -2150,27 +2142,31 @@
               if (xj === q.correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
+            // Round 3.11: feedback branches on the QUESTION KIND, not the
+            // skill — vocab questions now sit under Reading and grammar
+            // under Writing, so a skill-based branch would show the wrong
+            // detail (a vocab question would lose its example). The kinds
+            // are mutually exclusive: smw / audio (line-listen) / vocab
+            // prompt / passage / grammar (target + completed).
             var correctText, detailAr, detailEn;
-            if (q.skill === "Listening") {
-              if (q.smw) {
-                correctText = q.missing;
-                detailAr = "الكلمة الناقصة هي: «" + q.missing + "»";
-                detailEn = "The missing word is: “" + q.missing + "”";
-              } else {
-                var heardLine = q.d.lines[q.li];
-                correctText = heardLine.en;
-                detailAr = "الترجمة: «" + heardLine.ar + "»";
-                detailEn = "";
-              }
-            } else if (q.skill === "Reading") {
-              correctText = q.opts[q.correct];
-              detailAr = "السؤال: " + (q.promptEn || q.prompt);
-              detailEn = "Question: " + (q.promptEn || q.prompt);
-            } else if (q.skill === "Vocab") {
+            if (q.smw) {
+              correctText = q.missing;
+              detailAr = "الكلمة الناقصة هي: «" + q.missing + "»";
+              detailEn = "The missing word is: “" + q.missing + "”";
+            } else if (q.audio) {
+              var heardLine = q.d.lines[q.li];
+              correctText = heardLine.en;
+              detailAr = "الترجمة: «" + heardLine.ar + "»";
+              detailEn = "";
+            } else if (q.prompt && q.prompt.indexOf("معنى الفعل المركب") === 0) {
               correctText = q.opts[q.correct];
               detailAr = q.example ? "مثال على الاستخدام: «" + q.example + "»" : "";
               detailEn = q.example ? "Example: “" + q.example + "”" : "";
-            } else { // Grammar
+            } else if (q.passage) {
+              correctText = q.opts[q.correct];
+              detailAr = "السؤال: " + (q.promptEn || q.prompt);
+              detailEn = "Question: " + (q.promptEn || q.prompt);
+            } else { // grammar fill-in-blank (q.target / q.completed)
               correctText = q.completed;
               detailAr = "الكلمة الناقصة هي: «" + q.target + "»";
               detailEn = "The missing word is: “" + q.target + "”";
