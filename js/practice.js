@@ -135,7 +135,7 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   function srSupported() { return !!SR; }
   function srNote() {
-    return '<p class="card" style="background:#fff8e1">🎙️ المتصفح ده مش بيدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الموبايل. لحد ما تدعمه، اسمع وكرر بصوت عالٍ من غير درجة.</p>';
+    return '<p class="card" style="background:#fff8e1">🎙️ هذا المتصفح لا يدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الهاتف. وحتى يدعمه، استمع وكرر بصوت عالٍ دون درجة.</p>';
   }
   // Round 3.10 (fix 8): a short beep (Select Missing Word) — WebAudio
   // oscillator, no audio file needed. Returns true when a tone was
@@ -156,7 +156,7 @@
   }
   // Session-based recording: the user may pause mid-sentence, so recognition
   // runs continuously (auto-restart on pause) and NOTHING is scored until
-  // the user presses the "خلّصت التسجيل" button — or the restarts run out.
+  // the user presses the "أنهيت التسجيل" button — or the restarts run out.
   // A pause must never trigger scoring on a partial sentence.
   // Calls done({heard, result} | null on error / nothing heard) exactly once.
   // target may be null (free speech: no scoring, result is null).
@@ -173,10 +173,10 @@
       outEl.innerHTML = "";
       statusEl = document.createElement("div");
       statusEl.className = "rec-live";
-      statusEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... اتكلم';
+      statusEl.innerHTML = '<span class="rec-dot"></span> يستمع إليك الآن... تحدث';
       doneBtn = document.createElement("button");
       doneBtn.className = "btn btn-gold";
-      doneBtn.textContent = target ? "⏹ خلّصت التسجيل — احسب درجتي" : "⏹ خلّصت التسجيل";
+      doneBtn.textContent = target ? "⏹ أنهيتُ التسجيل — احسب درجتي" : "⏹ أنهيتُ التسجيل";
       outEl.appendChild(statusEl);
       outEl.appendChild(doneBtn);
     }
@@ -184,8 +184,8 @@
     function showLive(interim) {
       if (!statusEl) return;
       var h = heardSoFar();
-      statusEl.innerHTML = '<span class="rec-dot"></span> بيسمعك دلوقتي... ' +
-        (h || interim ? '<span class="ltr">“' + esc(h + (interim ? (h ? " " : "") + interim : "")) + '”</span>' : "اتكلم");
+      statusEl.innerHTML = '<span class="rec-dot"></span> يستمع إليك الآن... ' +
+        (h || interim ? '<span class="ltr">“' + esc(h + (interim ? (h ? " " : "") + interim : "")) + '”</span>' : "تحدث");
     }
     function finishSession() {
       if (finished) return;
@@ -193,17 +193,17 @@
       try { rec.stop(); } catch (e) {}
       var heard = heardSoFar();
       if (!heard) {
-        if (outEl) outEl.textContent = "ما وصلناش صوت — حاول تاني.";
+        if (outEl) outEl.textContent = "لم يصلنا صوت — حاول مرة أخرى.";
         if (done) done(null);
         return;
       }
       var r = target ? App.scoreText(heard, target) : null;
       if (outEl) {
         if (r) {
-          outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
+          outEl.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
             r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
         } else {
-          outEl.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(heard) + "”</span>";
+          outEl.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(heard) + "”</span>";
         }
       }
       if (done) done({ heard: heard, result: r });
@@ -213,7 +213,7 @@
       if (finished) return;
       finished = true; active = false;
       try { rec.stop(); } catch (e) {}
-      if (outEl) outEl.textContent = App.srErrorMessage ? App.srErrorMessage(ev) : "مقدرش يسمعك — اتأكد إن الميكروفون مسموح وحاول تاني.";
+      if (outEl) outEl.textContent = App.srErrorMessage ? App.srErrorMessage(ev) : "تعذّر سماعك — تأكد من أن الميكروفون مسموح به وحاول مرة أخرى.";
       if (done) done(null);
     }
     if (doneBtn) doneBtn.addEventListener("click", function () { finishSession(); });
@@ -246,7 +246,7 @@
     startRec();
   }
 
-  // Shared header for a mode run: title + dialogue info + "حوار تاني" + back link.
+  // Shared header for a mode run: title + dialogue info + "حوار آخر" + back link.
   function modeHead(container, mode, d, onNext) {
     var h = mkEl("div", "card");
     h.innerHTML = "<p class='muted'><a href='#/practice'>← كل التدريبات</a> · " + esc(mode.titleAr) + "</p>" +
@@ -255,9 +255,9 @@
       (d.situationAr ? "<p>" + esc(d.situationAr) + "</p>" : "");
     var row = mkEl("div");
     row.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
-    var next = mkEl("button", "btn btn-gold", "🔀 حوار تاني");
+    var next = mkEl("button", "btn btn-gold", "🔀 حوار آخر");
     next.addEventListener("click", onNext);
-    var open = mkEl("a", "btn btn-ghost", "افتح الحوار كامل");
+    var open = mkEl("a", "btn btn-ghost", "افتح الحوار كاملًا");
     open.href = "#/dialogue/" + d.id;
     row.appendChild(next); row.appendChild(open);
     h.appendChild(row);
@@ -284,7 +284,7 @@
       (opts.hideAr ? "" : '<div class="line-ar">' + esc(line.ar) + "</div>") +
       (line.tr ? '<div class="line-tr">' + esc(line.tr) + "</div>" : "") +
       '<div class="line-actions">' +
-      '<button class="audio-btn" data-play="' + i + '">🔊 اسمع</button>' +
+      '<button class="audio-btn" data-play="' + i + '">🔊 استمع</button>' +
       (App.speedSelectorHtml ? App.speedSelectorHtml() : "") +
       (opts.record ? '<button class="audio-btn" data-rec="' + i + '">🎙️ سجّل وقارن</button>' : "") +
       "</div><div class='rec-result small'></div>";
@@ -297,7 +297,7 @@
   // MCQ block (same pattern as app.js dialogue view). onAnswer(ok) fires once per question.
   function mcqBox(q, onAnswer) {
     var box = mkEl("div", "card");
-    var title = q.promptAr || q.q || "اختار الإجابة الصح";
+    var title = q.promptAr || q.q || "اختر الإجابة الصحيحة";
     box.innerHTML = "<p><b>" + esc(title) + "</b>" +
       (q.q && q.promptAr ? "<br><span class='ltr small'>" + esc(q.q) + "</span>" : "") + "</p>";
     var fb = mkEl("div", "quiz-feedback");
@@ -313,7 +313,7 @@
           if (xj === q.correct) x.classList.add("opt-correct");
           else if (x === b) x.classList.add("opt-wrong");
         });
-        fb.textContent = ok ? "✓ صح! أحسنت" : "✗ الإجابة الصح مظللة بالأخضر";
+        fb.textContent = ok ? "✓ صحيح! أحسنت" : "✗ الإجابة الصحيحة مظللة بالأخضر";
         fb.className = "quiz-feedback " + (ok ? "ok" : "no");
         if (onAnswer) onAnswer(ok);
       });
@@ -332,19 +332,19 @@
 
   /* ================= MODES ================= */
   var MODES = [
-    { id: "listen-repeat", titleEn: "Listen & Repeat", titleAr: "اسمع وكرر", skill: "Listening", desc: "اسمع كل سطر وكرره بصوت عالٍ — وسجّل نفسك لو حابب.", icon: "👂" },
-    { id: "shadow", titleEn: "Shadow the Scene", titleAr: "قلّد المشهد", skill: "Speaking", desc: "اسمع الحوار كامل وقلّده سطر بسطر من غير ما تشوف الترجمة الأول.", icon: "🎭" },
-    { id: "record-compare", titleEn: "Record & Compare", titleAr: "سجّل وقارن", skill: "Speaking", desc: "سجّل كل سطر بصوتك وخد درجتك كلمة كلمة.", icon: "🎙️" },
-    { id: "quiz", titleEn: "Dialogue Quiz", titleAr: "أسئلة الحوار", skill: "Reading", desc: "أسئلة فهم على الحوار — اختار الإجابة الصح.", icon: "❓" },
-    { id: "fill-blank", titleEn: "Fill in the Blank", titleAr: "املأ الفراغ", skill: "Writing", desc: "كمّل الجملة بنفسك وقارنها بالنموذج.", icon: "✍️" },
-    { id: "make-own", titleEn: "Make It Your Own", titleAr: "اكتبها بنفسك", skill: "Writing", desc: "جرّب الموقف بكلامك أنت من حياتك اليومية.", icon: "🗣️" },
-    { id: "phrasal-drill", titleEn: "Phrasal Verb Drill", titleAr: "تحدّي الأفعال المركبة", skill: "Vocabulary", desc: "بطاقات سريعة: الفعل الأول، والمعنى يبان لما تدوس.", icon: "⚡" },
-    { id: "idiom-drill", titleEn: "Idiom Drill", titleAr: "تحدّي التعابير", skill: "Vocabulary", desc: "بطاقات التعابير الإنجليزية ومعانيها بالعربي.", icon: "💡" },
-    { id: "order-dialogue", titleEn: "Order the Dialogue", titleAr: "رتّب الحوار", skill: "Reading", desc: "الأسطر متلخبطة — دوس عليها بالترتيب الصح.", icon: "🔢" },
-    { id: "zen", titleEn: "Zen Practice", titleAr: "تدرّب على دفعات", skill: "Mixed", desc: "٥ حوارات ورا بعض بأسئلة سريعة، وبعدين أعد الغلط بس.", icon: "🧘" },
-    { id: "read-aloud", titleEn: "Read Aloud", titleAr: "اقرأ بصوت عالٍ", skill: "Speaking", desc: "اقرأ الجملة بصوت عالٍ وخد درجتك كلمة كلمة.", icon: "📖" },
-    { id: "repeat-sentence", titleEn: "Repeat the Sentence", titleAr: "كرر الجملة", skill: "Listening", desc: "اسمع الجملة مرة واحدة، وبعدين كررها من ذاكرتك.", icon: "🔁" },
-    { id: "vocab-review", titleEn: "Vocabulary Review", titleAr: "مراجعة المفردات", skill: "Vocabulary", desc: "بطاقات كل الأفعال المركبة والتعابير — ٢٠ في الصفحة.", icon: "🃏" },
+    { id: "listen-repeat", titleEn: "Listen & Repeat", titleAr: "استمع وكرر", skill: "Listening", desc: "استمع إلى كل سطر وكرره بصوت عالٍ — وسجّل نفسك إن أردت.", icon: "👂" },
+    { id: "shadow", titleEn: "Shadow the Scene", titleAr: "قلّد المشهد", skill: "Speaking", desc: "استمع إلى الحوار كاملًا وقلّده سطرًا سطرًا دون أن ترى الترجمة أولًا.", icon: "🎭" },
+    { id: "record-compare", titleEn: "Record & Compare", titleAr: "سجّل وقارن", skill: "Speaking", desc: "سجّل كل سطر بصوتك واحصل على درجتك كلمة كلمة.", icon: "🎙️" },
+    { id: "quiz", titleEn: "Dialogue Quiz", titleAr: "أسئلة الحوار", skill: "Reading", desc: "أسئلة فهم على الحوار — اختر الإجابة الصحيحة.", icon: "❓" },
+    { id: "fill-blank", titleEn: "Fill in the Blank", titleAr: "املأ الفراغ", skill: "Writing", desc: "أكمل الجملة بنفسك وقارنها بالنموذج.", icon: "✍️" },
+    { id: "make-own", titleEn: "Make It Your Own", titleAr: "اكتبها بنفسك", skill: "Writing", desc: "جرّب الموقف بكلامك من حياتك اليومية.", icon: "🗣️" },
+    { id: "phrasal-drill", titleEn: "Phrasal Verb Drill", titleAr: "تحدّي الأفعال المركبة", skill: "Vocabulary", desc: "بطاقات سريعة: الفعل أولًا، ويظهر المعنى عند الضغط.", icon: "⚡" },
+    { id: "idiom-drill", titleEn: "Idiom Drill", titleAr: "تحدّي التعابير", skill: "Vocabulary", desc: "بطاقات التعابير الإنجليزية ومعانيها بالعربية.", icon: "💡" },
+    { id: "order-dialogue", titleEn: "Order the Dialogue", titleAr: "رتّب الحوار", skill: "Reading", desc: "الأسطر مختلطة — اضغط عليها بالترتيب الصحيح.", icon: "🔢" },
+    { id: "zen", titleEn: "Zen Practice", titleAr: "تدرّب على دفعات", skill: "Mixed", desc: "٥ حوارات متتالية بأسئلة سريعة، ثم أعد الأخطاء فقط.", icon: "🧘" },
+    { id: "read-aloud", titleEn: "Read Aloud", titleAr: "اقرأ بصوت عالٍ", skill: "Speaking", desc: "اقرأ الجملة بصوت عالٍ واحصل على درجتك كلمة كلمة.", icon: "📖" },
+    { id: "repeat-sentence", titleEn: "Repeat the Sentence", titleAr: "كرر الجملة", skill: "Listening", desc: "استمع إلى الجملة مرة واحدة، ثم كررها من ذاكرتك.", icon: "🔁" },
+    { id: "vocab-review", titleEn: "Vocabulary Review", titleAr: "مراجعة المفردات", skill: "Vocabulary", desc: "بطاقات جميع الأفعال المركبة والتعابير — ٢٠ في الصفحة.", icon: "🃏" },
     { id: "challenge", titleEn: "Challenge Test", titleAr: "اختبار التحدي", skill: "Mixed", desc: "اختبار مختلط ١٤ سؤال من كل الكتب — قراءة وكتابة واستماع ونطق.", icon: "🏆" },
   ];
   function modeById(id) {
@@ -356,11 +356,11 @@
   function renderHub(el) {
     stopAudio();
     el.appendChild(mkEl("h2", "section-title", App.bi("تدرّب 🏋️", "Practice")));
-    el.appendChild(mkEl("p", "muted", "١٤ وضع تدريب على الحوارات. اختار الوضع اللي يناسبك — والتدريبات بتستخدم الحوارات المجانية ليك (أول ٣ في كل كتاب) لو لسه مش مشترك."));
+    el.appendChild(mkEl("p", "muted", "١٤ وضع تدريب على الحوارات. اختر الوضع الذي يناسبك — وتستخدم التدريبات الحوارات المجانية المتاحة لك (أول ٣ في كل كتاب) إن لم تكن مشتركًا بعد."));
     // No sign-in needed anywhere here: progress saves in this browser.
     // Signing in (header button, optional) only syncs it across devices
     // once Firebase is live.
-    el.appendChild(mkEl("p", "card center", "💡 تقدّمك ودرجاتك بيتحفظوا في المتصفح ده من غير حساب. لو عايز يتزامنوا على أجهزتك بعدين، سجّل دخول من الزرار اللي فوق — اختياري."));
+    el.appendChild(mkEl("p", "card center", "💡 يُحفَظ تقدّمك ودرجاتك في هذا المتصفح دون حساب. وإن أردت مزامنتها على أجهزتك لاحقًا، سجّل الدخول من الزر أعلاه — اختياري."));
     var grid = mkEl("div", "grid grid-2");
     MODES.forEach(function (m) {
       var card = mkEl("div", "card mode-card");
@@ -375,8 +375,8 @@
     });
     el.appendChild(grid);
     var hint = mkEl("div", "card center");
-    hint.innerHTML = "<h3>مش عارف تبدأ منين؟ 🎲</h3><p class='muted'>دوس هنا وهنختار لك حوار عشوائي من الحوارات المتاحة ليك وتبدأ تسمع وتكرر.</p>";
-    var rnd = mkEl("button", "btn btn-gold", "حوار عشوائي — اسمع وكرر");
+    hint.innerHTML = "<h3>لا تعرف من أين تبدأ؟ 🎲</h3><p class='muted'>اضغط هنا وسنختار لك حوارًا عشوائيًا من الحوارات المتاحة لك لتبدأ الاستماع والتكرار.</p>";
+    var rnd = mkEl("button", "btn btn-gold", "حوار عشوائي — استمع وكرر");
     rnd.addEventListener("click", function () { App.navigate("practice/listen-repeat"); });
     hint.appendChild(rnd);
     el.appendChild(hint);
@@ -409,9 +409,9 @@
     modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["listen-repeat"]); });
     var img = sceneImg(d); if (img) el.appendChild(img);
     var ctrl = mkEl("div", "card");
-    ctrl.innerHTML = '<button class="btn btn-teal" id="btn-all">▶ اسمع الحوار كامل</button> ' +
+    ctrl.innerHTML = '<button class="btn btn-teal" id="btn-all">▶ استمع إلى الحوار كاملًا</button> ' +
       '<button class="btn btn-ghost" id="btn-stop">⏹ إيقاف</button> ' +
-      '<span class="small muted">اسمع كل سطر، وبعدين كرره بصوت عالٍ. زر 🎙️ يسجّلك ويقارن نطقك.</span>';
+      '<span class="small muted">استمع إلى كل سطر، ثم كرره بصوت عالٍ. زر 🎙️ يسجّلك ويقارن نطقك.</span>';
     el.appendChild(ctrl);
     ctrl.querySelector("#btn-all").addEventListener("click", function () {
       App.playAll(d, function (i) {
@@ -424,9 +424,9 @@
     });
     d.lines.forEach(function (line, i) { el.appendChild(lineRow(d, i, { record: true })); });
     var done = mkEl("div", "card center");
-    done.innerHTML = '<button class="btn btn-gold" id="btn-done">✓ خلّصت الحوار ده</button>';
+    done.innerHTML = '<button class="btn btn-gold" id="btn-done">✓ أنهيتُ هذا الحوار</button>';
     done.querySelector("#btn-done").addEventListener("click", function () {
-      Store.markComplete(d.id, 100).then(function () { App.toast("✓ اتسجّل إنك خلّصت الحوار"); });
+      Store.markComplete(d.id, 100).then(function () { App.toast("✓ تم تسجيل أنك أنهيت الحوار"); });
     });
     el.appendChild(done);
   };
@@ -438,8 +438,8 @@
     modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["shadow"]); });
     var img = sceneImg(d); if (img) el.appendChild(img);
     var intro = mkEl("div", "card");
-    intro.innerHTML = "<p>🎭 <b>ازاي تقلّد المشهد:</b> الترجمة العربي مخفية. اسمع كل سطر وقلّده بنفس النبرة والسرعة، وبعدين دوس «أظهر الترجمة» لو احتجتها.</p>" +
-      '<p><button class="btn btn-teal" id="btn-all">▶ شغّل الحوار كامل وقلّد</button> ' +
+    intro.innerHTML = "<p>🎭 <b>كيف تقلّد المشهد:</b> الترجمة العربية مخفية. استمع إلى كل سطر وقلّده بالنبرة والسرعة نفسهما، ثم اضغط «أظهر الترجمة» إن احتجتها.</p>" +
+      '<p><button class="btn btn-teal" id="btn-all">▶ شغّل الحوار كاملًا وقلّد</button> ' +
       '<button class="btn btn-ghost" id="btn-ar">👁️ أظهر / أخفي الترجمة</button></p>';
     el.appendChild(intro);
     var list = mkEl("div");
@@ -478,7 +478,7 @@
         '<div class="speaker-badge">' + esc(line.speaker) + " " + (line.gender === "female" ? "👩" : "👨") + "</div>" +
         '<div class="line-en">' + esc(line.en) + "</div>" +
         '<div class="line-ar">' + esc(line.ar) + "</div>" +
-        '<div class="line-actions"><button class="audio-btn" data-play="' + i + '">🔊 اسمع</button>' +
+        '<div class="line-actions"><button class="audio-btn" data-play="' + i + '">🔊 استمع</button>' +
         (App.speedSelectorHtml ? App.speedSelectorHtml() : "") +
         '<button class="audio-btn" data-rec="' + i + '">🎙️ سجّل</button></div>' +
         "<div class='rec-result small'></div>";
@@ -490,14 +490,14 @@
             scores[i] = res.result.score;
             var vals = Object.keys(scores).map(function (k) { return scores[k]; });
             var avg = Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length);
-            avgEl.textContent = "متوسط درجاتك لحد دلوقتي: " + avg + "% (" + vals.length + "/" + d.lines.length + " أسطر)";
+            avgEl.textContent = "متوسط درجاتك حتى الآن: " + avg + "% (" + vals.length + "/" + d.lines.length + " أسطر)";
             if (vals.length === d.lines.length) Store.markComplete(d.id, avg);
           }
         });
       });
       el.appendChild(row);
     });
-    var avgEl = mkEl("p", "card center", "سجّل أول سطر عشان تشوف متوسط درجاتك هنا.");
+    var avgEl = mkEl("p", "card center", "سجّل أول سطر لترى متوسط درجاتك هنا.");
     el.appendChild(avgEl);
   };
 
@@ -509,7 +509,7 @@
     modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["quiz"]); });
     var qs = [d.q1, d.q3].filter(Boolean);
     var total = qs.length, correct = 0, answered = 0;
-    var scoreEl = mkEl("p", "card center", "جاوب على " + total + " سؤال — درجتك هتظهر هنا.");
+    var scoreEl = mkEl("p", "card center", "أجب عن " + total + " سؤال — ستظهر درجتك هنا.");
     el.appendChild(scoreEl);
     qs.forEach(function (q) {
       el.appendChild(mcqBox(q, function (ok) {
@@ -517,7 +517,7 @@
         if (ok) correct++;
         if (answered === total) {
           var pct = Math.round((correct / total) * 100);
-          scoreEl.innerHTML = "درجتك: <b>" + correct + "/" + total + " (" + pct + "%)</b> " + (pct === 100 ? "🎉 ممتاز!" : pct >= 50 ? "👍 كويس، كمّل!" : "💪 حاول تاني بحوار تاني");
+          scoreEl.innerHTML = "درجتك: <b>" + correct + "/" + total + " (" + pct + "%)</b> " + (pct === 100 ? "🎉 ممتاز!" : pct >= 50 ? "👍 جيد، أكمل!" : "💪 حاول مرة أخرى بحوار آخر");
           Store.markComplete(d.id, pct);
         }
       }));
@@ -543,7 +543,7 @@
       var target = (ws[bi] || "").replace(/[^A-Za-z']/g, "");
       blanked = { line: d.lines[li], word: target, idx: bi };
       var shown = ws.slice(); shown[bi] = "________";
-      card.innerHTML = "<h3>✍️ املأ الفراغ</h3><p>كمّل الكلمة الناقصة في الجملة دي:</p>" +
+      card.innerHTML = "<h3>✍️ املأ الفراغ</h3><p>أكمل الكلمة الناقصة في هذه الجملة:</p>" +
         '<p class="ltr" style="font-size:1.15rem"><b>' + esc(shown.join(" ")) + "</b></p>" +
         '<p class="muted">' + esc(d.lines[li].ar) + "</p>";
     }
@@ -556,14 +556,14 @@
     card.querySelector("#fb-btn").addEventListener("click", function () {
       var v = card.querySelector("#fb-in").value.trim();
       var fb = card.querySelector("#fb-fb");
-      if (!v) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
+      if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
       if (blanked) {
         var ok = norm(v) === norm(blanked.word);
-        fb.innerHTML = ok ? "✓ صح! الكلمة هي <b class='ltr'>" + esc(blanked.word) + "</b>" :
+        fb.innerHTML = ok ? "✓ صحيح! الكلمة هي <b class='ltr'>" + esc(blanked.word) + "</b>" :
           "الجملة الكاملة: <span class='ltr'>“" + esc(blanked.line.en) + "”</span><br>" + esc(blanked.line.ar);
         fb.className = "quiz-feedback " + (ok ? "ok" : "no");
       } else {
-        fb.textContent = "✓ اتسجّلت! قارن جملتك بالنموذج في قسم الجمل تحت.";
+        fb.textContent = "✓ تم تسجيلها! قارن جملتك بالنموذج في قسم الجمل أدناه.";
         fb.className = "quiz-feedback ok";
       }
       try { Store.recordActivity(); } catch (e) {}
@@ -596,9 +596,9 @@
     card.querySelector("#mo-btn").addEventListener("click", function () {
       var v = card.querySelector("#mo-in").value.trim();
       var fb = card.querySelector("#mo-fb");
-      if (!v) { fb.textContent = "اكتب جملتك الأول"; fb.className = "quiz-feedback no"; return; }
+      if (!v) { fb.textContent = "اكتب جملتك أولًا"; fb.className = "quiz-feedback no"; return; }
       Store.set("tryit:" + d.id, { text: v, at: Date.now() }).then(function () {
-        fb.textContent = "✓ اتحفظت! قارنها بالمثال فوق — وجرّب تقولها بصوت عالٍ كمان.";
+        fb.textContent = "✓ تم حفظها! قارنها بالمثال أعلاه — وجرّب أن تقولها بصوت عالٍ أيضًا.";
         fb.className = "quiz-feedback ok";
         try { Store.recordActivity(); } catch (e) {}
       });
@@ -626,7 +626,7 @@
     function render() {
       el.innerHTML = "";
       modeHead(el, mode, items[state.i].d, function () { rerun(el, mode, function (e2, m2) { flashDrill(e2, m2, kind); }); });
-      var head = mkEl("p", "card center", "بطاقة " + (state.i + 1) + " من " + state.total + " · عارف " + state.known + " لحد دلوقتي");
+      var head = mkEl("p", "card center", "بطاقة " + (state.i + 1) + " من " + state.total + " · تعرف " + state.known + " حتى الآن");
       el.appendChild(head);
       var it = items[state.i], x = it.x;
       var front = kind === "pv" ? x.verb : x.idiom;
@@ -635,7 +635,7 @@
         (state.revealed
           ? '<div class="meaning">' + esc(x.meaningAr || x.meaningEn || "") + "</div>" +
             (x.example ? '<div class="ltr small muted">“' + esc(x.example) + "”</div>" : "")
-          : '<div class="muted">دوس على البطاقة عشان تشوف المعنى والمثال</div>');
+          : '<div class="muted">اضغط على البطاقة لترى المعنى والمثال</div>');
       card.style.cursor = "pointer";
       card.addEventListener("click", function () { state.revealed = !state.revealed; render(); });
       el.appendChild(card);
@@ -655,7 +655,7 @@
         return b;
       }
       row.appendChild(mark("known", "✓ أعرفها"));
-      row.appendChild(mark("unknown", "لسه مش عارفها"));
+      row.appendChild(mark("unknown", "لا أعرفها بعد"));
       var skip = mkEl("button", "btn btn-ghost", "تخطَّ →");
       skip.addEventListener("click", function () { state.i = (state.i + 1) % state.total; state.revealed = false; render(); });
       row.appendChild(skip);
@@ -677,7 +677,7 @@
     var correct = d.lines.slice(0, n);
     var shuffled = shuffle(correct);
     var chosen = [];
-    el.appendChild(mkEl("p", "card", "🔢 الأسطر دي متلخبطة — دوس عليها بالترتيب الصح اللي حصلت بيه في الحوار."));
+    el.appendChild(mkEl("p", "card", "🔢 هذه الأسطر مختلطة — اضغط عليها بالترتيب الصحيح الذي وردت به في الحوار."));
     var btnWrap = mkEl("div");
     el.appendChild(btnWrap);
     var seqWrap = mkEl("div", "card");
@@ -705,12 +705,12 @@
       var ok = 0;
       chosen.forEach(function (si, pos) { if (shuffled[si] === correct[pos]) ok++; });
       var pct = Math.round((ok / n) * 100);
-      fb.innerHTML = (ok === n ? "🎉 ممتاز! الترتيب كله صح!" : "جبت " + ok + " من " + n + " في مكانها الصح.") +
-        "<br>الترتيب الصح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc(l.en); }).join("<br>");
+      fb.innerHTML = (ok === n ? "🎉 ممتاز! الترتيب كله صحيح!" : "وضعتَ " + ok + " من " + n + " في مكانها الصحيح.") +
+        "<br>الترتيب الصحيح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc(l.en); }).join("<br>");
       fb.className = "quiz-feedback " + (ok === n ? "ok" : "no");
       Store.markComplete(d.id, pct);
     }
-    var reset = mkEl("button", "btn btn-ghost", "↺ ابدأ من الأول");
+    var reset = mkEl("button", "btn btn-ghost", "↺ ابدأ من البداية");
     reset.addEventListener("click", function () { chosen = []; seqList.innerHTML = ""; fb.textContent = ""; renderBtns(); });
     el.appendChild(reset);
     renderBtns();
@@ -723,7 +723,7 @@
     var wrong = [];
     var idx = 0, score = 0, total = 0;
     var head = mkEl("div", "card");
-    head.innerHTML = "<h2>🧘 " + esc(mode.titleAr) + "</h2><p class='muted'>٥ حوارات ورا بعض، سؤال سريع على كل حوار. في الآخر هنعيد الغلط بس.</p>";
+    head.innerHTML = "<h2>🧘 " + esc(mode.titleAr) + "</h2><p class='muted'>٥ حوارات متتالية، سؤال سريع على كل حوار. وفي النهاية سنعيد الأخطاء فقط.</p>";
     el.appendChild(head);
     var prog = mkEl("p", "muted");
     el.appendChild(prog);
@@ -745,19 +745,19 @@
         setTimeout(function () { idx++; next(); }, 900);
       });
       stage.appendChild(box);
-      var open = mkEl("p", "small muted center", "<a href='#/dialogue/" + d.id + "' target='_blank'>راجع الحوار قبل ما تجاوب ↗</a>");
+      var open = mkEl("p", "small muted center", "<a href='#/dialogue/" + d.id + "' target='_blank'>راجع الحوار قبل أن تجيب ↗</a>");
       stage.appendChild(open);
     }
     function finish() {
       stage.innerHTML = "";
       var pct = total ? Math.round((score / total) * 100) : 0;
       var html = "درجتك: <b>" + score + "/" + total + " (" + pct + "%)</b>";
-      if (wrong.length) html += "<br>غلطت في " + wrong.length + " — دوس تحت عشان تعيد الغلط بس.";
-      else html += "<br>🎉 ولا غلطة! ممتاز.";
-      var c = finishCard(stage, "خلّصت الدفعة ✅", html);
+      if (wrong.length) html += "<br>أخطأتَ في " + wrong.length + " — اضغط أدناه لتعيد الأخطاء فقط.";
+      else html += "<br>🎉 ولا خطأ! ممتاز.";
+      var c = finishCard(stage, "أنهيتَ الدفعة ✅", html);
       if (wrong.length) {
-        var retry = mkEl("button", "btn btn-gold", "أعد الغلط بس (" + wrong.length + ")");
-        retry.addEventListener("click", function () { cands = wrong.slice(); runRound(cands, "إعادة الغلط"); });
+        var retry = mkEl("button", "btn btn-gold", "أعد الأخطاء فقط (" + wrong.length + ")");
+        retry.addEventListener("click", function () { cands = wrong.slice(); runRound(cands, "إعادة الأخطاء"); });
         c.appendChild(retry);
       }
       var again = mkEl("button", "btn btn-ghost", "دفعة جديدة 🔀");
@@ -783,7 +783,7 @@
       card.innerHTML = '<p class="muted">' + esc(line.speaker) + " يقول:</p>" +
         '<p class="ltr" style="font-size:1.5rem;font-weight:700;line-height:1.6">' + esc(line.en) + "</p>" +
         '<p class="muted">' + esc(line.ar) + "</p>" +
-        '<p><button class="btn btn-teal" id="ra-listen">🔊 اسمعها الأول</button> ' +
+        '<p><button class="btn btn-teal" id="ra-listen">🔊 استمع إليها أولًا</button> ' +
         (App.speedSelectorHtml ? App.speedSelectorHtml() : "") +
         '<button class="btn btn-gold" id="ra-rec">🎙️ اقرأها بصوت عالٍ</button></p>' +
         '<div class="rec-result" id="ra-out"></div>';
@@ -796,7 +796,7 @@
       });
       var row = mkEl("div");
       row.style.cssText = "display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap";
-      var next = mkEl("button", "btn btn-ghost", "جملة تانية من نفس الحوار →");
+      var next = mkEl("button", "btn btn-ghost", "جملة أخرى من الحوار نفسه →");
       next.addEventListener("click", function () { li = (li + 1) % d.lines.length; renderLine(); });
       row.appendChild(next);
       el.appendChild(row);
@@ -816,12 +816,12 @@
       if (!srSupported()) el.appendChild(mkEl("div", "", srNote()));
       var line = d.lines[li];
       var card = mkEl("div", "card center");
-      card.innerHTML = "<p>🔁 اسمع الجملة <b>مرة واحدة</b>، وبعدين كررها من ذاكرتك من غير ما تشوفها.</p>" +
-        '<p><button class="btn btn-teal" id="rs-play">▶ اسمع الجملة</button> ' +
+      card.innerHTML = "<p>🔁 استمع إلى الجملة <b>مرة واحدة</b>، ثم كررها من ذاكرتك دون أن تراها.</p>" +
+        '<p><button class="btn btn-teal" id="rs-play">▶ استمع إلى الجملة</button> ' +
         (App.speedSelectorHtml ? App.speedSelectorHtml() : "") +
         '<button class="btn btn-ghost" id="rs-show">👁️ أظهر الجملة</button></p>' +
         '<p class="ltr" id="rs-text" style="display:none;font-size:1.3rem;font-weight:700">' + esc(line.en) + "</p>" +
-        '<p><button class="btn btn-gold" id="rs-rec">🎙️ كررها دلوقتي</button></p>' +
+        '<p><button class="btn btn-gold" id="rs-rec">🎙️ كررها الآن</button></p>' +
         '<div class="rec-result" id="rs-out"></div>';
       el.appendChild(card);
       var played = false;
@@ -834,12 +834,12 @@
         t.style.display = t.style.display === "none" ? "block" : "none";
       });
       card.querySelector("#rs-rec").addEventListener("click", function () {
-        if (!played) { App.toast("اسمع الجملة الأول 🎧"); return; }
+        if (!played) { App.toast("استمع إلى الجملة أولًا 🎧"); return; }
         recordOnce(line.en, card.querySelector("#rs-out"), function (res) {
           if (res && res.result.score >= 80) Store.markComplete(d.id, res.result.score);
         });
       });
-      var next = mkEl("button", "btn btn-ghost", "جملة تانية →");
+      var next = mkEl("button", "btn btn-ghost", "جملة أخرى →");
       next.addEventListener("click", function () { li = (li + 1) % d.lines.length; played = false; render(); });
       el.appendChild(next);
     }
@@ -921,40 +921,40 @@
   }
   // Writing prompts (2 of 12 are picked at random each run).
   var WRITING_PROMPTS = [
-    { ar: "اكتب رسالة قصيرة لزميلك في الشغل تأكّد فيها اجتماع بكرة الساعة ١٠ وتطلب منه يجيب التقرير.",
+    { ar: "اكتب رسالة قصيرة إلى زميلك في العمل تؤكد فيها اجتماع الغد الساعة ١٠ وتطلب منه إحضار التقرير.",
       en: "Write a short message to a colleague confirming the meeting tomorrow at 10 and asking them to bring the report.",
       keywords: ["meeting", "tomorrow", "10", "report"], minWords: 12 },
-    { ar: "اكتب جملتين أو تلاتة تعرّف بيهم نفسك لجار جديد.",
+    { ar: "اكتب جملتين أو ثلاثًا تعرّف فيها بنفسك إلى جار جديد.",
       en: "Write 2–3 sentences introducing yourself to a new neighbour.",
       keywords: ["name", "moved", "live", "neighbour"], minWords: 12 },
-    { ar: "اكتب إيميل قصير لمدرّسك تشرح فيه إنك مش هتقدر تحضر حصة بكرة وتطلب منه الواجب.",
+    { ar: "اكتب بريدًا إلكترونيًا قصيرًا إلى مدرّسك تشرح فيه أنك لن تستطيع حضور حصة الغد وتطلب منه الواجب.",
       en: "Write a short email to your teacher explaining you cannot attend tomorrow's class and asking for the homework.",
       keywords: ["teacher", "tomorrow", "class", "homework"], minWords: 12 },
-    { ar: "اكتب جملتين أو تلاتة عن اللي عملته في عطلة نهاية الأسبوع اللي فاتت.",
+    { ar: "اكتب جملتين أو ثلاثًا عمّا فعلته في عطلة نهاية الأسبوع الماضية.",
       en: "Write 2–3 sentences describing what you did last weekend.",
       keywords: ["weekend", "went", "saturday", "sunday"], minWords: 12 },
-    { ar: "اكتب رسالة قصيرة لعيادة الدكتور تطلب فيها موعدًا يوم الثلاثاء الساعة ٤، وتشرح إن عندك ألم في ضهرك.",
+    { ar: "اكتب رسالة قصيرة إلى عيادة الطبيب تطلب فيها موعدًا يوم الثلاثاء الساعة ٤، وتشرح أن لديك ألمًا في ظهرك.",
       en: "Write a short message to a doctor's clinic asking for an appointment on Tuesday at 4, explaining you have back pain.",
       keywords: ["doctor", "appointment", "tuesday", "pain"], minWords: 12 },
-    { ar: "اكتب جملتين أو تلاتة عن خطتك لعطلة الصيف: فين هتروح ومع مين وهتعمل إيه.",
+    { ar: "اكتب جملتين أو ثلاثًا عن خطتك لعطلة الصيف: إلى أين ستذهب ومع مَن وماذا ستفعل.",
       en: "Write 2–3 sentences about your summer holiday plan: where you will go, who with, and what you will do.",
       keywords: ["holiday", "summer", "go", "plan"], minWords: 12 },
-    { ar: "اكتب رسالة قصيرة لمحل تشتكي فيها إن التليفون اللي اشتريته مش شغال وتطلب تبديله أو استرجاع فلوسك.",
+    { ar: "اكتب رسالة قصيرة إلى محل تشتكي فيها من أن الهاتف الذي اشتريته لا يعمل وتطلب تبديله أو استرجاع أموالك.",
       en: "Write a short message to a shop complaining that the phone you bought does not work and asking for a replacement or a refund.",
       keywords: ["phone", "work", "refund", "shop"], minWords: 12 },
-    { ar: "اكتب رسالة شكر قصيرة لصديقك اللي ساعدك تنقل لبيتك الجديد.",
+    { ar: "اكتب رسالة شكر قصيرة إلى صديقك الذي ساعدك في الانتقال إلى بيتك الجديد.",
       en: "Write a short thank-you message to a friend who helped you move to your new house.",
       keywords: ["thank", "helped", "move", "friend"], minWords: 12 },
-    { ar: "اكتب جملتين أو تلاتة تقدّم بيهم نفسك لوظيفة، وتقول خبرتك وليه عايز الشغل ده.",
+    { ar: "اكتب جملتين أو ثلاثًا تقدّم فيها نفسك لوظيفة، وتذكر خبرتك ولماذا تريد هذه الوظيفة.",
       en: "Write 2–3 sentences introducing yourself for a job, saying what your experience is and why you want the job.",
       keywords: ["job", "experience", "apply", "work"], minWords: 12 },
-    { ar: "اكتب جملتين أو تلاتة توصف بيهم مدينتك: إيه أحسن حاجة فيها وليه بتحب تعيش فيها.",
+    { ar: "اكتب جملتين أو ثلاثًا تصف فيها مدينتك: ما أفضل شيء فيها ولماذا تحب العيش فيها.",
       en: "Write 2–3 sentences describing your city: what is the best thing about it and why you like living there.",
       keywords: ["city", "live", "like", "best"], minWords: 12 },
-    { ar: "اكتب رسالة قصيرة لصديقك تقول له إنك اشتريت له هدية لعيد ميلاده وإمتى هتقابله تديهاله.",
+    { ar: "اكتب رسالة قصيرة إلى صديقك تقول له إنك اشتريت له هدية لعيد ميلاده ومتى ستقابله لتعطيها له.",
       en: "Write a short message to a friend saying you bought them a birthday gift and when you will meet them to give it.",
       keywords: ["gift", "birthday", "bought", "meet"], minWords: 12 },
-    { ar: "اكتب رسالة قصيرة لصاحب الشقة تبلّغه إن الحنفية في المطبخ بتسرّب وتطلب منه يصلّحها.",
+    { ar: "اكتب رسالة قصيرة إلى صاحب الشقة تُبلغه بأن الحنفية في المطبخ تسرّب وتطلب منه إصلاحها.",
       en: "Write a short message to your landlord reporting that the kitchen tap is leaking and asking them to fix it.",
       keywords: ["landlord", "kitchen", "leaking", "fix"], minWords: 12 }
   ];
@@ -976,61 +976,61 @@
     { id: "R1", level: "A2", levelAr: "سهل", title: "Sara's day",
       passage: "Sara wakes up at six o'clock every morning. She drinks a glass of water, then she makes breakfast for her two children. After breakfast, she walks to the bus stop with them. She works at a small bookshop near her house. In the evening, she reads a story to her children before they go to sleep.",
       questions: [
-        { prompt: "سارة بتعمل إيه في المساء؟", promptEn: "What does Sara do in the evening?",
+        { prompt: "ماذا تفعل سارة في المساء؟", promptEn: "What does Sara do in the evening?",
           opts: ["She reads a story to her children.", "She goes to the bookshop.", "She walks to the bus stop.", "She drinks a glass of water."], correct: 0 }
       ] },
     { id: "R2", level: "A2", levelAr: "سهل", title: "Omar's new job",
       passage: "Omar started a new job last Monday. He works in a big supermarket near his home. Every morning, he helps customers find what they need. His colleagues are very friendly, and they help him when he has a question. Omar likes his new job very much, and he hopes to stay there for a long time.",
       questions: [
-        { prompt: "عمر بيشتغل فين؟", promptEn: "Where does Omar work?",
+        { prompt: "أين يعمل عمر؟", promptEn: "Where does Omar work?",
           opts: ["In a big supermarket near his home.", "In a small bookshop.", "In a school near his home.", "In a hospital."], correct: 0 }
       ] },
     { id: "R3", level: "A2", levelAr: "سهل", title: "A rainy day",
       passage: "It was raining heavily on Sunday morning. Ali decided to stay at home and cook lunch for his family. He made soup and bread, and his children helped him in the kitchen. After lunch, they watched a film together in the living room. Ali said it was one of the best days of the week.",
       questions: [
-        { prompt: "علي وعياله عملوا إيه بعد الغدا؟", promptEn: "What did Ali and his children do after lunch?",
+        { prompt: "ماذا فعل علي وأولاده بعد الغداء؟", promptEn: "What did Ali and his children do after lunch?",
           opts: ["They watched a film together.", "They went out in the rain.", "They cooked lunch.", "They went to the supermarket."], correct: 0 }
       ] },
     { id: "R4", level: "B1", levelAr: "متوسط", title: "Tom's business trip",
       passage: "Tom works for a small company that sells bicycles. Last month, his manager asked him to travel to another city to meet an important customer. Tom was nervous because he had never travelled alone for work before. He prepared his presentation carefully and arrived an hour early. The meeting went very well, and the customer ordered twenty bicycles. His manager was very pleased with him.",
       questions: [
-        { prompt: "ليه توم كان متوتر قبل السفر؟", promptEn: "Why was Tom nervous before the trip?",
+        { prompt: "لماذا كان توم متوترًا قبل السفر؟", promptEn: "Why was Tom nervous before the trip?",
           opts: ["Because he had never travelled alone for work before.", "Because he did not prepare his presentation.", "Because the customer was angry with him.", "Because he arrived late for the meeting."], correct: 0 }
       ] },
     { id: "R5", level: "B1", levelAr: "متوسط", title: "A delayed flight",
       passage: "Layla was travelling to visit her sister in another country. Her flight was delayed for three hours because of bad weather. She waited at the airport and read a book she had brought with her. When the plane finally took off, she felt happy and relaxed. She arrived late at night, but her sister was waiting for her at the airport.",
       questions: [
-        { prompt: "ليه رحلة ليلى اتأخرت؟", promptEn: "Why was Layla's flight delayed?",
+        { prompt: "لماذا تأخرت رحلة ليلى؟", promptEn: "Why was Layla's flight delayed?",
           opts: ["Because of bad weather.", "Because the plane was full.", "Because she arrived late.", "Because her sister was not ready."], correct: 0 }
       ] },
     { id: "R6", level: "B1", levelAr: "متوسط", title: "A lost wallet",
       passage: "Yesterday, Emma lost her wallet on the bus. She had some money and her bank cards inside it. She called the bus company, but nobody had found it. In the evening, a kind woman called her and said she had found the wallet on a seat. Emma thanked her and bought her a box of chocolates.",
       questions: [
-        { prompt: "مين اللي لقى محفظة إيما؟", promptEn: "Who found Emma's wallet?",
+        { prompt: "مَن الذي وجد محفظة إيما؟", promptEn: "Who found Emma's wallet?",
           opts: ["A kind woman who was on the bus.", "The bus driver.", "Emma's friend.", "A worker at the bank."], correct: 0 }
       ] },
     { id: "R7", level: "B2", levelAr: "صعب", title: "Learning a language",
       passage: "Many people believe that learning a new language is only about memorising words. However, researchers say that real progress comes from using the language in real situations. When learners speak with native speakers, they learn how words change in different contexts. They also become more confident, and their mistakes decrease over time. In short, practice matters far more than perfect grammar.",
       questions: [
-        { prompt: "حسب الفقرة، إيه أكتر حاجة بتساعد اللي بيتعلم لغة؟", promptEn: "According to the passage, what helps learners most?",
+        { prompt: "حسب الفقرة، ما أكثر شيء يساعد مَن يتعلم لغة؟", promptEn: "According to the passage, what helps learners most?",
           opts: ["Using the language in real situations.", "Memorising long lists of words.", "Studying perfect grammar.", "Avoiding mistakes completely."], correct: 0 },
-        { prompt: "كلمة «decrease» معناها إيه في الفقرة؟", promptEn: "What does the word “decrease” mean in the passage?",
+        { prompt: "ما معنى كلمة «decrease» في الفقرة؟", promptEn: "What does the word “decrease” mean in the passage?",
           opts: ["Become smaller.", "Become faster.", "Become louder.", "Become easier."], correct: 0 }
       ] },
     { id: "R8", level: "B2", levelAr: "صعب", title: "Working from home",
       passage: "Working from home has become very common in recent years. Many employees say they save time because they no longer travel to an office every day. However, some managers worry that workers may feel lonely without their colleagues. Experts suggest a simple solution: spend two or three days at home and the rest in the office. This mix gives people freedom and keeps the team connected at the same time.",
       questions: [
-        { prompt: "حسب الفقرة، إيه ميزة من مزايا الشغل من البيت؟", promptEn: "What is one advantage of working from home, according to the passage?",
+        { prompt: "حسب الفقرة، ما ميزة من مزايا العمل من البيت؟", promptEn: "What is one advantage of working from home, according to the passage?",
           opts: ["Employees save time because they do not travel to an office.", "Managers can watch their workers all day.", "Workers never feel lonely.", "Offices become more expensive."], correct: 0 },
-        { prompt: "كلمة «lonely» معناها إيه في الفقرة؟", promptEn: "What does the word “lonely” mean in the passage?",
+        { prompt: "ما معنى كلمة «lonely» في الفقرة؟", promptEn: "What does the word “lonely” mean in the passage?",
           opts: ["Feeling alone and sad because no one is with you.", "Feeling very busy at work.", "Feeling happy and relaxed.", "Feeling tired after a long day."], correct: 0 }
       ] },
     { id: "R9", level: "B2", levelAr: "صعب", title: "The cost of fast fashion",
       passage: "Cheap clothes are everywhere today, and many people buy new clothes every month. However, most of these clothes are worn only a few times before they are thrown away. This creates a serious problem: millions of tonnes of clothes end up in landfills every year. Some companies now use recycled materials, but experts say the real answer is to buy less and choose better quality. A shirt that lasts five years is better for the planet than five cheap shirts.",
       questions: [
-        { prompt: "حسب الفقرة، إيه الحل الحقيقي للمشكلة؟", promptEn: "According to the passage, what is the real answer to the problem?",
+        { prompt: "حسب الفقرة، ما الحل الحقيقي للمشكلة؟", promptEn: "According to the passage, what is the real answer to the problem?",
           opts: ["Buy less and choose better quality.", "Buy new clothes every month.", "Throw clothes away faster.", "Use only cheap materials."], correct: 0 },
-        { prompt: "كلمة «landfills» معناها إيه في الفقرة؟", promptEn: "What does the word “landfills” mean in the passage?",
+        { prompt: "ما معنى كلمة «landfills» في الفقرة؟", promptEn: "What does the word “landfills” mean in the passage?",
           opts: ["Places where rubbish is buried in the ground.", "Shops that sell cheap clothes.", "Factories that make new clothes.", "Boxes for keeping old clothes."], correct: 0 }
       ] }
   ];
@@ -1065,15 +1065,15 @@
   // a model answer (3 of 4 keywords = 75% passes, like the speaking
   // >=70 rule). 3 original situations.
   var RTS_ITEMS = [
-    { situationAr: "جارك بيشغّل موسيقى بصوت عالي كل ليلة، والساعة متأخرة. اطلب منه بأدب يوطّي الصوت.",
+    { situationAr: "جارك يشغّل موسيقى بصوت عالٍ كل ليلة، والوقت متأخر. اطلب منه بأدب أن يخفض الصوت.",
       situationEn: "Your neighbour plays loud music every night, and it is very late. Ask them politely to turn the music down.",
       model: "Excuse me, could you please turn the music down a little? It is very late, and I need to sleep.",
       keywords: ["please", "music", "down", "late"] },
-    { situationAr: "أنت في مطعم، والجرسون جاب لك طبق غلط. اطلب بأدب الطبق الصح.",
+    { situationAr: "أنت في مطعم، والنادل أحضر لك طبقًا خاطئًا. اطلب بأدب الطبق الصحيح.",
       situationEn: "You are in a restaurant. The waiter brought you the wrong dish. Ask politely for the correct dish.",
       model: "Excuse me, I ordered the chicken, not the fish. Could you please change it for me?",
       keywords: ["excuse", "ordered", "chicken", "please"] },
-    { situationAr: "صاحبك بينقل لبيت جديد في نهاية الأسبوع وطلب مساعدتك. رد عليه وقول له إمتى تقدر تيجي.",
+    { situationAr: "صديقك ينتقل إلى بيت جديد في نهاية الأسبوع وطلب مساعدتك. ردّ عليه وأخبره متى تستطيع المجيء.",
       situationEn: "Your friend is moving to a new house this weekend and asks for your help. Reply and say when you can come.",
       model: "Of course, I can help you on Saturday morning. Just tell me what time to come.",
       keywords: ["help", "saturday", "morning", "time"] }
@@ -1118,9 +1118,9 @@
     { re: /\bi am agree\b/, ar: "«I am agree» خطأ — الصح «I agree»", en: "“I am agree” is wrong — say “I agree”" },
     { re: /\bmore better\b/, ar: "«more better» خطأ — الصح «better»", en: "“more better” is wrong — say “better”" },
     { re: /\bmost best\b/, ar: "«most best» خطأ — الصح «best»", en: "“most best” is wrong — say “best”" },
-    { re: /\bdidn't (went|saw|did|bought|took|gave|met|ate|drank|came|wrote)\b/, ar: "بعد «didn't» الفعل بييجي في صورته الأساسية (didn't go مش didn't went)", en: "After “didn't” use the base verb (didn't go, not didn't went)" },
+    { re: /\bdidn't (went|saw|did|bought|took|gave|met|ate|drank|came|wrote)\b/, ar: "بعد «didn't» يأتي الفعل في صورته الأساسية (didn't go وليس didn't went)", en: "After “didn't” use the base verb (didn't go, not didn't went)" },
     { re: /\bgo to home\b/, ar: "«go to home» خطأ — الصح «go home»", en: "“go to home” is wrong — say “go home”" },
-    { re: /\bi have \d+ years\b/, ar: "العمر بـ «I am» مش «I have» — «I am 20 years old»", en: "Age uses “I am” — “I am 20 years old”" }
+    { re: /\bi have \d+ years\b/, ar: "العمر يُقال بـ «I am» وليس «I have» — «I am 20 years old»", en: "Age uses “I am” — “I am 20 years old”" }
   ];
   // Split raw text into sentences, keeping a trailing fragment without
   // terminal punctuation (splitSentences drops it — it only matches
@@ -1224,22 +1224,22 @@
         "<span class='rubric-mark " + m.cls + "'>" + (en ? m.en : m.ar) + "</span>" +
         "<span class='rubric-tip'>" + (en ? tipEn : tipAr) + "</span></div>";
     }
-    var contentTipAr = c.content.score >= 70 ? "غطيت النقاط المطلوبة." : (c.content.score >= 40 ? "ضيف تفاصيل أكتر عن الموضوع." : "إجابتك بعيدة عن الموضوع — اقرأ السؤال تاني وغطّي النقاط المطلوبة.");
+    var contentTipAr = c.content.score >= 70 ? "غطيتَ النقاط المطلوبة." : (c.content.score >= 40 ? "أضف مزيدًا من التفاصيل عن الموضوع." : "إجابتك بعيدة عن الموضوع — اقرأ السؤال مرة أخرى وغطِّ النقاط المطلوبة.");
     var contentTipEn = c.content.score >= 70 ? "You covered the required points." : (c.content.score >= 40 ? "Add more detail about the topic." : "Your answer misses the topic — read the question again and cover the required points.");
-    var vocabTipAr = c.vocab.score >= 70 ? "استخدمت كلمات قوية." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "جرّب كلمات أقوى زي however / because / important.";
+    var vocabTipAr = c.vocab.score >= 70 ? "استخدمت كلمات قوية." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "جرّب كلمات أقوى مثل however / because / important.";
     var vocabTipEn = c.vocab.score >= 70 ? "You used strong words." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "Try stronger words like however / because / important.";
     var punctTipAr, punctTipEn;
-    if (c.punctuation.score >= 70) { punctTipAr = "النقط والفواصل مظبوطة."; punctTipEn = "Full stops and commas are correct."; }
-    else if (!c.punctuation.hasTerminal) { punctTipAr = "حط نقطة (.) في آخر كل جملة."; punctTipEn = "Put a full stop (.) at the end of every sentence."; }
-    else if (c.punctuation.badSpacing) { punctTipAr = "سيب مسافة بعد الفاصلة والنقطة."; punctTipEn = "Leave a space after commas and full stops."; }
-    else { punctTipAr = "استخدم الفاصلة (,) عشان تفصل الأفكار."; punctTipEn = "Use commas (,) to separate ideas."; }
-    var gramTipAr = c.grammar.score >= 70 ? "مفيش أخطاء قواعد واضحة." : c.grammar.errors.slice(0, 2).map(function (e) { return e.ar; }).join(" — ");
+    if (c.punctuation.score >= 70) { punctTipAr = "النقط والفواصل صحيحة."; punctTipEn = "Full stops and commas are correct."; }
+    else if (!c.punctuation.hasTerminal) { punctTipAr = "ضع نقطة (.) في آخر كل جملة."; punctTipEn = "Put a full stop (.) at the end of every sentence."; }
+    else if (c.punctuation.badSpacing) { punctTipAr = "اترك مسافة بعد الفاصلة والنقطة."; punctTipEn = "Leave a space after commas and full stops."; }
+    else { punctTipAr = "استخدم الفاصلة (,) لتفصل بين الأفكار."; punctTipEn = "Use commas (,) to separate ideas."; }
+    var gramTipAr = c.grammar.score >= 70 ? "لا توجد أخطاء قواعد واضحة." : c.grammar.errors.slice(0, 2).map(function (e) { return e.ar; }).join(" — ");
     var gramTipEn = c.grammar.score >= 70 ? "No clear grammar mistakes." : c.grammar.errors.slice(0, 2).map(function (e) { return e.en; }).join(" — ");
     var structTipAr, structTipEn;
-    if (c.structure.score >= 70) { structTipAr = "جمل متنوعة ومظبوطة."; structTipEn = "Varied, well-formed sentences."; }
-    else if (c.structure.runOn) { structTipAr = "الجملة دي طويلة أوي — قسّمها لجمل أقصر بفواصل ونقط."; structTipEn = "This sentence is too long — break it into shorter sentences with commas and full stops."; }
+    if (c.structure.score >= 70) { structTipAr = "جمل متنوعة وصحيحة."; structTipEn = "Varied, well-formed sentences."; }
+    else if (c.structure.runOn) { structTipAr = "هذه الجملة طويلة جدًا — قسّمها إلى جمل أقصر بفواصل ونقط."; structTipEn = "This sentence is too long — break it into shorter sentences with commas and full stops."; }
     else if (c.structure.startsLower) { structTipAr = "ابدأ كل جملة بحرف كبير (Capital)."; structTipEn = "Start every sentence with a capital letter."; }
-    else if (c.structure.sentences < 2) { structTipAr = "اكتب جملتين على الأقل، ونوّع طولهم."; structTipEn = "Write at least two sentences, and vary their length."; }
+    else if (c.structure.sentences < 2) { structTipAr = "اكتب جملتين على الأقل، ونوّع أطوالهما."; structTipEn = "Write at least two sentences, and vary their length."; }
     else { structTipAr = "نوّع طول الجمل — جملة قصيرة وجملة أطول."; structTipEn = "Vary sentence length — a short sentence and a longer one."; }
     return "<div class='rubric" + (en ? " rubric-en" : "") + "'>" +
       "<p class='rubric-title'>" + (en ? "Your score by criterion:" : "تقييمك حسب المعايير:") + "</p>" +
@@ -1408,7 +1408,7 @@
       skipped: { ar: "تم تخطي مهارة الاستماع في هذا الاختبار — جرّبها الآن بالاستماع والتكرار.", en: "Listening was skipped in this test — try it now with listen and repeat." }
     },
     Reading: {
-      weak: { ar: "اقرأ الفقرة ببطء، ودوّر على الإجابة جوّا الفقرة نفسها قبل ما تختار، وبعدين راجع بطاقات الأفعال المركبة والتعابير — احفظ خمسة أفعال جديدة كل يوم مع أمثلتها ولاحظها في الحوارات.", en: "Read the passage slowly and find the answer inside the passage itself before choosing. Then review the phrasal-verb and idiom cards — learn five new verbs a day with their examples and notice them in the dialogues." },
+      weak: { ar: "اقرأ الفقرة ببطء، وابحث عن الإجابة داخل الفقرة نفسها قبل أن تختار، ثم راجع بطاقات الأفعال المركبة والتعابير — احفظ خمسة أفعال جديدة كل يوم مع أمثلتها ولاحظها في الحوارات.", en: "Read the passage slowly and find the answer inside the passage itself before choosing. Then review the phrasal-verb and idiom cards — learn five new verbs a day with their examples and notice them in the dialogues." },
       medium: { ar: "اقرأ الفقرة بتركيز، وحدد الفكرة الرئيسية قبل الإجابة عن الأسئلة، وراجع الأفعال المركبة التي أخطأت فيها بالبطاقات السريعة.", en: "Read the passage carefully and identify the main idea before answering the questions, and drill the phrasal verbs you got wrong with the flashcards." },
       strong: { ar: "أداء ممتاز في القراءة — تحدَّ نفسك بفقرة أصعب وبأسئلة القراءة في بنك الامتحانات، وبتعابير جديدة.", en: "Excellent reading — challenge yourself with a harder passage and the reading questions in the exam bank, and with new idioms." },
       skipped: { ar: "تم تخطي مهارة القراءة في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الفقرات.", en: "Reading was skipped in this test — try it now with the passage comprehension questions." }
@@ -1420,8 +1420,8 @@
       skipped: { ar: "تم تخطي مهارة التحدث في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
     },
     Writing: {
-      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على املأ الفراغ عشان ترتيب الكلمات والقواعد، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise fill-in-the-blank for word order and grammar, and start with the dialogue below." },
-      medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك أنت، ثم راجع عدد الكلمات والكلمات المفتاحية، وأعد أسئلة املأ الفراغ التي أخطأت فيها.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords, and redo the fill-in-the-blank questions you got wrong." },
+      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على «املأ الفراغ» لتحسين ترتيب الكلمات والقواعد، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise fill-in-the-blank for word order and grammar, and start with the dialogue below." },
+      medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك الخاصة، ثم راجع عدد الكلمات والكلمات المفتاحية، وأعد أسئلة «املأ الفراغ» التي أخطأت فيها.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords, and redo the fill-in-the-blank questions you got wrong." },
       strong: { ar: "أداء ممتاز في الكتابة — تحدَّ نفسك بالاختبار المختلط وبأسئلة الكتابة في بنك الامتحانات.", en: "Excellent writing — challenge yourself with the mixed challenge test and the writing questions in the exam bank." },
       skipped: { ar: "تم تخطي مهارة الكتابة في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
     }
@@ -1430,10 +1430,10 @@
     var d0 = levelDialogues[0], d1 = levelDialogues[1], hd = harderDialogues[0];
     function dl(d) { return d ? { href: "#/dialogue/" + d.id, label: d.titleAr } : null; }
     var L = {
-      Listening: { weak: [dl(d0), dl(d1), { href: "#/practice/listen-repeat", label: "اسمع وكرر" }],
-                   medium: [dl(d0), { href: "#/practice/listen-repeat", label: "اسمع وكرر" }],
+      Listening: { weak: [dl(d0), dl(d1), { href: "#/practice/listen-repeat", label: "استمع وكرر" }],
+                   medium: [dl(d0), { href: "#/practice/listen-repeat", label: "استمع وكرر" }],
                    strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
-                   skipped: [{ href: "#/practice/listen-repeat", label: "اسمع وكرر" }] },
+                   skipped: [{ href: "#/practice/listen-repeat", label: "استمع وكرر" }] },
       Reading: { weak: [dl(d0), dl(d1), { href: "#/practice/quiz", label: "أسئلة الحوار" }],
                  medium: [dl(d0), { href: "#/practice/quiz", label: "أسئلة الحوار" }, { href: "#/vocab", label: "كلماتي" }],
                  strong: [dl(hd), { href: "#/exam", label: "بنك الامتحانات" }],
@@ -1482,14 +1482,14 @@
   };
   var EQUIV_ORDER = ["C2", "C1", "B2", "B1", "A2", "A1"];
   function equivCell(v) {
-    if (v == null) return "—<span class='equiv-note'>غير محدد رسمياً</span>";
+    if (v == null) return "—<span class='equiv-note'>غير محدد رسميًا</span>";
     return v;
   }
   function toeflCell(t) {
-    var main = t.range ? t.range : "غير محدد رسمياً على مقياس 0–120";
+    var main = t.range ? t.range : "غير محدد رسميًا على مقياس 0–120";
     return main + "<span class='equiv-note'>المقياس الجديد (1–6): " + t.scale + "</span>";
   }
-  var equivHtml = "<h3>مستواك يعادل تقريباً:</h3>" +
+  var equivHtml = "<h3>مستواك يعادل تقريبًا:</h3>" +
     "<p class='muted ltr'>Your level is approximately equivalent to:</p>" +
     "<div class='equiv-table-wrap'><table class='equiv-table'>" +
     "<thead><tr><th>المستوى<br><span class='small'>CEFR</span></th><th>IELTS<br><span class='small'>الدرجة الكلية</span></th><th>TOEFL iBT<br><span class='small'>0–120</span></th><th>PTE Academic<br><span class='small'>10–90</span></th></tr></thead><tbody>" +
@@ -1500,7 +1500,7 @@
         "<td>" + toeflCell(e.toefl) + "</td>" +
         "<td>" + e.pte + "</td></tr>";
     }).join("") + "</tbody></table></div>" +
-    "<p class='muted'>هذه درجات تقريبية مكافئة حسب جداول المطابقة الرسمية لكل اختبار مع الإطار الأوروبي المرجعي (CEFR)، وليست توقعاً لدرجتك الفعلية في الاختبار — فكل اختبار له معاييره وشكله الخاص.</p>" +
+    "<p class='muted'>هذه درجات تقريبية مكافئة حسب جداول المطابقة الرسمية لكل اختبار مع الإطار الأوروبي المرجعي (CEFR)، وليست توقعًا لدرجتك الفعلية في الاختبار — فكل اختبار له معاييره وشكله الخاص.</p>" +
     "<p class='muted ltr'>Approximate equivalents from each test maker's official CEFR alignment — not a prediction of your actual test score. Each test has its own format and criteria.</p>";
   var html = pieSvg +
     "<p style='font-size:1.6rem'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
@@ -1529,10 +1529,10 @@
     "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
     "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
     "<p class='muted ltr'>Start your stage</p>" +
-    "<p>🗓️ في خطة الثلاثين يوماً، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
+    "<p>🗓️ في خطة الثلاثين يومًا، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
     "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>";
   var c = finishCard(container, "نتيجتك 🎉", html);
-  var again = mkEl("button", "btn btn-ghost", "عيد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺");
+  var again = mkEl("button", "btn btn-ghost", "أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺");
   again.addEventListener("click", function () { if (onRetake) onRetake(); });
   c.appendChild(again);
   // Animate the skill bars now that they are in the DOM.
@@ -1547,15 +1547,15 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
-    el.appendChild(mkEl("p", "muted", "٢٥ سؤال — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقايق. في الآخر هتعرف مستواك CEFR من A1 لـ C1 وهنرشّح لك تبدأ منين."));
+    el.appendChild(mkEl("p", "muted", "٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C1 وسنرشّح لك من أين تبدأ."));
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
     el.appendChild(start);
 
     // Round 3.3 (bug 2): the last completed result survives navigation and
     // reload. The intro shows a "نتيجتك الأخيرة" card (level, %, date)
-    // with "شوف النتيجة" (restores the FULL results screen — pie,
-    // equivalents table, per-skill feedback + guidance) and "عيد الاختبار"
+    // with "اعرض النتيجة" (restores the FULL results screen — pie,
+    // equivalents table, per-skill feedback + guidance) and "أعد الاختبار"
     // (retake). Coming Back from a guidance link restores the results
     // screen directly: the results screen arms a session flag on any link
     // click inside it. The flag is read INSIDE the Store.get callback
@@ -1571,7 +1571,7 @@
     Store.get("placementResult", null).then(function (saved) {
       if (!saved || !saved.level || !Array.isArray(saved.answers)) {
         // Round 3.4 (fix 6): legacy save — level + % only (pre-3.3 profile),
-        // no full result record. Show a retake-only card: no "شوف النتيجة",
+        // no full result record. Show a retake-only card: no "اعرض النتيجة",
         // because the per-skill result was never saved.
         Store.get("placement", null).then(function (legacy) {
           if (!legacy || !legacy.level) return;
@@ -1581,8 +1581,8 @@
           var cardL = mkEl("div", "card center");
           cardL.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
             "<p>مستواك: <b class='gold'>" + esc(legacy.level) + " — " + esc(levelAr(legacy.level)) + "</b>" + (pctL ? " · " + pctL : "") + (whenL ? " · " + esc(whenL) : "") + "</p>" +
-            "<p class='muted'>نتيجتك دي من اختبار قديم، والنتيجة الكاملة مش محفوظة — عيد الاختبار عشان تشوف التفاصيل.</p>" +
-            "<p><button class='btn btn-gold' id='pl-retake-legacy'>عيد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
+            "<p class='muted'>هذه النتيجة من اختبار قديم، والنتيجة الكاملة غير محفوظة — أعد الاختبار لترى التفاصيل.</p>" +
+            "<p><button class='btn btn-gold' id='pl-retake-legacy'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
           el.appendChild(cardL);
           cardL.querySelector("#pl-retake-legacy").addEventListener("click", function () { renderPlacement(el); });
         });
@@ -1593,8 +1593,8 @@
       var card = mkEl("div", "card center");
       card.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
         "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>" +
-        "<p><button class='btn btn-gold' id='pl-show-last'>شوف النتيجة</button> " +
-        "<button class='btn btn-ghost' id='pl-retake'>عيد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
+        "<p><button class='btn btn-gold' id='pl-show-last'>اعرض النتيجة</button> " +
+        "<button class='btn btn-ghost' id='pl-retake'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
       el.appendChild(card);
       card.querySelector("#pl-show-last").addEventListener("click", function () { showSavedResults(saved); });
       card.querySelector("#pl-retake").addEventListener("click", function () { renderPlacement(el); });
@@ -1645,7 +1645,7 @@
           .map(function (l) { return l.en; }), 3);
         var opts = shuffle([line.en].concat(distract));
         qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li,
-          prompt: "اسمع الجملة، وبعدين اختار اللي اتقال بالظبط:", opts: opts, correct: opts.indexOf(line.en), audio: true });
+          prompt: "استمع إلى الجملة، ثم اختر ما قيل بالضبط:", promptEn: "Listen to the sentence, then choose exactly what was said:", opts: opts, correct: opts.indexOf(line.en), audio: true });
       });
       // Round 3.10 (fix 7): Reading is now PASSAGE comprehension (APEUni
       // style) — one passage per difficulty level (easy / intermediate /
@@ -1693,7 +1693,7 @@
         });
         var distract = pickN(distractPool, 3);
         var opts = shuffle([p.meaningAr].concat(distract));
-        qs.push({ skill: "Reading", skillAr: "قراءة", prompt: "معنى الفعل المركب «" + p.verb + "» إيه؟" + (p.example ? " — مثال: “" + p.example + "”" : ""),
+        qs.push({ skill: "Reading", skillAr: "قراءة", prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?",
           opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
@@ -1720,7 +1720,7 @@
         for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg);
         if (!bg) return;
         markDlg(d); usedLines[lineKey(line.en)] = true;
-        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: "كمّل الكلمة الناقصة:", promptEn: bg.shown,
+        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: "أكمل الكلمة الناقصة:", promptEn: bg.shown,
           opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed });
         grammarBuilt++;
       });
@@ -1733,7 +1733,7 @@
         var pick = longLines[Math.floor(Math.random() * longLines.length)];
         markDlg(d); usedLines[lineKey(pick.l.en)] = true;
         qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: pick.i,
-          prompt: "قول الجملة دي بصوتك:", promptEn: pick.l.en, speak: true });
+          prompt: "قُل هذه الجملة بصوتك:", promptEn: pick.l.en, speak: true });
       });
       // 2 writing: free-text prompts (2 of 12, random), scored on keywords + length.
       pickN(WRITING_PROMPTS, 2).forEach(function (p) {
@@ -1752,7 +1752,7 @@
       if (smw) {
         var smwOpts = shuffle(smw.opts.slice());
         qs.push({ skill: "Listening", skillAr: "استماع", smw: true,
-          prompt: "اسمع الجملة — آخر كلمة ناقصة، وبعدها هتسمع صوت (بيب). اختار الكلمة الناقصة:",
+          prompt: "استمع إلى الجملة — الكلمة الأخيرة ناقصة، وستسمع صوتًا (بيب) مكانها. اختر الكلمة الناقصة:",
           promptEn: "Listen: the last word is missing — you will hear a beep where it should be. Choose the missing word:",
           audioText: smw.audio, missing: smw.missing, opts: smwOpts, correct: smwOpts.indexOf(smw.missing) });
       }
@@ -1762,7 +1762,7 @@
       var hiw = pickOne(HIW_ITEMS);
       if (hiw) {
         qs.push({ skill: "Listening", skillAr: "استماع", hiw: true,
-          prompt: "اسمع الجملة، ودوس على الكلمات اللي في النص مختلفة عن اللي سمعته:",
+          prompt: "استمع إلى الجملة، واضغط على الكلمات في النص التي تختلف عمّا سمعته:",
           promptEn: "Listen and click the words in the text that are different from what you hear:",
           spoken: hiw.spoken, shown: hiw.shown.slice(), changed: hiw.changed.slice() });
       }
@@ -1773,7 +1773,7 @@
       var ro = pickOne(reorderPool);
       if (ro) {
         qs.push({ skill: "Reading", skillAr: "قراءة", reorder: true,
-          prompt: "رتّب الجمل دي بالترتيب الصح:",
+          prompt: "رتّب هذه الجمل بالترتيب الصحيح:",
           promptEn: ro.promptEn || "Put the sentences in the correct order.",
           sentences: shuffle(ro.options.slice()), answer: ro.answer.slice(), title: ro.titleEn || "" });
       }
@@ -1782,7 +1782,7 @@
       var rts = pickOne(RTS_ITEMS);
       if (rts) {
         qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "situation",
-          prompt: "رد بصوتك على الموقف ده زي ما كنت هترد في الحقيقة:",
+          prompt: "ردّ بصوتك على هذا الموقف كما كنت سترد في الحقيقة:",
           promptEn: rts.situationEn, situationAr: rts.situationAr,
           speakKeywords: rts.keywords.slice(), model: rts.model });
       }
@@ -1792,7 +1792,7 @@
       var di = pickOne(diPool);
       if (di) {
         qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "image",
-          prompt: "اوصف الصورة دي بصوتك:",
+          prompt: "صِف هذه الصورة بصوتك:",
           promptEn: di.promptEn, dialogueId: di.dialogueId,
           speakKeywords: DI_KEYWORDS[di.id].keywords.slice(), model: DI_KEYWORDS[di.id].model });
       }
@@ -1801,7 +1801,7 @@
 
     start.querySelector("#pl-start").addEventListener("click", function () {
       var qs = buildQuestions();
-      if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "مفيش أسئلة كفاية متاحة — جرّب بعد الاشتراك.")); return; }
+      if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
       var idx = 0, answers = [];
       var stage = mkEl("div");
       el.innerHTML = "";
@@ -1840,31 +1840,31 @@
           // The promise from playLine tells us whether any sound was actually
           // produced (MP3, else device voice); if neither worked, an Arabic
           // failure note is shown instead of silence.
-          pb = mkEl("button", "btn btn-teal", "🔊 اسمع الجملة");
-          listenNote = mkEl("p", "small muted listen-note", "اسمعها كذا مرة لو احتجت، وبعدين اختار.");
+          pb = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
+          listenNote = mkEl("p", "small muted listen-note", "استمع إليها عدة مرات إن احتجت، ثم اختر.");
           var playing = false, playToken = 0;
           pb.addEventListener("click", function () {
             if (playing) {
               playToken++; // invalidate the in-flight promise so its late resolve can't reset the new state
               playing = false;
               App.stopAudio();
-              pb.textContent = "🔊 اسمع الجملة";
+              pb.textContent = "🔊 استمع إلى الجملة";
               pb.classList.remove("playing");
-              listenNote.textContent = "اسمعها كذا مرة لو احتجت، وبعدين اختار.";
+              listenNote.textContent = "استمع إليها عدة مرات إن احتجت، ثم اختر.";
               return;
             }
             playing = true;
             var token = ++playToken;
             pb.textContent = "⏸ إيقاف";
             pb.classList.add("playing");
-            listenNote.textContent = "▶️ بيشغّل الجملة دلوقتي...";
+            listenNote.textContent = "▶️ يشغّل الجملة الآن...";
             App.playLine(q.d, q.li, pb).then(function (ok) {
               if (token !== playToken) return; // superseded by a newer play/stop
               playing = false;
-              pb.textContent = "🔊 اسمع الجملة";
+              pb.textContent = "🔊 استمع إلى الجملة";
               pb.classList.remove("playing");
-              if (!ok) listenNote.textContent = "⚠️ الصوت مشتغلش — اتأكد إن الصوت مفتوح في جهازك وحاول تاني، أو جرّب من Chrome.";
-              else listenNote.textContent = "اسمعها كذا مرة لو احتجت، وبعدين اختار.";
+              if (!ok) listenNote.textContent = "⚠️ لم يعمل الصوت — تأكد من أن الصوت مفتوح في جهازك وحاول مرة أخرى، أو جرّب من Chrome.";
+              else listenNote.textContent = "استمع إليها عدة مرات إن احتجت، ثم اختر.";
             });
           });
           box.appendChild(pb);
@@ -1873,7 +1873,7 @@
         }
         var fb = mkEl("div", "quiz-feedback");
         function goNext() {
-          var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "شوف النتيجة 🏁" : "السؤال اللي بعده →");
+          var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "اعرض النتيجة 🏁" : "السؤال التالي →");
           next.addEventListener("click", function () { App.stopAudio(); idx++; show(); });
           box.appendChild(next);
         }
@@ -1889,9 +1889,15 @@
             var imgEl = dImg ? sceneImg(dImg) : null;
             if (imgEl) { imgEl.classList.add("di-scene"); box.appendChild(imgEl); }
           }
+          // Round 3.12 (Fix 2): Respond to a Situation is bilingual — the
+          // English situation rides in promptEn (above); the Arabic
+          // situation was never rendered, so show it here.
+          if (q.speakKind === "situation" && q.situationAr) {
+            box.appendChild(mkEl("p", "", "الموقف: " + esc(q.situationAr)));
+          }
           if (!srSupported()) box.appendChild(mkEl("div", "", srNote()));
           var recBtn = mkEl("button", "btn btn-gold", "🎙️ سجّل الجملة");
-          var skipBtn = mkEl("button", "btn btn-ghost", "تخطَّ السؤال ده");
+          var skipBtn = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
           var out = mkEl("div", "rec-result");
           var doneSpeak = false;
           recBtn.addEventListener("click", function () {
@@ -1902,7 +1908,7 @@
               if (!res) {
                 // No score (error / nothing heard): the message is already in
                 // `out`; remind him the skip button still moves him forward.
-                fb.innerHTML = "<div class='explain-block'><p>لم يتم تسجيل إجابة. يمكنك المحاولة مرة أخرى، أو الضغط على «تخطَّ السؤال ده» للمتابعة.</p>" +
+                fb.innerHTML = "<div class='explain-block'><p>لم يتم تسجيل إجابة. يمكنك المحاولة مرة أخرى، أو الضغط على «تخطَّ هذا السؤال» للمتابعة.</p>" +
                   "<p class='explain-en'>No answer was recorded. You can try again, or press “Skip this question” to continue.</p></div>";
                 return;
               }
@@ -1953,15 +1959,15 @@
           var ta = mkEl("textarea", "ltr");
           ta.setAttribute("dir", "ltr");
           ta.setAttribute("lang", "en");
-          ta.placeholder = "اكتب إجابتك بالإنجليزي هنا...";
+          ta.placeholder = "اكتب إجابتك بالإنجليزية هنا...";
           ta.rows = 4;
           var submit = mkEl("button", "btn btn-gold", "✓ قيّم إجابتي");
-          var skipW = mkEl("button", "btn btn-ghost", "تخطَّ السؤال ده");
+          var skipW = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
           var doneWrite = false;
           submit.addEventListener("click", function () {
             if (doneWrite) return;
             var text = ta.value;
-            if (!text.trim()) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
+            if (!text.trim()) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
             doneWrite = true;
             var r = scoreWriting(text, q);
             var okWrite = r.score >= 60;
@@ -2002,14 +2008,14 @@
           // Highlight Incorrect Word: TTS speaks the CORRECT text; the
           // screen shows a transcript with some words changed. Click the
           // words that differ. Score = (hits − false positives) / changed.
-          var hiwBtn = mkEl("button", "btn btn-teal", "🔊 اسمع الجملة");
+          var hiwBtn = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
           hiwBtn.id = "hiw-play";
-          var hiwNote = mkEl("p", "small muted listen-note", "اسمع الجملة، وبعدين دوس على الكلمات اللي مختلفة عن اللي سمعته.");
+          var hiwNote = mkEl("p", "small muted listen-note", "استمع إلى الجملة، ثم اضغط على الكلمات التي تختلف عمّا سمعته.");
           hiwBtn.addEventListener("click", function () {
             hiwBtn.textContent = "⏸ إيقاف"; hiwBtn.classList.add("playing");
             App.speak(q.spoken, {}).then(function (ok) {
-              hiwBtn.textContent = "🔊 اسمع الجملة"; hiwBtn.classList.remove("playing");
-              if (!ok) hiwNote.textContent = "⚠️ الصوت مشتغلش — اتأكد إن الصوت مفتوح في جهازك وحاول تاني.";
+              hiwBtn.textContent = "🔊 استمع إلى الجملة"; hiwBtn.classList.remove("playing");
+              if (!ok) hiwNote.textContent = "⚠️ لم يعمل الصوت — تأكد من أن الصوت مفتوح في جهازك وحاول مرة أخرى.";
             });
           });
           box.appendChild(hiwBtn);
@@ -2081,14 +2087,14 @@
             var scR = Math.round(okN / q.answer.length * 100);
             answers.push({ skill: q.skill, ok: okR, score: scR });
             fb.innerHTML = explainHtml(okR, q.answer.join(" "),
-              "درجتك: <b>" + scR + "%</b>. وضعت " + okN + " من " + q.answer.length + " في موضعها الصحيح. الترتيب الصح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
+              "درجتك: <b>" + scR + "%</b>. وضعت " + okN + " من " + q.answer.length + " في موضعها الصحيح. الترتيب الصحيح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
               "Your score: <b>" + scR + "%</b>. You placed " + okN + " of " + q.answer.length + " in the right position. Correct order:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"));
             fb.className = "quiz-feedback " + (okR ? "ok" : "no");
             goNext();
           }
-          var roReset = mkEl("button", "btn btn-ghost", "↺ ابدأ من الأول");
+          var roReset = mkEl("button", "btn btn-ghost", "↺ ابدأ من البداية");
           roReset.addEventListener("click", function () { roChosen = []; roList.innerHTML = ""; fb.textContent = ""; roRender(); });
-          box.appendChild(mkEl("p", "muted", "دوس على الجمل بالترتيب الصح."));
+          box.appendChild(mkEl("p", "muted", "اضغط على الجمل بالترتيب الصحيح."));
           box.appendChild(roWrap);
           box.appendChild(roSeq);
           box.appendChild(roReset);
@@ -2101,22 +2107,22 @@
           // Select Missing Word: TTS reads the sentence without its final
           // word, then a beep stands in for the missing word. The options
           // below are rendered by the generic MCQ path.
-          var smwBtn = mkEl("button", "btn btn-teal", "🔊 اسمع الجملة");
+          var smwBtn = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
           smwBtn.id = "smw-play";
-          var smwNote = mkEl("p", "small muted listen-note", "اسمعها كذا مرة لو احتجت، وبعدين اختار الكلمة الناقصة.");
+          var smwNote = mkEl("p", "small muted listen-note", "استمع إليها عدة مرات إن احتجت، ثم اختر الكلمة الناقصة.");
           var smwPlaying = false;
           smwBtn.addEventListener("click", function () {
             if (smwPlaying) return;
             smwPlaying = true;
             smwBtn.textContent = "⏸ إيقاف";
             smwBtn.classList.add("playing");
-            smwNote.textContent = "▶️ بيشغّل الجملة دلوقتي...";
+            smwNote.textContent = "▶️ يشغّل الجملة الآن...";
             App.speak(q.audioText, {}).then(function (ok) {
               playBeep();
               smwPlaying = false;
-              smwBtn.textContent = "🔊 اسمع الجملة";
+              smwBtn.textContent = "🔊 استمع إلى الجملة";
               smwBtn.classList.remove("playing");
-              smwNote.innerHTML = ok ? "🔔 سمعت صوت (بيب) مكان الكلمة الناقصة؟ اختارها من تحت." : "⚠️ الصوت مشتغلش — اتأكد إن الصوت مفتوح في جهازك وحاول تاني.";
+              smwNote.innerHTML = ok ? "🔔 هل سمعت صوت (بيب) مكان الكلمة الناقصة؟ اخترها من الأسفل." : "⚠️ لم يعمل الصوت — تأكد من أن الصوت مفتوح في جهازك وحاول مرة أخرى.";
             });
           });
           box.appendChild(smwBtn);
@@ -2133,8 +2139,8 @@
             // must not keep playing behind the explanation — and the listen
             // button goes back to its idle label/state.
             App.stopAudio();
-            if (pb) { pb.textContent = "🔊 اسمع الجملة"; pb.classList.remove("playing"); }
-            if (listenNote) listenNote.textContent = "اسمعها كذا مرة لو احتجت، وبعدين اختار.";
+            if (pb) { pb.textContent = "🔊 استمع إلى الجملة"; pb.classList.remove("playing"); }
+            if (listenNote) listenNote.textContent = "استمع إليها عدة مرات إن احتجت، ثم اختر.";
             var ok = oi === q.correct;
             answers.push({ skill: q.skill, ok: ok, score: ok ? 100 : 0 });
             box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
@@ -2158,7 +2164,7 @@
               correctText = heardLine.en;
               detailAr = "الترجمة: «" + heardLine.ar + "»";
               detailEn = "";
-            } else if (q.prompt && q.prompt.indexOf("معنى الفعل المركب") === 0) {
+            } else if (q.prompt && q.prompt.indexOf("معنى الفعل المركب") !== -1) { // 3.12: prompt now starts "ما معنى…" — match anywhere, not just at 0
               correctText = q.opts[q.correct];
               detailAr = q.example ? "مثال على الاستخدام: «" + q.example + "»" : "";
               detailEn = q.example ? "Example: “" + q.example + "”" : "";
@@ -2214,7 +2220,7 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("كلماتي 🃏", "My Words")));
-    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من كل الحوارات — ٢٠ في الصفحة. دوس «أعرفها» أو «لسه» عشان نحفظ تقدّمك."));
+    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من كل الحوارات — ٢٠ في الصفحة. اضغط «أعرفها» أو «لا أعرفها بعد» لنحفظ تقدّمك."));
     var tab = "pv";
     var page = 0;
     var PER = 20;
@@ -2323,10 +2329,10 @@
       if (page < 0) page = 0;
       Store.get("vocab", {}).then(function (v) {
         var known = all.filter(function (it) { return v[(it.kind === "pv" ? "pv:" : "id:") + it.front] === "known"; }).length;
-        var counts = mkEl("p", "muted", "عارف " + App.arDigits(known) + " من " + App.arDigits(all.length) + " " + (tab === "pv" ? "فعل مركب" : "تعبير") + " · صفحة " + App.arDigits(page + 1) + " من " + App.arDigits(pages));
+        var counts = mkEl("p", "muted", "تعرف " + App.arDigits(known) + " من " + App.arDigits(all.length) + " " + (tab === "pv" ? "فعل مركب" : "تعبير") + " · صفحة " + App.arDigits(page + 1) + " من " + App.arDigits(pages));
         listWrap.appendChild(counts);
         if (!all.length) {
-          listWrap.appendChild(mkEl("p", "card center", "مفيش نتائج مطابقة — جرّب كلمة تانية أو غيّر الفلتر."));
+          listWrap.appendChild(mkEl("p", "card center", "لا توجد نتائج مطابقة — جرّب كلمة أخرى أو غيّر عامل التصفية."));
         }
         all.slice(page * PER, page * PER + PER).forEach(function (it) {
           var key = (it.kind === "pv" ? "pv:" : "id:") + it.front;
@@ -2342,7 +2348,7 @@
           var cur = v[key];
           var bk = mkEl("button", "btn " + (cur === "known" ? "btn-teal" : "btn-ghost"), "✓ أعرفها");
           bk.addEventListener("click", function () { Store.markVocab(key, "known").then(renderList); });
-          var bu = mkEl("button", "btn " + (cur === "unknown" ? "btn-gold" : "btn-ghost"), "لسه");
+          var bu = mkEl("button", "btn " + (cur === "unknown" ? "btn-gold" : "btn-ghost"), "لا أعرفها بعد");
           bu.addEventListener("click", function () { Store.markVocab(key, "unknown").then(renderList); });
           row.appendChild(bk); row.appendChild(bu);
           card.appendChild(row);
@@ -2350,10 +2356,10 @@
         });
         var pager = mkEl("div");
         pager.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:1rem";
-        var prev = mkEl("button", "btn btn-ghost", "← اللي قبلها");
+        var prev = mkEl("button", "btn btn-ghost", "← السابقة");
         prev.disabled = page === 0;
         prev.addEventListener("click", function () { page--; renderList(); });
-        var next = mkEl("button", "btn btn-ghost", "اللي بعدها →");
+        var next = mkEl("button", "btn btn-ghost", "التالية →");
         next.disabled = page >= pages - 1;
         next.addEventListener("click", function () { page++; renderList(); });
         pager.appendChild(prev); pager.appendChild(next);
@@ -2382,7 +2388,7 @@
       wrap.innerHTML = "";
       Store.get("pte", {}).then(function (done) {
         var doneCount = Object.keys(done).length;
-        wrap.appendChild(mkEl("p", "muted", "حلّيت " + App.arDigits(doneCount) + " من " + App.arDigits(pte.length) + " سؤال."));
+        wrap.appendChild(mkEl("p", "muted", "أجبتَ عن " + App.arDigits(doneCount) + " من " + App.arDigits(pte.length) + " سؤال."));
         var tabs = mkEl("div", "tabs");
         sections.forEach(function (s) {
           var b = mkEl("button", "btn btn-ghost" + (section === s ? " tab-active" : ""), s === "All" ? "الكل" : s);
@@ -2403,7 +2409,7 @@
         sel.addEventListener("change", function () { type = sel.value; render(); });
         wrap.appendChild(sel);
         var list = items.filter(function (it) { return type === "All" || it.type === type; });
-        if (!list.length) wrap.appendChild(mkEl("p", "card center", "مفيش أسئلة هنا لسه."));
+        if (!list.length) wrap.appendChild(mkEl("p", "card center", "لا توجد أسئلة هنا بعد."));
         list.forEach(function (it, li) {
           var card = mkEl("div", "card");
           var locked = !itemFree(it);
@@ -2413,7 +2419,7 @@
             (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "") +
             (locked ? "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" : "");
           if (locked) {
-            var sub = mkEl("a", "btn btn-gold", "اشترك عشان تفتح السؤال ده — $٤٫٩٩/شهر");
+            var sub = mkEl("a", "btn btn-gold", "اشترك لتفتح هذا السؤال — $٤٫٩٩/شهر");
             sub.href = "#/membership";
             card.appendChild(sub);
           } else {
@@ -2424,7 +2430,7 @@
           wrap.appendChild(card);
         });
         if (!subscribed()) {
-          wrap.appendChild(mkEl("p", "small muted center", App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits(pte.length) + " — <a href='#/membership'>اشترك عشان تفتح بنك التدريب على الامتحانات كامل ($٤٫٩٩/شهر)</a>."));
+          wrap.appendChild(mkEl("p", "small muted center", App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits(pte.length) + " — <a href='#/membership'>اشترك لتفتح بنك التدريب على الامتحانات كاملًا ($٤٫٩٩/شهر)</a>."));
         }
       });
     }
@@ -2465,17 +2471,17 @@
       var price = ((window.KALIMA && KALIMA.subscription && KALIMA.subscription.price) || 4.99);
       var lock = mkEl("div", "card center");
       lock.innerHTML = "<div style='font-size:2.4rem'>🔒</div>" +
-        "<h2>السؤال ده للمشتركين</h2>" +
+        "<h2>هذا السؤال للمشتركين</h2>" +
         "<p>«" + esc(item.titleEn) + "»</p>" +
-        "<p>بنك التدريب على الامتحانات فيه " + App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits((K().pte || []).length) + " — والباقي بالاشتراك الشهري.</p>" +
+        "<p>بنك التدريب على الامتحانات فيه " + App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits((K().pte || []).length) + " — والبقية بالاشتراك الشهري.</p>" +
         "<div class='price-tag'>$" + price.toFixed(2) + " <small>/ شهر</small></div>" +
-        "<p class='muted'>اشتراك شهري — إلغاء في أي وقت. الدفع لسه متوصلش: مزوّد الدفع (مثل Stripe) لسه متحددش، فالاشتراك هيتفعّل أول ما نوصّل الدفع.</p>" +
+        "<p class='muted'>اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>" +
         "<p><button class='btn btn-gold' id='pte-lock-sub'>اشترك — $" + price.toFixed(2) + "/شهر</button></p>" +
-        "<p><button class='btn btn-ghost' id='pte-lock-back'>رجوع للبنك ←</button></p>";
+        "<p><button class='btn btn-ghost' id='pte-lock-back'>العودة إلى البنك ←</button></p>";
       el.appendChild(lock);
       lock.querySelector("#pte-lock-sub").addEventListener("click", function () {
         Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
-          App.toast("تمام! سجّلنا اهتمامك — هنبلّغك أول ما الدفع يتوصّل");
+          App.toast("تم! سجّلنا اهتمامك — سنُبلغك فور توصيل الدفع");
         });
       });
       lock.querySelector("#pte-lock-back").addEventListener("click", function () { renderPTE(el); });
@@ -2491,7 +2497,14 @@
     el.appendChild(crumb);
     crumb.querySelector("#pte-crumb").addEventListener("click", function () { renderPTE(el); });
     el.appendChild(mkEl("h2", "section-title", item.titleEn));
-    if (item.promptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
+    // Round 3.12 (Fix 2): pure-listening / blank items hide the Arabic
+    // gloss — the translation of the heard sentence (Repeat Sentence) or
+    // of the sentence with the blank (Fill in the Blanks) would give away
+    // the answer. All other types keep the Arabic gloss beside the English.
+    var hidePromptAr = item.type === "Repeat Sentence" ||
+      item.type === "Fill in the Blanks (R&W)" ||
+      item.type === "Fill in the Blanks (Listening)";
+    if (item.promptAr && !hidePromptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
     if (item.time) el.appendChild(mkEl("p", "small muted", "⏱ " + esc(item.time)));
     var card = mkEl("div", "card");
     el.appendChild(card);
@@ -2512,9 +2525,9 @@
         }
         var hasNext = nextIdx !== -1;
         var nextHtml = hasNext
-          ? "<p><button class='btn btn-gold' id='pte-next'>السؤال اللي بعده →</button> <button class='btn btn-ghost' id='pte-back'>رجوع للبنك ←</button></p>"
-          : "<p><button class='btn btn-gold' id='pte-back'>رجوع للبنك ←</button></p>";
-        out.innerHTML = "<p class='quiz-feedback ok'>✓ اتحفظت درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" + nextHtml;
+          ? "<p><button class='btn btn-gold' id='pte-next'>السؤال التالي →</button> <button class='btn btn-ghost' id='pte-back'>العودة إلى البنك ←</button></p>"
+          : "<p><button class='btn btn-gold' id='pte-back'>العودة إلى البنك ←</button></p>";
+        out.innerHTML = "<p class='quiz-feedback ok'>✓ تم حفظ درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" + nextHtml;
         var nb = out.querySelector("#pte-next");
         if (nb) nb.addEventListener("click", function () { runPTEItem(el, list[nextIdx], list, nextIdx); });
         var bb = out.querySelector("#pte-back");
@@ -2523,12 +2536,16 @@
       });
     }
     function recordBlock(target, label) {
-      card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.25rem;font-weight:700;line-height:1.6'>" + esc(item.promptEn) + "</p>" +
+      // 3.12: APPEND, never overwrite — the caller sets instruction lines /
+      // the sentence / the play button (with its listener) first; a plain
+      // innerHTML assignment here used to wipe them (Read Aloud lost its
+      // bilingual instruction entirely).
+      card.insertAdjacentHTML("beforeend", (target ? "<p class='ltr' dir='ltr' style='font-size:1.25rem;font-weight:700;line-height:1.6'>" + esc(item.promptEn) + "</p>" : "") +
         // Round 3.2 (speed): Read Aloud (target set) gets a listen button so
         // the user can hear the sentence first, at the chosen speed.
-        (target ? '<p><button class="btn btn-teal" id="pte-listen">🔊 اسمع الجملة</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>" : "") +
+        (target ? '<p><button class="btn btn-teal" id="pte-listen">🔊 استمع إلى الجملة</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>" : "") +
         '<p><button class="btn btn-gold" id="pte-rec">🎙️ ' + esc(label || "سجّل إجابتك") + "</button></p>" +
-        '<div class="rec-result" id="pte-out"></div>';
+        '<div class="rec-result" id="pte-out"></div>');
       if (target) {
         var lb = card.querySelector("#pte-listen");
         if (lb) lb.addEventListener("click", function (ev) { playPTEAudio(item, ev.currentTarget); });
@@ -2547,8 +2564,8 @@
           recordOnce(null, o, function (res) {
             if (!res) return; // error / no-speech text already shown
             var n = wordsOf(res.heard).length;
-            o.innerHTML = "سمعك بتقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>عدد الكلمات: <b>" + n + "</b>";
-            var ok = mkEl("button", "btn btn-teal", "✓ راضي عن محاولتي — احفظها");
+            o.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>عدد الكلمات: <b>" + n + "</b>";
+            var ok = mkEl("button", "btn btn-teal", "✓ أنا راضٍ عن محاولتي — احفظها");
             ok.addEventListener("click", function () { save(100, "تقييم ذاتي — محاولة مكتملة"); });
             o.appendChild(ok);
           });
@@ -2558,17 +2575,17 @@
 
     switch (item.type) {
       case "Read Aloud":
-        card.innerHTML = "<p class='muted'>اقرأ الجملة دي بصوت عالٍ زي ما هي مكتوبة.</p>";
+        card.innerHTML = "<p class='muted'>اقرأ هذه الجملة بصوت عالٍ كما هي مكتوبة.</p><p class='muted ltr'>Read this sentence aloud exactly as written.</p>";
         recordBlock(item.promptEn, "اقرأ بصوت عالٍ");
         break;
       case "Repeat Sentence": {
-        card.innerHTML = "<p class='muted'>اسمع الجملة، وبعدين كررها من ذاكرتك.</p>" +
-          '<p><button class="btn btn-teal" id="pte-play">▶ اسمع الجملة</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>";
+        card.innerHTML = "<p class='muted'>استمع إلى الجملة، ثم كررها من ذاكرتك.</p><p class='muted ltr'>Listen to the sentence, then repeat it from memory.</p>" +
+          '<p><button class="btn btn-teal" id="pte-play">▶ استمع إلى الجملة</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>";
         var played = false;
         card.querySelector("#pte-play").addEventListener("click", function (ev) { played = true; playPTEAudio(item, ev.currentTarget); });
-        var rb = mkEl("button", "btn btn-gold", "🎙️ كررها دلوقتي");
+        var rb = mkEl("button", "btn btn-gold", "🎙️ كررها الآن");
         rb.addEventListener("click", function () {
-          if (!played) { App.toast("اسمع الجملة الأول 🎧"); return; }
+          if (!played) { App.toast("استمع إلى الجملة أولًا 🎧"); return; }
           var o = mkEl("div", "rec-result");
           card.appendChild(o);
           recordOnce(item.promptEn, o, function (res) { if (res) save(res.result.score); });
@@ -2582,12 +2599,12 @@
         var img = d ? sceneImg(d) : null;
         if (img) card.appendChild(img);
         card.innerHTML += "<p class='muted'>" + esc(item.promptEn) + "</p>";
-        recordBlock(null, "اوصف الصورة بصوتك");
+        recordBlock(null, "صِف الصورة بصوتك");
         break;
       }
       case "Re-tell Lecture": {
         card.innerHTML = "<p class='muted'>" + esc(item.promptEn) + "</p>" +
-          '<p><button class="btn btn-teal" id="pte-play">▶ اسمع الحوار</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>";
+          '<p><button class="btn btn-teal" id="pte-play">▶ استمع إلى الحوار</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>";
         card.querySelector("#pte-play").addEventListener("click", function (ev) { playPTEAudio(item, ev.currentTarget); });
         recordBlock(null, "أعد الحكاية بكلماتك");
         break;
@@ -2601,17 +2618,17 @@
           // Round 3.2 (speed): the listening item keeps its play button, and
           // Answer Short Question gains one (reads the question aloud) —
           // both with the speed selector next to them.
-          ((isListen || isASQ) ? '<p><button class="btn btn-teal" id="pte-play">▶ اسمع الجملة</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>" : "") +
+          ((isListen || isASQ) ? '<p><button class="btn btn-teal" id="pte-play">▶ استمع إلى الجملة</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>" : "") +
           '<div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="pte-in" dir="ltr" lang="en" style="text-align:left" placeholder="اكتب إجابتك هنا"><button class="btn btn-teal" id="pte-check">تحقق</button></div>' +
           '<p class="quiz-feedback" id="pte-fb"></p>';
         if (isListen || isASQ) card.querySelector("#pte-play").addEventListener("click", function (ev) { playPTEAudio(item, ev.currentTarget); });
         card.querySelector("#pte-check").addEventListener("click", function () {
           var v = card.querySelector("#pte-in").value.trim();
           var fb = card.querySelector("#pte-fb");
-          if (!v) { fb.textContent = "اكتب إجابة الأول"; fb.className = "quiz-feedback no"; return; }
+          if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
           var ok = norm(v) === norm(item.answer) || norm(item.answer || "").indexOf(norm(v)) !== -1 && norm(v).length > 1;
-          fb.innerHTML = ok ? "✓ صح! الإجابة: <b class='ltr'>" + esc(item.answer || "") + "</b>"
-            : "✗ الإجابة الصح: <b class='ltr'>" + esc(item.answer || "") + "</b>";
+          fb.innerHTML = ok ? "✓ صحيح! الإجابة: <b class='ltr'>" + esc(item.answer || "") + "</b>"
+            : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>";
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
           save(ok ? 100 : 0);
         });
@@ -2622,7 +2639,7 @@
         var isEssay = item.type === "Write Essay";
         var min = isEssay ? 150 : 10, max = isEssay ? 300 : 20;
         card.innerHTML = "<p class='ltr' dir='ltr'>" + esc(item.promptEn) + "</p>" +
-          '<p class="muted">' + (isEssay ? "اكتب ٢٠٠–٣٠٠ كلمة." : "لخّص في جملة واحدة (١٠–٢٠ كلمة).") + "</p>" +
+          '<p class="muted">' + (isEssay ? "اكتب ٢٠٠–٣٠٠ كلمة." : "لخّص في جملة واحدة (١٠–٢٠ كلمة).") + "</p><p class='muted ltr'>" + (isEssay ? "Write 200–300 words." : "Summarize in one sentence (10–20 words).") + "</p>" +
           '<textarea id="pte-ta" rows="6" dir="ltr" lang="en" style="text-align:left" placeholder="اكتب هنا..."></textarea>' +
           '<p><span id="pte-wc" class="small muted">٠ كلمة</span> ' +
           '<button class="btn btn-teal" id="pte-save">حفظ وتقييم أولي</button></p>' +
@@ -2634,7 +2651,7 @@
         card.querySelector("#pte-save").addEventListener("click", function () {
           var n = wordsOf(ta.value).length;
           var fb = card.querySelector("#pte-fb");
-          if (n < 3) { fb.textContent = "اكتب أكتر من كده الأول"; fb.className = "quiz-feedback no"; return; }
+          if (n < 3) { fb.textContent = "اكتب أكثر من ذلك أولًا"; fb.className = "quiz-feedback no"; return; }
           // Round 3.10 (fix 3): the same 5-criterion rubric as the
           // placement writing — no keywords exist for PTE items, so
           // content falls back to length vs [min, max]; a summary is one
@@ -2664,7 +2681,7 @@
               if (xj === correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
-            fb2.textContent = ok ? "✓ صح!" : "✗ الإجابة الصح مظللة بالأخضر";
+            fb2.textContent = ok ? "✓ صحيح!" : "✗ الإجابة الصحيحة مظللة بالأخضر";
             fb2.className = "quiz-feedback " + (ok ? "ok" : "no");
             save(ok ? 100 : 0);
           });
@@ -2689,7 +2706,7 @@
         if (correctOrder.length < 2) correctOrder = (item.options || []).slice();
         var shuffled3 = shuffle(item.options || []);
         var chosen3 = [];
-        card.innerHTML = "<p class='muted'>دوس على الأسطر بالترتيب الصح.</p>";
+        card.innerHTML = "<p class='muted'>اضغط على الأسطر بالترتيب الصحيح.</p><p class='muted ltr'>Click the lines in the correct order.</p>";
         var seq = mkEl("div");
         card.appendChild(seq);
         var fb3 = mkEl("div", "quiz-feedback");
@@ -2704,8 +2721,8 @@
               var okN = 0;
               chosen3.forEach(function (l, i) { if (l === correctOrder[i]) okN++; });
               var pct = Math.round((okN / shuffled3.length) * 100);
-              fb3.innerHTML = (okN === shuffled3.length ? "🎉 الترتيب كله صح!" : "جبت " + okN + " من " + shuffled3.length + " في مكانها الصح.") +
-                "<br>الترتيب الصح:<br>" + correctOrder.map(function (l, i) { return (i + 1) + ". " + esc(l); }).join("<br>");
+              fb3.innerHTML = (okN === shuffled3.length ? "🎉 الترتيب كله صحيح!" : "وضعتَ " + okN + " من " + shuffled3.length + " في مكانها الصحيح.") +
+                "<br>الترتيب الصحيح:<br>" + correctOrder.map(function (l, i) { return (i + 1) + ". " + esc(l); }).join("<br>");
               fb3.className = "quiz-feedback " + (okN === shuffled3.length ? "ok" : "no");
               save(pct);
             }
@@ -2716,7 +2733,7 @@
         break;
       }
       default: {
-        card.innerHTML = "<p class='ltr' dir='ltr'>" + esc(item.promptEn) + "</p><p class='muted'>نوع السؤال ده لسه بيتطوّر — جرّب سؤال تاني.</p>";
+        card.innerHTML = "<p class='ltr' dir='ltr'>" + esc(item.promptEn) + "</p><p class='muted'>هذا النوع من الأسئلة ما زال قيد التطوير — جرّب سؤالًا آخر.</p>";
         break;
       }
     }
@@ -2727,9 +2744,9 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبار التحدي 🏆", "Challenge Test")));
-    el.appendChild(mkEl("p", "muted", "١٤ سؤال مختلط من كل الكتب: ٦ أسئلة فهم، ٤ املأ الفراغ (أفعال مركبة)، ٢ رتّب الحوار بعد ما تسمعه، ٢ سجّل وقارن. النتيجة بتتحفظ في تقدّمك."));
+    el.appendChild(mkEl("p", "muted", "١٤ سؤالًا مختلطًا من كل الكتب: ٦ أسئلة فهم، ٤ «املأ الفراغ» (أفعال مركبة)، ٢ «رتّب الحوار» بعد الاستماع إليه، ٢ «سجّل وقارن». تُحفَظ النتيجة في تقدّمك."));
     var start = mkEl("div", "card center");
-    start.innerHTML = "<p>جاهز؟ خد نفس عميق وابدأ 😄</p><button class='btn btn-gold' id='ch-start'>ابدأ التحدي</button>";
+    start.innerHTML = "<p>جاهز؟ خذ نفسًا عميقًا وابدأ 😄</p><button class='btn btn-gold' id='ch-start'>ابدأ التحدي</button>";
     el.appendChild(start);
 
     function build() {
@@ -2767,7 +2784,7 @@
 
     start.querySelector("#ch-start").addEventListener("click", function () {
       var qs = build();
-      if (qs.length < 6) { el.appendChild(mkEl("p", "card center", "مفيش أسئلة كفاية متاحة — جرّب بعد الاشتراك.")); return; }
+      if (qs.length < 6) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
       var idx = 0, results = []; // {skill, score(0-100) | null if skipped}
       var stage = mkEl("div");
       el.innerHTML = "";
@@ -2793,7 +2810,7 @@
           qb.insertBefore(hint, qb.firstChild);
           stage.appendChild(qb);
         } else if (q.kind === "fib") {
-          box.innerHTML = "<p><b>كمّل الجملة بالفعل المركب الصح:</b></p><p class='ltr' style='font-size:1.15rem'>" + esc(q.shown) + "</p>";
+          box.innerHTML = "<p><b>أكمل الجملة بالفعل المركب الصحيح:</b></p><p class='ltr' style='font-size:1.15rem'>" + esc(q.shown) + "</p>";
           var fb = mkEl("div", "quiz-feedback");
           q.opts.forEach(function (opt, oi) {
             var b = mkEl("button", "quiz-opt ltr", esc(opt));
@@ -2804,7 +2821,7 @@
                 if (xj === q.correct) x.classList.add("opt-correct");
                 else if (x === b) x.classList.add("opt-wrong");
               });
-              fb.textContent = ok ? "✓ صح!" : "✗ الفعل الصح مظلل بالأخضر";
+              fb.textContent = ok ? "✓ صحيح!" : "✗ الفعل الصحيح مظلل بالأخضر";
               fb.className = "quiz-feedback " + (ok ? "ok" : "no");
               setTimeout(function () { next(ok ? 100 : 0); }, 900);
             });
@@ -2816,8 +2833,8 @@
           var correct = q.d.lines.slice(0, n);
           var shuffled = shuffle(correct);
           var chosen = [];
-          box.innerHTML = "<p><b>اسمع الحوار الأول، وبعدين رتّب الأسطر:</b> «" + esc(q.d.titleAr) + "»</p>" +
-            '<p><button class="btn btn-teal" id="ch-play">▶ اسمع أول ' + n + " أسطر</button></p>";
+          box.innerHTML = "<p><b>استمع إلى الحوار أولًا، ثم رتّب الأسطر:</b> «" + esc(q.d.titleAr) + "»</p>" +
+            '<p><button class="btn btn-teal" id="ch-play">▶ استمع إلى أول ' + n + " أسطر</button></p>";
           box.querySelector("#ch-play").addEventListener("click", function () {
             var chain = Promise.resolve();
             correct.forEach(function (l, i) { chain = chain.then(function () { return App.playLine(q.d, i); }); });
@@ -2841,12 +2858,12 @@
           });
         } else if (q.kind === "record") {
           var line = q.d.lines[q.li];
-          box.innerHTML = "<p><b>اسمع الجملة وسجّلها بصوتك:</b></p>" +
+          box.innerHTML = "<p><b>استمع إلى الجملة وسجّلها بصوتك:</b></p>" +
             '<p class="ltr" style="font-size:1.2rem;font-weight:700">' + esc(line.en) + "</p>" +
-            '<p><button class="btn btn-teal" id="ch-listen">🔊 اسمع</button> ' +
+            '<p><button class="btn btn-teal" id="ch-listen">🔊 استمع</button> ' +
             '<button class="btn btn-gold" id="ch-rec">🎙️ سجّل</button></p>' +
             '<div class="rec-result" id="ch-out"></div>' +
-            '<p><button class="btn btn-ghost" id="ch-skip">تخطَّ السؤال ده</button></p>';
+            '<p><button class="btn btn-ghost" id="ch-skip">تخطَّ هذا السؤال</button></p>';
           if (!srSupported()) box.appendChild(mkEl("div", "", srNote()));
           box.querySelector("#ch-listen").addEventListener("click", function (ev) { App.playLine(q.d, q.li, ev.currentTarget); });
           box.querySelector("#ch-rec").addEventListener("click", function () {
@@ -2866,15 +2883,15 @@
           "<p class='muted'>(" + scored.length + " سؤال محسوب" + (results.length - scored.length ? " · " + (results.length - scored.length) + " متخطَّى" : "") + ")</p>" +
           skills.map(function (s) {
             var rs = scored.filter(function (r) { return r.skill === s; });
-            if (!rs.length) return "<p>" + skillNames[s] + ": — (مفيش أسئلة)</p>";
+            if (!rs.length) return "<p>" + skillNames[s] + ": — (لا توجد أسئلة)</p>";
             var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
             return "<p>" + skillNames[s] + " — " + a + "%</p><div class='progress-bar'><div style='width:" + a + "%'></div></div>";
           }).join("");
         Store.set("challenge", { score: avg, at: Date.now() });
         var c = finishCard(stage, "نتيجة التحدي 🏆", html);
-        var again = mkEl("button", "btn btn-gold", "عيد التحدي ↺");
+        var again = mkEl("button", "btn btn-gold", "أعد التحدي ↺");
         again.addEventListener("click", function () { renderChallenge(el); });
-        var home = mkEl("a", "btn btn-ghost", "ارجع للتدريبات");
+        var home = mkEl("a", "btn btn-ghost", "عُد إلى التدريبات");
         home.href = "#/practice";
         c.appendChild(again); c.appendChild(home);
         try { Store.recordActivity(); } catch (e) {}

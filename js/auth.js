@@ -87,8 +87,8 @@
     signUp: function (email, pass, name) {
       email = (email || "").trim().toLowerCase();
       name = (name || "").trim() || email.split("@")[0];
-      if (!/.+@.+\..+/.test(email)) return Promise.reject(new Error("اكتب إيميل صحيح"));
-      if ((pass || "").length < 6) return Promise.reject(new Error("كلمة السر ٦ حروف على الأقل"));
+      if (!/.+@.+\..+/.test(email)) return Promise.reject(new Error("اكتب بريدًا إلكترونيًا صحيحًا"));
+      if ((pass || "").length < 6) return Promise.reject(new Error("كلمة المرور ٦ أحرف على الأقل"));
       if (window.FIREBASE_CONFIGURED && fb.auth) {
         return fb.auth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
           return fb.db.collection("users").doc(cred.user.uid).set({ name: name, email: email, subscribed: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function () {
@@ -99,7 +99,7 @@
         });
       }
       var users = loadUsers();
-      if (users[email]) return Promise.reject(new Error("الإيميل ده مسجّل قبل كده — سجّل دخول"));
+      if (users[email]) return Promise.reject(new Error("هذا البريد الإلكتروني مسجَّل من قبل — سجّل الدخول"));
       var u = { uid: "demo-" + demoHash(email), email: email, name: name, subscribed: false, provider: "demo" };
       users[email] = { name: name, pass: demoHash(pass + "|" + email) };
       saveUsers(users);
@@ -120,7 +120,7 @@
       }
       var users = loadUsers();
       var rec = users[email];
-      if (!rec || rec.pass !== demoHash(pass + "|" + email)) return Promise.reject(new Error("الإيميل أو كلمة السر غلط"));
+      if (!rec || rec.pass !== demoHash(pass + "|" + email)) return Promise.reject(new Error("البريد الإلكتروني أو كلمة المرور غير صحيحة"));
       var u = { uid: "demo-" + demoHash(email), email: email, name: rec.name, subscribed: false, provider: "demo" };
       setDemoUser(u);
       return Promise.resolve(u);
