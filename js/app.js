@@ -127,6 +127,44 @@
     return false;
   }
   function freeBankCount() { return (KALIMA.pte || []).filter(isBankItemFree).length; }
+  // Phrases free tier (round 3.8): same Task P rule as the bank — every
+  // 4th phrase by ID order within EACH category (deterministic mixed
+  // spread, never random). 2,530 free of 10,100: every category is
+  // 25–28% free. Counts are always computed live, never hardcoded.
+  function phraseById(id) {
+    if (!id || !KALIMA.phraseById) return undefined;
+    var p = KALIMA.phraseById[id];
+    if (p) return p;
+    // Accept zero-padded variants (DP-0001 == DP-001): the canonical IDs
+    // in phrases.json / Volume 4 are "DP-" + number padded to at least
+    // 3 digits, but PDF links may carry extra leading zeros.
+    var m = String(id).match(/^DP-0*(\d+)$/);
+    if (m) return KALIMA.phraseById["DP-" + m[1].padStart(3, "0")];
+    return undefined;
+  }
+  function phrasesOfCat(cat) { return (KALIMA.phraseCats && KALIMA.phraseCats[cat]) || []; }
+  function isPhraseFree(p) {
+    var same = phrasesOfCat(p.category);
+    for (var i = 0; i < same.length; i++) if (same[i].id === p.id) return i % 4 === 0;
+    return false;
+  }
+  function freePhraseCount() { return (KALIMA.phrases || []).filter(isPhraseFree).length; }
+  // Phrases bank themes (Volume 4 parts): every one of the 100 categories
+  // belongs to exactly one theme. Slugs verified against PARTS.md.
+  var PHRASE_THEMES = [
+    { en: "Everyday Talk & People", ar: "الحياة اليومية والناس", cats: ["greetings", "small talk", "social", "apologies", "requests", "daily routines", "emotions & feelings", "opinions & discussion", "dating & friendship", "family & relationships", "parenting-children", "celebrations & events", "gifts & birthdays", "festivals & holidays", "religious occasions", "weddings & family events", "wedding planning", "funerals & condolences"] },
+    { en: "Work & Money", ar: "العمل والمال", cats: ["work", "workplace-problems", "job-interviews", "jobs-interviews", "meetings-presentations", "networking", "business & startups", "leaving-job", "graduation-first-job", "appointments & bookings", "banking & money", "loans-credit", "insurance-claims", "retirement-planning", "tax-super", "money & economy"] },
+    { en: "Study, Health & Sport", ar: "الدراسة والصحة والرياضة", cats: ["education", "school-study", "university-life", "exams-revision", "library-research", "online-courses", "health", "doctors & dentist", "gym & training", "yoga & wellbeing", "running & cycling", "sport & fitness", "team sports", "sports talk", "sports watching & fans", "music & movies", "hobbies"] },
+    { en: "Home, Food & Shopping", ar: "البيت والطعام والتسوق", cats: ["food & cooking", "cooking-methods", "baking-desserts", "diets-allergies", "restaurants & cafes", "eating-out-complaints", "markets-groceries", "shopping", "shopping online", "customer-service", "housing & home", "home-repairs", "cleaning-housekeeping", "gardening-outdoors", "moving house", "buying-home", "renting-problems"] },
+    { en: "Travel & the Outdoors", ar: "السفر والطبيعة", cats: ["travel", "planning-trip", "at-airport", "hotels & travel", "hotel-problems", "tours-sightseeing", "beach-nature", "transport & cities", "cars & driving", "directions & places", "weather & seasons", "environment", "environment action", "animals-nature", "pets-animals"] },
+    { en: "Communication, Media & Civic Life", ar: "التواصل والإعلام والحياة المدنية", cats: ["phone", "phones & apps", "email & messaging", "social media", "tech support", "technology & internet", "video calls", "news & media", "news discussion", "politics & civic life", "politics debate", "community & volunteering", "government-services", "visas-immigration", "legal-courts", "voting-citizenship", "emergencies & safety"] },
+  ];
+  // "food & cooking" -> "Food & Cooking", "at-airport" -> "At Airport".
+  function catName(slug) {
+    return String(slug || "").replace(/-/g, " ").split(" ").map(function (w) {
+      return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    }).join(" ");
+  }
   function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("ar-EG"); } catch (e) { return ""; } }
 
   /* ---------- speech (device TTS fallback — only for lines with no MP3) ---------- */
@@ -604,6 +642,7 @@
     view.appendChild(el("p", "en-sub", "Start here"));
     var grid = el("div", "grid grid-2");
     [["#/books", "📚", "كتبي", "My Books", "تصفّح الـ ٨ كتب وافتح الحوارات"],
+     ["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — اسمع وانطق وتعلّم"],
      ["#/practice", "🏋️", "تدرّب", "Practice", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
      ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 لـ C1"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية توصّلك للطلاقة خطوة خطوة"],
@@ -1115,10 +1154,10 @@
     wrap.innerHTML =
       "<h2 class='section-title'>اشتراكي</h2>" +
       '<div class="grid grid-2">' +
-      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٢٥٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
+      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٢٥٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freePhraseCount()) + ' جملة يومية مجانية (من أصل ' + arDigits((KALIMA.phrases || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجاناً</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
-      "<ul><li>كل الـ " + arDigits((KALIMA.content || []).length) + " حوار</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
+      "<ul><li>كل الـ " + arDigits((KALIMA.content || []).length) + " حوار</li><li>كل الـ " + arDigits((KALIMA.phrases || []).length) + " جملة يومية مع النطق والترجمة</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
       '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p class="small muted">الدفع لسه متوصلش — مزوّد الدفع (مثل Stripe) لسه متحددش. دوس اشترك وهنسجّل اهتمامك ونبلّغك أول ما الدفع يتفعّل. مفيش أي خصم هيتم دلوقتي.</p></div>' +
       "</div>" +
@@ -1208,6 +1247,374 @@
     });
   }
 
+  /* ---------- daily phrases bank (round 3.8) ---------- */
+  // Phrase card: free phrases show everything (play + transliteration +
+  // translation + note); locked phrases show only the English line with
+  // the lock treatment, mirroring the exam-bank list (practice.js).
+  function phraseCard(p) {
+    var locked = !isSubscribed() && !isPhraseFree(p);
+    var card = el("div", "line-row phrase-card" + (locked ? " locked" : ""));
+    if (locked) {
+      card.innerHTML =
+        '<div class="line-en">' + esc(p.en) + "</div>" +
+        "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" +
+        '<p><a class="btn btn-gold" href="#/membership">اشترك عشان تسمع الجملة دي — $٤٫٩٩/شهر</a></p>';
+      return card;
+    }
+    card.innerHTML =
+      '<div class="line-en">' + esc(p.en) + "</div>" +
+      (p.tr ? '<div class="line-tr">' + esc(p.tr) + "</div>" : "") +
+      '<div class="line-ar">' + esc(p.ar) + "</div>" +
+      (p.note ? "<p class='small muted'>" + esc(p.note) + "</p>" : "") +
+      '<div class="line-actions">' +
+      '<button class="audio-btn phrase-play">▶ اسمع</button>' +
+      '<a class="audio-btn" href="#/phrase/' + esc(p.id) + '">🔗 صفحة الجملة</a>' +
+      "</div>";
+    var btn = card.querySelector(".phrase-play");
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("playing")) { stopAudio(); btn.classList.remove("playing"); return; }
+      btn.classList.add("playing");
+      // App.speak waits for voices (voiceschanged) and picks the
+      // gender-matched en-GB voice — the Volume 4 v4.js bug (no wait)
+      // does not exist here.
+      speak(p.en, { lang: "en-GB", gender: p.voice || "female" }).then(function (ok) {
+        btn.classList.remove("playing");
+        if (!ok) toast("التشغيل غير متاح — أعد فتح الصفحة وحاول مرة أخرى");
+      });
+    });
+    return card;
+  }
+
+  // Bank home: search + 6 theme sections with their categories.
+  function vPhrases(arg) {
+    if (arg) { vPhraseCategory(arg); return; }
+    var phrases = KALIMA.phrases || [];
+    view.appendChild(el("h2", "section-title", "جمل يومية 💬"));
+    view.appendChild(el("p", "en-sub", "Daily Phrases — real everyday English"));
+    view.appendChild(el("p", "muted", arDigits(phrases.length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — اسمع كل جملة بصوت إنجليزي بريطاني، مع النطق بالعربي والترجمة. ٢٥٪ من الجمل في كل قسم مجاناً (كل جملة رابعة)."));
+    var searchWrap = el("div", "card");
+    searchWrap.innerHTML = "<label><b>🔍 ابحث في الجمل</b></label>" +
+      '<input id="phrase-search" placeholder="اكتب كلمة إنجليزية أو عربية...">';
+    view.appendChild(searchWrap);
+    var results = el("div");
+    view.appendChild(results);
+    var input = searchWrap.querySelector("#phrase-search");
+    var shown = 0, lastHits = [];
+    function renderHits() {
+      results.innerHTML = "";
+      if (!lastHits.length) return;
+      results.appendChild(el("p", "muted", "لقيت " + arDigits(lastHits.length) + " جملة — باين أول " + arDigits(Math.min(shown, lastHits.length)) + "."));
+      lastHits.slice(0, shown).forEach(function (p) { results.appendChild(phraseCard(p)); });
+      if (shown < lastHits.length) {
+        var more = el("button", "btn btn-teal btn-block", "اعرض المزيد");
+        more.addEventListener("click", function () { shown += 50; renderHits(); });
+        results.appendChild(more);
+      }
+    }
+    input.addEventListener("input", function () {
+      var raw = input.value.trim();
+      var q = raw.toLowerCase();
+      lastHits = [];
+      shown = 50;
+      if (raw.length < 2) { renderHits(); return; }
+      lastHits = phrases.filter(function (p) {
+        return (p.en || "").toLowerCase().indexOf(q) !== -1 ||
+          (p.ar || "").indexOf(raw) !== -1 ||
+          (p.tr || "").indexOf(raw) !== -1;
+      });
+      renderHits();
+    });
+    PHRASE_THEMES.forEach(function (t) {
+      var total = 0, free = 0;
+      t.cats.forEach(function (c) {
+        total += phrasesOfCat(c).length;
+        free += phrasesOfCat(c).filter(isPhraseFree).length;
+      });
+      var sec = el("div", "card");
+      var h = "<h3>" + esc(t.ar) + "</h3><p class='en-sub'>" + esc(t.en) + "</p>" +
+        "<p class='muted'>" + arDigits(total) + " جملة · " + arDigits(free) + " مجاناً</p><p>";
+      t.cats.forEach(function (c) {
+        h += "<a class='chip' href='#/phrases/" + encodeURIComponent(c) + "'>" + esc(catName(c)) + " — " + arDigits(phrasesOfCat(c).length) + "</a>";
+      });
+      h += "</p>";
+      sec.innerHTML = h;
+      view.appendChild(sec);
+    });
+    if (!isSubscribed()) {
+      view.appendChild(el("p", "small muted center", arDigits(freePhraseCount()) + " جملة مجانية من أصل " + arDigits(phrases.length) + " — <a href='#/membership'>اشترك عشان تفتح كل الجمل اليومية ($٤٫٩٩/شهر)</a>."));
+    }
+  }
+
+  // One category: its phrases, 50 per page.
+  function vPhraseCategory(cat) {
+    var list = phrasesOfCat(cat);
+    if (!list.length) { vPhrases(); return; }
+    view.appendChild(el("p", "", '<a href="#/phrases">← كل الجمل اليومية</a>'));
+    view.appendChild(el("h2", "section-title", catName(cat)));
+    view.appendChild(el("p", "muted", arDigits(list.length) + " جملة · " + arDigits(list.filter(isPhraseFree).length) + " مجاناً (كل جملة رابعة)"));
+    var ctl = el("div", "card");
+    ctl.innerHTML = speedSelectorHtml();
+    view.appendChild(ctl);
+    var page = 0, PER = 50;
+    var holder = el("div");
+    view.appendChild(holder);
+    var pager = el("div");
+    view.appendChild(pager);
+    function renderPage() {
+      holder.innerHTML = "";
+      list.slice(page * PER, (page + 1) * PER).forEach(function (p) { holder.appendChild(phraseCard(p)); });
+      pager.innerHTML = "";
+      var pages = Math.ceil(list.length / PER);
+      if (pages > 1) {
+        pager.appendChild(el("span", "muted", "صفحة " + arDigits(page + 1) + " من " + arDigits(pages) + " "));
+        if (page > 0) {
+          var prev = el("button", "btn btn-ghost", "← السابق");
+          prev.addEventListener("click", function () { page--; renderPage(); window.scrollTo(0, 0); });
+          pager.appendChild(prev);
+        }
+        if (page < pages - 1) {
+          var next = el("button", "btn btn-teal", "التالي →");
+          next.addEventListener("click", function () { page++; renderPage(); window.scrollTo(0, 0); });
+          pager.appendChild(next);
+        }
+      }
+    }
+    renderPage();
+  }
+
+  // Phrase paywall (mirrors showUpgrade, phrase-worded).
+  function showPhraseUpgrade(p) {
+    var sub = CFG.SUBSCRIPTION;
+    var html = '<div class="lock-card">' +
+      '<div style="font-size:2.4rem">🔒</div>' +
+      "<h2>الجملة دي للمشتركين</h2>" +
+      "<p>«" + esc(p.en) + "»</p>" +
+      "<p>٢٥٪ من الجمل في كل قسم مجاناً — كل جملة رابعة (" + arDigits(freePhraseCount()) + " جملة مجانية من أصل " + arDigits((KALIMA.phrases || []).length) + "). باقي الجمل مع النطق والترجمة بالاشتراك الشهري.</p>" +
+      '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
+      '<p class="muted">اشتراك شهري — إلغاء في أي وقت. الدفع لسه متوصلش: مزوّد الدفع (مثل Stripe) لسه متحددش، فالاشتراك هيتفعّل أول ما نوصّل الدفع.</p>' +
+      '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
+      '<p><a href="#/phrases">← رجوع لبنك الجمل اليومية</a></p>' +
+      "</div>";
+    view.innerHTML = html;
+    document.getElementById("btn-subscribe").addEventListener("click", function () {
+      Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
+        toast("تمام! سجّلنا اهتمامك — هنبلّغك أول ما الدفع يتوصّل");
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // Single phrase page — the route the Volume 4 PDFs link to
+  // (#/phrase/DP-XXXX). Attempts auto-play on load (opened from a PDF
+  // link tap); if the browser blocks autoplay, the big ▶ stays visible
+  // and one tap plays it — the hint line is always shown, so a silent
+  // blocked attempt never looks like a broken button.
+  function vPhrase(id) {
+    var p = phraseById(id);
+    if (!p) { vHome(); return; }
+    if (!isSubscribed() && !isPhraseFree(p)) { showPhraseUpgrade(p); return; }
+    var cat = phrasesOfCat(p.category);
+    var idx = -1;
+    for (var i = 0; i < cat.length; i++) if (cat[i].id === p.id) idx = i;
+    var prev = idx > 0 ? cat[idx - 1] : null;
+    var next = idx >= 0 && idx < cat.length - 1 ? cat[idx + 1] : null;
+    var head = el("div", "card center phrase-page");
+    head.innerHTML =
+      "<p class='muted'><a href='#/phrases/" + encodeURIComponent(p.category) + "'>" + esc(catName(p.category)) + "</a> · جملة " + esc(p.id) + "</p>" +
+      '<button class="phrase-big-play" id="ph-big-play" aria-label="اسمع الجملة">▶</button>' +
+      '<div class="phrase-en-big ltr">' + esc(p.en) + "</div>" +
+      (p.tr ? '<div class="line-tr phrase-tr-big">' + esc(p.tr) + "</div>" : "") +
+      '<div class="phrase-ar-big">' + esc(p.ar) + "</div>" +
+      (p.note ? "<p class='small muted'>" + esc(p.note) + "</p>" : "") +
+      '<p><span class="small muted" id="ph-status"></span></p>' +
+      "<p class='small muted'>لو الصوت مشتغلش لوحده، دوس زر التشغيل ▶ — الصوت بصوت إنجليزي بريطاني من جهازك.</p>" +
+      speedSelectorHtml();
+    view.appendChild(head);
+    var bigBtn = head.querySelector("#ph-big-play");
+    var status = head.querySelector("#ph-status");
+    var playing = false;
+    function play() {
+      if (playing) { stopAudio(); return; }
+      playing = true;
+      bigBtn.classList.add("playing");
+      status.textContent = "جارٍ التشغيل…";
+      speak(p.en, { lang: "en-GB", gender: p.voice || "female" }).then(function (ok) {
+        playing = false;
+        bigBtn.classList.remove("playing");
+        status.textContent = ok ? "" : "المتصفح منع التشغيل التلقائي — دوس ▶ عشان تسمع الجملة.";
+      });
+    }
+    bigBtn.addEventListener("click", play);
+    play(); // auto-play attempt on load (PDF link tap)
+    var nav2 = el("div", "card center");
+    nav2.innerHTML =
+      (prev ? '<a class="btn btn-ghost" href="#/phrase/' + prev.id + '">← الجملة اللي قبلها</a> ' : "") +
+      '<a class="btn btn-teal" href="#/phrases/' + encodeURIComponent(p.category) + '">كل جمل ' + esc(catName(p.category)) + "</a> " +
+      (next ? '<a class="btn btn-ghost" href="#/phrase/' + next.id + '">الجملة اللي بعدها →</a>' : "");
+    view.appendChild(nav2);
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- listen to a whole PDF page ----------
+     Two forms (both open from a PDF link tap):
+     - range: #/listen/DP-001-DP-012 (contiguous IDs, in numeric order)
+     - list:  #/listen/DP-001,DP-002,DP-005 (explicit IDs, exactly those,
+              in the order listed — this is what the PDF page bands use,
+              because phrase IDs interleave across categories: a numeric
+              range like DP-001–DP-102 would also cover other categories'
+              phrases. A single ID is a one-item list.) */
+  function vListen(arg) {
+    var items = [];
+    var mode = "range";
+    if (arg && arg.indexOf(",") !== -1) {
+      mode = "list";
+      var seen = {};
+      arg.split(",").forEach(function (raw) {
+        var id = raw.trim();
+        if (!id || items.length >= 200) return;
+        var p = phraseById(id);
+        if (p && !seen[p.id]) { seen[p.id] = true; items.push(p); }
+      });
+      if (!items.length) { vPhrases(); return; }
+    } else if (arg && phraseById(arg)) {
+      mode = "list";
+      items.push(phraseById(arg));
+    } else {
+      var m = arg && arg.match(/^(DP-\d+)-(DP-\d+)$/);
+      if (!m) { vPhrases(); return; }
+      var sNum = parseInt(m[1].slice(3), 10), eNum = parseInt(m[2].slice(3), 10);
+      if (isNaN(sNum) || isNaN(eNum) || eNum < sNum || eNum - sNum > 200) { vPhrases(); return; }
+      for (var n = sNum; n <= eNum; n++) {
+        var pp = phraseById("DP-" + String(n).padStart(3, "0"));
+        if (pp) items.push(pp);
+      }
+      if (!items.length) { vPhrases(); return; }
+    }
+    var freeIdx = [];
+    for (var i = 0; i < items.length; i++) if (isSubscribed() || isPhraseFree(items[i])) freeIdx.push(i);
+    if (!freeIdx.length) { showPhraseUpgrade(items[0]); return; }
+    var lockedCount = items.length - freeIdx.length;
+
+    var head = el("div", "card center");
+    head.innerHTML =
+      "<p class='muted'>اسمع الصفحة · " + (mode === "list"
+        ? "قائمة جمل محددة"
+        : "من " + esc(items[0].id) + " إلى " + esc(items[items.length - 1].id)) + "</p>" +
+      "<h2>🎧 اسمع جمل الصفحة دي</h2>" +
+      "<p class='muted'>" + arDigits(items.length) + " جملة · " + arDigits(freeIdx.length) + " مجانية تُسمع هنا" +
+      (lockedCount ? " · " + arDigits(lockedCount) + " جملة للمشتركين مش هتتقال في التشغيل" : "") + "</p>" +
+      "<p class='small muted'>لو الصوت مشتغلش لوحده، دوس زر التشغيل ▶ — الصوت بصوت إنجليزي بريطاني من جهازك.</p>";
+    view.appendChild(head);
+
+    var player = el("div", "card center");
+    player.innerHTML =
+      '<button class="phrase-big-play" id="listen-play" aria-label="تشغيل الصفحة">▶</button>' +
+      '<div id="listen-now"></div>' +
+      '<p><span class="small muted" id="listen-progress"></span></p>' +
+      '<div class="progress-bar" style="max-width:320px;margin:.4rem auto"><div id="listen-bar" style="width:0%"></div></div>' +
+      '<p><span class="small muted" id="listen-status"></span></p>' +
+      '<div class="listen-controls">' +
+      '<button class="btn btn-ghost" id="listen-prev">⏮ اللي قبلها</button>' +
+      '<button class="btn btn-ghost" id="listen-stop">⏹ إيقاف</button>' +
+      '<button class="btn btn-ghost" id="listen-next">اللي بعدها ⏭</button>' +
+      "</div>" +
+      speedSelectorHtml();
+    view.appendChild(player);
+
+    var listCard = el("div", "card");
+    var listHtml = "<h3>جمل الصفحة</h3>";
+    items.forEach(function (p, i) {
+      var locked = freeIdx.indexOf(i) === -1;
+      listHtml += '<div class="listen-row" data-idx="' + i + '">' +
+        '<div class="ltr">' + esc(p.en) + "</div>" +
+        (p.tr ? '<div class="line-tr">' + esc(p.tr) + "</div>" : "") +
+        (locked ? ' <span class="lock-badge">🔒 للمشتركين</span>' : "") +
+        "</div>";
+    });
+    listCard.innerHTML = listHtml;
+    view.appendChild(listCard);
+    var foot = el("div", "card center");
+    foot.innerHTML = '<a class="btn btn-teal" href="#/phrases">كل الجمل اليومية</a> ' +
+      (lockedCount ? '<a class="btn btn-gold" href="#/membership">اشترك — $4.99/شهر</a>' : "");
+    view.appendChild(foot);
+
+    var playBtn = player.querySelector("#listen-play");
+    var nowEl = player.querySelector("#listen-now");
+    var progEl = player.querySelector("#listen-progress");
+    var barEl = player.querySelector("#listen-bar");
+    var statusEl = player.querySelector("#listen-status");
+    var pos = 0;            // position inside freeIdx
+    var state = "idle";     // idle | playing | paused | done
+    var gen = 0;            // generation guard: stale speak resolutions do nothing
+
+    function curItem() { return items[freeIdx[pos]]; }
+    function renderNow() {
+      var p = curItem();
+      nowEl.innerHTML =
+        '<div class="phrase-en-big ltr">' + esc(p.en) + "</div>" +
+        (p.tr ? '<div class="line-tr phrase-tr-big">' + esc(p.tr) + "</div>" : "") +
+        '<div class="phrase-ar-big">' + esc(p.ar) + "</div>" +
+        (p.note ? "<p class='small muted'>" + esc(p.note) + "</p>" : "");
+      progEl.textContent = "الجملة " + arDigits(freeIdx[pos] + 1) + " من " + arDigits(items.length) +
+        " · بتسمع " + arDigits(pos + 1) + " من " + arDigits(freeIdx.length) + " مجانية";
+      barEl.style.width = Math.round(((freeIdx[pos] + 1) / items.length) * 100) + "%";
+      var rows = listCard.querySelectorAll(".listen-row");
+      for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("active", i === freeIdx[pos]);
+      var active = listCard.querySelector(".listen-row.active");
+      if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+    }
+    function updateButtons() {
+      playBtn.textContent = state === "playing" ? "⏸" : "▶";
+      playBtn.classList.toggle("playing", state === "playing");
+      playBtn.setAttribute("aria-label", state === "playing" ? "إيقاف مؤقت" : "تشغيل الصفحة");
+    }
+    function playCurrent() {
+      var myGen = ++gen;
+      state = "playing";
+      updateButtons();
+      statusEl.textContent = "جارٍ التشغيل…";
+      var p = curItem();
+      speak(p.en, { lang: "en-GB", gender: p.voice || "female" }).then(function (ok) {
+        if (myGen !== gen || state !== "playing") return;
+        if (!ok) {
+          state = "paused";
+          updateButtons();
+          statusEl.textContent = "المتصفح منع التشغيل التلقائي — دوس ▶ عشان تكمل الصفحة.";
+          return;
+        }
+        if (pos + 1 < freeIdx.length) { pos++; renderNow(); playCurrent(); }
+        else {
+          state = "done";
+          barEl.style.width = "100%";
+          updateButtons();
+          statusEl.textContent = "خلّصت الصفحة 🎉 — دوس ▶ عشان تسمعها من الأول.";
+        }
+      });
+    }
+    function pause() { if (state !== "playing") return; state = "paused"; gen++; stopAudio(); updateButtons(); statusEl.textContent = ""; }
+    function stopAll() { state = "idle"; gen++; stopAudio(); pos = 0; renderNow(); updateButtons(); statusEl.textContent = ""; }
+    playBtn.addEventListener("click", function () {
+      if (state === "playing") { pause(); return; }
+      if (state === "done") { pos = 0; renderNow(); }
+      playCurrent();
+    });
+    player.querySelector("#listen-prev").addEventListener("click", function () {
+      if (pos <= 0) return;
+      gen++; stopAudio(); pos--; renderNow();
+      if (state === "playing") playCurrent(); else { state = "paused"; updateButtons(); }
+    });
+    player.querySelector("#listen-next").addEventListener("click", function () {
+      if (pos + 1 >= freeIdx.length) return;
+      gen++; stopAudio(); pos++; renderNow();
+      if (state === "playing") playCurrent(); else { state = "paused"; updateButtons(); }
+    });
+    player.querySelector("#listen-stop").addEventListener("click", stopAll);
+    renderNow();
+    updateButtons();
+    playCurrent(); // auto-play attempt on load (PDF link tap)
+    window.scrollTo(0, 0);
+  }
+
   /* ---------- router ---------- */
   function render() {
     stopAudio();
@@ -1223,6 +1630,9 @@
       case "books": vBooks(); break;
       case "book": vBook(arg); break;
       case "dialogue": vDialogue(arg); break;
+      case "phrases": vPhrases(arg); break;
+      case "phrase": vPhrase(arg); break;
+      case "listen": vListen(arg); break;
       case "progress": vProgress(); break;
       case "membership": vMembership(); break;
       case "auth": vAuth(); break;
@@ -1270,6 +1680,11 @@
       fetch("data/pte.json").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
+      // carries the Volume 4 transliteration + voice tag per phrase ID;
+      // a missing file degrades to no transliteration / default voice.
+      fetch("data/phrases.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -1289,6 +1704,24 @@
       // Extra original phrasal verbs (round 3.1, Task I): merged into the
       // vocab section only; a missing file degrades to an empty list.
       KALIMA.phrasalsExtra = all[4] || [];
+      // Daily phrases (round 3.8): merge the Volume 4 meta (tr + voice)
+      // onto the phrases by ID, and index by ID and by category (each
+      // category array in ID order, so the free-tier rule is stable).
+      KALIMA.phrases = all[5] || [];
+      var metaById = {};
+      (all[6] || []).forEach(function (m) { if (m && m.id) metaById[m.id] = m; });
+      KALIMA.phraseById = {};
+      KALIMA.phraseCats = {};
+      KALIMA.phrases.forEach(function (p) {
+        var m = metaById[p.id] || {};
+        p.tr = m.tr || "";
+        p.voice = (m.voice === "male" || m.voice === "female") ? m.voice : "female";
+        KALIMA.phraseById[p.id] = p;
+        (KALIMA.phraseCats[p.category] = KALIMA.phraseCats[p.category] || []).push(p);
+      });
+      Object.keys(KALIMA.phraseCats).forEach(function (c) {
+        KALIMA.phraseCats[c].sort(function (a, b) { return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0); });
+      });
       KALIMA.byId = {};
       KALIMA.byBook = {};
       KALIMA.content.forEach(function (d) {
@@ -1303,6 +1736,8 @@
     el: el, esc: esc, toast: toast, navigate: navigate,
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
     isBankItemFree: isBankItemFree, freeBankCount: freeBankCount, freeDialogueCount: freeDialogueCount,
+    isPhraseFree: isPhraseFree, freePhraseCount: freePhraseCount, phraseById: phraseById,
+    phrasesOfCat: phrasesOfCat, PHRASE_THEMES: PHRASE_THEMES, catName: catName,
     get TTS_SAFETY_MS() { return TTS_SAFETY_MS; },
     set TTS_SAFETY_MS(v) { TTS_SAFETY_MS = v; },
     get AUDIO_SAFETY_MS() { return AUDIO_SAFETY_MS; },

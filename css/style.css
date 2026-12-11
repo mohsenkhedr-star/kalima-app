@@ -201,6 +201,22 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
   nav.mainnav { font-size: .92rem; }
 }
 
+/* ---------- phrases bank (round 3.8) ---------- */
+/* Big round play button on the single-phrase page (#/phrase/DP-XXXX) —
+   the route the Volume 4 PDFs link to. Must be unmissable: it is the
+   fallback when the browser blocks autoplay on a PDF link tap. */
+.phrase-big-play { width: 84px; aspect-ratio: 1; border-radius: 50%; border: none; background: var(--gold-2); color: var(--teal); font-size: 2rem; line-height: 1; margin: .6rem auto; display: block; box-shadow: 0 4px 14px rgba(201,162,39,.45); }
+.phrase-big-play.playing { background: var(--gold); }
+.listen-controls { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: .6rem 0; }
+.listen-row { padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+.listen-row:last-child { border-bottom: none; }
+.listen-row.active { background: rgba(201,162,39,.13); border-right: 3px solid var(--gold-2); }
+.listen-row .lock-badge { font-size: .85rem; color: var(--gold); font-weight: 700; }
+.phrase-en-big { font-size: 1.5rem; font-weight: 800; color: var(--teal); margin: .4rem 0; }
+.phrase-ar-big { font-size: 1.25rem; font-weight: 700; }
+.phrase-tr-big { font-size: 1.1rem; }
+.phrase-card.locked { opacity: .85; }
+
 /* ---------- round 3.1 — placement explanations + 3D results pie (Tasks B/C) ---------- */
 /* Bilingual explanation block shown after each placement answer: formal Arabic
    first, English underneath. */
