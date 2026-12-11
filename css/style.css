@@ -459,3 +459,17 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .levels-legend p { margin: 0; }
 .score-ref { max-width: 720px; margin-left: auto; margin-right: auto; text-align: center; }
 .detail-skill-level { font-weight: 400; font-size: .95rem; }
+
+/* Round 3.15: highlighted overall-level badge on the Overall Score
+   line + personalised improvement plan (#/improve). */
+.overall-level-badge { display: inline-block; background: var(--gold); color: var(--teal); font-weight: 800; font-size: 1.05rem; padding: .12rem .7rem; border-radius: 999px; white-space: nowrap; vertical-align: middle; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.improve-week { margin-bottom: 1rem; }
+.improve-week h3 { margin-bottom: .2rem; }
+.improve-week.done { border-color: var(--ok); }
+.improve-reason { font-weight: 700; }
+.improve-done { display: block; margin-top: .6rem; font-weight: 700; cursor: pointer; }
+.improve-done input { width: auto; margin-inline-end: .4rem; }
+.improve-progress-bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; margin: .5rem auto; max-width: 420px; }
+.improve-progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width .3s ease; }
+.improve-start-levels { font-size: 1.02rem; }
+.improve-start-levels .pie-swatch { display: inline-block; vertical-align: -3px; margin-inline-end: .35rem; }

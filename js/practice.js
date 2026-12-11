@@ -854,6 +854,10 @@
   // still 25 questions; only the grouping changed.
   var PLACEMENT_SKILLS = ["Listening", "Reading", "Speaking", "Writing"];
   var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Speaking: "تحدث", Writing: "كتابة" };
+  // PTE-style pie colours — shared by the results pies, the breakdown
+  // bars, the detailed-report accents and the improvement plan.
+  var SKILL_COLORS = { Listening: "#1F3864", Reading: "#C6D92E", Speaking: "#595959", Writing: "#A5007D" };
+  var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Speaking: "Speaking", Writing: "Writing" };
   // Round 3.14: the site's four LEVELS (Mohsen, 2026-12-12) — Basic
   // (A1–A2), Intermediate (B1–B2), Proficient (C1), Superior (C2).
   // Grounded in the official Australian ladder (DHA + Macquarie:
@@ -1464,8 +1468,6 @@
   // Round 3.10 lesson still applies: NO 3D/shadow layer — a shifted
   // darker copy once read as a second pie. The gloss ellipse stays —
   // it is inside the pie.
-  var SKILL_COLORS = { Listening: "#1F3864", Reading: "#C6D92E", Speaking: "#595959", Writing: "#A5007D" };
-  var PIE_NAMES_EN = { Listening: "Listening", Reading: "Reading", Speaking: "Speaking", Writing: "Writing" };
   function polar(cx, cy, r, deg) {
     var a = (deg - 90) * Math.PI / 180;
     return [Math.round((cx + r * Math.cos(a)) * 10) / 10, Math.round((cy + r * Math.sin(a)) * 10) / 10];
@@ -1489,7 +1491,10 @@
     return Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
   }
   function skillPie(s) {
-    var cx = 60, cy = 58, rO = 50, rI = 28;
+    // Round 3.15 §4: slimmer ring — rO 50 / rI 35 (band 15, ~a third
+    // slimmer than the old 22). The centre hole is bigger, so the %
+    // stays clearly readable; colours and PTE-style look unchanged.
+    var cx = 60, cy = 58, rO = 50, rI = 35;
     var av = skillAvg(s);
     var main;
     if (av == null || av <= 0) {
@@ -1507,7 +1512,7 @@
     return "<div class='pie-cell'>" +
       "<div class='pie-wrap pie-wrap-sm'><svg class='results-pie' viewBox='0 0 120 116' data-skill='" + s + "'>" +
       main +
-      "<ellipse cx='60' cy='24' rx='32' ry='9' fill='#fff' opacity='0.18'/>" +
+      "<ellipse cx='60' cy='22' rx='28' ry='7' fill='#fff' opacity='0.18'/>" +
       centre +
       "</svg></div>" +
       "<p class='pie-cell-name'><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</p>" +
@@ -1521,7 +1526,12 @@
   // equivalents live in the CEFR/levels table below. Then a compact
   // levels legend (the 4 site levels with their CEFR ranges) with the
   // test-taker's overall band highlighted.
-  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score: <b>" + pct + "%</b></p>" +
+  // Round 3.15 §1: the overall level rides ON the overall line as a
+  // highlighted bilingual chip (e.g. "متمكن · Proficient"), derived from
+  // the displayed overall % via the existing levelFor mapping. Site
+  // level names only — never Competent / Professional / Fluent.
+  var overallSiteLevel = siteLevelForCeFR(level);
+  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score: <b>" + pct + "%</b> <span class='overall-level-badge'>" + SITE_LEVELS[overallSiteLevel].ar + " · " + SITE_LEVELS[overallSiteLevel].en + "</span></p>" +
     "<p class='score-ref muted'>درجتك نسبة مئوية (من 0 إلى 100%) من اختبار تحديد المستوى الخاص بـ KALIMA، بصيغة أسئلة PTE — والمكافئات التقريبية في IELTS و TOEFL و PTE موضحة في جدول المستويات أدناه. هذه ليست درجة رسمية من PTE أو IELTS أو TOEFL.</p>" +
     "<p class='score-ref muted ltr'>Your score is a percentage (0–100%) from KALIMA's own placement test, in PTE format — approximate IELTS, TOEFL and PTE equivalents are in the levels table below. This is not an official PTE, IELTS or TOEFL score.</p>" +
     "<div class='levels-legend'><p><b>المستويات · Levels:</b> " + ["Basic", "Intermediate", "Proficient", "Superior"].map(function (l) { var s = SITE_LEVELS[l]; var t = s.ar + " · " + s.en + " (" + s.cefr + ")"; return l === siteLevelForCeFR(level) ? "<b class='gold'>" + t + "</b>" : t; }).join(" · ") + "</p></div>";
@@ -1930,7 +1940,12 @@
     "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
     "<p class='muted ltr'>Start your stage</p>" +
     "<p>🗓️ في خطة الثلاثين يومًا، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
-    "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>";
+    "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>" +
+    // Round 3.15 §2: personalised improvement plan — generated from
+    // THIS result (weakest skills first, week by week). Opens inside
+    // the site (#/improve); the plan page handles the no-result case.
+    "<p><a class='btn btn-gold' href='#/improve'>📈 خطة لتحسين مستواك <span class='en-gloss'>· <bdi>Your Improvement Plan</bdi></span> ←</a></p>" +
+    "<p class='muted ltr'>Your Improvement Plan</p>";
   var c = finishCard(container, "نتيجتك 🎉", html);
   wireReportPhoto(c);
   var again = mkEl("button", "btn btn-ghost", "أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺");
@@ -1965,6 +1980,269 @@
       lab.style.right = Math.min(hi, Math.max(lo, cur)) + "%";
     }
   }, 60);
+  }
+
+  /* ================= IMPROVEMENT PLAN (Round 3.15 §2) ================= */
+  // A personalised week-by-week plan generated from the user's LAST
+  // placement result — never generic, never random. Duration adapts to
+  // the overall site level (Basic 12 weeks, Intermediate 8, Proficient
+  // 4, Superior 2-week advanced/maintenance). Each week has ONE focus
+  // skill (weakest first, rotating so all 4 skills are covered), a
+  // reason it comes now, and CONCRETE deep-linked content matched to
+  // the user's level. Progress checkboxes save per-account via Store
+  // (demo localStorage; Firestore rides along via Store.persist).
+  var IMPROVE_WEEKS = { Basic: 12, Intermediate: 8, Proficient: 4, Superior: 2 };
+  var IMPROVE_GOAL = { Basic: "Intermediate", Intermediate: "Proficient", Proficient: "Superior", Superior: "Superior" };
+  // Dialogue pools by level (books): Basic = everyday, Intermediate =
+  // work/study/home, Proficient = travel/business + phrasal verbs,
+  // Superior = phrasal verbs + business (hardest). Used only to top
+  // up a week whose plan-day dialogues are locked (guests) or already
+  // used earlier in this plan — the plan-day dialogues come first.
+  var IMPROVE_POOL_BOOKS = {
+    Basic: ["vol1", "vol2-1"],
+    Intermediate: ["vol2-2", "vol2-3", "vol2-4"],
+    Proficient: ["vol2-5", "vol2-6", "vol3"],
+    Superior: ["vol3", "vol2-6"]
+  };
+  var IMPROVE_PHRASES = {
+    Listening: ["small talk", "greetings", "phone"],
+    Reading: ["news & media", "email & messaging", "library-research"],
+    Speaking: ["social", "dating & friendship", "meetings-presentations"],
+    Writing: ["email & messaging", "business & startups", "politics & civic life"]
+  };
+  var IMPROVE_PHRASE_AR = {
+    "small talk": "محادثة قصيرة", "greetings": "التحيات", "phone": "المكالمات الهاتفية",
+    "news & media": "الأخبار والإعلام", "email & messaging": "البريد والمراسلة",
+    "library-research": "المكتبة والبحث", "social": "التواصل الاجتماعي",
+    "dating & friendship": "الصداقة والتعارف", "meetings-presentations": "الاجتماعات والعروض",
+    "business & startups": "الأعمال والشركات الناشئة", "politics & civic life": "السياسة والحياة المدنية"
+  };
+  var IMPROVE_MODES = {
+    Listening: ["listen-repeat", "repeat-sentence"],
+    Reading: ["quiz", "order-dialogue"],
+    Speaking: ["record-compare", "shadow", "read-aloud"],
+    Writing: ["fill-blank", "make-own"]
+  };
+  var IMPROVE_EXAM = {
+    Listening: ["Repeat Sentence", "Fill in the Blanks (Listening)", "Answer Short Question"],
+    Reading: ["Fill in the Blanks (R&W)", "Multiple Choice (Reading)", "Re-order Paragraphs"],
+    Speaking: ["Read Aloud", "Describe Image", "Re-tell Lecture"],
+    Writing: ["Summarize Written Text", "Write Essay"]
+  };
+  var IMPROVE_EXAM_AR = {
+    "Repeat Sentence": "كرر الجملة", "Fill in the Blanks (Listening)": "املأ الفراغ (استماع)",
+    "Answer Short Question": "أجب عن سؤال قصير", "Fill in the Blanks (R&W)": "املأ الفراغ (قراءة وكتابة)",
+    "Multiple Choice (Reading)": "اختيار من متعدد (قراءة)", "Re-order Paragraphs": "أعد ترتيب الفقرات",
+    "Read Aloud": "اقرأ بصوت عالٍ", "Describe Image": "صِف الصورة", "Re-tell Lecture": "أعد سرد المحاضرة",
+    "Summarize Written Text": "لخّص النص", "Write Essay": "اكتب مقالًا"
+  };
+  var IMPROVE_GOALS = {
+    Listening: { ar: "استمع إلى الحوارين دون قراءة الترجمة، وافهم الفكرة العامة وأهم التفاصيل.", en: "Listen to both dialogues without reading the translation, and understand the main idea and key details." },
+    Reading: { ar: "اقرأ الحوارين بتركيز، وحدد الفكرة الرئيسية، ثم أجب عن أسئلة الفهم.", en: "Read both dialogues carefully, identify the main idea, then answer the comprehension questions." },
+    Speaking: { ar: "سجّل كل سطر من الحوارين بصوتك، وقارن نطقك بالنموذج، وكرر الأسطر الصعبة.", en: "Record every line of both dialogues in your own voice, compare your pronunciation with the model, and repeat the hard lines." },
+    Writing: { ar: "اكتب جملتين عن كل حوار بكلماتك الخاصة، وراجع ترتيب الكلمات والقواعد.", en: "Write two sentences about each dialogue in your own words, and check your word order and grammar." }
+  };
+  var IMPROVE_CHECKS = {
+    Listening: { ar: "التحقق: استمع إلى كل حوار مرة ثانية دون ترجمة، ولخّص فكرته في جملة واحدة.", en: "Check: listen to each dialogue again without the translation and sum it up in one sentence." },
+    Reading: { ar: "التحقق: أجب عن أسئلة فهم الحوارين دون الرجوع إلى الترجمة.", en: "Check: answer the dialogue comprehension questions without looking at the translation." },
+    Speaking: { ar: "التحقق: سجّل الحوارين كاملين، وحقق درجة 70% أو أكثر في النطق.", en: "Check: record both dialogues in full and score 70% or more on pronunciation." },
+    Writing: { ar: "التحقق: اكتب أربع جمل صحيحة عن الحوارين دون أخطاء إملائية واضحة.", en: "Check: write four correct sentences about the dialogues without obvious spelling mistakes." }
+  };
+  function weeksAr(n) {
+    if (n === 2) return "أسبوعان";
+    if (n >= 11) return n + " أسبوعًا";
+    return n + " أسابيع";
+  }
+  // Pure function of the saved result: per-skill averages, weakest-first
+  // order, duration + goal level, and one week object per week.
+  // Skipped skills (no scored answers) count as 0 for ordering — they
+  // were never measured, so the plan starts with them and says so.
+  function buildImprovePlan(result) {
+    var avgs = {}, skipped = {};
+    PLACEMENT_SKILLS.forEach(function (s) {
+      var rs = (result.answers || []).filter(function (a) { return a.skill === s && a.score != null; });
+      if (!rs.length) { avgs[s] = null; skipped[s] = true; }
+      else avgs[s] = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+    });
+    var order = PLACEMENT_SKILLS.slice().sort(function (a, b) {
+      return (avgs[a] == null ? 0 : avgs[a]) - (avgs[b] == null ? 0 : avgs[b]);
+    });
+    var siteLevel = siteLevelForCeFR(result.level);
+    var weeks = IMPROVE_WEEKS[siteLevel] || 8;
+    var goalLevel = IMPROVE_GOAL[siteLevel] || "Proficient";
+    var subscribed = App.isSubscribed();
+    // Dialogue pool for this level (content order — deterministic).
+    var pool = (K().content || []).filter(function (d) {
+      return IMPROVE_POOL_BOOKS[siteLevel].indexOf(d.book) !== -1;
+    });
+    // Learn-days of the 30-day plan (days with dialogues), in order —
+    // the plan's difficulty already rises with the day, and the user
+    // starts from their stage day (recDay). A week maps to one learn
+    // day: its 2 dialogues + a link to that day. Past day 30 the plan
+    // wraps to the level pool instead of easy day-2 dialogues.
+    var learnDays = (K().plan || []).filter(function (pd) {
+      return (pd.dialogues || []).length > 0;
+    }).map(function (pd) { return pd.day; });
+    var startIdx = 0;
+    for (var i = 0; i < learnDays.length; i++) {
+      if (learnDays[i] >= (result.recDay || 1)) { startIdx = i; break; }
+      startIdx = i;
+    }
+    var used = {};
+    function weekDialogues(dayNum) {
+      var out = [];
+      var dayEntry = dayNum == null ? null : (K().plan || []).filter(function (pd) { return pd.day === dayNum; })[0];
+      ((dayEntry && dayEntry.dialogues) || []).forEach(function (id) {
+        var d = K().byId[id];
+        if (d && !used[id] && (subscribed || App.isFree(d))) { used[id] = true; out.push(d); }
+      });
+      for (var j = 0; j < pool.length && out.length < 2; j++) {
+        var d2 = pool[j];
+        if (!used[d2.id] && (subscribed || App.isFree(d2))) { used[d2.id] = true; out.push(d2); }
+      }
+      if (out.length < 2) {
+        (K().content || []).forEach(function (d) {
+          if (out.length < 2 && !used[d.id] && (subscribed || App.isFree(d))) { used[d.id] = true; out.push(d); }
+        });
+      }
+      return out;
+    }
+    var seenSkill = {};
+    var weeksArr = [];
+    for (var w = 1; w <= weeks; w++) {
+      var skill = order[(w - 1) % 4];
+      var occ = seenSkill[skill] || 0;
+      seenSkill[skill] = occ + 1;
+      var reason, reasonEn;
+      if (skipped[skill] && occ === 0) {
+        reason = "لم تُقَس هذه المهارة في الاختبار — نبدأ بها لقياسها وتقويتها.";
+        reasonEn = "This skill was not measured in the test — we start with it to measure and strengthen it.";
+      } else if (occ === 0 && skill === order[0]) {
+        reason = "أضعف مهارة عندك — نبدأ بها أولاً.";
+        reasonEn = "Your weakest skill — we start here.";
+      } else if (occ === 0) {
+        reason = "المهارة التالية في ترتيب الأولوية.";
+        reasonEn = "Next skill in priority order.";
+      } else if (occ === 1) {
+        reason = "مراجعة وتثبيت — نعيد المهارة بموضوعات جديدة.";
+        reasonEn = "Review and consolidation — the skill again with new topics.";
+      } else {
+        reason = "تعمّق — مواضيع أصعب في نفس المهارة.";
+        reasonEn = "Going deeper — harder topics in the same skill.";
+      }
+      var idx = startIdx + w - 1;
+      var wrapped = learnDays.length > 0 && idx >= learnDays.length;
+      var dayNum = learnDays.length ? learnDays[idx % learnDays.length] : null;
+      var dlg = wrapped ? weekDialogues(null) : weekDialogues(dayNum);
+      var catList = IMPROVE_PHRASES[skill];
+      var modeList = IMPROVE_MODES[skill];
+      var examList = IMPROVE_EXAM[skill];
+      weeksArr.push({
+        n: w, skill: skill, avg: avgs[skill], skipped: !!skipped[skill],
+        reason: reason, reasonEn: reasonEn, planDay: wrapped ? null : dayNum, dialogues: dlg,
+        phraseCat: catList[(w - 1) % catList.length],
+        mode: modeList[occ % modeList.length],
+        examType: examList[occ % examList.length]
+      });
+    }
+    return { siteLevel: siteLevel, goalLevel: goalLevel, weeks: weeks, avgs: avgs,
+      skipped: skipped, order: order, weeksArr: weeksArr,
+      planId: result.level + "-" + (result.at || 0) };
+  }
+  function renderImprove(el) {
+    stopAudio();
+    el.innerHTML = "";
+    el.appendChild(mkEl("h2", "section-title", App.bi("خطتك لتحسين مستواك 📈", "Your Improvement Plan")));
+    Store.get("placementResult", null).then(function (saved) {
+      if (!saved || !saved.level || !Array.isArray(saved.answers)) {
+        // No-result state: the plan is built from a placement result,
+        // so route the user to the test first — never a dead end.
+        var card = mkEl("div", "card center");
+        card.innerHTML = "<h3>لا توجد نتيجة اختبار بعد</h3>" +
+          "<p>هذه الخطة تُبنى على نتيجتك في اختبار تحديد المستوى — اختبر مستواك أولاً لتعرف أضعف مهاراتك.</p>" +
+          "<p class='muted ltr'>This plan is built from your placement result — take the placement test first to find your weakest skills.</p>" +
+          "<p><a class='btn btn-gold' href='#/placement'>اختبر مستواك أولاً <span class='en-gloss'>· <bdi>Take the Placement Test First</bdi></span> ←</a></p>";
+        el.appendChild(card);
+        return;
+      }
+      var plan = buildImprovePlan(saved);
+      var sFrom = SITE_LEVELS[plan.siteLevel], sTo = SITE_LEVELS[plan.goalLevel];
+      var headTitle = plan.siteLevel === "Superior"
+        ? "خطة تثبيت وتقدم للمستوى المتفوق · " + weeksAr(plan.weeks)
+        : "من " + sFrom.ar + " إلى " + sTo.ar + " · " + weeksAr(plan.weeks);
+      var headTitleEn = plan.siteLevel === "Superior"
+        ? "Advanced maintenance plan · " + plan.weeks + " weeks"
+        : "From " + sFrom.en + " to " + sTo.en + " · " + plan.weeks + " weeks";
+      var head = mkEl("div", "card center");
+      head.innerHTML = "<h3>" + headTitle + "</h3>" +
+        "<p class='muted ltr'>" + headTitleEn + "</p>" +
+        "<p>كل أسبوع مهارة واحدة — الأضعف أولاً — بمحتوى محدد من داخل الموقع، وليس تدريبًا عشوائيًا.</p>" +
+        "<p class='muted ltr'>One skill per week — weakest first — with concrete content from inside the site, never random practice.</p>" +
+        "<p class='improve-start-levels'>" + PLACEMENT_SKILLS.map(function (s) {
+          var a = plan.avgs[s];
+          var lvl = a == null ? "متخطَّى" : levelChip(siteLevelForCeFR(levelFor(a)));
+          return "<span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span> " + PLACEMENT_NAMES[s] + ": " + (a == null ? "متخطَّى" : a + "% · " + lvl);
+        }).join(" · ") + "</p>" +
+        "<p class='improve-progress-line'>أكملت <b class='improve-done-count'>0</b> من " + plan.weeks + " أسابيع</p>" +
+        "<div class='improve-progress-bar'><div class='improve-progress-fill' style='width:0%'></div></div>" +
+        "<p><a href='#/placement'>← عودة إلى نتيجتك</a></p>";
+      el.appendChild(head);
+      plan.weeksArr.forEach(function (wk) {
+        var mode = modeById(wk.mode);
+        var cardEl = mkEl("div", "card improve-week");
+        cardEl.setAttribute("data-week", wk.n);
+        var dlgLinks = wk.dialogues.map(function (d) {
+          return "<li>📖 <a href='#/dialogue/" + d.id + "'>" + esc(d.titleAr) + "</a></li>";
+        }).join("");
+        cardEl.innerHTML =
+          "<h3>الأسبوع " + wk.n + " · " + PLACEMENT_NAMES[wk.skill] + " — " + PIE_NAMES_EN[wk.skill] + "</h3>" +
+          "<p class='improve-reason'>🎯 " + wk.reason + "</p>" +
+          "<p class='muted ltr'>Week " + wk.n + " · " + PIE_NAMES_EN[wk.skill] + " — " + wk.reasonEn + "</p>" +
+          "<p><b>الهدف:</b> " + IMPROVE_GOALS[wk.skill].ar + "</p>" +
+          "<p class='muted ltr'><b>Goal:</b> " + IMPROVE_GOALS[wk.skill].en + "</p>" +
+          "<p><b>محتوى الأسبوع:</b></p><ul>" +
+          dlgLinks +
+          "<li>💬 جمل يومية: <a href='#/phrases/" + encodeURIComponent(wk.phraseCat) + "'>" + esc(IMPROVE_PHRASE_AR[wk.phraseCat]) + "</a></li>" +
+          "<li>🎧 تدريب: <a href='#/practice/" + wk.mode + "'>" + esc(mode ? mode.titleAr : wk.mode) + "</a></li>" +
+          "<li>📝 بنك الامتحانات: <a href='#/exam'>" + esc(IMPROVE_EXAM_AR[wk.examType]) + " — " + esc(wk.examType) + "</a></li>" +
+          (wk.planDay ? "<li>🗓️ <a href='#/plan/day-" + wk.planDay + "'>اليوم " + wk.planDay + " في خطة الثلاثين يومًا</a></li>" : "<li>🗓️ <a href='#/plan'>خطة الثلاثين يومًا — تابعها يومًا بيوم</a></li>") +
+          "</ul>" +
+          "<p><b>التحقق:</b> " + IMPROVE_CHECKS[wk.skill].ar + "</p>" +
+          "<p class='muted ltr'><b>Check:</b> " + IMPROVE_CHECKS[wk.skill].en + "</p>" +
+          "<label class='improve-done'><input type='checkbox' data-week='" + wk.n + "'> أكملت هذا الأسبوع ✓ <span class='ltr small'>Done this week</span></label>";
+        el.appendChild(cardEl);
+      });
+      var retake = mkEl("div", "card center improve-retake");
+      retake.innerHTML = "<h3>انتهت خطتك — قِس تقدمك 🎯</h3>" +
+        "<p>أعد اختبار تحديد المستوى لترى مستواك الجديد، وستُبنى لك خطة جديدة من النتيجة الجديدة.</p>" +
+        "<p class='muted ltr'>Retake the placement test to measure your progress — a new plan will be built from your new result.</p>" +
+        "<p><a class='btn btn-gold' href='#/placement'>أعد اختبار تحديد المستوى <span class='en-gloss'>· <bdi>Retake the Placement Test</bdi></span> ↺</a></p>";
+      el.appendChild(retake);
+      // Progress checkboxes, saved per plan — a new placement result
+      // (new planId) starts with a fresh, empty checklist.
+      var progKey = "improveProgress";
+      function refreshProgress(done) {
+        var n = Object.keys(done || {}).filter(function (k) { return done[k]; }).length;
+        var line = el.querySelector(".improve-done-count");
+        if (line) line.textContent = n;
+        var fill = el.querySelector(".improve-progress-fill");
+        if (fill) fill.style.width = Math.round(n / plan.weeks * 100) + "%";
+        el.querySelectorAll(".improve-week").forEach(function (wc) {
+          wc.classList.toggle("done", !!(done || {})[wc.getAttribute("data-week")]);
+        });
+      }
+      Store.get(progKey, null).then(function (prog) {
+        var done = (prog && prog.planId === plan.planId && prog.done) ? prog.done : {};
+        el.querySelectorAll(".improve-done input[type='checkbox']").forEach(function (cb) {
+          cb.checked = !!done[cb.getAttribute("data-week")];
+          cb.addEventListener("change", function () {
+            done[cb.getAttribute("data-week")] = cb.checked;
+            Store.set(progKey, { planId: plan.planId, done: done }).then(function () { refreshProgress(done); });
+          });
+        });
+        refreshProgress(done);
+      });
+    });
   }
 
   function renderPlacement(el) {
@@ -3410,6 +3688,7 @@
     renderVocab: renderVocab,
     renderPTE: renderPTE,
     renderChallenge: renderChallenge,
+    renderImprove: renderImprove, // round 3.15: personalised improvement plan
     stageDayFor: stageDayFor,
     splitSentences: splitSentences,
     blankGrammar: blankGrammar, // round 3.3 (bug 7) — unit-testable blanker
