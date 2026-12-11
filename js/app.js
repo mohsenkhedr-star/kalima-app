@@ -602,7 +602,7 @@
       "<p class='en-sub'>Learn English from real-life situations</p>" +
       "<p class='hero-start'>ابدأ أولاً بتحديد مستواك</p>" +
       "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
-      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك</a></div>' +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 ابدأ بتحديد مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a></div>' +
       "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. ٢٥٪ من الحوارات مجانًا في كل كتاب، والبقية باشتراك شهري $٤٫٩٩.</p>" +
       "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. 25% of the dialogues in every book free, the rest $4.99/month.</p>" +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/books">ابدأ من كتبي 📚 <span class="en-gloss">· <bdi>My Books</bdi></span></a></div>';
@@ -646,7 +646,7 @@
           // Saved placement → compact chip: level + stage wording + the
           // stage button (same destination as the results screen) + retake.
           var lvl = s.placement.level;
-          var stageMap = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }; // fallback; source of truth is Practice.stageDayFor
+          var stageMap = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25, C2: 30 }; // fallback; source of truth is Practice.stageDayFor
           var dayN = (window.Practice && Practice.stageDayFor) ? Practice.stageDayFor(lvl) : (stageMap[lvl] || 1);
           onboard.innerHTML = "<div class='level-chip'>" +
             "<span>🎯 مستواك: <b>" + esc(lvl) + "</b> — ابدأ من هذه المرحلة</span>" +
@@ -681,7 +681,7 @@
     [["#/books", "📚", "كتبي", "My Books", "تصفّح الكتب الثمانية وافتح الحوارات"],
      ["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
      ["#/practice", "🏋️", "تدرّب", "Practice", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
-     ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 إلى C1"],
+     ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 إلى C2"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية تُوصلك إلى الطلاقة خطوة بخطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
      ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
@@ -1741,8 +1741,8 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=3.13").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/phrases-meta.json?v=3.13").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=3.14").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json?v=3.14").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the

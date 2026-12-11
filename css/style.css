@@ -450,3 +450,12 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .test-info-grid b { font-size: 1.05rem; }
 /* Account photo in the header chip (profile). */
 .chip-photo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; vertical-align: -6px; margin-inline-end: .25rem; }
+
+/* Round 3.14: question level label + results levels legend + score
+   reference + per-question level in the detailed report. */
+.q-level { font-size: .95rem; margin-top: -.2rem; }
+.detail-level { font-size: .95rem; margin: 0 0 .4rem; }
+.levels-legend { text-align: center; margin: .5rem 0; font-size: 1.02rem; }
+.levels-legend p { margin: 0; }
+.score-ref { max-width: 720px; margin-left: auto; margin-right: auto; text-align: center; }
+.detail-skill-level { font-weight: 400; font-size: .95rem; }

@@ -854,6 +854,31 @@
   // still 25 questions; only the grouping changed.
   var PLACEMENT_SKILLS = ["Listening", "Reading", "Speaking", "Writing"];
   var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Speaking: "تحدث", Writing: "كتابة" };
+  // Round 3.14: the site's four LEVELS (Mohsen, 2026-12-12) — Basic
+  // (A1–A2), Intermediate (B1–B2), Proficient (C1), Superior (C2).
+  // Grounded in the official Australian ladder (DHA + Macquarie:
+  // Competent < Proficient < Superior) and CEFR/Cambridge (C1 Advanced
+  // = Proficient English, C2 = Proficiency/Mastery). "Competent" is
+  // NOT a level here — it sits below Proficient (B2+), so it is
+  // reserved for a future 5-level scale. "Fluent" is not a level
+  // either — it describes speaking, not a level. Every placement
+  // question carries a `level` (one of these four). Random bank-drawn
+  // items default to Intermediate, the broad middle band, because the
+  // bank carries no per-item difficulty metadata; the fixed advanced
+  // items below are tagged Proficient (C1).
+  var SITE_LEVELS = {
+    Basic: { ar: "أساسي", en: "Basic", cefr: "A1–A2" },
+    Intermediate: { ar: "متوسط", en: "Intermediate", cefr: "B1–B2" },
+    Proficient: { ar: "متمكن", en: "Proficient", cefr: "C1" },
+    Superior: { ar: "متفوق", en: "Superior", cefr: "C2" }
+  };
+  function siteLevelForCeFR(l) {
+    return { A1: "Basic", A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient", C2: "Superior" }[l] || "Basic";
+  }
+  function levelChip(l) {
+    var s = SITE_LEVELS[l] || SITE_LEVELS.Intermediate;
+    return s.ar + " · " + s.en + " (" + s.cefr + ")";
+  }
   // Level descriptions in formal Arabic (فصحى) + English — used on the
   // placement result screen. The rest of the site stays in Egyptian dialect.
   var LEVEL_DESC = {
@@ -861,14 +886,16 @@
     A2: "يمكنك التعامل مع المواقف اليومية البسيطة وفهم الجمل الواضحة.",
     B1: "يمكنك التحدث عن المواضيع المألوفة وفهم النقاط الأساسية.",
     B2: "يمكنك التحدث بطلاقة نسبية وفهم النصوص الأكثر صعوبة.",
-    C1: "يمكنك استخدام اللغة الإنجليزية بمرونة ودقة في المواقف المعقدة."
+    C1: "يمكنك استخدام اللغة الإنجليزية بمرونة ودقة في المواقف المعقدة.",
+    C2: "يمكنك فهم كل ما تسمعه وتقرأه تقريبًا والتعبير عن نفسك بدقة وطلاقة في أصعب المواقف."
   };
   var LEVEL_DESC_EN = {
     A1: "You can understand and use very simple sentences in familiar situations.",
     A2: "You can handle simple everyday situations and understand clear sentences.",
     B1: "You can talk about familiar topics and understand the main points.",
     B2: "You can speak with relative fluency and understand more difficult texts.",
-    C1: "You can use English flexibly and accurately in complex situations."
+    C1: "You can use English flexibly and accurately in complex situations.",
+    C2: "You can understand virtually everything you hear or read and express yourself precisely and fluently in the most complex situations."
   };
   // Bilingual per-question explanation (placement only): formal Arabic first,
   // English underneath. ok: correct verdict; wrong: verdict + correct answer.
@@ -939,16 +966,19 @@
   // after the placement test. Single source of truth: used by the results
   // screen and by the home level chip. Books are never the starting point.
   function stageDayFor(level) {
-    return { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25 }[level] || 1;
+    return { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25, C2: 30 }[level] || 1;
   }
+  // Round 3.14 follow-up (Mohsen, 2026-12-12): the top rung is reachable —
+  // 95%+ scores C2 (Superior). 85–94% stays C1 (Proficient).
   function levelFor(pct) {
     if (pct < 30) return "A1";
     if (pct < 50) return "A2";
     if (pct < 70) return "B1";
     if (pct < 85) return "B2";
-    return "C1";
+    if (pct < 95) return "C1";
+    return "C2";
   }
-  // Writing prompts (2 of 12 are picked at random each run).
+  // Writing prompts (2 of 14 are picked at random each run).
   var WRITING_PROMPTS = [
     { ar: "اكتب رسالة قصيرة إلى زميلك في العمل تؤكد فيها اجتماع الغد الساعة ١٠ وتطلب منه إحضار التقرير.",
       en: "Write a short message to a colleague confirming the meeting tomorrow at 10 and asking them to bring the report.",
@@ -985,22 +1015,33 @@
       keywords: ["gift", "birthday", "bought", "meet"], minWords: 12 },
     { ar: "اكتب رسالة قصيرة إلى صاحب الشقة تُبلغه بأن الحنفية في المطبخ تسرّب وتطلب منه إصلاحها.",
       en: "Write a short message to your landlord reporting that the kitchen tap is leaking and asking them to fix it.",
-      keywords: ["landlord", "kitchen", "leaking", "fix"], minWords: 12 }
+      keywords: ["landlord", "kitchen", "leaking", "fix"], minWords: 12 },
+    // Round 3.14: ADVANCED (C1) prompts — a formal complaint letter and
+    // an opinion paragraph (home vs office). Two of the 14 prompts are
+    // drawn per run, so these appear on some runs (bonus variety, not
+    // the guarantee — Writing's guarantee is the two fixed advanced
+    // grammar items).
+    { ar: "اكتب رسالة رسمية قصيرة إلى شركة تشتكي فيها من منتج معيب، وتطلب استبداله أو استرجاع أموالك.",
+      en: "Write a short formal letter to a company complaining about a faulty product, and asking for a replacement or a refund.",
+      keywords: ["company", "faulty", "replacement", "refund"], minWords: 12, level: "Proficient" },
+    { ar: "اكتب فقرة قصيرة (ثلاث أو أربع جمل) تعبّر فيها عن رأيك: هل يجب أن يعمل الموظفون من البيت أم من المكتب؟ ولماذا؟",
+      en: "Write a short paragraph (three or four sentences) giving your opinion: should employees work from home or from the office? Why?",
+      keywords: ["home", "office", "work", "because"], minWords: 12, level: "Proficient" }
   ];
   // Round 3.10 (fix 7): READING passages for the placement test — APEUni
   // style: a short passage, then a question drawn from INSIDE it, so the
-  // test checks whether the reader actually understood it. 9 passages in
-  // 3 difficulty groups (easy A2 / intermediate B1 / harder B2); each run
-  // picks ONE passage per level (easy 1 question, intermediate 1,
-  // harder 2 — 4 questions in total, 3 passages per run), so the reading
-  // set rotates between runs instead of repeating. Every passage is
-  // 5–6 sentences, 55–80 words — SHORT by design, so the test stays
-  // quick. All wording is ORIGINAL (written for KALIMA — never copied
-  // from Pearson/APEUni; same idea/format/difficulty as PTE reading is
-  // fine, copied text is not). Each question has 4 options; distractors
-  // are real facts from the passage (wrong time / wrong reason / the
-  // opposite of what the passage says), so the answer cannot be guessed
-  // without reading it.
+  // test checks whether the reader actually understood it. 12 passages
+  // in 4 difficulty groups (easy A2 / intermediate B1 / harder B2 /
+  // advanced C1 — the C1 trio joined in round 3.14); each run picks ONE
+  // passage per level (1 question each — 4 questions in total, 4
+  // passages per run), so the reading set rotates between runs instead
+  // of repeating. Every passage is 5–6 sentences, 55–80 words — SHORT
+  // by design, so the test stays quick. All wording is ORIGINAL
+  // (written for KALIMA — never copied from Pearson/APEUni; same
+  // idea/format/difficulty as PTE reading is fine, copied text is not).
+  // Each question has 4 options; distractors are real facts from the
+  // passage (wrong time / wrong reason / the opposite of what the
+  // passage says), so the answer cannot be guessed without reading it.
   var READING_PASSAGES = [
     { id: "R1", level: "A2", levelAr: "سهل", title: "Sara's day",
       passage: "Sara wakes up at six o'clock every morning. She drinks a glass of water, then she makes breakfast for her two children. After breakfast, she walks to the bus stop with them. She works at a small bookshop near her house. In the evening, she reads a story to her children before they go to sleep.",
@@ -1061,6 +1102,29 @@
           opts: ["Buy less and choose better quality.", "Buy new clothes every month.", "Throw clothes away faster.", "Use only cheap materials."], correct: 0 },
         { prompt: "ما معنى كلمة «landfills» في الفقرة؟", promptEn: "What does the word “landfills” mean in the passage?",
           opts: ["Places where rubbish is buried in the ground.", "Shops that sell cheap clothes.", "Factories that make new clothes.", "Boxes for keeping old clothes."], correct: 0 }
+      ] },
+    // Round 3.14: C1 passages (levelAr "صعب جدًا") — abstract/academic
+    // topics, longer sentences, inference + advanced-vocabulary questions.
+    // One question each (the builder takes one question per level now).
+    // All wording is ORIGINAL (written for KALIMA — never copied from
+    // Pearson/APEUni).
+    { id: "R10", level: "C1", levelAr: "صعب جدًا", title: "The paradox of choice",
+      passage: "Modern shoppers face an overwhelming number of options, from dozens of coffee brands to hundreds of phone models. Psychologists argue that this abundance, far from making us happier, often leaves us anxious and dissatisfied. When every option seems almost as good as the next, we keep wondering whether we made the right decision. Ironically, people with fewer choices often report greater satisfaction, because they spend less time regretting what they did not pick. The lesson is not to avoid choice altogether, but to limit it deliberately.",
+      questions: [
+        { prompt: "حسب الفقرة، لماذا يشعر مَن لديهم خيارات أقل برضا أكبر؟", promptEn: "According to the passage, why are people with fewer choices often more satisfied?",
+          opts: ["Because they spend less time regretting what they did not choose.", "Because they have more money to spend.", "Because they never make mistakes.", "Because they avoid shopping altogether."], correct: 0 }
+      ] },
+    { id: "R11", level: "C1", levelAr: "صعب جدًا", title: "Cities that breathe",
+      passage: "As cities grow denser, urban planners are rediscovering the value of green space. A single mature tree can cool the air around it by several degrees, absorb rainwater that would otherwise flood the streets, and filter dust from the air. Yet trees are often the first casualty of new development, removed to make room for wider roads and taller buildings. Studies show that neighbourhoods with more trees also report lower stress levels among residents. The most forward-looking cities now treat green space as essential infrastructure, not decoration.",
+      questions: [
+        { prompt: "ما معنى كلمة «casualty» في الفقرة؟", promptEn: "What does the word “casualty” mean in the passage?",
+          opts: ["Something harmed or destroyed as a result of something else.", "A new building in a city.", "A type of tree.", "A person who plants trees."], correct: 0 }
+      ] },
+    { id: "R12", level: "C1", levelAr: "صعب جدًا", title: "The gig economy",
+      passage: "Millions of workers now earn their living through short-term jobs arranged by apps — driving passengers, delivering meals, or completing small tasks online. Supporters praise the flexibility: workers choose when to work and are their own bosses. Critics, however, point out that this freedom comes at a price. Without a fixed salary, paid holidays, or protection against sudden illness, many gig workers live with constant financial uncertainty. The debate is no longer whether this way of working will grow, but how to make it fair.",
+      questions: [
+        { prompt: "حسب الفقرة، ما العيب الرئيسي في العمل المؤقت عبر التطبيقات؟", promptEn: "According to the passage, what is the main drawback of gig work?",
+          opts: ["Workers have no fixed salary or protection against illness.", "Workers cannot choose when to work.", "There are too few jobs available.", "The apps are too difficult to use."], correct: 0 }
       ] }
   ];
   // Round 3.10 (fix 8): five more PTE-style placement types (1 of each
@@ -1069,11 +1133,18 @@
   // word, then a beep; the user picks the missing word. 3 original items.
   var SMW_ITEMS = [
     { audio: "The meeting has been moved to Friday morning at", missing: "nine",
-      opts: ["nine", "ten", "noon", "Monday"] },
+      opts: ["nine", "ten", "noon", "Monday"], level: "Basic" },
     { audio: "Please remember to bring your passport and your ticket to the", missing: "airport",
-      opts: ["airport", "office", "station", "hotel"] },
+      opts: ["airport", "office", "station", "hotel"], level: "Basic" },
     { audio: "She decided to take the bus because her car was in the", missing: "garage",
-      opts: ["garage", "shop", "school", "park"] }
+      opts: ["garage", "shop", "school", "park"], level: "Basic" },
+    // Round 3.14: ADVANCED (C1) — longer sentences; the missing word is
+    // fixed by a set phrase ("ahead of schedule", "running water"), so
+    // only one option completes it naturally.
+    { audio: "Despite the initial setbacks, the project was completed ahead of", missing: "schedule",
+      opts: ["schedule", "budget", "meeting", "office"], level: "Proficient" },
+    { audio: "After the storm, the coastal town was left without electricity or running", missing: "water",
+      opts: ["water", "power", "gas", "food"], level: "Proficient" }
   ];
   // (e) Highlight Incorrect Word — TTS speaks the CORRECT text while the
   // screen shows a transcript with `changed` words deliberately
@@ -1081,31 +1152,111 @@
   var HIW_ITEMS = [
     { spoken: "The train leaves at half past seven from platform three.",
       shown: ["The", "bus", "leaves", "at", "half", "past", "eight", "from", "platform", "three."],
-      changed: [1, 6] },
+      changed: [1, 6], level: "Intermediate" },
     { spoken: "Please put the books on the shelf next to the window.",
       shown: ["Please", "put", "the", "bags", "on", "the", "desk", "next", "to", "the", "window."],
-      changed: [3, 6] },
+      changed: [3, 6], level: "Intermediate" },
     { spoken: "She bought a red dress for her sister's birthday party.",
       shown: ["She", "bought", "a", "blue", "dress", "for", "her", "brother's", "birthday", "party."],
-      changed: [3, 7] }
+      changed: [3, 7], level: "Intermediate" },
+    // Round 3.14: ADVANCED (C1) — the changed words are near-synonyms
+    // (policy/plan, graduates/students, threat/risk), so the listener
+    // must really hear the difference; C1 vocabulary throughout.
+    { spoken: "The government's new policy aims to reduce unemployment among young graduates.",
+      shown: ["The", "government's", "new", "plan", "aims", "to", "reduce", "unemployment", "among", "young", "students."],
+      changed: [3, 10], level: "Proficient" },
+    { spoken: "Rising sea levels pose a serious threat to coastal cities around the world.",
+      shown: ["Growing", "sea", "levels", "pose", "a", "serious", "risk", "to", "coastal", "cities", "around", "the", "world."],
+      changed: [0, 6], level: "Proficient" }
   ];
   // (c) Respond to a Situation — the user answers aloud as they would in
   // real life. The response is open, so scoring is keyword coverage of
   // a model answer (3 of 4 keywords = 75% passes, like the speaking
-  // >=70 rule). 3 original situations.
-  var RTS_ITEMS = [
-    { situationAr: "جارك يشغّل موسيقى بصوت عالٍ كل ليلة، والوقت متأخر. اطلب منه بأدب أن يخفض الصوت.",
-      situationEn: "Your neighbour plays loud music every night, and it is very late. Ask them politely to turn the music down.",
-      model: "Excuse me, could you please turn the music down a little? It is very late, and I need to sleep.",
-      keywords: ["please", "music", "down", "late"] },
-    { situationAr: "أنت في مطعم، والنادل أحضر لك طبقًا خاطئًا. اطلب بأدب الطبق الصحيح.",
-      situationEn: "You are in a restaurant. The waiter brought you the wrong dish. Ask politely for the correct dish.",
-      model: "Excuse me, I ordered the chicken, not the fish. Could you please change it for me?",
-      keywords: ["excuse", "ordered", "chicken", "please"] },
-    { situationAr: "صديقك ينتقل إلى بيت جديد في نهاية الأسبوع وطلب مساعدتك. ردّ عليه وأخبره متى تستطيع المجيء.",
-      situationEn: "Your friend is moving to a new house this weekend and asks for your help. Reply and say when you can come.",
-      model: "Of course, I can help you on Saturday morning. Just tell me what time to come.",
-      keywords: ["help", "saturday", "morning", "time"] }
+  // >=70 rule).
+  // Round 3.14: the three situations are now ADVANCED (C1) — formal and
+  // professional (apologising for a missed deadline, raising credit for
+  // an idea, negotiating rent). The old everyday situations are retired:
+  // this slot is one of Speaking's two guaranteed advanced questions.
+  var ADV_RTS_ITEMS = [
+    { situationAr: "تأخرت عن موعد نهائي مهم في العمل. اعتذر لمديرك واقترح موعدًا جديدًا.",
+      situationEn: "You missed an important deadline at work. Apologise to your manager and propose a new date.",
+      model: "I am very sorry I missed the deadline. The report will be ready by Thursday, and I will keep you updated on my progress.",
+      keywords: ["sorry", "deadline", "thursday", "report"] },
+    { situationAr: "زميلك نسب إلى نفسه فكرتك في اجتماع. تحدث مع مديرك بلباقة عن الأمر.",
+      situationEn: "A colleague took credit for your idea in a meeting. Raise the matter with your manager diplomatically.",
+      model: "I wanted to mention that the idea we discussed in the meeting was originally mine. I would appreciate it if my contribution could be recognised.",
+      keywords: ["idea", "meeting", "originally", "recognised"] },
+    { situationAr: "مالك الشقة يريد رفع الإيجار بنسبة 20٪. تفاوض معه بأدب.",
+      situationEn: "Your landlord wants to raise the rent by 20%. Negotiate with him politely.",
+      model: "I understand prices have gone up, but a 20% increase is too much for me. Could we agree on a smaller rise, or a longer contract at the current rent?",
+      keywords: ["increase", "smaller", "contract", "rent"] }
+  ];
+  // Round 3.14: ADVANCED (C1) Re-order Paragraphs — original academic /
+  // professional paragraphs (4 sentences each). Replaces the exam-bank
+  // draw for the placement: the bank items carry no difficulty metadata,
+  // so they cannot guarantee an advanced reorder. The exam bank itself
+  // still uses its own items; only the placement draw changes.
+  var ADV_REORDER_ITEMS = [
+    { topic: "Remote work",
+      answer: [
+        "Remote work was first adopted as an emergency measure during the pandemic.",
+        "Within a few years, however, it had become a permanent feature of many industries.",
+        "Companies soon discovered that productivity did not fall, and in some cases it actually rose.",
+        "The main challenge now is not technology, but keeping remote teams connected and motivated."
+      ] },
+    { topic: "Electric cars",
+      answer: [
+        "Electric cars are often described as a recent invention, but the first models appeared more than a century ago.",
+        "They lost out to petrol cars mainly because early batteries could not store enough energy.",
+        "It was only when battery technology improved dramatically that electric cars became practical for everyday use.",
+        "Today, falling prices and government incentives are bringing them within reach of ordinary buyers."
+      ] },
+    { topic: "Why bees matter",
+      answer: [
+        "Bees play a vital role in farming, because most fruit and vegetable crops depend on pollination.",
+        "Without bees, farmers would have to pollinate their crops by hand, which would be slow and extremely expensive.",
+        "Yet bee numbers have fallen sharply in recent decades, largely because of pesticides and habitat loss.",
+        "Protecting bees is therefore not just an environmental issue, but an economic one as well."
+      ] }
+  ];
+  // Round 3.14: ADVANCED (C1) grammar fill-in-blank — third conditional
+  // with inversion, reduced relative clause, inversion after "Little",
+  // past perfect passive. Same shape as blankGrammar() output
+  // ({shown, opts, target, completed}), so the question, feedback and
+  // detail report work unchanged. Two of the four are picked per run.
+  var ADV_GRAMMAR_ITEMS = [
+    { shown: "Had I known about the delay, I ________ earlier.",
+      opts: ["would have left", "will leave", "would leave", "have left"],
+      target: "would have left",
+      completed: "Had I known about the delay, I would have left earlier." },
+    { shown: "The report, ________ by three independent experts, confirmed the findings.",
+      opts: ["reviewed", "reviewing", "having reviewed", "to review"],
+      target: "reviewed",
+      completed: "The report, reviewed by three independent experts, confirmed the findings." },
+    { shown: "Little ________ that the decision would affect thousands of families.",
+      opts: ["did they realise", "they realised", "they did realise", "did they realised"],
+      target: "did they realise",
+      completed: "Little did they realise that the decision would affect thousands of families." },
+    { shown: "By the time the committee reached a verdict, the evidence ________.",
+      opts: ["had been destroyed", "has been destroyed", "is destroyed", "will be destroyed"],
+      target: "had been destroyed",
+      completed: "By the time the committee reached a verdict, the evidence had been destroyed." }
+  ];
+  // Round 3.14: curated ADVANCED (C1) dialogue lines for the two fixed
+  // listening slots and the one fixed speak-a-line slot — the longest,
+  // lexically hardest lines in the bank (business/economics and formal
+  // vocabulary, subordinate clauses). Each entry is verified against
+  // data/content.json (dialogue id + line index + Arabic translation).
+  var ADV_LISTEN_LINES = [
+    { dialogueId: "06-12", li: 0 }, // "Inflation is squeezing our customers' purchasing power…"
+    { dialogueId: "06-19", li: 1 }, // "That's a consequential commitment for a small institution…"
+    { dialogueId: "06-15", li: 0 }, // "The energy audit suggests rooftop solar could reduce…"
+    { dialogueId: "V3-31", li: 0 }  // "I've been grappling with a lot of stress at work recently…"
+  ];
+  var ADV_SPEAK_LINES = [
+    { dialogueId: "05-04", li: 5 }, // "Of course. I'll check whether the payment went through…"
+    { dialogueId: "V01-10-03", li: 2 }, // "It's none of my business what you post about yourself…"
+    { dialogueId: "V3-26", li: 1 }  // "Oh no, that's awful. Come and sit down, take a moment to cool off…"
   ];
   // (d) Describe Image — adapted from the exam-bank items that carry a
   // dialogueId (PTE-021..025), so the dialogue's scene picture shows.
@@ -1280,10 +1431,10 @@
       "</div>";
   }
   function levelAr(l) {
-    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم" }[l] || l;
+    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم", C2: "متفوق" }[l] || l;
   }
   function levelEn(l) {
-    return { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced" }[l] || l;
+    return { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced", C2: "Mastery" }[l] || l;
   }
   // Round 3.3 (bug 2): the placement RESULTS screen, extracted from
   // finish() so it can render from a live run OR from a saved result
@@ -1363,8 +1514,17 @@
       "</div>";
   }
   var piesHtml = "<div class='results-pies'>" + PLACEMENT_SKILLS.map(skillPie).join("") + "</div>";
-  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية: <b>" + pct + "%</b></p>" +
-    "<p class='muted ltr'>Overall score: <b>" + pct + "%</b></p>";
+  // Round 3.14 §4: ONE bilingual overall line (not two separate lines),
+  // plus a short score-reference line explaining what the number IS —
+  // KALIMA's own percentage (0–100%) from its PTE-format placement
+  // test, NOT an official PTE/IELTS/TOEFL score; the approximate
+  // equivalents live in the CEFR/levels table below. Then a compact
+  // levels legend (the 4 site levels with their CEFR ranges) with the
+  // test-taker's overall band highlighted.
+  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score: <b>" + pct + "%</b></p>" +
+    "<p class='score-ref muted'>درجتك نسبة مئوية (من 0 إلى 100%) من اختبار تحديد المستوى الخاص بـ KALIMA، بصيغة أسئلة PTE — والمكافئات التقريبية في IELTS و TOEFL و PTE موضحة في جدول المستويات أدناه. هذه ليست درجة رسمية من PTE أو IELTS أو TOEFL.</p>" +
+    "<p class='score-ref muted ltr'>Your score is a percentage (0–100%) from KALIMA's own placement test, in PTE format — approximate IELTS, TOEFL and PTE equivalents are in the levels table below. This is not an official PTE, IELTS or TOEFL score.</p>" +
+    "<div class='levels-legend'><p><b>المستويات · Levels:</b> " + ["Basic", "Intermediate", "Proficient", "Superior"].map(function (l) { var s = SITE_LEVELS[l]; var t = s.ar + " · " + s.en + " (" + s.cefr + ")"; return l === siteLevelForCeFR(level) ? "<b class='gold'>" + t + "</b>" : t; }).join(" · ") + "</p></div>";
   // ---- Skills Breakdown: horizontal bars per skill in the skill
   // colours, with a vertical marker line at the overall score
   // ("78 Overall" style). The label sits ABOVE each bar (not beside
@@ -1405,6 +1565,9 @@
       return "<p><b>" + ar + "</b> " + v + "</p><p class='detail-en'><b>" + en + "</b> " + v + "</p>";
     }
     var h = "<div class='detail-mistake'>";
+    // Round 3.14: the question's level rides at the top of each mistake
+    // entry, so the user sees WHICH level they missed.
+    if (a.level) h += "<p class='detail-level'>المستوى: " + levelChip(a.level) + "</p>";
     if (d.kind === "listen") {
       h += L("السؤال:", "Question:", "استمع إلى الجملة، ثم اختر ما قيل بالضبط.", false);
       h += L("الجملة الصحيحة:", "Correct sentence:", d.line || "", true);
@@ -1491,14 +1654,20 @@
       var okN = scored.filter(function (a) { return a.ok; }).length;
       var wrong = scored.filter(function (a) { return !a.ok; });
       var skipped = as.filter(function (a) { return a.skipped; });
+      // Round 3.14: the skill's level (from its average, via the existing
+      // CEFR mapping — no new mapping) shows in the section header and
+      // as a fifth column in the counts table.
+      var avg = scored.length ? Math.round(scored.reduce(function (x, r) { return x + r.score; }, 0) / scored.length) : null;
+      var skLvl = avg == null ? "متخطَّى" : levelChip(siteLevelForCeFR(levelFor(avg)));
       var sec = "<div class='detail-skill' style='border-inline-start:4px solid " + SKILL_COLORS[s] + "'>" +
-        "<h4><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + "</h4>" +
+        "<h4><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + " <span class='detail-skill-level'>· " + (avg == null ? "متخطَّى" : "مستواك: " + skLvl) + "</span></h4>" +
         "<div class='detail-table-wrap'><table class='detail-table'><thead><tr>" +
         "<th>عدد الأسئلة<br><span class='small'>Questions</span></th>" +
         "<th>صحيحة<br><span class='small'>Correct</span></th>" +
         "<th>خاطئة<br><span class='small'>Wrong</span></th>" +
         "<th>تم تخطيها<br><span class='small'>Skipped</span></th>" +
-        "</tr></thead><tbody><tr><td>" + as.length + "</td><td>" + okN + "</td><td>" + wrong.length + "</td><td>" + skipped.length + "</td></tr></tbody></table></div>";
+        "<th>المستوى<br><span class='small'>Level</span></th>" +
+        "</tr></thead><tbody><tr><td>" + as.length + "</td><td>" + okN + "</td><td>" + wrong.length + "</td><td>" + skipped.length + "</td><td>" + skLvl + "</td></tr></tbody></table></div>";
       if (skipped.length) {
         var labels = skipped.map(function (a) { return (a.detail && a.detail.label) || ""; }).filter(Boolean);
         sec += "<p class='detail-skipped'>تم تخطي: " + (labels.length ? esc(labels.join("، ")) : skipped.length + " أسئلة") + "</p>" +
@@ -1712,7 +1881,11 @@
     "<thead><tr><th>المستوى<br><span class='small'>CEFR</span></th><th>IELTS<br><span class='small'>الدرجة الكلية</span></th><th>TOEFL iBT<br><span class='small'>0–120</span></th><th>PTE Academic<br><span class='small'>10–90</span></th></tr></thead><tbody>" +
     EQUIV_ORDER.map(function (lv) {
       var e = CEFR_EQUIV[lv];
-      return "<tr" + (lv === level ? " class='equiv-user-row'" : "") + "><td><b>" + lv + "</b>" + (lv === level ? " ← مستواك" : "") + "</td>" +
+      // Round 3.14: the CEFR row now carries its site level name (Basic /
+      // Intermediate / Proficient / Superior) — this IS the levels table
+      // the score-reference line points at.
+      var sl = SITE_LEVELS[siteLevelForCeFR(lv)];
+      return "<tr" + (lv === level ? " class='equiv-user-row'" : "") + "><td><b>" + lv + "</b> · " + sl.ar + " · " + sl.en + (lv === level ? " ← مستواك" : "") + "</td>" +
         "<td>" + equivCell(e.ielts) + "</td>" +
         "<td>" + toeflCell(e.toefl) + "</td>" +
         "<td>" + e.pte + "</td></tr>";
@@ -1744,7 +1917,9 @@
       var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
       var okN = rs.filter(function (r) { return r.ok; }).length;
       var fb = skillFeedback(a, false);
-      return "<div class='skill-bar-row'><div class='skill-bar-label'><span><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span> " + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ")</span></div>" +
+      // Round 3.14: the skill's level (from its average, via the existing
+      // CEFR mapping — no new mapping) rides in the score span.
+      return "<div class='skill-bar-row'><div class='skill-bar-label'><span><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span> " + PLACEMENT_NAMES[s] + "</span><span>" + a + "% (" + okN + "/" + rs.length + ") · " + levelChip(siteLevelForCeFR(levelFor(a))) + "</span></div>" +
         "<p class='skill-feedback'>" + fb.ar + "</p><p class='skill-feedback-en ltr'>" + fb.en + "</p>" + guideHtml(s, rs, a, okN) + "</div>";
     }).join("") +
     detailReportHtml() +
@@ -1766,6 +1941,29 @@
     c.querySelectorAll(".breakdown-fill[data-w]").forEach(function (bar) {
       bar.style.width = bar.getAttribute("data-w") + "%";
     });
+    // Round 3.14 follow-up: keep the overall-marker label inside the CHART.
+    // The label is centered on the marker (translateX(50%)) and ~175px
+    // wide, so at extreme scores the old 8–92 clamp let half of it stick
+    // out past the chart edge — on a 360px screen that expanded the mobile
+    // viewport to ~385px (horizontal overflow). Clamp its `right` so its
+    // centre stays at least half its own width from either chart edge,
+    // measured live (chart + label widths vary by screen). NOTE: the clamp
+    // must be chart-relative, not viewport-relative — by the time this
+    // timeout runs the browser has ALREADY expanded the viewport to fit
+    // the overflowing label, so window.innerWidth reads 385 and a
+    // viewport-relative clamp computes "no violation" and changes nothing.
+    // The marker LINE itself is not moved — it stays exactly at the
+    // overall %. (At mid-range scores the clamp does not engage, so the
+    // label stays centered on the marker as designed.)
+    var lab = c.querySelector(".breakdown-marker-label");
+    var chart = c.querySelector(".breakdown-chart");
+    if (lab && chart) {
+      var cw = chart.clientWidth || 1;
+      var half = (lab.offsetWidth / 2 / cw) * 100;
+      var lo = Math.min(50, half + 1), hi = Math.max(50, 100 - half - 1);
+      var cur = parseFloat((lab.style.right || "").replace("%", "")) || 50;
+      lab.style.right = Math.min(hi, Math.max(lo, cur)) + "%";
+    }
   }, 60);
   }
 
@@ -1773,7 +1971,7 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
-    el.appendChild(mkEl("p", "muted", "٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C1 وسنرشّح لك من أين تبدأ."));
+    el.appendChild(mkEl("p", "muted", "٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
     el.appendChild(start);
@@ -1858,21 +2056,34 @@
       }
       // 4 listening: play a line, "What did the speaker say?" + 3 distractor lines.
       // Only lines with real content (>= 10 chars) are used.
-      var listenPool = shuffled.filter(function (d) {
-        return freeDlg(d) && d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
-      }).slice(0, 4);
-      listenPool.forEach(function (d) {
-        var longLines = longLinesOf(d);
-        if (!longLines.length) return;
-        var pick = longLines[Math.floor(Math.random() * longLines.length)];
+      // Round 3.14: TWO of the four are FIXED ADVANCED (C1) items — curated
+      // hard dialogue lines from ADV_LISTEN_LINES (2 of 4, random) — so
+      // every run tests advanced listening; the other two stay random
+      // (Intermediate). The curated items are built FIRST so their
+      // dialogues/lines are marked used before the random pools run.
+      function addListenItem(d, pick, level) {
         var line = pick.l, li = pick.i;
         markDlg(d); usedLines[lineKey(line.en)] = true;
         var distract = pickN(allDlg.filter(function (x) { return x.id !== d.id && freeDlg(x); })
           .map(function (x) { return pickOne(x.lines); }).filter(function (l) { return l && l.en && !usedLines[lineKey(l.en)] && norm(l.en) !== lineKey(line.en); })
           .map(function (l) { return l.en; }), 3);
         var opts = shuffle([line.en].concat(distract));
-        qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li,
+        qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li, level: level,
           prompt: "استمع إلى الجملة، ثم اختر ما قيل بالضبط:", promptEn: "Listen to the sentence, then choose exactly what was said:", opts: opts, correct: opts.indexOf(line.en), audio: true });
+      }
+      pickN(ADV_LISTEN_LINES, 2).forEach(function (ref) {
+        var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
+        if (!d || !d.lines[ref.li]) return;
+        addListenItem(d, { l: d.lines[ref.li], i: ref.li }, "Proficient");
+      });
+      var listenPool = shuffled.filter(function (d) {
+        return freeDlg(d) && d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
+      }).slice(0, 2);
+      listenPool.forEach(function (d) {
+        var longLines = longLinesOf(d);
+        if (!longLines.length) return;
+        var pick = longLines[Math.floor(Math.random() * longLines.length)];
+        addListenItem(d, pick, "Intermediate");
       });
       // Round 3.10 (fix 7): Reading is now PASSAGE comprehension (APEUni
       // style) — one passage per difficulty level (easy / intermediate /
@@ -1881,17 +2092,23 @@
       // run (the correct answer must never sit in a fixed position). The
       // old dialogue-Q3 MCQs are retired: a one-line quiz item is not a
       // reading test.
-      var byLevel = { A2: [], B1: [], B2: [] };
+      // Round 3.14: a FOURTH level joins the draw — C1 (Proficient) —
+      // so every run has one advanced passage question. Each level now
+      // contributes exactly ONE question (B2 drops from 2 to 1), keeping
+      // the total at 4 passage questions. The passage's level maps to
+      // the site level: A2 → Basic, B1/B2 → Intermediate, C1 → Proficient.
+      var PASSAGE_LEVEL = { A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient" };
+      var byLevel = { A2: [], B1: [], B2: [], C1: [] };
       READING_PASSAGES.forEach(function (rp) { byLevel[rp.level].push(rp); });
-      ["A2", "B1", "B2"].forEach(function (lv) {
+      ["A2", "B1", "B2", "C1"].forEach(function (lv) {
         var rp = pickOne(byLevel[lv]);
         if (!rp) return;
-        rp.questions.forEach(function (rq) {
-          var rOpts = shuffle(rq.opts.slice());
-          qs.push({ skill: "Reading", skillAr: "قراءة", prompt: rq.prompt, promptEn: rq.promptEn,
-            passage: rp.passage, passageLevel: rp.level, passageLevelAr: rp.levelAr, passageTitle: rp.title,
-            opts: rOpts, correct: rOpts.indexOf(rq.opts[rq.correct]) });
-        });
+        var rq = pickOne(rp.questions);
+        if (!rq) return;
+        var rOpts = shuffle(rq.opts.slice());
+        qs.push({ skill: "Reading", skillAr: "قراءة", prompt: rq.prompt, promptEn: rq.promptEn, level: PASSAGE_LEVEL[lv],
+          passage: rp.passage, passageLevel: rp.level, passageLevelAr: rp.levelAr, passageTitle: rp.title,
+          opts: rOpts, correct: rOpts.indexOf(rq.opts[rq.correct]) });
       });
       // 4 vocabulary-in-context: correct phrasal-verb meaning (Arabic options).
       // Round 3.11: vocabulary is a CATEGORY, not a skill — these count
@@ -1920,7 +2137,8 @@
         });
         var distract = pickN(distractPool, 3);
         var opts = shuffle([p.meaningAr].concat(distract));
-        qs.push({ skill: "Reading", skillAr: "قراءة", prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?",
+        qs.push({ skill: "Reading", skillAr: "قراءة", level: "Intermediate",
+          prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?",
           verb: p.verb, opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
@@ -1930,9 +2148,20 @@
       // Round 3.4: keep trying dialogues until 4 are built (or the pool
       // runs out) — a dialogue whose lines yield no good blank must not
       // shrink the test below 25 questions.
+      // Round 3.14: TWO of the four are FIXED ADVANCED (C1) items from
+      // ADV_GRAMMAR_ITEMS (2 of 4, random) — inversion, reduced relative,
+      // past perfect passive; the other two stay random dialogue lines
+      // (Intermediate). The fixed items are built FIRST so the random
+      // grammar pool cannot shrink the test (it keeps trying until 2).
+      pickN(ADV_GRAMMAR_ITEMS, 2).forEach(function (g) {
+        var gOpts = shuffle(g.opts.slice());
+        qs.push({ skill: "Writing", skillAr: "كتابة", level: "Proficient",
+          prompt: "أكمل الكلمة الناقصة:", promptEn: g.shown,
+          opts: gOpts, correct: gOpts.indexOf(g.target), target: g.target, completed: g.completed });
+      });
       var grammarBuilt = 0;
       shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; })).forEach(function (d) {
-        if (grammarBuilt >= 4) return;
+        if (grammarBuilt >= 2) return;
         var avail = longLinesOf(d);
         if (!avail.length) return;
         var line = avail[Math.floor(Math.random() * avail.length)].l;
@@ -1947,24 +2176,36 @@
         for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg);
         if (!bg) return;
         markDlg(d); usedLines[lineKey(line.en)] = true;
-        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: "أكمل الكلمة الناقصة:", promptEn: bg.shown,
+        qs.push({ skill: "Writing", skillAr: "كتابة", level: "Intermediate",
+          prompt: "أكمل الكلمة الناقصة:", promptEn: bg.shown,
           opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed });
         grammarBuilt++;
       });
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
+      // Round 3.14: ONE is a FIXED ADVANCED (C1) line from ADV_SPEAK_LINES
+      // (1 of 3, random); the other stays random (Intermediate). The
+      // curated line is built FIRST so its dialogue/line is marked used
+      // before the random pool runs.
+      pickN(ADV_SPEAK_LINES, 1).forEach(function (ref) {
+        var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
+        if (!d || !d.lines[ref.li]) return;
+        markDlg(d); usedLines[lineKey(d.lines[ref.li].en)] = true;
+        qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: ref.li, level: "Proficient",
+          prompt: "قُل هذه الجملة بصوتك:", promptEn: d.lines[ref.li].en, speak: true });
+      });
       pickN(allDlg.filter(function (d) {
         return freeDlg(d) && d.lines.length && longLinesOf(d).length;
-      }), 2).forEach(function (d) {
+      }), 1).forEach(function (d) {
         var longLines = longLinesOf(d);
         if (!longLines.length) return;
         var pick = longLines[Math.floor(Math.random() * longLines.length)];
         markDlg(d); usedLines[lineKey(pick.l.en)] = true;
-        qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: pick.i,
+        qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: pick.i, level: "Intermediate",
           prompt: "قُل هذه الجملة بصوتك:", promptEn: pick.l.en, speak: true });
       });
-      // 2 writing: free-text prompts (2 of 12, random), scored on keywords + length.
+      // 2 writing: free-text prompts (2 of 14, random), scored on keywords + length.
       pickN(WRITING_PROMPTS, 2).forEach(function (p) {
-        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en,
+        qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en, level: p.level || "Intermediate",
           keywords: p.keywords, minWords: p.minWords, write: true });
       });
       // Round 3.10 (fix 8): five more PTE-style types — 1 of each per run.
@@ -1973,12 +2214,18 @@
       // Listening 6 (4 + SMW + HIW), Reading 9 (4 passages + reorder + 4
       // vocab-in-context), Speaking 4 (2 + situation + image), Writing 6
       // (4 grammar + 2 writing prompts).
+      // Round 3.14: at least 2 ADVANCED (C1, Proficient) questions in
+      // EVERY section, guaranteed by fixed slots — Listening: 2 curated
+      // listen-lines; Reading: 1 C1 passage + 1 advanced reorder;
+      // Speaking: 1 curated speak-line + the (now advanced) RTS
+      // situation; Writing: 2 fixed advanced grammar items. Total stays
+      // 25, scoring unchanged, every question tagged with its level.
       // (a) Select Missing Word (Listening): TTS reads the sentence
       // without its final word, then a beep; pick the missing word.
       var smw = pickOne(SMW_ITEMS);
       if (smw) {
         var smwOpts = shuffle(smw.opts.slice());
-        qs.push({ skill: "Listening", skillAr: "استماع", smw: true,
+        qs.push({ skill: "Listening", skillAr: "استماع", smw: true, level: smw.level || "Intermediate",
           prompt: "استمع إلى الجملة — الكلمة الأخيرة ناقصة، وستسمع صوتًا (بيب) مكانها. اختر الكلمة الناقصة:",
           promptEn: "Listen: the last word is missing — you will hear a beep where it should be. Choose the missing word:",
           audioText: smw.audio, missing: smw.missing, opts: smwOpts, correct: smwOpts.indexOf(smw.missing) });
@@ -1988,27 +2235,32 @@
       // click the words that differ from what you hear.
       var hiw = pickOne(HIW_ITEMS);
       if (hiw) {
-        qs.push({ skill: "Listening", skillAr: "استماع", hiw: true,
+        qs.push({ skill: "Listening", skillAr: "استماع", hiw: true, level: hiw.level || "Intermediate",
           prompt: "استمع إلى الجملة، واضغط على الكلمات في النص التي تختلف عمّا سمعته:",
           promptEn: "Listen and click the words in the text that are different from what you hear:",
           spoken: hiw.spoken, shown: hiw.shown.slice(), changed: hiw.changed.slice() });
       }
-      // (b) Re-order Paragraph (Reading): adapted from the exam bank
-      // (PTE Re-order Paragraphs items — bank options are already jumbled;
-      // shuffled again per run so the order is never memorised).
-      var reorderPool = (K().pte || []).filter(function (x) { return x.type === "Re-order Paragraphs" && Array.isArray(x.options) && Array.isArray(x.answer) && x.options.length >= 3; });
-      var ro = pickOne(reorderPool);
+      // (b) Re-order Paragraph (Reading): Round 3.14 — FIXED ADVANCED (C1)
+      // paragraphs from ADV_REORDER_ITEMS (1 of 3, random; shuffled per
+      // run so the order is never memorised). Replaces the exam-bank draw:
+      // the bank items carry no difficulty metadata, so they cannot
+      // guarantee an advanced reorder. The exam bank itself still uses
+      // its own items; only the placement draw changes.
+      var ro = pickOne(ADV_REORDER_ITEMS);
       if (ro) {
-        qs.push({ skill: "Reading", skillAr: "قراءة", reorder: true,
+        qs.push({ skill: "Reading", skillAr: "قراءة", reorder: true, level: "Proficient",
           prompt: "رتّب هذه الجمل بالترتيب الصحيح:",
-          promptEn: ro.promptEn || "Put the sentences in the correct order.",
-          sentences: shuffle(ro.options.slice()), answer: ro.answer.slice(), title: ro.titleEn || "" });
+          promptEn: "Put the sentences in the correct order.",
+          sentences: shuffle(ro.answer.slice()), answer: ro.answer.slice(), title: ro.topic });
       }
       // (c) Respond to a Situation (Speaking): open spoken response,
       // scored by keyword coverage of a model answer.
-      var rts = pickOne(RTS_ITEMS);
+      // Round 3.14: the situations are ADVANCED (C1) — formal and
+      // professional — so this slot is Speaking's second guaranteed
+      // advanced question.
+      var rts = pickOne(ADV_RTS_ITEMS);
       if (rts) {
-        qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "situation",
+        qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "situation", level: "Proficient",
           prompt: "ردّ بصوتك على هذا الموقف كما كنت سترد في الحقيقة:",
           promptEn: rts.situationEn, situationAr: rts.situationAr,
           speakKeywords: rts.keywords.slice(), model: rts.model });
@@ -2018,7 +2270,7 @@
       var diPool = (K().pte || []).filter(function (x) { return x.type === "Describe Image" && x.dialogueId && K().byId[x.dialogueId] && DI_KEYWORDS[x.id]; });
       var di = pickOne(diPool);
       if (di) {
-        qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "image",
+        qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "image", level: "Intermediate",
           prompt: "صِف هذه الصورة بصوتك:",
           promptEn: di.promptEn, dialogueId: di.dialogueId,
           speakKeywords: DI_KEYWORDS[di.id].keywords.slice(), model: DI_KEYWORDS[di.id].model });
@@ -2043,6 +2295,10 @@
         prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
         stage.appendChild(prog);
         stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skillAr));
+        // Round 3.14: show this question's level on every question screen
+        // (small bilingual label). "المستوى" first, then the level name in
+        // Arabic + English + its CEFR range.
+        stage.appendChild(mkEl("p", "muted q-level", "المستوى: " + levelChip(q.level || "Intermediate")));
         var box = mkEl("div", "card placement-q");
         box.innerHTML = "<p class='quiz-q'><b>" + esc(q.prompt) + "</b></p>" +
           // Round 3.2 (bug 5): never render promptEn when it equals prompt.
@@ -2154,7 +2410,7 @@
               // mistakes report — transcript vs expected line/model.
               // Never invent a correction: the correction IS the line (or
               // the model answer for open responses).
-              answers.push({ skill: q.skill, ok: okSpeak, score: sc,
+              answers.push({ skill: q.skill, level: q.level, ok: okSpeak, score: sc,
                 detail: q.speakKeywords
                   ? { kind: "speak-open", situation: q.speakKind === "situation" ? q.promptEn : null, situationAr: q.situationAr || null, dialogueId: q.dialogueId || null, heard: res.heard || "", keywords: q.speakKeywords.slice(), model: q.model || null, score: sc }
                   : { kind: "speak-line", line: q.promptEn, lineAr: (q.d && q.d.lines[q.li]) ? q.d.lines[q.li].ar : "", heard: res.heard || "", score: sc } });
@@ -2169,7 +2425,7 @@
           skipBtn.addEventListener("click", function () {
             if (doneSpeak) return;
             doneSpeak = true;
-            answers.push({ skill: q.skill, ok: false, score: null, skipped: true,
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: null, skipped: true,
               detail: { kind: qKind(q), skipped: true, label: qShortLabel(q) } });
             fb.innerHTML = skipExplainHtml();
             recBtn.disabled = true; skipBtn.disabled = true;
@@ -2206,7 +2462,7 @@
             doneWrite = true;
             var r = scoreWriting(text, q);
             var okWrite = r.score >= 60;
-            answers.push({ skill: q.skill, ok: okWrite, score: r.score,
+            answers.push({ skill: q.skill, level: q.level, ok: okWrite, score: r.score,
               detail: { kind: "write", promptAr: q.prompt, promptEn: q.promptEn, text: text, score: r.score, found: (r.found || []).slice(), total: r.total, keywords: q.keywords.slice() } });
             // Round 3.5 (fix 2): list the EXPECTED keywords, so the user can
             // see what was missing — the old parenthetical showed only the
@@ -2226,7 +2482,7 @@
           skipW.addEventListener("click", function () {
             if (doneWrite) return;
             doneWrite = true;
-            answers.push({ skill: q.skill, ok: false, score: null, skipped: true,
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: null, skipped: true,
               detail: { kind: "write", skipped: true, label: q.prompt } });
             fb.innerHTML = skipExplainHtml();
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
@@ -2275,7 +2531,7 @@
             var falsePos = Object.keys(picked).filter(function (k) { return q.changed.indexOf(+k) === -1; }).length;
             var sc = Math.max(0, Math.round((hits - falsePos) / q.changed.length * 100));
             var okH = sc >= 70;
-            answers.push({ skill: q.skill, ok: okH, score: sc,
+            answers.push({ skill: q.skill, level: q.level, ok: okH, score: sc,
               detail: { kind: "hiw", spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: Object.keys(picked).map(function (k) { return +k; }), score: sc } });
             hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip, ci) {
               chip.disabled = true;
@@ -2323,7 +2579,7 @@
             roChosen.forEach(function (si, pos) { if (roShuffled[si] === q.answer[pos]) okN++; });
             var okR = okN === q.answer.length;
             var scR = Math.round(okN / q.answer.length * 100);
-            answers.push({ skill: q.skill, ok: okR, score: scR,
+            answers.push({ skill: q.skill, level: q.level, ok: okR, score: scR,
               detail: { kind: "reorder", answer: q.answer.slice(), chosen: roChosen.map(function (si) { return roShuffled[si]; }), inPlace: okN } });
             fb.innerHTML = explainHtml(okR, q.answer.join(" "),
               "درجتك: <b>" + scR + "%</b>. وضعت " + okN + " من " + q.answer.length + " في موضعها الصحيح. الترتيب الصحيح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
@@ -2422,7 +2678,7 @@
             }
             // Round 3.13: record the answer detail for the detailed
             // mistakes report (question + chosen answer + correct answer).
-            answers.push({ skill: q.skill, ok: ok, score: ok ? 100 : 0, detail: qDetail });
+            answers.push({ skill: q.skill, level: q.level, ok: ok, score: ok ? 100 : 0, detail: qDetail });
             fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn);
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             goNext();
