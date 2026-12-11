@@ -149,6 +149,23 @@
     return false;
   }
   function freePhraseCount() { return (KALIMA.phrases || []).filter(isPhraseFree).length; }
+  // Round 3.10 (fix 4): DISPLAY order for a category — all the FREE
+  // phrases first (consecutive, in original order), then the locked ones
+  // (in original order), so a user entering a category sees free content
+  // immediately instead of hitting locks and getting bored. The FREE SET
+  // NEVER changes: isPhraseFree still reads the ORIGINAL phrasesOfCat
+  // order (every 4th by index) — this only reorders a COPY for display.
+  function phrasesDisplayOrder(cat) {
+    var list = phrasesOfCat(cat);
+    var free = [], locked = [];
+    list.forEach(function (p) { (isPhraseFree(p) ? free : locked).push(p); });
+    return free.concat(locked);
+  }
+  function freeFirst(list) {
+    var free = [], locked = [];
+    list.forEach(function (p) { (isPhraseFree(p) ? free : locked).push(p); });
+    return free.concat(locked);
+  }
   // Phrases bank themes (Volume 4 parts): every one of the 100 categories
   // belongs to exactly one theme. Slugs verified against PARTS.md.
   var PHRASE_THEMES = [
@@ -562,13 +579,20 @@
     var freePool = KALIMA.content.filter(function (d) { return isFree(d); });
     var pick = freePool[(day * 7) % freePool.length];
     var hero = el("div", "hero");
+    // Round 3.10 (fix 1): the placement test is the FIRST thing a new
+    // user must do, so its CTA sits on its OWN ROW at the very top of
+    // the hero — big, gold, 3D — right under the headline, with the
+    // "start by finding your level" line above it. The books button
+    // moves to a second row underneath. (Nav item unchanged.)
     hero.innerHTML =
       "<h1>اتعلّم إنجليزي من مواقف حقيقية مصوّرة 🎬</h1>" +
       "<p class='en-sub'>Learn English from real-life situations</p>" +
+      "<p class='hero-start'>ابدأ أولاً بتحديد مستواك</p>" +
+      "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك</a></div>' +
       "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. ٢٥٪ من الحوارات مجاناً في كل كتاب، والباقي باشتراك شهري $٤٫٩٩.</p>" +
       "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. 25% of the dialogues in every book free, the rest $4.99/month.</p>" +
-      '<div class="cta-row"><a class="btn btn-gold" href="#/books">ابدأ من كتبي 📚</a>' +
-      '<a class="btn btn-ghost" href="#/placement" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)">اختبر مستواك 🎯</a></div>';
+      '<div class="cta-row"><a class="btn btn-ghost" href="#/books">ابدأ من كتبي 📚 <span class="en-gloss">· <bdi>My Books</bdi></span></a></div>';
     view.appendChild(hero);
 
     // Task K: site statistics strip — every number is computed LIVE from
@@ -614,8 +638,8 @@
           onboard.innerHTML = "<div class='level-chip'>" +
             "<span>🎯 مستواك: <b>" + esc(lvl) + "</b> — ابدأ من هذه المرحلة</span>" +
             "<span class='en-sub'>Your level: <b>" + esc(lvl) + "</b> — start from this stage.</span>" +
-            "<a class='btn btn-gold' href='#/plan/day-" + dayN + "'>ابدأ مرحلتك ←</a>" +
-            "<a class='level-retake' href='#/placement'>عيد الاختبار ↺</a></div>";
+            "<a class='btn btn-gold' href='#/plan/day-" + dayN + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a>" +
+            "<a class='level-retake' href='#/placement'>عيد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</a></div>";
         } else if (!dismissed) {
           onboard.innerHTML = "<div class='onboard-banner'>" +
             "<button class='onboard-dismiss' id='onboard-x' aria-label='إغلاق'>×</button>" +
@@ -663,7 +687,7 @@
   }
 
   function vBooks() {
-    view.appendChild(el("h2", "section-title", "كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار"));
+    view.appendChild(el("h2", "section-title", bi("كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار", "My Books")));
     view.appendChild(el("p", "muted", "٢٥٪ من الحوارات في كل كتاب مجاناً (كل حوار رابع) — افتحها من غير حساب. باقي الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
@@ -835,7 +859,7 @@
       var q2 = el("div", "card");
       q2.innerHTML = "<h3>✍️ املأ الفراغ</h3><p>" + esc(d.q2.ar || "") + "</p>" +
         (d.q2.en ? "<p class='ltr muted'>" + esc(d.q2.en) + "</p>" : "") +
-        '<div style="display:flex;gap:.5rem"><input id="q2-in" placeholder="اكتب إجابتك هنا"><button class="btn btn-teal" id="q2-btn">تحقق</button></div>' +
+        '<div style="display:flex;gap:.5rem"><input id="q2-in" dir="ltr" lang="en" style="text-align:left" placeholder="اكتب إجابتك هنا"><button class="btn btn-teal" id="q2-btn">تحقق</button></div>' +
         '<p class="quiz-feedback" id="q2-fb"></p><p class="small muted">تلميح: الجملة دي من قسم "Make it your own" — اكتب جملة من حياتك بالفعل أو التعبير.</p>';
       view.appendChild(q2);
       q2.querySelector("#q2-btn").addEventListener("click", function () {
@@ -879,7 +903,7 @@
       tc.innerHTML = "<h3>🗣️ جرّبها بنفسك (Make it your own)</h3><p><b>" + esc(d.tryit.promptAr) + "</b></p>" +
         "<p class='ltr'>" + esc(d.tryit.promptEn) + "</p>" +
         "<p class='muted'>مثال للرد: <span class='ltr'>" + esc(d.tryit.replyEn) + "</span><br>" + esc(d.tryit.replyAr) + "</p>" +
-        '<textarea id="tryit-in" rows="2" placeholder="اكتب جملتك هنا..."></textarea>' +
+        '<textarea id="tryit-in" rows="2" dir="ltr" lang="en" style="text-align:left" placeholder="اكتب جملتك هنا..."></textarea>' +
         '<p><button class="btn btn-teal" id="tryit-btn">حفظ جملتي</button></p><p class="quiz-feedback" id="tryit-fb"></p>';
       view.appendChild(tc);
       tc.querySelector("#tryit-btn").addEventListener("click", function () {
@@ -1120,7 +1144,7 @@
   }
 
   function vProgress() {
-    view.appendChild(el("h2", "section-title", "تقدّمي"));
+    view.appendChild(el("h2", "section-title", bi("تقدّمي", "My Progress")));
     Store.getStats().then(function (s) {
       var pct = s.totalDialogues ? Math.round((s.completedCount / s.totalDialogues) * 100) : 0;
       var c = el("div", "grid grid-3");
@@ -1152,7 +1176,7 @@
     var u = window.Auth && Auth.user;
     var wrap = el("div");
     wrap.innerHTML =
-      "<h2 class='section-title'>اشتراكي</h2>" +
+      "<h2 class='section-title'>" + bi("اشتراكي", "Membership") + "</h2>" +
       '<div class="grid grid-2">' +
       '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٢٥٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freePhraseCount()) + ' جملة يومية مجانية (من أصل ' + arDigits((KALIMA.phrases || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجاناً</a></p>') + "</div>" +
@@ -1213,7 +1237,7 @@
   // chip): jump straight to that stage's day, remember it as the current
   // day, and highlight + scroll to its card. An invalid day is ignored.
   function vPlan(dayArg) {
-    view.appendChild(el("h2", "section-title", "خطتي — ٣٠ يوم"));
+    view.appendChild(el("h2", "section-title", bi("خطتي — ٣٠ يوم", "My 30-Day Plan")));
     view.appendChild(el("p", "muted", "كل يوم حوارين وتدريبين. أيام المراجعة ٧ و١٤ و٢١، واليوم ٣٠ اختبار نهائي وشهادة."));
     var deepDay = null;
     if (dayArg) {
@@ -1289,7 +1313,7 @@
   function vPhrases(arg) {
     if (arg) { vPhraseCategory(arg); return; }
     var phrases = KALIMA.phrases || [];
-    view.appendChild(el("h2", "section-title", "جمل يومية 💬"));
+    view.appendChild(el("h2", "section-title", bi("جمل يومية 💬", "Daily Phrases")));
     view.appendChild(el("p", "en-sub", "Daily Phrases — real everyday English"));
     view.appendChild(el("p", "muted", arDigits(phrases.length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — اسمع كل جملة بصوت إنجليزي بريطاني، مع النطق بالعربي والترجمة. ٢٥٪ من الجمل في كل قسم مجاناً (كل جملة رابعة)."));
     var searchWrap = el("div", "card");
@@ -1322,6 +1346,7 @@
           (p.ar || "").indexOf(raw) !== -1 ||
           (p.tr || "").indexOf(raw) !== -1;
       });
+      lastHits = freeFirst(lastHits); // free matches first (round 3.10 fix 4)
       renderHits();
     });
     PHRASE_THEMES.forEach(function (t) {
@@ -1345,9 +1370,10 @@
     }
   }
 
-  // One category: its phrases, 50 per page.
+  // One category: its phrases, 50 per page — free phrases first
+  // (consecutive), then locked (round 3.10 fix 4).
   function vPhraseCategory(cat) {
-    var list = phrasesOfCat(cat);
+    var list = phrasesDisplayOrder(cat);
     if (!list.length) { vPhrases(); return; }
     view.appendChild(el("p", "", '<a href="#/phrases">← كل الجمل اليومية</a>'));
     view.appendChild(el("h2", "section-title", catName(cat)));
@@ -1417,7 +1443,9 @@
     var p = phraseById(id);
     if (!p) { vHome(); return; }
     if (!free && !isSubscribed() && !isPhraseFree(p)) { showPhraseUpgrade(p); return; }
-    var cat = phrasesOfCat(p.category);
+    // Prev/next follow the DISPLAY order (free first), like the category
+    // view (round 3.10 fix 4).
+    var cat = phrasesDisplayOrder(p.category);
     var idx = -1;
     for (var i = 0; i < cat.length; i++) if (cat[i].id === p.id) idx = i;
     var prev = idx > 0 ? cat[idx - 1] : null;
@@ -1698,8 +1726,8 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=3.8").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/phrases-meta.json?v=3.8").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=3.10").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json?v=3.10").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -1746,9 +1774,14 @@
     });
   }
 
+  // Round 3.10 (fix 9): bilingual label — Arabic primary + English gloss
+  // beside it, isolated with <bdi> so the English never flips or detaches
+  // in the RTL line. Used for nav, section titles and key buttons.
+  function bi(ar, en) { return esc(ar) + " <span class='en-gloss'>· <bdi>" + esc(en) + "</bdi></span>"; }
+
   /* ---------- public API ---------- */
   window.App = {
-    el: el, esc: esc, toast: toast, navigate: navigate,
+    el: el, esc: esc, bi: bi, toast: toast, navigate: navigate,
     isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
     isBankItemFree: isBankItemFree, freeBankCount: freeBankCount, freeDialogueCount: freeDialogueCount,
     isPhraseFree: isPhraseFree, freePhraseCount: freePhraseCount, phraseById: phraseById,

@@ -125,6 +125,13 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .audio-btn.playing { background: var(--gold-2); border-color: var(--gold-2); }
 /* English subtitle under an Arabic heading/label (Arabic-first home). */
 .en-sub { font-size: .95rem; color: var(--muted); direction: ltr; text-align: left; }
+/* Bilingual labels (round 3.10 fix 9): Arabic primary, English gloss
+   beside it — smaller but visible. <bdi> isolates the English so it
+   never flips or detaches in the RTL line. Inside links/buttons the
+   gloss inherits the text colour at reduced opacity (a fixed muted grey
+   would be unreadable on the gold buttons / teal nav). */
+.en-gloss { font-size: .82em; font-weight: 600; color: var(--muted); }
+a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .hero .en-sub { color: #bcd8d2; }
 .section-title + .en-sub { margin-top: -.6rem; margin-bottom: .8rem; }
 .mode-card h3 { margin-bottom: .1rem; }
@@ -225,8 +232,9 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .explain-verdict { font-weight: 800; color: var(--teal); }
 .explain-block.is-wrong .explain-verdict { color: var(--bad); }
 .explain-en { color: var(--muted); direction: ltr; text-align: left; font-size: 1rem; }
-/* Results pie: pure-SVG donut, 6 skill slices + a darker extruded layer
-   shifted down for the 3D effect, centre hole with the overall %. */
+/* Results pie: pure-SVG donut, 6 skill slices, centre hole with the
+   overall %. Round 3.10: single flat donut — the old darker extruded
+   layer shifted down read as a second pie, so it was removed. */
 .pie-wrap { text-align: center; margin: .5rem auto 1rem; max-width: 340px; }
 .results-pie { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; animation: pieIn .6s ease; }
 @keyframes pieIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
@@ -314,6 +322,62 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 .skill-guide p { margin: .25rem 0; line-height: 1.6; }
 .skill-guide-links { display: flex; flex-wrap: wrap; gap: .4rem .8rem; max-width: 100%; }
 .skill-guide-links a { white-space: normal; }
+
+/* ---------- round 3.10 — hero placement CTA (fix 1) + writing rubric (fix 3) ---------- */
+/* The placement CTA is the first action on the home page: its own row at
+   the top of the hero, big, gold, and visibly 3D — a thick darker-gold
+   bottom edge + drop shadow for depth, pressed down on tap/click. Full
+   width (max 560px) so it is unmissable at 360px too. */
+.hero-start { font-size: 1.3rem; font-weight: 800; color: #fff; margin: .7rem 0 .1rem; }
+.hero-start-en { margin: 0 0 .5rem; }
+.cta-hero { display: block; margin-bottom: .9rem; }
+.btn-3d {
+  background: linear-gradient(180deg, #f2c531 0%, var(--gold-2) 55%, #cfa51e 100%);
+  color: var(--teal);
+  border-bottom: 5px solid #8a6d14;
+  box-shadow: 0 6px 0 #8a6d14, 0 12px 24px rgba(0,0,0,.35);
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+}
+.btn-3d:hover { filter: brightness(1.06); }
+.btn-3d:active { transform: translateY(4px); border-bottom-width: 2px; box-shadow: 0 2px 0 #8a6d14, 0 5px 12px rgba(0,0,0,.3); }
+.placement-hero-cta { display: block; width: 100%; max-width: 560px; margin: 0 auto; font-size: 1.4rem; padding: .85em 1.2em; }
+/* Writing rubric rows (round 3.10 fix 3): one line per criterion — name,
+   verdict mark, short tip. Neutral wording throughout: a criterion can be
+   "needs work" without the answer ever being labelled right/wrong. */
+.rubric { margin-top: .6rem; border-top: 1px dashed var(--line); padding-top: .5rem; }
+.rubric-title { font-weight: 800; color: var(--teal); margin: .2rem 0 .4rem; }
+.rubric-row { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; padding: .2rem 0; font-size: 1rem; line-height: 1.6; }
+/* Placement test questions (round 3.10 fix 5): stems and options are
+   noticeably bigger than the 17px base — stem ~22px, options ~19px —
+   on desktop and at 360px, without breaking layout (full-width options
+   wrap; the stem wraps inside the card). */
+.placement-q .quiz-q { font-size: 1.3rem; line-height: 1.7; }
+.placement-q .quiz-opt { font-size: 1.12rem; padding: .8em 1em; line-height: 1.6; }
+.placement-q > p.ltr { font-size: 1.15rem; }
+.placement-q textarea { font-size: 1.12rem; line-height: 1.7; }
+/* Placement reading passages (round 3.10 fix 7): the passage sits in its
+   own block — gold edge, soft gold background, English LTR, generous
+   line-height — so it reads as a passage, not as another option. */
+.reading-passage { background: var(--gold-soft); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold-2); border-radius: .6rem; padding: .8rem 1rem; margin: .6rem 0; font-size: 1.12rem; line-height: 1.8; }
+.reading-passage-label { font-weight: 800; color: var(--teal); margin: 0 0 .4rem; font-size: 1rem; }
+.reading-passage p { margin: 0; }
+/* Highlight Incorrect Word (round 3.10 fix 8): transcript words are
+   clickable chips; picked words get a gold ring, and after checking the
+   truly changed words show in red. */
+.hiw-words { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+.hiw-word { background: #fff; border: 1px solid var(--line); border-radius: .5rem; padding: .35em .6em; font-size: 1.1rem; cursor: pointer; }
+.hiw-word.hiw-picked { background: var(--gold-soft); border-color: var(--gold-2); box-shadow: 0 0 0 2px var(--gold-2); }
+.hiw-word.hiw-changed { background: #fdecea; border-color: var(--bad); }
+.hiw-word:disabled { cursor: default; }
+/* Describe Image in the placement test: the scene picture fills the card. */
+.di-scene { width: 100%; display: block; max-height: 380px; object-fit: cover; border-radius: .8rem; margin: .5rem 0; }
+.rubric-crit { font-weight: 800; min-width: 7.5rem; }
+.rubric-mark { font-weight: 800; white-space: nowrap; }
+.rubric-mark.good { color: var(--ok); }
+.rubric-mark.mid { color: #8a6d14; }
+.rubric-mark.low { color: var(--bad); }
+.rubric-tip { color: var(--muted); }
+.rubric-en .rubric-crit { min-width: 8.5rem; }
 
 /* ---------- round 3.2 — playback speed control ---------- */
 /* Small inline selector next to listen/play buttons. The site sets
