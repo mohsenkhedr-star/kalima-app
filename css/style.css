@@ -641,7 +641,7 @@ h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
   transition: transform .15s ease;
 }
 .brand:hover .logo { transform: translateY(-1px) scale(1.04); }
-.brand .logo svg { width: 100%; height: 100%; display: block; }
+.brand .logo img { width: 100%; height: 100%; display: block; border-radius: 12px; }
 .brand b { letter-spacing: .14em; }
 
 /* «حدد مستواك» — the one tab eyes must land on first: bright gold border,
@@ -676,3 +676,5 @@ h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
   .brand .logo { width: 40px; height: 40px; }
   .nav-link.nav-cta { font-size: .96rem; padding: .42em .75em; }
 }
+
+/* round 3.33: open-book K logo image (Mohsen chose option 1, 2026-12-14) */
