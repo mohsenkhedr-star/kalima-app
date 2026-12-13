@@ -1,7 +1,7 @@
 // KALIMA website — practice module (v1). Vanilla JS, no libraries.
 // Uses only window.KALIMA, window.Auth, window.Store and window.App helpers.
-// Free tier: 25% of the dialogues in each book (App.isFree — every 4th)
-// and 25% of the exam bank per type (App.isBankItemFree). Non-subscribers
+// Free tier: 50% of the dialogues in each book (App.isFree — every 2nd)
+// and 50% of the exam bank per type (App.isBankItemFree). Non-subscribers
 // only ever train on free content; locked content is never shown to them.
 (function () {
   "use strict";
@@ -1157,6 +1157,44 @@
       questions: [
         { prompt: "حسب الفقرة، ما العيب الرئيسي في العمل المؤقت عبر التطبيقات؟", promptEn: "According to the passage, what is the main drawback of gig work?",
           opts: ["Workers have no fixed salary or protection against illness.", "Workers cannot choose when to work.", "There are too few jobs available.", "The apps are too difficult to use."], correct: 0 }
+      ] },
+    // Round 3.19: 6 more original passages (A2+1, B1+2, B2+2, C1+1)
+    // so retakes rotate instead of repeating (12 -> 18).
+    { id: "R13", level: "A2", levelAr: "سهل", title: "Nour's garden",
+      passage: "Nour has a small garden behind her house. Every morning, she waters the plants before she goes to work. She grows tomatoes, mint, and roses. On Fridays, her neighbours come to drink tea in the garden. Nour gives them fresh mint for their tea. She says the garden makes her happy because it is quiet and green.",
+      questions: [
+        { prompt: "ماذا تعطي نور لجيرانها؟", promptEn: "What does Nour give her neighbours?",
+          opts: ["Fresh mint for their tea.", "Tomatoes from her garden.", "Roses for their houses.", "Tea from the market."], correct: 0 }
+      ] },
+    { id: "R14", level: "B1", levelAr: "متوسط", title: "A surprise party",
+      passage: "Hassan wanted to surprise his mother on her sixtieth birthday. He invited thirty guests but told them to arrive an hour early and park their cars on the next street. When his mother came home, the house was dark and quiet. Then everyone jumped out and shouted, and she laughed with surprise. Later, she told Hassan it was the best birthday of her life, because all her old friends were there together.",
+      questions: [
+        { prompt: "لماذا طلب حسن من الضيوف إيقاف سياراتهم في الشارع المجاور؟", promptEn: "Why did Hassan ask the guests to park on the next street?",
+          opts: ["So his mother would not guess there was a party.", "Because there was no space near the house.", "Because the street was closed that day.", "So the guests could arrive late."], correct: 0 }
+      ] },
+    { id: "R15", level: "B1", levelAr: "متوسط", title: "Learning to swim",
+      passage: "Karim was afraid of deep water, so at the age of thirty he joined a swimming class for adults. At first, he could only swim a few metres before he stopped to hold the side of the pool. His teacher told him to practise breathing slowly and not to hurry. After three months of lessons twice a week, Karim swam the whole length of the pool without stopping. He now takes his children swimming every Saturday.",
+      questions: [
+        { prompt: "ما النصيحة التي أعطاها المدرّب لكريم؟", promptEn: "What advice did the teacher give Karim?",
+          opts: ["To breathe slowly and not hurry.", "To swim every day.", "To hold the side of the pool.", "To bring his children to the class."], correct: 0 }
+      ] },
+    { id: "R16", level: "B2", levelAr: "صعب", title: "The four-day week",
+      passage: "Several companies have recently tested a four-day working week, and the results have surprised many managers. In most trials, employees finished the same amount of work in four days as they had previously done in five. Shorter meetings and fewer interruptions seem to explain much of the change. Workers also reported better sleep and lower stress. Critics warn, however, that the model may not suit hospitals or shops, which must stay open every day. Even so, supporters argue that the question is no longer whether people can work less, but how each industry can adapt.",
+      questions: [
+        { prompt: "حسب الفقرة، كيف أنجز الموظفون العمل نفسه في أربعة أيام؟", promptEn: "According to the passage, how did employees finish the same work in four days?",
+          opts: ["Meetings became shorter and interruptions fewer.", "They worked longer hours each day.", "The companies hired more workers.", "They took their work home at weekends."], correct: 0 }
+      ] },
+    { id: "R17", level: "B2", levelAr: "صعب", title: "Plastic in the sea",
+      passage: "Every year, millions of tonnes of plastic enter the world's oceans, much of it from rivers that carry rubbish from inland cities to the coast. Unlike wood or paper, plastic does not disappear; instead, sunlight breaks it into smaller and smaller pieces. Fish and birds often mistake these pieces for food, and the plastic then moves up the food chain. Cleaning the ocean is extremely difficult, so scientists say the real solution is to stop plastic reaching rivers in the first place. Better collection systems in cities, they argue, would do more than any clean-up ship.",
+      questions: [
+        { prompt: "حسب الفقرة، ما الحل الأفضل لمشكلة البلاستيك في البحر؟", promptEn: "According to the passage, what is the best solution to plastic in the sea?",
+          opts: ["Stop plastic from reaching rivers.", "Send more ships to clean the ocean.", "Teach fish to avoid plastic.", "Make plastic pieces smaller."], correct: 0 }
+      ] },
+    { id: "R18", level: "C1", levelAr: "صعب جدًا", title: "The attention economy",
+      passage: "The most valuable resource of the digital age is not data itself, but the human attention that produces it. Social media platforms are therefore designed less to inform than to hold us: every notification, every endless scroll, is engineered to delay the moment we look away. This design has consequences beyond wasted time. When outrage spreads faster than nuance, public debate becomes louder but poorer, and the slow work of understanding loses to the quick reward of reaction. Reclaiming attention, some argue, is now a civic skill — one that must be practised deliberately, like any other.",
+      questions: [
+        { prompt: "حسب الفقرة، لماذا تُصمَّم منصات التواصل الاجتماعي لإبقائنا عليها؟", promptEn: "According to the passage, why are social media platforms designed to hold our attention?",
+          opts: ["Because human attention is the resource that produces valuable data.", "Because users asked for more notifications.", "Because slow debate is more profitable.", "Because data has no value without advertising."], correct: 0 }
       ] }
   ];
   // Round 3.10 (fix 8): five more PTE-style placement types (1 of each
@@ -1176,7 +1214,14 @@
     { audio: "Despite the initial setbacks, the project was completed ahead of", missing: "schedule",
       opts: ["schedule", "budget", "meeting", "office"], level: "Proficient" },
     { audio: "After the storm, the coastal town was left without electricity or running", missing: "water",
-      opts: ["water", "power", "gas", "food"], level: "Proficient" }
+      opts: ["water", "power", "gas", "food"], level: "Proficient" },
+    // Round 3.19: 3 more original items (5 -> 8).
+    { audio: "The library closes at eight in the", missing: "evening",
+      opts: ["evening", "morning", "afternoon", "weekend"], level: "Basic" },
+    { audio: "She apologised for the delay and promised to reply by", missing: "tomorrow",
+      opts: ["tomorrow", "yesterday", "tonight", "midnight"], level: "Intermediate" },
+    { audio: "The committee postponed its decision until further evidence could be", missing: "gathered",
+      opts: ["gathered", "written", "spoken", "forgotten"], level: "Proficient" }
   ];
   // (e) Highlight Incorrect Word — TTS speaks the CORRECT text while the
   // screen shows a transcript with `changed` words deliberately
@@ -1199,7 +1244,17 @@
       changed: [3, 10], level: "Proficient" },
     { spoken: "Rising sea levels pose a serious threat to coastal cities around the world.",
       shown: ["Growing", "sea", "levels", "pose", "a", "serious", "risk", "to", "coastal", "cities", "around", "the", "world."],
-      changed: [0, 6], level: "Proficient" }
+      changed: [0, 6], level: "Proficient" },
+    // Round 3.19: 3 more original items (5 -> 8), 2 changed words each.
+    { spoken: "The museum opens at nine and closes at five every day.",
+      shown: ["The", "library", "opens", "at", "nine", "and", "closes", "at", "six", "every", "day."],
+      changed: [1, 8], level: "Intermediate" },
+    { spoken: "He sold his old car and bought a bicycle instead.",
+      shown: ["He", "sold", "his", "new", "car", "and", "bought", "a", "motorbike", "instead."],
+      changed: [3, 8], level: "Intermediate" },
+    { spoken: "The new regulations require companies to publish their emissions data annually.",
+      shown: ["The", "new", "rules", "require", "companies", "to", "publish", "their", "emissions", "data", "monthly."],
+      changed: [2, 10], level: "Proficient" }
   ];
   // (c) Respond to a Situation — the user answers aloud as they would in
   // real life. The response is open, so scoring is keyword coverage of
@@ -1221,7 +1276,28 @@
     { situationAr: "مالك الشقة يريد رفع الإيجار بنسبة 20٪. تفاوض معه بأدب.",
       situationEn: "Your landlord wants to raise the rent by 20%. Negotiate with him politely.",
       model: "I understand prices have gone up, but a 20% increase is too much for me. Could we agree on a smaller rise, or a longer contract at the current rent?",
-      keywords: ["increase", "smaller", "contract", "rent"] }
+      keywords: ["increase", "smaller", "contract", "rent"] },
+    // Round 3.19: 5 more original advanced situations (3 -> 8).
+    { situationAr: "عميل غاضب يتصل لأن طلبه وصل متأخرًا وتلف جزئيًا. اعتذر واعرض حلًا.",
+      situationEn: "An angry customer calls because his order arrived late and partly damaged. Apologise and offer a solution.",
+      model: "I am very sorry your order arrived late and damaged. We will send a replacement today, and I will refund the delivery charge.",
+      keywords: ["sorry", "damaged", "replacement", "refund"] },
+    { situationAr: "تريد أن تطلب من مديرك العمل من البيت يومين في الأسبوع. اشرح أسبابك بأدب.",
+      situationEn: "You want to ask your manager to work from home two days a week. Explain your reasons politely.",
+      model: "I would like to request working from home two days a week. It would save me two hours of travel, and I will be available online all day.",
+      keywords: ["request", "home", "travel", "available"] },
+    { situationAr: "جارك يشغّل موسيقى صاخبة كل ليلة. تحدث معه بأدب عن المشكلة.",
+      situationEn: "Your neighbour plays loud music every night. Speak to him politely about the problem.",
+      model: "Excuse me, the music at night is quite loud and my children cannot sleep. Would you mind turning it down after ten?",
+      keywords: ["music", "loud", "sleep", "down"] },
+    { situationAr: "في مقابلة عمل، سُئلت عن أكبر نقطة ضعف لديك. أجب بصدق وذكاء.",
+      situationEn: "In a job interview, you are asked about your biggest weakness. Answer honestly and cleverly.",
+      model: "My biggest weakness is that I sometimes spend too long checking details. I am learning to manage my time better and to prioritise tasks.",
+      keywords: ["weakness", "details", "time", "prioritise"] },
+    { situationAr: "صديقك اقترض منك مالًا منذ شهرين ولم يرده. ذكّره بأدب.",
+      situationEn: "Your friend borrowed money from you two months ago and has not returned it. Remind him politely.",
+      model: "I hope you are well. I just wanted to remind you about the money you borrowed two months ago. Could you return it this week, please?",
+      keywords: ["remind", "borrowed", "return", "week"] }
   ];
   // Round 3.14: ADVANCED (C1) Re-order Paragraphs — original academic /
   // professional paragraphs (4 sentences each). Replaces the exam-bank
@@ -1249,6 +1325,42 @@
         "Without bees, farmers would have to pollinate their crops by hand, which would be slow and extremely expensive.",
         "Yet bee numbers have fallen sharply in recent decades, largely because of pesticides and habitat loss.",
         "Protecting bees is therefore not just an environmental issue, but an economic one as well."
+      ] },
+    // Round 3.19: 5 more original advanced paragraphs (3 -> 8).
+    { topic: "Sleep and memory",
+      answer: [
+        "For decades, scientists treated sleep as a passive state in which the brain simply switched off.",
+        "Research has since shown that the sleeping brain is remarkably active, replaying the day's experiences.",
+        "During deep sleep, fragile new memories are transferred into long-term storage.",
+        "This is why students who sleep well after studying remember far more than those who stay up all night."
+      ] },
+    { topic: "Urban trees",
+      answer: [
+        "A single street tree can lower the temperature of the pavement around it by several degrees.",
+        "Its leaves also trap dust and absorb rainwater that would otherwise overwhelm drains.",
+        "Despite these benefits, many cities remove trees to widen roads or build car parks.",
+        "Planners now argue that green streets should be treated as infrastructure, not decoration."
+      ] },
+    { topic: "The printing press",
+      answer: [
+        "Before printing, books were copied by hand, so a single volume could cost as much as a house.",
+        "Gutenberg's press changed this by making hundreds of identical copies from one set of type.",
+        "As books became cheaper, literacy spread beyond priests and wealthy merchants.",
+        "Within a century, printed ideas were reshaping religion, science and politics across Europe."
+      ] },
+    { topic: "Ocean currents",
+      answer: [
+        "Ocean currents move enormous amounts of warm water from the tropics towards the poles.",
+        "This transport keeps coastal climates far milder than latitude alone would predict.",
+        "If these currents weakened, some regions could cool sharply even as the planet warms.",
+        "Scientists therefore monitor them closely as an early warning system for climate change."
+      ] },
+    { topic: "Learning music",
+      answer: [
+        "Children who learn a musical instrument practise listening with unusual precision.",
+        "They must distinguish pitch, rhythm and timing at the same time, often in a group.",
+        "Studies link this training to stronger memory and better performance in languages.",
+        "The benefit seems to come not from talent, but from years of structured practice."
       ] }
   ];
   // Round 3.14: ADVANCED (C1) grammar fill-in-blank — third conditional
@@ -1289,7 +1401,68 @@
       completed: "By the time the committee reached a verdict, the evidence had been destroyed.",
       meaningAr: "بحلول الوقت الذي توصّلت فيه اللجنة إلى الحكم، كانت الأدلة قد دُمّرت.",
       explainAr: "هذا هو الماضي التام في صيغة المبني للمجهول (Past Perfect Passive): «had been + التصريف الثالث». استُخدم لأن تدمير الأدلة اكتمل قبل حدث آخر في الماضي، وهو وصول اللجنة إلى الحكم «reached a verdict»، و«By the time» تعني «بحلول الوقت الذي...». لماذا تخطئ بقية الخيارات؟ «has been destroyed» مضارع تام يربط الحدث بالحاضر ولا يصح مع ماضٍ منتهٍ مثل «reached»؛ و«is destroyed» مبني للمجهول في المضارع، أي يحدث الآن؛ و«will be destroyed» مستقبل يجعل التدمير بعد الحكم، وهو عكس معنى «By the time».",
-      explainEn: "This is the past perfect passive: “had been + past participle”, used because the evidence was destroyed before another past event — the committee reaching its verdict (“By the time...” = “before that moment”). Why the others fail: “has been destroyed” is present perfect, linking the action to now, which clashes with the finished past “reached”; “is destroyed” is present passive — happening now; “will be destroyed” is future, putting the destruction after the verdict, the opposite of “by the time”." }
+      explainEn: "This is the past perfect passive: “had been + past participle”, used because the evidence was destroyed before another past event — the committee reaching its verdict (“By the time...” = “before that moment”). Why the others fail: “has been destroyed” is present perfect, linking the action to now, which clashes with the finished past “reached”; “is destroyed” is present passive — happening now; “will be destroyed” is future, putting the destruction after the verdict, the opposite of “by the time”." },
+    // Round 3.19 (Mohsen: repeats noticed): 8 more original C1 items —
+    // mixed conditional, "high time", "Not only" inversion, cleft
+    // sentence, "would rather + past", participle clause,
+    // "no sooner...than", future perfect passive. Same 3.18 explanation
+    // format (meaning + why every wrong option fails, AR + EN).
+    { shown: "If she had taken the job in Dubai, she ________ there now.",
+      opts: ["would be living", "would have lived", "will live", "lived"],
+      target: "would be living",
+      completed: "If she had taken the job in Dubai, she would be living there now.",
+      meaningAr: "لو كانت قد قبلت الوظيفة في دبي، لكانت تعيش هناك الآن.",
+      explainAr: "هذه جملة شرطية مختلطة (Mixed Conditional): الشرط في الماضي «If she had taken» (لم يحدث)، لكن النتيجة في الحاضر بدليل كلمة «now»، فتأتي النتيجة «would be + الفعل بـ-ing»: would be living. لماذا تخطئ بقية الخيارات؟ «would have lived» نتيجة في الماضي، وتناسب جملة بلا «now»؛ و«will live» مستقبل بسيط لا يصح بعد شرط افتراضي في الماضي؛ و«lived» ماضٍ بسيط يذكر حقيقة، ولا يعبّر عن نتيجة افتراضية.",
+      explainEn: "This is a mixed conditional: the condition is unreal past (“If she had taken” — she did not), but the result is in the present, as “now” shows, so the result is “would be + -ing”: would be living. Why the others fail: “would have lived” puts the result in the past and fits a sentence without “now”; “will live” is simple future and cannot follow an unreal past condition; “lived” is simple past — a fact, not a hypothetical result." },
+    { shown: "It is high time we ________, or we will miss the train.",
+      opts: ["left", "leave", "have left", "will leave"],
+      target: "left",
+      completed: "It is high time we left, or we will miss the train.",
+      meaningAr: "حان الوقت فعلًا لأن نغادر. القطار يغادر بعد عشر دقائق.",
+      explainAr: "بعد عبارة «It is high time» (حان الوقت فعلًا) يأتي الفعل في الماضي البسيط رغم أن المعنى حاضر أو مستقبل قريب: «It is high time we left». الماضي هنا لا يعني أن المغادرة حدثت، بل يفيد أن الوقت تأخر أصلًا. لماذا تخطئ بقية الخيارات؟ «leave» مضارع لا يصح في هذه التركيبة الثابتة؛ و«have left» مضارع تام يعني أننا غادرنا بالفعل، وهو عكس المعنى؛ و«will leave» مستقبل لا يدخل في تركيبة «high time».",
+      explainEn: "After “It is high time” the verb goes into the simple past, even though the meaning is present or near future: “It is high time we left”. The past form does not mean we already left — it signals that we are already late. Why the others fail: “leave” (present) does not fit this fixed structure; “have left” means we have already gone, the opposite of the meaning; “will leave” (future) never follows “high time”." },
+    { shown: "Not only ________ late, but she also forgot the documents.",
+      opts: ["was she", "she was", "is she", "she is"],
+      target: "was she",
+      completed: "Not only was she late, but she also forgot the documents.",
+      meaningAr: "لم تكن متأخرة فحسب، بل نسيت المستندات أيضًا.",
+      explainAr: "عندما تبدأ الجملة بـ«Not only» يحدث قلب (Inversion): يتقدّم الفعل المساعد على الفاعل كما في السؤال: «Not only was she late». والزمن ماضٍ لأن بقية الجملة في الماضي «forgot». لماذا تخطئ بقية الخيارات؟ «she was» ترتيب عادي بلا قلب، ولا يصح بعد «Not only» في أول الجملة؛ و«is she» فيها قلب لكنها مضارع يتعارض مع «forgot»؛ و«she is» بلا قلب وفي المضارع معًا.",
+      explainEn: "When a sentence begins with “Not only”, the auxiliary and subject invert, as in a question: “Not only was she late”. The tense is past because the rest of the sentence is past (“forgot”). Why the others fail: “she was” is normal word order with no inversion, which cannot follow sentence-initial “Not only”; “is she” inverts but is present tense, clashing with “forgot”; “she is” has neither inversion nor the right tense." },
+    { shown: "It was the noise ________ kept me awake all night.",
+      opts: ["that", "what", "who", "whom"],
+      target: "that",
+      completed: "It was the noise that kept me awake all night.",
+      meaningAr: "الضوضاء هي التي أبقتني مستيقظًا طوال الليل.",
+      explainAr: "هذه جملة مشقوقة (Cleft Sentence) للتركيز على «the noise»: التركيبة «It was + الشيء المراد التركيز عليه + that + بقية الجملة». لماذا تخطئ بقية الخيارات؟ «what» لا تأتي في هذه التركيبة بعد «It was»؛ و«who» و«whom» ضميرا وصل للأشخاص، و«the noise» شيء لا شخص، فلا يصحان هنا.",
+      explainEn: "This is a cleft sentence focusing on “the noise”: the pattern is “It was + the focused thing + that + the rest of the sentence”. Why the others fail: “what” never appears in this pattern after “It was”; “who” and “whom” are relative pronouns for people, and “the noise” is a thing, not a person." },
+    { shown: "I would rather you ________ tell anyone about this.",
+      opts: ["didn't", "don't", "won't", "haven't"],
+      target: "didn't",
+      completed: "I would rather you didn't tell anyone about this.",
+      meaningAr: "أفضّل ألا تخبر أحدًا بهذا الأمر.",
+      explainAr: "بعد «would rather + فاعل آخر» يأتي الفعل في الماضي البسيط رغم أن المعنى حاضر أو مستقبل: «I would rather you didn't tell anyone». الماضي هنا يفيد أن الأمر تفضيل افتراضي، لا أنه حدث في الماضي. لماذا تخطئ بقية الخيارات؟ «don't» مضارع لا يصح في هذه التركيبة؛ و«won't» مستقبل منفي لا يدخل بعد «would rather» بهذا المعنى؛ و«haven't tell» تركيبة خاطئة أصلًا، لأن «haven't» يحتاج التصريف الثالث «told».",
+      explainEn: "After “would rather + a different subject”, the verb goes into the simple past even though the meaning is present or future: “I would rather you didn't tell anyone”. The past form marks a hypothetical preference, not a past event. Why the others fail: “don't” (present) does not fit this structure; “won't” (negative future) cannot follow “would rather” with this meaning; “haven't tell” is not even a possible form — “haven't” needs the past participle “told”." },
+    { shown: "________ the instructions carefully, she assembled the shelf without any problems.",
+      opts: ["Having read", "Read", "To reading", "She read"],
+      target: "Having read",
+      completed: "Having read the instructions carefully, she assembled the shelf without any problems.",
+      meaningAr: "بعد أن قرأت التعليمات بعناية، ركّبت الرف دون أي مشاكل.",
+      explainAr: "هذه جملة وصفية بالتصريف (Participle Clause): «Having read» تعني «بعد أن قرأت»، وتفيد أن فعل القراءة اكتمل قبل فعل التركيب، وفاعل الجملتين واحد وهو «she». لماذا تخطئ بقية الخيارات؟ «Read» وحدها في أول الجملة تُقرأ أمرًا («اقرأ التعليمات») ولا ترتبط ببقية الجملة؛ و«To reading» تركيبة غير صحيحة؛ و«She read» جملة كاملة تحتاج أداة ربط مثل «After» أو «and»، ولا يصح وصلها بفاصلة فقط.",
+      explainEn: "This is a participle clause: “Having read” means “after she had read”, showing the reading finished before the assembling, with the same subject (“she”) for both actions. Why the others fail: “Read” alone at the start reads as a command (“Read the instructions”) and does not connect to the rest; “To reading” is not a possible form; “She read” is a full clause that needs a linker such as “After” or “and” — a comma alone cannot join it." },
+    { shown: "No sooner had we sat down ________ the phone rang.",
+      opts: ["than", "when", "then", "that"],
+      target: "than",
+      completed: "No sooner had we sat down than the phone rang.",
+      meaningAr: "ما إن جلسنا حتى رنّ الهاتف.",
+      explainAr: "التركيبة الثابتة هي «No sooner had + الفاعل + التصريف الثالث + than + جملة في الماضي البسيط»، وتعني «ما إن... حتى...» لحدثين متتابعين مباشرة. لماذا تخطئ بقية الخيارات؟ «when» تأتي مع تركيبة أخرى هي «Hardly/Scarcely had... when» لا مع «No sooner»؛ و«then» ظرف بمعنى «ثم» لا يربط الجملتين هنا؛ و«that» لا تدخل في هذه التركيبة أصلًا.",
+      explainEn: "The fixed pattern is “No sooner had + subject + past participle + than + simple-past clause”, meaning one event happened immediately after the other. Why the others fail: “when” belongs to the sister pattern “Hardly/Scarcely had... when”, not to “No sooner”; “then” is an adverb (“next”) and cannot link the two clauses here; “that” never appears in this pattern." },
+    { shown: "By this time next year, the new hospital ________.",
+      opts: ["will have been built", "will build", "is building", "has build"],
+      target: "will have been built",
+      completed: "By this time next year, the new hospital will have been built.",
+      meaningAr: "بحلول هذا الوقت من العام المقبل، سيكون المستشفى الجديد قد بُني.",
+      explainAr: "هذا هو المستقبل التام في صيغة المبني للمجهول (Future Perfect Passive): «will have been + التصريف الثالث». استُخدم لأن عبارة «By this time next year» تحدد نقطة في المستقبل سيكون البناء قد اكتمل قبلها، والمستشفى وقع عليه فعل البناء فهو مبني للمجهول. لماذا تخطئ بقية الخيارات؟ «will build» مبني للمعلوم يجعل المستشفى هو من يبني؛ و«is building» مضارع مستمر مبني للمعلوم أيضًا ولا يناسب نقطة مستقبلية؛ و«has build» تركيبة خاطئة، لأن «has» يحتاج التصريف الثالث «built».",
+      explainEn: "This is the future perfect passive: “will have been + past participle”, used because “By this time next year” sets a future point by which the building will already be complete — and the hospital receives the action, so it is passive. Why the others fail: “will build” is active and makes the hospital the builder; “is building” is present continuous, also active, and does not fit a future deadline; “has build” is not a possible form — “has” needs the past participle “built”." }
   ];
   // Round 3.14: curated ADVANCED (C1) dialogue lines for the two fixed
   // listening slots and the one fixed speak-a-line slot — the longest,
@@ -1300,12 +1473,25 @@
     { dialogueId: "06-12", li: 0 }, // "Inflation is squeezing our customers' purchasing power…"
     { dialogueId: "06-19", li: 1 }, // "That's a consequential commitment for a small institution…"
     { dialogueId: "06-15", li: 0 }, // "The energy audit suggests rooftop solar could reduce…"
-    { dialogueId: "V3-31", li: 0 }  // "I've been grappling with a lot of stress at work recently…"
+    { dialogueId: "V3-31", li: 0 }, // "I've been grappling with a lot of stress at work recently…"
+    // Round 3.19: widened 4 -> 10 (verified ids/lines/translations).
+    { dialogueId: "06-20", li: 2 }, // "We've moved the proposed crossing, and we plan to phase in…"
+    { dialogueId: "06-11", li: 2 }, // "Would the agreement give either council the power to enact laws…"
+    { dialogueId: "06-12", li: 1 }, // "We could absorb part of the cost increase… profit margin."
+    { dialogueId: "06-14", li: 0 }, // "The textiles are on loan for the touring exhibition…"
+    { dialogueId: "06-19", li: 4 }, // "It looks as though we have some common ground…"
+    { dialogueId: "06-17", li: 2 }  // "I checked the archive and spoke to the photographer…"
   ];
   var ADV_SPEAK_LINES = [
     { dialogueId: "05-04", li: 5 }, // "Of course. I'll check whether the payment went through…"
     { dialogueId: "V01-10-03", li: 2 }, // "It's none of my business what you post about yourself…"
-    { dialogueId: "V3-26", li: 1 }  // "Oh no, that's awful. Come and sit down, take a moment to cool off…"
+    { dialogueId: "V3-26", li: 1 }, // "Oh no, that's awful. Come and sit down, take a moment to cool off…"
+    // Round 3.19: widened 3 -> 8 (verified ids/lines/translations).
+    { dialogueId: "V3-08", li: 2 }, // "I knocked back the hotel's offer to move the booking…"
+    { dialogueId: "V3-12", li: 0 }, // "Liam, we need to talk. I can't put up with this any more…"
+    { dialogueId: "V3-31", li: 4 }, // "I need to come to terms with the fact that I can't do everything."
+    { dialogueId: "06-04", li: 4 }, // "I'll keep that in mind — I don't want to put my foot in it…"
+    { dialogueId: "V3-23", li: 0 }  // "Hi, it's Emma. I feel terrible this morning, so I'll have to throw a sickie…"
   ];
   // (d) Describe Image — adapted from the exam-bank items that carry a
   // dialogueId (PTE-021..025), so the dialogue's scene picture shows.
@@ -2309,8 +2495,16 @@
     });
   }
 
+  // Round 3.19 (Mohsen: questions repeated across retakes): recently-seen
+  // placement item keys persist in Store ("placementSeen", capped at the
+  // last 300 = ~12 runs). buildQuestions prefers unseen items from every
+  // pool and only reuses seen ones when a pool is exhausted.
+  var placementSeen = [];
   function renderPlacement(el) {
     stopAudio();
+    Store.get("placementSeen", []).then(function (v) {
+      if (Array.isArray(v)) placementSeen = v;
+    });
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
     el.appendChild(mkEl("p", "muted", "٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
@@ -2386,6 +2580,25 @@
       // No duplicate inside one run: a dialogue, line, verb or quiz used by
       // one skill never reappears in another skill in the same run.
       var qs = [];
+      var seenSet = {};
+      placementSeen.forEach(function (k) { seenSet[k] = true; });
+      var drawnKeys = [];
+      // Prefer unseen items; fill from seen only when the pool runs out.
+      function pickFresh(pool, n, keyFn) {
+        var unseen = [], seen = [];
+        pool.forEach(function (x) { (seenSet[keyFn(x)] ? seen : unseen).push(x); });
+        return shuffle(unseen).concat(shuffle(seen)).slice(0, n);
+      }
+      function pickFreshOne(pool, keyFn) {
+        var r = pickFresh(pool, 1, keyFn);
+        return r.length ? r[0] : null;
+      }
+      // Dialogue draws: unseen dialogues first (stable within each half).
+      function unseenFirst(list) {
+        var unseen = [], seen = [];
+        list.forEach(function (d) { (seenSet["dlg:" + d.id] ? seen : unseen).push(d); });
+        return unseen.concat(seen);
+      }
       var allDlg = K().content || [];
       var shuffled = shuffle(allDlg);
       var usedDlg = {}, usedVerbs = {}, usedLines = {};
@@ -2399,7 +2612,7 @@
       // 4 listening: play a line, "What did the speaker say?" + 3 distractor lines.
       // Only lines with real content (>= 10 chars) are used.
       // Round 3.14: TWO of the four are FIXED ADVANCED (C1) items — curated
-      // hard dialogue lines from ADV_LISTEN_LINES (2 of 4, random) — so
+      // hard dialogue lines from ADV_LISTEN_LINES (2 of 10, random) — so
       // every run tests advanced listening; the other two stay random
       // (Intermediate). The curated items are built FIRST so their
       // dialogues/lines are marked used before the random pools run.
@@ -2413,18 +2626,26 @@
         qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li, level: level,
           prompt: "استمع إلى الجملة، ثم اختر ما قيل بالضبط:", promptEn: "Listen to the sentence, then choose exactly what was said:", opts: opts, correct: opts.indexOf(line.en), audio: true });
       }
-      pickN(ADV_LISTEN_LINES, 2).forEach(function (ref) {
+      var advListenPool = [], advListenDlg = {};
+      shuffle(ADV_LISTEN_LINES.slice()).forEach(function (ref) {
+        if (advListenDlg[ref.dialogueId]) return;
+        advListenDlg[ref.dialogueId] = true;
+        advListenPool.push(ref);
+      });
+      pickFresh(advListenPool, 2, function (r) { return "advlisten:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
         var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
         if (!d || !d.lines[ref.li]) return;
+        drawnKeys.push("advlisten:" + ref.dialogueId + ":" + ref.li, "dlg:" + d.id);
         addListenItem(d, { l: d.lines[ref.li], i: ref.li }, "Proficient");
       });
-      var listenPool = shuffled.filter(function (d) {
+      var listenPool = unseenFirst(shuffled.filter(function (d) {
         return freeDlg(d) && d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
-      }).slice(0, 2);
+      })).slice(0, 2);
       listenPool.forEach(function (d) {
         var longLines = longLinesOf(d);
         if (!longLines.length) return;
         var pick = longLines[Math.floor(Math.random() * longLines.length)];
+        drawnKeys.push("dlg:" + d.id);
         addListenItem(d, pick, "Intermediate");
       });
       // Round 3.10 (fix 7): Reading is now PASSAGE comprehension (APEUni
@@ -2443,7 +2664,8 @@
       var byLevel = { A2: [], B1: [], B2: [], C1: [] };
       READING_PASSAGES.forEach(function (rp) { byLevel[rp.level].push(rp); });
       ["A2", "B1", "B2", "C1"].forEach(function (lv) {
-        var rp = pickOne(byLevel[lv]);
+        var rp = pickFreshOne(byLevel[lv], function (x) { return "passage:" + x.id; });
+        if (rp) drawnKeys.push("passage:" + rp.id);
         if (!rp) return;
         var rq = pickOne(rp.questions);
         if (!rq) return;
@@ -2457,8 +2679,10 @@
       // under Reading (understanding words in context is reading).
       var pvAll = [];
       allDlg.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push({ p: p, d: d }); }); });
-      pickN(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 4).forEach(function (e) {
+      pickFresh(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 4,
+        function (e) { return "verb:" + lineKey(e.p.verb); }).forEach(function (e) {
         var p = e.p;
+        drawnKeys.push("verb:" + lineKey(p.verb), "dlg:" + e.d.id);
         usedVerbs[lineKey(p.verb)] = true; markDlg(e.d);
         // Round 3.5 (additional find): distractors must be unambiguous —
         // never another meaning of the SAME verb (47 verbs carry several
@@ -2491,11 +2715,12 @@
       // runs out) — a dialogue whose lines yield no good blank must not
       // shrink the test below 25 questions.
       // Round 3.14: TWO of the four are FIXED ADVANCED (C1) items from
-      // ADV_GRAMMAR_ITEMS (2 of 4, random) — inversion, reduced relative,
+      // ADV_GRAMMAR_ITEMS (2 of 12, random) — inversion, reduced relative,
       // past perfect passive; the other two stay random dialogue lines
       // (Intermediate). The fixed items are built FIRST so the random
       // grammar pool cannot shrink the test (it keeps trying until 2).
-      pickN(ADV_GRAMMAR_ITEMS, 2).forEach(function (g) {
+      pickFresh(ADV_GRAMMAR_ITEMS, 2, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
+        drawnKeys.push("advgrammar:" + g.shown);
         var gOpts = shuffle(g.opts.slice());
         qs.push({ skill: "Writing", skillAr: "كتابة", level: "Proficient",
           prompt: "أكمل الكلمة الناقصة:", promptEn: g.shown,
@@ -2503,7 +2728,7 @@
           meaningAr: g.meaningAr || "", explainAr: g.explainAr || "", explainEn: g.explainEn || "" });
       });
       var grammarBuilt = 0;
-      shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; })).forEach(function (d) {
+      unseenFirst(shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; }))).forEach(function (d) {
         if (grammarBuilt >= 2) return;
         var avail = longLinesOf(d);
         if (!avail.length) return;
@@ -2518,6 +2743,7 @@
         var bg = null;
         for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg, line.ar);
         if (!bg) return;
+        drawnKeys.push("dlg:" + d.id);
         markDlg(d); usedLines[lineKey(line.en)] = true;
         qs.push({ skill: "Writing", skillAr: "كتابة", level: "Intermediate",
           prompt: "أكمل الكلمة الناقصة:", promptEn: bg.shown,
@@ -2527,19 +2753,21 @@
       });
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
       // Round 3.14: ONE is a FIXED ADVANCED (C1) line from ADV_SPEAK_LINES
-      // (1 of 3, random); the other stays random (Intermediate). The
+      // (1 of 8, random); the other stays random (Intermediate). The
       // curated line is built FIRST so its dialogue/line is marked used
       // before the random pool runs.
-      pickN(ADV_SPEAK_LINES, 1).forEach(function (ref) {
+      pickFresh(ADV_SPEAK_LINES, 1, function (r) { return "advspeak:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
         var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
         if (!d || !d.lines[ref.li]) return;
+        drawnKeys.push("advspeak:" + ref.dialogueId + ":" + ref.li, "dlg:" + d.id);
         markDlg(d); usedLines[lineKey(d.lines[ref.li].en)] = true;
         qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: ref.li, level: "Proficient",
           prompt: "قُل هذه الجملة بصوتك:", promptEn: d.lines[ref.li].en, speak: true });
       });
-      pickN(allDlg.filter(function (d) {
+      pickFresh(allDlg.filter(function (d) {
         return freeDlg(d) && d.lines.length && longLinesOf(d).length;
-      }), 1).forEach(function (d) {
+      }), 1, function (d) { return "dlg:" + d.id; }).forEach(function (d) {
+        drawnKeys.push("dlg:" + d.id);
         var longLines = longLinesOf(d);
         if (!longLines.length) return;
         var pick = longLines[Math.floor(Math.random() * longLines.length)];
@@ -2548,7 +2776,8 @@
           prompt: "قُل هذه الجملة بصوتك:", promptEn: pick.l.en, speak: true });
       });
       // 2 writing: free-text prompts (2 of 14, random), scored on keywords + length.
-      pickN(WRITING_PROMPTS, 2).forEach(function (p) {
+      pickFresh(WRITING_PROMPTS, 2, function (p) { return "writing:" + p.en; }).forEach(function (p) {
+        drawnKeys.push("writing:" + p.en);
         qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en, level: p.level || "Intermediate",
           keywords: p.keywords, minWords: p.minWords, write: true });
       });
@@ -2566,7 +2795,8 @@
       // 25, scoring unchanged, every question tagged with its level.
       // (a) Select Missing Word (Listening): TTS reads the sentence
       // without its final word, then a beep; pick the missing word.
-      var smw = pickOne(SMW_ITEMS);
+      var smw = pickFreshOne(SMW_ITEMS, function (x) { return "smw:" + x.audio; });
+      if (smw) drawnKeys.push("smw:" + smw.audio);
       if (smw) {
         var smwOpts = shuffle(smw.opts.slice());
         qs.push({ skill: "Listening", skillAr: "استماع", smw: true, level: smw.level || "Intermediate",
@@ -2577,7 +2807,8 @@
       // (e) Highlight Incorrect Word (Listening): TTS speaks the CORRECT
       // text while the screen shows a transcript with some words changed;
       // click the words that differ from what you hear.
-      var hiw = pickOne(HIW_ITEMS);
+      var hiw = pickFreshOne(HIW_ITEMS, function (x) { return "hiw:" + x.spoken; });
+      if (hiw) drawnKeys.push("hiw:" + hiw.spoken);
       if (hiw) {
         qs.push({ skill: "Listening", skillAr: "استماع", hiw: true, level: hiw.level || "Intermediate",
           prompt: "استمع إلى الجملة، واضغط على الكلمات في النص التي تختلف عمّا سمعته:",
@@ -2585,12 +2816,13 @@
           spoken: hiw.spoken, shown: hiw.shown.slice(), changed: hiw.changed.slice() });
       }
       // (b) Re-order Paragraph (Reading): Round 3.14 — FIXED ADVANCED (C1)
-      // paragraphs from ADV_REORDER_ITEMS (1 of 3, random; shuffled per
+      // paragraphs from ADV_REORDER_ITEMS (1 of 8, random; shuffled per
       // run so the order is never memorised). Replaces the exam-bank draw:
       // the bank items carry no difficulty metadata, so they cannot
       // guarantee an advanced reorder. The exam bank itself still uses
       // its own items; only the placement draw changes.
-      var ro = pickOne(ADV_REORDER_ITEMS);
+      var ro = pickFreshOne(ADV_REORDER_ITEMS, function (x) { return "reorder:" + x.topic; });
+      if (ro) drawnKeys.push("reorder:" + ro.topic);
       if (ro) {
         qs.push({ skill: "Reading", skillAr: "قراءة", reorder: true, level: "Proficient",
           prompt: "رتّب هذه الجمل بالترتيب الصحيح:",
@@ -2602,7 +2834,8 @@
       // Round 3.14: the situations are ADVANCED (C1) — formal and
       // professional — so this slot is Speaking's second guaranteed
       // advanced question.
-      var rts = pickOne(ADV_RTS_ITEMS);
+      var rts = pickFreshOne(ADV_RTS_ITEMS, function (x) { return "rts:" + x.situationEn; });
+      if (rts) drawnKeys.push("rts:" + rts.situationEn);
       if (rts) {
         qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "situation", level: "Proficient",
           prompt: "ردّ بصوتك على هذا الموقف كما كنت سترد في الحقيقة:",
@@ -2612,7 +2845,8 @@
       // (d) Describe Image (Speaking): adapted from the exam-bank items
       // that carry a dialogueId, so the dialogue's scene picture shows.
       var diPool = (K().pte || []).filter(function (x) { return x.type === "Describe Image" && x.dialogueId && K().byId[x.dialogueId] && DI_KEYWORDS[x.id]; });
-      var di = pickOne(diPool);
+      var di = pickFreshOne(diPool, function (x) { return "di:" + x.id; });
+      if (di) drawnKeys.push("di:" + di.id);
       if (di) {
         qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "image", level: "Intermediate",
           prompt: "صِف هذه الصورة بصوتك: من فيها؟ أين هم؟ وماذا يحدث؟",
@@ -2620,6 +2854,10 @@
           dialogueId: di.dialogueId,
           speakKeywords: DI_KEYWORDS[di.id].keywords.slice(), model: DI_KEYWORDS[di.id].model });
       }
+      // Round 3.19: remember this run's items so the next retake prefers
+      // fresh ones (capped at the last 300 keys ≈ 12 runs).
+      placementSeen = placementSeen.concat(drawnKeys).slice(-300);
+      Store.set("placementSeen", placementSeen);
       return shuffle(qs);
     }
 
@@ -3078,7 +3316,7 @@
   /* ================= VOCAB ================= */
   // Task I: the vocab list uses ALL dialogues, regardless of subscription —
   // the material is meant to be rich and visible. Dialogue access itself
-  // stays gated (pool() / 25% free per book); only this list is open.
+  // stays gated (pool() / 50% free per book); only this list is open.
   function renderVocab(el) {
     stopAudio();
     el.innerHTML = "";
@@ -3244,7 +3482,7 @@
     var pte = K().pte || [];
     var sections = ["All", "Speaking", "Listening", "Reading", "Writing"];
     // Task P (round 3.3): the bank lists ALL items. A guest may open the
-    // free 25% (App.isBankItemFree — every 4th item within each type);
+    // free 50% (App.isBankItemFree — every 2nd item within each type);
     // locked items show the lock treatment instead of a start button.
     function itemFree(it) { return subscribed() || App.isBankItemFree(it); }
     function render() {

@@ -105,32 +105,33 @@
   function bookOf(id) { return CFG.BOOKS.find(function (b) { return b.id === id; }); }
   function byId(id) { return KALIMA.byId[id]; }
   function dialoguesOf(bookId) { return KALIMA.byBook[bookId] || []; }
-  // Task P (round 3.3): FREE = 25% of each book, DETERMINISTIC mixed
-  // spread — every 4th dialogue by position within its book (num is 1..N
-  // unique per book), so the free set covers all sections/topics, not just
-  // the start. Same set on every load, for every user — never Math.random.
-  // 58 free of 229 (25.3%): vol1 22, vol2-1 4, vol2-2 5, vol2-3 5,
-  // vol2-4 4, vol2-5 5, vol2-6 5, vol3 8.
+  // Task P (round 3.3; raised to 50% round 3.19, Mohsen 2026-12-13):
+  // FREE = 50% of each book, DETERMINISTIC mixed spread — every 2nd
+  // dialogue by position within its book (num is 1..N unique per book),
+  // so the free set covers all sections/topics, not just the start.
+  // Same set on every load, for every user — never Math.random.
+  // 115 free of 229 (50.2%): vol1 44, vol2-1 8, vol2-2 9, vol2-3 10,
+  // vol2-4 8, vol2-5 10, vol2-6 10, vol3 16.
   function isFree(d) { return ((d.num - 1) % CFG.FREE_EVERY) === 0; }
   function isSubscribed() { return !!(window.Auth && Auth.user && Auth.user.subscribed); }
   function isLocked(d) { return !isSubscribed() && !isFree(d); }
   function freeDialogueCount() { return (KALIMA.content || []).filter(isFree).length; }
-  // Task P (round 3.3): free bank items = deterministic 25% spread within
-  // EACH item type, by ID order within the type (every 4th item). 49 free
-  // of 175 (28%): each of the 11 types is 25–30% free. Replaces the old
-  // dialogue-linked gating (practice.js allowedItems).
+  // Task P (round 3.3; raised to 50% round 3.19): free bank items =
+  // deterministic 50% spread within EACH item type, by ID order within
+  // the type (every 2nd item). 90 free of 175 (51%): each of the 11
+  // types is 50–53% free. Replaces the old dialogue-linked gating.
   function isBankItemFree(it) {
     var pte = KALIMA.pte || [];
     var same = pte.filter(function (x) { return x.type === it.type; });
     same.sort(function (a, b) { return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0); });
-    for (var i = 0; i < same.length; i++) if (same[i].id === it.id) return i % 4 === 0;
+    for (var i = 0; i < same.length; i++) if (same[i].id === it.id) return i % 2 === 0;
     return false;
   }
   function freeBankCount() { return (KALIMA.pte || []).filter(isBankItemFree).length; }
-  // Phrases free tier (round 3.8): same Task P rule as the bank — every
-  // 4th phrase by ID order within EACH category (deterministic mixed
-  // spread, never random). 2,530 free of 10,100: every category is
-  // 25–28% free. Counts are always computed live, never hardcoded.
+  // Phrases free tier (round 3.8; raised to 50% round 3.19): same Task P
+  // rule as the bank — every 2nd phrase by ID order within EACH category
+  // (deterministic mixed spread, never random). 5,050 free of 10,100
+  // (50%). Counts are always computed live, never hardcoded.
   function phraseById(id) {
     if (!id || !KALIMA.phraseById) return undefined;
     var p = KALIMA.phraseById[id];
@@ -145,7 +146,7 @@
   function phrasesOfCat(cat) { return (KALIMA.phraseCats && KALIMA.phraseCats[cat]) || []; }
   function isPhraseFree(p) {
     var same = phrasesOfCat(p.category);
-    for (var i = 0; i < same.length; i++) if (same[i].id === p.id) return i % 4 === 0;
+    for (var i = 0; i < same.length; i++) if (same[i].id === p.id) return i % 2 === 0;
     return false;
   }
   function freePhraseCount() { return (KALIMA.phrases || []).filter(isPhraseFree).length; }
@@ -529,7 +530,7 @@
   }
 
   /* ---------- gating ---------- */
-  // Free dialogues (every 4th per book — 25%, Task P) open WITHOUT an
+  // Free dialogues (every 2nd per book — 50%, Task P) open WITHOUT an
   // account — viewing lines, playing audio/video and doing the quiz need
   // no sign-in. Only locked dialogues show the paywall, and no sign-in is
   // needed to see it. Saving progress needs no account either: guests save
@@ -546,7 +547,7 @@
       '<div style="font-size:2.4rem">🔒</div>' +
       '<h2>هذا الحوار للمشتركين</h2>' +
       (d ? "<p>«" + esc(d.titleEn) + "» — " + esc(d.titleAr) + "</p>" : "") +
-      "<p>٢٥٪ من الحوارات في كل كتاب مجانًا — كل حوار رابع (" + arDigits(freeDialogueCount()) + " حوار مجاني من أصل " + arDigits((KALIMA.content || []).length) + "). بقية الحوارات والتدريبات الكاملة بالاشتراك الشهري.</p>" +
+      "<p>٥٠٪ من الحوارات في كل كتاب مجانًا — كل حوار ثانٍ (" + arDigits(freeDialogueCount()) + " حوار مجاني من أصل " + arDigits((KALIMA.content || []).length) + "). بقية الحوارات والتدريبات الكاملة بالاشتراك الشهري.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
       '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
@@ -640,7 +641,7 @@
     var onboard = el("div", "onboard-slot");
     view.appendChild(onboard);
     var day = new Date().getDate();
-    // Daily pick must always be a FREE dialogue (every 4th per book — 25%,
+    // Daily pick must always be a FREE dialogue (every 2nd per book — 50%,
     // Task P), so a visitor without a subscription can actually open it.
     var freePool = KALIMA.content.filter(function (d) { return isFree(d); });
     var pick = freePool[(day * 7) % freePool.length];
@@ -656,8 +657,8 @@
       "<p class='hero-start'>ابدأ أولاً بتحديد مستواك</p>" +
       "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 ابدأ بتحديد مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a></div>' +
-      "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. ٢٥٪ من الحوارات مجانًا في كل كتاب، والبقية باشتراك شهري $٤٫٩٩.</p>" +
-      "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. 25% of the dialogues in every book free, the rest $4.99/month.</p>" +
+      "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. ٥٠٪ من الحوارات مجانًا في كل كتاب، والبقية باشتراك شهري $٤٫٩٩.</p>" +
+      "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. 50% of the dialogues in every book free, the rest $4.99/month.</p>" +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/books">ابدأ من كتبي 📚 <span class="en-gloss">· <bdi>My Books</bdi></span></a></div>';
     view.appendChild(hero);
 
@@ -757,7 +758,7 @@
 
   function vBooks() {
     view.appendChild(el("h2", "section-title", bi("كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار", "My Books")));
-    view.appendChild(el("p", "muted", "٢٥٪ من الحوارات في كل كتاب مجانًا (كل حوار رابع) — افتحها دون حساب. بقية الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("p", "muted", "٥٠٪ من الحوارات في كل كتاب مجانًا (كل حوار ثانٍ) — افتحها دون حساب. بقية الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
     view.appendChild(grid);
@@ -1249,7 +1250,7 @@
     wrap.innerHTML =
       "<h2 class='section-title'>" + bi("اشتراكي", "Membership") + "</h2>" +
       '<div class="grid grid-2">' +
-      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٢٥٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freePhraseCount()) + ' جملة يومية مجانية (من أصل ' + arDigits((KALIMA.phrases || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
+      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٥٠٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freePhraseCount()) + ' جملة يومية مجانية (من أصل ' + arDigits((KALIMA.phrases || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجانًا</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
       "<ul><li>كل الحوارات الـ " + arDigits((KALIMA.content || []).length) + "</li><li>كل الجمل اليومية الـ " + arDigits((KALIMA.phrases || []).length) + " مع النطق والترجمة</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
@@ -1388,7 +1389,7 @@
     var phrases = KALIMA.phrases || [];
     view.appendChild(el("h2", "section-title", bi("جمل يومية 💬", "Daily Phrases")));
     view.appendChild(el("p", "en-sub", "Daily Phrases — real everyday English"));
-    view.appendChild(el("p", "muted", arDigits(phrases.length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع إلى كل جملة بصوت إنجليزي بريطاني، مع النطق بالعربية والترجمة. ٢٥٪ من الجمل في كل قسم مجانًا (كل جملة رابعة)."));
+    view.appendChild(el("p", "muted", arDigits(phrases.length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع إلى كل جملة بصوت إنجليزي بريطاني، مع النطق بالعربية والترجمة. ٥٠٪ من الجمل في كل قسم مجانًا (كل جملة ثانية)."));
     var searchWrap = el("div", "card");
     searchWrap.innerHTML = "<label><b>🔍 ابحث في الجمل</b></label>" +
       '<input id="phrase-search" placeholder="اكتب كلمة إنجليزية أو عربية...">';
@@ -1450,7 +1451,7 @@
     if (!list.length) { vPhrases(); return; }
     view.appendChild(el("p", "", '<a href="#/phrases">← كل الجمل اليومية</a>'));
     view.appendChild(el("h2", "section-title", catName(cat)));
-    view.appendChild(el("p", "muted", arDigits(list.length) + " جملة · " + arDigits(list.filter(isPhraseFree).length) + " مجانًا (كل جملة رابعة)"));
+    view.appendChild(el("p", "muted", arDigits(list.length) + " جملة · " + arDigits(list.filter(isPhraseFree).length) + " مجانًا (كل جملة ثانية)"));
     var ctl = el("div", "card");
     ctl.innerHTML = speedSelectorHtml();
     view.appendChild(ctl);
@@ -1488,7 +1489,7 @@
       '<div style="font-size:2.4rem">🔒</div>' +
       "<h2>هذه الجملة للمشتركين</h2>" +
       "<p>«" + esc(p.en) + "»</p>" +
-      "<p>٢٥٪ من الجمل في كل قسم مجانًا — كل جملة رابعة (" + arDigits(freePhraseCount()) + " جملة مجانية من أصل " + arDigits((KALIMA.phrases || []).length) + "). بقية الجمل مع النطق والترجمة بالاشتراك الشهري.</p>" +
+      "<p>٥٠٪ من الجمل في كل قسم مجانًا — كل جملة ثانية (" + arDigits(freePhraseCount()) + " جملة مجانية من أصل " + arDigits((KALIMA.phrases || []).length) + "). بقية الجمل مع النطق والترجمة بالاشتراك الشهري.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
       '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
@@ -1803,8 +1804,8 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=3.18").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/phrases-meta.json?v=3.18").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=3.19").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json?v=3.19").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the

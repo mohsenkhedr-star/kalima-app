@@ -1,12 +1,13 @@
 // KALIMA website — shared constants (v1).
-// Pricing (approved 2026-12-10): free = 25% of the dialogues in each book
-// (every 4th dialogue by position within its book — deterministic mixed
+// Pricing (approved 2026-12-10; free tier raised 25% -> 50% by Mohsen
+// 2026-12-13, round 3.19): free = 50% of the dialogues in each book
+// (every 2nd dialogue by position within its book — deterministic mixed
 // spread, Task P round 3.3); full access = $4.99 USD / MONTH subscription
 // (provider undecided, NOT Payhip). Payhip stays only for e-book sales.
 window.KALIMA_CONFIG = {
   LIVE_BASE: "https://mohsenkhedr-star.github.io/real-english-in-pictures",
   PAYHIP_STORE: "https://payhip.com/kalimaenglish",
-  FREE_EVERY: 4, // every 4th dialogue per book is free (25%, deterministic spread)
+  FREE_EVERY: 2, // every 2nd dialogue per book is free (50%, deterministic spread)
   SUBSCRIPTION: {
     price: 4.99,
     currency: "USD",
