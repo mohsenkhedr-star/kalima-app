@@ -19,7 +19,7 @@
 
   function loadPodcast() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/podcast.json?v=3.30").then(function (r) {
+    return fetch("data/podcast.json?v=3.31").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });
@@ -39,7 +39,15 @@
       ".pod-badge-series{background:var(--teal,#0b3b3a)}" +
       ".pod-title{margin:.5rem 0 .1rem}" +
       ".pod-title-ar{font-weight:700;color:var(--muted,#3f514d);margin:.1rem 0 .6rem}" +
-      ".pod-player{width:100%;margin:.4rem 0}" +
+      ".pod-player{display:none}" +
+      ".pod-ui{display:flex;align-items:center;gap:.8rem;background:var(--teal,#0b3b3a);border-radius:16px;padding:.7rem .9rem;margin:.5rem 0}" +
+      ".pod-play{flex:0 0 auto;width:64px;height:64px;border-radius:50%;border:3px solid var(--gold,#c9a227);background:var(--gold,#c9a227);color:var(--teal,#0b3b3a);font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}" +
+      ".pod-play:active{transform:scale(.96)}" +
+      ".pod-play[disabled]{opacity:.65;cursor:wait}" +
+      ".pod-mid{flex:1 1 auto;min-width:0}" +
+      ".pod-seek{width:100%;accent-color:var(--gold,#c9a227);height:28px;cursor:pointer;margin:0}" +
+      ".pod-time{color:#fff;font-weight:700;font-size:.95rem;direction:ltr;text-align:left}" +
+      ".pod-state{color:#ffe9a8;font-weight:700;font-size:.95rem;min-height:1.2em}" +
       ".pod-speed{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.3rem 0 .6rem}" +
       ".pod-sp-on{background:var(--gold,#c9a227)!important;color:var(--teal,#0b3b3a)!important;font-weight:800}" +
       ".pod-transcript{background:#fffdf0;border:1px solid var(--gold-soft,#f7eec8);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}" +
@@ -139,8 +147,14 @@
       '<span class="muted">⏱ ' + esc(ep.duration) + '</span></div>' +
       '<h3 class="pod-title ltr">' + esc(ep.titleEn) + '</h3>' +
       '<p class="pod-title-ar">' + esc(ep.titleAr) + '</p>' +
-      '<audio class="pod-player" controls preload="none"></audio>' +
-      '<p class="pod-loading" style="display:none" aria-live="polite">⏳ جاري تحميل الحلقة…</p>' +
+      '<audio class="pod-player" preload="none"></audio>' +
+      '<div class="pod-ui">' +
+      '<button class="pod-play" type="button" aria-label="تشغيل الحلقة">▶</button>' +
+      '<div class="pod-mid">' +
+      '<input class="pod-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="تقديم أو تأخير الحلقة">' +
+      '<div class="pod-time"><span class="pod-cur">0:00</span> / <span class="pod-dur">' + esc(ep.duration || "0:00") + '</span></div>' +
+      '<div class="pod-state" aria-live="polite"></div>' +
+      '</div></div>' +
       '<div class="pod-speed"><span>السرعة:</span>' +
       '<button class="btn btn-ghost pod-sp" data-r="0.5" type="button">0.5x بطيء</button>' +
       '<button class="btn btn-ghost pod-sp" data-r="0.75" type="button">0.75x</button>' +
@@ -171,27 +185,43 @@
     card.innerHTML = h;
 
     var audio = card.querySelector(".pod-player");
-    var loadingEl = card.querySelector(".pod-loading");
-    var blobReady = false, blobLoading = false;
-    function setSrcAndPlay(src) {
-      var rate = audio.playbackRate || 1;
-      audio.src = src;
+    var playBtn = card.querySelector(".pod-play");
+    var seek = card.querySelector(".pod-seek");
+    var curEl = card.querySelector(".pod-cur");
+    var durEl = card.querySelector(".pod-dur");
+    var stateEl = card.querySelector(".pod-state");
+    var rate = 1, loading = false, pendingFrac = null, seeking = false;
+    function fmt(t) {
+      if (!isFinite(t) || t < 0) t = 0;
+      var m = Math.floor(t / 60), sec = Math.floor(t % 60);
+      return m + ":" + (sec < 10 ? "0" : "") + sec;
+    }
+    function setState(txt) { stateEl.textContent = txt || ""; }
+    function syncUi() {
+      var playing = !audio.paused && !audio.ended;
+      playBtn.textContent = loading ? "⏳" : (playing ? "⏸" : "▶");
+      playBtn.setAttribute("aria-label", playing ? "إيقاف الحلقة مؤقتًا" : "تشغيل الحلقة");
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        durEl.textContent = fmt(audio.duration);
+        if (!seeking) seek.value = Math.round(1000 * audio.currentTime / audio.duration);
+      }
+      curEl.textContent = fmt(audio.currentTime || 0);
+    }
+    function startPlay() {
       audio.playbackRate = rate;
       var pr = audio.play();
       if (pr && pr.catch) pr.catch(function () {
-        // iOS may require a fresh tap after async load; src is ready now.
-        loadingEl.textContent = "▶ اضغط زر التشغيل للاستماع";
-        loadingEl.style.display = "";
-        audio.addEventListener("play", function once() {
-          loadingEl.style.display = "none";
-          audio.removeEventListener("play", once);
-        });
+        setState("▶ اضغط زر التشغيل للاستماع");
+        syncUi();
       });
     }
-    function ensureBlob() {
-      if (blobReady || blobLoading) return;
-      blobLoading = true;
-      loadingEl.style.display = "";
+    function loadThenPlay() {
+      if (loading) return;
+      if (audio.src) { startPlay(); return; }
+      loading = true;
+      playBtn.disabled = true;
+      setState("⏳ جاري تحميل الحلقة…");
+      syncUi();
       if (!blobCache[ep.id]) {
         blobCache[ep.id] = fetch(ep.audioUrl).then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
@@ -199,24 +229,60 @@
         }).then(function (b) { return URL.createObjectURL(b); });
       }
       blobCache[ep.id].then(function (url) {
-        blobReady = true; blobLoading = false;
-        loadingEl.style.display = "none";
-        setSrcAndPlay(url);
+        audio.src = url;
       }).catch(function () {
         delete blobCache[ep.id];
-        blobReady = true; blobLoading = false;
-        loadingEl.style.display = "none";
-        setSrcAndPlay(ep.audioUrl); // fallback: direct stream
+        audio.src = ep.audioUrl; // fallback: direct stream
+      }).then(function () {
+        loading = false;
+        playBtn.disabled = false;
+        setState("");
+        if (pendingFrac != null) {
+          var f = pendingFrac; pendingFrac = null;
+          var applySeek = function () {
+            if (isFinite(audio.duration) && audio.duration > 0)
+              audio.currentTime = f * audio.duration;
+            audio.removeEventListener("loadedmetadata", applySeek);
+          };
+          if (audio.readyState >= 1) applySeek();
+          else audio.addEventListener("loadedmetadata", applySeek);
+        }
+        startPlay();
+        syncUi();
       });
     }
-    // First interaction (tap/click/keyboard on native controls) fetches the
-    // MP3 as a blob; Safari can then seek/play it. Later plays are native.
-    audio.addEventListener("pointerdown", ensureBlob);
-    audio.addEventListener("click", ensureBlob);
-    audio.addEventListener("keydown", ensureBlob);
+    playBtn.addEventListener("click", function () {
+      if (loading) return;
+      if (audio.src && !audio.paused && !audio.ended) { audio.pause(); return; }
+      if (audio.ended) audio.currentTime = 0;
+      loadThenPlay();
+    });
+    seek.addEventListener("input", function () {
+      seeking = true;
+      var f = seek.value / 1000;
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = f * audio.duration;
+        curEl.textContent = fmt(audio.currentTime);
+      } else {
+        pendingFrac = f;
+      }
+    });
+    seek.addEventListener("change", function () {
+      seeking = false;
+      if (!audio.src) loadThenPlay();
+      syncUi();
+    });
+    ["play", "pause", "ended", "timeupdate", "loadedmetadata", "durationchange"]
+      .forEach(function (ev) { audio.addEventListener(ev, syncUi); });
+    audio.addEventListener("play", function () { setState(""); });
+    audio.addEventListener("error", function () {
+      if (audio.src) setState("تعذّر تشغيل الحلقة — حاول مرة أخرى.");
+      syncUi();
+    });
     card.querySelectorAll(".pod-sp").forEach(function (b) {
       b.addEventListener("click", function () {
-        audio.playbackRate = parseFloat(b.getAttribute("data-r"));
+        rate = parseFloat(b.getAttribute("data-r"));
+        audio.playbackRate = rate;
         card.querySelectorAll(".pod-sp").forEach(function (x) { x.classList.remove("pod-sp-on"); });
         b.classList.add("pod-sp-on");
       });
@@ -228,6 +294,7 @@
       });
       if (window.App) App.stopAudio();
     });
+    syncUi();
 
     var transcript = card.querySelector(".pod-transcript");
     card.querySelector(".pod-toggle").addEventListener("click", function () {
