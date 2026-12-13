@@ -690,6 +690,13 @@
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
 
+    // Daily News English (free section): homepage card, today's top 3.
+    if (window.News) {
+      var newsHome = el("div", "news-home-slot");
+      view.appendChild(newsHome);
+      News.renderHomeCard(newsHome);
+    }
+
     var stats = el("div", "grid grid-3");
     view.appendChild(stats);
     Store.getStats().then(function (s) {
@@ -1770,6 +1777,9 @@
         break;
       case "exam":
         if (window.Practice) Practice.renderPTE(view, arg); else vHome(); // arg = exam type filter (round 3.21 plan links)
+        break;
+      case "news":
+        if (window.News) News.renderPage(view); else vHome();
         break;
       case "challenge":
         if (window.Practice && Practice.renderChallenge) Practice.renderChallenge(view);

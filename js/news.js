@@ -19,7 +19,8 @@
     { id: "politics", ar: "سياسة",  color: "#6d28d9" },
     { id: "health",   ar: "صحة",    color: "#2e7d32" },
     { id: "sports",   ar: "رياضة",  color: "#dc2626" },
-    { id: "social",   ar: "مجتمع",  color: "#0e7490" }
+    { id: "social",   ar: "مجتمع",  color: "#0e7490" },
+    { id: "science",  ar: "علوم",   color: "#7c3aed" }
   ];
   var MIN_ITEMS = 5; // never show a day with fewer (validator requires 8-10)
 

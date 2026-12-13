@@ -1,0 +1,292 @@
+[
+ {
+  "id": "NEWS-2026-12-14-01",
+  "date": "2026-12-14",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Canada and India to cut most trade tariffs",
+  "headlineAr": "كندا والهند تخفضان معظم الرسوم الجمركية بينهما",
+  "summaryEn": "Canada and India have agreed to cut or remove most of the taxes on goods traded between the two countries. Leaders say the deal should make it cheaper for companies to sell products across borders. It is also a sign that the two countries want a closer economic relationship.",
+  "summaryAr": "اتفقت كندا والهند على خفض أو إلغاء معظم الرسوم على السلع المتبادلة بين البلدين. ويقول القادة إن الاتفاق سيجعل بيع المنتجات عبر الحدود أرخص للشركات. وهو أيضًا علامة على رغبة البلدين في علاقة اقتصادية أقرب.",
+  "phrases": [
+   {
+    "en": "to cut tariffs",
+    "ar": "يخفض الرسوم الجمركية",
+    "note": "A tariff is a tax on imported goods; cutting it makes trade cheaper."
+   },
+   {
+    "en": "bilateral trade",
+    "ar": "التجارة الثنائية",
+    "note": "Trade between two countries — media often say 'bilateral relations'."
+   },
+   {
+    "en": "across borders",
+    "ar": "عبر الحدود",
+    "note": "Used for goods, money or people moving between countries."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqp9deerlrgdo"
+ },
+ {
+  "id": "NEWS-2026-12-14-02",
+  "date": "2026-12-14",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Airlines hit by data breach affecting 575,000 passengers",
+  "headlineAr": "اختراق بيانات يطال شركات طيران ويؤثر في 575,000 مسافر",
+  "summaryEn": "Budget airlines Ryanair and Jet2 have been hit by a cyber attack that exposed the personal data of more than 575,000 passengers. The breach was linked to a company that processes payments for the airlines. Passengers are being warned to watch for suspicious emails and messages.",
+  "summaryAr": "تعرضت شركتا الطيران Ryanair وJet2 لهجوم إلكتروني كشف البيانات الشخصية لأكثر من 575,000 مسافر. وارتبط الاختراق بشركة تعالج المدفوعات لصالح الشركتين. ويُحذَّر المسافرون من مراقبة الرسائل المشبوهة.",
+  "phrases": [
+   {
+    "en": "data breach",
+    "ar": "اختراق البيانات",
+    "note": "When hackers steal or expose private information."
+   },
+   {
+    "en": "to be hit by",
+    "ar": "يتعرض لـ",
+    "note": "Media phrase: 'The company was hit by a cyber attack.'"
+   },
+   {
+    "en": "suspicious emails",
+    "ar": "رسائل مشبوهة",
+    "note": "Emails that may be scams — 'watch out for suspicious links'."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o"
+ },
+ {
+  "id": "NEWS-2026-12-14-03",
+  "date": "2026-12-14",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Republicans win final House seats after Louisiana runoffs",
+  "headlineAr": "الجمهوريون يفوزون بآخر مقاعد مجلس النواب بعد جولة إعادة في لويزيانا",
+  "summaryEn": "The Republican Party has won the last two seats in the US House of Representatives after runoff elections in Louisiana. The results complete the picture of the midterm elections. Control of the House matters because it decides which laws can pass.",
+  "summaryAr": "فاز الحزب الجمهوري بآخر مقعدين في مجلس النواب الأمريكي بعد انتخابات إعادة في ولاية لويزيانا. وتكمل النتائج صورة انتخابات منتصف الولاية. والسيطرة على المجلس مهمة لأنها تحدد القوانين التي يمكن تمريرها.",
+  "phrases": [
+   {
+    "en": "runoff election",
+    "ar": "انتخابات الإعادة",
+    "note": "A second vote between the top candidates when nobody wins clearly."
+   },
+   {
+    "en": "midterm elections",
+    "ar": "انتخابات منتصف الولاية",
+    "note": "US elections held halfway through a president's term."
+   },
+   {
+    "en": "to pass a law",
+    "ar": "يمرر قانونًا",
+    "note": "When parliament or congress approves a new law."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o"
+ },
+ {
+  "id": "NEWS-2026-12-14-04",
+  "date": "2026-12-14",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "BBC funding model under debate as licence fee review continues",
+  "headlineAr": "جدل حول نموذج تمويل BBC مع استمرار مراجعة رسوم الترخيص",
+  "summaryEn": "The head of the BBC says there is value in the broadcaster being funded by everyone, but he is not keen on linking the fee to council tax. The government will soon publish its preferred plan, which could change the £180-a-year licence fee. How the BBC is paid for is a big public debate in Britain.",
+  "summaryAr": "يقول مدير BBC إن هناك قيمة في أن يمول الجميع هيئة البث، لكنه لا يحبذ ربط الرسوم بضريبة المجلس المحلي. وستنشر الحكومة قريبًا خطتها المفضلة، التي قد تغير رسوم الترخيص البالغة 180 جنيهًا سنويًا. وكيفية تمويل BBC جدل عام كبير في بريطانيا.",
+  "phrases": [
+   {
+    "en": "licence fee",
+    "ar": "رسوم الترخيص",
+    "note": "The yearly payment UK households make to fund the BBC."
+   },
+   {
+    "en": "funding model",
+    "ar": "نموذج التمويل",
+    "note": "The way an organisation gets its money."
+   },
+   {
+    "en": "public debate",
+    "ar": "جدل عام",
+    "note": "When the whole society discusses an issue."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cw8r7n7xzx0go"
+ },
+ {
+  "id": "NEWS-2026-12-14-05",
+  "date": "2026-12-14",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Folic acid added to bread flour to protect babies",
+  "headlineAr": "إضافة حمض الفوليك إلى دقيق الخبز لحماية الأطفال",
+  "summaryEn": "Food producers in the UK must now add folic acid to most bread flour. Experts say the vitamin helps prevent serious birth defects such as spina bifida. Supporters of the change say it could save lives and protect many babies every year.",
+  "summaryAr": "يجب على منتجي الغذاء في بريطانيا الآن إضافة حمض الفوليك إلى معظم دقيق الخبز. ويقول الخبراء إن هذا الفيتامين يساعد على منع عيوب خلقية خطيرة مثل السنسنة المشقوقة. ويقول مؤيدو التغيير إنه قد ينقذ أرواحًا ويحمي أطفالًا كثيرين كل عام.",
+  "phrases": [
+   {
+    "en": "birth defects",
+    "ar": "عيوب خلقية",
+    "note": "Health problems a baby is born with."
+   },
+   {
+    "en": "to save lives",
+    "ar": "ينقذ الأرواح",
+    "note": "A very common media phrase in health news."
+   },
+   {
+    "en": "experts say",
+    "ar": "يقول الخبراء",
+    "note": "The classic way news reports introduce scientific advice."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqkg5xx2w82zo"
+ },
+ {
+  "id": "NEWS-2026-12-14-06",
+  "date": "2026-12-14",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Call for better support for children dealing with grief",
+  "headlineAr": "دعوة لدعم أفضل للأطفال الذين يعانون الحزن بعد فقدان عزيز",
+  "summaryEn": "A woman who lost her father is calling for better support for children who are grieving. She says many children struggle in silence after losing a parent. Charities agree that schools and families need more help to support young people through loss.",
+  "summaryAr": "تدعو امرأة فقدت والدها إلى دعم أفضل للأطفال الذين يعانون الحزن. وتقول إن أطفالًا كثيرين يعانون في صمت بعد فقدان أحد الوالدين. وتتفق الجمعيات الخيرية على أن المدارس والأسر تحتاج إلى مساعدة أكبر لدعم الشباب في تجاوز الفقدان.",
+  "phrases": [
+   {
+    "en": "to deal with grief",
+    "ar": "يتعامل مع الحزن",
+    "note": "Grief is deep sadness after losing someone."
+   },
+   {
+    "en": "to struggle in silence",
+    "ar": "يعاني في صمت",
+    "note": "To suffer without telling anyone."
+   },
+   {
+    "en": "to call for",
+    "ar": "يدعو إلى / يطالب بـ",
+    "note": "Media phrase: 'Campaigners are calling for change.'"
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6y49l3n5q0xo"
+ },
+ {
+  "id": "NEWS-2026-12-14-07",
+  "date": "2026-12-14",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Odegaard shines as Arsenal face Bournemouth",
+  "headlineAr": "أوديغارد يتألق في مباراة أرسنال وبورنموث",
+  "summaryEn": "Arsenal captain Martin Odegaard was the star of the match against Bournemouth in the Premier League, earning top marks from reporters. Player ratings are a popular way fans judge every performance after a game. Social media was full of debate about who deserved the highest score.",
+  "summaryAr": "كان قائد أرسنال مارتن أوديغارد نجم المباراة ضد بورنموث في الدوري الإنجليزي الممتاز، وحصل على أعلى التقييمات من الصحفيين. وتقييمات اللاعبين وسيلة شائعة يحكم بها المشجعون على كل أداء بعد المباراة. وامتلأت وسائل التواصل الاجتماعي بالجدل حول من يستحق أعلى درجة.",
+  "phrases": [
+   {
+    "en": "player ratings",
+    "ar": "تقييمات اللاعبين",
+    "note": "Scores out of 10 for each player's performance."
+   },
+   {
+    "en": "to earn top marks",
+    "ar": "يحصل على أعلى الدرجات",
+    "note": "To be judged the best — used in sport and school."
+   },
+   {
+    "en": "star of the match",
+    "ar": "نجم المباراة",
+    "note": "The best player in a game."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cqd018zk9781o"
+ },
+ {
+  "id": "NEWS-2026-12-14-08",
+  "date": "2026-12-14",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Australia hold on for draw in first Test against New Zealand",
+  "headlineAr": "أستراليا تصمد للتعادل في أول مباراة اختبار ضد نيوزيلندا",
+  "summaryEn": "Australia worked hard to secure a draw in the first Test match against New Zealand. In Test cricket, a draw can feel like a win when a team survives under pressure. Fans praised the batters for their patience on the final day.",
+  "summaryAr": "عملت أستراليا بجد لتأمين التعادل في أول مباراة اختبار ضد نيوزيلندا. وفي كريكيت الاختبار، قد يبدو التعادل كالفوز عندما يصمد فريق تحت الضغط. وأشاد المشجعون بضاربي الكرة لصبرهم في اليوم الأخير.",
+  "phrases": [
+   {
+    "en": "to hold on for a draw",
+    "ar": "يصمد لتحقيق التعادل",
+    "note": "To defend until the end without losing."
+   },
+   {
+    "en": "under pressure",
+    "ar": "تحت الضغط",
+    "note": "A phrase used in sport, work and daily life."
+   },
+   {
+    "en": "final day",
+    "ar": "اليوم الأخير",
+    "note": "The last day of a match or event."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/sport/cricket/articles/cqdr1vr5eyk3o"
+ },
+ {
+  "id": "NEWS-2026-12-14-09",
+  "date": "2026-12-14",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Geminid meteor shower peaks in the night sky",
+  "headlineAr": "زخات شهب التوأميات تبلغ ذروتها في سماء الليل",
+  "summaryEn": "The Geminid meteor shower is reaching its peak, in one of the most active displays of the year. Skywatchers can see many shooting stars if the weather is clear. Experts advise finding a dark place away from city lights for the best view.",
+  "summaryAr": "تصل زخات شهب التوأميات إلى ذروتها، في أحد أنشط العروض السماوية هذا العام. ويمكن لمراقبي السماء رؤية شهب كثيرة إذا كان الطقس صافيًا. وينصح الخبراء بالبحث عن مكان مظلم بعيد عن أضواء المدينة لأفضل مشاهدة.",
+  "phrases": [
+   {
+    "en": "meteor shower",
+    "ar": "زخات الشهب",
+    "note": "Many shooting stars appearing in the sky at once."
+   },
+   {
+    "en": "to reach its peak",
+    "ar": "يبلغ ذروته",
+    "note": "To reach the highest point — used for storms, prices and shows."
+   },
+   {
+    "en": "shooting star",
+    "ar": "شهاب / نجم ساقط",
+    "note": "The bright line a meteor makes in the sky."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/weather/articles/c6ge3pj23qe1o"
+ },
+ {
+  "id": "NEWS-2026-12-14-10",
+  "date": "2026-12-14",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Search for missing flight MH370 resumes",
+  "headlineAr": "استئناف البحث عن الطائرة المفقودة MH370",
+  "summaryEn": "The search for the missing Malaysia Airlines flight MH370 is back on, more than a decade after the plane disappeared in 2014. Families still hope for answers about what happened to their loved ones. Experts say even finding the wreckage may not solve every mystery.",
+  "summaryAr": "استؤنف البحث عن طائرة الخطوط الماليزية المفقودة MH370، بعد أكثر من عقد على اختفاء الطائرة عام 2014. وما زالت الأسر تأمل في إجابات عما حدث لأحبائها. ويقول الخبراء إن العثور على الحطام قد لا يحل كل الألغاز.",
+  "phrases": [
+   {
+    "en": "back on",
+    "ar": "استؤنف / عاد من جديد",
+    "note": "'The search is back on' = it has started again."
+   },
+   {
+    "en": "loved ones",
+    "ar": "الأحباء",
+    "note": "Family and close friends — a warm media phrase."
+   },
+   {
+    "en": "to solve the mystery",
+    "ar": "يحل اللغز",
+    "note": "To finally explain something unknown."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6x29kex5ly4o"
+ }
+]
