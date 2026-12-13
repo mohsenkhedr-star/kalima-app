@@ -95,8 +95,11 @@
     return String(w || "").replace(/[\u2018\u2019]/g, "'").replace(/-/g, " ").replace(/[^A-Za-z' ]/g, "").replace(/\s+/g, " ").trim();
   }
   // Blank one content word in a sentence. Returns
-  // {shown, target, completed, opts} or null when no good blank exists.
-  function blankGrammar(sent, allDlg) {
+  // {shown, target, completed, opts, lineAr} or null when no good blank
+  // exists. Round 3.17: lineAr is the source line's Arabic translation,
+  // threaded through so feedback can teach the sentence's meaning
+  // (معنى الجملة) instead of only repeating it.
+  function blankGrammar(sent, allDlg, lineAr) {
     var s = String(sent || "").trim();
     if (!/^[A-Z]/.test(s) || !/[.!?]["'”)]?$/.test(s)) return null;
     var ws = s.split(/\s+/);
@@ -129,7 +132,7 @@
     if (others.length < 3) return null;
     var opts = shuffle([target].concat(pickN(others, 3)));
     var completed = ws.slice(); completed[pick.i] = target + trailingPunct;
-    return { shown: shown.join(" "), target: target, completed: completed.join(" "), opts: opts };
+    return { shown: shown.join(" "), target: target, completed: completed.join(" "), opts: opts, lineAr: lineAr || "" };
   }
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -907,7 +910,7 @@
   // Round 3.5 (fix 3): `neutral` is for scored free-text answers (writing):
   // a preliminary assessment is not a right/wrong answer, so it must never
   // be labelled "Correct"/"Incorrect" (or صح/غلط).
-  function explainHtml(ok, correctText, detailAr, detailEn, neutral) {
+  function explainHtml(ok, correctText, detailAr, detailEn, neutral, extraHtml) {
     var verdictAr = neutral ? "تقييم أولي لإجابتك."
       : ok ? "إجابة صحيحة. أحسنت."
       : "إجابة غير صحيحة." + (correctText ? " الإجابة الصحيحة هي: «" + esc(correctText) + "»" : "");
@@ -917,7 +920,10 @@
     return "<div class='explain-block'><p class='explain-verdict " + (ok ? "ok" : "no") + "'>" + verdictAr + "</p>" +
       "<p class='explain-en'>" + verdictEn + "</p>" +
       (detailAr ? "<p>" + detailAr + "</p>" : "") +
-      (detailEn ? "<p class='explain-en ltr'>" + detailEn + "</p>" : "") + "</div>";
+      (detailEn ? "<p class='explain-en ltr'>" + detailEn + "</p>" : "") +
+      // Round 3.17: optional teaching box (grammar explanation / معنى
+      // الجملة) appended inside the feedback block, right or wrong.
+      (extraHtml || "") + "</div>";
   }
   function skipExplainHtml() {
     return "<div class='explain-block'><p>تم تخطي هذا السؤال، ولن يُحتسب في النتيجة.</p>" +
@@ -1228,23 +1234,36 @@
   // past perfect passive. Same shape as blankGrammar() output
   // ({shown, opts, target, completed}), so the question, feedback and
   // detail report work unchanged. Two of the four are picked per run.
+  // Round 3.17 (Mohsen): each advanced item carries a curated grammar
+  // explanation (formal Arabic + English) — structure name, the rule,
+  // and why the tempting distractor fails — shown in feedback right or
+  // wrong and in the detail report's mistake entries. Feedback must
+  // TEACH the grammar, not just repeat the sentence.
   var ADV_GRAMMAR_ITEMS = [
     { shown: "Had I known about the delay, I ________ earlier.",
       opts: ["would have left", "will leave", "would leave", "have left"],
       target: "would have left",
-      completed: "Had I known about the delay, I would have left earlier." },
+      completed: "Had I known about the delay, I would have left earlier.",
+      explainAr: "هذه جملة شرطية من النوع الثالث (Third Conditional) بصيغة القلب (Inversion): بدأت الجملة بـ «Had I known» بدل «If I had known» للحديث عن موقف لم يحدث في الماضي، لذلك تأتي النتيجة بصيغة «would have + التصريف الثالث»: would have left. أما «would leave» فهي للنوع الثاني (حاضر غير واقعي)، و«have left» لا تعبّر عن نتيجة افتراضية.",
+      explainEn: "This is a third conditional with inversion: “Had I known” = “If I had known”, about an unreal past. The result must be “would have + past participle”: would have left. “Would leave” belongs to the second conditional (unreal present), and “have left” does not express a hypothetical result." },
     { shown: "The report, ________ by three independent experts, confirmed the findings.",
       opts: ["reviewed", "reviewing", "having reviewed", "to review"],
       target: "reviewed",
-      completed: "The report, reviewed by three independent experts, confirmed the findings." },
+      completed: "The report, reviewed by three independent experts, confirmed the findings.",
+      explainAr: "هذه جملة وصفية مختصرة (Reduced Relative Clause) في صيغة المبني للمجهول: الأصل «which was reviewed by three experts»، فحُذف الضمير والفعل المساعد وبقي التصريف الثالث «reviewed» لأن التقرير هو من وقع عليه فعل المراجعة. أما «reviewing» فتعني أن التقرير هو من قام بالمراجعة، وهذا عكس المعنى.",
+      explainEn: "This is a reduced relative clause in the passive: the full form is “which was reviewed by three experts” — the pronoun and auxiliary are dropped, leaving the past participle “reviewed”, because the report received the action. “Reviewing” would mean the report did the reviewing, the opposite meaning." },
     { shown: "Little ________ that the decision would affect thousands of families.",
       opts: ["did they realise", "they realised", "they did realise", "did they realised"],
       target: "did they realise",
-      completed: "Little did they realise that the decision would affect thousands of families." },
+      completed: "Little did they realise that the decision would affect thousands of families.",
+      explainAr: "عندما تبدأ الجملة بكلمة «Little» بمعنى «لم يخطر ببالهم»، يحدث قلب (Inversion) في ترتيب الفعل المساعد والفاعل كما في السؤال: «Little did they realise». ويأتي الفعل بعد «did» في صيغته الأساسية «realise» لا في الماضي، لذلك «did they realised» خطأ، و«they realised» بدون قلب لا تصح بعد «Little» في أول الجملة.",
+      explainEn: "When a sentence begins with “Little” (meaning “they had no idea”), the auxiliary and subject invert, as in a question: “Little did they realise”. The verb after “did” stays in its base form “realise”, so “did they realised” is wrong, and plain “they realised” cannot follow sentence-initial “Little”." },
     { shown: "By the time the committee reached a verdict, the evidence ________.",
       opts: ["had been destroyed", "has been destroyed", "is destroyed", "will be destroyed"],
       target: "had been destroyed",
-      completed: "By the time the committee reached a verdict, the evidence had been destroyed." }
+      completed: "By the time the committee reached a verdict, the evidence had been destroyed.",
+      explainAr: "هذا هو الماضي التام في صيغة المبني للمجهول (Past Perfect Passive): «had been + التصريف الثالث». استُخدم لأن تدمير الأدلة حدث واكتمل قبل حدث آخر في الماضي، وهو وصول اللجنة إلى الحكم «reached a verdict»، وعبارة «By the time» تعني «بحلول الوقت الذي...». أما «has been destroyed» فهي مضارع تام يربط الحدث بالحاضر، ولا يصح مع حدث ماضٍ منتهٍ مثل «reached».",
+      explainEn: "This is the past perfect passive: “had been + past participle”. It is used because the evidence was destroyed before another past event — the committee reaching its verdict (“By the time...” = “before that moment”). “Has been destroyed” is present perfect, linking the action to now, which clashes with the finished past event “reached”." }
   ];
   // Round 3.14: curated ADVANCED (C1) dialogue lines for the two fixed
   // listening slots and the one fixed speak-a-line slot — the longest,
@@ -1597,8 +1616,17 @@
       h += L("إجابتك:", "Your answer:", d.chosen || "", true);
       h += L("التصحيح — الكلمة الصحيحة:", "Correction — the correct word:", d.target || "", true);
       h += L("الجملة الكاملة:", "Completed sentence:", d.completed || "", true);
+      // Round 3.17: the grammar explanation (advanced items) or the
+      // sentence's Arabic meaning (dialogue-line items) rides with the
+      // mistake entry, same teaching box as the live feedback.
+      if (d.explainAr) {
+        h += "<div class='grammar-explain'><p><b>💡 الشرح:</b> " + esc(d.explainAr) + "</p>" +
+          (d.explainEn ? "<p class='detail-en ltr'><b>Explanation:</b> " + esc(d.explainEn) + "</p>" : "") + "</div>";
+      } else if (d.lineAr) {
+        h += "<div class='grammar-explain'><p><b>💡 معنى الجملة:</b> «" + esc(d.lineAr) + "»</p></div>";
+      }
     } else if (d.kind === "passage") {
-      h += "<p><b>الفقرة:</b> " + esc(d.passageTitle || "") + " (" + esc(d.passageLevelAr || d.passageLevel || "") + ")</p>";
+      h += "<p><b>الفقرة:</b> " + esc(d.passageTitle || "") + " (" + esc(d.passageLevel || "") + ")</p>";
       h += L("السؤال:", "Question:", d.question || "", true);
       h += L("إجابتك:", "Your answer:", d.chosen || "", true);
       h += L("التصحيح:", "Correction:", d.correct || "", true);
@@ -2438,7 +2466,8 @@
         var gOpts = shuffle(g.opts.slice());
         qs.push({ skill: "Writing", skillAr: "كتابة", level: "Proficient",
           prompt: "أكمل الكلمة الناقصة:", promptEn: g.shown,
-          opts: gOpts, correct: gOpts.indexOf(g.target), target: g.target, completed: g.completed });
+          opts: gOpts, correct: gOpts.indexOf(g.target), target: g.target, completed: g.completed,
+          explainAr: g.explainAr || "", explainEn: g.explainEn || "" });
       });
       var grammarBuilt = 0;
       shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; })).forEach(function (d) {
@@ -2454,12 +2483,13 @@
         // sentence until one yields a good blank.
         var sents = shuffle(splitSentences(line.en).filter(function (s) { return s.split(/\s+/).length >= 4; }));
         var bg = null;
-        for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg);
+        for (var si = 0; si < sents.length && !bg; si++) bg = blankGrammar(sents[si], allDlg, line.ar);
         if (!bg) return;
         markDlg(d); usedLines[lineKey(line.en)] = true;
         qs.push({ skill: "Writing", skillAr: "كتابة", level: "Intermediate",
           prompt: "أكمل الكلمة الناقصة:", promptEn: bg.shown,
-          opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed });
+          opts: bg.opts, correct: bg.opts.indexOf(bg.target), target: bg.target, completed: bg.completed,
+          lineAr: bg.lineAr || "" });
         grammarBuilt++;
       });
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
@@ -2592,7 +2622,9 @@
           // block (gold edge, larger line-height), with a difficulty label
           // so the user knows how hard it is.
           var passEl = mkEl("div", "reading-passage ltr");
-          passEl.innerHTML = "<p class='reading-passage-label'>📖 " + esc(q.passageTitle) + " · " + esc(q.passageLevelAr) + " (" + esc(q.passageLevel) + ")</p><p>" + esc(q.passage) + "</p>";
+          // Round 3.17 (Mohsen): label is title + CEFR level only —
+          // no difficulty word (سهل/متوسط/صعب/صعب جدًا).
+          passEl.innerHTML = "<p class='reading-passage-label'>📖 " + esc(q.passageTitle) + " · " + esc(q.passageLevel) + "</p><p>" + esc(q.passage) + "</p>";
           box.appendChild(passEl);
           box.appendChild(mkEl("p", "ltr", esc(q.promptEn)));
         }
@@ -2929,7 +2961,7 @@
             // detail (a vocab question would lose its example). The kinds
             // are mutually exclusive: smw / audio (line-listen) / vocab
             // prompt / passage / grammar (target + completed).
-            var correctText, detailAr, detailEn, qDetail;
+            var correctText, detailAr, detailEn, qDetail, extraHtml = "";
             if (q.smw) {
               correctText = q.missing;
               detailAr = "الكلمة الناقصة هي: «" + q.missing + "»";
@@ -2955,12 +2987,23 @@
               correctText = q.completed;
               detailAr = "الكلمة الناقصة هي: «" + q.target + "»";
               detailEn = "The missing word is: “" + q.target + "”";
-              qDetail = { kind: "grammar", shown: q.promptEn, target: q.target, completed: q.completed, chosen: opt, correct: q.target };
+              // Round 3.17 (Mohsen): feedback must EXPLAIN the grammar,
+              // not just repeat the sentence. Advanced items carry a
+              // curated explanation; dialogue-line items show the source
+              // line's Arabic meaning. Shown right or wrong.
+              if (q.explainAr) {
+                extraHtml = "<div class='grammar-explain'><p><b>💡 الشرح:</b> " + esc(q.explainAr) + "</p>" +
+                  (q.explainEn ? "<p class='explain-en ltr'><b>Explanation:</b> " + esc(q.explainEn) + "</p>" : "") + "</div>";
+              } else if (q.lineAr) {
+                extraHtml = "<div class='grammar-explain'><p><b>💡 معنى الجملة:</b> «" + esc(q.lineAr) + "»</p></div>";
+              }
+              qDetail = { kind: "grammar", shown: q.promptEn, target: q.target, completed: q.completed, chosen: opt, correct: q.target,
+                explainAr: q.explainAr || "", explainEn: q.explainEn || "", lineAr: q.lineAr || "" };
             }
             // Round 3.13: record the answer detail for the detailed
             // mistakes report (question + chosen answer + correct answer).
             answers.push({ skill: q.skill, level: q.level, ok: ok, score: ok ? 100 : 0, detail: qDetail });
-            fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn);
+            fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn, false, extraHtml);
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             goNext();
           });

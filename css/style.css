@@ -232,6 +232,10 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .explain-verdict { font-weight: 800; color: var(--teal); }
 .explain-block.is-wrong .explain-verdict { color: var(--bad); }
 .explain-en { color: var(--muted); direction: ltr; text-align: left; font-size: 1rem; }
+/* Round 3.17: grammar teaching box inside feedback + detail report —
+   structure name, rule, why the distractor fails (or معنى الجملة). */
+.grammar-explain { border: 1px solid var(--line); border-inline-start: 4px solid var(--teal); border-radius: 10px; background: #f2fbf9; padding: .7rem .9rem; margin: .6rem 0 .2rem; font-size: 1.02rem; line-height: 1.75; font-weight: 400; color: var(--ink); }
+.grammar-explain p { margin: .25rem 0; }
 /* Results pies (round 3.13): four flat donuts, one per skill, each filled
    proportionally in its own colour. Round 3.10: single flat donut — the
    old darker extruded layer shifted down read as a second pie, so it was
