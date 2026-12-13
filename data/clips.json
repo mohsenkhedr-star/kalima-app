@@ -1,6 +1,6 @@
 [
  {
-  "end": 44,
+  "end": 52,
   "id": "CLIP-001",
   "kind": "film",
   "kindAr": "فيلم",
@@ -66,7 +66,7 @@
   },
   "sceneAr": "سائق يسأل عن الطريق ويكتشف أن اسم البلدة «فجأة».",
   "source": "Internet Archive",
-  "start": 24,
+  "start": 16,
   "title": "Suddenly",
   "titleAr": "فجأة",
   "url": "https://archive.org/download/suddenly/suddenly_512kb.mp4",
@@ -172,7 +172,7 @@
   },
   "sceneAr": "جيد يكتشف أن مستنقعه مليء بالنفط وأنه صار رجلًا غنيًا.",
   "source": "Internet Archive",
-  "start": 282,
+  "start": 265,
   "title": "The Beverly Hillbillies — The Clampetts Strike Oil",
   "titleAr": "عائلة كلابيت تكتشف النفط",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil/BH01_The_Clampetts_Strike_Oil_512kb.mp4",
@@ -318,7 +318,7 @@
   ]
  },
  {
-  "end": 494,
+  "end": 511,
   "id": "CLIP-004",
   "kind": "film",
   "kindAr": "فيلم",
@@ -505,7 +505,7 @@
   ]
  },
  {
-  "end": 858,
+  "end": 868,
   "id": "CLIP-006",
   "kind": "film",
   "kindAr": "فيلم",
@@ -692,7 +692,7 @@
   ]
  },
  {
-  "end": 1856,
+  "end": 1857,
   "id": "CLIP-008",
   "kind": "film",
   "kindAr": "فيلم",
@@ -723,7 +723,7 @@
   },
   "sceneAr": "كاثرين تواجه زوجها جورج بعد أن أهانها أحد العمال.",
   "source": "Internet Archive",
-  "start": 1836,
+  "start": 1833,
   "title": "McLintock!",
   "titleAr": "ماكلينتوك",
   "url": "https://archive.org/download/mclintok_widescreen/McLintock_512kb.mp4",
@@ -864,7 +864,7 @@
   ]
  },
  {
-  "end": 315,
+  "end": 316,
   "id": "CLIP-010",
   "kind": "film",
   "kindAr": "فيلم",
@@ -905,7 +905,7 @@
   },
   "sceneAr": "والتر يحاول إقناع زوجته السابقة هيلدي بعدم الزواج من جديد — حوار سريع جدًا، تحدٍّ للاستماع.",
   "source": "Internet Archive",
-  "start": 298,
+  "start": 295,
   "title": "His Girl Friday",
   "titleAr": "فتاته يوم الجمعة",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
@@ -1188,7 +1188,7 @@
   },
   "sceneAr": "السيد موني يظهر بالزي العسكري ولوسي تظن أنه انضم إلى البحرية.",
   "source": "Internet Archive",
-  "start": 71,
+  "start": 60,
   "title": "The Lucy Show — Lucy and the Submarine",
   "titleAr": "عرض لوسي — لوسي والغواصة",
   "url": "https://archive.org/download/TLS_Lucy_and_The_Submarine/TLS_Lucy_and_The_Submarine_512kb.mp4",
@@ -1439,7 +1439,7 @@
   "level": "B1",
   "url": "https://archive.org/download/Topper_Returns_41/Topper_Returns_41_512kb.mp4",
   "start": 1507,
-  "end": 1527,
+  "end": 1544,
   "sceneAr": "يظهر شبح غيل لتوبر وتطالبه بمرافقتها إلى منزل كارينغتون لمعرفة ما حدث لها.",
   "lines": [
    {
@@ -1544,8 +1544,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/penny_serenade/penny_serenade_512kb.mp4",
-  "start": 80,
-  "end": 100,
+  "start": 70,
+  "end": 108,
   "sceneAr": "تقرر جولي ترك زوجها وتطلب من آبل جاك حجز تذكرة قطار لها.",
   "lines": [
    {
@@ -1655,8 +1655,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/penny_serenade/penny_serenade_512kb.mp4",
-  "start": 5462,
-  "end": 5482,
+  "start": 5447,
+  "end": 5490,
   "sceneAr": "يتوسل روجر إلى القاضي ألا يأخذ منه ابنته بالتبني.",
   "lines": [
    {
@@ -1757,7 +1757,7 @@
   "level": "B2",
   "url": "https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4",
   "start": 146,
-  "end": 166,
+  "end": 185,
   "sceneAr": "تتوسل الصحفية آن إلى رئيس التحرير ألا يفصلها من عملها.",
   "lines": [
    {
@@ -1852,8 +1852,8 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4",
-  "start": 272,
-  "end": 292,
+  "start": 260,
+  "end": 295,
   "sceneAr": "تقرأ آن رسالة جون دو التي اخترعتها في عمودها الصحفي.",
   "lines": [
    {
@@ -1949,7 +1949,7 @@
   "level": "B2",
   "url": "https://archive.org/download/bigamist_the/the_bigamist_512kb.mp4",
   "start": 486,
-  "end": 506,
+  "end": 520,
   "sceneAr": "يستجوب مفتش التبني هاري ويشك في رغبته الحقيقية في تبني طفل.",
   "lines": [
    {
@@ -2049,7 +2049,7 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4",
-  "start": 309,
+  "start": 288,
   "end": 324,
   "sceneAr": "يتصل فوستر ببيت هاريس ويعرض عليه صفقة للهروب مقابل مبلغ كبير.",
   "lines": [
@@ -2155,7 +2155,7 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4",
-  "start": 4810,
+  "start": 4791,
   "end": 4830,
   "sceneAr": "تعرض هيلين مساعدتها على جو رولف فيرفضها بحدة.",
   "lines": [
@@ -2256,8 +2256,8 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/Hitch_Hiker/Hitch-Hiker_512kb.mp4",
-  "start": 430,
-  "end": 450,
+  "start": 425,
+  "end": 453,
   "sceneAr": "يهدد القاتل مايرز صديقين بالسلاح ويأمرهما بمواصلة القيادة.",
   "lines": [
    {
@@ -2357,8 +2357,8 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/quicksand./QUICKSAND_512kb.mp4",
-  "start": 91,
-  "end": 111,
+  "start": 84,
+  "end": 120,
   "sceneAr": "يتحدث دان وزملاؤه في الورشة عن رحلة صيد وإجازة يوم الاثنين.",
   "lines": [
    {
@@ -2463,7 +2463,7 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/impact/impact_512kb.mp4",
-  "start": 419,
+  "start": 403,
   "end": 434,
   "sceneAr": "يخطط والتر وزوجته إيرين للقاء والانطلاق في رحلة بالسيارة.",
   "lines": [
@@ -2560,7 +2560,7 @@
   "level": "B1",
   "url": "https://archive.org/download/cause_for_alarm_1951/cause_for_alarm_1951_512kb.mp4",
   "start": 374,
-  "end": 394,
+  "end": 409,
   "sceneAr": "تزور إيلين المستشفى وتخطئ في التعرف على مريض فتعتذر له.",
   "lines": [
    {
@@ -2655,8 +2655,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/second_chorus/second_chorus_512kb.mp4",
-  "start": 315,
-  "end": 335,
+  "start": 312,
+  "end": 347,
   "sceneAr": "يشرح داني وهانك لمس ميلر لماذا يبقيان في الجامعة سنوات طويلة.",
   "lines": [
    {
@@ -2756,7 +2756,7 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/Santa_Fe_Trail/Santa_Fe_Trail_512kb.mp4",
-  "start": 473,
+  "start": 456,
   "end": 493,
   "sceneAr": "يعاقب قائد وست بوينت سبعة طلاب بإرسالهم إلى أخطر فرع في الجيش.",
   "lines": [
@@ -2852,7 +2852,7 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/Santa_Fe_Trail/Santa_Fe_Trail_512kb.mp4",
-  "start": 1317,
+  "start": 1298,
   "end": 1332,
   "sceneAr": "يستقبل قائد حصن ليفنوورث الضباط الجدد ويحذرهم من خطورة المكان.",
   "lines": [
@@ -2948,8 +2948,8 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/Martha_Ivers_movie/Strange_Love_Martha_Ivers_512kb.mp4",
-  "start": 510,
-  "end": 530,
+  "start": 507,
+  "end": 543,
   "sceneAr": "تخبر مارثا الصغيرة سام أنها لم تخبر الشرطة بمكانه رغم أوامر والدها.",
   "lines": [
    {
@@ -3140,7 +3140,7 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/made_for_each_other_film/made_for_each_other_512kb.mp4",
-  "start": 423,
+  "start": 412,
   "end": 441,
   "sceneAr": "يطلب المحامي جوني من القاضي تأجيل قضية ليتسنى له السفر مع زوجته.",
   "lines": [
@@ -3241,7 +3241,7 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/ScarletStreet/Scarlet_Street_512kb.mp4",
-  "start": 424,
+  "start": 417,
   "end": 444,
   "sceneAr": "يبوح كريس لكيتي بحلمه القديم أن يصبح رسامًا عظيمًا.",
   "lines": [
@@ -13524,7 +13524,7 @@
   "level": "A2",
   "url": "https://archive.org/download/Popeye_ThePanelessWindowWasher/Popeye_ThePanelessWindowWasher_512kb.mp4",
   "start": 115,
-  "end": 131,
+  "end": 142,
   "sceneAr": "يتنافس باباي وبلوتو على تنظيف نافذة أوليف في الطابق العشرين.",
   "lines": [
    {
@@ -15080,7 +15080,7 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/NightOfTheLivingDead-MPEG/NightOfTheLivingDead_512kb.mp4",
-  "start": 3385,
+  "start": 3378,
   "end": 3405,
   "sceneAr": "يعلن مذيع التلفاز أن الموتى غير المدفونين يعودون إلى الحياة.",
   "lines": [
@@ -15449,7 +15449,7 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/suddenly/suddenly_512kb.mp4",
-  "start": 4093,
+  "start": 4087,
   "end": 4110,
   "sceneAr": "يشرح جوني لإلين أن المسدس يمنحه سلطة الحياة والموت.",
   "lines": [
@@ -15910,7 +15910,7 @@
   "level": "B2",
   "url": "https://archive.org/download/royal_wedding/royal_wedding_512kb.mp4",
   "start": 5102,
-  "end": 5120,
+  "end": 5134,
   "sceneAr": "تشكو إلين لتوم أنها الخاسرة في تفكيك ثنائيهما الراقص من أجل الزواج.",
   "lines": [
    {
@@ -16000,8 +16000,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep02_Getting_Settled/BH02_Getting_Settled_512kb.mp4",
-  "start": 276,
-  "end": 296,
+  "start": 275,
+  "end": 298,
   "sceneAr": "يتحدث جيد مع المصرفي درايزديل عن مدرسة جيثرو فيُظهر جيثرو حسابه البسيط.",
   "lines": [
    {
@@ -16116,7 +16116,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep05_Jed_Buys_Stock/BH05_Jed_Buys_Stock_512kb.mp4",
-  "start": 294,
+  "start": 273,
   "end": 309,
   "sceneAr": "تشتكي العائلة من غياب حيوانات المزرعة فيقرر جيد شراء ماشية بعد نصيحة المصرفي.",
   "lines": [
@@ -16233,7 +16233,7 @@
   "level": "B1",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep08_Jethro_Goes_To_School/BH08_Jethro_Goes_To_School_512kb.mp4",
   "start": 266,
-  "end": 286,
+  "end": 294,
   "sceneAr": "تشتكي بيرل للسيد بروستر من عامل نفط تحرّش بابنتها.",
   "lines": [
    {
@@ -16353,7 +16353,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep39_Grannys_Garden/BH39_Grannys_Garden_512kb.mp4",
-  "start": 219,
+  "start": 205,
   "end": 239,
   "sceneAr": "تجد الجدة بغلًا نائمًا في مطبخها وتطلب إخراجه.",
   "lines": [
@@ -16470,7 +16470,7 @@
   "level": "A2",
   "url": "https://archive.org/download/TLS_Lucy_And_Viv_Put_In_A_Shower/TLS_Lucy_And_Viv_Put_In_A_Shower_512kb.mp4",
   "start": 196,
-  "end": 216,
+  "end": 241,
   "sceneAr": "تشتكي لوسي من أن حمامًا واحدًا لا يكفي خمسة أشخاص وتقترح حلًا مضحكًا.",
   "lines": [
    {
@@ -16585,8 +16585,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/TLS_Lucy_And_George_Burns/TLS_Lucy_And_George_Burns_512kb.mp4",
-  "start": 249,
-  "end": 269,
+  "start": 246,
+  "end": 280,
   "sceneAr": "تقابل لوسي الكوميدي جورج بيرنز في البنك وتخلط بين الراديو والتلفزيون.",
   "lines": [
    {
@@ -16706,8 +16706,8 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/TLS_Lucy_The_Bean_Queen/TLS_Lucy_The_Bean_Queen_512kb.mp4",
-  "start": 199,
-  "end": 219,
+  "start": 193,
+  "end": 220,
   "sceneAr": "يجد السيد موني عقد أثاث بقيمة 1500 دولار وترفض لوسي طلبه أن يكون كفيلها.",
   "lines": [
    {
@@ -16938,7 +16938,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/Bonanza-TheSpanishGrant/Bonanza_-_The_Spanish_Grant_S01-E21_512kb.mp4",
-  "start": 227,
+  "start": 205,
   "end": 242,
   "sceneAr": "يناقش بن وآدم مع الشريف قتل لوغان وطرد العائلات من أرضها.",
   "lines": [
@@ -17055,7 +17055,7 @@
   "level": "B1",
   "url": "https://archive.org/download/Bonanza-TheMission/Bonanza_-_The_Mission_S02-E02_512kb.mp4",
   "start": 849,
-  "end": 869,
+  "end": 893,
   "sceneAr": "يقنع هوس الكشاف تشارلي بأن يقود الجنود عبر الصحراء.",
   "lines": [
    {
@@ -17175,7 +17175,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/PetticoatJunction_374/Petticoat-Junction-10-29-63_512kb.mp4",
-  "start": 615,
+  "start": 604,
   "end": 631,
   "sceneAr": "تناقش كيت مع العم جو بيع الكولونيا بسعر التكلفة لاستعادة مال الجامعة.",
   "lines": [
@@ -17276,8 +17276,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/PetticoatJunction_742/Petticoat_Junction-11-12-63_512kb.mp4",
-  "start": 212,
-  "end": 232,
+  "start": 200,
+  "end": 233,
   "sceneAr": "تحاول كيت إقناع بوبي جو بالخروج في موعد لكنها تفضل البقاء والقراءة.",
   "lines": [
    {
@@ -17392,7 +17392,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/PetticoatJunction/Petticoat-Junction-1-7-64_512kb.mp4",
-  "start": 383,
+  "start": 359,
   "end": 398,
   "sceneAr": "يحذّر العم جو من الشاعر القادم من نيويورك وتشرح كيت معنى التواصل الفكري.",
   "lines": [
@@ -17498,8 +17498,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/My_Little_Margie_3x14_Whats_Cooking/My_Little_Margie_-_3x14_-_What_s_Cooking_512kb.mp4",
-  "start": 187,
-  "end": 207,
+  "start": 186,
+  "end": 218,
   "sceneAr": "تخبر مارجي والدها الجائع أن فريدي يطبخ العشاء ليحصل على عمل.",
   "lines": [
    {
@@ -17619,8 +17619,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/My_Little_Margie_3x25_MargieBabysits/MyLittleMargie-3x25-MargieBabysits_512kb.mp4",
-  "start": 127,
-  "end": 147,
+  "start": 124,
+  "end": 159,
   "sceneAr": "تعرض مارجي صورة التقطتها وتخطط لتكبيرها لمسابقة صحفية.",
   "lines": [
    {
@@ -17735,8 +17735,8 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/MyLittleMargie-4x26-TheHawaiiStory/MyLittleMargie-4x26-TheHawaiiStory_512kb.mp4",
-  "start": 215,
-  "end": 235,
+  "start": 214,
+  "end": 256,
   "sceneAr": "تقرر مارجي استخدام تذكرتي الطائرة للسفر إلى هاواي مع روبرتا.",
   "lines": [
    {
@@ -17841,8 +17841,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/I_Married_Joan_EP03_Sister_Pat/I_Married_Joan_EP03_Sister_Pat_512kb.mp4",
-  "start": 250,
-  "end": 270,
+  "start": 238,
+  "end": 280,
   "sceneAr": "يعود براد إلى البيت فيجد خزانة الملابس مليئة بأغراض بيف.",
   "lines": [
    {
@@ -17948,7 +17948,7 @@
   "level": "A2",
   "url": "https://archive.org/download/I_Married_Joan_EP11_Wall_Safe/I_Married_Joan_EP11_Wall_Safe_512kb.mp4",
   "start": 130,
-  "end": 150,
+  "end": 167,
   "sceneAr": "تكتشف جوان خزنة مخفية في الحائط وتريد كسرها بحثًا عن كنز.",
   "lines": [
    {
@@ -18064,7 +18064,7 @@
   "level": "A2",
   "url": "https://archive.org/download/S1E01-Life_Of_Riley-10_04_49-Tonsils_824/S1E01-Life_Of_Riley-10_04_49-Tonsils_512kb.mp4",
   "start": 205,
-  "end": 225,
+  "end": 234,
   "sceneAr": "يعود رايلي إلى البيت ويبالغ في وصف مرضه لعائلته.",
   "lines": [
    {
@@ -18174,7 +18174,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/S1E10-Life_Of_Riley_-_12_06_1949_-_Night_School/S1E10-Life_Of_Riley-12_06_1949-Night_School_512kb.mp4",
-  "start": 179,
+  "start": 149,
   "end": 194,
   "sceneAr": "يرفض رايلي ترك المدرسة الليلية ويشرح أنه يدرس ليفهم أبناءه ويتقدم في العمل.",
   "lines": [
@@ -18492,8 +18492,8 @@
   "kindAr": "كرتون",
   "level": "B1",
   "url": "https://archive.org/download/Superman_The_Magnetic_Telescope/Superman_The_Magnetic_Telescope_512kb.mp4",
-  "start": 150,
-  "end": 170,
+  "start": 147,
+  "end": 172,
   "sceneAr": "الأستاذ يرفض إيقاف تجربته رغم تحذير المسؤولين من الخطر.",
   "lines": [
    {
@@ -18593,7 +18593,7 @@
   "kindAr": "كرتون",
   "level": "B1",
   "url": "https://archive.org/download/bulleteers/bulleteers_512kb.mp4",
-  "start": 135,
+  "start": 121,
   "end": 150,
   "sceneAr": "العصابة تبث إنذارًا أخيرًا وتطالب بأموال خزانة المدينة.",
   "lines": [
@@ -20246,7 +20246,7 @@
   "level": "A1",
   "url": "https://archive.org/download/DuckandC1951/DuckandC1951_512kb.mp4",
   "start": 88,
-  "end": 108,
+  "end": 123,
   "sceneAr": "يشرح الراوي للأطفال لماذا يجب الاستعداد لخطر القنبلة الذرية كما نستعد للحرائق وحوادث الطرق.",
   "lines": [
    {
@@ -20346,7 +20346,7 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/ShakeHan1970/ShakeHan1970_512kb.mp4",
-  "start": 120,
+  "start": 106,
   "end": 135,
   "sceneAr": "يحذّر الراوي عمال المعدات الثقيلة من إهمال قواعد السلامة أثناء العمل على الآلات.",
   "lines": [
@@ -20543,7 +20543,7 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/WhattoDo1950/WhattoDo1950_512kb.mp4",
-  "start": 170,
+  "start": 161,
   "end": 188,
   "sceneAr": "يتصل نيك بكي هاتفيًا ليدعوها إلى نشاط في المركز المجتمعي.",
   "lines": [
@@ -20649,8 +20649,8 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/GoingSte1951/GoingSte1951_512kb.mp4",
-  "start": 84,
-  "end": 104,
+  "start": 83,
+  "end": 109,
   "sceneAr": "تتحدث ماري مع والدتها عن خروجها الدائم مع الشاب نفسه وعدم اتصال الآخرين بها.",
   "lines": [
    {
@@ -20841,8 +20841,8 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/ActYourA1949/ActYourA1949_512kb.mp4",
-  "start": 208,
-  "end": 228,
+  "start": 207,
+  "end": 233,
   "sceneAr": "يتحدث السيد إدموندز مع جيم عن النمو وعن تصرف بعض الشباب كالأطفال.",
   "lines": [
    {
@@ -21043,7 +21043,7 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/HomeEcon1951/HomeEcon1951_512kb.mp4",
-  "start": 160,
+  "start": 148,
   "end": 175,
   "sceneAr": "تقدّم المتحدثة خريجات الاقتصاد المنزلي ومهنهن بعد الجامعة.",
   "lines": [
@@ -21144,8 +21144,8 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/BuildYou1948/BuildYou1948_512kb.mp4",
-  "start": 187,
-  "end": 207,
+  "start": 185,
+  "end": 212,
   "sceneAr": "يشرح طالب كيف يحتفظ بدفتر مفردات لتعلم الكلمات الجديدة.",
   "lines": [
    {
@@ -21336,8 +21336,8 @@
   "kindAr": "فيلم",
   "level": "A1",
   "url": "https://archive.org/download/EatforHe1954/EatforHe1954_512kb.mp4",
-  "start": 168,
-  "end": 188,
+  "start": 164,
+  "end": 189,
   "sceneAr": "يتذكر رالف مجموعات الطعام الخمس التي يجب تناولها كل يوم.",
   "lines": [
    {
@@ -21432,8 +21432,8 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/MindYour1953/MindYour1953_512kb.mp4",
-  "start": 222,
-  "end": 242,
+  "start": 221,
+  "end": 246,
   "sceneAr": "يرد جاك على الهاتف بأدب ويأخذ رسالة لوالده.",
   "lines": [
    {
@@ -21539,7 +21539,7 @@
   "level": "A1",
   "url": "https://archive.org/download/JohnnyLe1946/JohnnyLe1946_512kb.mp4",
   "start": 82,
-  "end": 102,
+  "end": 114,
   "sceneAr": "يروي الراوي كيف يهمل جوني ترتيب غرفته رغم طلبات والدته المتكررة.",
   "lines": [
    {
@@ -21634,7 +21634,7 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/WhyStudy1955_2/WhyStudy1955_2_512kb.mp4",
-  "start": 200,
+  "start": 188,
   "end": 220,
   "sceneAr": "تتحدث الأسرة عن محطة فضائية ورحلة إلى القمر والاستعداد لها.",
   "lines": [
@@ -21735,8 +21735,8 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/OneGotFa1963/OneGotFa1963_512kb.mp4",
-  "start": 272,
-  "end": 292,
+  "start": 268,
+  "end": 296,
   "sceneAr": "يقدّم الراوي راكبة دراجة تنسى إشارات المرور رغم معرفتها بقواعد الطريق.",
   "lines": [
    {
@@ -21942,7 +21942,7 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/WeLearnA1965/WeLearnA1965_512kb.mp4",
-  "start": 262,
+  "start": 241,
   "end": 277,
   "sceneAr": "يشرح الراوي اختراع التلغراف ثم الهاتف وإرسال الصوت عبر المسافات.",
   "lines": [
@@ -22043,7 +22043,7 @@
   "kindAr": "فيلم",
   "level": "A1",
   "url": "https://archive.org/download/FirePat1951/FirePat1951_512kb.mp4",
-  "start": 37,
+  "start": 18,
   "end": 52,
   "sceneAr": "يعلّم قائد الإطفاء الأطفال ما يجب فعله عند رؤية حريق.",
   "lines": [
@@ -22140,7 +22140,7 @@
   "level": "B1",
   "url": "https://archive.org/download/gov.archives.arc.36067/gov.archives.arc.36067_512kb.mp4",
   "start": 269,
-  "end": 289,
+  "end": 300,
   "sceneAr": "يسأل راوي فيلم الجيش الأمريكي عن أسباب تغيّر حياة الأمريكيين ودخولهم الحرب.",
   "lines": [
    {
@@ -22230,8 +22230,8 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/suddenly/suddenly_512kb.mp4",
-  "start": 277,
-  "end": 294,
+  "start": 265,
+  "end": 295,
   "sceneAr": "يطلب الشريف تود من الأرملة إلين أن تمنحه فرصة، فتردّ بأنها لا تستطيع نسيان زوجها.",
   "lines": [
    {
@@ -22341,8 +22341,8 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/suddenly/suddenly_512kb.mp4",
-  "start": 2742,
-  "end": 2762,
+  "start": 2741,
+  "end": 2775,
   "sceneAr": "يشرح القاتل جوني ببرود أنه لا يملك أي مشاعر وأن المشاعر فخّ.",
   "lines": [
    {
@@ -22442,8 +22442,8 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
-  "start": 266,
-  "end": 286,
+  "start": 257,
+  "end": 290,
   "sceneAr": "يتحاور والتر وهيلدي بسرعة عن طلاقهما والمدة التي مرّت منذ انفصالهما.",
   "lines": [
    {
@@ -22554,7 +22554,7 @@
   "level": "B2",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
   "start": 1979,
-  "end": 1999,
+  "end": 2018,
   "sceneAr": "تقابل هيلدي السجين إيرل ويليامز في زنزانته وتسأله عن قضيته.",
   "lines": [
    {
@@ -22659,8 +22659,8 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
-  "start": 2848,
-  "end": 2868,
+  "start": 2844,
+  "end": 2875,
   "sceneAr": "تملي هيلدي خبر هروب ويليامز على الصحيفة عبر الهاتف بسرعة شديدة.",
   "lines": [
    {
@@ -22761,7 +22761,7 @@
   "level": "B2",
   "url": "https://archive.org/download/mclintok_widescreen/McLintock_512kb.mp4",
   "start": 596,
-  "end": 616,
+  "end": 626,
   "sceneAr": "يشرح المستوطنون أن الحكومة منحتهم الأرض، فيردّ مكلينتوك بأن الحكومة لا تمنح شيئًا مجانًا.",
   "lines": [
    {
@@ -22862,7 +22862,7 @@
   "level": "B1",
   "url": "https://archive.org/download/mclintok_widescreen/McLintock_512kb.mp4",
   "start": 1897,
-  "end": 1917,
+  "end": 1932,
   "sceneAr": "تعتذر الطبّاخة الجديدة لأنها ظنّت البيت بيت عازب، فتشرح كاثرين خطتها للمغادرة.",
   "lines": [
    {
@@ -22962,8 +22962,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/Detour/Detour_512kb.mp4",
-  "start": 357,
-  "end": 377,
+  "start": 345,
+  "end": 380,
   "sceneAr": "يروي آل روبرتس حياته عازف بيانو في نادٍ صغير وعلاقته بسو.",
   "lines": [
    {
@@ -23063,8 +23063,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/Detour/Detour_512kb.mp4",
-  "start": 500,
-  "end": 520,
+  "start": 493,
+  "end": 527,
   "sceneAr": "تخبر سو آل أنها مسافرة إلى كاليفورنيا لتجرّب حظها رغم اعتراضه.",
   "lines": [
    {
@@ -23271,7 +23271,7 @@
   "level": "C1",
   "url": "https://archive.org/download/angel_and_the_badman/angel_and_the_badman_512kb.mp4",
   "start": 632,
-  "end": 652,
+  "end": 667,
   "sceneAr": "يطمئن الطبيب الأسرة أن كوايرت سيتعافى، ثم يرفض الأب بقاءه في البيت.",
   "lines": [
    {
@@ -23376,8 +23376,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/royal_wedding/royal_wedding_512kb.mp4",
-  "start": 918,
-  "end": 938,
+  "start": 916,
+  "end": 948,
   "sceneAr": "يدعو جون إلين وأخاها للرقص في حفلة الزفاف الملكي على متن السفينة.",
   "lines": [
    {
@@ -23583,8 +23583,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors_512kb.mp4",
-  "start": 416,
-  "end": 436,
+  "start": 415,
+  "end": 447,
   "sceneAr": "يوشك صاحب المتجر على طرد سيمور، فيعرض عليه نبتة غريبة جديدة لجذب الزبائن.",
   "lines": [
    {
@@ -23689,7 +23689,7 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors_512kb.mp4",
-  "start": 2714,
+  "start": 2704,
   "end": 2730,
   "sceneAr": "تزور ممثلة جمعية محبّي الزهور المتجر لتخبر سيمور بفوزه بجائزة عن نبتته.",
   "lines": [
@@ -23801,7 +23801,7 @@
   "level": "B1",
   "url": "https://archive.org/download/carnival_of_souls/carnival_of_souls_512kb.mp4",
   "start": 935,
-  "end": 955,
+  "end": 964,
   "sceneAr": "يشرح عامل محطة الوقود لماري تاريخ الجناح المهجور على ضفة البحيرة.",
   "lines": [
    {
@@ -23901,8 +23901,8 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/carnival_of_souls/carnival_of_souls_512kb.mp4",
-  "start": 2611,
-  "end": 2631,
+  "start": 2605,
+  "end": 2632,
   "sceneAr": "يشرح الطبيب لماري كيف يمكن للخيال أن يخدع الإنسان بعد صدمة عاطفية.",
   "lines": [
    {
@@ -24003,7 +24003,7 @@
   "level": "C1",
   "url": "https://archive.org/download/the_brain_that_wouldnt_die/the_brain_that_wouldnt_die_512kb.mp4",
   "start": 350,
-  "end": 370,
+  "end": 378,
   "sceneAr": "يحذّر الأب ابنه الجرّاح من تجاربه الخطيرة في زراعة الأعضاء.",
   "lines": [
    {
@@ -24109,7 +24109,7 @@
   "level": "B1",
   "url": "https://archive.org/download/the_brain_that_wouldnt_die/the_brain_that_wouldnt_die_512kb.mp4",
   "start": 2877,
-  "end": 2897,
+  "end": 2914,
   "sceneAr": "يرفض دوريس عرض بيل لتناول مشروب معه وحدهما خارج الاستوديو.",
   "lines": [
    {
@@ -24210,7 +24210,7 @@
   "level": "A2",
   "url": "https://archive.org/download/jack_and_the_beanstalk_ipod/jackandthebeanstalk_512kb.mp4",
   "start": 440,
-  "end": 460,
+  "end": 474,
   "sceneAr": "يصل أبوت وكوستيلو للعمل جليسَين للأطفال فتطمئنّهما الأم قبل خروجها.",
   "lines": [
    {
@@ -24315,8 +24315,8 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/AfricaScreams/Africa_Screams_512kb.mp4",
-  "start": 264,
-  "end": 284,
+  "start": 259,
+  "end": 285,
   "sceneAr": "في مكتبة، تعرض سيدة مبلغًا كبيرًا مقابل خريطة داخل كتاب نفدت طبعته.",
   "lines": [
    {
@@ -24412,7 +24412,7 @@
   "level": "A2",
   "url": "https://archive.org/download/TheFlyingDeuces/The_Flying_Deuces_512kb.mp4",
   "start": 260,
-  "end": 280,
+  "end": 287,
   "sceneAr": "يخبر ستان صديقه أوليفر بأنه سيتزوج الفتاة التي يحبها.",
   "lines": [
    {
@@ -24508,7 +24508,7 @@
   "level": "B1",
   "url": "https://archive.org/download/little_princess/little_princess_512kb.mp4",
   "start": 295,
-  "end": 315,
+  "end": 328,
   "sceneAr": "يقدّم الكابتن كرو ابنته سارة إلى مديرة مدرسة داخلية في لندن قبل سفره.",
   "lines": [
    {
@@ -24603,8 +24603,8 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
-  "start": 261,
-  "end": 281,
+  "start": 258,
+  "end": 291,
   "sceneAr": "يلتقي المحرر والتر بزوجته السابقة هيلدي فيتذكران مدة انفصالهما.",
   "lines": [
    {
@@ -24699,8 +24699,8 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/my_favorite_brunette/my_favorite_brunette_512kb.mp4",
-  "start": 457,
-  "end": 477,
+  "start": 454,
+  "end": 481,
   "sceneAr": "يحاول مصور الأطفال روني إقناع المحقق سام بتوظيفه مساعدًا له.",
   "lines": [
    {
@@ -24892,7 +24892,7 @@
   "level": "A2",
   "url": "https://archive.org/download/the_inspector_general/the_inspector_general_512kb.mp4",
   "start": 1579,
-  "end": 1599,
+  "end": 1612,
   "sceneAr": "في السجن يطلب جورجي الجائع طعامًا وماء فيشرح له السجان مواعيد الوجبات.",
   "lines": [
    {
@@ -25089,7 +25089,7 @@
   "level": "B1",
   "url": "https://archive.org/download/behave_yourself_ipod/behave_yourself_512kb.mp4",
   "start": 351,
-  "end": 371,
+  "end": 380,
   "sceneAr": "تذكّر كيت زوجها بيل بذكرى زواجهما الثانية في الهاتف.",
   "lines": [
    {
@@ -25190,7 +25190,7 @@
   "level": "B2",
   "url": "https://archive.org/download/pot_o_gold/pot_o_gold_512kb.mp4",
   "start": 260,
-  "end": 280,
+  "end": 297,
   "sceneAr": "يعرض العم تشارلي على ابن أخيه جيمي العمل في شركته بدل الموسيقى.",
   "lines": [
    {
@@ -25286,7 +25286,7 @@
   "level": "B1",
   "url": "https://archive.org/download/loveLaughsatAndyHardy/love_laughs_at_andy_hardy_512kb.mp4",
   "start": 524,
-  "end": 544,
+  "end": 560,
   "sceneAr": "يعود آندي من الخدمة العسكرية فيقدّمه والده القاضي إلى الضيوف في الكنيسة.",
   "lines": [
    {
@@ -25472,7 +25472,7 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/brideless_groom/brideless_groom_512kb.mp4",
-  "start": 210,
+  "start": 195,
   "end": 225,
   "sceneAr": "يعلم شيمب أنه سيرث نصف مليون دولار بشرط أن يتزوج خلال ثمانٍ وأربعين ساعة.",
   "lines": [
@@ -25579,7 +25579,7 @@
   "level": "B1",
   "url": "https://archive.org/download/malice_in_the_palace/malice_in_the_palace_512kb.mp4",
   "start": 646,
-  "end": 666,
+  "end": 672,
   "sceneAr": "يتحدث الإخوة الثلاثة عن ماسة نادرة والمكافأة التي سيحصلون عليها إن أعادوها.",
   "lines": [
    {
@@ -25675,7 +25675,7 @@
   "level": "B2",
   "url": "https://archive.org/download/sing_a_song_of_six_pants/sing_a_song_of_six_pants_512kb.mp4",
   "start": 83,
-  "end": 103,
+  "end": 116,
   "sceneAr": "يقرأ الإخوة الثلاثة رسالة تهدد بإغلاق محل الخياطة إن لم يدفعوا ديونهم.",
   "lines": [
    {
@@ -25770,8 +25770,8 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil/BH01_The_Clampetts_Strike_Oil_512kb.mp4",
-  "start": 257,
-  "end": 277,
+  "start": 254,
+  "end": 290,
   "sceneAr": "يستيقظ رجل شركة النفط في بيت كلامبيت ويخبر جيد أن مستنقعه مليء بالنفط.",
   "lines": [
    {
@@ -25881,8 +25881,8 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep07_The_Servants/BH07_The_Servants_512kb.mp4",
-  "start": 408,
-  "end": 428,
+  "start": 404,
+  "end": 442,
   "sceneAr": "يتصل المصرفي درايزديل بجيد طالبًا أن يستضيف خادمه رافنزوود في بيته.",
   "lines": [
    {
@@ -25982,7 +25982,7 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/PJ_Spurline/PJ_SpurLineToShadyRest_512kb.mp4",
-  "start": 382,
+  "start": 374,
   "end": 402,
   "sceneAr": "يصل مسؤول السكة الحديد بيدلو إلى المحطة فيفاجأ بأن القطار لا ينتظره.",
   "lines": [
@@ -26079,7 +26079,7 @@
   "level": "B1",
   "url": "https://archive.org/download/PJ_HootervilleHilton/PJ_HootervilleHilton_512kb.mp4",
   "start": 362,
-  "end": 382,
+  "end": 401,
   "sceneAr": "تخشى كيت أن تغلق ناقدة الفنادق فندقها بسبب كتيب دعائي مبالغ فيه أُرسل بالخطأ.",
   "lines": [
    {
@@ -26169,7 +26169,7 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
-  "start": 411,
+  "start": 408,
   "end": 426,
   "sceneAr": "تطلب هيلدي من والتر أن يصمت قليلًا لتخبره أنها لن تعود للعمل معه.",
   "lines": [
@@ -28344,7 +28344,7 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep03_Meanwhile_Back_At_The_Cabin/BH03_Meanwhile_Back_At_The_Cabin_512kb.mp4",
-  "start": 164,
+  "start": 158,
   "end": 177,
   "sceneAr": "يطمئن السيد بروستر بيرل على أموال جيد وعلى وصول العائلة إلى بيفرلي هيلز.",
   "lines": [
@@ -28541,7 +28541,7 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep06_Trick_Or_Treat/BH06_Trick_Or_Treat_512kb.mp4",
-  "start": 440,
+  "start": 435,
   "end": 452,
   "sceneAr": "تسأل بيرل السيد بروستر عن حفلة الهالوين التي لم تسمع بها من قبل.",
   "lines": [
@@ -29127,7 +29127,7 @@
   "kindAr": "مسلسل",
   "level": "A2",
   "url": "https://archive.org/download/PetticoatJunction_742/Petticoat_Junction-11-12-63_512kb.mp4",
-  "start": 204,
+  "start": 194,
   "end": 221,
   "sceneAr": "تظن كيت أنها تعرف ابنتها جيدًا، لكن باربي تفضل البقاء في البيت للقراءة.",
   "lines": [
@@ -29330,7 +29330,7 @@
   "level": "B1",
   "url": "https://archive.org/download/TLS_Lucys_Barbershop_Quartet/TLS_Lucys_Barbershop_Quartet_512kb.mp4",
   "start": 144,
-  "end": 161,
+  "end": 165,
   "sceneAr": "تخبر لوسي ابنتها أن الرباعي رفضها لأنها لا تجيد الغناء في نظرهم.",
   "lines": [
    {
@@ -29425,8 +29425,8 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/TLS_Lucy_And_Paul_Winchell/TLS_Lucy_And_Paul_Winchell_512kb.mp4",
-  "start": 102,
-  "end": 116,
+  "start": 101,
+  "end": 122,
   "sceneAr": "ينصح بول لوسي بالتوقف وهي متقدمة، ثم يسأل عن فتح حساب توفير.",
   "lines": [
    {
@@ -29714,7 +29714,7 @@
   "level": "B2",
   "url": "https://archive.org/download/TLS_Lucy_And_The_Substitute_Secretary/TLS_Lucy_And_The_Substitute_Secretary_512kb.mp4",
   "start": 226,
-  "end": 246,
+  "end": 258,
   "sceneAr": "تصف لوسي مديرها موني لبديلتها وتشرح طريقتها في التعامل مع صياحه.",
   "lines": [
    {
@@ -29815,7 +29815,7 @@
   "level": "B1",
   "url": "https://archive.org/download/MyLittleMargie-4x30-CorpusDelecti/MyLittleMargie-4x30-CorpusDelecti_512kb.mp4",
   "start": 304,
-  "end": 317,
+  "end": 321,
   "sceneAr": "تطلب مارجي من والدها أن يتقبل مزحة فريدي بروح رياضية.",
   "lines": [
    {
@@ -29910,8 +29910,8 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/MyLittleMargie-4x04-StarofKhyber/MyLittleMargie-4x04-StarofKhyber_512kb.mp4",
-  "start": 121,
-  "end": 136,
+  "start": 119,
+  "end": 140,
   "sceneAr": "ينصح فيرن ابنته مارجي بشأن مطاردة الرجال ويصف موقف الرجال منها.",
   "lines": [
    {
@@ -30294,8 +30294,8 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/I_Married_Joan_EP34_Bad_Boy/I_Married_Joan_EP34_Bad_Boy_512kb.mp4",
-  "start": 129,
-  "end": 144,
+  "start": 122,
+  "end": 146,
   "sceneAr": "يبرر جو كونه مجرمًا بأن الإجرام تقليد عائلي قديم.",
   "lines": [
    {
@@ -30598,7 +30598,7 @@
   "level": "B1",
   "url": "https://archive.org/download/I_Married_Joan_EP61_Home_Movies/I_Married_Joan_EP61_Home_Movies_512kb.mp4",
   "start": 128,
-  "end": 143,
+  "end": 148,
   "sceneAr": "تعود جوان وبراد من الإجازة وتقول جوان إن أجمل ما فيها العودة إلى البيت.",
   "lines": [
    {

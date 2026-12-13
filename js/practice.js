@@ -3663,7 +3663,7 @@
           wrap.appendChild(card);
         });
         if (!subscribed()) {
-          wrap.appendChild(mkEl("p", "small muted center", App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits(pte.length) + " — <a href='#/membership'>اشترك لتفتح بنك التدريب على الامتحانات كاملًا ($٤٫٩٩/شهر)</a>."));
+          wrap.appendChild(mkEl("p", "small muted center", "الموقع مجانًا للتدريب والتعليم — تدرّب على أسئلة الامتحانات كل يوم."));
         }
       });
     }
@@ -3706,7 +3706,7 @@
       lock.innerHTML = "<div style='font-size:2.4rem'>🔒</div>" +
         "<h2>هذا السؤال للمشتركين</h2>" +
         "<p>«" + esc(item.titleEn) + "»</p>" +
-        "<p>بنك التدريب على الامتحانات فيه " + App.arDigits(App.freeBankCount()) + " سؤال مجاني من أصل " + App.arDigits((K().pte || []).length) + " — والبقية بالاشتراك الشهري.</p>" +
+        "<p>الموقع مجانًا للتدريب والتعليم — تدرّب على بنك أسئلة الامتحانات.</p>" +
         "<div class='price-tag'>$" + price.toFixed(2) + " <small>/ شهر</small></div>" +
         "<p class='muted'>اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>" +
         "<p><button class='btn btn-gold' id='pte-lock-sub'>اشترك — $" + price.toFixed(2) + "/شهر</button></p>" +

@@ -1,0 +1,1977 @@
+[
+ {
+  "id": "POD-001",
+  "titleEn": "Welcome! (Let's Learn English, Lesson 1)",
+  "titleAr": "أهلًا وسهلًا! — التعارف الأول",
+  "level": "A1",
+  "duration": "0:30",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2016/02/08/49485bf8-4277-47f6-9abe-617ee2473f8c.mp3",
+  "series": "Let's Learn English",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Pete: Hi! Are you Anna? Anna: Yes! Hi there! Are you Pete? Pete: I am Pete. Anna: Nice to meet you.",
+   "They try again. Anna spells her name: A-N-N-A, with two Ns. Pete welcomes her to her new apartment."
+  ],
+  "summaryAr": "تلتقي آنا ببيت لأول مرة أمام شقتها الجديدة، فيتعارفان ويتهجّى كلٌّ منهما اسمه، ثم يرحّب بها بيت في منزلها الجديد.",
+  "keyWords": [
+   {
+    "en": "Nice to meet you",
+    "ar": "سعيد بلقائك",
+    "example": "Hi, I am Sara. Nice to meet you."
+   },
+   {
+    "en": "welcome",
+    "ar": "أهلًا وسهلًا / يرحّب",
+    "example": "Welcome to my home."
+   },
+   {
+    "en": "apartment",
+    "ar": "شقة",
+    "example": "My new apartment is small."
+   },
+   {
+    "en": "again",
+    "ar": "مرة أخرى",
+    "example": "Please say it again."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "How does Anna spell her name?",
+    "questionAr": "كيف تتهجّى آنا اسمها؟",
+    "options": [
+     "A-N-N-A",
+     "A-M-N-A",
+     "A-N-A"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن آنا تصحّح لبيت وتقول إن اسمها بحرفَي N، فالتهجئة الصحيحة A-N-N-A.",
+    "whyWrongAr": "الخيار A-N-A بحرف N واحد وهو الخطأ الذي وقع فيه بيت، وA-M-N-A فيه حرف M غير موجود في الاسم أصلًا.",
+    "meaningAr": "«A-N-N-A» تعني تهجئة اسم Anna حرفًا حرفًا."
+   },
+   {
+    "questionEn": "What does Pete say when he first meets Anna?",
+    "questionAr": "ماذا يقول بيت عند لقائه آنا أول مرة؟",
+    "options": [
+     "Goodbye, Anna.",
+     "Nice to meet you.",
+     "Where is the station?"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن عبارة Nice to meet you هي التحية المعتادة عند التعارف لأول مرة، وهي ما قيل في الحوار.",
+    "whyWrongAr": "Goodbye تعني «إلى اللقاء» وتقال عند المغادرة لا عند اللقاء، وسؤال المحطة لم يرد في الحوار.",
+    "meaningAr": "«Nice to meet you» تعني: سعيد بلقائك."
+   },
+   {
+    "questionEn": "Where is Anna's new home?",
+    "questionAr": "أين منزل آنا الجديد؟",
+    "options": [
+     "In an office",
+     "In a hotel",
+     "In an apartment"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن آنا تقول My new apartment، أي إن منزلها الجديد شقة.",
+    "whyWrongAr": "لم يُذكر فندق ولا مكتب في الحوار؛ الكلمة المسموعة هي apartment أي شقة.",
+    "meaningAr": "«My new apartment» تعني: شقتي الجديدة."
+   }
+  ]
+ },
+ {
+  "id": "POD-002",
+  "titleEn": "What Can You Do? (Let's Learn English, Lesson 20)",
+  "titleAr": "ماذا تستطيع أن تفعل؟ — الوظائف والقدرات",
+  "level": "A2",
+  "duration": "3:40",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2016/06/29/8225db0f-179b-453f-92bb-50f548175c42_hq.mp3",
+  "series": "Let's Learn English",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Anna helps Pete think about work he can do. She is good at asking questions, so she asks him about his abilities.",
+   "Pete cannot code, teach, or cook. Anna explains that code is used for phone apps and websites. In the end, she suggests that Pete could be a writer."
+  ],
+  "summaryAr": "تساعد آنا صديقها بيت على التفكير في عمل يناسبه، فتسأله عمّا يستطيع فعله، وفي النهاية تقترح عليه أن يعمل كاتبًا.",
+  "keyWords": [
+   {
+    "en": "be good at",
+    "ar": "بارع في / يجيد",
+    "example": "She is good at asking questions."
+   },
+   {
+    "en": "code",
+    "ar": "يبرمج / كود برمجي",
+    "example": "He can code phone apps."
+   },
+   {
+    "en": "website",
+    "ar": "موقع إلكتروني",
+    "example": "This website is for learning English."
+   },
+   {
+    "en": "writer",
+    "ar": "كاتب",
+    "example": "Pete could be a writer."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What is Anna good at?",
+    "questionAr": "ما الذي تجيده آنا؟",
+    "options": [
+     "Asking questions",
+     "Coding",
+     "Cooking"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن آنا تقول إنها تجيد طرح الأسئلة، وبها تساعد بيت على التفكير.",
+    "whyWrongAr": "الطبخ والبرمجة من الأشياء التي قال بيت إنه لا يستطيعها، وليستا مهارة آنا في الحوار.",
+    "meaningAr": "«She is good at asking questions» تعني: هي بارعة في طرح الأسئلة."
+   },
+   {
+    "questionEn": "What can code be used for, according to Anna?",
+    "questionAr": "فيمَ يُستخدم الكود بحسب كلام آنا؟",
+    "options": [
+     "Teaching children",
+     "Phone apps and websites",
+     "Cooking food"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن آنا توضّح لبيت أن الكود يُستخدم لصنع تطبيقات الهاتف والمواقع الإلكترونية.",
+    "whyWrongAr": "طبخ الطعام وتعليم الأطفال وظيفتان أخريان ذُكرتا في الحوار، ولا علاقة لهما بالكود.",
+    "meaningAr": "«Code is used for phone apps and websites» تعني: يُستخدم الكود لتطبيقات الهاتف والمواقع."
+   },
+   {
+    "questionEn": "What job does Anna suggest for Pete?",
+    "questionAr": "ما الوظيفة التي تقترحها آنا على بيت؟",
+    "options": [
+     "A cook",
+     "A teacher",
+     "A writer"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن بيت لا يستطيع البرمجة ولا التعليم ولا الطبخ، فتقترح آنا في النهاية أن يكون كاتبًا.",
+    "whyWrongAr": "الطبّاخ والمعلّم من الأعمال التي قال بيت صراحة إنه لا يستطيعها.",
+    "meaningAr": "«Pete could be a writer» تعني: يمكن أن يكون بيت كاتبًا."
+   }
+  ]
+ },
+ {
+  "id": "POD-003",
+  "titleEn": "Budget Cuts (Let's Learn English, Level 2)",
+  "titleAr": "تخفيضات الميزانية — قلق في العمل",
+  "level": "B1",
+  "duration": "4:00",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2017/08/31/3bf697ff-3ef5-4d59-8dcd-52613e2e7e9d_hq.mp3",
+  "series": "Let's Learn English",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Anna's boss calls an important meeting. Anna hopes the staff will get raises, but Jonathan has heard people talking about budget cuts.",
+   "His source is Mark in Accounting. Anna and Jonathan decide to stop gossiping and go to the meeting. The team is not fired; they receive positive feedback and new assignments, but Mark has lost his job."
+  ],
+  "summaryAr": "يدعو مدير آنا إلى اجتماع مهم، فتأمل في زيادة الرواتب بينما سمع جوناثان حديثًا عن تخفيضات في الميزانية. وفي الاجتماع يتبيّن أن الفريق لن يُفصل، لكن مارك فقد وظيفته.",
+  "keyWords": [
+   {
+    "en": "budget cuts",
+    "ar": "تخفيضات في الميزانية",
+    "example": "The company announced budget cuts."
+   },
+   {
+    "en": "raise",
+    "ar": "زيادة في الراتب",
+    "example": "She hopes to get a raise."
+   },
+   {
+    "en": "gossip",
+    "ar": "النميمة / القيل والقال",
+    "example": "They decided to stop gossiping."
+   },
+   {
+    "en": "be fired",
+    "ar": "يُفصل من العمل",
+    "example": "He was fired last week."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does Anna first hope the meeting is about?",
+    "questionAr": "ما الذي تأمله آنا أولًا بشأن الاجتماع؟",
+    "options": [
+     "Raises for the staff",
+     "A new office",
+     "Budget cuts"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن آنا تتخيّل أولًا خبرًا سعيدًا: أن يحصل الموظفون على زيادات في الرواتب.",
+    "whyWrongAr": "تخفيضات الميزانية هي الشائعة التي سمعها جوناثان لا أمل آنا، والمكتب الجديد لم يُذكر.",
+    "meaningAr": "«She hopes the staff will get raises» تعني: تأمل أن يحصل الموظفون على زيادات."
+   },
+   {
+    "questionEn": "Who told Jonathan about possible budget cuts?",
+    "questionAr": "من أخبر جوناثان باحتمال تخفيضات الميزانية؟",
+    "options": [
+     "Anna's boss",
+     "Mark in Accounting",
+     "A newspaper"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن مصدر جوناثان هو مارك من قسم المحاسبة، كما يقول في الحوار.",
+    "whyWrongAr": "المدير دعا إلى الاجتماع ولم يخبر جوناثان بالشائعة، ولم تُذكر أي صحيفة.",
+    "meaningAr": "«His source is Mark in Accounting» تعني: مصدره مارك من قسم المحاسبة."
+   },
+   {
+    "questionEn": "What happens to Anna's team at the meeting?",
+    "questionAr": "ماذا يحدث لفريق آنا في الاجتماع؟",
+    "options": [
+     "They move to another city.",
+     "They are all fired.",
+     "They get positive feedback and new assignments."
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن الاجتماع ينتهي بتقييم إيجابي ومهام جديدة للفريق، لا بالفصل.",
+    "whyWrongAr": "لم يُفصل الفريق؛ الذي فقد وظيفته هو مارك وحده، ولم ينتقل أحد إلى مدينة أخرى.",
+    "meaningAr": "«They receive positive feedback and new assignments» تعني: يتلقّون تقييمًا إيجابيًا ومهام جديدة."
+   }
+  ]
+ },
+ {
+  "id": "POD-004",
+  "titleEn": "Under the Weather: Feeling Unwell",
+  "titleAr": "لست على ما يرام — تعبيرات عن المرض",
+  "level": "B1",
+  "duration": "6:32",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2020/05/27/678e5009-06a5-46d2-bf3f-0a840e1565db_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "This episode explains everyday expressions for feeling unwell. To be under the weather means to feel a little sick or not at your usual level.",
+   "A stronger expression is as sick as a dog, which means very ill. People also say worn out for extreme tiredness, and come down with something when an illness begins."
+  ],
+  "summaryAr": "تشرح الحلقة تعبيرات يومية عن الشعور بالمرض، مثل under the weather بمعنى «لست على ما يرام»، وتعبيرات أقوى لوصف المرض الشديد والتعب وبداية الإصابة.",
+  "keyWords": [
+   {
+    "en": "under the weather",
+    "ar": "ليس على ما يرام / يشعر بوعكة",
+    "example": "I feel under the weather today."
+   },
+   {
+    "en": "as sick as a dog",
+    "ar": "مريض جدًا",
+    "example": "He was as sick as a dog last night."
+   },
+   {
+    "en": "worn out",
+    "ar": "منهك تمامًا",
+    "example": "After the long trip, she was worn out."
+   },
+   {
+    "en": "come down with something",
+    "ar": "يبدأ في الإصابة بمرض",
+    "example": "I think I am coming down with something."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'under the weather' mean?",
+    "questionAr": "ما معنى تعبير under the weather؟",
+    "options": [
+     "Feeling a little unwell",
+     "Standing in the rain",
+     "Feeling very happy"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير مجازي: يعني الشعور بوعكة خفيفة أو بأنك لست في حالتك المعتادة.",
+    "whyWrongAr": "الوقوف تحت المطر هو المعنى الحرفي للكلمات لا معنى التعبير، والسعادة الشديدة عكس المقصود.",
+    "meaningAr": "«I feel under the weather» تعني: أشعر أنني لست على ما يرام."
+   },
+   {
+    "questionEn": "Which expression means 'very ill'?",
+    "questionAr": "أي تعبير يعني «مريض جدًا»؟",
+    "options": [
+     "worn out",
+     "as sick as a dog",
+     "under the weather"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن as sick as a dog تعبير قوي يصف مرضًا شديدًا، كما توضّح الحلقة.",
+    "whyWrongAr": "worn out تعني الإنهاك من التعب لا المرض الشديد، وunder the weather وعكة خفيفة فقط.",
+    "meaningAr": "«He was as sick as a dog» تعني: كان مريضًا جدًا."
+   },
+   {
+    "questionEn": "When do you say 'I am coming down with something'?",
+    "questionAr": "متى تقول: I am coming down with something؟",
+    "options": [
+     "When you are fully healthy",
+     "When you go downstairs",
+     "When an illness is beginning"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن التعبير يعني أن أعراض مرض بدأت تظهر عليك.",
+    "whyWrongAr": "لا يُقال عند تمام الصحة، ولا علاقة له بنزول الدرج رغم كلمة down.",
+    "meaningAr": "«I am coming down with something» تعني: يبدو أنني بدأت أُصاب بمرض."
+   }
+  ]
+ },
+ {
+  "id": "POD-005",
+  "titleEn": "Healthy Expressions: Sleep, Food, and Well-Being",
+  "titleAr": "تعبيرات صحية — النوم والطعام والعافية",
+  "level": "B1",
+  "duration": "6:28",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2021/12/03/dc8cab71-fd34-4a1e-ab07-93809f108e94_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "This episode explains familiar sayings about sleep, food, and health, such as the early bird gets the worm and an apple a day keeps the doctor away.",
+   "It also covers you are what you eat, a clean bill of health, and a picture of health for someone who looks very healthy. These are sayings, not medical advice."
+  ],
+  "summaryAr": "تشرح الحلقة أمثالًا مشهورة عن النوم والطعام والصحة، مثل «من يستيقظ مبكرًا ينال الفرصة» و«تفاحة في اليوم تُبعد الطبيب»، مع تنبيه أنها أمثال لا نصائح طبية.",
+  "keyWords": [
+   {
+    "en": "the early bird gets the worm",
+    "ar": "من يستيقظ مبكرًا ينال الفرصة أولًا",
+    "example": "Apply early — the early bird gets the worm."
+   },
+   {
+    "en": "an apple a day keeps the doctor away",
+    "ar": "تفاحة في اليوم تُبعد عنك الطبيب",
+    "example": "Eat fruit daily; an apple a day keeps the doctor away."
+   },
+   {
+    "en": "you are what you eat",
+    "ar": "أنت ما تأكله",
+    "example": "Choose healthy food — you are what you eat."
+   },
+   {
+    "en": "a picture of health",
+    "ar": "يبدو في تمام الصحة",
+    "example": "After her holiday, she was a picture of health."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'the early bird gets the worm' teach?",
+    "questionAr": "ما الدرس في مثل the early bird gets the worm؟",
+    "options": [
+     "People who start early get the advantage.",
+     "Worms are healthy food.",
+     "Birds are dangerous."
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن المثل مجازي: من يبدأ مبكرًا يحصل على الفرصة قبل غيره، كالطائر الذي يجد الدودة أولًا.",
+    "whyWrongAr": "المثل لا يحذّر من الطيور، ولا يدعو إلى أكل الديدان؛ الصورة رمزية فقط.",
+    "meaningAr": "«The early bird gets the worm» تعني: الباكر ينال الفرصة أولًا."
+   },
+   {
+    "questionEn": "What does 'a clean bill of health' mean?",
+    "questionAr": "ما معنى a clean bill of health؟",
+    "options": [
+     "A hospital bill with no cost",
+     "A report that someone is healthy",
+     "A clean piece of paper"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن التعبير يعني تقريرًا يفيد بأن الشخص سليم صحيًا، وقد يُستخدم أيضًا لشيء فُحص ووُجد في حالة جيدة.",
+    "whyWrongAr": "ليست فاتورة مستشفى مجانية ولا ورقة نظيفة؛ كلمة bill هنا بمعنى تقرير رسمي.",
+    "meaningAr": "«She got a clean bill of health» تعني: حصلت على تقرير بأنها سليمة صحيًا."
+   },
+   {
+    "questionEn": "How are these sayings described in the episode?",
+    "questionAr": "كيف تصف الحلقة هذه الأمثال؟",
+    "options": [
+     "As new scientific discoveries",
+     "As medical advice to follow",
+     "As sayings, not medical guarantees"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن الحلقة تنبّه إلى أنها أقوال مأثورة عن العادات الصحية، لا ضمانات طبية.",
+    "whyWrongAr": "ليست نصائح طبية ملزمة ولا اكتشافات علمية جديدة؛ هي أمثال شعبية قديمة.",
+    "meaningAr": "«These are sayings, not medical advice» تعني: هذه أمثال، وليست نصيحة طبية."
+   }
+  ]
+ },
+ {
+  "id": "POD-006",
+  "titleEn": "In Shape: Fitness, Progress, and Order",
+  "titleAr": "في لياقة جيدة — معاني كلمة shape",
+  "level": "B1",
+  "duration": "5:10",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2023/10/04/01000000-0aff-0242-119d-08dbc51b2310.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "The word shape has several meanings. A person in shape is physically fit, and a person out of shape is less fit than before.",
+   "A project that is shaping up is developing well, while a project in bad shape has problems. Shipshape means neat and in good order, and to pull your weight means to do your fair share of the work."
+  ],
+  "summaryAr": "تتناول الحلقة معاني كلمة shape المختلفة: اللياقة البدنية، وتقدّم المشروع أو تدهوره، والنظام والترتيب، وتحمل كل شخص نصيبه العادل من العمل.",
+  "keyWords": [
+   {
+    "en": "in shape",
+    "ar": "في لياقة بدنية جيدة",
+    "example": "Running keeps me in shape."
+   },
+   {
+    "en": "shaping up",
+    "ar": "يتطوّر على نحو واعد",
+    "example": "The new project is shaping up well."
+   },
+   {
+    "en": "shipshape",
+    "ar": "مرتّب وفي حالة جيدة",
+    "example": "Keep your desk shipshape."
+   },
+   {
+    "en": "pull your weight",
+    "ar": "يؤدي نصيبه العادل من العمل",
+    "example": "Everyone must pull their weight in the team."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'in shape' usually describe?",
+    "questionAr": "ماذا يصف تعبير in shape عادة؟",
+    "options": [
+     "Physical fitness",
+     "A round object",
+     "A loud voice"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن in shape تعني أن الجسم لائق وصحي، كما في بداية الحلقة.",
+    "whyWrongAr": "لا يصف شكلًا هندسيًا مستديرًا ولا صوتًا عاليًا؛ المقصود اللياقة البدنية.",
+    "meaningAr": "«Running keeps me in shape» تعني: الجري يحافظ على لياقتي."
+   },
+   {
+    "questionEn": "If a project is 'shaping up', it is…",
+    "questionAr": "إذا كان المشروع shaping up فهو…",
+    "options": [
+     "failing completely",
+     "developing in a promising way",
+     "already finished"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن shaping up تعني أن الأمور تتطوّر وتتحسّن على نحو واعد.",
+    "whyWrongAr": "الفشل الكامل هو in bad shape، والمشروع لم ينتهِ بعد بل ما زال يتطوّر.",
+    "meaningAr": "«The project is shaping up well» تعني: المشروع يتطوّر على نحو جيد."
+   },
+   {
+    "questionEn": "What does 'pull your weight' mean at work?",
+    "questionAr": "ما معنى pull your weight في العمل؟",
+    "options": [
+     "Leave work early",
+     "Lift heavy boxes",
+     "Do your fair share of the work"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن التعبير مجازي: أن تؤدي نصيبك العادل من العمل كي لا يتحمّله غيرك.",
+    "whyWrongAr": "ليس رفع صناديق ثقيلة حرفيًا، وترك العمل مبكرًا عكس روح التعبير تمامًا.",
+    "meaningAr": "«Everyone must pull their weight» تعني: على كل شخص أن يؤدي نصيبه من العمل."
+   }
+  ]
+ },
+ {
+  "id": "POD-007",
+  "titleEn": "The Light at the End of the Tunnel",
+  "titleAr": "الضوء في نهاية النفق — الأمل والتركيز",
+  "level": "B1",
+  "duration": "4:43",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2023/04/13/01000000-0a00-0242-b8ef-08db3c76dd5a_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "The light at the end of the tunnel is a hopeful sign that a long, difficult period is almost over.",
+   "Related expressions describe narrow attention and getting through a large amount of work, step by step, until the end is near."
+  ],
+  "summaryAr": "يشرح التعبير صورة الضوء في نهاية النفق: علامة أمل على أن فترة طويلة عصيبة أوشكت على الانتهاء، مع تعبيرات عن التركيز وإنجاز عمل كثير خطوة بخطوة.",
+  "keyWords": [
+   {
+    "en": "the light at the end of the tunnel",
+    "ar": "بصيص أمل في نهاية فترة عصيبة",
+    "example": "After months of study, she sees the light at the end of the tunnel."
+   },
+   {
+    "en": "hopeful",
+    "ar": "مفعم بالأمل",
+    "example": "He is hopeful about the future."
+   },
+   {
+    "en": "focus",
+    "ar": "يركّز / تركيز",
+    "example": "Focus on one task at a time."
+   },
+   {
+    "en": "get through",
+    "ar": "ينجز / يتجاوز",
+    "example": "We got through all the work today."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'the light at the end of the tunnel' mean?",
+    "questionAr": "ما معنى تعبير the light at the end of the tunnel؟",
+    "options": [
+     "A difficult period is almost over.",
+     "The tunnel is very long.",
+     "A train is coming."
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن الضوء رمز للأمل: علامة على أن الوقت العصيب يقترب من نهايته.",
+    "whyWrongAr": "ليس تحذيرًا من قطار قادم، ولا وصفًا لطول النفق؛ الصورة مجازية بالكامل.",
+    "meaningAr": "«She sees the light at the end of the tunnel» تعني: ترى بصيص أمل في نهاية الفترة العصيبة."
+   },
+   {
+    "questionEn": "Which feeling does the expression give?",
+    "questionAr": "ما الشعور الذي يمنحه هذا التعبير؟",
+    "options": [
+     "Boredom",
+     "Hope",
+     "Anger"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأنه يصف علامة مشجّعة بأن النهاية الجيدة قريبة، فيبعث الأمل.",
+    "whyWrongAr": "لا علاقة له بالغضب ولا بالملل؛ نبرته إيجابية ومشجّعة.",
+    "meaningAr": "«A hopeful sign» تعني: علامة تبعث على الأمل."
+   },
+   {
+    "questionEn": "How do you 'get through' a large amount of work?",
+    "questionAr": "كيف تُنجز كمية كبيرة من العمل بحسب الحلقة؟",
+    "options": [
+     "By ignoring it",
+     "By stopping completely",
+     "Step by step, with focus"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن الحلقة تربط إنجاز العمل الكثير بالتركيز والتقدّم خطوة بخطوة حتى تقترب النهاية.",
+    "whyWrongAr": "التوقف التام أو تجاهل العمل لا يُنجزانه؛ المطلوب الاستمرار بتركيز.",
+    "meaningAr": "«Get through the work step by step» تعني: أنجز العمل خطوة بخطوة."
+   }
+  ]
+ },
+ {
+  "id": "POD-008",
+  "titleEn": "Back in the Saddle: Restarting After a Setback",
+  "titleAr": "العودة إلى السرج — استئناف العمل بعد تعثّر",
+  "level": "B1",
+  "duration": "5:36",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2021/07/07/4d2d0a20-0143-4864-834f-9d4f2556f1dd_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "To get back in the saddle is to return to an activity you have not done for a while, or one you feel less confident about now.",
+   "The image comes from horse riding: after a fall, the rider climbs back into the saddle and continues."
+  ],
+  "summaryAr": "يشرح التعبير العودة إلى نشاط توقفت عنه مدة أو فقدت الثقة فيه، وأصله من ركوب الخيل: بعد السقوط يعود الفارس إلى السرج ويكمل الطريق.",
+  "keyWords": [
+   {
+    "en": "back in the saddle",
+    "ar": "عائد إلى نشاطه بعد توقف أو تعثّر",
+    "example": "After her illness, she is back in the saddle at work."
+   },
+   {
+    "en": "setback",
+    "ar": "انتكاسة / تعثّر",
+    "example": "The injury was a setback for the player."
+   },
+   {
+    "en": "confident",
+    "ar": "واثق",
+    "example": "He feels confident about the exam."
+   },
+   {
+    "en": "return to",
+    "ar": "يعود إلى",
+    "example": "She returned to her studies."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'back in the saddle' mean?",
+    "questionAr": "ما معنى تعبير back in the saddle؟",
+    "options": [
+     "Returning to an activity after a break or setback",
+     "Sitting down to rest",
+     "Buying a horse"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير يعني استئناف نشاط توقفت عنه أو تعثّرت فيه، لا ركوب حصان حقيقي.",
+    "whyWrongAr": "شراء حصان والجلوس للراحة معنيان حرفيان لا يقصدهما التعبير.",
+    "meaningAr": "«She is back in the saddle at work» تعني: عادت إلى عملها بعد التوقف."
+   },
+   {
+    "questionEn": "Where does the image in the expression come from?",
+    "questionAr": "من أين جاءت صورة هذا التعبير؟",
+    "options": [
+     "Cooking",
+     "Horse riding",
+     "Sailing ships"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن السرج هو مقعد الفارس على الحصان، والعودة إليه بعد سقوط تعني المحاولة من جديد.",
+    "whyWrongAr": "لا علاقة للتعبير بالسفن ولا بالطبخ؛ أصله من عالم الخيل.",
+    "meaningAr": "«The rider climbs back into the saddle» تعني: يصعد الفارس مجددًا إلى السرج."
+   },
+   {
+    "questionEn": "When might you feel less confident, according to the episode?",
+    "questionAr": "متى قد تشعر بثقة أقل بحسب الحلقة؟",
+    "options": [
+     "When you do something every day",
+     "When you sleep well",
+     "When returning to something after a long time"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن التوقف الطويل عن نشاط يجعل العودة إليه أقل ثقة في البداية.",
+    "whyWrongAr": "الممارسة اليومية تزيد الثقة لا تنقصها، والنوم الجيد لا علاقة له بالموضوع.",
+    "meaningAr": "«An activity you have not done for a while» تعني: نشاط لم تمارسه منذ مدة."
+   }
+  ]
+ },
+ {
+  "id": "POD-009",
+  "titleEn": "Once in a Blue Moon: Rare Events",
+  "titleAr": "مرة في العمر — أحداث نادرة",
+  "level": "B1",
+  "duration": "4:23",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2020/10/28/e9da12f8-55a2-482a-a585-cf9c69326007_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Once in a blue moon is an informal way to say that something happens very rarely.",
+   "The episode also explores drop off the face of the Earth for someone who seems to disappear from contact, and forever and a day for an exaggeratedly long time."
+  ],
+  "summaryAr": "يشرح التعبير حدوث الشيء نادرًا جدًا، مع تعبيرات أخرى عن الاختفاء من التواصل وعن المدة الطويلة على سبيل المبالغة.",
+  "keyWords": [
+   {
+    "en": "once in a blue moon",
+    "ar": "نادرًا جدًا / مرة في العمر",
+    "example": "We eat out once in a blue moon."
+   },
+   {
+    "en": "rarely",
+    "ar": "نادرًا",
+    "example": "He rarely travels."
+   },
+   {
+    "en": "drop off the face of the Earth",
+    "ar": "يختفي تمامًا عن التواصل",
+    "example": "After moving, she dropped off the face of the Earth."
+   },
+   {
+    "en": "forever and a day",
+    "ar": "مدة طويلة جدًا (مبالغة)",
+    "example": "I have waited forever and a day."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'once in a blue moon' mean?",
+    "questionAr": "ما معنى تعبير once in a blue moon؟",
+    "options": [
+     "Very rarely",
+     "Only in winter",
+     "Every night"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير يصف حدثًا نادرًا جدًا لا يتكرر إلا قليلًا.",
+    "whyWrongAr": "لا يعني كل ليلة ولا يرتبط بفصل الشتاء؛ القمر الأزرق هنا رمز للندرة.",
+    "meaningAr": "«We eat out once in a blue moon» تعني: نأكل خارج المنزل نادرًا جدًا."
+   },
+   {
+    "questionEn": "What does 'drop off the face of the Earth' describe?",
+    "questionAr": "ماذا يصف تعبير drop off the face of the Earth؟",
+    "options": [
+     "Falling down",
+     "Disappearing from contact",
+     "Travelling by plane"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأنه يصف شخصًا يختفي فجأة فلا يعود أحد يسمع عنه شيئًا.",
+    "whyWrongAr": "ليس سقوطًا حرفيًا ولا سفرًا بالطائرة؛ الاختفاء هنا عن التواصل.",
+    "meaningAr": "«She dropped off the face of the Earth» تعني: اختفت تمامًا عن التواصل."
+   },
+   {
+    "questionEn": "How is 'forever and a day' used?",
+    "questionAr": "كيف يُستخدم تعبير forever and a day؟",
+    "options": [
+     "For one day only",
+     "For an exact date",
+     "For an exaggeratedly long time"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنه مبالغة تعني مدة طويلة جدًا، لا مدة محددة بالتقويم.",
+    "whyWrongAr": "لا يحدّد تاريخًا دقيقًا، ولا يعني يومًا واحدًا رغم كلمة day.",
+    "meaningAr": "«I have waited forever and a day» تعني: انتظرت مدة طويلة جدًا."
+   }
+  ]
+ },
+ {
+  "id": "POD-010",
+  "titleEn": "Bread and Butter: Work, Income, and Support",
+  "titleAr": "مصدر الرزق الأساسي — العمل والدخل",
+  "level": "B1",
+  "duration": "6:22",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2019/04/12/a64644d4-713c-4795-a518-04c6be0316c4_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Bread and butter can mean a dependable source of income, or the essential work that supports a person or a business.",
+   "To know which side your bread is buttered on means to know who can help you, and the best thing since sliced bread is exaggerated praise for something new and wonderful."
+  ],
+  "summaryAr": "تشرح الحلقة تعبيرات الخبز في العمل والمال: مصدر الدخل الأساسي، ومعرفة من يستطيع مساعدتك، ومديح مبالغ فيه لشيء جديد رائع.",
+  "keyWords": [
+   {
+    "en": "bread and butter",
+    "ar": "مصدر الرزق الأساسي",
+    "example": "Teaching is her bread and butter."
+   },
+   {
+    "en": "income",
+    "ar": "دخل",
+    "example": "His income comes from his shop."
+   },
+   {
+    "en": "dependable",
+    "ar": "يمكن الاعتماد عليه",
+    "example": "She is a dependable worker."
+   },
+   {
+    "en": "the best thing since sliced bread",
+    "ar": "أفضل اختراع (مديح مبالغ فيه)",
+    "example": "He thinks the new app is the best thing since sliced bread."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'bread and butter' mean in work language?",
+    "questionAr": "ما معنى bread and butter في لغة العمل؟",
+    "options": [
+     "A main, dependable source of income",
+     "A bakery shop",
+     "A simple breakfast"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير مجازي: العمل الأساسي الذي تعتمد عليه في دخلك ومعيشتك.",
+    "whyWrongAr": "ليس فطورًا بسيطًا ولا مخبزًا؛ الخبز والزبدة هنا رمز لأساسيات العيش.",
+    "meaningAr": "«Teaching is her bread and butter» تعني: التدريس مصدر رزقها الأساسي."
+   },
+   {
+    "questionEn": "What does 'know which side your bread is buttered on' mean?",
+    "questionAr": "ما معنى know which side your bread is buttered on؟",
+    "options": [
+     "Know how to cook",
+     "Know who can help you",
+     "Know your favourite food"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأنه يعني أن تعرف من يستطيع مساعدتك ودعم مصلحتك فتقف إلى جانبه.",
+    "whyWrongAr": "لا علاقة له بمهارة الطبخ ولا بالطعام المفضل؛ المعنى اجتماعي مجازي.",
+    "meaningAr": "«He knows which side his bread is buttered on» تعني: يعرف من أين تأتي مصلحته ومن يساعده."
+   },
+   {
+    "questionEn": "How is 'the best thing since sliced bread' used?",
+    "questionAr": "كيف يُستخدم تعبير the best thing since sliced bread؟",
+    "options": [
+     "As a complaint",
+     "As a cooking instruction",
+     "As exaggerated praise"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنه مديح مبالغ فيه لشيء جديد تراه رائعًا ومفيدًا جدًا.",
+    "whyWrongAr": "ليس شكوى ولا تعليمة طبخ؛ نبرته حماسية مادحة.",
+    "meaningAr": "«The best thing since sliced bread» تعني: أفضل شيء ظهر منذ زمن (مديح مبالغ فيه)."
+   }
+  ]
+ },
+ {
+  "id": "POD-011",
+  "titleEn": "Health Expressions: A Splitting Headache and Recovery",
+  "titleAr": "تعبيرات صحية — صداع شديد والتعافي",
+  "level": "B2",
+  "duration": "4:57",
+  "audioUrl": "https://voa-audio.voanews.eu/lere/manual/2013/05/04/ddd6ad1b-0044-4f1f-bfab-5f3179dc51b3.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "A splitting headache is a vivid, informal way to describe very severe head pain; it does not identify a cause or a diagnosis.",
+   "Out cold means unconscious, or in casual contexts sleeping very deeply. On the mend means getting better after an illness, injury, or setback."
+  ],
+  "summaryAr": "تشرح الحلقة ثلاثة تعبيرات: صداع شديد جدًا، وفقدان الوعي أو النوم العميق، والتحسّن التدريجي بعد مرض أو إصابة.",
+  "keyWords": [
+   {
+    "en": "a splitting headache",
+    "ar": "صداع شديد جدًا",
+    "example": "I have a splitting headache today."
+   },
+   {
+    "en": "out cold",
+    "ar": "فاقد الوعي / نائم بعمق",
+    "example": "He fell and was out cold."
+   },
+   {
+    "en": "on the mend",
+    "ar": "في طريق التحسّن والشفاء",
+    "example": "After the flu, she is on the mend."
+   },
+   {
+    "en": "severe",
+    "ar": "شديد / حاد",
+    "example": "He has severe pain in his back."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'a splitting headache' describe?",
+    "questionAr": "ماذا يصف تعبير a splitting headache؟",
+    "options": [
+     "Very severe head pain",
+     "A small cut on the head",
+     "A medical diagnosis"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأنه وصف مبالغ فيه لشدة ألم الرأس، لا تشخيص لسببه.",
+    "whyWrongAr": "ليس جرحًا صغيرًا ولا تشخيصًا طبيًا؛ هو تعبير عن شدة الألم فقط.",
+    "meaningAr": "«I have a splitting headache» تعني: عندي صداع شديد جدًا."
+   },
+   {
+    "questionEn": "What does 'out cold' mean?",
+    "questionAr": "ما معنى تعبير out cold؟",
+    "options": [
+     "Feeling cold outside",
+     "Unconscious or sleeping very deeply",
+     "Angry at someone"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن out cold تعني فقدان الوعي، وتُستخدم عاميًا للنوم العميق جدًا.",
+    "whyWrongAr": "لا تعني الشعور بالبرد في الخارج ولا الغضب؛ كلمة cold هنا جزء من تعبير اصطلاحي.",
+    "meaningAr": "«He was out cold» تعني: كان فاقدًا للوعي."
+   },
+   {
+    "questionEn": "If someone is 'on the mend', they are…",
+    "questionAr": "إذا كان شخص on the mend فهو…",
+    "options": [
+     "going to the hospital",
+     "getting worse",
+     "getting better after illness or injury"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن on the mend تعني التحسّن التدريجي بعد مرض أو إصابة أو تعثّر.",
+    "whyWrongAr": "ليست تدهورًا في الحالة، ولا تعني الذهاب إلى المستشفى؛ بل التعافي منه.",
+    "meaningAr": "«She is on the mend» تعني: هي في طريق الشفاء والتحسّن."
+   }
+  ]
+ },
+ {
+  "id": "POD-012",
+  "titleEn": "Don't Panic: Words for Fear and Staying Calm",
+  "titleAr": "لا تذعر — كلمات الخوف والهدوء",
+  "level": "B2",
+  "duration": "5:24",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2015/03/26/cefaf5ac-a628-4002-8fa2-acaaca950b29_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "This episode explores panic as a response to fear. Don't panic is a reminder to stay as calm as you can instead of reacting with sudden fear.",
+   "Widespread panic is a strong reaction of fear shared by many people. A panic attack is a clinical term for a sudden episode of intense fear, and it should not be used as a synonym for ordinary stress."
+  ],
+  "summaryAr": "تتناول الحلقة كلمة panic بمعنى الذعر: الدعوة إلى الهدوء، والذعر الجماعي المنتشر، ونوبة الهلع بوصفها مصطلحًا طبيًا لا مرادفًا للتوتر العادي.",
+  "keyWords": [
+   {
+    "en": "don't panic",
+    "ar": "لا تذعر / حافظ على هدوئك",
+    "example": "Don't panic; help is coming."
+   },
+   {
+    "en": "widespread panic",
+    "ar": "ذعر واسع الانتشار",
+    "example": "The news caused widespread panic."
+   },
+   {
+    "en": "a panic attack",
+    "ar": "نوبة هلع",
+    "example": "She had a panic attack before the exam."
+   },
+   {
+    "en": "stay calm",
+    "ar": "يبقى هادئًا",
+    "example": "Try to stay calm and breathe slowly."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'Don't panic' ask you to do?",
+    "questionAr": "ما الذي يطلبه منك قول Don't panic؟",
+    "options": [
+     "Stay as calm as you can",
+     "Shout loudly",
+     "Run away quickly"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأنه تذكير بأن تحافظ على هدوئك بدل الاستجابة بخوف مفاجئ.",
+    "whyWrongAr": "الهرب السريع والصراخ عكس الهدوء المطلوب تمامًا.",
+    "meaningAr": "«Don't panic; help is coming» تعني: لا تذعر؛ المساعدة قادمة."
+   },
+   {
+    "questionEn": "What is 'widespread panic'?",
+    "questionAr": "ما معنى widespread panic؟",
+    "options": [
+     "One person's worry",
+     "Strong fear shared by many people",
+     "A calm meeting"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن widespread تعني واسع الانتشار، فالذعر هنا جماعي يشمل كثيرين.",
+    "whyWrongAr": "ليس قلق شخص واحد، ولا اجتماعًا هادئًا؛ هو خوف جماعي قوي.",
+    "meaningAr": "«The news caused widespread panic» تعني: سبّب الخبر ذعرًا واسعًا."
+   },
+   {
+    "questionEn": "How should 'panic attack' be used, according to the episode?",
+    "questionAr": "كيف ينبغي استخدام مصطلح panic attack بحسب الحلقة؟",
+    "options": [
+     "For any small worry",
+     "As a joke about stress",
+     "As a clinical term, not a synonym for ordinary stress"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن نوبة الهلع مصطلح طبي لحدث خوف شديد مفاجئ، فلا يصح استعماله للتوتر العادي.",
+    "whyWrongAr": "ليست مزحة عن التوتر ولا وصفًا لأي قلق صغير؛ المصطلح له معنى طبي محدد.",
+    "meaningAr": "«A panic attack is a clinical term» تعني: نوبة الهلع مصطلح طبي."
+   }
+  ]
+ },
+ {
+  "id": "POD-013",
+  "titleEn": "Vaccine: From Cow-Related Word History to Modern Vocabulary",
+  "titleAr": "كلمة Vaccine — من الأبقار إلى المفردات الحديثة",
+  "level": "B2",
+  "duration": "4:38",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2020/03/27/d6784e84-86aa-4230-a57a-c66d620965d0_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "The English word vaccine is connected to the Latin word vacca, meaning cow, through the history of cowpox and smallpox.",
+   "The episode introduces words such as eradicated, immunity, and exposure. It is a historical vocabulary lesson, not present-day medical advice."
+  ],
+  "summaryAr": "تتبع الحلقة أصل كلمة vaccine من الكلمة اللاتينية الدالة على البقرة عبر تاريخ جدري البقر والجدري، وتقدّم مفردات مثل الاستئصال والمناعة والتعرّض.",
+  "keyWords": [
+   {
+    "en": "vaccine",
+    "ar": "لقاح",
+    "example": "The vaccine protects against the disease."
+   },
+   {
+    "en": "eradicated",
+    "ar": "استُؤصل تمامًا",
+    "example": "The disease was eradicated worldwide."
+   },
+   {
+    "en": "immunity",
+    "ar": "مناعة",
+    "example": "The body builds immunity over time."
+   },
+   {
+    "en": "exposure",
+    "ar": "تعرّض",
+    "example": "Exposure to the virus can cause illness."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does the Latin word 'vacca' mean?",
+    "questionAr": "ما معنى الكلمة اللاتينية vacca؟",
+    "options": [
+     "Cow",
+     "Medicine",
+     "Disease"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن vacca تعني «بقرة»، ومنها جاءت كلمة vaccine عبر قصة جدري البقر.",
+    "whyWrongAr": "ليست بمعنى دواء ولا مرض؛ الأصل الحيواني هو المفاجأة في الحلقة.",
+    "meaningAr": "«Vacca means cow» تعني: كلمة vacca تعني بقرة."
+   },
+   {
+    "questionEn": "What does 'eradicated' mean?",
+    "questionAr": "ما معنى كلمة eradicated؟",
+    "options": [
+     "Studied carefully",
+     "Completely removed",
+     "Made stronger"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن eradicated تعني أن الشيء أُزيل واستُؤصل تمامًا، كمرض اختفى من العالم.",
+    "whyWrongAr": "لا تعني جعله أقوى ولا دراسته بعناية؛ بل القضاء عليه نهائيًا.",
+    "meaningAr": "«The disease was eradicated» تعني: استُؤصل المرض تمامًا."
+   },
+   {
+    "questionEn": "What kind of lesson is this episode?",
+    "questionAr": "ما نوع درس هذه الحلقة؟",
+    "options": [
+     "A cooking lesson",
+     "Present-day medical advice",
+     "A historical vocabulary lesson"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن الحلقة تركز على تاريخ الكلمة ومفرداتها، لا على قرارات طبية حديثة.",
+    "whyWrongAr": "ليست نصيحة طبية معاصرة ولا درس طبخ؛ هي درس مفردات تاريخي.",
+    "meaningAr": "«A historical vocabulary lesson» تعني: درس مفردات تاريخي."
+   }
+  ]
+ },
+ {
+  "id": "POD-014",
+  "titleEn": "Doctors and Nurses: Expressions for Care and Change",
+  "titleAr": "الأطباء والممرضون — تعبيرات الرعاية والتغيير",
+  "level": "B2",
+  "duration": "7:03",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2022/01/06/e7d697a8-0c2f-43dc-a51f-044e018d102d_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Medical words have everyday meanings. To nurse someone back to health is to care for them until they are well again, while to nurse a grudge is to keep resentment alive, and to nurse a drink is to drink it slowly.",
+   "Just what the doctor ordered means exactly what is needed. To doctor a photo or document means to change or alter it."
+  ],
+  "summaryAr": "تشرح الحلقة معاني مجازية لكلمات طبية: رعاية شخص حتى الشفاء، وحمل الضغينة، وشرب الشراب ببطء، وعبارة «هذا بالضبط ما أحتاجه»، وتعديل صورة أو مستند.",
+  "keyWords": [
+   {
+    "en": "nurse someone back to health",
+    "ar": "يرعى شخصًا حتى يشفى",
+    "example": "She nursed her father back to health."
+   },
+   {
+    "en": "nurse a grudge",
+    "ar": "يحمل ضغينة ولا ينساها",
+    "example": "He nursed a grudge for years."
+   },
+   {
+    "en": "just what the doctor ordered",
+    "ar": "هذا بالضبط ما أحتاجه",
+    "example": "A hot tea — just what the doctor ordered."
+   },
+   {
+    "en": "doctor a document",
+    "ar": "يعدّل مستندًا أو يغيّره",
+    "example": "Someone doctored the document."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'nurse someone back to health' mean?",
+    "questionAr": "ما معنى nurse someone back to health؟",
+    "options": [
+     "Care for a person until they are well",
+     "Send a person to hospital",
+     "Give a person medicine once"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير يعني رعاية شخص مريض بصبر حتى يستعيد صحته.",
+    "whyWrongAr": "ليس مجرد إرساله إلى المستشفى ولا إعطاءه دواء مرة واحدة؛ الرعاية مستمرة حتى الشفاء.",
+    "meaningAr": "«She nursed her father back to health» تعني: رعت والدها حتى شُفي."
+   },
+   {
+    "questionEn": "What does 'nurse a grudge' mean?",
+    "questionAr": "ما معنى nurse a grudge؟",
+    "options": [
+     "Forgive quickly",
+     "Keep resentment alive over time",
+     "Visit a nurse"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن nurse هنا مجازية: تُبقي الضغينة حية في قلبك مدة طويلة.",
+    "whyWrongAr": "المسامحة السريعة عكس المعنى، وزيارة ممرضة معنى حرفي لا يقصده التعبير.",
+    "meaningAr": "«He nursed a grudge for years» تعني: حمل ضغينة لسنوات."
+   },
+   {
+    "questionEn": "When do you say 'just what the doctor ordered'?",
+    "questionAr": "متى تقول just what the doctor ordered؟",
+    "options": [
+     "When a doctor writes a prescription",
+     "When you feel worse",
+     "When something is exactly what you need"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن العبارة تعني أن الشيء هو بالضبط ما كنت تحتاجه في تلك اللحظة.",
+    "whyWrongAr": "لا تُقال فقط عند كتابة وصفة طبية، ولا عند الشعور بسوء؛ نبرتها رضا وامتنان.",
+    "meaningAr": "«A hot tea — just what the doctor ordered» تعني: شاي ساخن، هذا بالضبط ما أحتاجه."
+   }
+  ]
+ },
+ {
+  "id": "POD-015",
+  "titleEn": "Shoulder Expressions: Support, Responsibility, and Success",
+  "titleAr": "تعبيرات الكتف — الدعم والمسؤولية والنجاح",
+  "level": "B2",
+  "duration": "5:31",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2024/10/17/a821a700-5030-4bf3-b38a-1bbbf1653c1c_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "This episode explores expressions built around shoulders and heads, connected with support, responsibility, and success.",
+   "For example, a shoulder to cry on is a person who listens and comforts you, and to shoulder responsibility is to accept and carry a duty."
+  ],
+  "summaryAr": "تستعرض الحلقة تعبيرات مبنية على الكتف والرأس ترتبط بالدعم والمسؤولية والنجاح، مثل «كتف تبكي عليه» بمعنى شخص يواسيك، و«يتحمّل المسؤولية».",
+  "keyWords": [
+   {
+    "en": "a shoulder to cry on",
+    "ar": "شخص يواسيك ويستمع إليك",
+    "example": "When she was sad, her friend was a shoulder to cry on."
+   },
+   {
+    "en": "shoulder responsibility",
+    "ar": "يتحمّل المسؤولية",
+    "example": "The manager shouldered responsibility for the mistake."
+   },
+   {
+    "en": "support",
+    "ar": "دعم / يدعم",
+    "example": "Friends support each other in hard times."
+   },
+   {
+    "en": "duty",
+    "ar": "واجب",
+    "example": "It is our duty to help."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What is 'a shoulder to cry on'?",
+    "questionAr": "ما معنى a shoulder to cry on؟",
+    "options": [
+     "A person who listens and comforts you",
+     "A soft pillow",
+     "A medical treatment"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير يصف شخصًا تستند إليه عاطفيًا فيستمع إليك ويواسيك.",
+    "whyWrongAr": "ليس علاجًا طبيًا ولا وسادة؛ الكتف هنا صورة للدعم العاطفي.",
+    "meaningAr": "«Her friend was a shoulder to cry on» تعني: كانت صديقتها سندًا تواسيها."
+   },
+   {
+    "questionEn": "What does 'shoulder responsibility' mean?",
+    "questionAr": "ما معنى shoulder responsibility؟",
+    "options": [
+     "Avoid a duty",
+     "Accept and carry a duty",
+     "Carry a heavy bag"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن shoulder فعلًا تعني تحمّل المسؤولية وقبولها كحمل على الكتف.",
+    "whyWrongAr": "تجنّب الواجب عكس المعنى، وحمل حقيبة ثقيلة معنى حرفي لا يقصده التعبير.",
+    "meaningAr": "«He shouldered responsibility» تعني: تحمّل المسؤولية."
+   },
+   {
+    "questionEn": "What themes does the episode connect with shoulders?",
+    "questionAr": "ما الموضوعات التي تربطها الحلقة بالكتف؟",
+    "options": [
+     "Weather and seasons",
+     "Food and cooking",
+     "Support, responsibility, and success"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن تعبيرات الكتف في الحلقة تدور حول الدعم وتحمّل المسؤولية والنجاح.",
+    "whyWrongAr": "لا علاقة لها بالطقس والفصول ولا بالطعام والطبخ.",
+    "meaningAr": "«Support, responsibility, and success» تعني: الدعم والمسؤولية والنجاح."
+   }
+  ]
+ },
+ {
+  "id": "POD-016",
+  "titleEn": "Straight from the Horse's Mouth: Firsthand Information",
+  "titleAr": "من المصدر مباشرة — معلومات موثوقة",
+  "level": "B2",
+  "duration": "4:28",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2023/10/31/01000000-0aff-0242-dce1-08dbda58c427.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Information straight from the horse's mouth comes directly from the person who knows it best, not from rumors.",
+   "The episode contrasts firsthand information with indirect hearsay, which passes from person to person and may change along the way."
+  ],
+  "summaryAr": "يشرح التعبير الحصول على المعلومة من مصدرها الأصلي مباشرة لا من الشائعات، ويقارن بين المعلومة المباشرة وما يُنقل سماعًا فيتغيّر في الطريق.",
+  "keyWords": [
+   {
+    "en": "straight from the horse's mouth",
+    "ar": "من المصدر مباشرة",
+    "example": "I heard it straight from the horse's mouth."
+   },
+   {
+    "en": "firsthand",
+    "ar": "مباشر / من المصدر الأول",
+    "example": "She has firsthand experience."
+   },
+   {
+    "en": "hearsay",
+    "ar": "ما يُنقل سماعًا دون تحقق",
+    "example": "Do not believe hearsay."
+   },
+   {
+    "en": "rumor",
+    "ar": "شائعة",
+    "example": "The rumor was not true."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'straight from the horse's mouth' mean?",
+    "questionAr": "ما معنى تعبير straight from the horse's mouth؟",
+    "options": [
+     "Directly from the person who knows best",
+     "From a newspaper",
+     "From a rumor"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير يعني أن المعلومة جاءت من مصدرها الأصلي مباشرة.",
+    "whyWrongAr": "الشائعة والصحيفة مصدران غير مباشرين، وهو عكس ما يفيده التعبير.",
+    "meaningAr": "«I heard it straight from the horse's mouth» تعني: سمعته من المصدر مباشرة."
+   },
+   {
+    "questionEn": "What is 'hearsay'?",
+    "questionAr": "ما معنى كلمة hearsay؟",
+    "options": [
+     "A written report",
+     "Information passed from person to person",
+     "A loud sound"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن hearsay هي ما تنقله الألسن سماعًا دون تحقق من المصدر.",
+    "whyWrongAr": "ليست صوتًا عاليًا ولا تقريرًا مكتوبًا موثّقًا؛ بل نقل غير مؤكد.",
+    "meaningAr": "«Do not believe hearsay» تعني: لا تصدّق ما يُنقل سماعًا."
+   },
+   {
+    "questionEn": "Why is firsthand information better?",
+    "questionAr": "لماذا المعلومة المباشرة أفضل؟",
+    "options": [
+     "It is always a rumor.",
+     "It may change along the way.",
+     "It comes directly from the source."
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنها تأتي من المصدر نفسه فلا تتبدّل أثناء انتقالها بين الناس.",
+    "whyWrongAr": "التغيّر في الطريق صفة النقل السماعي، والشائعة ليست معلومة مباشرة.",
+    "meaningAr": "«Firsthand information» تعني: معلومة من المصدر الأول مباشرة."
+   }
+  ]
+ },
+ {
+  "id": "POD-017",
+  "titleEn": "Break Some Eggs: Change, Sacrifice, and Consequences",
+  "titleAr": "لا بد من كسر بعض البيض — التغيير والتضحية",
+  "level": "B2",
+  "duration": "6:01",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2019/05/17/641ff61a-fe18-4515-843a-a2df037a3a95_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "You can't make an omelet without breaking a few eggs is an idiom used when a goal involves disruption, sacrifice, or an unpleasant step.",
+   "The episode explores how change often has consequences, and how people use the expression to accept necessary costs."
+  ],
+  "summaryAr": "يشرح المثل أن تحقيق هدف قد يتطلب إزعاجًا أو تضحية أو خطوة غير مريحة، كما لا تُصنع العجة دون كسر البيض، مع مناقشة عواقب التغيير.",
+  "keyWords": [
+   {
+    "en": "you can't make an omelet without breaking a few eggs",
+    "ar": "لا إنجاز دون تضحية أو إزعاج",
+    "example": "Change is hard, but you can't make an omelet without breaking a few eggs."
+   },
+   {
+    "en": "sacrifice",
+    "ar": "تضحية / يضحّي",
+    "example": "Success requires sacrifice."
+   },
+   {
+    "en": "consequence",
+    "ar": "عاقبة / نتيجة",
+    "example": "Every action has a consequence."
+   },
+   {
+    "en": "disruption",
+    "ar": "اضطراب / تعطيل",
+    "example": "The repairs caused disruption."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does the omelet idiom mean?",
+    "questionAr": "ما معنى مثل العجة وكسر البيض؟",
+    "options": [
+     "A goal may require sacrifice or disruption.",
+     "Eggs are expensive.",
+     "Cooking is difficult."
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن المثل مجازي: بعض الأهداف لا تتحقق دون كلفة أو إزعاج ضروري.",
+    "whyWrongAr": "ليس درسًا في صعوبة الطبخ ولا في أسعار البيض؛ الصورة رمزية.",
+    "meaningAr": "«You can't make an omelet without breaking a few eggs» تعني: لا إنجاز دون تضحية."
+   },
+   {
+    "questionEn": "What is a 'sacrifice'?",
+    "questionAr": "ما معنى كلمة sacrifice؟",
+    "options": [
+     "A type of food",
+     "Giving up something valuable for a goal",
+     "A celebration"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن التضحية هي التنازل عن شيء قيّم في سبيل هدف أكبر.",
+    "whyWrongAr": "ليست احتفالًا ولا نوعًا من الطعام؛ بل تنازل مقصود لهدف.",
+    "meaningAr": "«Success requires sacrifice» تعني: النجاح يتطلب تضحية."
+   },
+   {
+    "questionEn": "How do people use this expression?",
+    "questionAr": "كيف يستخدم الناس هذا التعبير؟",
+    "options": [
+     "To order food",
+     "To refuse all change",
+     "To accept necessary costs of change"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنه يُقال لتقبّل كلفة التغيير الضرورية بدل رفضه كله.",
+    "whyWrongAr": "لا يُقال لرفض كل تغيير، ولا لطلب طعام في مطعم.",
+    "meaningAr": "«Accept the necessary costs» تعني: تقبّل الكلفة الضرورية."
+   }
+  ]
+ },
+ {
+  "id": "POD-018",
+  "titleEn": "Real or Bogus? Checking What's Genuine",
+  "titleAr": "حقيقي أم زائف؟ — التحقق من الأصالة",
+  "level": "B2",
+  "duration": "4:27",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2024/04/03/01000000-0aff-0242-5ae2-08dc54107c73_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Bogus means fake or untrue. The episode connects it with phony, counterfeit, and sham — words for things that pretend to be real.",
+   "Learning these words helps you question claims and check whether something is genuine before you believe or buy it."
+  ],
+  "summaryAr": "تشرح الحلقة كلمة bogus بمعنى زائف أو غير صحيح، وتربطها بكلمات المزيّف والمقلّد والخداع، لتساعدك على التحقق من أصالة الأشياء قبل تصديقها أو شرائها.",
+  "keyWords": [
+   {
+    "en": "bogus",
+    "ar": "زائف / غير صحيح",
+    "example": "That story is completely bogus."
+   },
+   {
+    "en": "phony",
+    "ar": "مزيّف / مصطنع",
+    "example": "He gave a phony name."
+   },
+   {
+    "en": "counterfeit",
+    "ar": "مقلّد / مزوّر",
+    "example": "Police found counterfeit money."
+   },
+   {
+    "en": "genuine",
+    "ar": "أصلي / حقيقي",
+    "example": "Is this bag genuine?"
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'bogus' mean?",
+    "questionAr": "ما معنى كلمة bogus؟",
+    "options": [
+     "Fake or untrue",
+     "Very expensive",
+     "Brand new"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن bogus تصف شيئًا زائفًا أو خبرًا غير صحيح يدّعي أنه حقيقي.",
+    "whyWrongAr": "لا تعني غالي الثمن ولا جديدًا تمامًا؛ بل تنفي الأصالة والصدق.",
+    "meaningAr": "«That story is bogus» تعني: تلك القصة زائفة."
+   },
+   {
+    "questionEn": "What is 'counterfeit money'?",
+    "questionAr": "ما معنى counterfeit money؟",
+    "options": [
+     "Money in a bank",
+     "Fake money made to look real",
+     "Money from another country"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن counterfeit تعني مقلّدًا مزوّرًا صُنع ليبدو أصليًا.",
+    "whyWrongAr": "ليست أموالًا في بنك ولا عملة أجنبية شرعية؛ بل تزوير متعمد.",
+    "meaningAr": "«Counterfeit money» تعني: أموال مزوّرة."
+   },
+   {
+    "questionEn": "What is the opposite of 'bogus' in the episode?",
+    "questionAr": "ما عكس كلمة bogus في الحلقة؟",
+    "options": [
+     "phony",
+     "sham",
+     "genuine"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن genuine تعني أصليًا حقيقيًا، وهو عكس الزائف تمامًا.",
+    "whyWrongAr": "phony وsham مرادفان لـbogus في معنى التزييف، لا عكسها.",
+    "meaningAr": "«Is this bag genuine?» تعني: هل هذه الحقيبة أصلية؟"
+   }
+  ]
+ },
+ {
+  "id": "POD-019",
+  "titleEn": "Eagle Eyes: Seeing the Big Picture and Tiny Details",
+  "titleAr": "عينا النسر — الصورة الكبيرة والتفاصيل الدقيقة",
+  "level": "B2",
+  "duration": "5:50",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2025/02/13/28e1d0dd-e5a5-4e8e-832a-08dd4a843460.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Eagle eyes describe very sharp vision: a person who notices tiny details that others miss.",
+   "The episode connects eye expressions with seeing both the big picture and small details, and with watching something carefully."
+  ],
+  "summaryAr": "يصف التعبير حدة البصر والانتباه إلى أدق التفاصيل التي يفوتها الآخرون، وتربط الحلقة تعبيرات العين برؤية الصورة الكبيرة ومراقبة الأمور بعناية.",
+  "keyWords": [
+   {
+    "en": "eagle eyes",
+    "ar": "بصر حاد يلاحظ أدق التفاصيل",
+    "example": "The editor has eagle eyes for mistakes."
+   },
+   {
+    "en": "detail",
+    "ar": "تفصيل",
+    "example": "Check every detail carefully."
+   },
+   {
+    "en": "the big picture",
+    "ar": "الصورة الكبيرة / الفكرة العامة",
+    "example": "Do not forget the big picture."
+   },
+   {
+    "en": "notice",
+    "ar": "يلاحظ",
+    "example": "Did you notice the change?"
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'eagle eyes' describe?",
+    "questionAr": "ماذا يصف تعبير eagle eyes؟",
+    "options": [
+     "Very sharp vision for details",
+     "Tired eyes",
+     "Blue eyes"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن النسر مشهور بحدة بصره، فالتعبير يعني ملاحظة أدق التفاصيل.",
+    "whyWrongAr": "ليس تعب العينين ولا لونهما؛ بل قوة الملاحظة والانتباه.",
+    "meaningAr": "«She has eagle eyes» تعني: بصرها حاد وتلاحظ أدق التفاصيل."
+   },
+   {
+    "questionEn": "What is 'the big picture'?",
+    "questionAr": "ما معنى the big picture؟",
+    "options": [
+     "A large photograph",
+     "The general idea or overall situation",
+     "A cinema screen"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأنها تعني النظرة الشاملة إلى الموقف بدل الغرق في التفاصيل الصغيرة.",
+    "whyWrongAr": "ليست صورة فوتوغرافية كبيرة ولا شاشة سينما؛ المعنى مجازي.",
+    "meaningAr": "«Do not forget the big picture» تعني: لا تنسَ الصورة الكبيرة."
+   },
+   {
+    "questionEn": "Who would need eagle eyes at work?",
+    "questionAr": "من يحتاج إلى eagle eyes في عمله؟",
+    "options": [
+     "A singer on stage",
+     "A driver at night",
+     "An editor checking mistakes"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن المحرر يراجع النصوص ويلتقط الأخطاء الدقيقة التي يفوتها غيره.",
+    "whyWrongAr": "المغني على المسرح لا يعتمد على دقة الملاحظة البصرية، والسائق يحتاج انتباهًا عامًا لا تدقيق تفاصيل.",
+    "meaningAr": "«An editor has eagle eyes for mistakes» تعني: المحرر يلاحظ الأخطاء بدقة."
+   }
+  ]
+ },
+ {
+  "id": "POD-020",
+  "titleEn": "Asleep at the Wheel: Attention and Responsibility",
+  "titleAr": "نائم عند عجلة القيادة — الانتباه والمسؤولية",
+  "level": "B2",
+  "duration": "5:20",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2022/08/11/01630000-0aff-0242-026d-08da7bbd37b4_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Asleep at the wheel describes someone neglecting an important responsibility or failing to pay attention to a problem.",
+   "The image is a driver who falls asleep while driving, but the expression is used for work, school, and public duties as well."
+  ],
+  "summaryAr": "يصف التعبير إهمال مسؤولية مهمة أو عدم الانتباه إلى مشكلة، وأصله سائق ينام أثناء القيادة، لكنه يُستخدم في العمل والدراسة والواجبات العامة.",
+  "keyWords": [
+   {
+    "en": "asleep at the wheel",
+    "ar": "غافل عن مسؤوليته",
+    "example": "The manager was asleep at the wheel when costs rose."
+   },
+   {
+    "en": "neglect",
+    "ar": "يهمل",
+    "example": "Do not neglect your duties."
+   },
+   {
+    "en": "responsibility",
+    "ar": "مسؤولية",
+    "example": "Safety is everyone's responsibility."
+   },
+   {
+    "en": "pay attention",
+    "ar": "ينتبه",
+    "example": "Pay attention to the road."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'asleep at the wheel' mean at work?",
+    "questionAr": "ما معنى asleep at the wheel في العمل؟",
+    "options": [
+     "Neglecting an important responsibility",
+     "Driving to work",
+     "Sleeping in the office"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن التعبير مجازي: الغفلة عن واجب مهم كسائق نام أثناء القيادة.",
+    "whyWrongAr": "ليس نومًا حرفيًا في المكتب ولا قيادة إلى العمل؛ بل إهمال للمسؤولية.",
+    "meaningAr": "«He was asleep at the wheel» تعني: كان غافلًا عن مسؤوليته."
+   },
+   {
+    "questionEn": "Where does the image come from?",
+    "questionAr": "من أين جاءت صورة التعبير؟",
+    "options": [
+     "A cook in a kitchen",
+     "A driver falling asleep while driving",
+     "A pilot in the sky"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن عجلة القيادة هي مقود السيارة، ونوم السائق صورة للغفلة الخطرة.",
+    "whyWrongAr": "لا علاقة له بطيار ولا بطاهٍ؛ الصورة من قيادة السيارات.",
+    "meaningAr": "«Asleep at the wheel» تعني حرفيًا: نائم عند عجلة القيادة."
+   },
+   {
+    "questionEn": "What is the opposite behaviour?",
+    "questionAr": "ما السلوك المعاكس لهذا التعبير؟",
+    "options": [
+     "Ignoring duties",
+     "Sleeping longer",
+     "Paying attention to problems"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن عكس الغفلة هو الانتباه إلى المشكلات وتحمل المسؤولية.",
+    "whyWrongAr": "تجاهل الواجبات هو التعبير نفسه، والنوم الأطول لا علاقة له بالمسؤولية.",
+    "meaningAr": "«Pay attention to the problem» تعني: انتبه إلى المشكلة."
+   }
+  ]
+ },
+ {
+  "id": "POD-021",
+  "titleEn": "Breathing Room: Time, Space, and Financial Pressure",
+  "titleAr": "متنفّس — الوقت والمساحة والضغط المالي",
+  "level": "B2",
+  "duration": "5:18",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2020/04/10/e79c15c1-34ce-47b9-97ce-6c03a5bb0b8f_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Breathing room is extra time, space, or money that gives someone flexibility or relief from pressure.",
+   "Starting a project before the deadline creates breathing room. The opposite is living paycheck to paycheck, depending on each next paycheck to cover regular expenses."
+  ],
+  "summaryAr": "يشرح التعبير وجود هامش إضافي من الوقت أو المساحة أو المال يمنح مرونة وراحة من الضغط، ويقابله العيش من راتب إلى راتب دون فائض.",
+  "keyWords": [
+   {
+    "en": "breathing room",
+    "ar": "هامش مريح / متنفّس",
+    "example": "Finishing early gave us breathing room."
+   },
+   {
+    "en": "deadline",
+    "ar": "موعد نهائي",
+    "example": "The deadline is Friday."
+   },
+   {
+    "en": "at the last minute",
+    "ar": "في اللحظة الأخيرة",
+    "example": "Do not wait until the last minute."
+   },
+   {
+    "en": "live paycheck to paycheck",
+    "ar": "يعيش من راتب إلى راتب دون فائض",
+    "example": "Many families live paycheck to paycheck."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'breathing room' mean?",
+    "questionAr": "ما معنى تعبير breathing room؟",
+    "options": [
+     "Extra time, space, or money that relieves pressure",
+     "A hospital room",
+     "A room with windows"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأنه هامش إضافي يمنحك مرونة وراحة، سواء في الوقت أو المال أو المساحة.",
+    "whyWrongAr": "ليس غرفة بنوافذ ولا غرفة مستشفى؛ المعنى مجازي بالكامل.",
+    "meaningAr": "«Finishing early gave us breathing room» تعني: الإنهاء المبكر منحنا متنفسًا."
+   },
+   {
+    "questionEn": "How do you create breathing room in a project?",
+    "questionAr": "كيف تخلق متنفسًا في مشروع؟",
+    "options": [
+     "Ignore the deadline",
+     "Start before the deadline",
+     "Wait until the last minute"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن البدء المبكر يترك وقتًا إضافيًا للتعامل مع المفاجآت قبل الموعد النهائي.",
+    "whyWrongAr": "الانتظار حتى اللحظة الأخيرة يلغي الهامش، وتجاهل الموعد النهائي يعرضك للفشل.",
+    "meaningAr": "«Start before the deadline» تعني: ابدأ قبل الموعد النهائي."
+   },
+   {
+    "questionEn": "What does 'live paycheck to paycheck' mean?",
+    "questionAr": "ما معنى live paycheck to paycheck؟",
+    "options": [
+     "Get paid every day",
+     "Save a lot of money",
+     "Depend on each paycheck for regular expenses"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنه يعني أن الراتب يكفي النفقات الأساسية بالكاد دون فائض للادخار.",
+    "whyWrongAr": "لا يعني ادخار مال كثير بل عكسه، ولا يعني قبض الراتب يوميًا.",
+    "meaningAr": "«They live paycheck to paycheck» تعني: يعيشون من راتب إلى راتب."
+   }
+  ]
+ },
+ {
+  "id": "POD-022",
+  "titleEn": "The Tipping Point: When a Situation Changes",
+  "titleAr": "نقطة التحول — حين يتغير الوضع",
+  "level": "C1",
+  "duration": "3:47",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2024/08/22/01000000-0aff-0242-a338-08dcc2bdbb68.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "A tipping point is the critical moment when a change becomes significant or hard to stop.",
+   "Small actions can build up quietly until they reach a tipping point, and then the whole situation changes quickly."
+  ],
+  "summaryAr": "تشرح الحلقة نقطة التحول: اللحظة الحاسمة التي يصبح عندها التغيير كبيرًا أو يتعذّر إيقافه، بعد تراكم أعمال صغيرة بهدوء.",
+  "keyWords": [
+   {
+    "en": "tipping point",
+    "ar": "نقطة تحول حاسمة",
+    "example": "The protests reached a tipping point."
+   },
+   {
+    "en": "critical moment",
+    "ar": "لحظة حاسمة",
+    "example": "It was a critical moment in history."
+   },
+   {
+    "en": "build up",
+    "ar": "يتراكم",
+    "example": "Pressure built up over months."
+   },
+   {
+    "en": "significant",
+    "ar": "مهم / كبير الأثر",
+    "example": "There was a significant change."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What is a 'tipping point'?",
+    "questionAr": "ما معنى tipping point؟",
+    "options": [
+     "The critical moment when change becomes hard to stop",
+     "The end of a story",
+     "The start of a change"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأنها اللحظة التي يتجاوز عندها التراكم حدًا فيصبح التغيير كبيرًا لا يُوقف بسهولة.",
+    "whyWrongAr": "ليست بداية التغيير ولا نهاية قصة؛ بل لحظة الانقلاب الحاسمة في المنتصف.",
+    "meaningAr": "«They reached a tipping point» تعني: وصلوا إلى نقطة تحول حاسمة."
+   },
+   {
+    "questionEn": "What happens before a tipping point?",
+    "questionAr": "ماذا يحدث قبل نقطة التحول؟",
+    "options": [
+     "Nothing ever changes",
+     "Small actions build up quietly",
+     "Everything stops"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن التغييرات الصغيرة تتراكم بهدوء حتى تبلغ الحد الحاسم.",
+    "whyWrongAr": "لا يتوقف كل شيء، ولا يصح أن شيئًا لا يتغير؛ التراكم هو جوهر الفكرة.",
+    "meaningAr": "«Small actions build up» تعني: الأعمال الصغيرة تتراكم."
+   },
+   {
+    "questionEn": "After a tipping point, change is…",
+    "questionAr": "بعد نقطة التحول يصبح التغيير…",
+    "options": [
+     "invisible",
+     "impossible",
+     "significant and quick"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن الوضع كله يتبدل بسرعة وبأثر كبير بعد تجاوز النقطة الحاسمة.",
+    "whyWrongAr": "لا يصبح مستحيلًا ولا خفيًا؛ بل يظهر بقوة وسرعة.",
+    "meaningAr": "«The situation changes quickly» تعني: يتغير الوضع بسرعة."
+   }
+  ]
+ },
+ {
+  "id": "POD-023",
+  "titleEn": "Separate the Wheat from the Chaff: Choose What Matters",
+  "titleAr": "فصل القمح عن التبن — اختيار ما يهم",
+  "level": "C1",
+  "duration": "4:24",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2024/05/10/01000000-0aff-0242-63c4-08dc70878df8.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "To separate the wheat from the chaff means to choose what is valuable and discard what is useless.",
+   "The image comes from preparing grain: the wheat is separated from the chaff, the outer material that is thrown away."
+  ],
+  "summaryAr": "يشرح التعبير اختيار القيّم وترك عديم الفائدة، وأصله من تجهيز الحبوب حيث يُفصل القمح عن التبن الذي يُرمى.",
+  "keyWords": [
+   {
+    "en": "separate the wheat from the chaff",
+    "ar": "يميز القيّم من عديم الفائدة",
+    "example": "A good editor separates the wheat from the chaff."
+   },
+   {
+    "en": "valuable",
+    "ar": "قيّم",
+    "example": "This is valuable information."
+   },
+   {
+    "en": "discard",
+    "ar": "يتخلص من / يرمي",
+    "example": "Discard the useless parts."
+   },
+   {
+    "en": "grain",
+    "ar": "حبوب",
+    "example": "Farmers harvest the grain."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'separate the wheat from the chaff' mean?",
+    "questionAr": "ما معنى تعبير separate the wheat from the chaff؟",
+    "options": [
+     "Choose what is valuable and discard the useless",
+     "Plant seeds",
+     "Cook bread"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن القمح هو القيّم والتبن عديم الفائدة، فالتعبير يعني التمييز بينهما واختيار الأفضل.",
+    "whyWrongAr": "ليس طبخ خبز ولا زراعة بذور؛ الصورة الزراعية رمز للاختيار والتمييز.",
+    "meaningAr": "«Separate the wheat from the chaff» تعني: ميّز القيّم من عديم الفائدة."
+   },
+   {
+    "questionEn": "What is 'chaff' in the original image?",
+    "questionAr": "ما التبن في الصورة الأصلية؟",
+    "options": [
+     "The valuable grain",
+     "The outer material that is thrown away",
+     "The farmer's tool"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن التبن هو القشرة الخارجية للحبة التي تُفصل وتُرمى.",
+    "whyWrongAr": "الحبة القيّمة هي القمح لا التبن، وليس أداة في يد الفلاح.",
+    "meaningAr": "«The chaff is thrown away» تعني: يُرمى التبن بعيدًا."
+   },
+   {
+    "questionEn": "Who separates the wheat from the chaff at work?",
+    "questionAr": "من يفصل القمح عن التبن في العمل؟",
+    "options": [
+     "A baker making bread",
+     "A driver choosing a road",
+     "A good editor choosing the best material"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأن المحرر الجيد يختار المادة القيّمة ويستبعد الضعيف عديم الفائدة.",
+    "whyWrongAr": "الخباز والسائق مثالان حرفيان لا يعبّران عن معنى التمييز والاختيار.",
+    "meaningAr": "«A good editor separates the wheat from the chaff» تعني: المحرر الجيد يميز القيّم من الضعيف."
+   }
+  ]
+ },
+ {
+  "id": "POD-024",
+  "titleEn": "Business Expressions: Costs, Estimates, and Results",
+  "titleAr": "تعبيرات الأعمال — التكاليف والتقديرات والنتائج",
+  "level": "C1",
+  "duration": "6:12",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2017/01/12/2cc5780c-1cd6-4f3e-92bd-ca7faae635f0_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Banker's hours are a short, convenient work schedule, and a hard sell is an insistent attempt to persuade someone to buy.",
+   "A business breaks even when income equals costs, with neither profit nor loss. In the black means making a profit, and a ballpark estimate is an approximate figure, not a final quote."
+  ],
+  "summaryAr": "تقدّم الحلقة تعبيرات أعمال غير رسمية: ساعات عمل قصيرة مريحة، والإلحاح في البيع، ونقطة التعادل بين الدخل والتكاليف، وتحقيق الربح، والتقدير التقريبي.",
+  "keyWords": [
+   {
+    "en": "break even",
+    "ar": "يتعادل الدخل مع التكاليف دون ربح أو خسارة",
+    "example": "The shop broke even this year."
+   },
+   {
+    "en": "in the black",
+    "ar": "يحقق ربحًا / رصيده موجب",
+    "example": "The company is finally in the black."
+   },
+   {
+    "en": "a ballpark estimate",
+    "ar": "تقدير تقريبي",
+    "example": "Give me a ballpark estimate of the cost."
+   },
+   {
+    "en": "a hard sell",
+    "ar": "إلحاح شديد في الإقناع بالشراء",
+    "example": "The salesman gave us a hard sell."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "When does a business 'break even'?",
+    "questionAr": "متى يقال إن العمل break even؟",
+    "options": [
+     "When income equals costs",
+     "When it closes down",
+     "When it makes a big profit"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأن نقطة التعادل هي تساوي الدخل والتكاليف فلا ربح ولا خسارة.",
+    "whyWrongAr": "الربح الكبير هو in the black، والإغلاق عكس الاستمرار عند نقطة التعادل.",
+    "meaningAr": "«The shop broke even» تعني: تعادل دخل المتجر مع تكاليفه."
+   },
+   {
+    "questionEn": "What does 'in the black' mean?",
+    "questionAr": "ما معنى تعبير in the black؟",
+    "options": [
+     "Wearing dark clothes",
+     "Making a profit",
+     "Losing money"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأنه يعني أن الرصيد موجب والعمل يحقق ربحًا.",
+    "whyWrongAr": "خسارة المال عكس المعنى، وارتداء ملابس داكنة معنى حرفي لا يقصده التعبير.",
+    "meaningAr": "«The company is in the black» تعني: الشركة تحقق ربحًا."
+   },
+   {
+    "questionEn": "What is a 'ballpark estimate'?",
+    "questionAr": "ما معنى a ballpark estimate؟",
+    "options": [
+     "A sports ticket price",
+     "A final exact price",
+     "An approximate figure"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنه رقم تقريبي يعطي فكرة عامة عن الكلفة، لا عرض سعر نهائيًا دقيقًا.",
+    "whyWrongAr": "ليس سعرًا نهائيًا مضبوطًا، ولا علاقة له بتذاكر الرياضة رغم كلمة ballpark.",
+    "meaningAr": "«A ballpark estimate of the cost» تعني: تقدير تقريبي للكلفة."
+   }
+  ]
+ },
+ {
+  "id": "POD-025",
+  "titleEn": "Ordinary or Unique? Describing What Stands Out",
+  "titleAr": "عادي أم فريد؟ — وصف ما يبرز ويتميز",
+  "level": "C1",
+  "duration": "8:33",
+  "audioUrl": "https://voa-audio.voanews.eu/vle/2018/10/04/b9b23eec-64b5-4f4b-bfd7-61e3b67c7101_hq.mp3",
+  "series": "Words and Their Stories",
+  "source": "VOA Learning English",
+  "pdNote": "نصوص VOA Learning English وملفاتها الصوتية ملكية عامة، ويجوز إعادة نشرها مع ذكر المصدر learningenglish.voanews.com.",
+  "transcriptEn": [
+   "Run-of-the-mill means typical or not especially remarkable, cookie-cutter suggests things made to the same pattern, and garden-variety means common.",
+   "The episode contrasts something ordinary with something distinctive and encourages originality, while noting that some phrase histories are unclear."
+  ],
+  "summaryAr": "تقارن الحلقة بين العادي المألوف والمميز الفريد عبر تعبيرات تعني النمطي والمصنوع على قالب واحد والشائع، وتشجع على الأصالة مع التنبيه إلى أن أصول بعض التعبيرات غير مؤكدة.",
+  "keyWords": [
+   {
+    "en": "run-of-the-mill",
+    "ar": "عادي نمطي لا يميزه شيء",
+    "example": "It was a run-of-the-mill hotel."
+   },
+   {
+    "en": "cookie-cutter",
+    "ar": "مصنوع على قالب واحد متكرر",
+    "example": "They built cookie-cutter houses."
+   },
+   {
+    "en": "garden-variety",
+    "ar": "شائع عادي",
+    "example": "It is a garden-variety cold."
+   },
+   {
+    "en": "stand out",
+    "ar": "يبرز ويتميز",
+    "example": "Her work stands out from the rest."
+   }
+  ],
+  "questions": [
+   {
+    "questionEn": "What does 'run-of-the-mill' mean?",
+    "questionAr": "ما معنى تعبير run-of-the-mill؟",
+    "options": [
+     "Typical and not remarkable",
+     "Very fast",
+     "Extremely expensive"
+    ],
+    "correctIndex": 0,
+    "whyCorrectAr": "لأنه يصف شيئًا عاديًا نمطيًا لا يلفت الانتباه بأي تميز.",
+    "whyWrongAr": "لا يعني سريعًا جدًا ولا باهظ الثمن؛ بل غياب التميز هو جوهره.",
+    "meaningAr": "«A run-of-the-mill hotel» تعني: فندق عادي لا يميزه شيء."
+   },
+   {
+    "questionEn": "What does 'cookie-cutter' suggest?",
+    "questionAr": "ماذا يوحي به تعبير cookie-cutter؟",
+    "options": [
+     "A unique design",
+     "Things made to the same pattern",
+     "Fresh baked food"
+    ],
+    "correctIndex": 1,
+    "whyCorrectAr": "لأن قالب البسكويت ينتج أشكالًا متطابقة، فالتعبير يعني التكرار على نمط واحد.",
+    "whyWrongAr": "ليس طعامًا مخبوزًا طازجًا، والتصميم الفريد عكس معناه تمامًا.",
+    "meaningAr": "«Cookie-cutter houses» تعني: بيوت متطابقة على قالب واحد."
+   },
+   {
+    "questionEn": "What does the episode encourage?",
+    "questionAr": "ما الذي تشجع عليه الحلقة؟",
+    "options": [
+     "Avoiding all change",
+     "Copying others",
+     "Originality"
+    ],
+    "correctIndex": 2,
+    "whyCorrectAr": "لأنها تقابل بين العادي والمميز وتدعو إلى الأصالة والتميز.",
+    "whyWrongAr": "تقليد الآخرين وتجنّب التغيير عكس روح الحلقة الداعية إلى التفرد.",
+    "meaningAr": "«Encourage originality» تعني: التشجيع على الأصالة."
+   }
+  ]
+ }
+]

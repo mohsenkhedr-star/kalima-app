@@ -547,7 +547,7 @@
       '<div style="font-size:2.4rem">🔒</div>' +
       '<h2>هذا الحوار للمشتركين</h2>' +
       (d ? "<p>«" + esc(d.titleEn) + "» — " + esc(d.titleAr) + "</p>" : "") +
-      "<p>٥٠٪ من الحوارات في كل كتاب مجانًا — كل حوار ثانٍ (" + arDigits(freeDialogueCount()) + " حوار مجاني من أصل " + arDigits((KALIMA.content || []).length) + "). بقية الحوارات والتدريبات الكاملة بالاشتراك الشهري.</p>" +
+      "<p>الموقع مجانًا للتدريب والتعليم — تدرّب على الحوارات والجمل والأفلام والأخبار كل يوم.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
       '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
@@ -654,12 +654,12 @@
     hero.innerHTML =
       "<h1>تعلّم الإنجليزية من مواقف حقيقية مصوّرة 🎬</h1>" +
       "<p class='en-sub'>Learn English from real-life situations</p>" +
-      "<p class='hero-start'>ابدأ أولاً بتحديد مستواك</p>" +
-      "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
-      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 ابدأ بتحديد مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a></div>' +
-      "<p>" + arDigits((KALIMA.content || []).length) + " حوار من الحياة اليومية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. ٥٠٪ من الحوارات مجانًا في كل كتاب، والبقية باشتراك شهري $٤٫٩٩.</p>" +
-      "<p class='en-sub'>" + (KALIMA.content || []).length + " everyday dialogues — British & American audio, translation, pronunciation, video, practice and tests. 50% of the dialogues in every book free, the rest $4.99/month.</p>" +
-      '<div class="cta-row"><a class="btn btn-ghost" href="#/books">ابدأ من كتبي 📚 <span class="en-gloss">· <bdi>My Books</bdi></span></a></div>';
+      "<p class='hero-start'>ابدأ بالجمل اليومية — أقوى بداية للمذاكرة</p>" +
+      "<p class='en-sub hero-start-en'>Start with daily phrases</p>" +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
+      "<p>جمل يومية وحوارات من الحياة الحقيقية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. الموقع مجانًا للتدريب والتعليم.</p>" +
+      "<p class='en-sub'>Daily phrases and real-life dialogues — British & American audio, translation, pronunciation, video, practice and tests.</p>" +
+      '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
 
     // Task K: site statistics strip — every number is computed LIVE from
@@ -680,14 +680,16 @@
       // everywhere else on the site.
       return '<div class="stats-cell"><div class="stats-num" data-n="' + num + '">' + Number(num).toLocaleString("en-US") + '</div><div class="stats-label">' + ar + '</div><div class="en-sub">' + en + '</div></div>';
     }
-    var cells = statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions") +
-      statCell(pvCount, "فعل مركب", "Phrasal verbs") +
-      statCell(idCount, "تعبير", "Idioms") +
-      statCell((KALIMA.content || []).length, "حوار", "Dialogues");
-    // Daily phrases: shown automatically once that data ships; hidden until then.
+    // Round 3.29 (Mohsen): biggest numbers first — 10,100 phrases first,
+    // 229 dialogues last (far left in RTL).
+    var cells = "";
     if (KALIMA.phrases && KALIMA.phrases.length) {
       cells += statCell(KALIMA.phrases.length, "جملة محادثة يومية", "Daily phrases");
     }
+    cells += statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions") +
+      statCell(pvCount, "فعل مركب", "Phrasal verbs") +
+      statCell(idCount, "تعبير", "Idioms") +
+      statCell((KALIMA.content || []).length, "حوار", "Dialogues");
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
 
@@ -743,13 +745,15 @@
     view.appendChild(h3);
     view.appendChild(el("p", "en-sub", "Start here"));
     var grid = el("div", "grid grid-2");
-    [["#/books", "📚", "كتبي", "My Books", "تصفّح الكتب الثمانية وافتح الحوارات"],
-     ["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
+    [["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
+     ["#/clips", "🎬", "تعلم من الأفلام", "Learn from Movies", "مقاطع قصيرة من أفلام ومسلسلات مع أسئلة فهم وتدريب ترديد"],
+     ["#/news", "📰", "أخبار اليوم", "Live News", "أخبار اليوم بالإنجليزية المبسطة مع عبارات من الميديا"],
+     ["#/podcast", "🎧", "Podcast", "Podcast", "حلقات إنجليزية مبسطة مع النص والكلمات المفتاحية وأسئلة فهم"],
+     ["#/books", "📚", "كتبي", "My Books", "تصفّح الكتب وافتح الحوارات المصورة"],
      ["#/practice", "🏋️", "تدرّب", "Practice", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
-     ["#/placement", "🎯", "اختبر مستواك", "Test Your Level", "اختبار تحديد مستوى CEFR من A1 إلى C2"],
      ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية تُوصلك إلى الطلاقة خطوة بخطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
-     ["#/exam", "🎓", "بنك التدريب على الامتحانات", "Exam Practice Bank", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
+     ["#/exam", "🎓", "تدريب الامتحانات", "Exam Practice", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
         card.innerHTML = "<div style='font-size:1.8rem'>" + c[1] + "</div><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
@@ -766,7 +770,7 @@
 
   function vBooks() {
     view.appendChild(el("h2", "section-title", bi("كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار", "My Books")));
-    view.appendChild(el("p", "muted", "٥٠٪ من الحوارات في كل كتاب مجانًا (كل حوار ثانٍ) — افتحها دون حساب. بقية الحوارات بالاشتراك الشهري ($٤٫٩٩/شهر). الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("p", "muted", "الموقع مجانًا للتدريب والتعليم — افتح الحوارات وتدرّب دون حساب. الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
     view.appendChild(grid);
@@ -781,7 +785,7 @@
     Store.get("completed", {}).then(function (done) {
       ds.forEach(function (d) { view.appendChild(dlgRow(d, { done: !!done[d.id] })); });
       var sub = el("div", "card center");
-      sub.innerHTML = "<p>هل أنهيتَ الحوارات المجانية؟ أكمِل بقية الـ " + ds.length + " حوارًا بالاشتراك الشهري.</p>" +
+      sub.innerHTML = "<p>أكمل تدريبك على كل الحوارات والجمل والأفلام — الموقع مجانًا للتدريب والتعليم.</p>" +
         '<a class="btn btn-gold" href="#/membership">اشترك — $٤٫٩٩/شهر</a>';
       view.appendChild(sub);
     });
@@ -901,6 +905,7 @@
       view.appendChild(row);
     });
 
+    view.appendChild(shadowingPanel(d));
     // full-dialogue record & repeat ("دورك الآن")
     view.appendChild(recordFullDialogue(d));
 
@@ -1034,7 +1039,7 @@
   // recognition runs continuously (auto-restart on pause) and NOTHING is
   // scored until the user presses "أنهيت التسجيل" — or the restarts run out.
   // A pause must never trigger scoring on a partial sentence.
-  function recordLine(d, i, row) {
+  function recordLine(d, i, row, onDone) {
     var line = d.lines[i];
     var out = row.querySelector(".rec-result");
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1071,6 +1076,7 @@
         r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ") +
         pronGuideHtml(r, line);
       Store.recordActivity();
+      if (onDone) onDone(r.score);
     }
     doneBtn.addEventListener("click", function () { finishSession(); });
     function startRec() {
@@ -1103,6 +1109,60 @@
       else finishSession();
     };
     startRec();
+  }
+
+
+  // Shadowing (round 3.29, Mohsen): listen to each line slowly, repeat it
+  // aloud right after the voice, get word-by-word comparison + pron guide.
+  function shadowingPanel(d) {
+    var card = el("div", "card shdw-panel");
+    card.innerHTML = "<h3>🎙️ تدريب الترديد · <bdi>Shadowing</bdi></h3>" +
+      "<p class='muted'>استمع إلى كل سطر ببطء، ثم كرّره بصوت عالٍ مباشرة بعد الصوت، وقارن نطقك كلمة بكلمة.</p>" +
+      '<div class="line-actions"><button class="btn btn-gold" data-shdw-start>▶ ابدأ الترديد سطرًا سطرًا</button>' +
+      '<button class="btn btn-ghost" data-shdw-stop>⏹ إيقاف</button></div>' +
+      '<div class="shdw-stage"></div>';
+    var stage = card.querySelector(".shdw-stage");
+    var stopped = false;
+    card.querySelector("[data-shdw-stop]").addEventListener("click", function () {
+      stopped = true; stopAudio(); stage.innerHTML = "<p class='muted'>توقف تدريب الترديد.</p>";
+    });
+    card.querySelector("[data-shdw-start]").addEventListener("click", function () {
+      stopped = false;
+      var scores = [];
+      function step(i) {
+        if (stopped) return;
+        if (i >= d.lines.length) {
+          var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : 0;
+          stage.innerHTML = "<p><b>🎉 أنهيت تدريب الترديد — متوسط درجتك: " + avg + "%</b></p>" +
+            "<p class='muted'>كرّر التدريب بسرعة طبيعية عندما تتقن الأسطر ببطء.</p>";
+          Store.recordActivity();
+          return;
+        }
+        var line = d.lines[i];
+        stage.innerHTML = "<p><b>السطر " + (i + 1) + " من " + d.lines.length + "</b> — استمع أولًا…</p>" +
+          "<p class='line-en'>" + esc(line.en) + "</p>" +
+          (line.tr ? "<p class='line-tr'>" + esc(line.tr) + "</p>" : "") +
+          "<p class='line-ar'>" + esc(line.ar || "") + "</p><div class='rec-result small'></div>";
+        var prevRate = playRate; setPlayRate(0.75);
+        playLine(d, i, null).then(function () {
+          setPlayRate(prevRate);
+          if (stopped) return;
+          var msg = document.createElement("p");
+          msg.innerHTML = "<b>🎙️ دورك الآن — كرّر السطر بصوت عالٍ:</b>";
+          stage.insertBefore(msg, stage.querySelector(".rec-result"));
+          recordLine(d, i, stage, function (score) {
+            scores.push(score);
+            var next = document.createElement("button");
+            next.className = "btn btn-teal";
+            next.textContent = i + 1 < d.lines.length ? "السطر التالي ←" : "إنهاء وعرض النتيجة";
+            next.addEventListener("click", function () { step(i + 1); });
+            stage.appendChild(next);
+          });
+        });
+      }
+      step(0);
+    });
+    return card;
   }
 
   // Full-dialogue record & repeat ("دورك الآن"): one continuous mic session.
@@ -1258,7 +1318,7 @@
     wrap.innerHTML =
       "<h2 class='section-title'>" + bi("اشتراكي", "Membership") + "</h2>" +
       '<div class="grid grid-2">' +
-      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><ul><li>٥٠٪ من الحوارات في كل كتاب (' + arDigits(freeDialogueCount()) + ' حوار من أصل ' + arDigits((KALIMA.content || []).length) + ')</li><li>' + arDigits(freePhraseCount()) + ' جملة يومية مجانية (من أصل ' + arDigits((KALIMA.phrases || []).length) + ')</li><li>' + arDigits(freeBankCount()) + ' سؤال مجاني من بنك التدريب على الامتحانات (من أصل ' + arDigits((KALIMA.pte || []).length) + ')</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
+      '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><p>الموقع مجانًا للتدريب والتعليم.</p><ul><li>حوارات من الحياة اليومية</li><li>جمل يومية مع النطق والترجمة</li><li>أسئلة من بنك التدريب على الامتحانات</li><li>تعلم من الأفلام وأخبار اليوم وPodcast</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجانًا</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
       "<ul><li>كل الحوارات الـ " + arDigits((KALIMA.content || []).length) + "</li><li>كل الجمل اليومية الـ " + arDigits((KALIMA.phrases || []).length) + " مع النطق والترجمة</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
@@ -1397,7 +1457,7 @@
     var phrases = KALIMA.phrases || [];
     view.appendChild(el("h2", "section-title", bi("جمل يومية 💬", "Daily Phrases")));
     view.appendChild(el("p", "en-sub", "Daily Phrases — real everyday English"));
-    view.appendChild(el("p", "muted", arDigits(phrases.length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع إلى كل جملة بصوت إنجليزي بريطاني، مع النطق بالعربية والترجمة. ٥٠٪ من الجمل في كل قسم مجانًا (كل جملة ثانية)."));
+    view.appendChild(el("p", "muted", arDigits(phrases.length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع إلى كل جملة بصوت إنجليزي بريطاني، مع النطق بالعربية والترجمة. الموقع مجانًا للتدريب والتعليم."));
     var searchWrap = el("div", "card");
     searchWrap.innerHTML = "<label><b>🔍 ابحث في الجمل</b></label>" +
       '<input id="phrase-search" placeholder="اكتب كلمة إنجليزية أو عربية...">';
@@ -1448,7 +1508,7 @@
       view.appendChild(sec);
     });
     if (!isSubscribed()) {
-      view.appendChild(el("p", "small muted center", arDigits(freePhraseCount()) + " جملة مجانية من أصل " + arDigits(phrases.length) + " — <a href='#/membership'>اشترك لتفتح كل الجمل اليومية ($٤٫٩٩/شهر)</a>."));
+      view.appendChild(el("p", "small muted center", "الموقع مجانًا للتدريب والتعليم — تدرّب على الجمل اليومية كل يوم."));
     }
   }
 
@@ -1497,7 +1557,7 @@
       '<div style="font-size:2.4rem">🔒</div>' +
       "<h2>هذه الجملة للمشتركين</h2>" +
       "<p>«" + esc(p.en) + "»</p>" +
-      "<p>٥٠٪ من الجمل في كل قسم مجانًا — كل جملة ثانية (" + arDigits(freePhraseCount()) + " جملة مجانية من أصل " + arDigits((KALIMA.phrases || []).length) + "). بقية الجمل مع النطق والترجمة بالاشتراك الشهري.</p>" +
+      "<p>الموقع مجانًا للتدريب والتعليم — استمع إلى الجمل اليومية وانطقها وتدرّب عليها.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
       '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
@@ -1785,6 +1845,9 @@
       case "clips":
         if (window.Clips) Clips.renderPage(view); else vHome();
         break;
+      case "podcast":
+        if (window.Podcast) Podcast.renderPage(view); else vHome();
+        break;
       case "challenge":
         if (window.Practice && Practice.renderChallenge) Practice.renderChallenge(view);
         else if (window.Practice) Practice.renderPlacement(view);
@@ -1812,16 +1875,16 @@
     return Promise.all([
       fetch("data/content.json").then(function (r) { return r.json(); }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=3.28").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=3.29").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=3.28").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=3.29").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
       fetch("data/phrases.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
-      fetch("data/idioms-extra.json?v=3.28").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/idioms-extra.json?v=3.29").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
