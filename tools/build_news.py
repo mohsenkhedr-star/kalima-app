@@ -54,6 +54,9 @@ CATEGORIES = [
     ("science", "علوم"),
 ]
 
+SOURCE_COUNTRIES = {"BBC News": "بريطانيا", "Reuters": "بريطانيا",
+                    "VOA Learning English": "أمريكا", "Google News": "عالمي"}
+
 # (category, url, source name, primary?)
 FEEDS = [
     ("economy", "https://feeds.bbci.co.uk/news/business/rss.xml", "BBC News", True),
@@ -72,7 +75,7 @@ FEEDS = [
 
 PUBLISH_FIELDS = ["id", "date", "category", "categoryAr", "headlineEn",
                   "headlineAr", "summaryEn", "summaryAr", "phrases",
-                  "sourceName", "sourceUrl"]
+                  "sourceName", "sourceCountry", "sourceUrl"]
 
 
 def strip_tags(text):
@@ -152,6 +155,7 @@ def build_draft(date_str):
                 "categoryAr": dict(CATEGORIES)[category],
                 "headlinePointer": it["title"],
                 "sourceName": source,
+                "sourceCountry": SOURCE_COUNTRIES.get(source, "عالمي"),
                 "sourceUrl": it["link"],
                 "publishedAt": it["pubDate"].isoformat() if it["pubDate"] else None,
                 "feedDescription": it["description"],

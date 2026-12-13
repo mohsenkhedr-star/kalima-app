@@ -13,7 +13,7 @@ from collections import Counter
 
 CATEGORIES = {"economy", "politics", "health", "sports", "social", "science"}
 REQUIRED = ["id", "date", "category", "categoryAr", "headlineEn", "headlineAr",
-            "summaryEn", "summaryAr", "phrases", "sourceName", "sourceUrl"]
+            "summaryEn", "summaryAr", "phrases", "sourceName", "sourceCountry", "sourceUrl"]
 
 
 def validate_items(items):

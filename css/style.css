@@ -555,3 +555,4 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .news-phrase b { direction: ltr; display: inline-block; }
 .news-card { margin-bottom: 1rem; }
 .news-date-list { display: flex; gap: .4rem; flex-wrap: wrap; }
+.news-source{margin-top:.8rem;padding-top:.6rem;border-top:1px solid var(--border,#ddd);font-size:1rem}

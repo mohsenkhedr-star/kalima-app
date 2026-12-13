@@ -1808,7 +1808,7 @@
     return Promise.all([
       fetch("data/content.json").then(function (r) { return r.json(); }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=3.24").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=3.25").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file

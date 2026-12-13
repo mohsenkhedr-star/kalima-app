@@ -97,7 +97,7 @@
     var cats = {};
     (day.items || []).forEach(function (it) {
       cats[it.category] = (cats[it.category] || 0) + 1;
-      ["id", "date", "category", "headlineEn", "summaryEn", "sourceName", "sourceUrl"].forEach(function (f) {
+      ["id", "date", "category", "headlineEn", "summaryEn", "sourceName", "sourceCountry", "sourceUrl"].forEach(function (f) {
         if (!it[f]) problems.push(it.id + ": empty " + f);
       });
       if (!it.phrases || !it.phrases.length) problems.push(it.id + ": no phrases");
@@ -235,8 +235,9 @@
             esc(p.ar) + '<br><span class="muted small">' + esc(p.note) + '</span>' +
             '<span class="muted small"> 🔊</span></button>';
         }).join("") + '</div>' +
-        '<p class="muted small">المصدر: ' + esc(it.sourceName) +
-        ' — <a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">اقرأ الخبر كاملاً ←</a></p>';
+        '<p class="news-source">📰 المصدر: <b>' + esc(it.sourceName) + '</b> — ' +
+        esc(it.sourceCountry || "") +
+        ' · <a href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener">اقرأ الخبر كاملاً ←</a></p>';
       // Phrase buttons: tap to hear the phrase (device TTS).
       Array.prototype.forEach.call(card.querySelectorAll(".news-phrase"), function (btn, i) {
         btn.addEventListener("click", function () {
