@@ -469,6 +469,59 @@
     }
     return best;
   }
+
+  // Round 3.18 (Mohsen): pronunciation feedback must TEACH, not just
+  // red-mark wrong words. For each missed word: Arabic transliteration
+  // (aligned by position when the line's `tr` token count matches the
+  // scored word count, else the full-line transliteration once), a
+  // listen button speaking just that word (TTS), and one short Arabic
+  // tip where a known Arabic-speaker trap truly applies. No IPA — the
+  // data carries none; transliteration + hearing the word is the guide.
+  var PRON_TIPS = [
+    { re: /th/, tip: "حرفا «th»: ضع طرف لسانك بين أسنانك وانفخ — ليست «س» ولا «ز» ولا «ت»." },
+    { re: /^kn/, tip: "حرف «k» في أول الكلمة قبل «n» صامت لا يُنطق." },
+    { re: /^wr/, tip: "حرف «w» في أول الكلمة قبل «r» صامت لا يُنطق." },
+    { re: /mb$/, tip: "حرف «b» في آخر الكلمة بعد «m» صامت لا يُنطق." },
+    { re: /ight$/, tip: "حرفا «gh» هنا صامتان — تُنطق الكلمة وكأنها تنتهي بـ«ايت»." },
+    { re: /p/, tip: "حرف «p» ليس «ب»: أغلق شفتيك ثم ادفع الهواء بقوة صغيرة عند فتحهما." },
+    { re: /v/, tip: "حرف «v» ليس «ف»: أسنانك العليا على شفتك السفلى مع اهتزاز صوتي." },
+    { re: /ch/, tip: "حرفا «ch» يُنطقان «تش» كما في «تشاي»." },
+    { re: /sh/, tip: "حرفا «sh» يُنطقان «ش»." },
+    { re: /ed$/, tip: "نهاية «ed» في الماضي قصيرة جدًا — غالبًا «ت» أو «د» خفيفة، لا «إد» كاملة." }
+  ];
+  function pronTip(word) {
+    var w = String(word || "").toLowerCase();
+    for (var i = 0; i < PRON_TIPS.length; i++) if (PRON_TIPS[i].re.test(w)) return PRON_TIPS[i].tip;
+    return "";
+  }
+  function pronGuideHtml(result, line) {
+    if (!result || !result.words) return "";
+    var missed = [], seen = {};
+    result.words.forEach(function (w, i) {
+      if (!w.ok && !seen[w.w]) { seen[w.w] = true; missed.push({ w: w.w, i: i }); }
+    });
+    if (!missed.length) return "";
+    var trTokens = line && line.tr ? String(line.tr).split(/\s+/).filter(Boolean) : [];
+    var aligned = trTokens.length && trTokens.length === result.words.length;
+    var items = missed.map(function (m) {
+      var tr = aligned ? trTokens[m.i].replace(/[؟?.,!،؛:]+$/, "") : "";
+      var tip = pronTip(m.w);
+      return "<li><b class='ltr'>" + esc(m.w) + "</b> " +
+        "<button type='button' class='pron-listen' data-pron-word='" + esc(m.w) + "' aria-label='استمع إلى نطق " + esc(m.w) + "'>🔊</button>" +
+        (tr ? " تُنطق: «" + esc(tr) + "»" : "") +
+        (tip ? "<br><span class='pron-tip'>💡 " + esc(tip) + "</span>" : "") + "</li>";
+    }).join("");
+    var foot = (!aligned && line && line.tr)
+      ? "<p class='pron-line-tr'>نطق الجملة كاملة: «" + esc(line.tr) + "»</p>" : "";
+    return "<div class='pron-guide'><p><b>🎯 كلمات تحتاج تدريبًا على النطق:</b></p><ul>" + items + "</ul>" + foot + "</div>";
+  }
+  // One delegated listener for every pron-listen button, wherever the
+  // guide was rendered (placement, dialogue player, exam bank).
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-pron-word]") : null;
+    if (b) speak(b.getAttribute("data-pron-word"));
+  });
+
   // Western digits -> Arabic-Indic digits, for counts shown in Arabic text
   // (e.g. bank size). Keeps counts dynamic: they follow the loaded data.
   function arDigits(n) {
@@ -1006,7 +1059,8 @@
       if (!heard) { out.textContent = "لم يصلنا صوت — حاول مرة أخرى."; return; }
       var r = scoreText(heard, line.en);
       out.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
-        r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+        r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ") +
+        pronGuideHtml(r, line);
       Store.recordActivity();
     }
     doneBtn.addEventListener("click", function () { finishSession(); });
@@ -1122,7 +1176,8 @@
           scores[cur] = r.score;
           var cell = rows[cur].querySelector("[data-full-score]");
           cell.innerHTML = "سمعناك: <span class='ltr'>“" + esc(heard) + "”</span> — درجتك: <b>" + r.score + "%</b> — " +
-            r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+            r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ") +
+            pronGuideHtml(r, d.lines[cur]);
           cur++;
           markRow(cur);
           if (cur >= d.lines.length) { finishSession("🎉 أنهيتَ الحوار كاملًا — هذه درجاتك:"); return; }
@@ -1748,8 +1803,8 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=3.17").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/phrases-meta.json?v=3.17").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=3.18").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json?v=3.18").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -1892,7 +1947,7 @@
     get AUDIO_SAFETY_MS() { return AUDIO_SAFETY_MS; },
     set AUDIO_SAFETY_MS(v) { AUDIO_SAFETY_MS = v; },
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, playUrl: playUrl, speak: speak,
-    scoreText: scoreText, bestScore: bestScore, arDigits: arDigits, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    scoreText: scoreText, bestScore: bestScore, pronGuideHtml: pronGuideHtml, arDigits: arDigits, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
     getPlayRate: getPlayRate, setPlayRate: setPlayRate, speedSelectorHtml: speedSelectorHtml,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },

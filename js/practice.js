@@ -163,7 +163,7 @@
   // A pause must never trigger scoring on a partial sentence.
   // Calls done({heard, result} | null on error / nothing heard) exactly once.
   // target may be null (free speech: no scoring, result is null).
-  function recordOnce(target, outEl, done) {
+  function recordOnce(target, outEl, done, opts) {
     if (!SR) { if (outEl) outEl.innerHTML = srNote(); if (done) done(null); return; }
     var rec = new SR();
     rec.lang = App.accent() === "en-GB" ? "en-GB" : "en-US";
@@ -204,7 +204,8 @@
       if (outEl) {
         if (r) {
           outEl.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
-            r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ");
+            r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ") +
+            (App.pronGuideHtml ? App.pronGuideHtml(r, opts && opts.line) : "");
         } else {
           outEl.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(heard) + "”</span>";
         }
@@ -496,7 +497,7 @@
             avgEl.textContent = "متوسط درجاتك حتى الآن: " + avg + "% (" + vals.length + "/" + d.lines.length + " أسطر)";
             if (vals.length === d.lines.length) Store.markComplete(d.id, avg);
           }
-        });
+        }, { line: line });
       });
       el.appendChild(row);
     });
@@ -795,7 +796,7 @@
       card.querySelector("#ra-rec").addEventListener("click", function () {
         recordOnce(line.en, card.querySelector("#ra-out"), function (res) {
           if (res && res.result.score >= 80) Store.markComplete(d.id, res.result.score);
-        });
+        }, { line: line });
       });
       var row = mkEl("div");
       row.style.cssText = "display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap";
@@ -840,7 +841,7 @@
         if (!played) { App.toast("استمع إلى الجملة أولًا 🎧"); return; }
         recordOnce(line.en, card.querySelector("#rs-out"), function (res) {
           if (res && res.result.score >= 80) Store.markComplete(d.id, res.result.score);
-        });
+        }, { line: line });
       });
       var next = mkEl("button", "btn btn-ghost", "جملة أخرى →");
       next.addEventListener("click", function () { li = (li + 1) % d.lines.length; played = false; render(); });
@@ -924,6 +925,27 @@
       // Round 3.17: optional teaching box (grammar explanation / معنى
       // الجملة) appended inside the feedback block, right or wrong.
       (extraHtml || "") + "</div>";
+  }
+  // Round 3.18 (Mohsen): open speaking feedback must explain the
+  // recommendation — which required keywords were covered/missed, and
+  // the structure pattern the model answer follows, so the learner can
+  // build his own answer on it. No invented word-level correction.
+  function speakOpenGuideHtml(kind, keywords, heard) {
+    if (!keywords || !keywords.length) return "";
+    var heardN = " " + norm(heard || "") + " ";
+    var chips = keywords.map(function (k) {
+      var hitK = heardN.indexOf(" " + k + " ") !== -1;
+      return "<span class='kw-chip " + (hitK ? "kw-hit" : "kw-miss") + " ltr'>" + (hitK ? "✓ " : "✗ ") + esc(k) + "</span>";
+    }).join(" ");
+    var tipAr = kind === "image"
+      ? "ابنِ وصفك بترتيب ثابت كما في النموذج: أين المكان ومن فيه، ثم ماذا يحدث، ثم تفصيلة أخيرة. واحرص على ذكر الكلمات المفتاحية أعلاه — هي ما تُحتسب درجتك عليه."
+      : "ابنِ إجابتك على ثلاث خطوات كما في النموذج: افتتح بالموقف أو الاعتذار، ثم اذكر التفاصيل الأساسية، ثم اختم باقتراح أو خطوة تالية واضحة. واحرص على ذكر الكلمات المفتاحية أعلاه — هي ما تُحتسب درجتك عليه.";
+    var tipEn = kind === "image"
+      ? "Build your description in a fixed order, like the model: where it is and who is there, then what is happening, then one final detail. Make sure you say the keywords above — they are what your score counts."
+      : "Build your answer in three steps, like the model: open with the situation or apology, then give the key details, then close with a clear suggestion or next step. Make sure you say the keywords above — they are what your score counts.";
+    return "<div class='grammar-explain'><p><b>الكلمات المفتاحية:</b> " + chips + "</p>" +
+      "<p><b>💡 كيف تبني إجابتك:</b> " + tipAr + "</p>" +
+      "<p class='explain-en ltr'><b>How to build your answer:</b> " + tipEn + "</p></div>";
   }
   function skipExplainHtml() {
     return "<div class='explain-block'><p>تم تخطي هذا السؤال، ولن يُحتسب في النتيجة.</p>" +
@@ -1244,26 +1266,30 @@
       opts: ["would have left", "will leave", "would leave", "have left"],
       target: "would have left",
       completed: "Had I known about the delay, I would have left earlier.",
-      explainAr: "هذه جملة شرطية من النوع الثالث (Third Conditional) بصيغة القلب (Inversion): بدأت الجملة بـ «Had I known» بدل «If I had known» للحديث عن موقف لم يحدث في الماضي، لذلك تأتي النتيجة بصيغة «would have + التصريف الثالث»: would have left. أما «would leave» فهي للنوع الثاني (حاضر غير واقعي)، و«have left» لا تعبّر عن نتيجة افتراضية.",
-      explainEn: "This is a third conditional with inversion: “Had I known” = “If I had known”, about an unreal past. The result must be “would have + past participle”: would have left. “Would leave” belongs to the second conditional (unreal present), and “have left” does not express a hypothetical result." },
+      meaningAr: "لو كنتُ أعلم بالتأخير، لغادرتُ مبكرًا.",
+      explainAr: "هذه جملة شرطية من النوع الثالث (Third Conditional) بصيغة القلب (Inversion): «Had I known» تعني «If I had known»، أي موقف لم يحدث في الماضي، فتأتي النتيجة «would have + التصريف الثالث»: would have left. لماذا تخطئ بقية الخيارات؟ «will leave» مستقبل بسيط لا يناسب ماضيًا افتراضيًا، و«would leave» للنوع الثاني (حاضر غير واقعي)، و«have left» مضارع تام يذكر حقيقة ولا يعبّر عن نتيجة افتراضية.",
+      explainEn: "This is a third conditional with inversion: “Had I known” = “If I had known”, an unreal past, so the result is “would have + past participle”: would have left. Why the others fail: “will leave” is simple future and clashes with the unreal past; “would leave” belongs to the second conditional (unreal present); “have left” is present perfect — a fact, not a hypothetical result." },
     { shown: "The report, ________ by three independent experts, confirmed the findings.",
       opts: ["reviewed", "reviewing", "having reviewed", "to review"],
       target: "reviewed",
       completed: "The report, reviewed by three independent experts, confirmed the findings.",
-      explainAr: "هذه جملة وصفية مختصرة (Reduced Relative Clause) في صيغة المبني للمجهول: الأصل «which was reviewed by three experts»، فحُذف الضمير والفعل المساعد وبقي التصريف الثالث «reviewed» لأن التقرير هو من وقع عليه فعل المراجعة. أما «reviewing» فتعني أن التقرير هو من قام بالمراجعة، وهذا عكس المعنى.",
-      explainEn: "This is a reduced relative clause in the passive: the full form is “which was reviewed by three experts” — the pronoun and auxiliary are dropped, leaving the past participle “reviewed”, because the report received the action. “Reviewing” would mean the report did the reviewing, the opposite meaning." },
+      meaningAr: "أكّد التقرير، الذي راجعه ثلاثة خبراء مستقلين، النتائجَ.",
+      explainAr: "هذه جملة وصفية مختصرة (Reduced Relative Clause) في صيغة المبني للمجهول: الأصل «which was reviewed by three experts»، فحُذف الضمير والفعل المساعد وبقي التصريف الثالث «reviewed» لأن التقرير وقع عليه فعل المراجعة. لماذا تخطئ بقية الخيارات؟ «reviewing» و«having reviewed» صيغتا مبني للمعلوم تجعلان التقرير هو من قام بالمراجعة، وهو عكس المعنى، و«to review» مصدر يفيد الغرض («لكي يراجع») ولا يصف التقرير هنا.",
+      explainEn: "This is a reduced relative clause in the passive: the full form is “which was reviewed by three experts” — pronoun and auxiliary dropped, leaving the past participle “reviewed”, because the report received the action. Why the others fail: “reviewing” and “having reviewed” are active forms that make the report the reviewer — the opposite meaning; “to review” is an infinitive of purpose (“in order to review”) and cannot describe the report here." },
     { shown: "Little ________ that the decision would affect thousands of families.",
       opts: ["did they realise", "they realised", "they did realise", "did they realised"],
       target: "did they realise",
       completed: "Little did they realise that the decision would affect thousands of families.",
-      explainAr: "عندما تبدأ الجملة بكلمة «Little» بمعنى «لم يخطر ببالهم»، يحدث قلب (Inversion) في ترتيب الفعل المساعد والفاعل كما في السؤال: «Little did they realise». ويأتي الفعل بعد «did» في صيغته الأساسية «realise» لا في الماضي، لذلك «did they realised» خطأ، و«they realised» بدون قلب لا تصح بعد «Little» في أول الجملة.",
-      explainEn: "When a sentence begins with “Little” (meaning “they had no idea”), the auxiliary and subject invert, as in a question: “Little did they realise”. The verb after “did” stays in its base form “realise”, so “did they realised” is wrong, and plain “they realised” cannot follow sentence-initial “Little”." },
+      meaningAr: "لم يخطر ببالهم أن القرار سيؤثر في آلاف الأسر.",
+      explainAr: "عندما تبدأ الجملة بكلمة «Little» بمعنى «لم يخطر ببالهم» — وهي كلمة ذات معنى سلبي — يحدث قلب (Inversion): يتقدّم الفعل المساعد على الفاعل كما في السؤال: «Little did they realise». لماذا تخطئ بقية الخيارات؟ «they realised» ترتيب عادي بلا قلب، ولا يصح بعد «Little» في أول الجملة؛ و«they did realise» فيها «did» للتوكيد لكن الفاعل قبل الفعل المساعد، والقلب يشترط العكس؛ و«did they realised» خطأ لأن الفعل بعد «did» يأتي في صيغته الأساسية «realise» لا في الماضي.",
+      explainEn: "When a sentence begins with “Little” (meaning “they had no idea” — a negative idea), the auxiliary and subject invert, as in a question: “Little did they realise”. Why the others fail: “they realised” is normal word order with no inversion, which cannot follow sentence-initial “Little”; “they did realise” uses emphatic “did” but keeps the subject before the auxiliary, while inversion needs the auxiliary first; “did they realised” is wrong because the verb after “did” stays in its base form “realise”, not the past." },
     { shown: "By the time the committee reached a verdict, the evidence ________.",
       opts: ["had been destroyed", "has been destroyed", "is destroyed", "will be destroyed"],
       target: "had been destroyed",
       completed: "By the time the committee reached a verdict, the evidence had been destroyed.",
-      explainAr: "هذا هو الماضي التام في صيغة المبني للمجهول (Past Perfect Passive): «had been + التصريف الثالث». استُخدم لأن تدمير الأدلة حدث واكتمل قبل حدث آخر في الماضي، وهو وصول اللجنة إلى الحكم «reached a verdict»، وعبارة «By the time» تعني «بحلول الوقت الذي...». أما «has been destroyed» فهي مضارع تام يربط الحدث بالحاضر، ولا يصح مع حدث ماضٍ منتهٍ مثل «reached».",
-      explainEn: "This is the past perfect passive: “had been + past participle”. It is used because the evidence was destroyed before another past event — the committee reaching its verdict (“By the time...” = “before that moment”). “Has been destroyed” is present perfect, linking the action to now, which clashes with the finished past event “reached”." }
+      meaningAr: "بحلول الوقت الذي توصّلت فيه اللجنة إلى الحكم، كانت الأدلة قد دُمّرت.",
+      explainAr: "هذا هو الماضي التام في صيغة المبني للمجهول (Past Perfect Passive): «had been + التصريف الثالث». استُخدم لأن تدمير الأدلة اكتمل قبل حدث آخر في الماضي، وهو وصول اللجنة إلى الحكم «reached a verdict»، و«By the time» تعني «بحلول الوقت الذي...». لماذا تخطئ بقية الخيارات؟ «has been destroyed» مضارع تام يربط الحدث بالحاضر ولا يصح مع ماضٍ منتهٍ مثل «reached»؛ و«is destroyed» مبني للمجهول في المضارع، أي يحدث الآن؛ و«will be destroyed» مستقبل يجعل التدمير بعد الحكم، وهو عكس معنى «By the time».",
+      explainEn: "This is the past perfect passive: “had been + past participle”, used because the evidence was destroyed before another past event — the committee reaching its verdict (“By the time...” = “before that moment”). Why the others fail: “has been destroyed” is present perfect, linking the action to now, which clashes with the finished past “reached”; “is destroyed” is present passive — happening now; “will be destroyed” is future, putting the destruction after the verdict, the opposite of “by the time”." }
   ];
   // Round 3.14: curated ADVANCED (C1) dialogue lines for the two fixed
   // listening slots and the one fixed speak-a-line slot — the longest,
@@ -1285,17 +1311,21 @@
   // dialogueId (PTE-021..025), so the dialogue's scene picture shows.
   // Keywords = what a good description of that scene must mention;
   // scoring is keyword coverage, like Respond to a Situation.
+  // Round 3.18 (Mohsen): DI fairness — keywords/model describe ONLY what
+  // is visibly in each scene picture (each image viewed 2026-12-13).
+  // Story-only details (permission form, school trip, creek, licence,
+  // phone) removed: a learner cannot say what the picture does not show.
   var DI_KEYWORDS = {
-    "PTE-021": { keywords: ["school", "office", "teacher", "form"],
-      model: "In this picture, a parent is talking to a teacher in a school office about a permission form for a school trip." },
-    "PTE-022": { keywords: ["path", "rain", "park", "creek"],
-      model: "This picture shows a walking path in a park after the rain. Part of the path is damaged, and the ground near the creek is washed away." },
-    "PTE-023": { keywords: ["drawing", "construction", "plans", "site"],
-      model: "Two workers are looking at a construction drawing on a building site. They are checking the plans because something does not match." },
-    "PTE-024": { keywords: ["office", "form", "application", "licence"],
-      model: "A person is at an office counter asking about a licence application. The officer is showing them the correct form to fill in." },
-    "PTE-025": { keywords: ["photo", "family", "phone", "picture"],
-      model: "In this picture, two people are talking about a family photo on a phone. One of them does not want the photo on a public page." }
+    "PTE-021": { keywords: ["girl", "counter", "woman", "paper"],
+      model: "A man and a young girl with a school backpack are standing at a counter. The woman behind the counter is pointing at a paper and explaining something to them." },
+    "PTE-022": { keywords: ["rain", "woman", "man", "water"],
+      model: "A man and a woman are standing outside near the water on a grey day. It is starting to rain, and the woman is holding up her hand to feel it." },
+    "PTE-023": { keywords: ["man", "woman", "helmet", "plan"],
+      model: "A man and a woman at a construction site, each wearing a white helmet and a safety vest, are looking at a large paper plan together. The woman is pointing at the plan." },
+    "PTE-024": { keywords: ["man", "woman", "desk", "paper"],
+      model: "A man is sitting at a desk talking to a woman who works there. She is holding a pen over a paper form, and he has a folder of documents." },
+    "PTE-025": { keywords: ["woman", "man", "photo", "sofa"],
+      model: "A woman and a man are sitting on a sofa at home. The woman is holding a framed family photo and talking about it." }
   };
   // Round 3.10 (fix 3): writing is scored on a 5-criterion RUBRIC, not
   // keywords alone — content 40, advanced vocabulary 15, punctuation 15,
@@ -1620,7 +1650,9 @@
       // sentence's Arabic meaning (dialogue-line items) rides with the
       // mistake entry, same teaching box as the live feedback.
       if (d.explainAr) {
-        h += "<div class='grammar-explain'><p><b>💡 الشرح:</b> " + esc(d.explainAr) + "</p>" +
+        h += "<div class='grammar-explain'>" +
+          (d.meaningAr ? "<p><b>المعنى:</b> «" + esc(d.meaningAr) + "»</p>" : "") +
+          "<p><b>💡 الشرح:</b> " + esc(d.explainAr) + "</p>" +
           (d.explainEn ? "<p class='detail-en ltr'><b>Explanation:</b> " + esc(d.explainEn) + "</p>" : "") + "</div>";
       } else if (d.lineAr) {
         h += "<div class='grammar-explain'><p><b>💡 معنى الجملة:</b> «" + esc(d.lineAr) + "»</p></div>";
@@ -1668,6 +1700,7 @@
       h += "<p class='detail-en'><b>What you said:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "No clear speech was heard") + "</p>";
       if (d.model) h += L("التصحيح — إجابة مقترحة:", "Correction — model answer:", d.model, true);
       else h += "<p><b>التصحيح:</b> لا توجد إجابة نموذجية واحدة — راجع الكلمات المطلوبة: <span class='ltr'>" + esc((d.keywords || []).join(", ")) + "</span>.</p>";
+      h += speakOpenGuideHtml(d.situation ? "situation" : "image", d.keywords, d.heard);
       h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
     } else if (d.kind === "write") {
       h += "<p><b>الموضوع:</b> " + esc(d.promptAr || "") + "</p><p class='detail-en'><b>Prompt:</b> " + esc(d.promptEn || "") + "</p>";
@@ -2076,7 +2109,7 @@
   var IMPROVE_CHECKS = {
     Listening: { ar: "التحقق: استمع إلى كل حوار مرة ثانية دون ترجمة، ولخّص فكرته في جملة واحدة.", en: "Check: listen to each dialogue again without the translation and sum it up in one sentence." },
     Reading: { ar: "التحقق: أجب عن أسئلة فهم الحوارين دون الرجوع إلى الترجمة.", en: "Check: answer the dialogue comprehension questions without looking at the translation." },
-    Speaking: { ar: "التحقق: سجّل الحوارين كاملين، وحقق درجة 70% أو أكثر في النطق.", en: "Check: record both dialogues in full and score 70% or more on pronunciation." },
+    Speaking: { ar: "التحقق: سجّل الحوارين كاملين، وحقق درجة 70% أو أكثر في التحدث.", en: "Check: record both dialogues in full and score 70% or more in speaking." },
     Writing: { ar: "التحقق: اكتب أربع جمل صحيحة عن الحوارين دون أخطاء إملائية واضحة.", en: "Check: write four correct sentences about the dialogues without obvious spelling mistakes." }
   };
   function weeksAr(n) {
@@ -2467,7 +2500,7 @@
         qs.push({ skill: "Writing", skillAr: "كتابة", level: "Proficient",
           prompt: "أكمل الكلمة الناقصة:", promptEn: g.shown,
           opts: gOpts, correct: gOpts.indexOf(g.target), target: g.target, completed: g.completed,
-          explainAr: g.explainAr || "", explainEn: g.explainEn || "" });
+          meaningAr: g.meaningAr || "", explainAr: g.explainAr || "", explainEn: g.explainEn || "" });
       });
       var grammarBuilt = 0;
       shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; })).forEach(function (d) {
@@ -2582,8 +2615,9 @@
       var di = pickOne(diPool);
       if (di) {
         qs.push({ skill: "Speaking", skillAr: "تحدث", speak: true, speakKind: "image", level: "Intermediate",
-          prompt: "صِف هذه الصورة بصوتك:",
-          promptEn: di.promptEn, dialogueId: di.dialogueId,
+          prompt: "صِف هذه الصورة بصوتك: من فيها؟ أين هم؟ وماذا يحدث؟",
+          promptEn: "Describe the picture aloud: who is in it, where are they, and what is happening?",
+          dialogueId: di.dialogueId,
           speakKeywords: DI_KEYWORDS[di.id].keywords.slice(), model: DI_KEYWORDS[di.id].model });
       }
       return shuffle(qs);
@@ -2727,13 +2761,14 @@
                 detail: q.speakKeywords
                   ? { kind: "speak-open", situation: q.speakKind === "situation" ? q.promptEn : null, situationAr: q.situationAr || null, dialogueId: q.dialogueId || null, heard: res.heard || "", keywords: q.speakKeywords.slice(), model: q.model || null, score: sc }
                   : { kind: "speak-line", line: q.promptEn, lineAr: (q.d && q.d.lines[q.li]) ? q.d.lines[q.li].ar : "", heard: res.heard || "", score: sc } });
+              var speakGuide = q.speakKeywords ? speakOpenGuideHtml(q.speakKind, q.speakKeywords, res.heard) : "";
               fb.innerHTML = explainHtml(okSpeak, null,
-                "درجتك في النطق: <b>" + sc + "%</b>." + (q.model ? " إجابة مقترحة: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " حاول مرة أخرى بنطق أوضح."),
-                "Your pronunciation score: <b>" + sc + "%</b>." + (q.model ? " Model answer: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " Try again with clearer pronunciation."));
+                "درجتك في التحدث: <b>" + sc + "%</b>." + (q.model ? " إجابة مقترحة: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " حاول مرة أخرى بكلام أوضح."),
+                "Your speaking score: <b>" + sc + "%</b>." + (q.model ? " Model answer: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " Try again, speaking more clearly."), false, speakGuide);
               fb.className = "quiz-feedback " + (okSpeak ? "ok" : "no");
               recBtn.disabled = true; skipBtn.disabled = true;
               goNext();
-            });
+            }, { line: (q.d && q.li != null && q.d.lines[q.li]) || null });
           });
           skipBtn.addEventListener("click", function () {
             if (doneSpeak) return;
@@ -2992,13 +3027,15 @@
               // curated explanation; dialogue-line items show the source
               // line's Arabic meaning. Shown right or wrong.
               if (q.explainAr) {
-                extraHtml = "<div class='grammar-explain'><p><b>💡 الشرح:</b> " + esc(q.explainAr) + "</p>" +
+                extraHtml = "<div class='grammar-explain'>" +
+                  (q.meaningAr ? "<p><b>المعنى:</b> «" + esc(q.meaningAr) + "»</p>" : "") +
+                  "<p><b>💡 الشرح:</b> " + esc(q.explainAr) + "</p>" +
                   (q.explainEn ? "<p class='explain-en ltr'><b>Explanation:</b> " + esc(q.explainEn) + "</p>" : "") + "</div>";
               } else if (q.lineAr) {
                 extraHtml = "<div class='grammar-explain'><p><b>💡 معنى الجملة:</b> «" + esc(q.lineAr) + "»</p></div>";
               }
               qDetail = { kind: "grammar", shown: q.promptEn, target: q.target, completed: q.completed, chosen: opt, correct: q.target,
-                explainAr: q.explainAr || "", explainEn: q.explainEn || "", lineAr: q.lineAr || "" };
+                meaningAr: q.meaningAr || "", explainAr: q.explainAr || "", explainEn: q.explainEn || "", lineAr: q.lineAr || "" };
             }
             // Round 3.13: record the answer detail for the detailed
             // mistakes report (question + chosen answer + correct answer).
@@ -3424,7 +3461,8 @@
         var d = item.dialogueId && K().byId[item.dialogueId];
         var img = d ? sceneImg(d) : null;
         if (img) card.appendChild(img);
-        card.innerHTML += "<p class='muted'>" + esc(item.promptEn) + "</p>";
+        card.innerHTML += "<p class='muted'>صِف هذه الصورة بصوتك: من فيها؟ أين هم؟ وماذا يحدث؟</p>" +
+          "<p class='muted ltr'>Describe the picture aloud: who is in it, where are they, and what is happening?</p>";
         recordBlock(null, "صِف الصورة بصوتك");
         break;
       }
@@ -3694,8 +3732,8 @@
           box.querySelector("#ch-listen").addEventListener("click", function (ev) { App.playLine(q.d, q.li, ev.currentTarget); });
           box.querySelector("#ch-rec").addEventListener("click", function () {
             recordOnce(line.en, box.querySelector("#ch-out"), function (res) {
-              if (res) setTimeout(function () { next(res.result.score); }, 900);
-            });
+              if (res) setTimeout(function () { next(res.result.score); }, res.result.score >= 100 ? 900 : 4000); // 3.18: time to read the pronunciation guide
+            }, { line: line });
           });
           box.querySelector("#ch-skip").addEventListener("click", function () { next(null); });
         }
@@ -3704,7 +3742,7 @@
         var scored = results.filter(function (r) { return r.score != null; });
         var avg = scored.length ? Math.round(scored.reduce(function (a, r) { return a + r.score; }, 0) / scored.length) : 0;
         var skills = ["Reading", "Writing", "Listening", "Speaking"];
-        var skillNames = { Reading: "قراءة", Writing: "كتابة", Listening: "استماع", Speaking: "نطق" };
+        var skillNames = { Reading: "قراءة", Writing: "كتابة", Listening: "استماع", Speaking: "تحدث" };
         var html = "<p style='font-size:1.6rem'>نتيجتك الكلية: <b class='gold'>" + avg + "%</b></p>" +
           "<p class='muted'>(" + scored.length + " سؤال محسوب" + (results.length - scored.length ? " · " + (results.length - scored.length) + " متخطَّى" : "") + ")</p>" +
           skills.map(function (s) {
@@ -3738,5 +3776,6 @@
     stageDayFor: stageDayFor,
     splitSentences: splitSentences,
     blankGrammar: blankGrammar, // round 3.3 (bug 7) — unit-testable blanker
+    speakOpenGuideHtml: speakOpenGuideHtml, // round 3.18 — unit-testable open-speaking guide
   };
 })();

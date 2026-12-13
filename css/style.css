@@ -480,3 +480,15 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .improve-progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width .3s ease; }
 .improve-start-levels { font-size: 1.02rem; }
 .improve-start-levels .pie-swatch { display: inline-block; vertical-align: -3px; margin-inline-end: .35rem; }
+
+/* Round 3.18: pronunciation guide under red-marked speaking results */
+.pron-guide { margin-top: 10px; background: #fff8e1; border: 1px solid var(--gold, #d4a017); border-radius: 10px; padding: 10px 14px; color: var(--ink); }
+.pron-guide p { margin: 0 0 6px; }
+.pron-guide ul { margin: 0; padding-inline-start: 20px; }
+.pron-guide li { margin: 4px 0; }
+.pron-listen { border: none; background: transparent; cursor: pointer; font-size: 1rem; padding: 2px 4px; }
+.pron-tip { color: var(--muted, #555); font-size: .92em; }
+.pron-line-tr { margin-top: 8px; }
+.kw-chip { display: inline-block; border-radius: 999px; padding: 1px 10px; margin: 2px; font-weight: 700; }
+.kw-hit { background: #e2f2e4; color: var(--ok, #1e7d32); }
+.kw-miss { background: #fbe4e4; color: var(--bad, #b71c1c); }
