@@ -13,12 +13,13 @@
   "use strict";
 
   var cache = null;
+  var blobCache = {}; // ep.id -> Promise<objectURL> (iOS Safari: VOA host ignores Range)
   var LEVELS = ["A1", "A2", "B1", "B2", "C1"];
   var LEVEL_COLORS = { A1: "#2e7d32", A2: "#0e7490", B1: "#14635f", B2: "#6d28d9", C1: "#9a3412" };
 
   function loadPodcast() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/podcast.json?v=3.29").then(function (r) {
+    return fetch("data/podcast.json?v=3.30").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });
@@ -50,6 +51,7 @@
       ".pod-opt-wrong{background:#fdecea!important;border-color:#dc2626!important}" +
       ".pod-fb-ok{color:#2e7d32;font-weight:800}" +
       ".pod-fb-bad{color:#b91c1c;font-weight:800}" +
+      ".pod-loading{color:var(--muted,#3f514d);font-weight:700;margin:.2rem 0}" +
       ".pod-source{font-size:.95rem;color:var(--muted,#3f514d)}";
     document.head.appendChild(s);
   }
@@ -137,7 +139,8 @@
       '<span class="muted">⏱ ' + esc(ep.duration) + '</span></div>' +
       '<h3 class="pod-title ltr">' + esc(ep.titleEn) + '</h3>' +
       '<p class="pod-title-ar">' + esc(ep.titleAr) + '</p>' +
-      '<audio class="pod-player" controls preload="none" src="' + esc(ep.audioUrl) + '"></audio>' +
+      '<audio class="pod-player" controls preload="none"></audio>' +
+      '<p class="pod-loading" style="display:none" aria-live="polite">⏳ جاري تحميل الحلقة…</p>' +
       '<div class="pod-speed"><span>السرعة:</span>' +
       '<button class="btn btn-ghost pod-sp" data-r="0.5" type="button">0.5x بطيء</button>' +
       '<button class="btn btn-ghost pod-sp" data-r="0.75" type="button">0.75x</button>' +
@@ -168,6 +171,49 @@
     card.innerHTML = h;
 
     var audio = card.querySelector(".pod-player");
+    var loadingEl = card.querySelector(".pod-loading");
+    var blobReady = false, blobLoading = false;
+    function setSrcAndPlay(src) {
+      var rate = audio.playbackRate || 1;
+      audio.src = src;
+      audio.playbackRate = rate;
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function () {
+        // iOS may require a fresh tap after async load; src is ready now.
+        loadingEl.textContent = "▶ اضغط زر التشغيل للاستماع";
+        loadingEl.style.display = "";
+        audio.addEventListener("play", function once() {
+          loadingEl.style.display = "none";
+          audio.removeEventListener("play", once);
+        });
+      });
+    }
+    function ensureBlob() {
+      if (blobReady || blobLoading) return;
+      blobLoading = true;
+      loadingEl.style.display = "";
+      if (!blobCache[ep.id]) {
+        blobCache[ep.id] = fetch(ep.audioUrl).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.blob();
+        }).then(function (b) { return URL.createObjectURL(b); });
+      }
+      blobCache[ep.id].then(function (url) {
+        blobReady = true; blobLoading = false;
+        loadingEl.style.display = "none";
+        setSrcAndPlay(url);
+      }).catch(function () {
+        delete blobCache[ep.id];
+        blobReady = true; blobLoading = false;
+        loadingEl.style.display = "none";
+        setSrcAndPlay(ep.audioUrl); // fallback: direct stream
+      });
+    }
+    // First interaction (tap/click/keyboard on native controls) fetches the
+    // MP3 as a blob; Safari can then seek/play it. Later plays are native.
+    audio.addEventListener("pointerdown", ensureBlob);
+    audio.addEventListener("click", ensureBlob);
+    audio.addEventListener("keydown", ensureBlob);
     card.querySelectorAll(".pod-sp").forEach(function (b) {
       b.addEventListener("click", function () {
         audio.playbackRate = parseFloat(b.getAttribute("data-r"));
