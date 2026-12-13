@@ -575,3 +575,7 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .clip-script { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; margin: .8rem 0; }
 .clip-script h4 { margin: 0 0 .5rem; }
 .clip-line { margin: .45rem 0; font-size: 1.06rem; line-height: 1.75; }
+.clip-progress{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:8px 0}
+.clip-progress-bar{height:100%;width:0;background:#c9a227;transition:width .2s}
+.clip-sp-on{background:#0e7490!important;color:#fff!important}
+.clip-controls{margin:8px 0}

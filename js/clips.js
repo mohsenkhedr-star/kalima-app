@@ -3,7 +3,7 @@
    ----------------------------------------------------------------------------
    Short clips from PUBLIC-DOMAIN films/TV/cartoons, streamed from
    archive.org (nothing hosted in this repo). Watch the clip, then type the
-   phrase you heard: «اكتب العبارة اللي اتقالت في الفيديو». The script
+   phrase you heard: «اكتب العبارة الأساسية اللي اتقالت». The script
    stays hidden until the learner answers or taps reveal. Feedback teaches:
    the correct phrase, its meaning, and how the attempt differed.
    Data: data/clips.json — every clip carries its PD note + source link.
@@ -15,7 +15,7 @@
 
   function loadClips() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/clips.json?v=3.27").then(function (r) {
+    return fetch("data/clips.json?v=3.28").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });
@@ -64,7 +64,52 @@
         '<p>شاهد المقطع، واستمع جيدًا، ثم اكتب العبارة التي سمعتها. ' +
         'كل المقاطع من أعمال <b>ملكية عامة</b> (Public Domain) وتُبث من Internet Archive.</p>';
       el.appendChild(head);
-      items.forEach(function (clip) { el.appendChild(clipCard(clip)); });
+      // Filters + pagination (100+ clips)
+      var state = { kind: "all", level: "all", page: 1, per: 12 };
+      var bar = document.createElement("div");
+      bar.className = "card clip-filters";
+      bar.innerHTML =
+        '<label>النوع: <select class="clip-f-kind">' +
+        '<option value="all">الكل</option><option value="film">فيلم</option>' +
+        '<option value="tv">مسلسل</option><option value="cartoon">كرتون</option></select></label> ' +
+        '<label>المستوى: <select class="clip-f-level">' +
+        '<option value="all">الكل</option><option>A1</option><option>A2</option>' +
+        '<option>B1</option><option>B2</option><option>C1</option></select></label> ' +
+        '<span class="clip-count muted"></span>';
+      el.appendChild(bar);
+      var list = document.createElement("div");
+      el.appendChild(list);
+      var pager = document.createElement("div");
+      pager.className = "clip-pager center";
+      el.appendChild(pager);
+      function draw() {
+        var f = items.filter(function (c) {
+          return (state.kind === "all" || c.kind === state.kind) &&
+                 (state.level === "all" || c.level === state.level);
+        });
+        var pages = Math.max(1, Math.ceil(f.length / state.per));
+        if (state.page > pages) state.page = pages;
+        bar.querySelector(".clip-count").textContent =
+          f.length + " مقطعًا · صفحة " + state.page + " من " + pages;
+        list.innerHTML = "";
+        f.slice((state.page - 1) * state.per, state.page * state.per)
+          .forEach(function (clip) { list.appendChild(clipCard(clip)); });
+        pager.innerHTML =
+          '<button class="btn btn-ghost clip-prev" type="button"' +
+          (state.page <= 1 ? " disabled" : "") + '>→ السابق</button> ' +
+          '<button class="btn btn-ghost clip-next" type="button"' +
+          (state.page >= pages ? " disabled" : "") + '>التالي ←</button>';
+        var prev = pager.querySelector(".clip-prev"), next = pager.querySelector(".clip-next");
+        if (prev) prev.addEventListener("click", function () { state.page--; draw(); window.scrollTo(0, 0); });
+        if (next) next.addEventListener("click", function () { state.page++; draw(); window.scrollTo(0, 0); });
+      }
+      bar.querySelector(".clip-f-kind").addEventListener("change", function () {
+        state.kind = this.value; state.page = 1; draw();
+      });
+      bar.querySelector(".clip-f-level").addEventListener("change", function () {
+        state.level = this.value; state.page = 1; draw();
+      });
+      draw();
       var foot = document.createElement("p");
       foot.className = "small muted";
       foot.textContent = "ملاحظة: الملكية العامة هنا وفق القانون الأمريكي؛ قد تختلف الحالة في دول أخرى. " +
@@ -87,10 +132,18 @@
       '<span class="news-badge" style="background:#0e7490">' + esc(clip.level) + '</span></div>' +
       '<h3 class="clip-title ltr">' + esc(clip.title) + ' (' + clip.year + ')</h3>' +
       '<p class="clip-title-ar">' + esc(clip.titleAr) + ' — ' + esc(clip.sceneAr) + '</p>' +
-      '<video class="clip-video" controls preload="none" playsinline ' +
+      '<video class="clip-video" preload="none" playsinline ' +
       'src="' + esc(clip.url) + '#t=' + clip.start + ',' + clip.end + '"></video>' +
-      '<div class="clip-q"><h4>✍️ اكتب العبارة اللي اتقالت في الفيديو</h4>' +
-      '<p class="muted small">استمع إلى المقطع ثم اكتب العبارة الإنجليزية كما سمعتها بالضبط.</p>' +
+      '<div class="clip-controls">' +
+      '<button class="btn btn-gold clip-play" type="button">▶ تشغيل المقطع</button>' +
+      '<span class="clip-speed">السرعة: ' +
+      '<button class="btn btn-ghost clip-sp" data-r="0.5" type="button">0.5x بطيء</button>' +
+      '<button class="btn btn-ghost clip-sp" data-r="0.75" type="button">0.75x</button>' +
+      '<button class="btn btn-ghost clip-sp" data-r="1" type="button">1x طبيعي</button></span>' +
+      '<div class="clip-progress"><div class="clip-progress-bar"></div></div>' +
+      '<span class="clip-time muted small"></span></div>' +
+      '<div class="clip-q"><h4>✍️ اكتب العبارة الأساسية اللي اتقالت</h4>' +
+      '<p class="muted small">استمع إلى المقطع القصير ثم اكتب العبارة الأساسية كما سمعتها بالضبط.</p>' +
       '<input class="clip-input ltr" type="text" dir="ltr" autocomplete="off" ' +
       'placeholder="Type the phrase you heard…" aria-label="اكتب العبارة التي سمعتها">' +
       '<div class="clip-row">' +
@@ -98,6 +151,7 @@
       '<button class="btn btn-ghost clip-replay" type="button">↺ إعادة المقطع</button>' +
       '<button class="btn btn-ghost clip-reveal" type="button">إظهار النص</button>' +
       '</div><div class="clip-feedback" aria-live="polite"></div></div>' +
+      '<div class="clip-comp"></div>' +
       '<div class="clip-script" style="display:none"><h4>📜 نص المقطع | Script</h4>' +
       clip.lines.map(function (l) {
         return '<p class="clip-line"><b class="ltr">' + esc(l.speaker) + ':</b> ' +
@@ -131,6 +185,37 @@
       try { video.currentTime = clip.start; } catch (e) {}
       video.play();
     });
+    // Segment-only custom controls: learner never sees full film/duration.
+    var playBtn = card.querySelector(".clip-play");
+    var barEl = card.querySelector(".clip-progress-bar");
+    var timeEl = card.querySelector(".clip-time");
+    var segLen = Math.max(1, clip.end - clip.start);
+    function fmt(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
+    function paint() {
+      var pos = Math.min(segLen, Math.max(0, video.currentTime - clip.start));
+      if (barEl) barEl.style.width = (pos / segLen * 100) + "%";
+      if (timeEl) timeEl.textContent = fmt(pos) + " / " + fmt(segLen);
+      if (playBtn) playBtn.textContent = video.paused ? "▶ تشغيل المقطع" : "⏸ إيقاف";
+    }
+    playBtn.addEventListener("click", function () {
+      if (video.paused) {
+        if (video.currentTime < clip.start || video.currentTime >= clip.end - 0.3) {
+          try { video.currentTime = clip.start; } catch (e) {}
+        }
+        video.play();
+      } else { video.pause(); }
+    });
+    card.querySelectorAll(".clip-sp").forEach(function (b) {
+      b.addEventListener("click", function () {
+        video.playbackRate = parseFloat(b.getAttribute("data-r"));
+        card.querySelectorAll(".clip-sp").forEach(function (x) { x.classList.remove("clip-sp-on"); });
+        b.classList.add("clip-sp-on");
+      });
+    });
+    video.addEventListener("timeupdate", paint);
+    video.addEventListener("play", paint);
+    video.addEventListener("pause", paint);
+    paint();
     card.querySelector(".clip-reveal").addEventListener("click", function () {
       script.style.display = script.style.display === "none" ? "" : "none";
       this.textContent = script.style.display === "none" ? "إظهار النص" : "إخفاء النص";
@@ -166,6 +251,36 @@
       html += '<p class="muted">💡 ' + esc(clip.question.note) + '</p>';
       feedback.innerHTML = html;
       if (!answered) { answered = true; script.style.display = ""; }
+    }
+    // Comprehension MCQs (2-3 per clip) with teaching feedback
+    var comp = card.querySelector(".clip-comp");
+    if (clip.comprehension && clip.comprehension.length) {
+      comp.innerHTML = "<h4>🧠 أسئلة فهم من المقطع</h4>" + clip.comprehension.map(function (q, qi) {
+        return '<div class="clip-mcq" data-q="' + qi + '"><p><b>' + (qi + 1) + ". " + esc(q.qAr) +
+          '</b><br><span class="ltr muted">' + esc(q.qEn || "") + "</span></p>" +
+          q.options.map(function (o, oi) {
+            return '<button class="btn btn-ghost clip-opt" type="button" data-q="' + qi +
+              '" data-o="' + oi + '"><span class="ltr">' + esc(o.en) + "</span> — " + esc(o.ar) + "</button>";
+          }).join(" ") + '<div class="clip-mcq-fb" aria-live="polite"></div></div>';
+      }).join("");
+      comp.querySelectorAll(".clip-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var q = clip.comprehension[+btn.getAttribute("data-q")];
+          var oi = +btn.getAttribute("data-o");
+          var fb = btn.parentElement.querySelector(".clip-mcq-fb");
+          var right = oi === q.answer;
+          var html = right ? '<p class="clip-fb-ok">✅ إجابة صحيحة!</p>'
+                           : '<p class="clip-fb-bad">❌ ليست الإجابة الصحيحة.</p>';
+          html += "<p>" + esc(q.whyAr) + "</p>";
+          q.options.forEach(function (o, i) {
+            if (i !== q.answer && o.whyWrongAr) {
+              html += '<p class="muted">لماذا «<span class="ltr">' + esc(o.en) + "</span>» خطأ؟ " +
+                esc(o.whyWrongAr) + "</p>";
+            }
+          });
+          fb.innerHTML = html;
+        });
+      });
     }
     card.querySelector(".clip-check").addEventListener("click", check);
     input.addEventListener("keydown", function (e) {

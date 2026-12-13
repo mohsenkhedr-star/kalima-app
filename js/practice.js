@@ -1206,8 +1206,8 @@
       opts: ["nine", "ten", "noon", "Monday"], level: "Basic" },
     { audio: "Please remember to bring your passport and your ticket to the", missing: "airport",
       opts: ["airport", "office", "station", "hotel"], level: "Basic" },
-    { audio: "She decided to take the bus because her car was in the", missing: "garage",
-      opts: ["garage", "shop", "school", "park"], level: "Basic" },
+    { audio: "She decided to take the bus because her car was at the mechanic", missing: "shop",
+      opts: ["shop", "park", "school", "office"], level: "Basic" },
     // Round 3.14: ADVANCED (C1) — longer sentences; the missing word is
     // fixed by a set phrase ("ahead of schedule", "running water"), so
     // only one option completes it naturally.
