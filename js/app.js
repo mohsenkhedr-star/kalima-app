@@ -1782,6 +1782,9 @@
       case "news":
         if (window.News) News.renderPage(view); else vHome();
         break;
+      case "clips":
+        if (window.Clips) Clips.renderPage(view); else vHome();
+        break;
       case "challenge":
         if (window.Practice && Practice.renderChallenge) Practice.renderChallenge(view);
         else if (window.Practice) Practice.renderPlacement(view);
@@ -1809,16 +1812,16 @@
     return Promise.all([
       fetch("data/content.json").then(function (r) { return r.json(); }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=3.26").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=3.27").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=3.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=3.27").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
       fetch("data/phrases.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
-      fetch("data/idioms-extra.json?v=3.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/idioms-extra.json?v=3.27").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the

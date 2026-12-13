@@ -556,3 +556,22 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .news-card { margin-bottom: 1rem; }
 .news-date-list { display: flex; gap: .4rem; flex-wrap: wrap; }
 .news-source{margin-top:.8rem;padding-top:.6rem;border-top:1px solid var(--border,#ddd);font-size:1rem}
+
+/* Learn from Movies clips (2026-12-14) */
+.clip-card { margin-bottom: 1rem; }
+.clip-title { font-size: 1.25rem; font-weight: 800; line-height: 1.5; margin: .4rem 0 .1rem; }
+.clip-title-ar { font-size: 1.06rem; font-weight: 600; margin: .1rem 0 .7rem; }
+.clip-video { width: 100%; max-height: 420px; background: #000; border-radius: var(--radius); display: block; }
+.clip-q { background: var(--gold-soft); border-radius: var(--radius); padding: .9rem 1rem; margin: .8rem 0; }
+.clip-q h4 { margin: 0 0 .3rem; font-size: 1.12rem; }
+.clip-input { font-size: 1.15rem; margin: .4rem 0 .6rem; }
+.clip-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.clip-feedback { margin-top: .7rem; font-size: 1.06rem; line-height: 1.8; }
+.clip-feedback p { margin: .3rem 0; }
+.clip-fb-ok { color: var(--ok); font-weight: 800; }
+.clip-fb-near { color: #8a6d00; font-weight: 800; }
+.clip-fb-bad { color: var(--bad); font-weight: 800; }
+.clip-fb-warn { color: var(--bad); font-weight: 700; }
+.clip-script { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; margin: .8rem 0; }
+.clip-script h4 { margin: 0 0 .5rem; }
+.clip-line { margin: .45rem 0; font-size: 1.06rem; line-height: 1.75; }
