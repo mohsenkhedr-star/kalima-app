@@ -4,120 +4,120 @@
   "date": "2026-12-14",
   "category": "economy",
   "categoryAr": "اقتصاد",
-  "headlineEn": "Canada and India to cut most trade tariffs",
-  "headlineAr": "كندا والهند تخفضان معظم الرسوم الجمركية بينهما",
-  "summaryEn": "Canada and India have agreed to cut or remove most of the taxes on goods traded between the two countries. Leaders say the deal should make it cheaper for companies to sell products across borders. It is also a sign that the two countries want a closer economic relationship.",
-  "summaryAr": "اتفقت كندا والهند على خفض أو إلغاء معظم الرسوم على السلع المتبادلة بين البلدين. ويقول القادة إن الاتفاق سيجعل بيع المنتجات عبر الحدود أرخص للشركات. وهو أيضًا علامة على رغبة البلدين في علاقة اقتصادية أقرب.",
+  "headlineEn": "One million litres of Scotch whisky released after India tariff row",
+  "headlineAr": "الإفراج عن مليون لتر من الويسكي الاسكتلندي بعد نزاع الرسوم مع الهند",
+  "summaryEn": "Britain says about one million litres of Scotch whisky have been released after a dispute with India over tariffs. A tariff is a tax on goods from another country, so rows like this can hold up trade. The news is a small sign of how trade rules affect everyday products.",
+  "summaryAr": "تقول بريطانيا إنه تم الإفراج عن نحو مليون لتر من الويسكي الاسكتلندي بعد نزاع مع الهند حول الرسوم الجمركية. والرسم الجمركي ضريبة على سلع قادمة من بلد آخر، ولذلك يمكن لمثل هذه الخلافات أن تعطّل التجارة. ويُظهر الخبر كيف تؤثر قواعد التجارة في منتجات يومية.",
   "phrases": [
    {
-    "en": "to cut tariffs",
-    "ar": "يخفض الرسوم الجمركية",
-    "note": "A tariff is a tax on imported goods; cutting it makes trade cheaper."
+    "en": "tariff dispute",
+    "ar": "نزاع حول الرسوم الجمركية",
+    "note": "Media phrase for a disagreement between countries about import taxes."
    },
    {
-    "en": "bilateral trade",
-    "ar": "التجارة الثنائية",
-    "note": "Trade between two countries — media often say 'bilateral relations'."
+    "en": "to release goods",
+    "ar": "يُفرج عن بضائع",
+    "note": "Used when authorities let held products move or be sold again."
    },
    {
-    "en": "across borders",
-    "ar": "عبر الحدود",
-    "note": "Used for goods, money or people moving between countries."
+    "en": "around one million",
+    "ar": "نحو مليون",
+    "note": "'Around' before a number means approximately, not exactly."
    }
   ],
-  "sourceName": "BBC News",
+  "sourceName": "Reuters",
   "sourceCountry": "بريطانيا",
-  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqp9deerlrgdo"
+  "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNc0VtLVF0aDlMTGdHenU3cUtBczRRUmpYOE9hbm5KQzlnUXVBUm5vUnNYVkN0N2dodnBHRDBGZ2I4N21GXzU3dVdGVFN5OXhXYlZjQlNZYmctZktZZS14Ujk1RjJSR1Q4NkF4ajRJMF85SmYzQzk5ZWVNMWp5elpGQkFoSjUwTVM1b0Z1T3piM2o5b0JGLS1RR3RZWDJ5VzBSRUlMQkJnNkpOZVp4N3NpV0JYWklYU3VMc1FGYzBXekJBX0JVQTJyaF80MHZnNlE?oc=5"
  },
  {
   "id": "NEWS-2026-12-14-02",
   "date": "2026-12-14",
   "category": "economy",
   "categoryAr": "اقتصاد",
-  "headlineEn": "Airlines hit by data breach affecting 575,000 passengers",
-  "headlineAr": "اختراق بيانات يطال شركات طيران ويؤثر في 575,000 مسافر",
-  "summaryEn": "Budget airlines Ryanair and Jet2 have been hit by a cyber attack that exposed the personal data of more than 575,000 passengers. The breach was linked to a company that processes payments for the airlines. Passengers are being warned to watch for suspicious emails and messages.",
-  "summaryAr": "تعرضت شركتا الطيران Ryanair وJet2 لهجوم إلكتروني كشف البيانات الشخصية لأكثر من 575,000 مسافر. وارتبط الاختراق بشركة تعالج المدفوعات لصالح الشركتين. ويُحذَّر المسافرون من مراقبة الرسائل المشبوهة.",
+  "headlineEn": "Fed official sees no signs of an AI bubble",
+  "headlineAr": "مسؤول في الاحتياطي الفيدرالي لا يرى علامات على فقاعة في الذكاء الاصطناعي",
+  "summaryEn": "A senior official at the US Federal Reserve, Kashkari, says he is not seeing signs that the artificial intelligence industry is a bubble. A bubble happens when prices rise much faster than real value. Investors watch comments like this when they decide where to put their money.",
+  "summaryAr": "يقول كاشكاري، وهو مسؤول كبير في الاحتياطي الفيدرالي الأمريكي، إنه لا يرى علامات على أن صناعة الذكاء الاصطناعي فقاعة. وتحدث الفقاعة عندما ترتفع الأسعار أسرع بكثير من القيمة الحقيقية. ويراقب المستثمرون مثل هذه التصريحات عندما يقررون أين يضعون أموالهم.",
   "phrases": [
    {
-    "en": "data breach",
-    "ar": "اختراق البيانات",
-    "note": "When hackers steal or expose private information."
+    "en": "signs of a bubble",
+    "ar": "علامات على فقاعة",
+    "note": "A bubble means prices far above real value; media ask if one is forming."
    },
    {
-    "en": "to be hit by",
-    "ar": "يتعرض لـ",
-    "note": "Media phrase: 'The company was hit by a cyber attack.'"
+    "en": "the AI industry",
+    "ar": "صناعة الذكاء الاصطناعي",
+    "note": "AI is the short form of artificial intelligence."
    },
    {
-    "en": "suspicious emails",
-    "ar": "رسائل مشبوهة",
-    "note": "Emails that may be scams — 'watch out for suspicious links'."
+    "en": "to put money into",
+    "ar": "يستثمر المال في",
+    "note": "Everyday phrase for investing: 'put money into shares'."
    }
   ],
-  "sourceName": "BBC News",
+  "sourceName": "Reuters",
   "sourceCountry": "بريطانيا",
-  "sourceUrl": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o"
+  "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVG43blFYM0VFNmFRUG5haVliNjJ2LV9BX1ppM0c3M0lnX3R1dFpaSW5uRlYyYmxTaTMtOTdaaUxYRFRXMjZaakN3ZHgyaVA4eGZsb2tlNGVyQ1NwQzZGd0k3Rno0Y0hXc0I0MmNzTmtQNHdDa3RxcHpwcHVaMWZFN0pYdjI3Ni1VZWhaSTUxeTBTUk8wMXd1TklQTzUybUJOY2ZSbUdDY1h1UGNi?oc=5"
  },
  {
   "id": "NEWS-2026-12-14-03",
   "date": "2026-12-14",
   "category": "politics",
   "categoryAr": "سياسة",
-  "headlineEn": "Republicans win final House seats after Louisiana runoffs",
-  "headlineAr": "الجمهوريون يفوزون بآخر مقاعد مجلس النواب بعد جولة إعادة في لويزيانا",
-  "summaryEn": "The Republican Party has won the last two seats in the US House of Representatives after runoff elections in Louisiana. The results complete the picture of the midterm elections. Control of the House matters because it decides which laws can pass.",
-  "summaryAr": "فاز الحزب الجمهوري بآخر مقعدين في مجلس النواب الأمريكي بعد انتخابات إعادة في ولاية لويزيانا. وتكمل النتائج صورة انتخابات منتصف الولاية. والسيطرة على المجلس مهمة لأنها تحدد القوانين التي يمكن تمريرها.",
+  "headlineEn": "Ten-year plan promised to repair damage of austerity",
+  "headlineAr": "وعد بخطة عشرية لإصلاح أضرار التقشف",
+  "summaryEn": "Britain's prime minister says a ten-year plan will repair what he called the social damage of austerity. The plan, expected next week, includes new powers for councils to tax empty shops and plans for more libraries. Austerity means cutting public spending to save money.",
+  "summaryAr": "يقول رئيس وزراء بريطانيا إن خطة عشرية ستصلح ما وصفه بالضرر الاجتماعي للتقشف. وتشمل الخطة، المتوقعة الأسبوع المقبل، صلاحيات جديدة للمجالس المحلية لفرض ضرائب على المتاجر الخالية وخططًا لمزيد من المكتبات. والتقشف يعني خفض الإنفاق العام لتوفير المال.",
   "phrases": [
    {
-    "en": "runoff election",
-    "ar": "انتخابات الإعادة",
-    "note": "A second vote between the top candidates when nobody wins clearly."
+    "en": "austerity",
+    "ar": "التقشف",
+    "note": "Government policy of cutting public spending; common in UK news."
    },
    {
-    "en": "midterm elections",
-    "ar": "انتخابات منتصف الولاية",
-    "note": "US elections held halfway through a president's term."
+    "en": "ten-year plan",
+    "ar": "خطة عشرية",
+    "note": "A plan covering ten years; note the hyphen before a noun."
    },
    {
-    "en": "to pass a law",
-    "ar": "يمرر قانونًا",
-    "note": "When parliament or congress approves a new law."
+    "en": "empty shops",
+    "ar": "متاجر خالية",
+    "note": "Shops with no business in them, a sign of a struggling high street."
    }
   ],
   "sourceName": "BBC News",
   "sourceCountry": "بريطانيا",
-  "sourceUrl": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o"
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o"
  },
  {
   "id": "NEWS-2026-12-14-04",
   "date": "2026-12-14",
   "category": "politics",
   "categoryAr": "سياسة",
-  "headlineEn": "BBC funding model under debate as licence fee review continues",
-  "headlineAr": "جدل حول نموذج تمويل BBC مع استمرار مراجعة رسوم الترخيص",
-  "summaryEn": "The head of the BBC says there is value in the broadcaster being funded by everyone, but he is not keen on linking the fee to council tax. The government will soon publish its preferred plan, which could change the £180-a-year licence fee. How the BBC is paid for is a big public debate in Britain.",
-  "summaryAr": "يقول مدير BBC إن هناك قيمة في أن يمول الجميع هيئة البث، لكنه لا يحبذ ربط الرسوم بضريبة المجلس المحلي. وستنشر الحكومة قريبًا خطتها المفضلة، التي قد تغير رسوم الترخيص البالغة 180 جنيهًا سنويًا. وكيفية تمويل BBC جدل عام كبير في بريطانيا.",
+  "headlineEn": "Iran says five tankers hit naval mines in Strait of Hormuz",
+  "headlineAr": "إيران تقول إن خمس ناقلات أصيبت بألغام بحرية في مضيق هرمز",
+  "summaryEn": "Iran says five tankers have hit naval mines in the Strait of Hormuz. The strait is an important route for ships carrying oil and goods. News like this raises fears about safety at sea and about energy prices around the world.",
+  "summaryAr": "تقول إيران إن خمس ناقلات أصيبت بألغام بحرية في مضيق هرمز. والمضيق طريق مهم للسفن التي تحمل النفط والبضائع. وتثير مثل هذه الأخبار مخاوف بشأن السلامة في البحر وبشأن أسعار الطاقة حول العالم.",
   "phrases": [
    {
-    "en": "licence fee",
-    "ar": "رسوم الترخيص",
-    "note": "The yearly payment UK households make to fund the BBC."
+    "en": "naval mine",
+    "ar": "لغم بحري",
+    "note": "An explosive device placed in the sea to damage ships."
    },
    {
-    "en": "funding model",
-    "ar": "نموذج التمويل",
-    "note": "The way an organisation gets its money."
+    "en": "tanker",
+    "ar": "ناقلة",
+    "note": "A large ship that carries oil or other liquids."
    },
    {
-    "en": "public debate",
-    "ar": "جدل عام",
-    "note": "When the whole society discusses an issue."
+    "en": "to raise fears",
+    "ar": "يثير مخاوف",
+    "note": "Media phrase: news 'raises fears' about safety, prices or war."
    }
   ],
-  "sourceName": "BBC News",
+  "sourceName": "Reuters",
   "sourceCountry": "بريطانيا",
-  "sourceUrl": "https://www.bbc.co.uk/news/articles/cw8r7n7xzx0go"
+  "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLVVUTDR5ckRsMlczQTJzTlY4RGItVEo5Zm5CeUdfUVViN2hzU2xjbEgxbUN6U2RmbDlUMW5FS0ZrQ2VLZ1lWTFVDeTRhUlNteF9tQmdzZ1hKZTc4b1FNM1JtQTRlTkVUUkVxaDRpTWQwV2pFdTBES3YzbGFiSS1GZ2ZfV01pOWJOMHpMZnpDYkZ1M1U1ejZ1a0VRN2EyTWdKSVFINngzc0pNdw?oc=5"
  },
  {
   "id": "NEWS-2026-12-14-05",
@@ -137,12 +137,12 @@
    {
     "en": "to save lives",
     "ar": "ينقذ الأرواح",
-    "note": "A very common media phrase in health news."
+    "note": "Very common in health and charity news."
    },
    {
     "en": "experts say",
     "ar": "يقول الخبراء",
-    "note": "The classic way news reports introduce scientific advice."
+    "note": "Media use this to report specialist opinion."
    }
   ],
   "sourceName": "BBC News",
@@ -162,17 +162,17 @@
    {
     "en": "to deal with grief",
     "ar": "يتعامل مع الحزن",
-    "note": "Grief is deep sadness after losing someone."
+    "note": "Grief is deep sadness after losing someone you love."
    },
    {
     "en": "to struggle in silence",
     "ar": "يعاني في صمت",
-    "note": "To suffer without telling anyone."
+    "note": "To suffer without telling anyone or asking for help."
    },
    {
     "en": "to call for",
     "ar": "يدعو إلى / يطالب بـ",
-    "note": "Media phrase: 'Campaigners are calling for change.'"
+    "note": "Media phrase for publicly asking for change."
    }
   ],
   "sourceName": "BBC News",
@@ -184,30 +184,30 @@
   "date": "2026-12-14",
   "category": "sports",
   "categoryAr": "رياضة",
-  "headlineEn": "Odegaard shines as Arsenal face Bournemouth",
-  "headlineAr": "أوديغارد يتألق في مباراة أرسنال وبورنموث",
-  "summaryEn": "Arsenal captain Martin Odegaard was the star of the match against Bournemouth in the Premier League, earning top marks from reporters. Player ratings are a popular way fans judge every performance after a game. Social media was full of debate about who deserved the highest score.",
-  "summaryAr": "كان قائد أرسنال مارتن أوديغارد نجم المباراة ضد بورنموث في الدوري الإنجليزي الممتاز، وحصل على أعلى التقييمات من الصحفيين. وتقييمات اللاعبين وسيلة شائعة يحكم بها المشجعون على كل أداء بعد المباراة. وامتلأت وسائل التواصل الاجتماعي بالجدل حول من يستحق أعلى درجة.",
+  "headlineEn": "Harry Kane named BBC Sports Personality of the Year",
+  "headlineAr": "هاري كين يفوز بلقب شخصية العام الرياضية من BBC",
+  "summaryEn": "Footballer Harry Kane has been named BBC Sports Personality of the Year for 2026. He was also named Men's Footballer of the Year. The award is one of the most famous prizes in British sport, and fans debate the winner every year.",
+  "summaryAr": "فاز لاعب كرة القدم هاري كين بلقب شخصية العام الرياضية من BBC لعام 2026. كما فاز بلقب أفضل لاعب كرة قدم للرجال في العام. وتعد الجائزة من أشهر الجوائز في الرياضة البريطانية، ويتناقش المشجعون حول الفائز كل عام.",
   "phrases": [
    {
-    "en": "player ratings",
-    "ar": "تقييمات اللاعبين",
-    "note": "Scores out of 10 for each player's performance."
+    "en": "Sports Personality of the Year",
+    "ar": "شخصية العام الرياضية",
+    "note": "The name of a famous BBC award for the year's top sports star."
    },
    {
-    "en": "to earn top marks",
-    "ar": "يحصل على أعلى الدرجات",
-    "note": "To be judged the best — used in sport and school."
+    "en": "to be named",
+    "ar": "يُسمّى / يُختار",
+    "note": "Used when someone is officially chosen for a title or prize."
    },
    {
-    "en": "star of the match",
-    "ar": "نجم المباراة",
-    "note": "The best player in a game."
+    "en": "Men's Footballer of the Year",
+    "ar": "أفضل لاعب كرة قدم للرجال في العام",
+    "note": "Note the possessive: men's, women's."
    }
   ],
   "sourceName": "BBC News",
   "sourceCountry": "بريطانيا",
-  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cqd018zk9781o"
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cwg7lm9924kyo"
  },
  {
   "id": "NEWS-2026-12-14-08",
@@ -216,23 +216,23 @@
   "categoryAr": "رياضة",
   "headlineEn": "Australia hold on for draw in first Test against New Zealand",
   "headlineAr": "أستراليا تصمد للتعادل في أول مباراة اختبار ضد نيوزيلندا",
-  "summaryEn": "Australia worked hard to secure a draw in the first Test match against New Zealand. In Test cricket, a draw can feel like a win when a team survives under pressure. Fans praised the batters for their patience on the final day.",
-  "summaryAr": "عملت أستراليا بجد لتأمين التعادل في أول مباراة اختبار ضد نيوزيلندا. وفي كريكيت الاختبار، قد يبدو التعادل كالفوز عندما يصمد فريق تحت الضغط. وأشاد المشجعون بضاربي الكرة لصبرهم في اليوم الأخير.",
+  "summaryEn": "Australia worked hard to secure a draw in the first Test match against New Zealand in Perth. Captain Pat Cummins and wicketkeeper Alex Carey batted with patience to save the game. In Test cricket, a draw can feel like a win when a team survives under pressure.",
+  "summaryAr": "عملت أستراليا بجد لتأمين التعادل في أول مباراة اختبار ضد نيوزيلندا في بيرث. وضرب القائد بات كامينز وحارس الويكيت أليكس كاري بصبر لإنقاذ المباراة. وفي كريكيت الاختبار، قد يبدو التعادل كالفوز عندما يصمد فريق تحت الضغط.",
   "phrases": [
    {
     "en": "to hold on for a draw",
     "ar": "يصمد لتحقيق التعادل",
-    "note": "To defend until the end without losing."
+    "note": "To defend until the end so the match finishes level."
    },
    {
     "en": "under pressure",
     "ar": "تحت الضغط",
-    "note": "A phrase used in sport, work and daily life."
+    "note": "Used in sport, work and politics for difficult situations."
    },
    {
-    "en": "final day",
-    "ar": "اليوم الأخير",
-    "note": "The last day of a match or event."
+    "en": "to save the game",
+    "ar": "ينقذ المباراة",
+    "note": "To stop your team from losing, often at the last moment."
    }
   ],
   "sourceName": "BBC News",
@@ -252,17 +252,17 @@
    {
     "en": "meteor shower",
     "ar": "زخات الشهب",
-    "note": "Many shooting stars appearing in the sky at once."
+    "note": "Many shooting stars seen in the sky at the same time of year."
    },
    {
     "en": "to reach its peak",
     "ar": "يبلغ ذروته",
-    "note": "To reach the highest point — used for storms, prices and shows."
+    "note": "To arrive at the highest or strongest point."
    },
    {
     "en": "shooting star",
     "ar": "شهاب / نجم ساقط",
-    "note": "The bright line a meteor makes in the sky."
+    "note": "The bright line a meteor makes as it burns in the sky."
    }
   ],
   "sourceName": "BBC News",
@@ -274,29 +274,29 @@
   "date": "2026-12-14",
   "category": "social",
   "categoryAr": "مجتمع",
-  "headlineEn": "Search for missing flight MH370 resumes",
-  "headlineAr": "استئناف البحث عن الطائرة المفقودة MH370",
-  "summaryEn": "The search for the missing Malaysia Airlines flight MH370 is back on, more than a decade after the plane disappeared in 2014. Families still hope for answers about what happened to their loved ones. Experts say even finding the wreckage may not solve every mystery.",
-  "summaryAr": "استؤنف البحث عن طائرة الخطوط الماليزية المفقودة MH370، بعد أكثر من عقد على اختفاء الطائرة عام 2014. وما زالت الأسر تأمل في إجابات عما حدث لأحبائها. ويقول الخبراء إن العثور على الحطام قد لا يحل كل الألغاز.",
+  "headlineEn": "A year on from Bondi shooting, Australia looks for hope",
+  "headlineAr": "بعد عام على حادث إطلاق النار في بوندي، أستراليا تبحث عن الأمل",
+  "summaryEn": "One year after the shooting at Bondi, many people in Australia are still searching for hope. The tragedy damaged the country's image of itself as a harmonious and safe nation. For many families and communities, the anniversary is a time to remember and to heal.",
+  "summaryAr": "بعد عام على حادث إطلاق النار في بوندي، ما زال كثيرون في أستراليا يبحثون عن الأمل. فقد أضرّت المأساة بصورة البلد عن نفسه كأمة متناغمة وآمنة. وبالنسبة لأسر ومجتمعات كثيرة، تعد الذكرى وقتًا للتذكر والتعافي.",
   "phrases": [
    {
-    "en": "back on",
-    "ar": "استؤنف / عاد من جديد",
-    "note": "'The search is back on' = it has started again."
+    "en": "a year on",
+    "ar": "بعد مرور عام",
+    "note": "Media phrase meaning one year after an event."
    },
    {
-    "en": "loved ones",
-    "ar": "الأحباء",
-    "note": "Family and close friends — a warm media phrase."
+    "en": "to look for hope",
+    "ar": "يبحث عن الأمل",
+    "note": "Used after tragedies when people try to recover."
    },
    {
-    "en": "to solve the mystery",
-    "ar": "يحل اللغز",
-    "note": "To finally explain something unknown."
+    "en": "harmonious",
+    "ar": "متناغم / منسجم",
+    "note": "Living together peacefully without conflict."
    }
   ],
   "sourceName": "BBC News",
   "sourceCountry": "بريطانيا",
-  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6x29kex5ly4o"
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno"
  }
 ]
