@@ -1,0 +1,3344 @@
+[
+ {
+  "idiom": "a drop in the ocean",
+  "meaningEn": "a very small amount compared to what is needed",
+  "example": "Our donation is a drop in the ocean.",
+  "meaningAr": "قطرة في محيط"
+ },
+ {
+  "idiom": "a far cry from",
+  "meaningEn": "very different from",
+  "example": "This flat is a far cry from our old house.",
+  "meaningAr": "بعيد كل البعد عن"
+ },
+ {
+  "idiom": "a fish out of water",
+  "meaningEn": "someone who feels uncomfortable in a place",
+  "example": "I felt like a fish out of water at the opera.",
+  "meaningAr": "كسمكة خارج الماء"
+ },
+ {
+  "idiom": "a labour of love",
+  "meaningEn": "work done for pleasure, not money",
+  "example": "The garden is a labour of love.",
+  "meaningAr": "عمل نابع من الحب"
+ },
+ {
+  "idiom": "a mixed bag",
+  "meaningEn": "a mixture of good and bad things",
+  "example": "The reviews were a mixed bag.",
+  "meaningAr": "خليط من الإيجابيات والسلبيات"
+ },
+ {
+  "idiom": "a penny for your thoughts",
+  "meaningEn": "tell me what you are thinking",
+  "example": "You look sad — a penny for your thoughts.",
+  "meaningAr": "بمَ تفكّر؟"
+ },
+ {
+  "idiom": "a red herring",
+  "meaningEn": "something that distracts from the real issue",
+  "example": "That clue is just a red herring.",
+  "meaningAr": "إلهاء عن القضية الحقيقية"
+ },
+ {
+  "idiom": "a safe bet",
+  "meaningEn": "something certain to succeed",
+  "example": "She's a safe bet for the job.",
+  "meaningAr": "رهان مضمون"
+ },
+ {
+  "idiom": "a shot in the dark",
+  "meaningEn": "a wild guess",
+  "example": "My answer was a shot in the dark.",
+  "meaningAr": "تخمين عشوائي"
+ },
+ {
+  "idiom": "a silver lining",
+  "meaningEn": "a hopeful side to a bad situation",
+  "example": "Every cloud has a silver lining.",
+  "meaningAr": "جانب مشرق في المصيبة"
+ },
+ {
+  "idiom": "a stone's throw away",
+  "meaningEn": "very near",
+  "example": "The beach is a stone's throw away.",
+  "meaningAr": "على مرمى حجر"
+ },
+ {
+  "idiom": "a storm in a teacup",
+  "meaningEn": "a lot of fuss about something small",
+  "example": "Their row was a storm in a teacup.",
+  "meaningAr": "زوبعة في فنجان"
+ },
+ {
+  "idiom": "a taste of your own medicine",
+  "meaningEn": "the same bad treatment you gave others",
+  "example": "He got a taste of his own medicine.",
+  "meaningAr": "ذاق من نفس الكأس"
+ },
+ {
+  "idiom": "a turn for the worse",
+  "meaningEn": "a change to a worse condition",
+  "example": "His health took a turn for the worse.",
+  "meaningAr": "تدهور مفاجئ"
+ },
+ {
+  "idiom": "a wake-up call",
+  "meaningEn": "an event that makes you realise a problem",
+  "example": "The fine was a wake-up call.",
+  "meaningAr": "جرس إنذار"
+ },
+ {
+  "idiom": "above board",
+  "meaningEn": "honest and legal",
+  "example": "The deal was completely above board.",
+  "meaningAr": "نزيه وقانوني"
+ },
+ {
+  "idiom": "absent-minded",
+  "meaningEn": "forgetful",
+  "example": "He's so absent-minded he lost his keys again.",
+  "meaningAr": "شارد الذهن"
+ },
+ {
+  "idiom": "actions speak louder than words",
+  "meaningEn": "what you do matters more than what you say",
+  "example": "Stop promising — actions speak louder than words.",
+  "meaningAr": "الأفعال أبلغ من الأقوال"
+ },
+ {
+  "idiom": "add fuel to the fire",
+  "meaningEn": "make a bad situation worse",
+  "example": "His comment added fuel to the fire.",
+  "meaningAr": "يصبّ الزيت على النار"
+ },
+ {
+  "idiom": "after my own heart",
+  "meaningEn": "sharing my tastes",
+  "example": "A man after my own heart!",
+  "meaningAr": "على هواي تمامًا"
+ },
+ {
+  "idiom": "against all odds",
+  "meaningEn": "despite great difficulties",
+  "example": "Against all odds, she passed.",
+  "meaningAr": "رغم كل الصعاب"
+ },
+ {
+  "idiom": "ahead of the game",
+  "meaningEn": "in a better position than others",
+  "example": "Study early to stay ahead of the game.",
+  "meaningAr": "متقدّم على المنافسين"
+ },
+ {
+  "idiom": "all ears",
+  "meaningEn": "listening eagerly",
+  "example": "Tell me everything — I'm all ears.",
+  "meaningAr": "كلي آذان صاغية"
+ },
+ {
+  "idiom": "all in a day's work",
+  "meaningEn": "normal and expected",
+  "example": "Helping customers is all in a day's work.",
+  "meaningAr": "أمر عادي في العمل"
+ },
+ {
+  "idiom": "all over the place",
+  "meaningEn": "everywhere or disorganised",
+  "example": "His papers were all over the place.",
+  "meaningAr": "في كل مكان / غير منظّم"
+ },
+ {
+  "idiom": "all talk and no action",
+  "meaningEn": "talking a lot but doing nothing",
+  "example": "He's all talk and no action.",
+  "meaningAr": "كلام بلا فعل"
+ },
+ {
+  "idiom": "all thumbs",
+  "meaningEn": "clumsy with your hands",
+  "example": "I'm all thumbs with tools.",
+  "meaningAr": "أخرق اليدين"
+ },
+ {
+  "idiom": "an arm and a leg",
+  "meaningEn": "a very large amount of money",
+  "example": "The car cost an arm and a leg.",
+  "meaningAr": "ثروة كبيرة"
+ },
+ {
+  "idiom": "an uphill battle",
+  "meaningEn": "a very difficult struggle",
+  "example": "Learning Arabic is an uphill battle.",
+  "meaningAr": "معركة شاقة"
+ },
+ {
+  "idiom": "anyone's guess",
+  "meaningEn": "completely unknown",
+  "example": "The result is anyone's guess.",
+  "meaningAr": "لا يعلمه أحد"
+ },
+ {
+  "idiom": "apple of my eye",
+  "meaningEn": "the person I love most",
+  "example": "His daughter is the apple of his eye.",
+  "meaningAr": "قرّة عيني"
+ },
+ {
+  "idiom": "as a rule",
+  "meaningEn": "usually",
+  "example": "As a rule, I walk to work.",
+  "meaningAr": "كقاعدة عامة"
+ },
+ {
+  "idiom": "as clear as day",
+  "meaningEn": "very obvious",
+  "example": "The answer was as clear as day.",
+  "meaningAr": "واضح وضوح الشمس"
+ },
+ {
+  "idiom": "as easy as pie",
+  "meaningEn": "very easy",
+  "example": "The test was as easy as pie.",
+  "meaningAr": "سهل جدًّا"
+ },
+ {
+  "idiom": "as fit as a fiddle",
+  "meaningEn": "in very good health",
+  "example": "Grandma is as fit as a fiddle.",
+  "meaningAr": "بصحة ممتازة"
+ },
+ {
+  "idiom": "as good as gold",
+  "meaningEn": "very well behaved",
+  "example": "The children were as good as gold.",
+  "meaningAr": "في غاية الأدب"
+ },
+ {
+  "idiom": "as happy as a clam",
+  "meaningEn": "very happy",
+  "example": "She was as happy as a clam.",
+  "meaningAr": "سعيد جدًّا"
+ },
+ {
+  "idiom": "as light as a feather",
+  "meaningEn": "very light",
+  "example": "The bag is as light as a feather.",
+  "meaningAr": "خفيف كالريشة"
+ },
+ {
+  "idiom": "as old as the hills",
+  "meaningEn": "very old",
+  "example": "That joke is as old as the hills.",
+  "meaningAr": "قديم قدم الجبال"
+ },
+ {
+  "idiom": "as plain as day",
+  "meaningEn": "very clear to see",
+  "example": "It was as plain as day he was lying.",
+  "meaningAr": "واضح تمامًا"
+ },
+ {
+  "idiom": "as sick as a dog",
+  "meaningEn": "very ill",
+  "example": "I was as sick as a dog yesterday.",
+  "meaningAr": "مريض جدًّا"
+ },
+ {
+  "idiom": "as steady as a rock",
+  "meaningEn": "very reliable and calm",
+  "example": "He's as steady as a rock.",
+  "meaningAr": "ثابت كالصخرة"
+ },
+ {
+  "idiom": "as strong as an ox",
+  "meaningEn": "very strong",
+  "example": "The farmer is as strong as an ox.",
+  "meaningAr": "قوي كالثور"
+ },
+ {
+  "idiom": "as stubborn as a mule",
+  "meaningEn": "very stubborn",
+  "example": "He's as stubborn as a mule.",
+  "meaningAr": "عنيد كالبغل"
+ },
+ {
+  "idiom": "as sweet as honey",
+  "meaningEn": "very sweet or kind",
+  "example": "Her voice is as sweet as honey.",
+  "meaningAr": "حلو كالعسل"
+ },
+ {
+  "idiom": "as thin as a rake",
+  "meaningEn": "very thin",
+  "example": "After illness he was as thin as a rake.",
+  "meaningAr": "نحيف جدًّا"
+ },
+ {
+  "idiom": "as white as a sheet",
+  "meaningEn": "very pale from fear",
+  "example": "She went as white as a sheet.",
+  "meaningAr": "شاحب كالورقة"
+ },
+ {
+  "idiom": "at a loss",
+  "meaningEn": "not knowing what to do or say",
+  "example": "I was at a loss for words.",
+  "meaningAr": "حائر لا يدري ماذا يفعل"
+ },
+ {
+  "idiom": "at a moment's notice",
+  "meaningEn": "immediately when needed",
+  "example": "We can leave at a moment's notice.",
+  "meaningAr": "في أي لحظة"
+ },
+ {
+  "idiom": "at a pinch",
+  "meaningEn": "if necessary in an emergency",
+  "example": "At a pinch, four people can fit.",
+  "meaningAr": "عند الضرورة القصوى"
+ },
+ {
+  "idiom": "at a standstill",
+  "meaningEn": "not moving or progressing",
+  "example": "Traffic was at a standstill.",
+  "meaningAr": "متوقّف تمامًا"
+ },
+ {
+  "idiom": "at all costs",
+  "meaningEn": "whatever is necessary",
+  "example": "Win at all costs.",
+  "meaningAr": "مهما كان الثمن"
+ },
+ {
+  "idiom": "at any rate",
+  "meaningEn": "in any case",
+  "example": "At any rate, we tried.",
+  "meaningAr": "على أي حال"
+ },
+ {
+  "idiom": "at arm's length",
+  "meaningEn": "at a distance, not close",
+  "example": "Keep strangers at arm's length.",
+  "meaningAr": "على مسافة حذرة"
+ },
+ {
+  "idiom": "at best",
+  "meaningEn": "in the most optimistic case",
+  "example": "At best, we'll arrive by nine.",
+  "meaningAr": "في أحسن الأحوال"
+ },
+ {
+  "idiom": "at cross purposes",
+  "meaningEn": "misunderstanding each other",
+  "example": "We're talking at cross purposes.",
+  "meaningAr": "نتكلم دون أن نفهم بعضنا"
+ },
+ {
+  "idiom": "at death's door",
+  "meaningEn": "very ill, near death",
+  "example": "He was at death's door last winter.",
+  "meaningAr": "على شفا الموت"
+ },
+ {
+  "idiom": "at ease",
+  "meaningEn": "relaxed and comfortable",
+  "example": "She felt at ease with them.",
+  "meaningAr": "مرتاح ومطمئن"
+ },
+ {
+  "idiom": "at first glance",
+  "meaningEn": "when first seen",
+  "example": "At first glance, it looks easy.",
+  "meaningAr": "للوهلة الأولى"
+ },
+ {
+  "idiom": "at first sight",
+  "meaningEn": "immediately when seen",
+  "example": "Love at first sight.",
+  "meaningAr": "من أول نظرة"
+ },
+ {
+  "idiom": "at full speed",
+  "meaningEn": "as fast as possible",
+  "example": "He ran at full speed.",
+  "meaningAr": "بأقصى سرعة"
+ },
+ {
+  "idiom": "at hand",
+  "meaningEn": "near and available",
+  "example": "Help is at hand.",
+  "meaningAr": "في متناول اليد"
+ },
+ {
+  "idiom": "at heart",
+  "meaningEn": "in your true nature",
+  "example": "He's a teacher at heart.",
+  "meaningAr": "في قرارة نفسه"
+ },
+ {
+  "idiom": "at large",
+  "meaningEn": "free and not captured",
+  "example": "The thief is still at large.",
+  "meaningAr": "طليق لم يُقبض عليه"
+ },
+ {
+  "idiom": "at least",
+  "meaningEn": "not less than",
+  "example": "At least try once.",
+  "meaningAr": "على الأقل"
+ },
+ {
+  "idiom": "at length",
+  "meaningEn": "for a long time or finally",
+  "example": "They discussed it at length.",
+  "meaningAr": "بإسهاب / أخيرًا"
+ },
+ {
+  "idiom": "at loggerheads",
+  "meaningEn": "in strong disagreement",
+  "example": "The two sides are at loggerheads.",
+  "meaningAr": "على خلاف شديد"
+ },
+ {
+  "idiom": "at loose ends",
+  "meaningEn": "with nothing to do",
+  "example": "I was at loose ends all Sunday.",
+  "meaningAr": "بلا عمل يشغله"
+ },
+ {
+  "idiom": "at most",
+  "meaningEn": "not more than",
+  "example": "It costs ten dollars at most.",
+  "meaningAr": "على الأكثر"
+ },
+ {
+  "idiom": "at odds with",
+  "meaningEn": "in disagreement with",
+  "example": "His story is at odds with hers.",
+  "meaningAr": "على خلاف مع"
+ },
+ {
+  "idiom": "at once",
+  "meaningEn": "immediately or at the same time",
+  "example": "Come here at once!",
+  "meaningAr": "فورًا"
+ },
+ {
+  "idiom": "at one's fingertips",
+  "meaningEn": "readily available knowledge",
+  "example": "She has the facts at her fingertips.",
+  "meaningAr": "في متناول يده معرفيًا"
+ },
+ {
+  "idiom": "at one's wits' end",
+  "meaningEn": "completely desperate",
+  "example": "I'm at my wits' end with this noise.",
+  "meaningAr": "بلغ به اليأس مداه"
+ },
+ {
+  "idiom": "at random",
+  "meaningEn": "without a pattern or plan",
+  "example": "Pick a card at random.",
+  "meaningAr": "عشوائيًا"
+ },
+ {
+  "idiom": "at risk",
+  "meaningEn": "in danger",
+  "example": "Children are at risk here.",
+  "meaningAr": "في خطر"
+ },
+ {
+  "idiom": "at short notice",
+  "meaningEn": "with little warning",
+  "example": "He cancelled at short notice.",
+  "meaningAr": "بإشعار قصير"
+ },
+ {
+  "idiom": "at sixes and sevens",
+  "meaningEn": "in confusion",
+  "example": "The office was at sixes and sevens.",
+  "meaningAr": "في حالة فوضى"
+ },
+ {
+  "idiom": "at stake",
+  "meaningEn": "at risk of being lost",
+  "example": "His job is at stake.",
+  "meaningAr": "على المحكّ"
+ },
+ {
+  "idiom": "at the crack of dawn",
+  "meaningEn": "very early in the morning",
+  "example": "We left at the crack of dawn.",
+  "meaningAr": "عند بزوغ الفجر"
+ },
+ {
+  "idiom": "at the drop of a hat",
+  "meaningEn": "immediately and willingly",
+  "example": "He'd travel at the drop of a hat.",
+  "meaningAr": "دون تردّد"
+ },
+ {
+  "idiom": "at the end of the day",
+  "meaningEn": "ultimately",
+  "example": "At the end of the day, family matters.",
+  "meaningAr": "في نهاية المطاف"
+ },
+ {
+  "idiom": "at the mercy of",
+  "meaningEn": "completely controlled by",
+  "example": "Sailors are at the mercy of the weather.",
+  "meaningAr": "تحت رحمة"
+ },
+ {
+  "idiom": "at the same time",
+  "meaningEn": "simultaneously or however",
+  "example": "At the same time, be careful.",
+  "meaningAr": "في الوقت نفسه"
+ },
+ {
+  "idiom": "at the top of your voice",
+  "meaningEn": "as loudly as possible",
+  "example": "She shouted at the top of her voice.",
+  "meaningAr": "بأعلى صوتها"
+ },
+ {
+  "idiom": "at this rate",
+  "meaningEn": "if things continue like this",
+  "example": "At this rate, we'll be late.",
+  "meaningAr": "بهذا المعدّل"
+ },
+ {
+  "idiom": "at times",
+  "meaningEn": "sometimes",
+  "example": "At times I miss home.",
+  "meaningAr": "أحيانًا"
+ },
+ {
+  "idiom": "at your disposal",
+  "meaningEn": "available for you to use",
+  "example": "My car is at your disposal.",
+  "meaningAr": "تحت تصرّفك"
+ },
+ {
+  "idiom": "at your leisure",
+  "meaningEn": "when you have free time",
+  "example": "Read it at your leisure.",
+  "meaningAr": "على مهلك"
+ },
+ {
+  "idiom": "back and forth",
+  "meaningEn": "moving one way then the other",
+  "example": "They argued back and forth.",
+  "meaningAr": "ذهابًا وإيابًا"
+ },
+ {
+  "idiom": "back to basics",
+  "meaningEn": "returning to simple principles",
+  "example": "Let's go back to basics.",
+  "meaningAr": "عودة إلى الأساسيات"
+ },
+ {
+  "idiom": "back to front",
+  "meaningEn": "reversed",
+  "example": "Your shirt is back to front.",
+  "meaningAr": "مقلوب الاتجاه"
+ },
+ {
+  "idiom": "bad blood",
+  "meaningEn": "ill feeling between people",
+  "example": "There's bad blood between them.",
+  "meaningAr": "ضغينة قديمة"
+ },
+ {
+  "idiom": "bag and baggage",
+  "meaningEn": "with all your belongings",
+  "example": "He left bag and baggage.",
+  "meaningAr": "بكل متاعه"
+ },
+ {
+  "idiom": "balls in your court",
+  "meaningEn": "it's your turn to act",
+  "example": "The ball is in your court now.",
+  "meaningAr": "الكرة في ملعبك"
+ },
+ {
+  "idiom": "bang on time",
+  "meaningEn": "exactly on time",
+  "example": "The train was bang on time.",
+  "meaningAr": "في الموعد بالضبط"
+ },
+ {
+  "idiom": "bare bones",
+  "meaningEn": "the most basic parts",
+  "example": "Just give me the bare bones.",
+  "meaningAr": "الأساسيات فقط"
+ },
+ {
+  "idiom": "barking up the wrong tree",
+  "meaningEn": "pursuing a wrong idea",
+  "example": "You're barking up the wrong tree.",
+  "meaningAr": "يبحث في الاتجاه الخاطئ"
+ },
+ {
+  "idiom": "be a dab hand at",
+  "meaningEn": "be very skilled at",
+  "example": "She's a dab hand at baking.",
+  "meaningAr": "بارع جدًّا في"
+ },
+ {
+  "idiom": "be a dead ringer for",
+  "meaningEn": "look exactly like",
+  "example": "He's a dead ringer for his father.",
+  "meaningAr": "نسخة طبق الأصل من"
+ },
+ {
+  "idiom": "be a drop in the bucket",
+  "meaningEn": "be a tiny amount",
+  "example": "That's a drop in the bucket.",
+  "meaningAr": "قطرة في بحر"
+ },
+ {
+  "idiom": "be a piece of work",
+  "meaningEn": "be a difficult person",
+  "example": "That manager is a piece of work.",
+  "meaningAr": "شخص صعب المراس"
+ },
+ {
+  "idiom": "be a sight for sore eyes",
+  "meaningEn": "be a welcome sight",
+  "example": "You're a sight for sore eyes!",
+  "meaningAr": "منظر يسرّ العين"
+ },
+ {
+  "idiom": "be a stickler for",
+  "meaningEn": "insist strictly on rules",
+  "example": "He's a stickler for punctuality.",
+  "meaningAr": "متشدّد في الالتزام بـ"
+ },
+ {
+  "idiom": "be all ears",
+  "meaningEn": "listen eagerly",
+  "example": "I'm all ears — go on.",
+  "meaningAr": "كلي آذان صاغية"
+ },
+ {
+  "idiom": "be all eyes",
+  "meaningEn": "watch eagerly",
+  "example": "The kids were all eyes.",
+  "meaningAr": "يراقب بلهفة"
+ },
+ {
+  "idiom": "be all talk",
+  "meaningEn": "talk but not act",
+  "example": "He's all talk.",
+  "meaningAr": "كلام فقط"
+ },
+ {
+  "idiom": "be an open book",
+  "meaningEn": "be easy to understand",
+  "example": "She's an open book.",
+  "meaningAr": "كتاب مفتوح"
+ },
+ {
+  "idiom": "be at a loose end",
+  "meaningEn": "have nothing to do",
+  "example": "I'm at a loose end tonight.",
+  "meaningAr": "بلا شيء يفعله"
+ },
+ {
+  "idiom": "be at loggerheads",
+  "meaningEn": "disagree strongly",
+  "example": "They're at loggerheads again.",
+  "meaningAr": "على خلاف شديد"
+ },
+ {
+  "idiom": "be behind bars",
+  "meaningEn": "be in prison",
+  "example": "He's behind bars now.",
+  "meaningAr": "خلف القضبان"
+ },
+ {
+  "idiom": "be beside yourself",
+  "meaningEn": "be extremely emotional",
+  "example": "She was beside herself with joy.",
+  "meaningAr": "لا يتمالك نفسه من الفرح"
+ },
+ {
+  "idiom": "be between jobs",
+  "meaningEn": "be unemployed temporarily",
+  "example": "He's between jobs at the moment.",
+  "meaningAr": "بين وظيفتين"
+ },
+ {
+  "idiom": "be bound to",
+  "meaningEn": "be certain to happen",
+  "example": "It's bound to rain.",
+  "meaningAr": "لا بدّ أن يحدث"
+ },
+ {
+  "idiom": "be broke",
+  "meaningEn": "have no money",
+  "example": "I can't go out — I'm broke.",
+  "meaningAr": "مفلس"
+ },
+ {
+  "idiom": "be caught red-handed",
+  "meaningEn": "be caught while doing wrong",
+  "example": "He was caught red-handed.",
+  "meaningAr": "ضُبط متلبّسًا"
+ },
+ {
+  "idiom": "be down in the dumps",
+  "meaningEn": "feel sad",
+  "example": "She's down in the dumps today.",
+  "meaningAr": "مكتئب وحزين"
+ },
+ {
+  "idiom": "be fed up with",
+  "meaningEn": "be annoyed and tired of",
+  "example": "I'm fed up with waiting.",
+  "meaningAr": "سئمت من"
+ },
+ {
+  "idiom": "be full of beans",
+  "meaningEn": "be energetic",
+  "example": "The kids are full of beans.",
+  "meaningAr": "مليء بالطاقة"
+ },
+ {
+  "idiom": "be full of yourself",
+  "meaningEn": "be arrogant",
+  "example": "He's so full of himself.",
+  "meaningAr": "مغرور بنفسه"
+ },
+ {
+  "idiom": "be green with envy",
+  "meaningEn": "be very jealous",
+  "example": "She was green with envy.",
+  "meaningAr": "يشتعل غيرة"
+ },
+ {
+  "idiom": "be hard up",
+  "meaningEn": "have little money",
+  "example": "We're hard up this month.",
+  "meaningAr": "ضيّق الحال ماليًا"
+ },
+ {
+  "idiom": "be in a fix",
+  "meaningEn": "be in trouble",
+  "example": "We're in a fix now.",
+  "meaningAr": "في ورطة"
+ },
+ {
+  "idiom": "be in a jam",
+  "meaningEn": "be in a difficult situation",
+  "example": "He's in a jam with the bank.",
+  "meaningAr": "في مأزق"
+ },
+ {
+  "idiom": "be in a rut",
+  "meaningEn": "be stuck in a boring routine",
+  "example": "I feel in a rut at work.",
+  "meaningAr": "عالق في روتين مملّ"
+ },
+ {
+  "idiom": "be in a tight spot",
+  "meaningEn": "be in difficulty",
+  "example": "The company is in a tight spot.",
+  "meaningAr": "في موقف صعب"
+ },
+ {
+  "idiom": "be in arrears",
+  "meaningEn": "owe money that is overdue",
+  "example": "Rent is in arrears.",
+  "meaningAr": "متأخّر في السداد"
+ },
+ {
+  "idiom": "be in bad shape",
+  "meaningEn": "be in poor condition",
+  "example": "The house is in bad shape.",
+  "meaningAr": "في حالة سيئة"
+ },
+ {
+  "idiom": "be in bits",
+  "meaningEn": "be very upset",
+  "example": "She was in bits after the news.",
+  "meaningAr": "منهار عاطفيًا"
+ },
+ {
+  "idiom": "be in business",
+  "meaningEn": "be ready to start",
+  "example": "Now we're in business!",
+  "meaningAr": "جاهز للانطلاق"
+ },
+ {
+  "idiom": "be in charge of",
+  "meaningEn": "be responsible for",
+  "example": "She's in charge of sales.",
+  "meaningAr": "مسؤول عن"
+ },
+ {
+  "idiom": "be in clover",
+  "meaningEn": "live in luxury",
+  "example": "He's in clover now.",
+  "meaningAr": "يعيش في رفاهية"
+ },
+ {
+  "idiom": "be in demand",
+  "meaningEn": "be wanted by many",
+  "example": "Good plumbers are in demand.",
+  "meaningAr": "مطلوب بشدّة"
+ },
+ {
+  "idiom": "be in favour of",
+  "meaningEn": "support an idea",
+  "example": "I'm in favour of the plan.",
+  "meaningAr": "يؤيّد"
+ },
+ {
+  "idiom": "be in good hands",
+  "meaningEn": "be cared for well",
+  "example": "You're in good hands here.",
+  "meaningAr": "في أيدٍ أمينة"
+ },
+ {
+  "idiom": "be in high spirits",
+  "meaningEn": "feel cheerful",
+  "example": "They were in high spirits.",
+  "meaningAr": "في معنويات عالية"
+ },
+ {
+  "idiom": "be in hot water",
+  "meaningEn": "be in trouble",
+  "example": "He's in hot water with the boss.",
+  "meaningAr": "في ورطة"
+ },
+ {
+  "idiom": "be in line for",
+  "meaningEn": "be likely to receive",
+  "example": "She's in line for promotion.",
+  "meaningAr": "مرشّح للحصول على"
+ },
+ {
+  "idiom": "be in line with",
+  "meaningEn": "agree with or match",
+  "example": "Prices are in line with inflation.",
+  "meaningAr": "متماشٍ مع"
+ },
+ {
+  "idiom": "be in luck",
+  "meaningEn": "be fortunate",
+  "example": "You're in luck — one ticket left.",
+  "meaningAr": "محظوظ"
+ },
+ {
+  "idiom": "be in mint condition",
+  "meaningEn": "be in perfect condition",
+  "example": "The car is in mint condition.",
+  "meaningAr": "بحالة ممتازة كالجديد"
+ },
+ {
+  "idiom": "be in mourning",
+  "meaningEn": "grieve for a death",
+  "example": "The family is in mourning.",
+  "meaningAr": "في حداد"
+ },
+ {
+  "idiom": "be in need of",
+  "meaningEn": "require something",
+  "example": "The house is in need of repair.",
+  "meaningAr": "بحاجة إلى"
+ },
+ {
+  "idiom": "be in on",
+  "meaningEn": "share a secret or plan",
+  "example": "Are you in on the surprise?",
+  "meaningAr": "مطّلع على السرّ"
+ },
+ {
+  "idiom": "be in one piece",
+  "meaningEn": "be unharmed",
+  "example": "We arrived in one piece.",
+  "meaningAr": "سليم دون أذى"
+ },
+ {
+  "idiom": "be in pain",
+  "meaningEn": "suffer pain",
+  "example": "He's in pain after surgery.",
+  "meaningAr": "يتألّم"
+ },
+ {
+  "idiom": "be in place",
+  "meaningEn": "be ready and arranged",
+  "example": "Everything is in place.",
+  "meaningAr": "جاهز في مكانه"
+ },
+ {
+  "idiom": "be in print",
+  "meaningEn": "be available as a book",
+  "example": "Her novel is still in print.",
+  "meaningAr": "متاح مطبوعًا"
+ },
+ {
+  "idiom": "be in progress",
+  "meaningEn": "be happening now",
+  "example": "The meeting is in progress.",
+  "meaningAr": "جارٍ الآن"
+ },
+ {
+  "idiom": "be in rags",
+  "meaningEn": "wear torn clothes",
+  "example": "He was dressed in rags.",
+  "meaningAr": "يرتدي أسمالًا"
+ },
+ {
+  "idiom": "be in season",
+  "meaningEn": "be available in its season",
+  "example": "Mangoes are in season.",
+  "meaningAr": "في موسمه"
+ },
+ {
+  "idiom": "be in seventh heaven",
+  "meaningEn": "be extremely happy",
+  "example": "She was in seventh heaven.",
+  "meaningAr": "في قمة السعادة"
+ },
+ {
+  "idiom": "be in shape",
+  "meaningEn": "be physically fit",
+  "example": "He keeps in shape by running.",
+  "meaningAr": "في لياقة بدنية"
+ },
+ {
+  "idiom": "be in short supply",
+  "meaningEn": "be scarce",
+  "example": "Water is in short supply.",
+  "meaningAr": "شحيح / نادر"
+ },
+ {
+  "idiom": "be in sight",
+  "meaningEn": "be visible or near",
+  "example": "Victory is in sight.",
+  "meaningAr": "على مرأى / قريب"
+ },
+ {
+  "idiom": "be in step with",
+  "meaningEn": "agree or move with others",
+  "example": "He's in step with the team.",
+  "meaningAr": "منسجم مع"
+ },
+ {
+  "idiom": "be in stitches",
+  "meaningEn": "laugh uncontrollably",
+  "example": "We were in stitches.",
+  "meaningAr": "يضحك حتى الألم"
+ },
+ {
+  "idiom": "be in store for",
+  "meaningEn": "be about to happen to",
+  "example": "A surprise is in store for you.",
+  "meaningAr": "بانتظاره مفاجأة"
+ },
+ {
+  "idiom": "be in sync",
+  "meaningEn": "work well together",
+  "example": "The dancers are in sync.",
+  "meaningAr": "متناغم تمامًا"
+ },
+ {
+  "idiom": "be in tears",
+  "meaningEn": "be crying",
+  "example": "She was in tears.",
+  "meaningAr": "يبكي"
+ },
+ {
+  "idiom": "be in the air",
+  "meaningEn": "be felt everywhere",
+  "example": "Excitement is in the air.",
+  "meaningAr": "يملأ الأجواء"
+ },
+ {
+  "idiom": "be in the balance",
+  "meaningEn": "be uncertain",
+  "example": "His future hangs in the balance.",
+  "meaningAr": "غير مؤكّد المصير"
+ },
+ {
+  "idiom": "be in the black",
+  "meaningEn": "have money in the bank",
+  "example": "The business is in the black.",
+  "meaningAr": "رابح ماليًا"
+ },
+ {
+  "idiom": "be in the clear",
+  "meaningEn": "be free from danger or blame",
+  "example": "You're in the clear now.",
+  "meaningAr": "بريء / خارج الخطر"
+ },
+ {
+  "idiom": "be in the dark",
+  "meaningEn": "know nothing about",
+  "example": "We were kept in the dark.",
+  "meaningAr": "لا يعلم شيئًا"
+ },
+ {
+  "idiom": "be in the doghouse",
+  "meaningEn": "be in trouble with someone",
+  "example": "He's in the doghouse with his wife.",
+  "meaningAr": "في ورطة مع زوجته"
+ },
+ {
+  "idiom": "be in the doldrums",
+  "meaningEn": "be depressed or inactive",
+  "example": "Sales are in the doldrums.",
+  "meaningAr": "في ركود / اكتئاب"
+ },
+ {
+  "idiom": "be in the driver's seat",
+  "meaningEn": "be in control",
+  "example": "She's in the driver's seat now.",
+  "meaningAr": "المسيطر على الأمور"
+ },
+ {
+  "idiom": "be in the firing line",
+  "meaningEn": "be likely to be criticised",
+  "example": "Managers are in the firing line.",
+  "meaningAr": "في مرمى النقد"
+ },
+ {
+  "idiom": "be in the limelight",
+  "meaningEn": "be the centre of attention",
+  "example": "He loves being in the limelight.",
+  "meaningAr": "تحت الأضواء"
+ },
+ {
+  "idiom": "be in the long run",
+  "meaningEn": "over a long period",
+  "example": "It pays off in the long run.",
+  "meaningAr": "على المدى الطويل"
+ },
+ {
+  "idiom": "be in the loop",
+  "meaningEn": "be included in information",
+  "example": "Keep me in the loop.",
+  "meaningAr": "مطّلع على المستجدات"
+ },
+ {
+  "idiom": "be in the middle of",
+  "meaningEn": "be busy doing",
+  "example": "I'm in the middle of dinner.",
+  "meaningAr": "في منتصف شيء"
+ },
+ {
+  "idiom": "be in the mood for",
+  "meaningEn": "feel like doing",
+  "example": "I'm in the mood for pizza.",
+  "meaningAr": "في مزاج لـ"
+ },
+ {
+  "idiom": "be in the nick of time",
+  "meaningEn": "just in time",
+  "example": "We arrived in the nick of time.",
+  "meaningAr": "في اللحظة الأخيرة المناسبة"
+ },
+ {
+  "idiom": "be in the pipeline",
+  "meaningEn": "be being prepared",
+  "example": "New products are in the pipeline.",
+  "meaningAr": "قيد الإعداد"
+ },
+ {
+  "idiom": "be in the red",
+  "meaningEn": "owe money to the bank",
+  "example": "The account is in the red.",
+  "meaningAr": "مدين للبنك"
+ },
+ {
+  "idiom": "be in the running",
+  "meaningEn": "have a chance of winning",
+  "example": "She's in the running for the prize.",
+  "meaningAr": "لديه فرصة للفوز"
+ },
+ {
+  "idiom": "be in the same boat",
+  "meaningEn": "share the same difficulty",
+  "example": "We're all in the same boat.",
+  "meaningAr": "في نفس الموقف الصعب"
+ },
+ {
+  "idiom": "be in the spotlight",
+  "meaningEn": "receive public attention",
+  "example": "The singer is in the spotlight.",
+  "meaningAr": "تحت الأضواء"
+ },
+ {
+  "idiom": "be in the way",
+  "meaningEn": "block someone",
+  "example": "You're in the way.",
+  "meaningAr": "يعيق الطريق"
+ },
+ {
+  "idiom": "be in the wrong",
+  "meaningEn": "be at fault",
+  "example": "He was in the wrong.",
+  "meaningAr": "المخطئ"
+ },
+ {
+  "idiom": "be in time",
+  "meaningEn": "arrive before deadline",
+  "example": "We were in time for the train.",
+  "meaningAr": "في الوقت المناسب"
+ },
+ {
+  "idiom": "be in touch with",
+  "meaningEn": "communicate with",
+  "example": "Stay in touch with us.",
+  "meaningAr": "على اتصال بـ"
+ },
+ {
+  "idiom": "be in trouble",
+  "meaningEn": "have problems",
+  "example": "He's in trouble at school.",
+  "meaningAr": "في مشكلة"
+ },
+ {
+  "idiom": "be in two minds",
+  "meaningEn": "be undecided",
+  "example": "I'm in two minds about it.",
+  "meaningAr": "متردّد بين خيارين"
+ },
+ {
+  "idiom": "be in vogue",
+  "meaningEn": "be fashionable",
+  "example": "Short hair is in vogue.",
+  "meaningAr": "رائج / موضة"
+ },
+ {
+  "idiom": "be in with",
+  "meaningEn": "be friendly with powerful people",
+  "example": "He's in with the manager.",
+  "meaningAr": "مقرّب من ذوي النفوذ"
+ },
+ {
+  "idiom": "be into",
+  "meaningEn": "be interested in",
+  "example": "She's into yoga.",
+  "meaningAr": "مهتمّ بـ"
+ },
+ {
+  "idiom": "beat around the bush",
+  "meaningEn": "avoid saying what you mean",
+  "example": "Stop beating around the bush.",
+  "meaningAr": "يلفّ ويدور دون صراحة"
+ },
+ {
+  "idiom": "beat the clock",
+  "meaningEn": "finish before a deadline",
+  "example": "We beat the clock by minutes.",
+  "meaningAr": "يسبق الوقت"
+ },
+ {
+  "idiom": "behind closed doors",
+  "meaningEn": "in private",
+  "example": "The deal was made behind closed doors.",
+  "meaningAr": "خلف أبواب مغلقة"
+ },
+ {
+  "idiom": "behind the scenes",
+  "meaningEn": "secretly, out of public view",
+  "example": "She works behind the scenes.",
+  "meaningAr": "خلف الكواليس"
+ },
+ {
+  "idiom": "bend over backwards",
+  "meaningEn": "try very hard to help",
+  "example": "He bent over backwards for us.",
+  "meaningAr": "يبذل قصارى جهده"
+ },
+ {
+  "idiom": "between a rock and a hard place",
+  "meaningEn": "in a difficult choice",
+  "example": "I'm between a rock and a hard place.",
+  "meaningAr": "بين المطرقة والسندان"
+ },
+ {
+  "idiom": "bite the bullet",
+  "meaningEn": "face something unpleasant bravely",
+  "example": "Bite the bullet and tell her.",
+  "meaningAr": "يتحمّل بشجاعة"
+ },
+ {
+  "idiom": "bite your tongue",
+  "meaningEn": "stop yourself from speaking",
+  "example": "I bit my tongue and stayed quiet.",
+  "meaningAr": "يمسك لسانه"
+ },
+ {
+  "idiom": "black and white",
+  "meaningEn": "clear and simple",
+  "example": "It's not black and white.",
+  "meaningAr": "واضح لا لبس فيه"
+ },
+ {
+  "idiom": "blind as a bat",
+  "meaningEn": "unable to see well",
+  "example": "Without glasses I'm blind as a bat.",
+  "meaningAr": "ضعيف البصر جدًّا"
+ },
+ {
+  "idiom": "blood is thicker than water",
+  "meaningEn": "family bonds are strongest",
+  "example": "Blood is thicker than water.",
+  "meaningAr": "الدم لا يصير ماءً"
+ },
+ {
+  "idiom": "blow your own trumpet",
+  "meaningEn": "boast about yourself",
+  "example": "Stop blowing your own trumpet.",
+  "meaningAr": "يتفاخر بنفسه"
+ },
+ {
+  "idiom": "blue in the face",
+  "meaningEn": "exhausted from trying",
+  "example": "I argued till I was blue in the face.",
+  "meaningAr": "حتى الإنهاك"
+ },
+ {
+  "idiom": "born with a silver spoon",
+  "meaningEn": "born into a rich family",
+  "example": "He was born with a silver spoon.",
+  "meaningAr": "وُلد وفي فمه ملعقة ذهب"
+ },
+ {
+  "idiom": "break a leg",
+  "meaningEn": "good luck (to performers)",
+  "example": "Break a leg tonight!",
+  "meaningAr": "حظًّا سعيدًا (للفنانين)"
+ },
+ {
+  "idiom": "break new ground",
+  "meaningEn": "do something innovative",
+  "example": "The study breaks new ground.",
+  "meaningAr": "يفتح آفاقًا جديدة"
+ },
+ {
+  "idiom": "break the bank",
+  "meaningEn": "cost too much",
+  "example": "It won't break the bank.",
+  "meaningAr": "يكلّف ثروة"
+ },
+ {
+  "idiom": "bring home the bacon",
+  "meaningEn": "earn money for the family",
+  "example": "He brings home the bacon.",
+  "meaningAr": "يعيل الأسرة"
+ },
+ {
+  "idiom": "bring the house down",
+  "meaningEn": "make the audience applaud wildly",
+  "example": "Her song brought the house down.",
+  "meaningAr": "ألهب حماس الجمهور"
+ },
+ {
+  "idiom": "burn bridges",
+  "meaningEn": "destroy relationships permanently",
+  "example": "Don't burn bridges when you leave.",
+  "meaningAr": "يحرق الجسور خلفه"
+ },
+ {
+  "idiom": "burn the candle at both ends",
+  "meaningEn": "work too hard day and night",
+  "example": "He's burning the candle at both ends.",
+  "meaningAr": "يرهق نفسه ليل نهار"
+ },
+ {
+  "idiom": "bury your head in the sand",
+  "meaningEn": "ignore a problem",
+  "example": "Stop burying your head in the sand.",
+  "meaningAr": "يدفن رأسه في الرمل"
+ },
+ {
+  "idiom": "butterflies in my stomach",
+  "meaningEn": "nervous feeling",
+  "example": "I had butterflies before the exam.",
+  "meaningAr": "توتر في المعدة"
+ },
+ {
+  "idiom": "by a long shot",
+  "meaningEn": "by far",
+  "example": "He's the best by a long shot.",
+  "meaningAr": "بفارق كبير"
+ },
+ {
+  "idiom": "by all means",
+  "meaningEn": "certainly, please do",
+  "example": "By all means, come in.",
+  "meaningAr": "بكل سرور / بالتأكيد"
+ },
+ {
+  "idiom": "by and large",
+  "meaningEn": "generally",
+  "example": "By and large, it went well.",
+  "meaningAr": "بشكل عام"
+ },
+ {
+  "idiom": "by chance",
+  "meaningEn": "accidentally",
+  "example": "We met by chance.",
+  "meaningAr": "بالصدفة"
+ },
+ {
+  "idiom": "by far",
+  "meaningEn": "by a great amount",
+  "example": "She's by far the fastest.",
+  "meaningAr": "بكثير"
+ },
+ {
+  "idiom": "by heart",
+  "meaningEn": "from memory",
+  "example": "Learn the poem by heart.",
+  "meaningAr": "عن ظهر قلب"
+ },
+ {
+  "idiom": "by hook or by crook",
+  "meaningEn": "by any method possible",
+  "example": "We'll win by hook or by crook.",
+  "meaningAr": "بأي وسيلة كانت"
+ },
+ {
+  "idiom": "by leaps and bounds",
+  "meaningEn": "very quickly",
+  "example": "Her English improved by leaps and bounds.",
+  "meaningAr": "بقفزات سريعة"
+ },
+ {
+  "idiom": "by mistake",
+  "meaningEn": "accidentally",
+  "example": "I took your bag by mistake.",
+  "meaningAr": "بالخطأ"
+ },
+ {
+  "idiom": "by no means",
+  "meaningEn": "certainly not",
+  "example": "By no means is it finished.",
+  "meaningAr": "بأي حال من الأحوال لا"
+ },
+ {
+  "idiom": "by sight",
+  "meaningEn": "by appearance",
+  "example": "I know her by sight.",
+  "meaningAr": "بالشكل فقط"
+ },
+ {
+  "idiom": "by the book",
+  "meaningEn": "following rules exactly",
+  "example": "He does everything by the book.",
+  "meaningAr": "حسب القواعد حرفيًا"
+ },
+ {
+  "idiom": "by the skin of your teeth",
+  "meaningEn": "only just succeed",
+  "example": "We passed by the skin of our teeth.",
+  "meaningAr": "بشقّ الأنفس"
+ },
+ {
+  "idiom": "by the way",
+  "meaningEn": "incidentally",
+  "example": "By the way, nice shirt!",
+  "meaningAr": "بالمناسبة"
+ },
+ {
+  "idiom": "call a spade a spade",
+  "meaningEn": "speak plainly and honestly",
+  "example": "Let's call a spade a spade.",
+  "meaningAr": "يسمّي الأشياء بأسمائها"
+ },
+ {
+  "idiom": "call the shots",
+  "meaningEn": "be in charge",
+  "example": "She calls the shots here.",
+  "meaningAr": "صاحب القرار"
+ },
+ {
+  "idiom": "calm before the storm",
+  "meaningEn": "quiet before trouble",
+  "example": "It was the calm before the storm.",
+  "meaningAr": "الهدوء قبل العاصفة"
+ },
+ {
+  "idiom": "can't judge a book by its cover",
+  "meaningEn": "appearances deceive",
+  "example": "You can't judge a book by its cover.",
+  "meaningAr": "لا تحكم على الكتاب من غلافه"
+ },
+ {
+  "idiom": "can't make head or tail of",
+  "meaningEn": "cannot understand at all",
+  "example": "I can't make head or tail of it.",
+  "meaningAr": "لا أفهم منه شيئًا"
+ },
+ {
+  "idiom": "can't stand",
+  "meaningEn": "hate strongly",
+  "example": "I can't stand loud music.",
+  "meaningAr": "لا أطيق"
+ },
+ {
+  "idiom": "carry weight",
+  "meaningEn": "be influential",
+  "example": "His opinion carries weight.",
+  "meaningAr": "له وزن وتأثير"
+ },
+ {
+  "idiom": "cash cow",
+  "meaningEn": "a profitable business",
+  "example": "The app is a cash cow.",
+  "meaningAr": "بقرة حلوب"
+ },
+ {
+  "idiom": "cast doubt on",
+  "meaningEn": "make something seem uncertain",
+  "example": "This casts doubt on his story.",
+  "meaningAr": "يثير الشكّ حول"
+ },
+ {
+  "idiom": "catch someone's eye",
+  "meaningEn": "attract attention",
+  "example": "The red dress caught my eye.",
+  "meaningAr": "يلفت النظر"
+ },
+ {
+  "idiom": "catch your breath",
+  "meaningEn": "rest after effort",
+  "example": "Let me catch my breath.",
+  "meaningAr": "يلتقط أنفاسه"
+ },
+ {
+  "idiom": "cause a stir",
+  "meaningEn": "create excitement or trouble",
+  "example": "Her arrival caused a stir.",
+  "meaningAr": "أثار ضجّة"
+ },
+ {
+  "idiom": "change of heart",
+  "meaningEn": "a change in opinion or feelings",
+  "example": "He had a change of heart.",
+  "meaningAr": "تغيّر في الموقف"
+ },
+ {
+  "idiom": "change tune",
+  "meaningEn": "change opinion suddenly",
+  "example": "He changed his tune quickly.",
+  "meaningAr": "غيّر موقفه فجأة"
+ },
+ {
+  "idiom": "chase rainbows",
+  "meaningEn": "pursue impossible dreams",
+  "example": "Stop chasing rainbows.",
+  "meaningAr": "يطارد أوهامًا"
+ },
+ {
+  "idiom": "cheap as chips",
+  "meaningEn": "very cheap",
+  "example": "These shoes were cheap as chips.",
+  "meaningAr": "رخيص جدًّا"
+ },
+ {
+  "idiom": "cheek by jowl",
+  "meaningEn": "very close together",
+  "example": "They sat cheek by jowl.",
+  "meaningAr": "متجاورين تمامًا"
+ },
+ {
+  "idiom": "chilled to the bone",
+  "meaningEn": "very cold",
+  "example": "We were chilled to the bone.",
+  "meaningAr": "بردان حتى العظم"
+ },
+ {
+  "idiom": "chip off the old block",
+  "meaningEn": "similar to a parent",
+  "example": "He's a chip off the old block.",
+  "meaningAr": "نسخة من أبيه"
+ },
+ {
+  "idiom": "chop and change",
+  "meaningEn": "keep changing plans",
+  "example": "Stop chopping and changing.",
+  "meaningAr": "يغيّر رأيه باستمرار"
+ },
+ {
+  "idiom": "clear as mud",
+  "meaningEn": "very unclear",
+  "example": "His explanation was clear as mud.",
+  "meaningAr": "غامض تمامًا"
+ },
+ {
+  "idiom": "clear the decks",
+  "meaningEn": "prepare for action by removing obstacles",
+  "example": "Clear the decks for the launch.",
+  "meaningAr": "يمهّد الطريق"
+ },
+ {
+  "idiom": "climb the ladder",
+  "meaningEn": "advance in a career",
+  "example": "She climbed the ladder quickly.",
+  "meaningAr": "يصعد سلّم النجاح"
+ },
+ {
+  "idiom": "close call",
+  "meaningEn": "a narrow escape",
+  "example": "That was a close call!",
+  "meaningAr": "نجاة بأعجوبة"
+ },
+ {
+  "idiom": "close to home",
+  "meaningEn": "affecting you personally",
+  "example": "His words hit close to home.",
+  "meaningAr": "يمسّك شخصيًا"
+ },
+ {
+  "idiom": "cold feet",
+  "meaningEn": "sudden nervousness",
+  "example": "He got cold feet before the wedding.",
+  "meaningAr": "تردّد خوفًا"
+ },
+ {
+  "idiom": "cold shoulder",
+  "meaningEn": "deliberate unfriendliness",
+  "example": "She gave me the cold shoulder.",
+  "meaningAr": "تجاهل متعمّد"
+ },
+ {
+  "idiom": "come clean",
+  "meaningEn": "confess the truth",
+  "example": "Come clean about the money.",
+  "meaningAr": "يعترف بالحقيقة"
+ },
+ {
+  "idiom": "come hell or high water",
+  "meaningEn": "whatever happens",
+  "example": "I'll be there come hell or high water.",
+  "meaningAr": "مهما حدث"
+ },
+ {
+  "idiom": "come in handy",
+  "meaningEn": "be useful",
+  "example": "This tool will come in handy.",
+  "meaningAr": "يكون مفيدًا"
+ },
+ {
+  "idiom": "come of age",
+  "meaningEn": "reach adulthood",
+  "example": "She came of age last year.",
+  "meaningAr": "بلغ سنّ الرشد"
+ },
+ {
+  "idiom": "come rain or shine",
+  "meaningEn": "whatever the weather",
+  "example": "We run come rain or shine.",
+  "meaningAr": "مهما كان الطقس"
+ },
+ {
+  "idiom": "come to a head",
+  "meaningEn": "reach a critical point",
+  "example": "The crisis came to a head.",
+  "meaningAr": "وصل إلى ذروته"
+ },
+ {
+  "idiom": "come to blows",
+  "meaningEn": "start fighting",
+  "example": "They nearly came to blows.",
+  "meaningAr": "كادا يتشاجران بالأيدي"
+ },
+ {
+  "idiom": "come to grips with",
+  "meaningEn": "deal with a problem",
+  "example": "Come to grips with your debts.",
+  "meaningAr": "يواجه المشكلة ويعالجها"
+ },
+ {
+  "idiom": "come to light",
+  "meaningEn": "be revealed",
+  "example": "The truth came to light.",
+  "meaningAr": "ظهر إلى النور"
+ },
+ {
+  "idiom": "come to nothing",
+  "meaningEn": "fail to produce result",
+  "example": "His plans came to nothing.",
+  "meaningAr": "ذهب أدراج الرياح"
+ },
+ {
+  "idiom": "come to pass",
+  "meaningEn": "happen",
+  "example": "It came to pass as predicted.",
+  "meaningAr": "حدث فعلًا"
+ },
+ {
+  "idiom": "come to terms with",
+  "meaningEn": "accept a difficult reality",
+  "example": "She came to terms with the loss.",
+  "meaningAr": "تصالح مع الواقع"
+ },
+ {
+  "idiom": "come true",
+  "meaningEn": "become reality",
+  "example": "Her dream came true.",
+  "meaningAr": "تحقّق الحلم"
+ },
+ {
+  "idiom": "come under fire",
+  "meaningEn": "be criticised strongly",
+  "example": "The plan came under fire.",
+  "meaningAr": "تعرّض لنقد شديد"
+ },
+ {
+  "idiom": "come up short",
+  "meaningEn": "fail to reach a target",
+  "example": "We came up short of funds.",
+  "meaningAr": "قصّر عن الهدف"
+ },
+ {
+  "idiom": "common ground",
+  "meaningEn": "shared opinions",
+  "example": "Find common ground first.",
+  "meaningAr": "أرضية مشتركة"
+ },
+ {
+  "idiom": "common sense",
+  "meaningEn": "practical good judgement",
+  "example": "Use your common sense.",
+  "meaningAr": "الحسّ السليم"
+ },
+ {
+  "idiom": "cool as a cucumber",
+  "meaningEn": "very calm",
+  "example": "He stayed cool as a cucumber.",
+  "meaningAr": "هادئ تمامًا"
+ },
+ {
+  "idiom": "cost a fortune",
+  "meaningEn": "be very expensive",
+  "example": "That watch costs a fortune.",
+  "meaningAr": "يكلّف ثروة"
+ },
+ {
+  "idiom": "cost an arm and a leg",
+  "meaningEn": "be very expensive",
+  "example": "University costs an arm and a leg.",
+  "meaningAr": "باهظ الثمن"
+ },
+ {
+  "idiom": "couch potato",
+  "meaningEn": "a lazy TV watcher",
+  "example": "He's a real couch potato.",
+  "meaningAr": "كسول أمام التلفاز"
+ },
+ {
+  "idiom": "count your blessings",
+  "meaningEn": "be grateful for what you have",
+  "example": "Count your blessings daily.",
+  "meaningAr": "عدّ نعمك واشكر"
+ },
+ {
+  "idiom": "crack a joke",
+  "meaningEn": "tell a joke",
+  "example": "He cracked a joke to relax us.",
+  "meaningAr": "ألقى نكتة"
+ },
+ {
+  "idiom": "crack of dawn",
+  "meaningEn": "very early morning",
+  "example": "Up at the crack of dawn.",
+  "meaningAr": "عند الفجر"
+ },
+ {
+  "idiom": "crash course",
+  "meaningEn": "quick intensive training",
+  "example": "A crash course in French.",
+  "meaningAr": "دورة مكثّفة سريعة"
+ },
+ {
+  "idiom": "cream of the crop",
+  "meaningEn": "the very best",
+  "example": "These students are the cream of the crop.",
+  "meaningAr": "صفوة الصفوة"
+ },
+ {
+  "idiom": "cross my heart",
+  "meaningEn": "I promise sincerely",
+  "example": "Cross my heart, it's true.",
+  "meaningAr": "أقسم بصدق"
+ },
+ {
+  "idiom": "cross that bridge when we come to it",
+  "meaningEn": "deal with a problem later",
+  "example": "We'll cross that bridge when we come to it.",
+  "meaningAr": "لكل حادث حديث"
+ },
+ {
+  "idiom": "cross your fingers",
+  "meaningEn": "hope for luck",
+  "example": "Cross your fingers for me.",
+  "meaningAr": "ادعُ لي بالحظ"
+ },
+ {
+  "idiom": "cry over spilt milk",
+  "meaningEn": "worry about past mistakes",
+  "example": "Don't cry over spilt milk.",
+  "meaningAr": "لا تبكِ على اللبن المسكوب"
+ },
+ {
+  "idiom": "cry wolf",
+  "meaningEn": "raise false alarms",
+  "example": "He cried wolf too often.",
+  "meaningAr": "يصرخ كاذبًا طلبًا للنجدة"
+ },
+ {
+  "idiom": "cry your eyes out",
+  "meaningEn": "cry a lot",
+  "example": "She cried her eyes out.",
+  "meaningAr": "بكى بكاءً شديدًا"
+ },
+ {
+  "idiom": "crystal clear",
+  "meaningEn": "completely clear",
+  "example": "The instructions are crystal clear.",
+  "meaningAr": "واضح كالكريستال"
+ },
+ {
+  "idiom": "curiosity killed the cat",
+  "meaningEn": "being too curious is dangerous",
+  "example": "Curiosity killed the cat, you know.",
+  "meaningAr": "الفضول قتل القط"
+ },
+ {
+  "idiom": "cut a long story short",
+  "meaningEn": "summarise briefly",
+  "example": "To cut a long story short, we won.",
+  "meaningAr": "باختصار شديد"
+ },
+ {
+  "idiom": "cut corners",
+  "meaningEn": "do something cheaply or quickly",
+  "example": "Don't cut corners on safety.",
+  "meaningAr": "يختصر على حساب الجودة"
+ },
+ {
+  "idiom": "cut it fine",
+  "meaningEn": "leave very little time",
+  "example": "We cut it fine for the train.",
+  "meaningAr": "ترك وقتًا ضيّقًا جدًّا"
+ },
+ {
+  "idiom": "cut no ice",
+  "meaningEn": "have no effect",
+  "example": "His excuses cut no ice.",
+  "meaningAr": "لا يؤثّر إطلاقًا"
+ },
+ {
+  "idiom": "cut the mustard",
+  "meaningEn": "meet expectations",
+  "example": "He doesn't cut the mustard.",
+  "meaningAr": "يفي بالمطلوب"
+ },
+ {
+  "idiom": "cut to the chase",
+  "meaningEn": "get to the point",
+  "example": "Cut to the chase, please.",
+  "meaningAr": "ادخل في صلب الموضوع"
+ },
+ {
+  "idiom": "cut your losses",
+  "meaningEn": "stop a failing activity",
+  "example": "Cut your losses and sell.",
+  "meaningAr": "قلّل خسائرك وانسحب"
+ },
+ {
+  "idiom": "dark horse",
+  "meaningEn": "an unexpected winner",
+  "example": "She's the dark horse of the race.",
+  "meaningAr": "حصان أسود مفاجئ"
+ },
+ {
+  "idiom": "day in, day out",
+  "meaningEn": "every day repeatedly",
+  "example": "Same routine day in, day out.",
+  "meaningAr": "يومًا بعد يوم"
+ },
+ {
+  "idiom": "dead as a doornail",
+  "meaningEn": "completely dead",
+  "example": "The battery is dead as a doornail.",
+  "meaningAr": "ميت تمامًا"
+ },
+ {
+  "idiom": "dead end",
+  "meaningEn": "a situation with no progress",
+  "example": "This job is a dead end.",
+  "meaningAr": "طريق مسدود"
+ },
+ {
+  "idiom": "dead on time",
+  "meaningEn": "exactly on time",
+  "example": "He arrived dead on time.",
+  "meaningAr": "في الموعد تمامًا"
+ },
+ {
+  "idiom": "dead set against",
+  "meaningEn": "completely opposed to",
+  "example": "She's dead set against it.",
+  "meaningAr": "معارض تمامًا"
+ },
+ {
+  "idiom": "deaf as a post",
+  "meaningEn": "unable to hear well",
+  "example": "Grandpa is deaf as a post.",
+  "meaningAr": "أصمّ تقريبًا"
+ },
+ {
+  "idiom": "deep down",
+  "meaningEn": "in your true feelings",
+  "example": "Deep down, he cares.",
+  "meaningAr": "في أعماقه"
+ },
+ {
+  "idiom": "devil's advocate",
+  "meaningEn": "arguing the opposite for debate",
+  "example": "Let me play devil's advocate.",
+  "meaningAr": "محامي الشيطان"
+ },
+ {
+  "idiom": "die hard",
+  "meaningEn": "be slow to disappear",
+  "example": "Old habits die hard.",
+  "meaningAr": "يموت بصعوبة"
+ },
+ {
+  "idiom": "different kettle of fish",
+  "meaningEn": "a completely different matter",
+  "example": "That's a different kettle of fish.",
+  "meaningAr": "موضوع آخر تمامًا"
+ },
+ {
+  "idiom": "dig your heels in",
+  "meaningEn": "refuse to change position",
+  "example": "He dug his heels in.",
+  "meaningAr": "تشبّث بموقفه"
+ },
+ {
+  "idiom": "dim view",
+  "meaningEn": "disapproval",
+  "example": "She takes a dim view of lateness.",
+  "meaningAr": "ينظر باستنكار"
+ },
+ {
+  "idiom": "dirt cheap",
+  "meaningEn": "extremely cheap",
+  "example": "It was dirt cheap.",
+  "meaningAr": "رخيص كالتراب"
+ },
+ {
+  "idiom": "do a double take",
+  "meaningEn": "look again in surprise",
+  "example": "I did a double take at the price.",
+  "meaningAr": "نظر مرتين بدهشة"
+ },
+ {
+  "idiom": "do a runner",
+  "meaningEn": "leave quickly to avoid paying",
+  "example": "He did a runner from the restaurant.",
+  "meaningAr": "هرب دون دفع"
+ },
+ {
+  "idiom": "do as you would be done by",
+  "meaningEn": "treat others as you wish to be treated",
+  "example": "Do as you would be done by.",
+  "meaningAr": "عامل الناس كما تحب أن يعاملوك"
+ },
+ {
+  "idiom": "do justice to",
+  "meaningEn": "represent fairly or well",
+  "example": "The photo doesn't do justice to her.",
+  "meaningAr": "ينصف"
+ },
+ {
+  "idiom": "do the honours",
+  "meaningEn": "perform a ceremonial task",
+  "example": "Will you do the honours?",
+  "meaningAr": "يقوم بالمهمة الشرفية"
+ },
+ {
+  "idiom": "do the trick",
+  "meaningEn": "achieve the desired result",
+  "example": "A nap will do the trick.",
+  "meaningAr": "يفي بالغرض"
+ },
+ {
+  "idiom": "do wonders",
+  "meaningEn": "have a great positive effect",
+  "example": "Exercise does wonders.",
+  "meaningAr": "يصنع العجائب"
+ },
+ {
+  "idiom": "do your best",
+  "meaningEn": "try as hard as you can",
+  "example": "Just do your best.",
+  "meaningAr": "ابذل قصارى جهدك"
+ },
+ {
+  "idiom": "do your bit",
+  "meaningEn": "contribute your share",
+  "example": "Everyone must do their bit.",
+  "meaningAr": "قم بدورك"
+ },
+ {
+  "idiom": "do your homework",
+  "meaningEn": "prepare thoroughly",
+  "example": "Do your homework before negotiating.",
+  "meaningAr": "استعدّ جيدًا"
+ },
+ {
+  "idiom": "dog days",
+  "meaningEn": "the hottest days of summer",
+  "example": "The dog days of August.",
+  "meaningAr": "أيام الحرّ الشديد"
+ },
+ {
+  "idiom": "dog eat dog",
+  "meaningEn": "ruthless competition",
+  "example": "It's dog eat dog in business.",
+  "meaningAr": "صراع شرس"
+ },
+ {
+  "idiom": "don't count your chickens",
+  "meaningEn": "don't assume success early",
+  "example": "Don't count your chickens yet.",
+  "meaningAr": "لا تعدّ فراخك قبل فقسها"
+ },
+ {
+  "idiom": "don't hold your breath",
+  "meaningEn": "don't expect it soon",
+  "example": "Don't hold your breath for a reply.",
+  "meaningAr": "لا تنتظر على أحرّ من الجمر"
+ },
+ {
+  "idiom": "don't judge a book by its cover",
+  "meaningEn": "appearances deceive",
+  "example": "Don't judge a book by its cover.",
+  "meaningAr": "لا تحكم بالمظهر"
+ },
+ {
+  "idiom": "don't put all your eggs in one basket",
+  "meaningEn": "don't risk everything on one plan",
+  "example": "Don't put all your eggs in one basket.",
+  "meaningAr": "لا تضع بيضك كله في سلة واحدة"
+ },
+ {
+  "idiom": "done and dusted",
+  "meaningEn": "completely finished",
+  "example": "The project is done and dusted.",
+  "meaningAr": "انتهى تمامًا"
+ },
+ {
+  "idiom": "done deal",
+  "meaningEn": "an agreement already made",
+  "example": "It's a done deal.",
+  "meaningAr": "اتفاق منتهٍ"
+ },
+ {
+  "idiom": "donkey's years",
+  "meaningEn": "a very long time",
+  "example": "I haven't seen him in donkey's years.",
+  "meaningAr": "منذ زمن طويل جدًّا"
+ },
+ {
+  "idiom": "dot the i's and cross the t's",
+  "meaningEn": "pay attention to details",
+  "example": "Dot the i's and cross the t's.",
+  "meaningAr": "انتبه لأدقّ التفاصيل"
+ },
+ {
+  "idiom": "double-edged sword",
+  "meaningEn": "something with good and bad sides",
+  "example": "Fame is a double-edged sword.",
+  "meaningAr": "سيف ذو حدّين"
+ },
+ {
+  "idiom": "down and out",
+  "meaningEn": "poor and homeless",
+  "example": "He was down and out in the city.",
+  "meaningAr": "معدم بلا مأوى"
+ },
+ {
+  "idiom": "down at heel",
+  "meaningEn": "shabby and poor",
+  "example": "His shoes looked down at heel.",
+  "meaningAr": "رثّ الهيئة"
+ },
+ {
+  "idiom": "down in the mouth",
+  "meaningEn": "sad",
+  "example": "She's down in the mouth today.",
+  "meaningAr": "حزين مكتئب"
+ },
+ {
+  "idiom": "down the drain",
+  "meaningEn": "wasted",
+  "example": "Money went down the drain.",
+  "meaningAr": "ذهب هباءً"
+ },
+ {
+  "idiom": "down the line",
+  "meaningEn": "in the future",
+  "example": "We'll regret it down the line.",
+  "meaningAr": "في المستقبل"
+ },
+ {
+  "idiom": "down the road",
+  "meaningEn": "in the future or nearby",
+  "example": "We'll see results down the road.",
+  "meaningAr": "لاحقًا"
+ },
+ {
+  "idiom": "down the track",
+  "meaningEn": "in the future (AUS)",
+  "example": "Down the track, prices will rise.",
+  "meaningAr": "في المستقبل"
+ },
+ {
+  "idiom": "down to a fine art",
+  "meaningEn": "perfected through practice",
+  "example": "She has it down to a fine art.",
+  "meaningAr": "أتقنه تمامًا"
+ },
+ {
+  "idiom": "down to earth",
+  "meaningEn": "practical and realistic",
+  "example": "He's very down to earth.",
+  "meaningAr": "واقعي ومتواضع"
+ },
+ {
+  "idiom": "down to the wire",
+  "meaningEn": "until the last moment",
+  "example": "It went down to the wire.",
+  "meaningAr": "حتى اللحظة الأخيرة"
+ },
+ {
+  "idiom": "down under",
+  "meaningEn": "Australia or New Zealand",
+  "example": "Life down under is relaxed.",
+  "meaningAr": "أستراليا ونيوزيلندا"
+ },
+ {
+  "idiom": "drag your feet",
+  "meaningEn": "delay deliberately",
+  "example": "Stop dragging your feet.",
+  "meaningAr": "يماطل متعمّدًا"
+ },
+ {
+  "idiom": "draw a blank",
+  "meaningEn": "fail to remember or find",
+  "example": "I drew a blank on his name.",
+  "meaningAr": "لم يتذكّر شيئًا"
+ },
+ {
+  "idiom": "draw the line",
+  "meaningEn": "set a limit",
+  "example": "I draw the line at lying.",
+  "meaningAr": "يرسم حدًّا فاصلًا"
+ },
+ {
+  "idiom": "dressed to kill",
+  "meaningEn": "wearing impressive clothes",
+  "example": "She was dressed to kill.",
+  "meaningAr": "في أبهى حلّة"
+ },
+ {
+  "idiom": "dressed to the nines",
+  "meaningEn": "wearing very smart clothes",
+  "example": "They were dressed to the nines.",
+  "meaningAr": "في كامل الأناقة"
+ },
+ {
+  "idiom": "drink like a fish",
+  "meaningEn": "drink a lot of alcohol",
+  "example": "He drinks like a fish.",
+  "meaningAr": "يشرب بإفراط"
+ },
+ {
+  "idiom": "drive a hard bargain",
+  "meaningEn": "negotiate firmly",
+  "example": "She drives a hard bargain.",
+  "meaningAr": "يفاوض بصلابة"
+ },
+ {
+  "idiom": "drive someone up the wall",
+  "meaningEn": "annoy someone greatly",
+  "example": "That noise drives me up the wall.",
+  "meaningAr": "يثير جنوني"
+ },
+ {
+  "idiom": "drop a bombshell",
+  "meaningEn": "announce shocking news",
+  "example": "She dropped a bombshell at dinner.",
+  "meaningAr": "ألقى قنبلة خبرية"
+ },
+ {
+  "idiom": "drop a clanger",
+  "meaningEn": "make an embarrassing mistake",
+  "example": "He dropped a clanger in the meeting.",
+  "meaningAr": "ارتكب هفوة محرجة"
+ },
+ {
+  "idiom": "drop a hint",
+  "meaningEn": "suggest indirectly",
+  "example": "Drop a hint about the gift.",
+  "meaningAr": "يلمّح"
+ },
+ {
+  "idiom": "drop dead",
+  "meaningEn": "die suddenly (or go away rudely)",
+  "example": "He dropped dead at sixty.",
+  "meaningAr": "مات فجأة"
+ },
+ {
+  "idiom": "drop in the bucket",
+  "meaningEn": "a tiny amount",
+  "example": "It's a drop in the bucket.",
+  "meaningAr": "قطرة في بحر"
+ },
+ {
+  "idiom": "drop like a hot potato",
+  "meaningEn": "abandon quickly",
+  "example": "She dropped the plan like a hot potato.",
+  "meaningAr": "تخلّى عنه فورًا"
+ },
+ {
+  "idiom": "drop names",
+  "meaningEn": "mention famous people to impress",
+  "example": "He loves dropping names.",
+  "meaningAr": "يتفاخر بمعرفة المشاهير"
+ },
+ {
+  "idiom": "drop off the radar",
+  "meaningEn": "disappear from attention",
+  "example": "He dropped off the radar.",
+  "meaningAr": "اختفى عن الأنظار"
+ },
+ {
+  "idiom": "drop the ball",
+  "meaningEn": "make a mistake",
+  "example": "We dropped the ball on delivery.",
+  "meaningAr": "أخطأ وقصّر"
+ },
+ {
+  "idiom": "dry as a bone",
+  "meaningEn": "completely dry",
+  "example": "The ground is dry as a bone.",
+  "meaningAr": "جافّ تمامًا"
+ },
+ {
+  "idiom": "dry run",
+  "meaningEn": "a practice attempt",
+  "example": "Let's do a dry run first.",
+  "meaningAr": "تجربة تدريبية"
+ },
+ {
+  "idiom": "duck and dive",
+  "meaningEn": "avoid trouble cleverly",
+  "example": "He ducks and dives at work.",
+  "meaningAr": "يتهرّب بذكاء"
+ },
+ {
+  "idiom": "dumb as a post",
+  "meaningEn": "very stupid",
+  "example": "He acted dumb as a post.",
+  "meaningAr": "غبي جدًّا"
+ },
+ {
+  "idiom": "dust settles",
+  "meaningEn": "things become calm after trouble",
+  "example": "Wait till the dust settles.",
+  "meaningAr": "حتى يهدأ الغبار"
+ },
+ {
+  "idiom": "Dutch courage",
+  "meaningEn": "courage from alcohol",
+  "example": "He needed Dutch courage to sing.",
+  "meaningAr": "شجاعة الخمر"
+ },
+ {
+  "idiom": "dying to",
+  "meaningEn": "eager to do something",
+  "example": "I'm dying to see it.",
+  "meaningAr": "متلهّف لـ"
+ },
+ {
+  "idiom": "each and every",
+  "meaningEn": "every single one",
+  "example": "Each and every student passed.",
+  "meaningAr": "كل واحد دون استثناء"
+ },
+ {
+  "idiom": "ear to the ground",
+  "meaningEn": "alert to news",
+  "example": "Keep your ear to the ground.",
+  "meaningAr": "متنبّه للأخبار"
+ },
+ {
+  "idiom": "early bird catches the worm",
+  "meaningEn": "early starters succeed",
+  "example": "The early bird catches the worm.",
+  "meaningAr": "من جدّ وجد باكرًا"
+ },
+ {
+  "idiom": "earn a living",
+  "meaningEn": "make money to live",
+  "example": "He earns a living as a driver.",
+  "meaningAr": "يكسب رزقه"
+ },
+ {
+  "idiom": "earn your keep",
+  "meaningEn": "justify your cost by working",
+  "example": "The dog earns its keep guarding.",
+  "meaningAr": "يستحقّ ما يُنفق عليه"
+ },
+ {
+  "idiom": "ease off",
+  "meaningEn": "reduce pressure",
+  "example": "Ease off the accelerator.",
+  "meaningAr": "خفّف الضغط"
+ },
+ {
+  "idiom": "easy come, easy go",
+  "meaningEn": "what is gained easily is lost easily",
+  "example": "Easy come, easy go.",
+  "meaningAr": "ما يأتي بسهولة يذهب بسهولة"
+ },
+ {
+  "idiom": "easy does it",
+  "meaningEn": "do it slowly and carefully",
+  "example": "Easy does it with that vase.",
+  "meaningAr": "على مهلك بحذر"
+ },
+ {
+  "idiom": "eat humble pie",
+  "meaningEn": "admit you were wrong",
+  "example": "He ate humble pie and apologised.",
+  "meaningAr": "اعترف بخطئه مذلولًا"
+ },
+ {
+  "idiom": "eat like a bird",
+  "meaningEn": "eat very little",
+  "example": "She eats like a bird.",
+  "meaningAr": "يأكل قليلًا جدًّا"
+ },
+ {
+  "idiom": "eat out of house and home",
+  "meaningEn": "eat a lot of someone's food",
+  "example": "Teenagers eat you out of house and home.",
+  "meaningAr": "يلتهم طعام البيت كله"
+ },
+ {
+  "idiom": "eat your heart out",
+  "meaningEn": "be jealous",
+  "example": "Eat your heart out, rivals!",
+  "meaningAr": "مُت غيظًا"
+ },
+ {
+  "idiom": "eat your words",
+  "meaningEn": "admit you were wrong",
+  "example": "He had to eat his words.",
+  "meaningAr": "تراجع عن كلامه"
+ },
+ {
+  "idiom": "eleventh hour",
+  "meaningEn": "the last possible moment",
+  "example": "Saved at the eleventh hour.",
+  "meaningAr": "في الساعة الأخيرة"
+ },
+ {
+  "idiom": "end in tears",
+  "meaningEn": "finish badly",
+  "example": "It will end in tears.",
+  "meaningAr": "سينتهي بالدموع"
+ },
+ {
+  "idiom": "end of story",
+  "meaningEn": "that's final",
+  "example": "No means no — end of story.",
+  "meaningAr": "انتهى الكلام"
+ },
+ {
+  "idiom": "end of the line",
+  "meaningEn": "the final point",
+  "example": "This is the end of the line.",
+  "meaningAr": "نهاية الطريق"
+ },
+ {
+  "idiom": "enough is enough",
+  "meaningEn": "no more will be tolerated",
+  "example": "Enough is enough!",
+  "meaningAr": "كفى يعني كفى"
+ },
+ {
+  "idiom": "even keel",
+  "meaningEn": "steady and balanced",
+  "example": "Keep things on an even keel.",
+  "meaningAr": "متوازن ومستقرّ"
+ },
+ {
+  "idiom": "every cloud has a silver lining",
+  "meaningEn": "bad things have a good side",
+  "example": "Every cloud has a silver lining.",
+  "meaningAr": "كل مصيبة فيها خير"
+ },
+ {
+  "idiom": "every dog has its day",
+  "meaningEn": "everyone succeeds sometime",
+  "example": "Every dog has its day.",
+  "meaningAr": "لكل مجتهد نصيب"
+ },
+ {
+  "idiom": "every now and then",
+  "meaningEn": "occasionally",
+  "example": "We visit every now and then.",
+  "meaningAr": "بين الحين والآخر"
+ },
+ {
+  "idiom": "every other day",
+  "meaningEn": "on alternate days",
+  "example": "I run every other day.",
+  "meaningAr": "يومًا بعد يوم"
+ },
+ {
+  "idiom": "every penny counts",
+  "meaningEn": "small savings matter",
+  "example": "Every penny counts now.",
+  "meaningAr": "كل قرش يفرق"
+ },
+ {
+  "idiom": "every trick in the book",
+  "meaningEn": "every possible method",
+  "example": "He tried every trick in the book.",
+  "meaningAr": "كل الحيل الممكنة"
+ },
+ {
+  "idiom": "eye for an eye",
+  "meaningEn": "revenge in equal measure",
+  "example": "An eye for an eye.",
+  "meaningAr": "العين بالعين"
+ },
+ {
+  "idiom": "eyes bigger than your stomach",
+  "meaningEn": "take more food than you can eat",
+  "example": "Your eyes are bigger than your stomach.",
+  "meaningAr": "عينك أكبر من معدتك"
+ },
+ {
+  "idiom": "eyes on stalks",
+  "meaningEn": "staring in amazement",
+  "example": "His eyes were on stalks.",
+  "meaningAr": "يحدّق بدهشة"
+ },
+ {
+  "idiom": "face the music",
+  "meaningEn": "accept punishment",
+  "example": "Time to face the music.",
+  "meaningAr": "واجه العواقب"
+ },
+ {
+  "idiom": "fair and square",
+  "meaningEn": "honestly and fairly",
+  "example": "We won fair and square.",
+  "meaningAr": "بنزاهة تامة"
+ },
+ {
+  "idiom": "fair crack of the whip",
+  "meaningEn": "a fair chance (AUS)",
+  "example": "Give him a fair crack of the whip.",
+  "meaningAr": "فرصة عادلة"
+ },
+ {
+  "idiom": "fair dinkum",
+  "meaningEn": "genuine, true (AUS)",
+  "example": "That's fair dinkum, mate.",
+  "meaningAr": "حقيقي وصادق (أسترالي)"
+ },
+ {
+  "idiom": "fair enough",
+  "meaningEn": "reasonable, I accept",
+  "example": "Fair enough, let's do it.",
+  "meaningAr": "معقول، أوافق"
+ },
+ {
+  "idiom": "fair game",
+  "meaningEn": "a legitimate target",
+  "example": "Politicians are fair game.",
+  "meaningAr": "هدف مشروع للنقد"
+ },
+ {
+  "idiom": "fair play",
+  "meaningEn": "just treatment",
+  "example": "Fair play to both teams.",
+  "meaningAr": "لعب نزيه"
+ },
+ {
+  "idiom": "fair-weather friend",
+  "meaningEn": "a friend only in good times",
+  "example": "He's a fair-weather friend.",
+  "meaningAr": "صديق وقت الرخاء فقط"
+ },
+ {
+  "idiom": "fall by the wayside",
+  "meaningEn": "fail to continue",
+  "example": "Many plans fall by the wayside.",
+  "meaningAr": "تسقط على الطريق"
+ },
+ {
+  "idiom": "fall flat",
+  "meaningEn": "fail to impress",
+  "example": "The joke fell flat.",
+  "meaningAr": "لم يلقَ قبولًا"
+ },
+ {
+  "idiom": "fall foul of",
+  "meaningEn": "get into trouble with",
+  "example": "He fell foul of the law.",
+  "meaningAr": "وقع في مشكلة مع"
+ },
+ {
+  "idiom": "fall from grace",
+  "meaningEn": "lose favour or status",
+  "example": "The minister fell from grace.",
+  "meaningAr": "سقط من عليائه"
+ },
+ {
+  "idiom": "fall head over heels",
+  "meaningEn": "fall deeply in love",
+  "example": "He fell head over heels for her.",
+  "meaningAr": "وقع في الحبّ حتى النخاع"
+ },
+ {
+  "idiom": "fall into place",
+  "meaningEn": "become clear and organised",
+  "example": "Everything fell into place.",
+  "meaningAr": "استقامت الأمور"
+ },
+ {
+  "idiom": "fall into the trap",
+  "meaningEn": "be tricked",
+  "example": "Don't fall into the trap.",
+  "meaningAr": "يقع في الفخّ"
+ },
+ {
+  "idiom": "fall on deaf ears",
+  "meaningEn": "be ignored",
+  "example": "His warning fell on deaf ears.",
+  "meaningAr": "وقع على آذان صمّاء"
+ },
+ {
+  "idiom": "fall on hard times",
+  "meaningEn": "become poor",
+  "example": "They fell on hard times.",
+  "meaningAr": "مرّ بضائقة مالية"
+ },
+ {
+  "idiom": "fall on your feet",
+  "meaningEn": "be lucky after difficulty",
+  "example": "He always falls on his feet.",
+  "meaningAr": "يخرج محظوظًا دائمًا"
+ },
+ {
+  "idiom": "fall short",
+  "meaningEn": "fail to reach a standard",
+  "example": "Sales fell short of target.",
+  "meaningAr": "قصّر عن الهدف"
+ },
+ {
+  "idiom": "fall through the cracks",
+  "meaningEn": "be neglected by a system",
+  "example": "Some cases fall through the cracks.",
+  "meaningAr": "يسقط من الحسابات"
+ },
+ {
+  "idiom": "false alarm",
+  "meaningEn": "a warning that proves untrue",
+  "example": "It was a false alarm.",
+  "meaningAr": "إنذار كاذب"
+ },
+ {
+  "idiom": "familiarity breeds contempt",
+  "meaningEn": "knowing someone well reduces respect",
+  "example": "Familiarity breeds contempt.",
+  "meaningAr": "الألفة تولّد الاحتقار"
+ },
+ {
+  "idiom": "fancy your chances",
+  "meaningEn": "believe you can succeed",
+  "example": "I fancy my chances today.",
+  "meaningAr": "يثق بفرصه"
+ },
+ {
+  "idiom": "far and away",
+  "meaningEn": "by far",
+  "example": "She's far and away the best.",
+  "meaningAr": "بفارق كبير جدًّا"
+ },
+ {
+  "idiom": "far and wide",
+  "meaningEn": "over a large area",
+  "example": "They searched far and wide.",
+  "meaningAr": "في كل مكان"
+ },
+ {
+  "idiom": "far be it from me",
+  "meaningEn": "I would not presume",
+  "example": "Far be it from me to criticise.",
+  "meaningAr": "حاشا لي أن"
+ },
+ {
+  "idiom": "far cry",
+  "meaningEn": "very different",
+  "example": "It's a far cry from luxury.",
+  "meaningAr": "بعيد كل البعد"
+ },
+ {
+  "idiom": "far from it",
+  "meaningEn": "quite the opposite",
+  "example": "Far from it — I loved it.",
+  "meaningAr": "على العكس تمامًا"
+ },
+ {
+  "idiom": "fast asleep",
+  "meaningEn": "deeply asleep",
+  "example": "The baby is fast asleep.",
+  "meaningAr": "نائم بعمق"
+ },
+ {
+  "idiom": "fat chance",
+  "meaningEn": "very little chance",
+  "example": "Fat chance he'll help.",
+  "meaningAr": "فرصة ضئيلة جدًّا"
+ },
+ {
+  "idiom": "feast your eyes on",
+  "meaningEn": "look with pleasure",
+  "example": "Feast your eyes on this view.",
+  "meaningAr": "متّع عينيك بـ"
+ },
+ {
+  "idiom": "feather in your cap",
+  "meaningEn": "an achievement to be proud of",
+  "example": "That award is a feather in her cap.",
+  "meaningAr": "وسام فخر"
+ },
+ {
+  "idiom": "feather your nest",
+  "meaningEn": "make yourself rich, often unfairly",
+  "example": "He feathered his nest at work.",
+  "meaningAr": "أثرى نفسه"
+ },
+ {
+  "idiom": "feel a million dollars",
+  "meaningEn": "feel wonderful",
+  "example": "I feel a million dollars today.",
+  "meaningAr": "أشعر بروعة"
+ },
+ {
+  "idiom": "feel at home",
+  "meaningEn": "feel comfortable",
+  "example": "Make yourself feel at home.",
+  "meaningAr": "اشعر كأنك في بيتك"
+ },
+ {
+  "idiom": "feel blue",
+  "meaningEn": "feel sad",
+  "example": "She feels blue today.",
+  "meaningAr": "يشعر بالحزن"
+ },
+ {
+  "idiom": "feel free",
+  "meaningEn": "please do, you're welcome",
+  "example": "Feel free to ask.",
+  "meaningAr": "تفضّل بلا حرج"
+ },
+ {
+  "idiom": "feel like a million bucks",
+  "meaningEn": "feel great",
+  "example": "I feel like a million bucks.",
+  "meaningAr": "أشعر بانتعاش تام"
+ },
+ {
+  "idiom": "feel out of place",
+  "meaningEn": "feel you don't belong",
+  "example": "I felt out of place there.",
+  "meaningAr": "يشعر بالغربة"
+ },
+ {
+  "idiom": "feel the pinch",
+  "meaningEn": "suffer from lack of money",
+  "example": "Families feel the pinch.",
+  "meaningAr": "يشعر بضيق الحال"
+ },
+ {
+  "idiom": "few and far between",
+  "meaningEn": "rare",
+  "example": "Good jobs are few and far between.",
+  "meaningAr": "نادر جدًّا"
+ },
+ {
+  "idiom": "fight fire with fire",
+  "meaningEn": "use the same tactics as opponent",
+  "example": "Fight fire with fire.",
+  "meaningAr": "يقاتل النار بالنار"
+ },
+ {
+  "idiom": "fight tooth and nail",
+  "meaningEn": "fight fiercely",
+  "example": "They fought tooth and nail.",
+  "meaningAr": "يقاتل بشراسة"
+ },
+ {
+  "idiom": "fight your corner",
+  "meaningEn": "defend your position",
+  "example": "Fight your corner in the meeting.",
+  "meaningAr": "دافع عن موقفك"
+ },
+ {
+  "idiom": "figure of speech",
+  "meaningEn": "an idiomatic expression",
+  "example": "It's just a figure of speech.",
+  "meaningAr": "تعبير مجازي"
+ },
+ {
+  "idiom": "fill the bill",
+  "meaningEn": "be suitable",
+  "example": "This candidate fills the bill.",
+  "meaningAr": "يفي بالغرض"
+ },
+ {
+  "idiom": "fill your boots",
+  "meaningEn": "take as much as you want (UK)",
+  "example": "Fill your boots, there's plenty.",
+  "meaningAr": "خذ ما تشاء"
+ },
+ {
+  "idiom": "find fault with",
+  "meaningEn": "criticise",
+  "example": "He finds fault with everything.",
+  "meaningAr": "يتصيّد الأخطاء"
+ },
+ {
+  "idiom": "find your feet",
+  "meaningEn": "become confident in a new situation",
+  "example": "She found her feet at work.",
+  "meaningAr": "وجد موطئ قدمه"
+ },
+ {
+  "idiom": "find your voice",
+  "meaningEn": "gain confidence to speak",
+  "example": "He found his voice as a leader.",
+  "meaningAr": "وجد صوته وثقته"
+ },
+ {
+  "idiom": "fine line",
+  "meaningEn": "small difference between things",
+  "example": "A fine line between love and hate.",
+  "meaningAr": "خيط رفيع"
+ },
+ {
+  "idiom": "fingers crossed",
+  "meaningEn": "hoping for luck",
+  "example": "Fingers crossed for tomorrow.",
+  "meaningAr": "أتمنى الحظ"
+ },
+ {
+  "idiom": "fire and brimstone",
+  "meaningEn": "hell and punishment",
+  "example": "A fire and brimstone sermon.",
+  "meaningAr": "نار وكبريت"
+ },
+ {
+  "idiom": "first and foremost",
+  "meaningEn": "most importantly",
+  "example": "First and foremost, be safe.",
+  "meaningAr": "أولًا وقبل كل شيء"
+ },
+ {
+  "idiom": "first come, first served",
+  "meaningEn": "served in order of arrival",
+  "example": "First come, first served.",
+  "meaningAr": "من يأتي أولًا يُخدم أولًا"
+ },
+ {
+  "idiom": "first hand",
+  "meaningEn": "directly experienced",
+  "example": "I saw it first hand.",
+  "meaningAr": "مباشرة بنفسي"
+ },
+ {
+  "idiom": "first things first",
+  "meaningEn": "do important things first",
+  "example": "First things first — coffee.",
+  "meaningAr": "الأهم أولًا"
+ },
+ {
+  "idiom": "fish for compliments",
+  "meaningEn": "try to get praise",
+  "example": "She's fishing for compliments.",
+  "meaningAr": "يتصيّد المديح"
+ },
+ {
+  "idiom": "fishy business",
+  "meaningEn": "suspicious activity",
+  "example": "There's fishy business going on.",
+  "meaningAr": "أمر مريب"
+ },
+ {
+  "idiom": "fit as a fiddle",
+  "meaningEn": "very healthy",
+  "example": "He's fit as a fiddle.",
+  "meaningAr": "بصحة حديدية"
+ },
+ {
+  "idiom": "fit like a glove",
+  "meaningEn": "fit perfectly",
+  "example": "The dress fits like a glove.",
+  "meaningAr": "يناسب تمامًا"
+ },
+ {
+  "idiom": "fit the bill",
+  "meaningEn": "be suitable",
+  "example": "This house fits the bill.",
+  "meaningAr": "يناسب المطلوب"
+ },
+ {
+  "idiom": "five o'clock shadow",
+  "meaningEn": "stubble late in the day",
+  "example": "He had a five o'clock shadow.",
+  "meaningAr": "لحية خفيفة آخر النهار"
+ },
+ {
+  "idiom": "flash in the pan",
+  "meaningEn": "brief success only",
+  "example": "His fame was a flash in the pan.",
+  "meaningAr": "نجاح عابر"
+ },
+ {
+  "idiom": "flat as a pancake",
+  "meaningEn": "completely flat",
+  "example": "The tyre is flat as a pancake.",
+  "meaningAr": "مسطّح تمامًا"
+ },
+ {
+  "idiom": "flesh and blood",
+  "meaningEn": "family or human nature",
+  "example": "He's my own flesh and blood.",
+  "meaningAr": "لحم ودم / من أهلي"
+ },
+ {
+  "idiom": "flog a dead horse",
+  "meaningEn": "waste effort on hopeless cause",
+  "example": "Stop flogging a dead horse.",
+  "meaningAr": "يضرب حصانًا ميتًا"
+ },
+ {
+  "idiom": "fly by the seat of your pants",
+  "meaningEn": "act without planning",
+  "example": "We flew by the seat of our pants.",
+  "meaningAr": "يرتجل دون خطّة"
+ },
+ {
+  "idiom": "fly high",
+  "meaningEn": "be very successful",
+  "example": "Her career is flying high.",
+  "meaningAr": "يحلّق عاليًا نجاحًا"
+ },
+ {
+  "idiom": "fly in the face of",
+  "meaningEn": "oppose directly",
+  "example": "It flies in the face of logic.",
+  "meaningAr": "يتحدّى المنطق"
+ },
+ {
+  "idiom": "fly in the ointment",
+  "meaningEn": "a small flaw spoiling things",
+  "example": "The rain was the fly in the ointment.",
+  "meaningAr": "الشعرة التي أفسدت كل شيء"
+ },
+ {
+  "idiom": "fly off the handle",
+  "meaningEn": "lose your temper suddenly",
+  "example": "He flew off the handle.",
+  "meaningAr": "فقد أعصابه فجأة"
+ },
+ {
+  "idiom": "fly on the wall",
+  "meaningEn": "an unseen observer",
+  "example": "I'd love to be a fly on the wall.",
+  "meaningAr": "مراقب خفي"
+ },
+ {
+  "idiom": "fly the coop",
+  "meaningEn": "escape or leave",
+  "example": "The kids flew the coop.",
+  "meaningAr": "غادر العشّ"
+ },
+ {
+  "idiom": "fly the flag",
+  "meaningEn": "represent your country proudly",
+  "example": "Athletes fly the flag.",
+  "meaningAr": "يرفع علم بلاده"
+ },
+ {
+  "idiom": "follow in someone's footsteps",
+  "meaningEn": "do the same as a predecessor",
+  "example": "She followed in her mother's footsteps.",
+  "meaningAr": "سار على خطى"
+ },
+ {
+  "idiom": "follow suit",
+  "meaningEn": "do the same as others",
+  "example": "Others followed suit.",
+  "meaningAr": "حذا حذوهم"
+ },
+ {
+  "idiom": "follow your heart",
+  "meaningEn": "do what you feel is right",
+  "example": "Follow your heart.",
+  "meaningAr": "اتبع قلبك"
+ },
+ {
+  "idiom": "food for thought",
+  "meaningEn": "something to think about",
+  "example": "That's food for thought.",
+  "meaningAr": "مادة للتفكير"
+ },
+ {
+  "idiom": "fool's gold",
+  "meaningEn": "something worthless that looks valuable",
+  "example": "That deal was fool's gold.",
+  "meaningAr": "ذهب زائف"
+ },
+ {
+  "idiom": "fool's paradise",
+  "meaningEn": "false happiness",
+  "example": "He lives in a fool's paradise.",
+  "meaningAr": "جنة الحمقى الوهمية"
+ },
+ {
+  "idiom": "for a change",
+  "meaningEn": "as something different",
+  "example": "Let's eat out for a change.",
+  "meaningAr": "على سبيل التغيير"
+ },
+ {
+  "idiom": "for a song",
+  "meaningEn": "very cheaply",
+  "example": "He bought it for a song.",
+  "meaningAr": "بثمن بخس"
+ },
+ {
+  "idiom": "for all I care",
+  "meaningEn": "I don't care at all",
+  "example": "He can leave for all I care.",
+  "meaningAr": "لا يهمني إطلاقًا"
+ },
+ {
+  "idiom": "for all I know",
+  "meaningEn": "as far as I know",
+  "example": "For all I know, he's abroad.",
+  "meaningAr": "على حدّ علمي"
+ },
+ {
+  "idiom": "for better or worse",
+  "meaningEn": "whatever happens",
+  "example": "For better or worse, we're married.",
+  "meaningAr": "في السراء والضراء"
+ },
+ {
+  "idiom": "for crying out loud",
+  "meaningEn": "expression of frustration",
+  "example": "For crying out loud, hurry up!",
+  "meaningAr": "يا للهول"
+ },
+ {
+  "idiom": "for dear life",
+  "meaningEn": "as if life depends on it",
+  "example": "Hold on for dear life.",
+  "meaningAr": "بكل قوة كأن حياتك تعتمد عليه"
+ },
+ {
+  "idiom": "for good",
+  "meaningEn": "forever",
+  "example": "He left for good.",
+  "meaningAr": "إلى الأبد"
+ },
+ {
+  "idiom": "for good measure",
+  "meaningEn": "as an extra",
+  "example": "Add one more for good measure.",
+  "meaningAr": "زيادة في التأكيد"
+ },
+ {
+  "idiom": "for granted",
+  "meaningEn": "assume without appreciation",
+  "example": "Don't take her for granted.",
+  "meaningAr": "كأمر مسلّم به"
+ },
+ {
+  "idiom": "for keeps",
+  "meaningEn": "permanently",
+  "example": "This ring is for keeps.",
+  "meaningAr": "للأبد"
+ },
+ {
+  "idiom": "for love or money",
+  "meaningEn": "by any means",
+  "example": "You can't get it for love or money.",
+  "meaningAr": "بأي ثمن"
+ },
+ {
+  "idiom": "for my money",
+  "meaningEn": "in my opinion",
+  "example": "For my money, she's the best.",
+  "meaningAr": "في رأيي"
+ },
+ {
+  "idiom": "for now",
+  "meaningEn": "temporarily",
+  "example": "This will do for now.",
+  "meaningAr": "في الوقت الحالي"
+ },
+ {
+  "idiom": "for once",
+  "meaningEn": "on this one occasion",
+  "example": "For once, listen to me.",
+  "meaningAr": "لمرة واحدة"
+ },
+ {
+  "idiom": "for real",
+  "meaningEn": "genuinely",
+  "example": "Are you serious for real?",
+  "meaningAr": "حقًّا وبجدّية"
+ },
+ {
+  "idiom": "for sale",
+  "meaningEn": "available to buy",
+  "example": "House for sale.",
+  "meaningAr": "للبيع"
+ },
+ {
+  "idiom": "for short",
+  "meaningEn": "as an abbreviation",
+  "example": "Call me Mo for short.",
+  "meaningAr": "اختصارًا"
+ },
+ {
+  "idiom": "for sure",
+  "meaningEn": "certainly",
+  "example": "That's for sure.",
+  "meaningAr": "بالتأكيد"
+ },
+ {
+  "idiom": "for the birds",
+  "meaningEn": "worthless or silly",
+  "example": "That idea is for the birds.",
+  "meaningAr": "لا قيمة له"
+ },
+ {
+  "idiom": "for the chop",
+  "meaningEn": "about to be dismissed",
+  "example": "His job is for the chop.",
+  "meaningAr": "مهدّد بالفصل"
+ },
+ {
+  "idiom": "for the foreseeable future",
+  "meaningEn": "for a long time ahead",
+  "example": "Closed for the foreseeable future.",
+  "meaningAr": "في المستقبل المنظور"
+ },
+ {
+  "idiom": "for the fun of it",
+  "meaningEn": "just for enjoyment",
+  "example": "We did it for the fun of it.",
+  "meaningAr": "لمجرد المتعة"
+ },
+ {
+  "idiom": "for the good of",
+  "meaningEn": "for the benefit of",
+  "example": "For the good of the team.",
+  "meaningAr": "لصالح"
+ },
+ {
+  "idiom": "for the hell of it",
+  "meaningEn": "for no reason except fun",
+  "example": "We went for the hell of it.",
+  "meaningAr": "لمجرد العبث"
+ },
+ {
+  "idiom": "for the life of me",
+  "meaningEn": "even with great effort",
+  "example": "I can't remember for the life of me.",
+  "meaningAr": "مهما حاولت"
+ },
+ {
+  "idiom": "for the most part",
+  "meaningEn": "mostly",
+  "example": "For the most part, it worked.",
+  "meaningAr": "في الغالب"
+ },
+ {
+  "idiom": "for the record",
+  "meaningEn": "officially stated",
+  "example": "For the record, I disagree.",
+  "meaningAr": "للتسجيل رسميًا"
+ },
+ {
+  "idiom": "for the road",
+  "meaningEn": "one last drink before leaving",
+  "example": "One for the road?",
+  "meaningAr": "كأس أخير قبل الرحيل"
+ },
+ {
+  "idiom": "for the sake of",
+  "meaningEn": "for the benefit of",
+  "example": "For the sake of peace.",
+  "meaningAr": "من أجل"
+ },
+ {
+  "idiom": "for the time being",
+  "meaningEn": "temporarily",
+  "example": "Stay here for the time being.",
+  "meaningAr": "في الوقت الراهن"
+ },
+ {
+  "idiom": "for want of",
+  "meaningEn": "because of lack of",
+  "example": "For want of money, it failed.",
+  "meaningAr": "بسبب نقص"
+ },
+ {
+  "idiom": "for what it's worth",
+  "meaningEn": "whether useful or not",
+  "example": "For what it's worth, I agree.",
+  "meaningAr": "مهما كانت قيمته"
+ },
+ {
+  "idiom": "for your information",
+  "meaningEn": "telling you a fact",
+  "example": "For your information, I quit.",
+  "meaningAr": "لعلمك"
+ },
+ {
+  "idiom": "forbidden fruit",
+  "meaningEn": "something attractive because prohibited",
+  "example": "Forbidden fruit tastes sweetest.",
+  "meaningAr": "الممنوع مرغوب"
+ },
+ {
+  "idiom": "force of habit",
+  "meaningEn": "automatic behaviour",
+  "example": "I locked it by force of habit.",
+  "meaningAr": "قوة العادة"
+ },
+ {
+  "idiom": "force someone's hand",
+  "meaningEn": "make someone act",
+  "example": "They forced his hand.",
+  "meaningAr": "أجبره على التصرف"
+ },
+ {
+  "idiom": "foregone conclusion",
+  "meaningEn": "a predictable result",
+  "example": "The win was a foregone conclusion.",
+  "meaningAr": "نتيجة محسومة"
+ },
+ {
+  "idiom": "fork in the road",
+  "meaningEn": "a point of decision",
+  "example": "We're at a fork in the road.",
+  "meaningAr": "مفترق طرق"
+ },
+ {
+  "idiom": "form and function",
+  "meaningEn": "appearance and purpose",
+  "example": "Form and function matter.",
+  "meaningAr": "الشكل والوظيفة"
+ },
+ {
+  "idiom": "foul play",
+  "meaningEn": "crime or unfair behaviour",
+  "example": "Police suspect foul play.",
+  "meaningAr": "عمل إجرامي"
+ },
+ {
+  "idiom": "four corners of the earth",
+  "meaningEn": "everywhere in the world",
+  "example": "From the four corners of the earth.",
+  "meaningAr": "أركان الأرض الأربعة"
+ },
+ {
+  "idiom": "four-letter word",
+  "meaningEn": "a swear word",
+  "example": "He used a four-letter word.",
+  "meaningAr": "كلمة بذيئة"
+ },
+ {
+  "idiom": "frame of mind",
+  "meaningEn": "mood or attitude",
+  "example": "She's in a positive frame of mind.",
+  "meaningAr": "حالة ذهنية"
+ },
+ {
+  "idiom": "free and easy",
+  "meaningEn": "relaxed and informal",
+  "example": "A free and easy atmosphere.",
+  "meaningAr": "مريح وغير رسمي"
+ },
+ {
+  "idiom": "free as a bird",
+  "meaningEn": "completely free",
+  "example": "Now I'm free as a bird.",
+  "meaningAr": "حرّ كالطائر"
+ },
+ {
+  "idiom": "free for all",
+  "meaningEn": "a chaotic fight or contest",
+  "example": "It turned into a free for all.",
+  "meaningAr": "فوضى عارمة"
+ },
+ {
+  "idiom": "free hand",
+  "meaningEn": "complete freedom to act",
+  "example": "She was given a free hand.",
+  "meaningAr": "يد مطلقة"
+ },
+ {
+  "idiom": "free rein",
+  "meaningEn": "complete freedom",
+  "example": "Give creativity free rein.",
+  "meaningAr": "حرية كاملة"
+ },
+ {
+  "idiom": "fresh as a daisy",
+  "meaningEn": "energetic and rested",
+  "example": "She woke fresh as a daisy.",
+  "meaningAr": "منتعش كالزهرة"
+ },
+ {
+  "idiom": "fresh blood",
+  "meaningEn": "new people with new ideas",
+  "example": "The team needs fresh blood.",
+  "meaningAr": "دماء جديدة"
+ },
+ {
+  "idiom": "fresh start",
+  "meaningEn": "a new beginning",
+  "example": "A fresh start in a new city.",
+  "meaningAr": "بداية جديدة"
+ },
+ {
+  "idiom": "friend in need",
+  "meaningEn": "a friend who helps in trouble",
+  "example": "A friend in need is a friend indeed.",
+  "meaningAr": "الصديق وقت الضيق"
+ },
+ {
+  "idiom": "from a to z",
+  "meaningEn": "completely, everything",
+  "example": "He knows it from A to Z.",
+  "meaningAr": "من الألف إلى الياء"
+ },
+ {
+  "idiom": "from day one",
+  "meaningEn": "from the very beginning",
+  "example": "I liked her from day one.",
+  "meaningAr": "منذ اليوم الأول"
+ },
+ {
+  "idiom": "from door to door",
+  "meaningEn": "visiting every house",
+  "example": "Selling from door to door.",
+  "meaningAr": "من باب إلى باب"
+ },
+ {
+  "idiom": "from hand to mouth",
+  "meaningEn": "with barely enough to live",
+  "example": "They live from hand to mouth.",
+  "meaningAr": "يومًا بيوم بالكاد"
+ },
+ {
+  "idiom": "from head to toe",
+  "meaningEn": "all over the body",
+  "example": "Dressed in black from head to toe.",
+  "meaningAr": "من الرأس إلى القدم"
+ },
+ {
+  "idiom": "from memory",
+  "meaningEn": "without looking",
+  "example": "Recite it from memory.",
+  "meaningAr": "من الذاكرة"
+ },
+ {
+  "idiom": "from now on",
+  "meaningEn": "starting now",
+  "example": "From now on, be early.",
+  "meaningAr": "من الآن فصاعدًا"
+ },
+ {
+  "idiom": "from pillar to post",
+  "meaningEn": "from place to place in trouble",
+  "example": "Sent from pillar to post.",
+  "meaningAr": "من مكان إلى آخر بلا نتيجة"
+ },
+ {
+  "idiom": "from rags to riches",
+  "meaningEn": "from poverty to wealth",
+  "example": "A rags to riches story.",
+  "meaningAr": "من الفقر إلى الغنى"
+ },
+ {
+  "idiom": "from scratch",
+  "meaningEn": "from the beginning with nothing",
+  "example": "Build it from scratch.",
+  "meaningAr": "من الصفر"
+ },
+ {
+  "idiom": "from strength to strength",
+  "meaningEn": "improving continually",
+  "example": "The business goes from strength to strength.",
+  "meaningAr": "من نجاح إلى نجاح"
+ },
+ {
+  "idiom": "from the bottom of my heart",
+  "meaningEn": "sincerely",
+  "example": "Thank you from the bottom of my heart.",
+  "meaningAr": "من أعماق قلبي"
+ },
+ {
+  "idiom": "from the frying pan into the fire",
+  "meaningEn": "from bad to worse",
+  "example": "Out of the frying pan into the fire.",
+  "meaningAr": "من المقلاة إلى النار"
+ },
+ {
+  "idiom": "from the ground up",
+  "meaningEn": "completely from the start",
+  "example": "Built from the ground up.",
+  "meaningAr": "من الأساس"
+ },
+ {
+  "idiom": "from the heart",
+  "meaningEn": "sincerely",
+  "example": "Speak from the heart.",
+  "meaningAr": "من القلب"
+ },
+ {
+  "idiom": "from the horse's mouth",
+  "meaningEn": "from the original source",
+  "example": "I heard it from the horse's mouth.",
+  "meaningAr": "من المصدر مباشرة"
+ },
+ {
+  "idiom": "from the outset",
+  "meaningEn": "from the beginning",
+  "example": "Clear from the outset.",
+  "meaningAr": "منذ البداية"
+ },
+ {
+  "idiom": "from the rooftops",
+  "meaningEn": "publicly and loudly",
+  "example": "Shout it from the rooftops.",
+  "meaningAr": "على الملأ"
+ },
+ {
+  "idiom": "from the word go",
+  "meaningEn": "from the very start",
+  "example": "He led from the word go.",
+  "meaningAr": "منذ الانطلاقة"
+ },
+ {
+  "idiom": "from time to time",
+  "meaningEn": "occasionally",
+  "example": "We meet from time to time.",
+  "meaningAr": "من وقت لآخر"
+ },
+ {
+  "idiom": "from top to bottom",
+  "meaningEn": "completely",
+  "example": "Clean it from top to bottom.",
+  "meaningAr": "من الأعلى إلى الأسفل"
+ },
+ {
+  "idiom": "front and centre",
+  "meaningEn": "in the most important position",
+  "example": "Put safety front and centre.",
+  "meaningAr": "في الصدارة"
+ },
+ {
+  "idiom": "full blast",
+  "meaningEn": "at maximum power",
+  "example": "Music at full blast.",
+  "meaningAr": "بأقصى قوة"
+ },
+ {
+  "idiom": "full circle",
+  "meaningEn": "back to the starting point",
+  "example": "We've come full circle.",
+  "meaningAr": "عدنا لنقطة البداية"
+ },
+ {
+  "idiom": "full of hot air",
+  "meaningEn": "talking nonsense",
+  "example": "He's full of hot air.",
+  "meaningAr": "كلام فارغ"
+ },
+ {
+  "idiom": "full of life",
+  "meaningEn": "energetic and lively",
+  "example": "She's full of life.",
+  "meaningAr": "مليء بالحيوية"
+ },
+ {
+  "idiom": "full steam ahead",
+  "meaningEn": "proceed with maximum effort",
+  "example": "Full steam ahead with the plan.",
+  "meaningAr": "إلى الأمام بكامل القوة"
+ },
+ {
+  "idiom": "full swing",
+  "meaningEn": "at the peak of activity",
+  "example": "The party was in full swing.",
+  "meaningAr": "في أوج النشاط"
+ },
+ {
+  "idiom": "fun and games",
+  "meaningEn": "enjoyable activities or trouble",
+  "example": "It's not all fun and games.",
+  "meaningAr": "لهو ولعب"
+ },
+ {
+  "idiom": "funny business",
+  "meaningEn": "dishonest behaviour",
+  "example": "No funny business, please.",
+  "meaningAr": "تلاعب مشبوه"
+ },
+ {
+  "idiom": "funny farm",
+  "meaningEn": "a mental hospital (slang)",
+  "example": "He ended up in the funny farm.",
+  "meaningAr": "مستشفى المجانين عاميًا"
+ },
+ {
+  "idiom": "further afield",
+  "meaningEn": "farther away",
+  "example": "Look further afield for work.",
+  "meaningAr": "أبعد من ذلك"
+ }
+]

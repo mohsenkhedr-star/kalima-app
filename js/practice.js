@@ -3480,6 +3480,11 @@
         if (!k || seen[k]) return; seen[k] = true;
         out.push({ kind: "pv", d: null, front: p.verb, meaning: p.meaningAr, example: p.example, book: "extra", books: ["extra"], extra: true });
       });
+      if (tab === "id") (K().idiomsExtra || []).forEach(function (x) {
+        var k = normKey(x.idiom);
+        if (!k || seen[k]) return; seen[k] = true;
+        out.push({ kind: "id", d: null, front: x.idiom, meaning: x.meaningAr || x.meaningEn, example: x.example, book: "extra", books: ["extra"], extra: true });
+      });
       return out;
     }
     function totals() {
@@ -3489,6 +3494,7 @@
         (d.idioms || []).forEach(function (x) { var k = normKey(x.idiom); if (k && !seenId[k]) { seenId[k] = true; id++; } });
       });
       (K().phrasalsExtra || []).forEach(function (p) { var k = normKey(p.verb); if (k && !seenPv[k]) { seenPv[k] = true; pv++; } });
+      (K().idiomsExtra || []).forEach(function (x) { var k = normKey(x.idiom); if (k && !seenId[k]) { seenId[k] = true; id++; } });
       return { pv: pv, id: id };
     }
     function filtered() {

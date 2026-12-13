@@ -673,6 +673,7 @@
       (d.idioms || []).forEach(function (x) { var k = String(x.idiom || "").trim().toLowerCase(); if (k && !seenId[k]) { seenId[k] = true; idCount++; } });
     });
     (KALIMA.phrasalsExtra || []).forEach(function (p) { var k = String(p.verb || "").trim().toLowerCase(); if (k && !seenPv[k]) { seenPv[k] = true; pvCount++; } });
+    (KALIMA.idiomsExtra || []).forEach(function (x) { var k = String(x.idiom || "").trim().toLowerCase(); if (k && !seenId[k]) { seenId[k] = true; idCount++; } });
     function statCell(num, ar, en) {
       // Round 3.17 (Mohsen): stats-strip numbers in Latin digits with
       // comma separators (229, 10,100) — strip only; arDigits stays
@@ -1808,14 +1809,16 @@
     return Promise.all([
       fetch("data/content.json").then(function (r) { return r.json(); }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=3.25").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=3.26").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=3.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
       fetch("data/phrases.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
+      fetch("data/idioms-extra.json?v=3.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -1835,6 +1838,7 @@
       // Extra original phrasal verbs (round 3.1, Task I): merged into the
       // vocab section only; a missing file degrades to an empty list.
       KALIMA.phrasalsExtra = all[4] || [];
+      KALIMA.idiomsExtra = all[7] || [];
       // Daily phrases (round 3.8): merge the Volume 4 meta (tr + voice)
       // onto the phrases by ID, and index by ID and by category (each
       // category array in ID order, so the free-tier rule is stable).
