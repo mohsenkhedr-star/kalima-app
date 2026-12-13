@@ -19,7 +19,7 @@
 
   function loadPodcast() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/podcast.json?v=3.31").then(function (r) {
+    return fetch("data/podcast.json?v=3.32").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });
