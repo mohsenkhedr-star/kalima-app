@@ -1,19 +1,13 @@
-// Firebase configuration — PLACEHOLDER.
-// ---------------------------------------------------------------------------
-// TODO (Mohsen): create a Firebase project (free Spark plan, no card) on your
-// Google account, enable Authentication (Email/Password) + Cloud Firestore,
-// then paste the real config here, replacing every "TODO-..." value.
-// Until then the site runs in DEMO MODE: sign-up/sign-in work locally and
-// progress is saved in this browser only (localStorage), clearly labelled.
-// No real credentials exist in this file — never paste secrets into git.
-// ---------------------------------------------------------------------------
+// Firebase configuration — project kalima-english (created 2026-12-14).
+// Web config values are public identifiers, not secrets; access is controlled
+// by Firebase Auth + Firestore security rules.
 window.FIREBASE_CONFIG = {
-  apiKey: "TODO-PASTE-YOUR-API-KEY",
-  authDomain: "TODO-YOUR-PROJECT.firebaseapp.com",
-  projectId: "TODO-YOUR-PROJECT-ID",
-  storageBucket: "TODO-YOUR-PROJECT.appspot.com",
-  messagingSenderId: "TODO-SENDER-ID",
-  appId: "TODO-APP-ID",
+  apiKey: "AIzaSyDP5yRz6hD47i_0-9-nyiZt_fBEOMP9isk",
+  authDomain: "kalima-english.firebaseapp.com",
+  projectId: "kalima-english",
+  storageBucket: "kalima-english.firebasestorage.app",
+  messagingSenderId: "802663487899",
+  appId: "1:802663487899:web:3b58ebdbfb9ae1130a693e",
 };
 window.FIREBASE_CONFIGURED =
   !!window.FIREBASE_CONFIG &&
