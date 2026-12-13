@@ -1769,7 +1769,7 @@
         if (window.Practice) Practice.renderVocab(view); else vHome();
         break;
       case "exam":
-        if (window.Practice) Practice.renderPTE(view); else vHome();
+        if (window.Practice) Practice.renderPTE(view, arg); else vHome(); // arg = exam type filter (round 3.21 plan links)
         break;
       case "challenge":
         if (window.Practice && Practice.renderChallenge) Practice.renderChallenge(view);
@@ -1804,8 +1804,8 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=3.19").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/phrases-meta.json?v=3.19").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the

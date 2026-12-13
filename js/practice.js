@@ -2188,19 +2188,27 @@
     "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
     "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
     "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
-    "<p class='muted ltr'>Start your stage</p>" +
-    "<p>🗓️ في خطة الثلاثين يومًا، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
-    "<p class='muted ltr'>In the 30-day plan, start from day " + recDay + ".</p>" +
+    "<p class='muted ltr no-print'>Start your stage</p>" +
+    "<p class='no-print'>🗓️ في خطة الثلاثين يومًا، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
+    "<p class='muted ltr no-print'>In the 30-day plan, start from day " + recDay + ".</p>" +
     // Round 3.15 §2: personalised improvement plan — generated from
     // THIS result (weakest skills first, week by week). Opens inside
     // the site (#/improve); the plan page handles the no-result case.
-    "<p><a class='btn btn-gold' href='#/improve'>📈 خطة لتحسين مستواك <span class='en-gloss'>· <bdi>Your Improvement Plan</bdi></span> ←</a></p>" +
-    "<p class='muted ltr'>Your Improvement Plan</p>";
+    "<p><a class='btn btn-gold' href='#/improve'>🚀 ابدأ رحلتك لتحسين مستواك من هنا <span class='en-gloss'>· <bdi>Start Your Improvement Journey</bdi></span> ←</a></p>" +
+    "<p class='muted ltr no-print'>Start your improvement journey here — a week-by-week plan with concrete material.</p>";
   var c = finishCard(container, "نتيجتك 🎉", html);
   wireReportPhoto(c);
   var again = mkEl("button", "btn btn-ghost", "أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺");
   again.addEventListener("click", function () { if (onRetake) onRetake(); });
   c.appendChild(again);
+  // Round 3.21 (Mohsen): print the full report to PDF for later review.
+  // The print stylesheet (css/style.css @media print) hides nav/buttons
+  // and keeps the report colours exact.
+  var printBtn = mkEl("button", "btn btn-teal no-print", "🖨️ اطبع التقرير <span class='en-gloss'>· <bdi>Print Report</bdi></span>");
+  printBtn.id = "pl-print-report";
+  printBtn.addEventListener("click", function () { window.print(); });
+  c.appendChild(printBtn);
+  c.appendChild(mkEl("p", "muted no-print", "احفظ التقرير بصيغة PDF لمراجعته لاحقًا. <span class='ltr'>Save the report as a PDF to review it later.</span>"));
   // Animate the breakdown bars now that they are in the DOM.
   setTimeout(function () {
     c.querySelectorAll(".breakdown-fill[data-w]").forEach(function (bar) {
@@ -2254,19 +2262,46 @@
     Proficient: ["vol2-5", "vol2-6", "vol3"],
     Superior: ["vol3", "vol2-6"]
   };
-  var IMPROVE_PHRASES = {
-    Listening: ["small talk", "greetings", "phone"],
-    Reading: ["news & media", "email & messaging", "library-research"],
-    Speaking: ["social", "dating & friendship", "meetings-presentations"],
-    Writing: ["email & messaging", "business & startups", "politics & civic life"]
+  // Round 3.21 (Mohsen: the plan must bring concrete material, week by
+  // week — 50 actual phrases, named dialogues, exact exam training).
+  // Category queues per focus skill, ordered foundational → advanced;
+  // the level sets where in the queue the plan starts (Basic = everyday
+  // foundations first). Categories never repeat inside one plan.
+  var IMPROVE_CAT_QUEUES = {
+    Listening: ["greetings", "small talk", "daily routines", "directions & places", "shopping", "restaurants & cafes", "transport & cities", "phone", "weather & seasons", "family & relationships", "health", "travel", "appointments & bookings", "hotels & travel", "customer-service", "video calls", "news & media", "meetings-presentations", "news discussion", "politics debate"],
+    Reading: ["school-study", "education", "email & messaging", "daily routines", "library-research", "online-courses", "technology & internet", "environment", "exams-revision", "university-life", "news & media", "money & economy", "news discussion", "environment action", "politics & civic life", "government-services", "legal-courts", "tax-super"],
+    Speaking: ["small talk", "social", "family & relationships", "hobbies", "food & cooking", "dating & friendship", "celebrations & events", "sport & fitness", "music & movies", "opinions & discussion", "work", "job-interviews", "meetings-presentations", "networking", "business & startups", "politics debate"],
+    Writing: ["requests", "apologies", "email & messaging", "school-study", "appointments & bookings", "customer-service", "education", "online-courses", "exams-revision", "work", "job-interviews", "business & startups", "government-services", "visas-immigration", "legal-courts", "politics & civic life"]
   };
-  var IMPROVE_PHRASE_AR = {
-    "small talk": "محادثة قصيرة", "greetings": "التحيات", "phone": "المكالمات الهاتفية",
-    "news & media": "الأخبار والإعلام", "email & messaging": "البريد والمراسلة",
-    "library-research": "المكتبة والبحث", "social": "التواصل الاجتماعي",
-    "dating & friendship": "الصداقة والتعارف", "meetings-presentations": "الاجتماعات والعروض",
-    "business & startups": "الأعمال والشركات الناشئة", "politics & civic life": "السياسة والحياة المدنية"
+  var IMPROVE_CAT_START = { Basic: 0, Intermediate: 4, Proficient: 8, Superior: 11 };
+  var IMPROVE_CAT_AR = {
+    "greetings": "التحيات", "small talk": "المحادثة القصيرة", "daily routines": "الروتين اليومي",
+    "directions & places": "الاتجاهات والأماكن", "shopping": "التسوق", "restaurants & cafes": "المطاعم والمقاهي",
+    "transport & cities": "المواصلات والمدن", "phone": "المكالمات الهاتفية", "weather & seasons": "الطقس والفصول",
+    "family & relationships": "العائلة والعلاقات", "health": "الصحة", "travel": "السفر",
+    "appointments & bookings": "المواعيد والحجوزات", "hotels & travel": "الفنادق والسفر",
+    "customer-service": "خدمة العملاء", "video calls": "مكالمات الفيديو", "news & media": "الأخبار والإعلام",
+    "meetings-presentations": "الاجتماعات والعروض", "news discussion": "مناقشة الأخبار",
+    "politics debate": "النقاش السياسي", "school-study": "الدراسة المدرسية", "education": "التعليم",
+    "email & messaging": "البريد والمراسلة", "library-research": "المكتبة والبحث",
+    "online-courses": "الدورات عبر الإنترنت", "technology & internet": "التقنية والإنترنت",
+    "environment": "البيئة", "exams-revision": "الامتحانات والمراجعة", "university-life": "الحياة الجامعية",
+    "money & economy": "المال والاقتصاد", "environment action": "حماية البيئة",
+    "politics & civic life": "السياسة والحياة المدنية", "government-services": "الخدمات الحكومية",
+    "legal-courts": "القانون والمحاكم", "tax-super": "الضرائب والتقاعد", "social": "التواصل الاجتماعي",
+    "hobbies": "الهوايات", "food & cooking": "الطعام والطبخ", "dating & friendship": "الصداقة والتعارف",
+    "celebrations & events": "الاحتفالات والمناسبات", "sport & fitness": "الرياضة واللياقة",
+    "music & movies": "الموسيقى والأفلام", "opinions & discussion": "الآراء والنقاش", "work": "العمل",
+    "job-interviews": "مقابلات العمل", "networking": "بناء العلاقات المهنية",
+    "business & startups": "الأعمال والشركات الناشئة", "requests": "الطلبات المهذبة",
+    "apologies": "الاعتذار", "visas-immigration": "التأشيرات والهجرة"
   };
+  var IMPROVE_BOOK_LEVEL = {
+    "vol1": "Basic", "vol2-1": "Basic",
+    "vol2-2": "Intermediate", "vol2-3": "Intermediate", "vol2-4": "Intermediate",
+    "vol2-5": "Proficient", "vol2-6": "Proficient", "vol3": "Proficient"
+  };
+  var IMPROVE_EXAM_COUNT = { Basic: 5, Intermediate: 8, Proficient: 10, Superior: 10 };
   var IMPROVE_MODES = {
     Listening: ["listen-repeat", "repeat-sentence"],
     Reading: ["quiz", "order-dialogue"],
@@ -2286,18 +2321,34 @@
     "Read Aloud": "اقرأ بصوت عالٍ", "Describe Image": "صِف الصورة", "Re-tell Lecture": "أعد سرد المحاضرة",
     "Summarize Written Text": "لخّص النص", "Write Essay": "اكتب مقالًا"
   };
+  // Round 3.21: measurable goals/checks tied to the week's actual
+  // material (50 phrases + named dialogues + exact exam count).
   var IMPROVE_GOALS = {
-    Listening: { ar: "استمع إلى الحوارين دون قراءة الترجمة، وافهم الفكرة العامة وأهم التفاصيل.", en: "Listen to both dialogues without reading the translation, and understand the main idea and key details." },
-    Reading: { ar: "اقرأ الحوارين بتركيز، وحدد الفكرة الرئيسية، ثم أجب عن أسئلة الفهم.", en: "Read both dialogues carefully, identify the main idea, then answer the comprehension questions." },
-    Speaking: { ar: "سجّل كل سطر من الحوارين بصوتك، وقارن نطقك بالنموذج، وكرر الأسطر الصعبة.", en: "Record every line of both dialogues in your own voice, compare your pronunciation with the model, and repeat the hard lines." },
-    Writing: { ar: "اكتب جملتين عن كل حوار بكلماتك الخاصة، وراجع ترتيب الكلمات والقواعد.", en: "Write two sentences about each dialogue in your own words, and check your word order and grammar." }
+    Listening: { ar: "استمع إلى الجمل الخمسين والحوارين دون قراءة الترجمة، وافهم الفكرة العامة وأهم التفاصيل، واحفظ 50 جملة بمعانيها.", en: "Listen to the 50 phrases and the dialogues without reading the translation, understand the main idea and key details, and learn the 50 phrases with their meanings." },
+    Reading: { ar: "اقرأ الجمل الخمسين والحوارين بتركيز، وحدد الفكرة الرئيسية في كل حوار، واحفظ 50 جملة بمعانيها.", en: "Read the 50 phrases and the dialogues carefully, identify the main idea in each dialogue, and learn the 50 phrases with their meanings." },
+    Speaking: { ar: "انطق الجمل الخمسين بصوت عالٍ حتى تتقنها، وسجّل كل سطر من الحوارين بصوتك وقارن نطقك بالنموذج.", en: "Say the 50 phrases aloud until you master them, and record every line of the dialogues in your own voice, comparing your pronunciation with the model." },
+    Writing: { ar: "اكتب الجمل الخمسين من ذاكرتك بعد دراستها، واكتب جملتين عن كل حوار بكلماتك الخاصة.", en: "Write the 50 phrases from memory after studying them, and write two sentences about each dialogue in your own words." }
   };
   var IMPROVE_CHECKS = {
-    Listening: { ar: "التحقق: استمع إلى كل حوار مرة ثانية دون ترجمة، ولخّص فكرته في جملة واحدة.", en: "Check: listen to each dialogue again without the translation and sum it up in one sentence." },
-    Reading: { ar: "التحقق: أجب عن أسئلة فهم الحوارين دون الرجوع إلى الترجمة.", en: "Check: answer the dialogue comprehension questions without looking at the translation." },
-    Speaking: { ar: "التحقق: سجّل الحوارين كاملين، وحقق درجة 70% أو أكثر في التحدث.", en: "Check: record both dialogues in full and score 70% or more in speaking." },
-    Writing: { ar: "التحقق: اكتب أربع جمل صحيحة عن الحوارين دون أخطاء إملائية واضحة.", en: "Check: write four correct sentences about the dialogues without obvious spelling mistakes." }
+    Listening: { ar: "التحقق: شغّل «استمع للجمل الخمسين» دون النظر إلى النص، واكتب معنى 40 جملة على الأقل من الخمسين، ولخّص كل حوار في جملة واحدة.", en: "Check: play the 50 phrases without looking at the text, write the meaning of at least 40 of them, and sum up each dialogue in one sentence." },
+    Reading: { ar: "التحقق: أجب عن أسئلة فهم الحوارين دون الرجوع إلى الترجمة، واكتب معنى 40 جملة على الأقل من الخمسين.", en: "Check: answer the dialogue comprehension questions without the translation, and write the meaning of at least 40 of the 50 phrases." },
+    Speaking: { ar: "التحقق: سجّل الحوارين كاملين وحقق درجة 70% أو أكثر في التحدث، وانطق 40 جملة على الأقل من الخمسين دون قراءة النطق بالعربية.", en: "Check: record the dialogues in full and score 70% or more in speaking, and say at least 40 of the 50 phrases without reading the Arabic transliteration." },
+    Writing: { ar: "التحقق: اكتب 40 جملة على الأقل من الخمسين من ذاكرتك دون أخطاء إملائية واضحة، واكتب أربع جمل صحيحة عن الحوارين.", en: "Check: write at least 40 of the 50 phrases from memory without obvious spelling mistakes, and write four correct sentences about the dialogues." }
   };
+  // Daily split inside the week — exactly where to start each day.
+  function improveDaySplit(wk) {
+    var catAr = IMPROVE_CAT_AR[wk.phraseCat] || wk.phraseCat || "";
+    var d1 = wk.dialogues[0], d2 = wk.dialogues[1];
+    var mode = modeById(wk.mode);
+    return [
+      ["اليومان 1–2", "الجمل الخمسون (" + catAr + "): استمع إليها كلها، ثم ادرس 25 جملة كل يوم — المعنى والنطق بالعربية، وانطق كل جملة بصوت عالٍ."],
+      ["اليوم 3", "الحوار الأول" + (d1 ? " «" + d1.titleAr + "»" : "") + ": استمع وشاهد، ثم سجّل كل سطر بصوتك وقارن."],
+      ["اليوم 4", "الحوار الثاني" + (d2 ? " «" + d2.titleAr + "»" : "") + (wk.dialogues[2] ? " والحوار الثالث «" + wk.dialogues[2].titleAr + "»" : "") + ": استمع وسجّل وراجع الجمل الخمسين سريعًا."],
+      ["اليوم 5", "تدريب المهارة: " + (mode ? mode.titleAr : wk.mode) + " على حوارات هذا الأسبوع."],
+      ["اليوم 6", "تدريب الامتحانات: " + wk.examCount + " أسئلة " + (IMPROVE_EXAM_AR[wk.examType] || wk.examType) + " من بنك الامتحانات."],
+      ["اليوم 7", "اختبار نهاية الأسبوع (التحقق بالأسفل)، ثم علّم على إكمال الأسبوع."]
+    ];
+  }
   function weeksAr(n) {
     if (n === 2) return "أسبوعان";
     if (n >= 11) return n + " أسبوعًا";
@@ -2339,12 +2390,18 @@
       startIdx = i;
     }
     var used = {};
+    // Round 3.21: 2 open dialogues + a third. Guests always get free
+    // dialogues first; if the plan day's own dialogue is locked for a
+    // guest it is still NAMED (marked 🔒 in the card) so the user sees
+    // the full material — it never replaces a free one.
     function weekDialogues(dayNum) {
-      var out = [];
+      var out = [], lockedExtra = null;
       var dayEntry = dayNum == null ? null : (K().plan || []).filter(function (pd) { return pd.day === dayNum; })[0];
       ((dayEntry && dayEntry.dialogues) || []).forEach(function (id) {
         var d = K().byId[id];
-        if (d && !used[id] && (subscribed || App.isFree(d))) { used[id] = true; out.push(d); }
+        if (!d || used[id]) return;
+        if (subscribed || App.isFree(d)) { used[id] = true; out.push(d); }
+        else if (!lockedExtra) { used[id] = true; lockedExtra = d; }
       });
       for (var j = 0; j < pool.length && out.length < 2; j++) {
         var d2 = pool[j];
@@ -2355,7 +2412,41 @@
           if (out.length < 2 && !used[d.id] && (subscribed || App.isFree(d))) { used[d.id] = true; out.push(d); }
         });
       }
+      // Third dialogue: the locked plan-day one (guests), else one more
+      // open dialogue from the level pool.
+      if (lockedExtra) out.push(lockedExtra);
+      else {
+        for (var k = 0; k < pool.length && out.length < 3; k++) {
+          var d3 = pool[k];
+          if (!used[d3.id] && (subscribed || App.isFree(d3))) { used[d3.id] = true; out.push(d3); }
+        }
+      }
       return out;
+    }
+    // Round 3.21: the week's 50 phrases — the FREE half of one named
+    // category (every 2nd phrase), so a guest can listen to and study
+    // all 50 with no locks; subscribers get the same concrete set.
+    // Categories rotate per skill queue and never repeat in one plan.
+    var usedCats = {};
+    var catPtr = {};
+    PLACEMENT_SKILLS.forEach(function (sk) { catPtr[sk] = IMPROVE_CAT_START[siteLevel] || 0; });
+    function weekPhrases(skill) {
+      var queue = IMPROVE_CAT_QUEUES[skill] || [];
+      var cat = null;
+      while (catPtr[skill] < queue.length) {
+        var cand = queue[catPtr[skill]++];
+        if (!usedCats[cand] && App.phrasesOfCat(cand).length) { cat = cand; break; }
+      }
+      if (!cat) { // queue exhausted: any unused category, content order
+        var all = Object.keys(K().phraseCats || {});
+        for (var i = 0; i < all.length; i++) {
+          if (!usedCats[all[i]]) { cat = all[i]; break; }
+        }
+      }
+      if (!cat) return { cat: null, phrases: [] };
+      usedCats[cat] = true;
+      var free = App.phrasesOfCat(cat).filter(function (ph) { return App.isPhraseFree(ph); });
+      return { cat: cat, phrases: free.slice(0, 50) };
     }
     var seenSkill = {};
     var weeksArr = [];
@@ -2384,15 +2475,16 @@
       var wrapped = learnDays.length > 0 && idx >= learnDays.length;
       var dayNum = learnDays.length ? learnDays[idx % learnDays.length] : null;
       var dlg = wrapped ? weekDialogues(null) : weekDialogues(dayNum);
-      var catList = IMPROVE_PHRASES[skill];
       var modeList = IMPROVE_MODES[skill];
       var examList = IMPROVE_EXAM[skill];
+      var wp = weekPhrases(skill);
       weeksArr.push({
         n: w, skill: skill, avg: avgs[skill], skipped: !!skipped[skill],
         reason: reason, reasonEn: reasonEn, planDay: wrapped ? null : dayNum, dialogues: dlg,
-        phraseCat: catList[(w - 1) % catList.length],
+        phraseCat: wp.cat, phrases: wp.phrases,
         mode: modeList[occ % modeList.length],
-        examType: examList[occ % examList.length]
+        examType: examList[occ % examList.length],
+        examCount: IMPROVE_EXAM_COUNT[siteLevel] || 8
       });
     }
     return { siteLevel: siteLevel, goalLevel: goalLevel, weeks: weeks, avgs: avgs,
@@ -2426,8 +2518,9 @@
       var head = mkEl("div", "card center");
       head.innerHTML = "<h3>" + headTitle + "</h3>" +
         "<p class='muted ltr'>" + headTitleEn + "</p>" +
-        "<p>كل أسبوع مهارة واحدة — الأضعف أولاً — بمحتوى محدد من داخل الموقع، وليس تدريبًا عشوائيًا.</p>" +
-        "<p class='muted ltr'>One skill per week — weakest first — with concrete content from inside the site, never random practice.</p>" +
+        "<p>ابدأ رحلتك لتحسين مستواك من هنا: كل أسبوع مهارة واحدة — الأضعف أولاً — بمادة محددة بالاسم: 50 جملة يومية تسمعها وتحفظها، وحوارات بأسمائها مع الفيديو والصوت، وتدريب امتحانات بعدد محدد، وخطة يوم بيوم داخل الأسبوع.</p>" +
+        "<p class='muted ltr no-print'>Start your improvement journey here: one skill per week — weakest first — with named material: 50 daily phrases to hear and learn, named dialogues with video and audio, exact exam training, and a day-by-day split inside each week.</p>" +
+        "<p class='improve-material-total'>مادة خطتك كاملة: <b>" + (plan.weeks * 50) + " جملة يومية</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.dialogues.length; }, 0) + " حوارًا</b> · تدريب امتحانات كل أسبوع. ابدأ من <b>الأسبوع الأول</b> بالأسفل — مفتوح لك جاهزًا.</p>" +
         "<p class='improve-start-levels'>" + PLACEMENT_SKILLS.map(function (s) {
           var a = plan.avgs[s];
           var lvl = a == null ? "متخطَّى" : levelChip(siteLevelForCeFR(levelFor(a)));
@@ -2441,22 +2534,52 @@
         var mode = modeById(wk.mode);
         var cardEl = mkEl("div", "card improve-week");
         cardEl.setAttribute("data-week", wk.n);
-        var dlgLinks = wk.dialogues.map(function (d) {
-          return "<li>📖 <a href='#/dialogue/" + d.id + "'>" + esc(d.titleAr) + "</a></li>";
+        var catAr = IMPROVE_CAT_AR[wk.phraseCat] || wk.phraseCat || "";
+        var catEn = App.catName ? App.catName(wk.phraseCat) : wk.phraseCat;
+        var listenHref = "#/listen/" + wk.phrases.map(function (ph) { return ph.id; }).join(",");
+        var phraseItems = wk.phrases.map(function (ph, i) {
+          return "<li class='improve-phrase'><span class='improve-phrase-n'>" + (i + 1) + "</span> " +
+            "<b class='ltr'>" + esc(ph.en) + "</b>" +
+            (ph.tr ? "<span class='improve-phrase-tr'>«" + esc(ph.tr) + "»</span>" : "") +
+            "<span class='improve-phrase-ar'>" + esc(ph.ar) + "</span></li>";
+        }).join("");
+        var dlgItems = wk.dialogues.map(function (d) {
+          var locked = !App.isSubscribed() && !App.isFree(d);
+          var media = (K().media || {})[d.id] || {};
+          var hasVideo = !!(media.video && media.video.length);
+          var lvl = SITE_LEVELS[IMPROVE_BOOK_LEVEL[d.book] || "Basic"];
+          return "<li class='improve-dialogue'>📖 <a href='#/dialogue/" + d.id + "'>" + esc(d.titleAr) + "</a> " +
+            "<span class='ltr muted'>" + esc(d.titleEn) + "</span> " +
+            "<span class='improve-level-chip'>" + lvl.ar + " · " + lvl.en + "</span> " +
+            "<span class='improve-media-note'>" + (hasVideo ? "🎬 فيديو + صوت" : "🎧 صوت") + "</span>" +
+            (locked ? " <span class='badge-lock'>🔒 للمشتركين</span> <a href='#/membership'>اشترك لتفتحه</a>" : "") +
+            "</li>";
+        }).join("");
+        var dayRows = improveDaySplit(wk).map(function (r) {
+          return "<li><b>" + r[0] + ":</b> " + esc(r[1]) + "</li>";
         }).join("");
         cardEl.innerHTML =
           "<h3>الأسبوع " + wk.n + " · " + PLACEMENT_NAMES[wk.skill] + " — " + PIE_NAMES_EN[wk.skill] + "</h3>" +
           "<p class='improve-reason'>🎯 " + wk.reason + "</p>" +
           "<p class='muted ltr'>Week " + wk.n + " · " + PIE_NAMES_EN[wk.skill] + " — " + wk.reasonEn + "</p>" +
-          "<p><b>الهدف:</b> " + IMPROVE_GOALS[wk.skill].ar + "</p>" +
-          "<p class='muted ltr'><b>Goal:</b> " + IMPROVE_GOALS[wk.skill].en + "</p>" +
-          "<p><b>محتوى الأسبوع:</b></p><ul>" +
-          dlgLinks +
-          "<li>💬 جمل يومية: <a href='#/phrases/" + encodeURIComponent(wk.phraseCat) + "'>" + esc(IMPROVE_PHRASE_AR[wk.phraseCat]) + "</a></li>" +
-          "<li>🎧 تدريب: <a href='#/practice/" + wk.mode + "'>" + esc(mode ? mode.titleAr : wk.mode) + "</a></li>" +
-          "<li>📝 بنك الامتحانات: <a href='#/exam'>" + esc(IMPROVE_EXAM_AR[wk.examType]) + " — " + esc(wk.examType) + "</a></li>" +
-          (wk.planDay ? "<li>🗓️ <a href='#/plan/day-" + wk.planDay + "'>اليوم " + wk.planDay + " في خطة الثلاثين يومًا</a></li>" : "<li>🗓️ <a href='#/plan'>خطة الثلاثين يومًا — تابعها يومًا بيوم</a></li>") +
-          "</ul>" +
+          "<p><b>هدف الأسبوع:</b> " + IMPROVE_GOALS[wk.skill].ar + "</p>" +
+          "<p class='muted ltr'><b>Weekly goal:</b> " + IMPROVE_GOALS[wk.skill].en + "</p>" +
+          "<h4 class='improve-mat-title'>💬 جمل الأسبوع — 50 جملة من «" + esc(catAr) + "» <span class='ltr muted'>" + esc(catEn) + "</span></h4>" +
+          "<p>استمع إلى الجمل الخمسين واحفظها بمعانيها ونطقها — استماعًا وتحدثًا ونطقًا. " +
+          "<a class='btn btn-teal improve-listen-btn' href='" + listenHref + "'>▶ استمع للجمل الخمسين</a> " +
+          "<a href='#/phrases/" + encodeURIComponent(wk.phraseCat) + "'>قسم «" + esc(catAr) + "» كاملًا</a></p>" +
+          "<details class='improve-phrases'" + (wk.n === 1 ? " open" : "") + "><summary>اعرض الجمل الخمسين — الإنجليزية والنطق بالعربية والترجمة</summary>" +
+          "<ol class='improve-phrase-list'>" + phraseItems + "</ol></details>" +
+          "<h4 class='improve-mat-title'>📖 حوارات الأسبوع</h4><ul class='improve-dlg-list'>" + dlgItems + "</ul>" +
+          "<h4 class='improve-mat-title'>🎧 تدريب المهارة</h4>" +
+          "<p><a href='#/practice/" + wk.mode + "'>" + esc(mode ? mode.titleAr : wk.mode) + " — " + esc(mode ? mode.titleEn : "") + "</a>" +
+          (mode && mode.desc ? " · " + esc(mode.desc) : "") + "</p>" +
+          "<h4 class='improve-mat-title'>📝 تدريب على الامتحانات</h4>" +
+          "<p>" + wk.examCount + " أسئلة <a href='#/exam/" + encodeURIComponent(wk.examType) + "'>" +
+          esc(IMPROVE_EXAM_AR[wk.examType] || wk.examType) + " — <span class='ltr'>" + esc(wk.examType) + "</span></a> من بنك التدريب على الامتحانات.</p>" +
+          (wk.planDay ? "<p>🗓️ ويقابل هذا الأسبوع <a href='#/plan/day-" + wk.planDay + "'>اليوم " + wk.planDay + " في خطة الثلاثين يومًا</a>.</p>"
+                      : "<p>🗓️ وتابع <a href='#/plan'>خطة الثلاثين يومًا</a> يومًا بيوم بجانب هذه الخطة.</p>") +
+          "<h4 class='improve-mat-title'>🗓️ خطتك يوم بيوم هذا الأسبوع</h4><ul class='improve-days'>" + dayRows + "</ul>" +
           "<p><b>التحقق:</b> " + IMPROVE_CHECKS[wk.skill].ar + "</p>" +
           "<p class='muted ltr'><b>Check:</b> " + IMPROVE_CHECKS[wk.skill].en + "</p>" +
           "<label class='improve-done'><input type='checkbox' data-week='" + wk.n + "'> أكملت هذا الأسبوع ✓ <span class='ltr small'>Done this week</span></label>";
@@ -3471,12 +3594,15 @@
   }
 
   /* ================= EXAM BANK ================= */
-  function renderPTE(el) {
+  function renderPTE(el, presetType) {
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("بنك التدريب على الامتحانات 🎓", "Mock Tests")));
     el.appendChild(mkEl("p", "muted", App.arDigits((K().pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi> — تحدث، استماع، قراءة، كتابة."));
     var section = "All", type = "All";
+    // Round 3.21: improvement-plan links land filtered to the week's
+    // exam type (#/exam/<type>); unknown types fall back to the full bank.
+    if (presetType && (K().pte || []).some(function (it) { return it.type === presetType; })) type = presetType;
     var wrap = mkEl("div");
     el.appendChild(wrap);
     var pte = K().pte || [];
