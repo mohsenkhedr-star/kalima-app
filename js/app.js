@@ -716,7 +716,7 @@
     // v3.36: عبارة اليوم (flip card) + تحدي الدقيقة (one quick MCQ)
     (function(){
       var pool=(KALIMA.phrases||[]); if(!pool.length) return;
-      var now=new Date(), seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+      var now=new Date(), seed=Math.floor(now.getTime()/(6*3600*1000)); // rotate every 6 hours (Mohsen)
       var ph=pool[seed%pool.length];
       var wrap=el("div","daily-duo");
       wrap.innerHTML=
