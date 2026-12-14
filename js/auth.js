@@ -43,7 +43,7 @@
           fb.db.collection("users").doc(fu.uid).get().then(function (doc) {
             var data = doc.exists ? doc.data() : {};
             currentUser = { uid: fu.uid, email: fu.email, name: data.name || (fu.email || "").split("@")[0], subscribed: !!data.subscribed, provider: "firebase" };
-            emit();
+            emit(); checkStripeSub(fu.email);
           }).catch(function () {
             currentUser = { uid: fu.uid, email: fu.email, name: (fu.email || "").split("@")[0], subscribed: false, provider: "firebase" };
             emit();
@@ -52,6 +52,14 @@
       });
       return Promise.resolve(true);
     } catch (e) { console.warn("Firebase init failed, demo mode:", e); return Promise.resolve(false); }
+  }
+
+  function checkStripeSub(email) {
+    if (!email) return;
+    fetch("https://kalima-stripe.mohsen-khedr.workers.dev/check?email=" + encodeURIComponent(email))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.active && currentUser) { currentUser.subscribed = true; emit(); } })
+      .catch(function () {});
   }
 
   function boot() {
