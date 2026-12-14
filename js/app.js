@@ -8,6 +8,31 @@
   var nav = document.getElementById("mainnav");
   var chip = document.getElementById("userchip");
 
+  // Round 3.35 (friend feedback, phone): the tab menu ate too much
+  // vertical space on mobile. Hamburger toggles it on small screens
+  // (CSS hides the nav there until .open); desktop is unchanged.
+  var navToggle = document.getElementById("nav-toggle");
+  function setNavOpen(open) {
+    if (!nav || !navToggle) return;
+    nav.classList.toggle("open", !!open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+    navToggle.textContent = open ? "✕" : "☰";
+  }
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", function () {
+      setNavOpen(!nav.classList.contains("open"));
+    });
+    // Choosing a tab closes the menu again (mobile); harmless on desktop.
+    nav.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".nav-link")) setNavOpen(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") setNavOpen(false);
+    });
+  }
+  window.addEventListener("hashchange", function () { setNavOpen(false); });
+
   window.KALIMA = window.KALIMA || {};
   KALIMA.config = CFG;
   KALIMA.subscription = CFG.SUBSCRIPTION;
@@ -1341,29 +1366,75 @@
     wrap.innerHTML =
       "<h2 class='center'>أهلًا بك في KALIMA 👋</h2>" +
       (window.Auth && Auth.isDemo ? "<p class='small muted center'>وضع تجريبي: إعدادات Firebase لم تُستكمَل بعد — سيُحفَظ حسابك في هذا المتصفح فقط.</p>" : "") +
-      '<div class="tabs"><button class="btn btn-ghost tab-active" id="tab-in">دخول</button> <button class="btn btn-ghost" id="tab-up">حساب جديد</button></div>' +
-      '<label>الاسم (للحساب الجديد)</label><input id="f-name" placeholder="اسمك">' +
-      '<label>الإيميل</label><input id="f-email" type="email" placeholder="name@email.com" dir="ltr" style="text-align:left">' +
-      '<label>كلمة المرور (٦ أحرف على الأقل)</label><input id="f-pass" type="password" placeholder="••••••" dir="ltr" style="text-align:left">' +
-      '<p class="form-error" id="f-err"></p>' +
-      '<button class="btn btn-gold btn-block" id="f-go">دخول</button>';
+      '<div class="tabs"><button class="btn btn-ghost tab-active" id="tab-in" type="button">دخول</button> <button class="btn btn-ghost" id="tab-up" type="button">حساب جديد</button></div>' +
+      '<label>الاسم (للحساب الجديد)</label><input id="f-name" placeholder="اسمك" autocomplete="name">' +
+      '<label>الإيميل</label><input id="f-email" type="email" placeholder="name@email.com" dir="ltr" style="text-align:left" autocomplete="email">' +
+      '<label id="f-pass-label">كلمة المرور</label><input id="f-pass" type="password" placeholder="••••••••" dir="ltr" style="text-align:left" autocomplete="current-password">' +
+      // Round 3.35 (friend feedback): signup accepted any weak password.
+      // Strong-password checklist, live as the user types (signup only).
+      '<div class="pass-rules" id="f-pass-rules" hidden>' +
+      '<p class="pass-rules-title">كلمة مرور قوية — لازم تحتوي على:</p>' +
+      '<ul>' +
+      '<li data-rule="len"><span class="rule-mark">○</span> ٨ أحرف على الأقل</li>' +
+      '<li data-rule="letter"><span class="rule-mark">○</span> حرف واحد على الأقل (a–z)</li>' +
+      '<li data-rule="digit"><span class="rule-mark">○</span> رقم واحد على الأقل (0–9)</li>' +
+      '</ul></div>' +
+      '<p class="form-error" id="f-err" role="alert"></p>' +
+      '<button class="btn btn-gold btn-block" id="f-go" type="button">دخول</button>';
     view.appendChild(wrap);
     var mode = "in";
     var go = wrap.querySelector("#f-go");
+    var passInput = wrap.querySelector("#f-pass");
+    var rulesBox = wrap.querySelector("#f-pass-rules");
+    function passChecks(pass) {
+      return {
+        len: (pass || "").length >= 8,
+        letter: /[A-Za-z]/.test(pass || ""),
+        digit: /[0-9]/.test(pass || "")
+      };
+    }
+    function passValid(pass) {
+      var c = passChecks(pass);
+      return c.len && c.letter && c.digit;
+    }
+    function refreshPassRules() {
+      var c = passChecks(passInput.value);
+      rulesBox.querySelectorAll("[data-rule]").forEach(function (li) {
+        var ok = !!c[li.getAttribute("data-rule")];
+        li.classList.toggle("rule-ok", ok);
+        li.querySelector(".rule-mark").textContent = ok ? "✓" : "○";
+      });
+      // Block signup submit until the password is strong. Sign-in is
+      // never blocked by the new rule (existing accounts keep working).
+      go.disabled = mode === "up" && !passValid(passInput.value);
+    }
     function setMode(m) {
       mode = m;
       wrap.querySelector("#tab-in").classList.toggle("tab-active", m === "in");
       wrap.querySelector("#tab-up").classList.toggle("tab-active", m === "up");
       go.textContent = m === "in" ? "دخول" : "أنشئ حسابي";
+      rulesBox.hidden = m !== "up";
+      passInput.setAttribute("autocomplete", m === "up" ? "new-password" : "current-password");
+      wrap.querySelector("#f-err").textContent = "";
+      refreshPassRules();
     }
     wrap.querySelector("#tab-in").addEventListener("click", function () { setMode("in"); });
     wrap.querySelector("#tab-up").addEventListener("click", function () { setMode("up"); });
+    passInput.addEventListener("input", refreshPassRules);
+    wrap.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && !go.disabled) { ev.preventDefault(); go.click(); }
+    });
     go.addEventListener("click", function () {
       var err = wrap.querySelector("#f-err");
       err.textContent = "";
       var email = wrap.querySelector("#f-email").value;
-      var pass = wrap.querySelector("#f-pass").value;
+      var pass = passInput.value;
       var name = wrap.querySelector("#f-name").value;
+      if (mode === "up" && !passValid(pass)) {
+        err.textContent = "كلمة المرور ضعيفة — لازم ٨ أحرف على الأقل وفيها حرف ورقم.";
+        refreshPassRules();
+        return;
+      }
       var p = mode === "in" ? Auth.signIn(email, pass) : Auth.signUp(email, pass, name);
       go.disabled = true;
       p.then(function (u) {
@@ -1371,8 +1442,9 @@
         navigate("home");
       }).catch(function (e) {
         err.textContent = e && e.message ? e.message : "حدثت مشكلة — حاول مرة أخرى";
-      }).finally(function () { go.disabled = false; });
+      }).finally(function () { refreshPassRules(); });
     });
+    setMode("in");
   }
 
   // Deep link #/plan/day-N (from the placement stage button / home level
@@ -1875,16 +1947,16 @@
     return Promise.all([
       fetch("data/content.json").then(function (r) { return r.json(); }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=3.34").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=3.35").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=3.34").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
       fetch("data/phrases.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
-      fetch("data/idioms-extra.json?v=3.34").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/idioms-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the

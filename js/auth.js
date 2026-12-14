@@ -78,8 +78,39 @@
     emit();
   }
 
+
+  // Round 3.35: strong password for NEW accounts (friend feedback —
+  // signup accepted anything). Sign-in is unaffected.
+  function passwordProblems(pass) {
+    pass = pass || "";
+    var problems = [];
+    if (pass.length < 8) problems.push("٨ أحرف على الأقل");
+    if (!/[A-Za-z]/.test(pass)) problems.push("حرف واحد على الأقل");
+    if (!/[0-9]/.test(pass)) problems.push("رقم واحد على الأقل");
+    return problems;
+  }
+  // Firebase errors -> friendly Arabic (never show raw English codes).
+  function friendlyError(e) {
+    var code = (e && e.code) || "";
+    var map = {
+      "auth/email-already-in-use": "هذا البريد الإلكتروني مسجَّل من قبل — سجّل الدخول بدل إنشاء حساب جديد.",
+      "auth/invalid-email": "اكتب بريدًا إلكترونيًا صحيحًا.",
+      "auth/weak-password": "كلمة المرور ضعيفة — لازم ٨ أحرف على الأقل وفيها حرف ورقم.",
+      "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني — أنشئ حسابًا جديدًا.",
+      "auth/wrong-password": "كلمة المرور غير صحيحة — حاول مرة أخرى.",
+      "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة — تأكد وحاول مرة أخرى.",
+      "auth/too-many-requests": "محاولات كثيرة — انتظر قليلًا ثم حاول مرة أخرى.",
+      "auth/network-request-failed": "مشكلة في الاتصال بالإنترنت — تأكد من الشبكة وحاول مرة أخرى.",
+      "auth/operation-not-allowed": "تسجيل الدخول بالإيميل غير مفعَّل حاليًا — حاول لاحقًا."
+    };
+    if (map[code]) return new Error(map[code]);
+    if (e && e.message && /[\u0600-\u06FF]/.test(e.message)) return e; // already Arabic
+    return new Error("حدثت مشكلة — حاول مرة أخرى.");
+  }
+
   var Auth = {
     ready: ready,
+    passwordProblems: passwordProblems,
     get user() { return currentUser; },
     get isDemo() { return !window.FIREBASE_CONFIGURED; },
     get isFirebase() { return window.FIREBASE_CONFIGURED; },
@@ -88,9 +119,10 @@
       email = (email || "").trim().toLowerCase();
       name = (name || "").trim() || email.split("@")[0];
       if (!/.+@.+\..+/.test(email)) return Promise.reject(new Error("اكتب بريدًا إلكترونيًا صحيحًا"));
-      if ((pass || "").length < 6) return Promise.reject(new Error("كلمة المرور ٦ أحرف على الأقل"));
+      var problems = passwordProblems(pass);
+      if (problems.length) return Promise.reject(new Error("كلمة المرور ضعيفة — لازم تحتوي على: " + problems.join("، ") + "."));
       if (window.FIREBASE_CONFIGURED && fb.auth) {
-        return fb.auth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
+        return fb.auth.createUserWithEmailAndPassword(email, pass).catch(function (e) { throw friendlyError(e); }).then(function (cred) {
           return fb.db.collection("users").doc(cred.user.uid).set({ name: name, email: email, subscribed: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function () {
             currentUser = { uid: cred.user.uid, email: email, name: name, subscribed: false, provider: "firebase" };
             emit();
@@ -109,7 +141,7 @@
     signIn: function (email, pass) {
       email = (email || "").trim().toLowerCase();
       if (window.FIREBASE_CONFIGURED && fb.auth) {
-        return fb.auth.signInWithEmailAndPassword(email, pass).then(function (cred) {
+        return fb.auth.signInWithEmailAndPassword(email, pass).catch(function (e) { throw friendlyError(e); }).then(function (cred) {
           return fb.db.collection("users").doc(cred.user.uid).get().then(function (doc) {
             var data = doc.exists ? doc.data() : {};
             currentUser = { uid: cred.user.uid, email: cred.user.email, name: data.name || cred.user.email.split("@")[0], subscribed: !!data.subscribed, provider: "firebase" };
