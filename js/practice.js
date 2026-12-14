@@ -2500,9 +2500,9 @@
     if (!localStorage.getItem("kalimaFollowUnlocked")) {
       var gate = mkEl("div", "card center");
       gate.innerHTML = "<h3>🔑 خطتك جاهزة — افتحها بكود المتابعين</h3>" +
-        "<p>الموقع مجانًا للتدريب والتعليم، وخطة التحسين الكاملة هدية لمتابعينا. تابع صفحة KALIMA على فيسبوك أو تيك توك، وهتلاقي الكود هناك — اكتبه هنا وخطتك تتفتح على طول.</p>" +
+        "<p>كل حاجة عندنا مجانية، وخطتك جاهزة. فضلًا وليس أمرًا: تابع صفحة KALIMA على فيسبوك ومتجرنا على Payhip، وهتلاقي كود المتابعين هناك — اكتبه هنا وخطتك تتفتح على طول. متابعتك هي اللي بتخلينا نكمل ونطوّر الموقع ليك.</p>" +
         "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>تابعنا على فيسبوك</a> " +
-        "<a class='btn btn-ghost' href='https://www.tiktok.com/@theknight484' target='_blank' rel='noopener'>تابعنا على تيك توك</a></p>" +
+        "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a> <a class='btn btn-ghost' href='https://www.tiktok.com/@theknight484' target='_blank' rel='noopener'>تابعنا على تيك توك</a></p>" +
         "<p><input id='follow-code' type='text' placeholder='اكتب الكود هنا' style='padding:10px;border-radius:10px;text-align:center'> " +
         "<button class='btn btn-gold' id='follow-unlock' type='button'>افتح خطتي</button></p>" +
         "<p class='muted' id='follow-msg'></p>";
