@@ -139,6 +139,22 @@
   // vol2-4 8, vol2-5 10, vol2-6 10, vol3 16.
   function isFree(d) { return ((d.num - 1) % 4) !== 3; } // 75% free (Mohsen 2026-12-14)
   function isSubscribed() { return !!(window.Auth && Auth.user && Auth.user.subscribed); }
+  // Stripe automatic activation (2026-12-14): the Payment Link must carry
+  // the Firebase uid as client_reference_id so the webhook can unlock
+  // exactly this account. No login = no uid = payment cannot be matched,
+  // so send the user to sign in first instead of taking an orphan payment.
+  function openSubscribe() {
+    var u = window.Auth && Auth.user;
+    if (!u || !u.uid || u.provider === "demo") {
+      toast("سجّل دخولك أولًا عشان اشتراكك يتفعّل على حسابك تلقائيًا بعد الدفع");
+      location.hash = "#/auth";
+      return;
+    }
+    var link = (CFG.SUBSCRIPTION && CFG.SUBSCRIPTION.paymentLink) || "";
+    var url = link + "?client_reference_id=" + encodeURIComponent(u.uid);
+    if (u.email) url += "&prefilled_email=" + encodeURIComponent(u.email);
+    window.open(url, "_blank", "noopener");
+  }
   function isLocked(d) { return !isSubscribed() && !isFree(d); }
   function freeDialogueCount() { return (KALIMA.content || []).filter(isFree).length; }
   // Task P (round 3.3; raised to 50% round 3.19): free bank items =
@@ -572,15 +588,13 @@
       (d ? "<p>«" + esc(d.titleEn) + "» — " + esc(d.titleAr) + "</p>" : "") +
       "<p>الموقع مجانًا للتدريب والتعليم — تدرّب على الحوارات والجمل والأفلام والأخبار كل يوم.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
-      '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>' +
+      '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع آمن عبر Stripe — سجّل دخولك أولًا، وبعد الدفع يتفعّل اشتراكك تلقائيًا على حسابك.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p class="small muted">الكتب نفسها (PDF/EPUB) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip</a>.</p>' +
       "</div>";
     view.innerHTML = html;
     document.getElementById("btn-subscribe").addEventListener("click", function () {
-      Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
-        toast("تم! سجّلنا اهتمامك — سنُبلغك فور توصيل الدفع");
-      });
+      openSubscribe();
     });
     window.scrollTo(0, 0);
   }
@@ -678,7 +692,7 @@
       "<p class='hero-start'>حدّد مستواك الآن — عشان تعرف تبدأ منين بالظبط</p>" +
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
-      '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://www.facebook.com/profile.php?id=61597349909370" target="_blank" rel="noopener">❤️ ادعم KALIMA على فيسبوك — الموقع مجاني والدعم اختياري</a></div>' +
+      '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
 
@@ -1393,7 +1407,7 @@
     view.appendChild(wrap);
     if (u) wireProfilePhoto(wrap.querySelector("#profile-photo"));
     document.getElementById("btn-sub").addEventListener("click", function () {
-      window.open("https://buy.stripe.com/dRm8wP1go5oE8h593o2cg00", "_blank", "noopener");
+      openSubscribe();
     });
   }
 
@@ -1667,15 +1681,13 @@
       "<p>«" + esc(p.en) + "»</p>" +
       "<p>الموقع مجانًا للتدريب والتعليم — استمع إلى الجمل اليومية وانطقها وتدرّب عليها.</p>" +
       '<div class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></div>' +
-      '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>' +
+      '<p class="muted">اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع آمن عبر Stripe — سجّل دخولك أولًا، وبعد الدفع يتفعّل اشتراكك تلقائيًا على حسابك.</p>' +
       '<p><button class="btn btn-gold" id="btn-subscribe">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p><a href="#/phrases">← العودة إلى بنك الجمل اليومية</a></p>' +
       "</div>";
     view.innerHTML = html;
     document.getElementById("btn-subscribe").addEventListener("click", function () {
-      Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
-        toast("تم! سجّلنا اهتمامك — سنُبلغك فور توصيل الدفع");
-      });
+      openSubscribe();
     });
     window.scrollTo(0, 0);
   }
@@ -2127,7 +2139,7 @@
   /* ---------- public API ---------- */
   window.App = {
     el: el, esc: esc, bi: bi, toast: toast, navigate: navigate,
-    isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, requireAccess: requireAccess,
+    isFree: isFree, isLocked: isLocked, isSubscribed: isSubscribed, openSubscribe: openSubscribe, requireAccess: requireAccess,
     isBankItemFree: isBankItemFree, freeBankCount: freeBankCount, freeDialogueCount: freeDialogueCount,
     isPhraseFree: isPhraseFree, freePhraseCount: freePhraseCount, phraseById: phraseById,
     phrasesOfCat: phrasesOfCat, PHRASE_THEMES: PHRASE_THEMES, catName: catName,
