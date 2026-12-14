@@ -812,3 +812,7 @@ body.route-home .grid-2{grid-template-columns:repeat(auto-fill,minmax(272px,1fr)
   body.route-home .mode-card{transition:none}
   body.route-home .mode-card:hover{transform:none}
 }
+
+/* v3.65 green section-card icons (preview design) */
+.mode-card .card-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:.55rem;background:linear-gradient(145deg,#14635f,#0b3b3a);color:#e3b505;box-shadow:0 6px 16px rgba(11,59,58,.35)}
+.mode-card .card-icon svg{width:27px;height:27px}
