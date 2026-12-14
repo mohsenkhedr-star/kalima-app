@@ -730,3 +730,5 @@ h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
 .daily-ar{font-size:1.15rem;margin:10px 0}
 .minute-opt{display:block;width:100%;margin:8px 0}
 .minute-fb{margin-top:10px}
+
+.hero{padding:18px 16px}.hero-h1-slim{font-size:1.5rem;margin:.2em 0}

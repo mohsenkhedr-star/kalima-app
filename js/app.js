@@ -675,7 +675,7 @@
     // "start by finding your level" line above it. The books button
     // moves to a second row underneath. (Nav item unchanged.)
     hero.innerHTML =
-      "<h1>تعلّم الإنجليزية من مواقف حقيقية مصوّرة 🎬</h1>" +
+      "<h1 class='hero-h1-slim'>KALIMA — إنجليزية من الحياة الحقيقية 🎬</h1>" +
       "<p class='en-sub'>Learn English from real-life situations</p>" +
       "<p class='hero-start'>ابدأ باختبار مستواك — عشان تعرف تبدأ منين بالظبط</p>" +
       "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
@@ -784,19 +784,7 @@
             "<span class='en-sub'>Your level: <b>" + esc(lvl) + "</b> — start from this stage.</span>" +
             "<a class='btn btn-gold' href='#/plan/day-" + dayN + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a>" +
             "<a class='level-retake' href='#/placement'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</a></div>";
-        } else if (!dismissed) {
-          onboard.innerHTML = "<div class='onboard-banner'>" +
-            "<button class='onboard-dismiss' id='onboard-x' aria-label='إغلاق'>×</button>" +
-            "<p class='onboard-ar'>لا تعرف من أين تبدأ؟</p>" +
-            "<p class='onboard-ar2'>ابدأ أولاً بتحديد مستواك</p>" +
-            "<p class='en-sub'>Don't know where to start? Find your level first.</p>" +
-            "<a class='btn btn-gold onboard-cta' href='#/placement'>🎯 حدّد مستواك الآن</a>" +
-            "<p class='en-sub'>Find your level now</p></div>";
-          var x = document.getElementById("onboard-x");
-          if (x) x.addEventListener("click", function () {
-            Store.set("onboardDismissed", { at: Date.now() }).then(function () { onboard.innerHTML = ""; }, function () { onboard.innerHTML = ""; });
-          });
-        }
+        } else if (!dismissed) { onboard.innerHTML = ""; }
       });
     });
 
