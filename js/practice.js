@@ -2159,7 +2159,7 @@
   // equivalents, the Test Information grid, and the stage CTA.
   var html =     (localStorage.getItem("kalimaFollowUnlocked") ? "" :
       "<div class='card center' id='report-gate'><h3>🔑 نتيجتك جاهزة</h3>" +
-      "<p>فضلًا وليس أمرًا: اعمل لايك لصفحة KALIMA على فيسبوك وتابع متجرنا على Payhip، وهتلاقي كود المتابعين على الصفحة — اكتبه هنا ويظهر مستواك وتقريرك الكامل وخطة تحسينك.</p>" +
+      "<p>عشان نطبع لك التقرير وتشوف نتيجتك ومستواك، فضلًا تابع أولًا صفحة KALIMA على فيسبوك ومتجرنا على Payhip إذا لم تكن متابعًا من قبل 🌹 هتلاقي كود المتابعين على الصفحة، اكتبه هنا ونتيجتك تظهر على طول.</p>" +
       "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 اعمل لايك لصفحتنا على فيسبوك</a> " +
       "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a></p>" +
       "<p><input id='report-code' type='text' placeholder='اكتب الكود هنا' style='padding:9px;border-radius:10px;text-align:center'> " +
