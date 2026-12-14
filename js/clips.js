@@ -268,7 +268,7 @@
   }
 
   /* ---------- UI ---------- */
-  function renderPage(el) {
+  function renderPage(el, arg) {
     if (window.App) App.stopAudio();
     el.innerHTML = '<div class="card center"><p>… جاري تحميل المقاطع</p></div>';
     return loadClips().then(function (items) {
@@ -281,7 +281,7 @@
         'كل المقاطع من أعمال <b>ملكية عامة</b> (Public Domain) وتُبث من Internet Archive.</p>';
       el.appendChild(head);
       // Filters + pagination (100+ clips)
-      var state = { kind: "all", level: "all", page: 1, per: 12 };
+      var state = { kind: "all", level: (["A1","A2","B1","B2","C1"].indexOf(arg) !== -1 ? arg : "all"), page: 1, per: 12 };
       var bar = document.createElement("div");
       bar.className = "card clip-filters";
       bar.innerHTML =
@@ -319,6 +319,7 @@
         if (prev) prev.addEventListener("click", function () { state.page--; draw(); window.scrollTo(0, 0); });
         if (next) next.addEventListener("click", function () { state.page++; draw(); window.scrollTo(0, 0); });
       }
+      bar.querySelector(".clip-f-level").value = state.level;
       bar.querySelector(".clip-f-kind").addEventListener("change", function () {
         state.kind = this.value; state.page = 1; draw();
       });

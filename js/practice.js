@@ -2357,18 +2357,92 @@
     Speaking: { ar: "التحقق: سجّل الحوارين كاملين وحقق درجة 70% أو أكثر في التحدث، وانطق 40 جملة على الأقل من الخمسين دون قراءة النطق بالعربية.", en: "Check: record the dialogues in full and score 70% or more in speaking, and say at least 40 of the 50 phrases without reading the Arabic transliteration." },
     Writing: { ar: "التحقق: اكتب 40 جملة على الأقل من الخمسين من ذاكرتك دون أخطاء إملائية واضحة، واكتب أربع جمل صحيحة عن الحوارين.", en: "Check: write at least 40 of the 50 phrases from memory without obvious spelling mistakes, and write four correct sentences about the dialogues." }
   };
+  // v3.58 (Mohsen): phrasal verbs + collocations inside the weekly plan,
+  // matched to the user's level and rising week by week. Each week names
+  // a phrasal-verb family (deep link pre-filters #/phrasals/<term>) and a
+  // collocations category (deep link #/collocations/<cat>), with a count.
+  var IMPROVE_VOCAB = {
+    Basic: { count: 15,
+      pv: [["get", "أفعال get المركبة — get up, get on"], ["go", "أفعال go المركبة — go out, go back"],
+        ["come", "أفعال come المركبة — come in, come back"], ["take", "أفعال take المركبة — take off, take out"],
+        ["put", "أفعال put المركبة — put on, put down"], ["look", "أفعال look المركبة — look for, look after"],
+        ["give", "أفعال give المركبة — give up, give back"], ["make", "أفعال make المركبة — make up, make out"],
+        ["on", "أفعال مركبة تنتهي بـ on — turn on, go on"], ["off", "أفعال مركبة تنتهي بـ off — turn off, take off"],
+        ["out", "أفعال مركبة تنتهي بـ out — go out, find out"], ["down", "أفعال مركبة تنتهي بـ down — sit down, write down"]],
+      col: [["make", "تراكيب make — make a decision"], ["do", "تراكيب do — do homework"],
+        ["have", "تراكيب have — have a shower"], ["take", "تراكيب take — take a photo"],
+        ["get", "تراكيب get — get ready"], ["daily", "تراكيب الحياة اليومية"],
+        ["adj-noun", "صفة + اسم — strong coffee"], ["make", "تراكيب make — مستوى أعمق"],
+        ["do", "تراكيب do — مستوى أعمق"], ["have", "تراكيب have — مستوى أعمق"],
+        ["take", "تراكيب take — مستوى أعمق"], ["daily", "تراكيب الحياة اليومية — مستوى أعمق"]] },
+    Intermediate: { count: 20,
+      pv: [["bring", "أفعال bring المركبة — bring up, bring back"], ["carry", "أفعال carry المركبة — carry on, carry out"],
+        ["hold", "أفعال hold المركبة — hold on, hold back"], ["keep", "أفعال keep المركبة — keep up, keep on"],
+        ["set", "أفعال set المركبة — set up, set off"], ["break", "أفعال break المركبة — break down, break up"],
+        ["cut", "أفعال cut المركبة — cut down, cut off"], ["fall", "أفعال fall المركبة — fall apart, fall behind"]],
+      col: [["take", "تراكيب take"], ["have", "تراكيب have"], ["get", "تراكيب get"],
+        ["adj-noun", "صفة + اسم — heavy rain"], ["verb-adv", "فعل + حال — speak fluently"],
+        ["daily", "تراكيب الحياة اليومية"], ["business", "تراكيب الأعمال"], ["adv-adj", "حال + صفة — highly recommended"]] },
+    Proficient: { count: 25,
+      pv: [["up", "أفعال مركبة تنتهي بـ up — come up with, put up with"], ["out", "أفعال مركبة تنتهي بـ out — figure out, point out"],
+        ["off", "أفعال مركبة تنتهي بـ off — call off, put off"], ["over", "أفعال مركبة تنتهي بـ over — go over, take over"]],
+      col: [["business", "تراكيب الأعمال"], ["adv-adj", "حال + صفة — deeply concerned"],
+        ["verb-adv", "فعل + حال — strongly agree"], ["adj-noun", "صفة + اسم — مستوى متقدم"]] },
+    Superior: { count: 30,
+      pv: [["out", "أفعال مركبة تنتهي بـ out — مستوى متقدم"], ["over", "أفعال مركبة تنتهي بـ over — مستوى متقدم"]],
+      col: [["business", "تراكيب الأعمال — مستوى متقدم"], ["adv-adj", "حال + صفة — مستوى متقدم"]] }
+  };
+  function improveVocab(siteLevel, weekN) {
+    var t = IMPROVE_VOCAB[siteLevel] || IMPROVE_VOCAB.Basic;
+    var i = weekN - 1;
+    var pv = t.pv[i % t.pv.length], col = t.col[i % t.col.length];
+    return { count: t.count,
+      pvTerm: pv[0], pvLabel: pv[1], pvHref: "#/phrasals/" + encodeURIComponent(pv[0]),
+      colCat: col[0], colLabel: col[1], colHref: "#/collocations/" + encodeURIComponent(col[0]) };
+  }
+  // v3.58 comprehensive plan (Mohsen): EVERY site section appears in
+  // every week, level-matched and rising — movies, podcast, live news,
+  // idioms, vocab flashcards, daily phrase + minute challenge — beside
+  // the 50 phrases, dialogues, skill training and exam practice.
+  var IMPROVE_SECTIONS = {
+    Basic:        { clipLevel: "A2", clips: 3, podLevel: "A2", idioms: 5,  news: 3 },
+    Intermediate: { clipLevel: "B1", clips: 4, podLevel: "B1", idioms: 10, news: 3 },
+    Proficient:   { clipLevel: "C1", clips: 5, podLevel: "B2", idioms: 15, news: 5 },
+    Superior:     { clipLevel: "C1", clips: 5, podLevel: "C1", idioms: 15, news: 5 }
+  };
+  var IMPROVE_IDIOM_TERMS = ["time", "heart", "head", "hand", "eye", "day", "way", "mind",
+    "foot", "back", "word", "life"];
+  function improveSections(siteLevel, weekN) {
+    var s = IMPROVE_SECTIONS[siteLevel] || IMPROVE_SECTIONS.Basic;
+    // Rise inside the plan: later weeks step one CEFR band up where the
+    // section has material (clips/podcast top out at C1).
+    var total = IMPROVE_WEEKS[siteLevel] || 8;
+    var bands = ["A1", "A2", "B1", "B2", "C1"];
+    function rise(level) {
+      if (weekN <= Math.ceil(total / 2)) return level;
+      var i = bands.indexOf(level);
+      return bands[Math.min(i + 1, bands.length - 1)];
+    }
+    var clipLevel = rise(s.clipLevel), podLevel = rise(s.podLevel);
+    var term = IMPROVE_IDIOM_TERMS[(weekN - 1) % IMPROVE_IDIOM_TERMS.length];
+    return { clips: s.clips, clipLevel: clipLevel, clipsHref: "#/clips/" + clipLevel,
+      podLevel: podLevel, podcastHref: "#/podcast/" + podLevel,
+      idioms: s.idioms, idiomTerm: term, idiomsHref: "#/idioms/" + encodeURIComponent(term),
+      news: s.news, newsHref: "#/news" };
+  }
   // Daily split inside the week — exactly where to start each day.
   function improveDaySplit(wk) {
     var catAr = IMPROVE_CAT_AR[wk.phraseCat] || wk.phraseCat || "";
     var d1 = wk.dialogues[0], d2 = wk.dialogues[1];
     var mode = modeById(wk.mode);
+    var sec = wk.sections;
     return [
-      ["اليومان 1–2", "الجمل الخمسون (" + catAr + "): استمع إليها كلها، ثم ادرس 25 جملة كل يوم — المعنى والنطق بالعربية، وانطق كل جملة بصوت عالٍ."],
-      ["اليوم 3", "الحوار الأول" + (d1 ? " «" + d1.titleAr + "»" : "") + ": استمع وشاهد، ثم سجّل كل سطر بصوتك وقارن."],
-      ["اليوم 4", "الحوار الثاني" + (d2 ? " «" + d2.titleAr + "»" : "") + (wk.dialogues[2] ? " والحوار الثالث «" + wk.dialogues[2].titleAr + "»" : "") + ": استمع وسجّل وراجع الجمل الخمسين سريعًا."],
-      ["اليوم 5", "تدريب المهارة: " + (mode ? mode.titleAr : wk.mode) + " على حوارات هذا الأسبوع."],
-      ["اليوم 6", "تدريب الامتحانات: " + wk.examCount + " أسئلة " + (IMPROVE_EXAM_AR[wk.examType] || wk.examType) + " من بنك الامتحانات."],
-      ["اليوم 7", "اختبار نهاية الأسبوع (التحقق بالأسفل)، ثم علّم على إكمال الأسبوع."]
+      ["اليومان 1–2", "الجمل الخمسون (" + catAr + "): استمع إليها كلها، ثم ادرس 25 جملة كل يوم — المعنى والنطق بالعربية، وانطق كل جملة بصوت عالٍ. وكل يوم: عبارة اليوم وتحدي الدقيقة من الصفحة الرئيسية."],
+      ["اليوم 3", "الحوار الأول" + (d1 ? " «" + d1.titleAr + "»" : "") + ": استمع وشاهد، ثم سجّل كل سطر بصوتك وقارن. ثم " + sec.clips + " مقاطع من تعلم من الأفلام (مستوى " + sec.clipLevel + ") وأجب عن أسئلة الفهم."],
+      ["اليوم 4", "الحوار الثاني" + (d2 ? " «" + d2.titleAr + "»" : "") + (wk.dialogues[2] ? " والحوار الثالث «" + wk.dialogues[2].titleAr + "»" : "") + ": استمع وسجّل وراجع الجمل الخمسين سريعًا. ثم حلقة Podcast (مستوى " + sec.podLevel + ") — استمع وأجب عن أسئلة الفهم."],
+      ["اليوم 5", "تدريب المهارة: " + (mode ? mode.titleAr : wk.mode) + " على حوارات هذا الأسبوع، ثم " + wk.vocab.count + " فعلًا مركبًا من «" + wk.vocab.pvLabel + "» — المعنى والمثال، وانطق كل مثال بصوت عالٍ."],
+      ["اليوم 6", "تدريب الامتحانات: " + wk.examCount + " أسئلة " + (IMPROVE_EXAM_AR[wk.examType] || wk.examType) + " من بنك الامتحانات، ثم " + wk.vocab.count + " تركيبًا ثابتًا من «" + wk.vocab.colLabel + "» و" + sec.idioms + " تعابير اصطلاحية — واكتب جملة من عندك بكل تركيب وتعبير."],
+      ["اليوم 7", sec.news + " أخبار من أخبار اليوم بالإنجليزية المبسطة، ومراجعة بطاقات كلماتي، ثم اختبار نهاية الأسبوع (التحقق بالأسفل) وعلّم على إكمال الأسبوع."]
     ];
   }
   function weeksAr(n) {
@@ -2506,7 +2580,9 @@
         phraseCat: wp.cat, phrases: wp.phrases,
         mode: modeList[occ % modeList.length],
         examType: examList[occ % examList.length],
-        examCount: IMPROVE_EXAM_COUNT[siteLevel] || 8
+        examCount: IMPROVE_EXAM_COUNT[siteLevel] || 8,
+        vocab: improveVocab(siteLevel, w),
+        sections: improveSections(siteLevel, w)
       });
     }
     return { siteLevel: siteLevel, goalLevel: goalLevel, weeks: weeks, avgs: avgs,
@@ -2559,9 +2635,9 @@
       var head = mkEl("div", "card center");
       head.innerHTML = "<h3>" + headTitle + "</h3>" +
         "<p class='muted ltr'>" + headTitleEn + "</p>" +
-        "<p>ابدأ رحلتك لتحسين مستواك من هنا: كل أسبوع مهارة واحدة — الأضعف أولاً — بمادة محددة بالاسم: 50 جملة يومية تسمعها وتحفظها، وحوارات بأسمائها مع الفيديو والصوت، وتدريب امتحانات بعدد محدد، وخطة يوم بيوم داخل الأسبوع.</p>" +
-        "<p class='muted ltr no-print'>Start your improvement journey here: one skill per week — weakest first — with named material: 50 daily phrases to hear and learn, named dialogues with video and audio, exact exam training, and a day-by-day split inside each week.</p>" +
-        "<p class='improve-material-total'>مادة خطتك كاملة: <b>" + (plan.weeks * 50) + " جملة يومية</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.dialogues.length; }, 0) + " حوارًا</b> · تدريب امتحانات كل أسبوع. ابدأ من <b>الأسبوع الأول</b> بالأسفل — مفتوح لك جاهزًا.</p>" +
+        "<p>ابدأ رحلتك لتحسين مستواك من هنا: خطة شاملة كل أقسام الموقع بمستواك وتصعد بك أسبوعًا بعد أسبوع — كل أسبوع مهارة واحدة (الأضعف أولاً) مع 50 جملة يومية، وحوارات بأسمائها، وأفعال مركبة وتراكيب ثابتة وتعابير اصطلاحية، ومقاطع أفلام وPodcast وأخبار اليوم، وتدريب مهارة وامتحانات بعدد محدد، وخطة يوم بيوم داخل الأسبوع.</p>" +
+        "<p class='muted ltr no-print'>A comprehensive plan covering every section of the site at your level, rising week by week: one skill per week (weakest first), 50 daily phrases, named dialogues, phrasal verbs, collocations, idioms, movie clips, podcast, live news, skill and exam training, and a day-by-day split.</p>" +
+        "<p class='improve-material-total'>مادة خطتك كاملة: <b>" + (plan.weeks * 50) + " جملة يومية</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.dialogues.length; }, 0) + " حوارًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.vocab.count; }, 0) + " فعلًا مركبًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.vocab.count; }, 0) + " تركيبًا ثابتًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.sections.idioms; }, 0) + " تعبيرًا</b> · أفلام وPodcast وأخبار وتدريب امتحانات كل أسبوع. ابدأ من <b>الأسبوع الأول</b> بالأسفل — مفتوح لك جاهزًا.</p>" +
         "<p class='improve-start-levels'>" + PLACEMENT_SKILLS.map(function (s) {
           var a = plan.avgs[s];
           var lvl = a == null ? "متخطَّى" : levelChip(siteLevelForCeFR(levelFor(a)));
@@ -2618,6 +2694,15 @@
           "<h4 class='improve-mat-title'>📝 تدريب على الامتحانات</h4>" +
           "<p>" + wk.examCount + " أسئلة <a href='#/exam/" + encodeURIComponent(wk.examType) + "'>" +
           esc(IMPROVE_EXAM_AR[wk.examType] || wk.examType) + " — <span class='ltr'>" + esc(wk.examType) + "</span></a> من بنك التدريب على الامتحانات.</p>" +
+          "<h4 class='improve-mat-title'>⚡ أفعال مركبة وتراكيب ثابتة وتعابير الأسبوع</h4>" +
+          "<p>ادرس <b>" + wk.vocab.count + " فعلًا مركبًا</b> من <a href='" + wk.vocab.pvHref + "'>«" + esc(wk.vocab.pvLabel) + "»</a> — المعنى والمثال وزر الاستماع، وانطق كل مثال بصوت عالٍ. " +
+          "ثم <b>" + wk.vocab.count + " تركيبًا ثابتًا</b> من <a href='" + wk.vocab.colHref + "'>«" + esc(wk.vocab.colLabel) + "»</a> واكتب جملة من عندك بكل تركيب. " +
+          "ثم <b>" + wk.sections.idioms + " تعابير اصطلاحية</b> من <a href='" + wk.sections.idiomsHref + "'>قسم التعابير</a> بمعانيها وأمثلتها.</p>" +
+          "<h4 class='improve-mat-title'>🎬 أفلام وPodcast وأخبار الأسبوع</h4>" +
+          "<p>شاهد <b>" + wk.sections.clips + " مقاطع</b> من <a href='" + wk.sections.clipsHref + "'>تعلم من الأفلام (مستوى " + wk.sections.clipLevel + ")</a> وأجب عن أسئلة الفهم وردّد العبارات. " +
+          "واستمع إلى <b>حلقة Podcast</b> من <a href='" + wk.sections.podcastHref + "'>قسم Podcast (مستوى " + wk.sections.podLevel + ")</a> وأجب عن أسئلتها. " +
+          "واقرأ <b>" + wk.sections.news + " أخبار</b> من <a href='" + wk.sections.newsHref + "'>أخبار اليوم</a> بالإنجليزية المبسطة. " +
+          "وراجع <a href='#/vocab'>بطاقات كلماتي</a>، وكل يوم عبارة اليوم وتحدي الدقيقة من <a href='#/home'>الصفحة الرئيسية</a>.</p>" +
           (wk.planDay ? "<p>🗓️ ويقابل هذا الأسبوع <a href='#/plan/day-" + wk.planDay + "'>اليوم " + wk.planDay + " في خطة الثلاثين يومًا</a>.</p>"
                       : "<p>🗓️ وتابع <a href='#/plan'>خطة الثلاثين يومًا</a> يومًا بيوم بجانب هذه الخطة.</p>") +
           "<h4 class='improve-mat-title'>🗓️ خطتك يوم بيوم هذا الأسبوع</h4><ul class='improve-days'>" + dayRows + "</ul>" +
@@ -3697,7 +3782,7 @@
             (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "") +
             (locked ? "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" : "");
           if (locked) {
-            var sub = mkEl("a", "btn btn-gold", "اشترك لتفتح هذا السؤال — $4٫99/شهر");
+            var sub = mkEl("a", "btn btn-gold", "اشترك لتفتح هذا السؤال — $2.99/شهر");
             sub.href = "#/membership";
             card.appendChild(sub);
           } else {
@@ -3753,14 +3838,12 @@
         "<p>«" + esc(item.titleEn) + "»</p>" +
         "<p>الموقع مجانًا للتدريب والتعليم — تدرّب على بنك أسئلة الامتحانات.</p>" +
         "<div class='price-tag'>$" + price.toFixed(2) + " <small>/ شهر</small></div>" +
-        "<p class='muted'>اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع لم يُوصَّل بعد: لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد، وسيُفعَّل الاشتراك فور توصيل الدفع.</p>" +
+        "<p class='muted'>اشتراك شهري — يمكن إلغاؤه في أي وقت. الدفع آمن عبر Stripe — سجّل دخولك أولًا، وبعد الدفع يتفعّل اشتراكك تلقائيًا على حسابك.</p>" +
         "<p><button class='btn btn-gold' id='pte-lock-sub'>اشترك — $" + price.toFixed(2) + "/شهر</button></p>" +
         "<p><button class='btn btn-ghost' id='pte-lock-back'>العودة إلى البنك ←</button></p>";
       el.appendChild(lock);
       lock.querySelector("#pte-lock-sub").addEventListener("click", function () {
-        Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
-          App.toast("تم! سجّلنا اهتمامك — سنُبلغك فور توصيل الدفع");
-        });
+        App.openSubscribe();
       });
       lock.querySelector("#pte-lock-back").addEventListener("click", function () { renderPTE(el); });
       return;

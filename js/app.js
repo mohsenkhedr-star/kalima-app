@@ -832,6 +832,7 @@
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
      ["#/phrasals", "⚡", "أفعال مركبة", "Phrasal Verbs", arDigits(phrasalList().length) + " فعل مركب بالمعنى والمثال — ابحث واستمع وتعلّم"],
      ["#/collocations", "🧩", "تراكيب ثابتة", "Collocations", arDigits((KALIMA.collocations || []).length) + " تركيب شائع بالمعنى والمثال — تحدّث كما يتحدث أهل اللغة"],
+     ["#/idioms", "💡", "تعابير اصطلاحية", "Idioms", arDigits(idiomList().length) + " تعبير اصطلاحي بالمعنى والمثال — تحدّث بطبيعية أهل اللغة"],
      ["#/exam", "🎓", "تدريب الامتحانات", "Exam Practice", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
@@ -1945,17 +1946,19 @@
   function vWordList(opts) {
     view.appendChild(el("h2", "section-title", bi(opts.titleAr, opts.titleEn)));
     view.appendChild(el("p", "muted", opts.intro));
-    var query = "", cat = "all", page = 0, PER = 20;
+    var query = opts.query || "", cat = opts.cat || "all", page = 0, PER = 20;
     var wrap = el("div"); view.appendChild(wrap);
     var tools = el("div", "vocab-tools");
     var search = el("input", "vocab-search"); search.type = "search";
     search.placeholder = "ابحث بالعبارة أو المعنى أو المثال…";
+    if (query) search.value = query;
     search.setAttribute("aria-label", "بحث");
     tools.appendChild(search);
     var sel = null;
     if (opts.cats) {
       sel = el("select", "vocab-filter"); sel.setAttribute("aria-label", "تصفية حسب القسم");
       opts.cats.forEach(function (c) { var o = el("option", "", esc(c[1])); o.value = c[0]; sel.appendChild(o); });
+      sel.value = cat;
       tools.appendChild(sel);
     }
     wrap.appendChild(tools);
@@ -2012,18 +2015,47 @@
     if (sel) sel.addEventListener("change", function () { cat = sel.value; page = 0; renderList(); });
     renderList();
   }
-  function vPhrasals() {
-    vWordList({ titleAr: "⚡ أفعال مركبة", titleEn: "Phrasal Verbs", unit: "فعل مركب",
+  // Deep links from the improvement plan: #/phrasals/<search term> and
+  // #/collocations/<category> (or a search term) open pre-filtered.
+  function vPhrasals(arg) {
+    vWordList({ titleAr: "⚡ أفعال مركبة", titleEn: "Phrasal Verbs", unit: "فعل مركب", query: arg || "",
       intro: arDigits(phrasalList().length) + " فعل مركب بالمعنى العربي ومثال من الحياة — ابحث واستمع وتدرّب. الموقع مجانًا للتدريب والتعليم.",
       items: phrasalList() });
   }
-  function vCollocations() {
+  function vCollocations(arg) {
     var items = (KALIMA.collocations || []).map(function (c) {
       return { front: c.phrase, meaning: c.meaningAr, example: c.example, cat: c.cat };
     });
+    var isCat = COLLOC_CATS.some(function (c) { return c[0] === arg; });
     vWordList({ titleAr: "🧩 تراكيب ثابتة", titleEn: "Collocations", unit: "تركيب", cats: COLLOC_CATS,
+      cat: isCat ? arg : "all", query: (!isCat && arg) ? arg : "",
       intro: arDigits(items.length) + " تركيب ثابت شائع بالمعنى العربي ومثال — الكلمات التي تأتي معًا دائمًا، لتتحدث بطبيعية. الموقع مجانًا للتدريب والتعليم.",
       items: items });
+  }
+
+  function idiomList() {
+    if (KALIMA._idiomList) return KALIMA._idiomList;
+    var seen = {}, out = [];
+    (KALIMA.content || []).forEach(function (d) {
+      (d.idioms || []).forEach(function (x) {
+        var k = String(x.idiom || "").trim().toLowerCase();
+        if (!k || seen[k]) return; seen[k] = true;
+        out.push({ front: x.idiom, meaning: x.meaningAr, example: x.example, source: d.titleAr });
+      });
+    });
+    (KALIMA.idiomsExtra || []).forEach(function (x) {
+      var k = String(x.idiom || "").trim().toLowerCase();
+      if (!k || seen[k]) return; seen[k] = true;
+      out.push({ front: x.idiom, meaning: x.meaningAr, example: x.example, source: "✦ إضافة KALIMA" });
+    });
+    out.sort(function (a, b) { return a.front.toLowerCase() < b.front.toLowerCase() ? -1 : 1; });
+    KALIMA._idiomList = out;
+    return out;
+  }
+  function vIdioms(arg) {
+    vWordList({ titleAr: "💡 تعابير اصطلاحية", titleEn: "Idioms", unit: "تعبير", query: arg || "",
+      intro: arDigits(idiomList().length) + " تعبير اصطلاحي بالمعنى العربي ومثال — افهم ما يقصده أهل اللغة فعلًا. الموقع مجانًا للتدريب والتعليم.",
+      items: idiomList() });
   }
 
   /* ---------- router ---------- */
@@ -2062,8 +2094,9 @@
       case "placement":
         if (window.Practice) Practice.renderPlacement(view); else vHome();
         break;
-      case "phrasals": vPhrasals(); break;
-      case "collocations": vCollocations(); break;
+      case "phrasals": vPhrasals(arg); break;
+      case "collocations": vCollocations(arg); break;
+      case "idioms": vIdioms(arg); break;
       case "vocab":
         if (window.Practice) Practice.renderVocab(view); else vHome();
         break;
@@ -2074,10 +2107,10 @@
         if (window.News) News.renderPage(view); else vHome();
         break;
       case "clips":
-        if (window.Clips) Clips.renderPage(view); else vHome();
+        if (window.Clips) Clips.renderPage(view, arg); else vHome();
         break;
       case "podcast":
-        if (window.Podcast) Podcast.renderPage(view); else vHome();
+        if (window.Podcast) Podcast.renderPage(view, arg); else vHome();
         break;
       case "challenge":
         if (window.Practice && Practice.renderChallenge) Practice.renderChallenge(view);
@@ -2116,7 +2149,7 @@
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
       fetch("data/idioms-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
-      fetch("data/collocations.json?v=3.57").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/collocations.json?v=3.58").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the

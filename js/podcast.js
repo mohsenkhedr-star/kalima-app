@@ -65,7 +65,7 @@
   }
 
   /* ---------- UI ---------- */
-  function renderPage(el) {
+  function renderPage(el, arg) {
     injectCss();
     if (window.App) App.stopAudio();
     el.innerHTML = '<div class="card center"><p>… جاري تحميل الحلقات</p></div>';
@@ -80,7 +80,7 @@
         '(صوت أمريكا) — ملكية عامة مع ذكر المصدر، وتُقرأ بسرعة أبطأ من الإنجليزية المعتادة.</p>';
       el.appendChild(head);
 
-      var state = { level: "all" };
+      var state = { level: (LEVELS.indexOf(arg) !== -1 ? arg : "all") };
       var bar = document.createElement("div");
       bar.className = "card pod-filters";
       var counts = { all: items.length };
