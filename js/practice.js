@@ -955,6 +955,7 @@
   // detail records (detailed mistakes report) and by skipped answers.
   // Kinds are mutually exclusive, same branch order as the MCQ feedback.
   function qKind(q) {
+    if (q.repeat) return "repeat-sentence";
     if (q.speak) return q.speakKind ? "speak-open" : "speak-line";
     if (q.write) return "write";
     if (q.hiw) return "hiw";
@@ -966,6 +967,7 @@
     return "grammar";
   }
   function qShortLabel(q) {
+    if (q.repeat) return "كرر الجملة (استماع)";
     if (q.speak) {
       if (q.speakKind === "situation") return "الموقف: " + (q.situationAr || q.promptEn || "");
       if (q.speakKind === "image") return "صِف الصورة";
@@ -1255,6 +1257,104 @@
     { spoken: "The new regulations require companies to publish their emissions data annually.",
       shown: ["The", "new", "rules", "require", "companies", "to", "publish", "their", "emissions", "data", "monthly."],
       changed: [2, 10], level: "Proficient" }
+  ];
+  // Round 3.67 (Mohsen): REPEAT SENTENCE (Listening) — hear a sentence,
+  // repeat it exactly from memory (mic scored, typing fallback). Large
+  // rotating bank: 90 original sentences, 30 each at B1 / B2 / C1. Each
+  // run draws ONE per level at random (unseen-first via placementSeen),
+  // never the same sentence twice in one test. These 3 replace 3 of the
+  // 4 listen-MCQ slots; total stays 25, Listening stays 6.
+  var REPEAT_SENTENCES = [
+    { sentence: "The train to the city leaves at seven tomorrow morning.", meaningAr: "يغادر القطار إلى المدينة في الساعة السابعة صباح غد.", cefr: "B1", level: "Intermediate" },
+    { sentence: "She bought a new bicycle because her old one was broken.", meaningAr: "اشترت دراجة جديدة لأن دراجتها القديمة كانت مكسورة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "We usually have lunch together after the English lesson.", meaningAr: "نتناول الغداء معًا عادة بعد درس اللغة الإنجليزية.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The doctor told him to rest for a few days.", meaningAr: "أخبره الطبيب أن يستريح لبضعة أيام.", cefr: "B1", level: "Intermediate" },
+    { sentence: "My brother works in a hospital near the airport.", meaningAr: "يعمل أخي في مستشفى قرب المطار.", cefr: "B1", level: "Intermediate" },
+    { sentence: "They decided to stay at home because it was raining.", meaningAr: "قرروا البقاء في البيت لأن المطر كان يهطل.", cefr: "B1", level: "Intermediate" },
+    { sentence: "Please send me the photos when you get home tonight.", meaningAr: "أرسل إليّ الصور من فضلك عندما تصل إلى البيت الليلة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The library opens at nine and closes at eight.", meaningAr: "تفتح المكتبة في الساعة التاسعة وتغلق في الثامنة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "He forgot his keys on the bus this morning.", meaningAr: "نسي مفاتيحه في الحافلة هذا الصباح.", cefr: "B1", level: "Intermediate" },
+    { sentence: "We are planning a trip to the mountains next month.", meaningAr: "نخطط لرحلة إلى الجبال في الشهر المقبل.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The children are playing football in the park now.", meaningAr: "يلعب الأطفال كرة القدم في الحديقة الآن.", cefr: "B1", level: "Intermediate" },
+    { sentence: "She speaks English very well because she practises every day.", meaningAr: "تتحدث الإنجليزية جيدًا جدًا لأنها تتدرب كل يوم.", cefr: "B1", level: "Intermediate" },
+    { sentence: "I need to buy some milk and bread from the shop.", meaningAr: "أحتاج إلى شراء بعض الحليب والخبز من المتجر.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The meeting will start in ten minutes in the main office.", meaningAr: "سيبدأ الاجتماع بعد عشر دقائق في المكتب الرئيسي.", cefr: "B1", level: "Intermediate" },
+    { sentence: "He called his mother as soon as he arrived safely.", meaningAr: "اتصل بوالدته فور وصوله سالمًا.", cefr: "B1", level: "Intermediate" },
+    { sentence: "This restaurant serves the best soup in the whole town.", meaningAr: "يقدم هذا المطعم أفضل حساء في المدينة كلها.", cefr: "B1", level: "Intermediate" },
+    { sentence: "They watched a film together after dinner last night.", meaningAr: "شاهدوا فيلمًا معًا بعد العشاء الليلة الماضية.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The weather is much colder today than it was yesterday.", meaningAr: "الطقس اليوم أبرد بكثير مما كان عليه أمس.", cefr: "B1", level: "Intermediate" },
+    { sentence: "She is studying hard because she wants to pass the exam.", meaningAr: "تذاكر بجد لأنها تريد اجتياز الامتحان.", cefr: "B1", level: "Intermediate" },
+    { sentence: "We walked to the beach and swam in the sea.", meaningAr: "مشينا إلى الشاطئ وسبحنا في البحر.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The teacher asked us to open our books to page ten.", meaningAr: "طلب منا المعلم أن نفتح كتبنا على الصفحة العاشرة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "He drives to work because the bus is too slow.", meaningAr: "يقود سيارته إلى العمل لأن الحافلة بطيئة جدًا.", cefr: "B1", level: "Intermediate" },
+    { sentence: "My friend gave me a book for my birthday yesterday.", meaningAr: "أهداني صديقي كتابًا في عيد ميلادي أمس.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The hotel room was clean and had a beautiful view.", meaningAr: "كانت غرفة الفندق نظيفة ولها إطلالة جميلة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "She put the money in her bag and left the shop.", meaningAr: "وضعت المال في حقيبتها وغادرت المتجر.", cefr: "B1", level: "Intermediate" },
+    { sentence: "We need to finish this work before Friday afternoon.", meaningAr: "نحتاج إلى إنهاء هذا العمل قبل بعد ظهر الجمعة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "The baby slept quietly while her mother cooked dinner.", meaningAr: "نامت الطفلة بهدوء بينما طبخت والدتها العشاء.", cefr: "B1", level: "Intermediate" },
+    { sentence: "He learned to drive when he was eighteen years old.", meaningAr: "تعلم قيادة السيارة عندما كان في الثامنة عشرة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "They are building a new school near our house.", meaningAr: "يبنون مدرسة جديدة قرب بيتنا.", cefr: "B1", level: "Intermediate" },
+    { sentence: "I will call you when I finish my homework tonight.", meaningAr: "سأتصل بك عندما أنهي واجبي الليلة.", cefr: "B1", level: "Intermediate" },
+    { sentence: "Although the journey was long, we arrived feeling surprisingly relaxed and cheerful.", meaningAr: "رغم أن الرحلة كانت طويلة، وصلنا نشعر بالاسترخاء والبهجة على نحو مفاجئ.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The manager suggested postponing the meeting until everyone had read the report.", meaningAr: "اقترح المدير تأجيل الاجتماع حتى يقرأ الجميع التقرير.", cefr: "B2", level: "Intermediate" },
+    { sentence: "She managed to finish the project despite having very little time available.", meaningAr: "تمكنت من إنهاء المشروع رغم أن الوقت المتاح كان قليلًا جدًا.", cefr: "B2", level: "Intermediate" },
+    { sentence: "If you had told me earlier, I would have helped you immediately.", meaningAr: "لو أخبرتني مبكرًا لكنت ساعدتك على الفور.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The new bridge will reduce travel time between the two cities significantly.", meaningAr: "سيقلل الجسر الجديد وقت السفر بين المدينتين كثيرًا.", cefr: "B2", level: "Intermediate" },
+    { sentence: "He apologised for the delay and promised to send the documents tonight.", meaningAr: "اعتذر عن التأخير ووعد بإرسال المستندات الليلة.", cefr: "B2", level: "Intermediate" },
+    { sentence: "Regular exercise not only improves your health but also reduces stress levels.", meaningAr: "الرياضة المنتظمة لا تحسن صحتك فحسب، بل تقلل مستويات التوتر أيضًا.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The company is looking for someone with experience in customer service.", meaningAr: "تبحث الشركة عن شخص لديه خبرة في خدمة العملاء.", cefr: "B2", level: "Intermediate" },
+    { sentence: "By the time we reached the station, the last train had already left.", meaningAr: "عندما وصلنا إلى المحطة كان القطار الأخير قد غادر بالفعل.", cefr: "B2", level: "Intermediate" },
+    { sentence: "She decided to apply for the job even though she lacked some experience.", meaningAr: "قررت التقدم للوظيفة رغم أنها تفتقر إلى بعض الخبرة.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The results were much better than anyone had expected at the beginning.", meaningAr: "كانت النتائج أفضل بكثير مما توقعه أي شخص في البداية.", cefr: "B2", level: "Intermediate" },
+    { sentence: "We should compare prices carefully before making such an expensive decision.", meaningAr: "ينبغي أن نقارن الأسعار بعناية قبل اتخاذ قرار مكلف كهذا.", cefr: "B2", level: "Intermediate" },
+    { sentence: "He has been working on this problem since early this morning.", meaningAr: "يعمل على هذه المشكلة منذ الصباح الباكر.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The museum offers free entry to students on the first Sunday monthly.", meaningAr: "يقدم المتحف دخولًا مجانيًا للطلاب في الأحد الأول من كل شهر.", cefr: "B2", level: "Intermediate" },
+    { sentence: "Unless the weather improves, we will have to cancel the outdoor event.", meaningAr: "ما لم يتحسن الطقس، سنضطر إلى إلغاء الفعالية الخارجية.", cefr: "B2", level: "Intermediate" },
+    { sentence: "She speaks three languages fluently and is now learning a fourth one.", meaningAr: "تتحدث ثلاث لغات بطلاقة وتتعلم الآن لغة رابعة.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The instructions were so confusing that nobody understood what to do.", meaningAr: "كانت التعليمات مربكة جدًا لدرجة أن أحدًا لم يفهم ما يجب فعله.", cefr: "B2", level: "Intermediate" },
+    { sentence: "They agreed to share the costs equally between the two families.", meaningAr: "اتفقوا على تقاسم التكاليف بالتساوي بين العائلتين.", cefr: "B2", level: "Intermediate" },
+    { sentence: "Working from home allows many parents to spend more time with children.", meaningAr: "يتيح العمل من البيت لكثير من الآباء قضاء وقت أطول مع الأطفال.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The report highlights several problems that need to be solved urgently.", meaningAr: "يسلط التقرير الضوء على عدة مشكلات تحتاج إلى حل عاجل.", cefr: "B2", level: "Intermediate" },
+    { sentence: "He was promoted because he consistently exceeded his monthly sales targets.", meaningAr: "رُقّي لأنه تجاوز باستمرار أهداف مبيعاته الشهرية.", cefr: "B2", level: "Intermediate" },
+    { sentence: "Please let me know whether you are able to attend the conference.", meaningAr: "أخبرني من فضلك إن كنت قادرًا على حضور المؤتمر.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The older I get, the more I appreciate spending time in nature.", meaningAr: "كلما تقدمت في السن، ازداد تقديري لقضاء الوقت في الطبيعة.", cefr: "B2", level: "Intermediate" },
+    { sentence: "She was offered the position after performing impressively in the final interview.", meaningAr: "عُرضت عليها الوظيفة بعد أداء مميز في المقابلة النهائية.", cefr: "B2", level: "Intermediate" },
+    { sentence: "We cannot afford to waste any more time discussing minor details today.", meaningAr: "لا نستطيع إضاعة مزيد من الوقت في مناقشة تفاصيل صغيرة اليوم.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The technology has changed the way people communicate with each other completely.", meaningAr: "غيرت التكنولوجيا طريقة تواصل الناس مع بعضهم تمامًا.", cefr: "B2", level: "Intermediate" },
+    { sentence: "He denied taking the money, but the evidence suggested otherwise quite clearly.", meaningAr: "أنكر أخذ المال، لكن الأدلة أشارت بوضوح إلى عكس ذلك.", cefr: "B2", level: "Intermediate" },
+    { sentence: "Students are encouraged to ask questions whenever they do not understand something.", meaningAr: "يُشجع الطلاب على طرح الأسئلة كلما لم يفهموا شيئًا.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The city council plans to plant thousands of trees along the river.", meaningAr: "يخطط مجلس المدينة لزراعة آلاف الأشجار على طول النهر.", cefr: "B2", level: "Intermediate" },
+    { sentence: "Despite the heavy traffic, she managed to arrive at the airport on time.", meaningAr: "رغم الازدحام الشديد، تمكنت من الوصول إلى المطار في الوقت المناسب.", cefr: "B2", level: "Intermediate" },
+    { sentence: "The committee concluded that the proposed reforms would require substantially greater investment than initially anticipated.", meaningAr: "خلصت اللجنة إلى أن الإصلاحات المقترحة ستتطلب استثمارًا أكبر بكثير مما كان متوقعًا في البداية.", cefr: "C1", level: "Proficient" },
+    { sentence: "Had the evidence been presented earlier, the outcome might have been entirely different.", meaningAr: "لو قُدمت الأدلة مبكرًا، لربما كانت النتيجة مختلفة تمامًا.", cefr: "C1", level: "Proficient" },
+    { sentence: "Her argument, though persuasive, overlooks several factors that complicate the underlying issue considerably.", meaningAr: "حجتها، رغم أنها مقنعة، تتجاهل عدة عوامل تعقد القضية الأساسية كثيرًا.", cefr: "C1", level: "Proficient" },
+    { sentence: "The phenomenon is widely attributed to a combination of economic and demographic pressures.", meaningAr: "تُعزى الظاهرة على نطاق واسع إلى مزيج من الضغوط الاقتصادية والديموغرافية.", cefr: "C1", level: "Proficient" },
+    { sentence: "Not only did the policy fail to achieve its objectives, it also created unforeseen complications.", meaningAr: "لم تفشل السياسة في تحقيق أهدافها فحسب، بل خلقت أيضًا تعقيدات غير متوقعة.", cefr: "C1", level: "Proficient" },
+    { sentence: "Researchers emphasise that correlation alone does not necessarily imply a causal relationship between variables.", meaningAr: "يؤكد الباحثون أن الارتباط وحده لا يعني بالضرورة علاقة سببية بين المتغيرات.", cefr: "C1", level: "Proficient" },
+    { sentence: "The novel explores the tension between individual ambition and collective responsibility in modern society.", meaningAr: "تستكشف الرواية التوتر بين الطموح الفردي والمسؤولية الجماعية في المجتمع الحديث.", cefr: "C1", level: "Proficient" },
+    { sentence: "Substantial progress has been made, yet significant obstacles remain before a lasting settlement emerges.", meaningAr: "أُحرز تقدم كبير، ومع ذلك تبقى عقبات مهمة قبل ظهور تسوية دائمة.", cefr: "C1", level: "Proficient" },
+    { sentence: "It is precisely this ambiguity that makes the contract vulnerable to conflicting interpretations.", meaningAr: "هذا الغموض بالضبط هو ما يجعل العقد عرضة لتفسيرات متضاربة.", cefr: "C1", level: "Proficient" },
+    { sentence: "The minister refused to comment on allegations that funds had been mismanaged deliberately.", meaningAr: "رفض الوزير التعليق على مزاعم بأن الأموال أُسيئت إدارتها عمدًا.", cefr: "C1", level: "Proficient" },
+    { sentence: "Advances in artificial intelligence are reshaping industries far beyond the technology sector itself.", meaningAr: "تعيد التطورات في الذكاء الاصطناعي تشكيل صناعات تتجاوز قطاع التكنولوجيا نفسه بكثير.", cefr: "C1", level: "Proficient" },
+    { sentence: "What distinguishes exceptional leaders is their capacity to remain decisive under considerable uncertainty.", meaningAr: "ما يميز القادة الاستثنائيين هو قدرتهم على البقاء حاسمين في ظل غموض كبير.", cefr: "C1", level: "Proficient" },
+    { sentence: "The findings contradict earlier assumptions about how consumers respond to price increases.", meaningAr: "تتعارض النتائج مع افتراضات سابقة حول كيفية استجابة المستهلكين لزيادات الأسعار.", cefr: "C1", level: "Proficient" },
+    { sentence: "Only after months of negotiation did both parties agree to the revised terms.", meaningAr: "لم يتفق الطرفان على الشروط المعدلة إلا بعد أشهر من التفاوض.", cefr: "C1", level: "Proficient" },
+    { sentence: "The documentary examines how small communities adapt when traditional industries gradually disappear.", meaningAr: "يفحص الفيلم الوثائقي كيف تتكيف المجتمعات الصغيرة عندما تختفي الصناعات التقليدية تدريجيًا.", cefr: "C1", level: "Proficient" },
+    { sentence: "His reluctance to delegate tasks ultimately undermined the efficiency of the entire department.", meaningAr: "أدى تردده في تفويض المهام في النهاية إلى تقويض كفاءة القسم بأكمله.", cefr: "C1", level: "Proficient" },
+    { sentence: "The proposal was rejected on the grounds that it lacked sufficient financial transparency.", meaningAr: "رُفض الاقتراح بحجة أنه يفتقر إلى الشفافية المالية الكافية.", cefr: "C1", level: "Proficient" },
+    { sentence: "Urban planners increasingly recognise that green spaces contribute substantially to residents' mental wellbeing.", meaningAr: "يدرك مخططو المدن بشكل متزايد أن المساحات الخضراء تساهم كثيرًا في الصحة النفسية للسكان.", cefr: "C1", level: "Proficient" },
+    { sentence: "The author's latest work represents a significant departure from her previous, more conventional style.", meaningAr: "يمثل أحدث أعمال الكاتبة انحرافًا مهمًا عن أسلوبها السابق الأكثر تقليدية.", cefr: "C1", level: "Proficient" },
+    { sentence: "Whether the measures will prove effective depends largely on how consistently they are implemented.", meaningAr: "يعتمد ما إذا كانت الإجراءات ستثبت فعاليتها إلى حد كبير على مدى اتساق تنفيذها.", cefr: "C1", level: "Proficient" },
+    { sentence: "The organisation has committed itself to reducing emissions across all its operations by half.", meaningAr: "التزمت المنظمة بخفض الانبعاثات في جميع عملياتها إلى النصف.", cefr: "C1", level: "Proficient" },
+    { sentence: "Critics argue that the legislation, however well intentioned, will disproportionately affect smaller businesses.", meaningAr: "يرى النقاد أن التشريع، مهما حسنت نواياه، سيؤثر بشكل غير متناسب على الشركات الأصغر.", cefr: "C1", level: "Proficient" },
+    { sentence: "She attributed her success less to natural talent than to sustained, disciplined effort over decades.", meaningAr: "عزت نجاحها إلى الجهد المستمر المنضبط عبر عقود أكثر من الموهبة الطبيعية.", cefr: "C1", level: "Proficient" },
+    { sentence: "The archive contains correspondence that sheds considerable light on decisions taken during the crisis.", meaningAr: "يحتوي الأرشيف على مراسلات تلقي ضوءًا كبيرًا على القرارات المتخذة أثناء الأزمة.", cefr: "C1", level: "Proficient" },
+    { sentence: "Rarely has a single discovery transformed scientific understanding so rapidly and so completely.", meaningAr: "نادرًا ما حول اكتشاف واحد الفهم العلمي بهذه السرعة وهذا الاكتمال.", cefr: "C1", level: "Proficient" },
+    { sentence: "The board expressed reservations about expanding into markets where regulatory conditions remain unpredictable.", meaningAr: "أبدى المجلس تحفظات بشأن التوسع في أسواق تظل فيها الظروف التنظيمية غير قابلة للتنبؤ.", cefr: "C1", level: "Proficient" },
+    { sentence: "His analysis draws heavily on data collected from households across three distinct regions.", meaningAr: "يعتمد تحليله كثيرًا على بيانات جُمعت من أسر في ثلاث مناطق مختلفة.", cefr: "C1", level: "Proficient" },
+    { sentence: "The treaty obliges signatories to resolve disputes through arbitration rather than unilateral action.", meaningAr: "تلزم المعاهدة الموقعين بحل النزاعات عبر التحكيم لا عبر إجراء أحادي.", cefr: "C1", level: "Proficient" },
+    { sentence: "Technological innovation alone cannot compensate for weaknesses in institutional governance and public trust.", meaningAr: "لا يستطيع الابتكار التكنولوجي وحده تعويض نقاط الضعف في الحوكمة المؤسسية وثقة الجمهور.", cefr: "C1", level: "Proficient" },
+    { sentence: "The exhibition juxtaposes contemporary works with artefacts dating back several thousand years.", meaningAr: "يقارن المعرض أعمالًا معاصرة بقطع أثرية تعود إلى آلاف السنين.", cefr: "C1", level: "Proficient" }
   ];
   // (c) Respond to a Situation — the user answers aloud as they would in
   // real life. The response is open, so scoring is keyword coverage of
@@ -1869,6 +1969,12 @@
       h += "<p><b>التصحيح — الترتيب الصحيح:</b></p><ol class='ltr'>" + (d.answer || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
       h += "<p>وضعت " + d.inPlace + " من " + (d.answer || []).length + " في موضعها الصحيح.</p>";
       h += "<p class='detail-en'>You placed " + d.inPlace + " of " + (d.answer || []).length + " in the right position.</p>";
+    } else if (d.kind === "repeat-sentence") {
+      h += L("السؤال:", "Question:", "استمع إلى الجملة ثم كررها بالضبط.", false);
+      h += L("الجملة الصحيحة:", "Correct sentence:", d.sentence || "", true);
+      if (d.meaningAr) h += "<p><b>الترجمة:</b> «" + esc(d.meaningAr) + "»</p>";
+      h += L(d.via === "typed" ? "ما كتبته:" : "ما قلته:", d.via === "typed" ? "What you typed:" : "What you said:", d.heard || "", true);
+      h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
     } else if (d.kind === "speak-line") {
       h += L("الجملة المطلوبة:", "Line to say:", d.line || "", true);
       h += "<p><b>ما قلته:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "لم يُسمع كلام واضح") + "</p>";
@@ -2885,21 +2991,24 @@
         advListenDlg[ref.dialogueId] = true;
         advListenPool.push(ref);
       });
-      pickFresh(advListenPool, 2, function (r) { return "advlisten:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
+      pickFresh(advListenPool, 1, function (r) { return "advlisten:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
         var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
         if (!d || !d.lines[ref.li]) return;
         drawnKeys.push("advlisten:" + ref.dialogueId + ":" + ref.li, "dlg:" + d.id);
         addListenItem(d, { l: d.lines[ref.li], i: ref.li }, "Proficient");
       });
-      var listenPool = unseenFirst(shuffled.filter(function (d) {
-        return freeDlg(d) && d.lines.length && d.lines.some(function (l) { return l.en && l.en.trim().length >= 10; });
-      })).slice(0, 2);
-      listenPool.forEach(function (d) {
-        var longLines = longLinesOf(d);
-        if (!longLines.length) return;
-        var pick = longLines[Math.floor(Math.random() * longLines.length)];
-        drawnKeys.push("dlg:" + d.id);
-        addListenItem(d, pick, "Intermediate");
+      // Round 3.67: 3 REPEAT-SENTENCE questions (Listening) — one each
+      // at B1, B2, C1, drawn at random from the 90-sentence bank
+      // (unseen-first; distinct sentences guaranteed by distinct levels).
+      ["B1", "B2", "C1"].forEach(function (cefr) {
+        var item = pickFreshOne(REPEAT_SENTENCES.filter(function (x) { return x.cefr === cefr; }),
+          function (x) { return "repeat:" + x.sentence; });
+        if (!item) return;
+        drawnKeys.push("repeat:" + item.sentence);
+        qs.push({ skill: "Listening", skillAr: "استماع", repeat: true, level: item.level, cefr: item.cefr,
+          sentence: item.sentence, meaningAr: item.meaningAr,
+          prompt: "استمع إلى الجملة، ثم كررها بالضبط من ذاكرتك:",
+          promptEn: "Listen to the sentence, then repeat it exactly from memory:" });
       });
       // Round 3.10 (fix 7): Reading is now PASSAGE comprehension (APEUni
       // style) — one passage per difficulty level (easy / intermediate /
@@ -3037,12 +3146,12 @@
       // Round 3.10 (fix 8): five more PTE-style types — 1 of each per run.
       // The test grows 20 -> 25 questions, as approved. Final counts
       // (round 3.11 — FOUR skills only):
-      // Listening 6 (4 + SMW + HIW), Reading 9 (4 passages + reorder + 4
+      // Listening 6 (1 listen-MCQ + 3 repeat-sentence B1/B2/C1 + SMW + HIW), Reading 9 (4 passages + reorder + 4
       // vocab-in-context), Speaking 4 (2 + situation + image), Writing 6
       // (4 grammar + 2 writing prompts).
       // Round 3.14: at least 2 ADVANCED (C1, Proficient) questions in
-      // EVERY section, guaranteed by fixed slots — Listening: 2 curated
-      // listen-lines; Reading: 1 C1 passage + 1 advanced reorder;
+      // EVERY section, guaranteed by fixed slots — Listening: 1 curated listen-line +
+      // the C1 repeat-sentence; Reading: 1 C1 passage + 1 advanced reorder;
       // Speaking: 1 curated speak-line + the (now advanced) RTS
       // situation; Writing: 2 fixed advanced grammar items. Total stays
       // 25, scoring unchanged, every question tagged with its level.
@@ -3134,7 +3243,7 @@
         // Round 3.14: show this question's level on every question screen
         // (small bilingual label). "المستوى" first, then the level name in
         // Arabic + English + its CEFR range.
-        stage.appendChild(mkEl("p", "muted q-level", "المستوى: " + levelChip(q.level || "Intermediate")));
+        stage.appendChild(mkEl("p", "muted q-level", "المستوى: " + (q.cefr ? q.cefr + " · " : "") + levelChip(q.level || "Intermediate")));
         var box = mkEl("div", "card placement-q");
         box.innerHTML = "<p class='quiz-q'><b>" + esc(q.prompt) + "</b></p>" +
           // Round 3.2 (bug 5): never render promptEn when it equals prompt.
@@ -3197,6 +3306,91 @@
           var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "اعرض النتيجة 🏁" : "السؤال التالي →");
           next.addEventListener("click", function () { App.stopAudio(); idx++; show(); });
           box.appendChild(next);
+        }
+        if (q.repeat) {
+          // Repeat Sentence (Listening): sentence is NEVER shown before
+          // answering. Play (TTS) -> repeat by mic (scored similarity)
+          // or type it (fallback, always available). Score feeds
+          // Listening; ok = score >= 70, like speaking.
+          var repPlayed = false, repDone = false;
+          var repBtn = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
+          var repNote = mkEl("p", "small muted listen-note", "استمع أولًا، ثم كرر الجملة بصوتك أو اكتبها.");
+          repBtn.addEventListener("click", function () {
+            repBtn.textContent = "⏸ إيقاف"; repBtn.classList.add("playing");
+            repNote.textContent = "▶️ يشغّل الجملة الآن...";
+            App.speak(q.sentence, {}).then(function (ok) {
+              repBtn.textContent = "🔊 استمع مرة أخرى"; repBtn.classList.remove("playing");
+              if (ok) { repPlayed = true; repNote.textContent = "الآن كرر الجملة بالضبط — بالميكروفون أو بالكتابة."; }
+              else repNote.textContent = "⚠️ لم يعمل الصوت — تأكد من أن الصوت مفتوح في جهازك وحاول مرة أخرى، أو جرّب من Chrome.";
+            });
+          });
+          box.appendChild(repBtn);
+          if (App.speedSelectorHtml) box.appendChild(mkEl("span", "", App.speedSelectorHtml()));
+          box.appendChild(repNote);
+          if (!srSupported()) box.appendChild(mkEl("div", "", srNote()));
+          var repOut = mkEl("div", "rec-result");
+          var repTa = mkEl("textarea", "ltr");
+          repTa.setAttribute("dir", "ltr"); repTa.setAttribute("lang", "en");
+          repTa.placeholder = "أو اكتب الجملة التي سمعتها هنا...";
+          repTa.rows = 2;
+          function repFinish(heard, sc, via) {
+            if (repDone) return;
+            repDone = true;
+            var okRep = sc >= 70;
+            answers.push({ skill: q.skill, level: q.level, ok: okRep, score: sc,
+              detail: { kind: "repeat-sentence", sentence: q.sentence, meaningAr: q.meaningAr || "", heard: heard || "", via: via, score: sc } });
+            fb.innerHTML = explainHtml(okRep, q.sentence,
+              "درجتك في الاستماع والتكرار: <b>" + sc + "%</b>." + (q.meaningAr ? " الترجمة: «" + esc(q.meaningAr) + "»" : ""),
+              "Your listen-and-repeat score: <b>" + sc + "%</b>.", false, "");
+            fb.className = "quiz-feedback " + (okRep ? "ok" : "no");
+            repBtn.disabled = true; repRec.disabled = true; repType.disabled = true; repSkip.disabled = true; repTa.disabled = true;
+            goNext();
+          }
+          var repRec = mkEl("button", "btn btn-gold", "🎙️ كرر بصوتك");
+          repRec.addEventListener("click", function () {
+            if (repDone) return;
+            if (!repPlayed) { repNote.textContent = "استمع إلى الجملة أولًا 🎧"; return; }
+            App.stopAudio();
+            recordOnce(q.sentence, repOut, function (res) {
+              if (!res) {
+                fb.innerHTML = "<div class='explain-block'><p>لم يتم تسجيل إجابة. يمكنك المحاولة مرة أخرى، أو كتابة الجملة، أو التخطي.</p>" +
+                  "<p class='explain-en'>No answer was recorded. Try again, type the sentence, or skip.</p></div>";
+                return;
+              }
+              repFinish(res.heard, res.result.score, "mic");
+            });
+          });
+          var repType = mkEl("button", "btn btn-ghost", "✓ قيّم ما كتبته");
+          repType.addEventListener("click", function () {
+            if (repDone) return;
+            if (!repPlayed) { repNote.textContent = "استمع إلى الجملة أولًا 🎧"; return; }
+            if (!repTa.value.trim()) { fb.textContent = "اكتب الجملة التي سمعتها أولًا"; fb.className = "quiz-feedback no"; return; }
+            App.stopAudio();
+            repFinish(repTa.value.trim(), App.scoreText(repTa.value, q.sentence).score, "typed");
+          });
+          var repSkip = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
+          repSkip.addEventListener("click", function () {
+            if (repDone) return;
+            repDone = true;
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: null, skipped: true,
+              detail: { kind: "repeat-sentence", skipped: true, label: qShortLabel(q) } });
+            fb.innerHTML = skipExplainHtml();
+            repBtn.disabled = true; repRec.disabled = true; repType.disabled = true; repSkip.disabled = true; repTa.disabled = true;
+            goNext();
+          });
+          var rowR = mkEl("div");
+          rowR.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+          rowR.appendChild(repRec); rowR.appendChild(repSkip);
+          box.appendChild(rowR);
+          box.appendChild(repOut);
+          box.appendChild(repTa);
+          var rowR2 = mkEl("div");
+          rowR2.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+          rowR2.appendChild(repType);
+          box.appendChild(rowR2);
+          box.appendChild(fb);
+          stage.appendChild(box);
+          return;
         }
         if (q.speak) {
           // Speaking: say the line aloud; scored by recordOnce (bestScore).
