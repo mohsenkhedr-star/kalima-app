@@ -84,7 +84,7 @@
   function passwordProblems(pass) {
     pass = pass || "";
     var problems = [];
-    if (pass.length < 8) problems.push("٨ أحرف على الأقل");
+    if (pass.length < 8) problems.push("8 أحرف على الأقل");
     if (!/[A-Za-z]/.test(pass)) problems.push("حرف واحد على الأقل");
     if (!/[0-9]/.test(pass)) problems.push("رقم واحد على الأقل");
     return problems;
@@ -95,7 +95,7 @@
     var map = {
       "auth/email-already-in-use": "هذا البريد الإلكتروني مسجَّل من قبل — سجّل الدخول بدل إنشاء حساب جديد.",
       "auth/invalid-email": "اكتب بريدًا إلكترونيًا صحيحًا.",
-      "auth/weak-password": "كلمة المرور ضعيفة — لازم ٨ أحرف على الأقل وفيها حرف ورقم.",
+      "auth/weak-password": "كلمة المرور ضعيفة — لازم 8 أحرف على الأقل وفيها حرف ورقم.",
       "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني — أنشئ حسابًا جديدًا.",
       "auth/wrong-password": "كلمة المرور غير صحيحة — حاول مرة أخرى.",
       "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة — تأكد وحاول مرة أخرى.",

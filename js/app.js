@@ -814,8 +814,8 @@
      ["#/news", "📰", "أخبار اليوم", "Live News", "أخبار اليوم بالإنجليزية المبسطة مع عبارات من الميديا"],
      ["#/podcast", "🎧", "Podcast", "Podcast", "حلقات إنجليزية مبسطة مع النص والكلمات المفتاحية وأسئلة فهم"],
      ["#/books", "📚", "كتبي", "My Books", "تصفّح الكتب وافتح الحوارات المصورة"],
-     ["#/practice", "🏋️", "تدرّب", "Practice", "١٤ وضع تدريب: استماع، نطق، كتابة، مفردات"],
-     ["#/plan", "🗓️", "خطتي — ٣٠ يوم", "My 30-Day Plan", "خطة يومية تُوصلك إلى الطلاقة خطوة بخطوة"],
+     ["#/practice", "🏋️", "تدرّب", "Practice", "14 وضع تدريب: استماع، نطق، كتابة، مفردات"],
+     ["#/plan", "🗓️", "خطتي — 30 يوم", "My 30-Day Plan", "خطة يومية تُوصلك إلى الطلاقة خطوة بخطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
      ["#/exam", "🎓", "تدريب الامتحانات", "Exam Practice", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
       .forEach(function (c) {
@@ -850,7 +850,7 @@
       ds.forEach(function (d) { view.appendChild(dlgRow(d, { done: !!done[d.id] })); });
       var sub = el("div", "card center");
       sub.innerHTML = "<p>أكمل تدريبك على كل الحوارات والجمل والأفلام — الموقع مجانًا للتدريب والتعليم.</p>" +
-        '<a class="btn btn-gold" href="#/membership">اشترك — $٤٫٩٩/شهر</a>';
+        '<a class="btn btn-gold" href="#/membership">اشترك — $4٫99/شهر</a>';
       view.appendChild(sub);
     });
   }
@@ -1385,11 +1385,11 @@
       '<div class="card"><h3>🆓 مجاني</h3><p class="price-tag">$0</p><p>الموقع مجانًا للتدريب والتعليم.</p><ul><li>حوارات من الحياة اليومية</li><li>جمل يومية مع النطق والترجمة</li><li>أسئلة من بنك التدريب على الامتحانات</li><li>تعلم من الأفلام وأخبار اليوم وPodcast</li><li>اختبار تحديد المستوى</li><li>بطاقات المفردات الأساسية</li></ul>' +
       (u ? "<p><span class='badge-free'>باقتك الحالية</span></p>" : '<p><a class="btn btn-teal" href="#/auth">سجّل مجانًا</a></p>') + "</div>" +
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
-      "<ul><li>كل الحوارات الـ " + arDigits((KALIMA.content || []).length) + "</li><li>كل الجمل اليومية الـ " + arDigits((KALIMA.phrases || []).length) + " مع النطق والترجمة</li><li>كل أوضاع التدريب الـ ١٤</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ ٣٠ يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
+      "<ul><li>كل الحوارات الـ " + arDigits((KALIMA.content || []).length) + "</li><li>كل الجمل اليومية الـ " + arDigits((KALIMA.phrases || []).length) + " مع النطق والترجمة</li><li>كل أوضاع التدريب الـ 14</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ 30 يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
       '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
       '<p class="small muted">الدفع لم يُوصَّل بعد — لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد. اضغط «اشترك» وسنسجّل اهتمامك ونُبلغك فور تفعيل الدفع. لن يتم أي خصم الآن.</p></div>' +
       "</div>" +
-      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $٨٫٩٩، الأجزاء $٦٫٩٩–$٧٫٩٩، المجموعة الكاملة $٢٤٫٩٩. الاشتراك الشهري للموقع منفصل عن شراء الكتب.</p></div>' +
+      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $8٫99، الأجزاء $6٫99–$7٫99، المجموعة الكاملة $24٫99. الاشتراك الشهري للموقع منفصل عن شراء الكتب.</p></div>' +
       (u ? '<div class="card"><h3>📷 صورتك · Your photo</h3><p class="muted">صورتك تظهر في تقرير نتيجة اختبار تحديد المستوى وفي حسابك. اضغط على المربع لرفع صورة من جهازك — وإلا يبقى فارغًا.</p><div class="report-photo" id="profile-photo">' + profilePhotoSquareHtml(null) + '</div></div>' : "");
     view.appendChild(wrap);
     if (u) wireProfilePhoto(wrap.querySelector("#profile-photo"));
@@ -1414,7 +1414,7 @@
       '<div class="pass-rules" id="f-pass-rules" hidden>' +
       '<p class="pass-rules-title">كلمة مرور قوية — لازم تحتوي على:</p>' +
       '<ul>' +
-      '<li data-rule="len"><span class="rule-mark">○</span> ٨ أحرف على الأقل</li>' +
+      '<li data-rule="len"><span class="rule-mark">○</span> 8 أحرف على الأقل</li>' +
       '<li data-rule="letter"><span class="rule-mark">○</span> حرف واحد على الأقل (a–z)</li>' +
       '<li data-rule="digit"><span class="rule-mark">○</span> رقم واحد على الأقل (0–9)</li>' +
       '</ul></div>' +
@@ -1470,7 +1470,7 @@
       var pass = passInput.value;
       var name = wrap.querySelector("#f-name").value;
       if (mode === "up" && !passValid(pass)) {
-        err.textContent = "كلمة المرور ضعيفة — لازم ٨ أحرف على الأقل وفيها حرف ورقم.";
+        err.textContent = "كلمة المرور ضعيفة — لازم 8 أحرف على الأقل وفيها حرف ورقم.";
         refreshPassRules();
         return;
       }
@@ -1490,8 +1490,8 @@
   // chip): jump straight to that stage's day, remember it as the current
   // day, and highlight + scroll to its card. An invalid day is ignored.
   function vPlan(dayArg) {
-    view.appendChild(el("h2", "section-title", bi("خطتي — ٣٠ يوم", "My 30-Day Plan")));
-    view.appendChild(el("p", "muted", "كل يوم حوارين وتدريبين. أيام المراجعة ٧ و١٤ و٢١، واليوم ٣٠ اختبار نهائي وشهادة."));
+    view.appendChild(el("h2", "section-title", bi("خطتي — 30 يوم", "My 30-Day Plan")));
+    view.appendChild(el("p", "muted", "كل يوم حوارين وتدريبين. أيام المراجعة 7 و14 و21، واليوم 30 اختبار نهائي وشهادة."));
     var deepDay = null;
     if (dayArg) {
       var m = /^day-(\d+)$/.exec(dayArg);
@@ -1535,7 +1535,7 @@
       card.innerHTML =
         '<div class="line-en">' + esc(p.en) + "</div>" +
         "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" +
-        '<p><a class="btn btn-gold" href="#/membership">اشترك لتسمع هذه الجملة — $٤٫٩٩/شهر</a></p>';
+        '<p><a class="btn btn-gold" href="#/membership">اشترك لتسمع هذه الجملة — $4٫99/شهر</a></p>';
       return card;
     }
     card.innerHTML =

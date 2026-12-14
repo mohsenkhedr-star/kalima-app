@@ -345,11 +345,11 @@
     { id: "phrasal-drill", titleEn: "Phrasal Verb Drill", titleAr: "تحدّي الأفعال المركبة", skill: "Vocabulary", desc: "بطاقات سريعة: الفعل أولًا، ويظهر المعنى عند الضغط.", icon: "⚡" },
     { id: "idiom-drill", titleEn: "Idiom Drill", titleAr: "تحدّي التعابير", skill: "Vocabulary", desc: "بطاقات التعابير الإنجليزية ومعانيها بالعربية.", icon: "💡" },
     { id: "order-dialogue", titleEn: "Order the Dialogue", titleAr: "رتّب الحوار", skill: "Reading", desc: "الأسطر مختلطة — اضغط عليها بالترتيب الصحيح.", icon: "🔢" },
-    { id: "zen", titleEn: "Zen Practice", titleAr: "تدرّب على دفعات", skill: "Mixed", desc: "٥ حوارات متتالية بأسئلة سريعة، ثم أعد الأخطاء فقط.", icon: "🧘" },
+    { id: "zen", titleEn: "Zen Practice", titleAr: "تدرّب على دفعات", skill: "Mixed", desc: "5 حوارات متتالية بأسئلة سريعة، ثم أعد الأخطاء فقط.", icon: "🧘" },
     { id: "read-aloud", titleEn: "Read Aloud", titleAr: "اقرأ بصوت عالٍ", skill: "Speaking", desc: "اقرأ الجملة بصوت عالٍ واحصل على درجتك كلمة كلمة.", icon: "📖" },
     { id: "repeat-sentence", titleEn: "Repeat the Sentence", titleAr: "كرر الجملة", skill: "Listening", desc: "استمع إلى الجملة مرة واحدة، ثم كررها من ذاكرتك.", icon: "🔁" },
-    { id: "vocab-review", titleEn: "Vocabulary Review", titleAr: "مراجعة المفردات", skill: "Vocabulary", desc: "بطاقات جميع الأفعال المركبة والتعابير — ٢٠ في الصفحة.", icon: "🃏" },
-    { id: "challenge", titleEn: "Challenge Test", titleAr: "اختبار التحدي", skill: "Mixed", desc: "اختبار مختلط ١٤ سؤال من كل الكتب — قراءة وكتابة واستماع ونطق.", icon: "🏆" },
+    { id: "vocab-review", titleEn: "Vocabulary Review", titleAr: "مراجعة المفردات", skill: "Vocabulary", desc: "بطاقات جميع الأفعال المركبة والتعابير — 20 في الصفحة.", icon: "🃏" },
+    { id: "challenge", titleEn: "Challenge Test", titleAr: "اختبار التحدي", skill: "Mixed", desc: "اختبار مختلط 14 سؤال من كل الكتب — قراءة وكتابة واستماع ونطق.", icon: "🏆" },
   ];
   function modeById(id) {
     for (var i = 0; i < MODES.length; i++) if (MODES[i].id === id) return MODES[i];
@@ -360,7 +360,7 @@
   function renderHub(el) {
     stopAudio();
     el.appendChild(mkEl("h2", "section-title", App.bi("تدرّب 🏋️", "Practice")));
-    el.appendChild(mkEl("p", "muted", "١٤ وضع تدريب على الحوارات. اختر الوضع الذي يناسبك — وتستخدم التدريبات الحوارات المجانية المتاحة لك (أول ٣ في كل كتاب) إن لم تكن مشتركًا بعد."));
+    el.appendChild(mkEl("p", "muted", "14 وضع تدريب على الحوارات. اختر الوضع الذي يناسبك — وتستخدم التدريبات الحوارات المجانية المتاحة لك (أول 3 في كل كتاب) إن لم تكن مشتركًا بعد."));
     // No sign-in needed anywhere here: progress saves in this browser.
     // Signing in (header button, optional) only syncs it across devices
     // once Firebase is live.
@@ -727,7 +727,7 @@
     var wrong = [];
     var idx = 0, score = 0, total = 0;
     var head = mkEl("div", "card");
-    head.innerHTML = "<h2>🧘 " + esc(mode.titleAr) + "</h2><p class='muted'>٥ حوارات متتالية، سؤال سريع على كل حوار. وفي النهاية سنعيد الأخطاء فقط.</p>";
+    head.innerHTML = "<h2>🧘 " + esc(mode.titleAr) + "</h2><p class='muted'>5 حوارات متتالية، سؤال سريع على كل حوار. وفي النهاية سنعيد الأخطاء فقط.</p>";
     el.appendChild(head);
     var prog = mkEl("p", "muted");
     el.appendChild(prog);
@@ -1012,7 +1012,7 @@
   }
   // Writing prompts (2 of 14 are picked at random each run).
   var WRITING_PROMPTS = [
-    { ar: "اكتب رسالة قصيرة إلى زميلك في العمل تؤكد فيها اجتماع الغد الساعة ١٠ وتطلب منه إحضار التقرير.",
+    { ar: "اكتب رسالة قصيرة إلى زميلك في العمل تؤكد فيها اجتماع الغد الساعة 10 وتطلب منه إحضار التقرير.",
       en: "Write a short message to a colleague confirming the meeting tomorrow at 10 and asking them to bring the report.",
       keywords: ["meeting", "tomorrow", "10", "report"], minWords: 12 },
     { ar: "اكتب جملتين أو ثلاثًا تعرّف فيها بنفسك إلى جار جديد.",
@@ -1024,7 +1024,7 @@
     { ar: "اكتب جملتين أو ثلاثًا عمّا فعلته في عطلة نهاية الأسبوع الماضية.",
       en: "Write 2–3 sentences describing what you did last weekend.",
       keywords: ["weekend", "went", "saturday", "sunday"], minWords: 12 },
-    { ar: "اكتب رسالة قصيرة إلى عيادة الطبيب تطلب فيها موعدًا يوم الثلاثاء الساعة ٤، وتشرح أن لديك ألمًا في ظهرك.",
+    { ar: "اكتب رسالة قصيرة إلى عيادة الطبيب تطلب فيها موعدًا يوم الثلاثاء الساعة 4، وتشرح أن لديك ألمًا في ظهرك.",
       en: "Write a short message to a doctor's clinic asking for an appointment on Tuesday at 4, explaining you have back pain.",
       keywords: ["doctor", "appointment", "tuesday", "pain"], minWords: 12 },
     { ar: "اكتب جملتين أو ثلاثًا عن خطتك لعطلة الصيف: إلى أين ستذهب ومع مَن وماذا ستفعل.",
@@ -1965,7 +1965,7 @@
     "<div class='report-idinfo'>" +
     "<p class='report-level'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
     "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
-    "<p class='muted'>اختبار تحديد المستوى · ٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة</p>" +
+    "<p class='muted'>اختبار تحديد المستوى · 25 سؤالًا — استماع، قراءة، تحدث، كتابة</p>" +
     (when ? "<p class='muted'>تاريخ الاختبار: " + esc(when) + "</p>" : "") +
     "</div>" +
     "<div class='overall-badge'>" +
@@ -2649,7 +2649,7 @@
     });
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
-    el.appendChild(mkEl("p", "muted", "٢٥ سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي ٧ دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
+    el.appendChild(mkEl("p", "muted", "25 سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي 7 دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
     el.appendChild(start);
@@ -3463,7 +3463,7 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("كلماتي 🃏", "My Words")));
-    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من كل الحوارات — ٢٠ في الصفحة. اضغط «أعرفها» أو «لا أعرفها بعد» لنحفظ تقدّمك."));
+    el.appendChild(mkEl("p", "muted", "بطاقات الأفعال المركبة والتعابير من كل الحوارات — 20 في الصفحة. اضغط «أعرفها» أو «لا أعرفها بعد» لنحفظ تقدّمك."));
     var tab = "pv";
     var page = 0;
     var PER = 20;
@@ -3671,7 +3671,7 @@
             (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "") +
             (locked ? "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" : "");
           if (locked) {
-            var sub = mkEl("a", "btn btn-gold", "اشترك لتفتح هذا السؤال — $٤٫٩٩/شهر");
+            var sub = mkEl("a", "btn btn-gold", "اشترك لتفتح هذا السؤال — $4٫99/شهر");
             sub.href = "#/membership";
             card.appendChild(sub);
           } else {
@@ -3892,9 +3892,9 @@
         var isEssay = item.type === "Write Essay";
         var min = isEssay ? 150 : 10, max = isEssay ? 300 : 20;
         card.innerHTML = "<p class='ltr' dir='ltr'>" + esc(item.promptEn) + "</p>" +
-          '<p class="muted">' + (isEssay ? "اكتب ٢٠٠–٣٠٠ كلمة." : "لخّص في جملة واحدة (١٠–٢٠ كلمة).") + "</p><p class='muted ltr'>" + (isEssay ? "Write 200–300 words." : "Summarize in one sentence (10–20 words).") + "</p>" +
+          '<p class="muted">' + (isEssay ? "اكتب 200–300 كلمة." : "لخّص في جملة واحدة (10–20 كلمة).") + "</p><p class='muted ltr'>" + (isEssay ? "Write 200–300 words." : "Summarize in one sentence (10–20 words).") + "</p>" +
           '<textarea id="pte-ta" rows="6" dir="ltr" lang="en" style="text-align:left" placeholder="اكتب هنا..."></textarea>' +
-          '<p><span id="pte-wc" class="small muted">٠ كلمة</span> ' +
+          '<p><span id="pte-wc" class="small muted">0 كلمة</span> ' +
           '<button class="btn btn-teal" id="pte-save">حفظ وتقييم أولي</button></p>' +
           '<p class="quiz-feedback" id="pte-fb"></p>';
         var ta = card.querySelector("#pte-ta");
@@ -3997,7 +3997,7 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبار التحدي 🏆", "Challenge Test")));
-    el.appendChild(mkEl("p", "muted", "١٤ سؤالًا مختلطًا من كل الكتب: ٦ أسئلة فهم، ٤ «املأ الفراغ» (أفعال مركبة)، ٢ «رتّب الحوار» بعد الاستماع إليه، ٢ «سجّل وقارن». تُحفَظ النتيجة في تقدّمك."));
+    el.appendChild(mkEl("p", "muted", "14 سؤالًا مختلطًا من كل الكتب: 6 أسئلة فهم، 4 «املأ الفراغ» (أفعال مركبة)، 2 «رتّب الحوار» بعد الاستماع إليه، 2 «سجّل وقارن». تُحفَظ النتيجة في تقدّمك."));
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ خذ نفسًا عميقًا وابدأ 😄</p><button class='btn btn-gold' id='ch-start'>ابدأ التحدي</button>";
     el.appendChild(start);
