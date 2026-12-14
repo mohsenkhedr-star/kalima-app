@@ -3746,7 +3746,7 @@
     // lock card instead of the item.
     if (!subscribed() && !App.isBankItemFree(item)) {
       el.innerHTML = "";
-      var price = ((window.KALIMA && KALIMA.subscription && KALIMA.subscription.price) || 4.99);
+      var price = ((window.KALIMA && KALIMA.subscription && KALIMA.subscription.price) || 2.99);
       var lock = mkEl("div", "card center");
       lock.innerHTML = "<div style='font-size:2.4rem'>🔒</div>" +
         "<h2>هذا السؤال للمشتركين</h2>" +

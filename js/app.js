@@ -1827,7 +1827,7 @@
     view.appendChild(listCard);
     var foot = el("div", "card center");
     foot.innerHTML = '<a class="btn btn-teal" href="#/phrases">كل الجمل اليومية</a> ' +
-      (lockedCount ? '<a class="btn btn-gold" href="#/membership">اشترك — $4.99/شهر</a>' : "");
+      (lockedCount ? '<a class="btn btn-gold" href="#/membership">اشترك — $2.99/شهر</a>' : "");
     view.appendChild(foot);
 
     var playBtn = player.querySelector("#listen-play");

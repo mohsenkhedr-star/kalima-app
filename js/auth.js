@@ -1,6 +1,6 @@
 // Auth: Firebase Auth (email/password) when firebase-config.js is filled in,
 // otherwise DEMO MODE (local accounts in this browser only, clearly labelled).
-// v1: every account is Free tier (subscribed:false). The $4.99/month
+// v1: every account is Free tier (subscribed:false). The $2.99/month
 // subscription unlock flow is an open item (payment provider undecided).
 (function () {
   var LS_USERS = "kalima_demo_users";
