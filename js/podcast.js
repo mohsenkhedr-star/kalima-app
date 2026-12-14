@@ -19,7 +19,7 @@
 
   function loadPodcast() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/podcast.json?v=3.35").then(function (r) {
+    return fetch("data/podcast.json?v=3.62").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });
@@ -80,7 +80,7 @@
         '(صوت أمريكا) — ملكية عامة مع ذكر المصدر، وتُقرأ بسرعة أبطأ من الإنجليزية المعتادة.</p>';
       el.appendChild(head);
 
-      var state = { level: (LEVELS.indexOf(arg) !== -1 ? arg : "all") };
+      var state = { level: (LEVELS.indexOf(arg) !== -1 ? arg : "all"), q: "", shown: 20 };
       var bar = document.createElement("div");
       bar.className = "card pod-filters";
       var counts = { all: items.length };
@@ -93,9 +93,15 @@
         b.className = "btn btn-ghost" + (state.level === d.id ? " tab-active" : "");
         b.textContent = d.label + " (" + (counts[d.id] || 0) + ")";
         b.setAttribute("data-level", d.id);
-        b.addEventListener("click", function () { state.level = d.id; draw(); });
+        b.addEventListener("click", function () { state.level = d.id; state.shown = 20; draw(); });
         bar.appendChild(b);
       });
+      var search = document.createElement("input");
+      search.type = "search"; search.placeholder = "ابحث في الحلقات…";
+      search.setAttribute("aria-label", "ابحث في الحلقات");
+      search.style.cssText = "flex:1 1 180px;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit";
+      search.addEventListener("input", function () { state.q = search.value.trim().toLowerCase(); state.shown = 20; draw(); });
+      bar.appendChild(search);
       var countEl = document.createElement("span");
       countEl.className = "muted";
       bar.appendChild(countEl);
@@ -110,7 +116,9 @@
           b.classList.toggle("tab-active", b.getAttribute("data-level") === state.level);
         });
         var f = items.filter(function (ep) {
-          return state.level === "all" || ep.level === state.level;
+          if (state.level !== "all" && ep.level !== state.level) return false;
+          if (!state.q) return true;
+          return (ep.titleEn + " " + ep.titleAr + " " + (ep.series || "")).toLowerCase().indexOf(state.q) !== -1;
         });
         countEl.textContent = f.length + " حلقة";
         list.innerHTML = "";
@@ -118,7 +126,15 @@
           list.innerHTML = '<div class="card center"><p>لا توجد حلقات في هذا المستوى بعد.</p></div>';
           return;
         }
-        f.forEach(function (ep) { list.appendChild(episodeCard(ep)); });
+        f.slice(0, state.shown).forEach(function (ep) { list.appendChild(episodeCard(ep)); });
+        if (f.length > state.shown) {
+          var more = document.createElement("button");
+          more.type = "button"; more.className = "btn btn-ghost";
+          more.textContent = "عرض المزيد (" + (f.length - state.shown) + " حلقة متبقية)";
+          more.style.cssText = "display:block;margin:0 auto 1rem";
+          more.addEventListener("click", function () { state.shown += 20; draw(); });
+          list.appendChild(more);
+        }
       }
       draw();
 
