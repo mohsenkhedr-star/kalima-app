@@ -21,7 +21,7 @@
 
   function loadClips() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/clips.json?v=3.68").then(function (r) {
+    return fetch("data/clips.json?v=3.72").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });

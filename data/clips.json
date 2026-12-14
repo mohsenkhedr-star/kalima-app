@@ -1,60 +1,80 @@
 [
  {
-  "end": 52,
+  "end": 41,
   "id": "CLIP-001",
   "kind": "film",
   "kindAr": "فيلم",
   "level": "A2",
   "lines": [
    {
-    "ar": "أيها الضابط، هل يمكنك أن تدلّني على الطريق إلى ثري ريفرز؟",
+    "speaker": "Driver",
     "en": "Officer, can you tell me the way to Three Rivers?",
-    "speaker": "Driver"
+    "ar": "أيها الضابط، هل يمكنك أن تدلّني على الطريق إلى ثري ريفرز؟"
    },
    {
-    "ar": "نحو ميلين حتى أول تقاطع رئيسي، ثم انعطف يسارًا. المسافة نحو ستين ميلًا.",
-    "en": "About two miles to the first main intersection, then turn left. It's about sixty miles.",
-    "speaker": "Sheriff"
+    "speaker": "Sheriff",
+    "en": "About two miles to the first main intersection, then turn left.",
+    "ar": "نحو ميلين حتى أول تقاطع رئيسي، ثم انعطف يسارًا."
    },
    {
-    "ar": "شكرًا. ما اسم هذه البلدة؟",
+    "speaker": "Sheriff",
+    "en": "It's about sixty miles.",
+    "ar": "المسافة نحو ستين ميلًا."
+   },
+   {
+    "speaker": "Driver",
     "en": "Thanks. What town is this?",
-    "speaker": "Driver"
+    "ar": "شكرًا. ما اسم هذه البلدة؟"
    },
    {
-    "ar": "«فجأة» (Suddenly).",
+    "speaker": "Sheriff",
     "en": "Suddenly.",
-    "speaker": "Sheriff"
+    "ar": "«فجأة» (Suddenly)."
    },
    {
-    "ar": "فجأة ماذا؟",
+    "speaker": "Driver",
     "en": "Suddenly what?",
-    "speaker": "Driver"
+    "ar": "فجأة ماذا؟"
    },
    {
-    "ar": "لا، لا، هذا هو الاسم.",
+    "speaker": "Sheriff",
     "en": "No, no, that's the name.",
-    "speaker": "Sheriff"
+    "ar": "لا، لا، هذا هو الاسم."
    },
    {
-    "ar": "إنه اسم مضحك لبلدة.",
+    "speaker": "Driver",
     "en": "That's a funny name for a town.",
-    "speaker": "Driver"
+    "ar": "إنه اسم مضحك لبلدة."
    },
    {
-    "ar": "بقية من الأيام القديمة. هكذا كانت الأمور تحدث هنا — فجأة.",
-    "en": "Hangover from the old days. That's the way things used to happen here — suddenly.",
-    "speaker": "Sheriff"
+    "speaker": "Sheriff",
+    "en": "Uh-huh. Hangover from the old days.",
+    "ar": "أجل. بقية من الأيام القديمة."
    },
    {
-    "ar": "أظن أن الأمور تغيّرت.",
+    "speaker": "Sheriff",
+    "en": "That's the way things used to happen here — suddenly.",
+    "ar": "هكذا كانت الأمور تحدث هنا — فجأة."
+   },
+   {
+    "speaker": "Driver",
+    "en": "I see.",
+    "ar": "فهمت."
+   },
+   {
+    "speaker": "Sheriff",
+    "en": "Road agents, gamblers, gunfighters.",
+    "ar": "قطّاع طرق ومقامرون ومسلّحون."
+   },
+   {
+    "speaker": "Driver",
     "en": "Well, I take it things have changed.",
-    "speaker": "Driver"
+    "ar": "أظن أن الأمور تغيّرت."
    },
    {
-    "ar": "الأمور تحدث ببطء شديد الآن، حتى إن مجلس البلدة يفكّر في تغيير الاسم إلى «تدريجيًا».",
-    "en": "Things happen so slow now, the town council is figuring to change the name to Gradually.",
-    "speaker": "Sheriff"
+    "speaker": "Sheriff",
+    "en": "Uh-huh. Things happen so slow now, the town council is figuring to change the name to Gradually.",
+    "ar": "أجل. الأمور تحدث ببطء شديد الآن، حتى إن مجلس البلدة يفكّر في تغيير الاسم إلى «تدريجيًا»."
    }
   ],
   "pdNote": "ملكية عامة في الولايات المتحدة — لم يُجدَّد حق النشر.",
@@ -66,7 +86,7 @@
   },
   "sceneAr": "سائق يسأل عن الطريق ويكتشف أن اسم البلدة «فجأة».",
   "source": "Internet Archive",
-  "start": 16,
+  "start": 8,
   "title": "Suddenly",
   "titleAr": "فجأة",
   "url": "https://archive.org/download/suddenly/suddenly.mp4",
@@ -864,36 +884,36 @@
   ]
  },
  {
-  "end": 316,
+  "end": 312.4,
   "id": "CLIP-010",
   "kind": "film",
   "kindAr": "فيلم",
   "level": "C1",
   "lines": [
    {
-    "ar": "كنت أتمنى لو لم تفعلي ذلك يا هيلدي.",
-    "en": "I sort of wish you hadn't done that, Hildy.",
-    "speaker": "Walter"
+    "speaker": "Walter",
+    "en": "I wish you hadn't done that, Hildy.",
+    "ar": "كنت أتمنى لو لم تفعلي ذلك يا هيلدي."
    },
    {
-    "ar": "أفعل ماذا؟",
+    "speaker": "Hildy",
     "en": "Done what?",
-    "speaker": "Hildy"
+    "ar": "أفعل ماذا؟"
    },
    {
-    "ar": "أن تطلّقيني. هذا يجعل الرجل يفقد ثقته بنفسه.",
-    "en": "Divorced me. It makes a fellow lose faith in himself.",
-    "speaker": "Walter"
+    "speaker": "Walter",
+    "en": "Divorced me. It makes a fellow lose all faith in himself. Almost gives him a feeling he wasn't wanted.",
+    "ar": "أن تطلّقيني. هذا يجعل الرجل يفقد كل ثقته بنفسه، ويكاد يشعره بأنه غير مرغوب فيه."
    },
    {
-    "ar": "اسمع يا صغيري، لهذا وُجد الطلاق!",
-    "en": "Oh, now look, junior — that's what divorces are for!",
-    "speaker": "Hildy"
+    "speaker": "Hildy",
+    "en": "Oh, now look, Junior — that's what divorces are for!",
+    "ar": "اسمع يا صغيري، لهذا وُجد الطلاق!"
    },
    {
-    "ar": "هراء. الطلاق لا يعني شيئًا هذه الأيام يا هيلدي، مجرد كلمات قليلة يتمتم بها قاضٍ فوق رأسك.",
-    "en": "Nonsense. Divorce doesn't mean anything nowadays, Hildy, just a few words mumbled over you by a judge.",
-    "speaker": "Walter"
+    "speaker": "Walter",
+    "en": "Nonsense. You've got an old-fashioned idea divorce is something that lasts forever, till death do us part. Why, divorce doesn't mean anything nowadays, Hildy — just a few words mumbled over you by a judge.",
+    "ar": "هراء. لديك فكرة قديمة أن الطلاق يدوم إلى الأبد، حتى يفرّقنا الموت. الطلاق لا يعني شيئًا هذه الأيام يا هيلدي، مجرد كلمات قليلة يتمتم بها قاضٍ فوق رأسك."
    }
   ],
   "pdNote": "ملكية عامة في الولايات المتحدة منذ 1968 — لم يُجدَّد حق نشر الفيلم.",
@@ -905,10 +925,10 @@
   },
   "sceneAr": "والتر يحاول إقناع زوجته السابقة هيلدي بعدم الزواج من جديد — حوار سريع جدًا، تحدٍّ للاستماع.",
   "source": "Internet Archive",
-  "start": 295,
+  "start": 291.8,
   "title": "His Girl Friday",
   "titleAr": "فتاته يوم الجمعة",
-  "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+  "url": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4",
   "year": 1940,
   "comprehension": [
    {
@@ -1056,38 +1076,48 @@
   ]
  },
  {
-  "end": 208,
+  "end": 188,
   "id": "CLIP-012",
   "kind": "tv",
   "kindAr": "رسوم متحركة",
   "level": "A2",
   "lines": [
    {
-    "ar": "سندريلا الجميلة، أنت حزينة، أستطيع أن أرى ذلك.",
-    "en": "Beautiful Cinderella, you are unhappy, I can see that.",
-    "speaker": "Fairy Godmother"
+    "speaker": "Fairy Godmother",
+    "en": "Cinderella!",
+    "ar": "سندريلا!"
    },
    {
-    "ar": "أنا عرّابتك الجنية، استمعي إليّ.",
-    "en": "I am your fairy godmother, listen to me.",
-    "speaker": "Fairy Godmother"
+    "speaker": "Fairy Godmother",
+    "en": "Pretty Cinderella, you're unhappy, I can see.",
+    "ar": "سندريلا الجميلة، أنتِ حزينة، أستطيع أن أرى ذلك."
    },
    {
-    "ar": "جفّفي دموعك، لا يوجد سبب للبكاء.",
-    "en": "Dry your tears, there's no reason to cry.",
-    "speaker": "Fairy Godmother"
+    "speaker": "Fairy Godmother",
+    "en": "I'm your fairy godmother, listen to me.",
+    "ar": "أنا عرّابتكِ الجنية، استمعي إليّ."
+   },
+   {
+    "speaker": "Fairy Godmother",
+    "en": "Dry your little eyes, there is no need to cry at all.",
+    "ar": "جفّفي عينيكِ الصغيرتين، فلا حاجة إلى البكاء إطلاقًا."
+   },
+   {
+    "speaker": "Fairy Godmother",
+    "en": "You're so kind and gentle, you'll go to the ball.",
+    "ar": "أنتِ لطيفة ورقيقة جدًا، وستذهبين إلى الحفل الراقص."
    }
   ],
   "pdNote": "ملكية عامة في الولايات المتحدة — لم يُجدَّد حق النشر.",
   "pdSource": "https://commons.wikimedia.org/wiki/File:Betty_Boop_-_Poor_Cinderella_(1934)_-_HD.webm",
   "question": {
-   "meaningAr": "لا يوجد سبب للبكاء.",
-   "note": "تركيب there's no reason to يعني «لا يوجد سبب لـ».",
-   "phrase": "there's no reason to cry"
+   "phrase": "there is no need to cry at all",
+   "meaningAr": "لا حاجة إلى البكاء إطلاقًا",
+   "note": "تركيب there is no need to يعني «لا حاجة إلى»، وكلمة at all في النهاية تقوّي النفي بمعنى «إطلاقًا»."
   },
-  "sceneAr": "العرّابة الجنية تخاطب سندريلا الحزينة.",
+  "sceneAr": "تظهر العرّابة الجنية لسندريلا الحزينة وتعدها بأنها ستذهب إلى الحفل الراقص.",
   "source": "Internet Archive",
-  "start": 193,
+  "start": 165,
   "title": "Betty Boop — Poor Cinderella",
   "titleAr": "بيتي بوب — سندريلا الفقيرة",
   "url": "https://archive.org/download/bb_poor_cinderella/bb_poor_cinderella_512kb.mp4",
@@ -1114,30 +1144,30 @@
      }
     ],
     "answer": 1,
-    "whyAr": "عرّفت المتحدثة بنفسها قائلة: «I am your fairy godmother» أي أنا عرّابتك الجنية."
+    "whyAr": "عرّفت المتحدثة بنفسها قائلة: «I'm your fairy godmother» أي أنا عرّابتك الجنية."
    },
    {
-    "qAr": "ماذا تطلب العرّابة من سندريلا؟",
-    "qEn": "What does the fairy godmother ask Cinderella to do?",
+    "qAr": "ماذا تعد العرّابة سندريلا؟",
+    "qEn": "What does the fairy godmother promise Cinderella?",
     "options": [
      {
-      "en": "To leave the house at once",
-      "ar": "أن تغادر المنزل فورًا",
-      "whyWrongAr": "لا؛ طلبها هو التوقف عن البكاء والاستماع إليها."
-     },
-     {
-      "en": "To go to sleep",
-      "ar": "أن تذهب إلى النوم",
-      "whyWrongAr": "لا؛ لم تطلب منها النوم."
-     },
-     {
-      "en": "To dry her tears and stop crying",
-      "ar": "أن تجفف دموعها وتتوقف عن البكاء",
+      "en": "That she will go to the ball",
+      "ar": "أنها ستذهب إلى الحفل الراقص",
       "whyWrongAr": ""
+     },
+     {
+      "en": "That she will leave the house at once",
+      "ar": "أنها ستغادر المنزل فورًا",
+      "whyWrongAr": "لا؛ الوعد هو الذهاب إلى الحفل."
+     },
+     {
+      "en": "That she will go to sleep",
+      "ar": "أنها ستذهب إلى النوم",
+      "whyWrongAr": "لا؛ لم تطلب منها النوم."
      }
     ],
-    "answer": 2,
-    "whyAr": "قالت لها: «Dry your tears, there's no reason to cry» أي جففي دموعك، فلا سبب للبكاء."
+    "answer": 0,
+    "whyAr": "قالت لها إنها لطيفة ورقيقة، وإنها ستذهب إلى الحفل الراقص."
    }
   ]
  },
@@ -3514,29 +3544,29 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial.mp4",
-  "start": 2183,
-  "end": 2201,
-  "sceneAr": "يؤكد جو لشريكه أنه لن يخاطر، وأنهما شريكان في الخطة.",
+  "start": 2184,
+  "end": 2200,
+  "sceneAr": "يؤكد جو لشريكه أنه لن يخاطر معه في الطريق إلى بورادوس، ويحثّه على الاستعداد حتى لا تفوتهما الطائرة.",
   "lines": [
    {
     "speaker": "Joe",
-    "en": "I'm taking no chances with you.",
-    "ar": "لن أخاطر معك بأي شيء."
+    "en": "So I'm taking a chance, but remember:",
+    "ar": "إذن أنا أجازف، لكن تذكّر:"
    },
    {
     "speaker": "Joe",
-    "en": "Remember, we're partners.",
-    "ar": "تذكّر، نحن شريكان."
-   },
-   {
-    "speaker": "Boyd",
-    "en": "We don't want to miss our point.",
-    "ar": "لا نريد أن نفوّت هدفنا."
+    "en": "I'm taking no chances with you between here and Borados, partner.",
+    "ar": "لن أخاطر معك بأي شيء بين هنا وبورادوس يا شريكي."
    },
    {
     "speaker": "Joe",
-    "en": "Then do exactly as I say.",
-    "ar": "إذن افعل تمامًا ما أقوله لك."
+    "en": "Now get ready.",
+    "ar": "الآن استعدّ."
+   },
+   {
+    "speaker": "Joe",
+    "en": "We don't want to miss our plane.",
+    "ar": "لا نريد أن تفوتنا طائرتنا."
    }
   ],
   "question": {
@@ -3549,50 +3579,50 @@
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ما العلاقة بين جو وبويد كما يذكّره جو؟",
-    "qEn": "What is the relationship between Joe and Boyd, as Joe reminds him?",
+    "qAr": "كيف يخاطب جو الرجل الآخر في نهاية تحذيره؟",
+    "qEn": "How does Joe address the other man at the end of his warning?",
     "options": [
      {
-      "en": "Boyd is Joe's boss",
-      "ar": "بويد هو رئيس جو",
-      "whyWrongAr": "لا؛ جو هو من يعطي الأوامر هنا."
+      "en": "As his boss",
+      "ar": "بوصفه رئيسه",
+      "whyWrongAr": "لا؛ خاطبه بوصفه شريكه."
      },
      {
-      "en": "They are partners",
-      "ar": "هما شريكان",
+      "en": "As his partner",
+      "ar": "بوصفه شريكه",
       "whyWrongAr": ""
      },
      {
-      "en": "They are brothers",
-      "ar": "هما أخوان",
-      "whyWrongAr": "لا؛ قال جو: نحن شريكان."
+      "en": "As his brother",
+      "ar": "بوصفه أخاه",
+      "whyWrongAr": "لا؛ قال: يا شريكي."
      }
     ],
     "answer": 1,
-    "whyAr": "قال جو: «Remember, we're partners» أي تذكّر، نحن شريكان."
+    "whyAr": "ختم جو تحذيره بكلمة «partner» أي شريكي."
    },
    {
-    "qAr": "ماذا يطلب جو من بويد في النهاية؟",
-    "qEn": "What does Joe finally tell Boyd to do?",
+    "qAr": "لماذا يحثّ جو شريكه على الاستعداد؟",
+    "qEn": "Why does Joe tell his partner to get ready?",
     "options": [
      {
-      "en": "To forget the plan",
-      "ar": "نسيان الخطة",
-      "whyWrongAr": "لا؛ بويد قال إنهما لا يريدان تفويت هدفهما."
-     },
-     {
-      "en": "To leave town",
-      "ar": "مغادرة البلدة",
-      "whyWrongAr": "لا؛ طلبه تنفيذ أوامره تمامًا."
-     },
-     {
-      "en": "To do exactly as he says",
-      "ar": "أن يفعل تمامًا ما يقوله له",
+      "en": "They don't want to miss their plane",
+      "ar": "حتى لا تفوتهما الطائرة",
       "whyWrongAr": ""
+     },
+     {
+      "en": "They must forget the plan",
+      "ar": "حتى ينسيا الخطة",
+      "whyWrongAr": "لا؛ السبب هو الطائرة."
+     },
+     {
+      "en": "They have to leave town on foot",
+      "ar": "حتى يغادرا البلدة سيرًا",
+      "whyWrongAr": "لا؛ ذكر الطائرة صراحة."
      }
     ],
-    "answer": 2,
-    "whyAr": "قال جو إنه لن يخاطر معه، وختم بقوله: افعل تمامًا ما أقوله لك."
+    "answer": 0,
+    "whyAr": "قال جو: استعدّ الآن، فلا نريد أن تفوتنا طائرتنا."
    }
   ]
  },
@@ -4333,19 +4363,24 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/impact/impact.mp4",
-  "start": 3986,
-  "end": 4004,
-  "sceneAr": "يناقش محامي إيرين احتمال ظهور شريكها المفقود أثناء المحاكمة.",
+  "start": 3976,
+  "end": 3997,
+  "sceneAr": "تخشى إيرين ما سيحدث إذا ظهر تورانس، وتسأل محاميها عمّا إذا كانا سيُعدَمان إذا وصل الأمر إلى الاختيار.",
   "lines": [
    {
-    "speaker": "Lawyer",
-    "en": "What if he shows up?",
-    "ar": "ماذا لو ظهر فجأة؟"
+    "speaker": "Irene",
+    "en": "But...",
+    "ar": "لكن..."
    },
    {
     "speaker": "Lawyer",
-    "en": "We may have to try him.",
-    "ar": "قد نضطر إلى محاكمته."
+    "en": "But what?",
+    "ar": "لكن ماذا؟"
+   },
+   {
+    "speaker": "Lawyer",
+    "en": "If he shows up, we may have to fry him.",
+    "ar": "إذا ظهر، فقد نضطر إلى إعدامه على الكرسي الكهربائي."
    },
    {
     "speaker": "Irene",
@@ -4354,64 +4389,69 @@
    },
    {
     "speaker": "Lawyer",
-    "en": "We'll cross that bridge when we come to it.",
-    "ar": "سنتعامل مع تلك المشكلة عندما نواجهها."
+    "en": "Let's not cross that bridge until we have to.",
+    "ar": "دعينا لا نتعامل مع تلك المشكلة حتى نضطر إلى ذلك."
+   },
+   {
+    "speaker": "Irene",
+    "en": "But if it comes to a choice, we're not going to burn, are we?",
+    "ar": "لكن إذا وصل الأمر إلى الاختيار، فلن نُعدَم نحن، أليس كذلك؟"
    }
   ],
   "question": {
-   "phrase": "cross that bridge when we come to it",
-   "meaningAr": "نتعامل مع المشكلة عندما نواجهها",
-   "note": "مثل إنجليزي يعني: لا تقلق بشأن مشكلة مستقبلية قبل حدوثها."
+   "phrase": "Let's not cross that bridge until we have to",
+   "meaningAr": "دعنا لا نتعامل مع تلك المشكلة حتى نضطر إلى ذلك",
+   "note": "مثل إنجليزي يعني: لا تقلق بشأن مشكلة مستقبلية قبل أن تصبح واقعًا يفرض التعامل معه."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد.",
   "pdSource": "https://AllTheTropes.org/wiki/Public_Domain_Feature_Films",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ما الاحتمال الذي يناقشه المحامي مع إيرين؟",
-    "qEn": "What possibility does the lawyer discuss with Irene?",
+    "qAr": "ما الاحتمال الذي يناقشانه؟",
+    "qEn": "What possibility do they discuss?",
     "options": [
+     {
+      "en": "That he might show up",
+      "ar": "أن يظهر فجأة",
+      "whyWrongAr": ""
+     },
      {
       "en": "That she will win money",
       "ar": "أن تكسب مالًا",
-      "whyWrongAr": "لا؛ النقاش عن ظهور الرجل ومحاكمته."
-     },
-     {
-      "en": "That her missing partner might show up",
-      "ar": "أن يظهر شريكها المفقود فجأة",
-      "whyWrongAr": ""
+      "whyWrongAr": "لا؛ النقاش عن ظهور الرجل وعقوبة الإعدام."
      },
      {
       "en": "That the judge will retire",
       "ar": "أن يتقاعد القاضي",
-      "whyWrongAr": "لا؛ الاحتمال هو ظهور الشريك."
+      "whyWrongAr": "لا؛ الاحتمال هو ظهور الرجل."
      }
     ],
-    "answer": 1,
-    "whyAr": "سأل المحامي: ماذا لو ظهر فجأة؟ فقد يضطرون إلى محاكمته."
+    "answer": 0,
+    "whyAr": "ذُكر أنه إذا ظهر، فقد يضطرون إلى إعدامه على الكرسي الكهربائي."
    },
    {
-    "qAr": "كيف يختم المحامي النقاش؟",
-    "qEn": "How does the lawyer end the discussion?",
+    "qAr": "كيف يردّ المحامي على قلق إيرين؟",
+    "qEn": "How does the lawyer respond to Irene's worry?",
     "options": [
      {
       "en": "They must act at once",
       "ar": "يجب أن يتصرفوا فورًا",
-      "whyWrongAr": "لا؛ قال إنهم سيواجهون المشكلة عند حدوثها."
+      "whyWrongAr": "لا؛ قال ألا يتعاملوا مع المشكلة حتى يضطروا."
+     },
+     {
+      "en": "They should not cross that bridge until they have to",
+      "ar": "ألا يتعاملوا مع المشكلة حتى يضطروا إلى ذلك",
+      "whyWrongAr": ""
      },
      {
       "en": "There is no hope",
       "ar": "لا يوجد أمل",
       "whyWrongAr": "لا؛ كلامه تأجيل للقلق لا يأس."
-     },
-     {
-      "en": "They will cross that bridge when they come to it",
-      "ar": "سيتعاملون مع المشكلة عندما يواجهونها",
-      "whyWrongAr": ""
      }
     ],
-    "answer": 2,
-    "whyAr": "قال المحامي إنهم سيعبرون ذلك الجسر عندما يصلون إليه، أي سيتعاملون مع المشكلة عند حدوثها."
+    "answer": 1,
+    "whyAr": "قال المحامي: دعينا لا نعبر ذلك الجسر حتى نضطر إلى ذلك، أي لا نتعامل مع المشكلة قبل حدوثها."
    }
   ]
  },
@@ -4698,28 +4738,48 @@
   "level": "B1",
   "url": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
   "start": 190,
-  "end": 209,
-  "sceneAr": "يُهدى كريس ساعة تقديرًا لخمسة وعشرين عامًا من الخدمة في عمله.",
+  "end": 233,
+  "sceneAr": "يقرأ كريس الإهداء المنقوش على الساعة تقديرًا لخمسة وعشرين عامًا من الخدمة، ثم يشكر رئيسه أمام زملائه.",
   "lines": [
    {
-    "speaker": "J.J.",
+    "speaker": "Chris",
     "en": "To my friend Christopher Cross,",
     "ar": "إلى صديقي كريستوفر كروس،"
    },
    {
-    "speaker": "J.J.",
-    "en": "in token of twenty-five years' faithful service.",
-    "ar": "تقديرًا لخمسة وعشرين عامًا من الخدمة المخلصة."
+    "speaker": "Chris",
+    "en": "in token of twenty-five years of faithful service,",
+    "ar": "تقديرًا لخمسة وعشرين عامًا من الخدمة المخلصة،"
    },
    {
     "speaker": "Chris",
-    "en": "I hardly know what to say, J.J.",
-    "ar": "بالكاد أعرف ماذا أقول يا جاي جاي."
+    "en": "from J.J. Hogarth, 1909-1934.",
+    "ar": "من جاي جاي هوغارث، 1909-1934."
+   },
+   {
+    "speaker": "Colleagues",
+    "en": "Speech! Speech! Speak up, Chris, speak up! Come on, Chris, speech!",
+    "ar": "خطاب! خطاب! تحدّث يا كريس، تحدّث! هيّا يا كريس، ألقِ خطابًا!"
    },
    {
     "speaker": "Chris",
-    "en": "It's beautiful. I never expected a watch like this.",
-    "ar": "إنها جميلة. لم أتوقع أبدًا ساعة كهذه."
+    "en": "Well, I... I hardly know what to say, J.J.",
+    "ar": "حسنًا، أنا... بالكاد أعرف ماذا أقول يا جاي جاي."
+   },
+   {
+    "speaker": "Chris",
+    "en": "This... Why, it's beautiful.",
+    "ar": "هذه... يا للروعة، إنها جميلة."
+   },
+   {
+    "speaker": "Chris",
+    "en": "I never expected to own a watch like this.",
+    "ar": "لم أتوقع أبدًا أن أمتلك ساعة كهذه."
+   },
+   {
+    "speaker": "Chris",
+    "en": "No, sir. Well, all I can say is that we've got the best boss in New York.",
+    "ar": "لا يا سيدي. حسنًا، كل ما أستطيع قوله هو أن لدينا أفضل رئيس في نيويورك."
    }
   ],
   "question": {
@@ -4752,11 +4812,11 @@
      }
     ],
     "answer": 0,
-    "whyAr": "قال جاي جاي إن الساعة تقدير لخمسة وعشرين عامًا من الخدمة المخلصة."
+    "whyAr": "قرأ كريس الإهداء المنقوش: تقديرًا لخمسة وعشرين عامًا من الخدمة المخلصة، من جاي جاي هوغارث."
    },
    {
-    "qAr": "كيف يرد كريس على الهدية؟",
-    "qEn": "How does Chris respond to the gift?",
+    "qAr": "كيف يختم كريس كلمته؟",
+    "qEn": "How does Chris end his speech?",
     "options": [
      {
       "en": "He refuses the watch",
@@ -4764,18 +4824,18 @@
       "whyWrongAr": "لا؛ وصفها بأنها جميلة."
      },
      {
-      "en": "He hardly knows what to say and never expected such a watch",
-      "ar": "بالكاد يعرف ماذا يقول ولم يتوقع ساعة كهذه أبدًا",
+      "en": "He says they have the best boss in New York",
+      "ar": "يقول إن لديهم أفضل رئيس في نيويورك",
       "whyWrongAr": ""
      },
      {
       "en": "He asks for money instead",
       "ar": "يطلب مالًا بدلًا منها",
-      "whyWrongAr": "لا؛ تأثر بالهدية ولم يطلب شيئًا."
+      "whyWrongAr": "لا؛ شكر رئيسه ولم يطلب شيئًا."
      }
     ],
     "answer": 1,
-    "whyAr": "قال كريس إنه بالكاد يعرف ماذا يقول، وإن الساعة جميلة ولم يتوقع مثلها أبدًا."
+    "whyAr": "قال كريس إن كل ما يستطيع قوله هو أن لديهم أفضل رئيس في نيويورك."
    }
   ]
  },
@@ -6022,9 +6082,9 @@
   "kind": "film",
   "kindAr": "فيلم",
   "level": "B1",
-  "url": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
-  "start": 202,
-  "end": 220,
+  "url": "https://archive.org/download/AfricaScreams/Africa_Screams_512kb.mp4",
+  "start": 205.6,
+  "end": 224,
   "sceneAr": "في مكتبة يتذكّر لو خريطة داخل كتاب ويعرض رسمها مقابل مال.",
   "lines": [
    {
@@ -6034,13 +6094,23 @@
    },
    {
     "speaker": "Diana",
-    "en": "But you remember the map in the book?",
-    "ar": "لكنك تتذكّر الخريطة التي في الكتاب؟"
+    "en": "How well do you remember that book?",
+    "ar": "إلى أي حد تتذكر ذلك الكتاب؟"
    },
    {
     "speaker": "Lou",
-    "en": "Of course I remember it.",
-    "ar": "بالطبع أتذكّرها."
+    "en": "Why?",
+    "ar": "لماذا؟"
+   },
+   {
+    "speaker": "Diana",
+    "en": "You remember a map in it?",
+    "ar": "أتتذكر خريطة فيه؟"
+   },
+   {
+    "speaker": "Lou",
+    "en": "A map in that book? Of course I remember it.",
+    "ar": "خريطة في ذلك الكتاب؟ بالطبع أتذكرها."
    },
    {
     "speaker": "Diana",
@@ -6049,14 +6119,19 @@
    },
    {
     "speaker": "Lou",
-    "en": "I could draw it for a thousand dollars.",
-    "ar": "أستطيع رسمها مقابل ألف دولار."
+    "en": "Could I draw it? For a thousand dollars?",
+    "ar": "هل أستطيع رسمها؟ مقابل ألف دولار؟"
+   },
+   {
+    "speaker": "Bud",
+    "en": "Draw that map in that book for a thousand dollars?",
+    "ar": "ترسم تلك الخريطة التي في الكتاب مقابل ألف دولار؟"
    }
   ],
   "question": {
-   "phrase": "I could draw it for a thousand dollars",
-   "meaningAr": "أستطيع رسمها مقابل ألف دولار",
-   "note": "نستخدم for قبل المبلغ عند ذكر المقابل، وcould هنا تعبّر عن القدرة بأسلوب مهذب."
+   "phrase": "For a thousand dollars",
+   "meaningAr": "مقابل ألف دولار",
+   "note": "نستخدم for قبل المبلغ عند ذكر المقابل."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها، والمقطع حوار فقط بلا أغنية.",
   "pdSource": "https://en.wikipedia.org/wiki/Africa_Screams",
@@ -6141,30 +6216,40 @@
   "kind": "film",
   "kindAr": "فيلم",
   "level": "B1",
-  "url": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
-  "start": 857,
-  "end": 874,
+  "url": "https://archive.org/download/AfricaScreams/Africa_Screams_512kb.mp4",
+  "start": 859.5,
+  "end": 877.5,
   "sceneAr": "يمنع باد صديقه من قبول المبلغ فورًا طمعًا في عرض أكبر.",
   "lines": [
    {
     "speaker": "Lou",
-    "en": "Let me draw the map and take the twenty-five hundred dollars.",
-    "ar": "دعني أرسم الخريطة وآخذ الألفين وخمسمئة دولار."
-   },
-   {
-    "speaker": "Lou",
-    "en": "Then we can get out of here.",
-    "ar": "ثم يمكننا الخروج من هنا."
+    "en": "Look, Buzz, let me draw the map. We'll get the twenty-five hundred dollars and get out of here.",
+    "ar": "اسمع يا باز، دعني أرسم الخريطة. سنأخذ الألفين وخمسمئة دولار ونخرج من هنا."
    },
    {
     "speaker": "Bud",
-    "en": "Certainly not. If we play our cards right, we'll get more than twenty-five hundred dollars.",
-    "ar": "قطعًا لا؛ إن أحسنا التصرف فسنحصل على أكثر من ألفين وخمسمئة دولار."
+    "en": "Certainly not. Now, if we play our cards right, we'll get more than twenty-five hundred dollars.",
+    "ar": "بالتأكيد لا. إن أحسنا التصرف فسنحصل على أكثر من ألفين وخمسمئة دولار."
    },
    {
     "speaker": "Lou",
-    "en": "You're absolutely right.",
-    "ar": "أنت محق تمامًا."
+    "en": "Listen, you heard her. She's organizing a safari. I wish I was there.",
+    "ar": "اسمع، لقد سمعتها. إنها تنظّم رحلة سفاري. أتمنى لو كنت هناك."
+   },
+   {
+    "speaker": "Bud",
+    "en": "Where?",
+    "ar": "أين؟"
+   },
+   {
+    "speaker": "Lou",
+    "en": "On a whole book of safari right now.",
+    "ar": "في كتاب سفاري كامل الآن."
+   },
+   {
+    "speaker": "Bud",
+    "en": "Stanley, you're absolutely right.",
+    "ar": "ستانلي، أنت محق تمامًا."
    }
   ],
   "question": {
@@ -6255,30 +6340,30 @@
   "kind": "film",
   "kindAr": "فيلم",
   "level": "B2",
-  "url": "https://archive.org/download/AfricaScreams/Africa_Screams.mp4",
-  "start": 904,
-  "end": 922,
+  "url": "https://archive.org/download/AfricaScreams/Africa_Screams_512kb.mp4",
+  "start": 904.4,
+  "end": 923,
   "sceneAr": "تتفاوض ديانا على أجر رحلة سفاري خطرة في أفريقيا.",
   "lines": [
    {
     "speaker": "Diana",
-    "en": "Once we're there, you can lead us to the territory.",
-    "ar": "حين نصل إلى هناك يمكنك أن تقودنا إلى المنطقة."
+    "en": "Once we're there, he can lead us to the territory.",
+    "ar": "حين نصل إلى هناك، يستطيع أن يقودنا إلى المنطقة."
    },
    {
     "speaker": "Bud",
-    "en": "The cost will be the regular five thousand in advance.",
-    "ar": "ستكون التكلفة خمسة آلاف معتادة مقدّمًا."
+    "en": "Yes, of course, it'll be the regular five thousand fee in advance and fifteen thousand dollars on completion. Of course, that includes my services.",
+    "ar": "نعم بالطبع، ستكون الرسوم المعتادة خمسة آلاف مقدّمًا وخمسة عشر ألف دولار عند الإتمام، وهذا يشمل خدماتي بالطبع."
    },
    {
     "speaker": "Diana",
-    "en": "And fifteen thousand dollars on completion, of course.",
-    "ar": "وخمسة عشر ألف دولار عند الإتمام، بالطبع."
+    "en": "Splendid. That's fine.",
+    "ar": "رائع. هذا جيد."
    },
    {
     "speaker": "Bud",
-    "en": "For your safety, I'm going to assign you my best man.",
-    "ar": "ولسلامتك سأخصّص لك أفضل رجالي."
+    "en": "And for your safety, I'm going to assign you my best follow-upper.",
+    "ar": "ومن أجل سلامتك، سأخصّص لك أفضل متعقّب لديّ."
    }
   ],
   "question": {
@@ -6351,13 +6436,13 @@
       "whyWrongAr": "وعد بتخصيص أفضل رجاله، لا بالمجانية."
      },
      {
-      "en": "To assign her his best man",
-      "ar": "أن يخصّص لها أفضل رجاله",
+      "en": "To assign her his best follow-upper",
+      "ar": "أن يخصّص لها أفضل متعقّب لديه",
       "whyWrongAr": ""
      }
     ],
     "answer": 2,
-    "whyAr": "قال باد إنه من أجل سلامتها سيخصّص لها أفضل رجاله، وفعل assign يعني يخصّص أو يعيّن."
+    "whyAr": "قال باد إنه من أجل سلامتها سيخصّص لها أفضل متعقّب لديه، وفعل assign يعني يخصّص أو يعيّن."
    }
   ]
  },
@@ -11719,9 +11804,9 @@
   "kindAr": "كرتون",
   "level": "B1",
   "url": "https://archive.org/download/Superman_The_Magnetic_Telescope/Superman_The_Magnetic_Telescope_512kb.mp4",
-  "start": 206,
-  "end": 220,
-  "sceneAr": "يصرخ البروفيسور محذرًا من أن المذنب خرج عن سيطرته وسيتحطم على المدينة.",
+  "start": 224,
+  "end": 236,
+  "sceneAr": "يصرخ البروفيسور محذرًا من أن المذنب خرج عن سيطرته وسيتحطم على الأرض في أي لحظة.",
   "lines": [
    {
     "speaker": "Professor",
@@ -11730,18 +11815,18 @@
    },
    {
     "speaker": "Professor",
-    "en": "You've cut off the power!",
-    "ar": "لقد قطعتم الطاقة!"
+    "en": "Do you know I don't have the power?",
+    "ar": "أتعلمون أنني لا أملك الطاقة الآن؟"
    },
    {
     "speaker": "Professor",
-    "en": "Without that power, the comet is out of my control.",
-    "ar": "من دون تلك الطاقة، خرج المذنب عن سيطرتي."
+    "en": "Without that power, the comet is out of my control!",
+    "ar": "من دون تلك الطاقة، خرج المذنب عن سيطرتي!"
    },
    {
     "speaker": "Professor",
-    "en": "The pull of gravity will bring it crashing down in a few minutes.",
-    "ar": "ستجعله قوة الجاذبية يتحطم نازلًا بعد دقائق قليلة."
+    "en": "The pull of gravity will bring it crashing to Earth any minute!",
+    "ar": "ستجعل قوة الجاذبية المذنب يتحطم على الأرض في أي لحظة!"
    },
    {
     "speaker": "Professor",
@@ -11760,49 +11845,49 @@
   "comprehension": [
    {
     "qAr": "لماذا خرج المذنب عن سيطرة البروفيسور؟",
-    "qEn": "Why is the comet out of control?",
+    "qEn": "Why is the comet out of the professor's control?",
     "options": [
      {
       "en": "Gravity stopped.",
       "ar": "توقفت الجاذبية.",
-      "whyWrongAr": "الجاذبية ستسحبه للأسفل."
+      "whyWrongAr": "الجاذبية ستسحبه إلى الأرض."
      },
      {
-      "en": "He switched it off.",
-      "ar": "أطفأه بنفسه.",
-      "whyWrongAr": "الآخرون قطعوا الطاقة."
-     },
-     {
-      "en": "They cut off the power.",
-      "ar": "قطعوا الطاقة.",
+      "en": "He no longer has the power.",
+      "ar": "لم تعد لديه الطاقة.",
       "whyWrongAr": ""
+     },
+     {
+      "en": "He switched it off himself.",
+      "ar": "أطفأه بنفسه.",
+      "whyWrongAr": "قال إنه لا يملك الطاقة، ولم يطفئه بنفسه."
      }
     ],
-    "answer": 2,
-    "whyAr": "قال: قطعتم الطاقة، ومن دونها خرج المذنب عن سيطرتي."
+    "answer": 1,
+    "whyAr": "قال البروفيسور إنه من دون تلك الطاقة خرج المذنب عن سيطرته."
    },
    {
-    "qAr": "ماذا سيحدث بعد دقائق؟",
-    "qEn": "What will happen in a few minutes?",
+    "qAr": "متى سيتحطم المذنب على الأرض؟",
+    "qEn": "When will the comet crash to Earth?",
     "options": [
      {
-      "en": "The comet will come crashing down.",
-      "ar": "سيتحطم المذنب نازلًا.",
+      "en": "Any minute.",
+      "ar": "في أي لحظة.",
       "whyWrongAr": ""
      },
      {
-      "en": "It will fly away safely.",
-      "ar": "سيبتعد بأمان.",
-      "whyWrongAr": "قال سيتحطم لا سيبتعد."
+      "en": "Next week.",
+      "ar": "في الأسبوع المقبل.",
+      "whyWrongAr": "قال في أي لحظة."
      },
      {
-      "en": "Power will return itself.",
-      "ar": "ستعود الطاقة وحدها.",
-      "whyWrongAr": "لم يذكر عودة الطاقة."
+      "en": "Never.",
+      "ar": "أبدًا.",
+      "whyWrongAr": "حذّر من تحطمه الوشيك."
      }
     ],
     "answer": 0,
-    "whyAr": "حذّر أن الجاذبية ستجعله يتحطم نازلًا بعد دقائق."
+    "whyAr": "حذّر أن قوة الجاذبية ستجعله يتحطم على الأرض في أي لحظة."
    }
   ]
  },
@@ -12194,95 +12279,90 @@
   "kindAr": "كرتون",
   "level": "A2",
   "url": "https://archive.org/download/Betty_Boop_Is_My_Palm_Read_1932/Betty_Boop_Is_My_Palm_Read_1932_512kb.mp4",
-  "start": 102,
-  "end": 120,
-  "sceneAr": "تدخل بيتي عند قارئ الكف فيطلب منها الجلوس والتركيز لبدء قراءة طالعها.",
+  "start": 101,
+  "end": 114,
+  "sceneAr": "تدخل بيتي عند قارئ الكف، فيرشدها مساعده إلى الداخل ويطلب منها قارئ الكف الجلوس.",
   "lines": [
    {
+    "speaker": "Koko the Clown",
+    "en": "Ho-de-ho!",
+    "ar": "هو-دي-هو!"
+   },
+   {
+    "speaker": "Koko the Clown",
+    "en": "Walk this way!",
+    "ar": "تفضلي من هنا!"
+   },
+   {
     "speaker": "Betty Boop",
-    "en": "Oh, dear!",
-    "ar": "يا إلهي!"
+    "en": "Okay!",
+    "ar": "حسنًا!"
    },
    {
     "speaker": "Fortune Teller",
-    "en": "Walk this way.",
-    "ar": "تفضلي من هذا الطريق."
+    "en": "Be seated!",
+    "ar": "اجلسي!"
    },
    {
-    "speaker": "Fortune Teller",
-    "en": "Be seated.",
-    "ar": "اجلسي."
-   },
-   {
-    "speaker": "Fortune Teller",
-    "en": "Hold this, please. Give me your hand.",
-    "ar": "أمسكي هذا من فضلك. أعطيني يدك."
-   },
-   {
-    "speaker": "Fortune Teller",
-    "en": "Concentrate, concentrate.",
-    "ar": "ركّزي، ركّزي."
-   },
-   {
-    "speaker": "Fortune Teller",
-    "en": "I will now bare the naked truth of your baby days.",
-    "ar": "سأكشف الآن الحقيقة العارية عن أيام طفولتك."
+    "speaker": "Betty Boop",
+    "en": "Thank you!",
+    "ar": "شكرًا لك!"
    }
   ],
   "question": {
-   "phrase": "I will now bare the naked truth",
-   "meaningAr": "سأكشف الآن الحقيقة العارية",
-   "note": "الفعل bare يعني يكشف أو يُظهر، وتعبير the naked truth يعني الحقيقة المجردة."
+   "phrase": "Walk this way",
+   "meaningAr": "تفضلي من هنا / اتبعيني من هذا الطريق",
+   "note": "عبارة Walk this way تُقال لإرشاد شخص إلى الاتجاه المطلوب."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_Betty_Boop_films_and_appearances",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ماذا طلب قارئ الكف من بيتي؟",
-    "qEn": "What did the fortune teller ask Betty?",
+    "qAr": "ماذا قال مساعد قارئ الكف لبيتي؟",
+    "qEn": "What did the fortune teller's assistant say to Betty?",
     "options": [
      {
-      "en": "Sit, give her hand, concentrate.",
-      "ar": "الجلوس وإعطاء يدها والتركيز.",
+      "en": "Walk this way.",
+      "ar": "تفضلي من هنا.",
       "whyWrongAr": ""
      },
      {
-      "en": "Stand and sing.",
-      "ar": "الوقوف والغناء.",
-      "whyWrongAr": "لم يطلب غناء."
+      "en": "Go away.",
+      "ar": "اذهبي بعيدًا.",
+      "whyWrongAr": "دعاها للدخول."
      },
      {
-      "en": "Leave at once.",
-      "ar": "المغادرة فورًا.",
-      "whyWrongAr": "دعاها للدخول لا المغادرة."
+      "en": "Sing a song.",
+      "ar": "غنّي أغنية.",
+      "whyWrongAr": "لم يطلب غناء."
      }
     ],
     "answer": 0,
-    "whyAr": "طلب جلوسها ويدها وتركيزها لبدء القراءة."
+    "whyAr": "قال لها: Walk this way!"
    },
    {
-    "qAr": "ماذا وعد أن يكشف؟",
-    "qEn": "What did he promise to reveal?",
+    "qAr": "ماذا طلب قارئ الكف من بيتي؟",
+    "qEn": "What did the fortune teller ask Betty to do?",
     "options": [
      {
-      "en": "Her husband's name.",
-      "ar": "اسم زوجها.",
-      "whyWrongAr": "لم يذكر زوجًا."
-     },
-     {
-      "en": "The naked truth of her baby days.",
-      "ar": "الحقيقة العارية عن طفولتها.",
+      "en": "Be seated.",
+      "ar": "الجلوس.",
       "whyWrongAr": ""
      },
      {
-      "en": "Hidden money.",
-      "ar": "مالًا مخفيًا.",
-      "whyWrongAr": "لم يذكر مالًا."
+      "en": "Give him money.",
+      "ar": "إعطاءه مالًا.",
+      "whyWrongAr": "لم يذكر مالًا هنا."
+     },
+     {
+      "en": "Close the door.",
+      "ar": "إغلاق الباب.",
+      "whyWrongAr": "لم يقل ذلك."
      }
     ],
-    "answer": 1,
-    "whyAr": "قال سيكشف الحقيقة العارية عن أيام طفولتها."
+    "answer": 0,
+    "whyAr": "قال: Be seated! فشكرته بيتي."
    }
   ]
  },
@@ -12664,14 +12744,14 @@
   "kindAr": "كرتون",
   "level": "A2",
   "url": "https://archive.org/download/bb_be_human/bb_be_human_512kb.mp4",
-  "start": 131,
-  "end": 148,
-  "sceneAr": "تغضب بيتي من الرجل الذي يضرب الحيوانات وتقرر الاتصال بغرامبي لطلب المساعدة.",
+  "start": 148,
+  "end": 168,
+  "sceneAr": "تغضب بيتي من الرجل الذي يضرب الحيوانات وتتصل هاتفيًا طالبة البروفيسور غرامبي.",
   "lines": [
    {
     "speaker": "Betty Boop",
-    "en": "Terrible person!",
-    "ar": "شخص فظيع!"
+    "en": "Oh, you terrible person!",
+    "ar": "آه، أيها الشخص الفظيع!"
    },
    {
     "speaker": "Betty Boop",
@@ -12685,13 +12765,18 @@
    },
    {
     "speaker": "Betty Boop",
-    "en": "Oh, dear! Oh, dear!",
-    "ar": "يا إلهي! يا إلهي!"
+    "en": "Oh dear, oh dear, oh dear, oh dear!",
+    "ar": "يا إلهي، يا إلهي، يا إلهي، يا إلهي!"
    },
    {
     "speaker": "Betty Boop",
     "en": "Operator! Professor Grampy, please!",
     "ar": "يا عاملة الهاتف! البروفيسور غرامبي من فضلك!"
+   },
+   {
+    "speaker": "Betty Boop",
+    "en": "Professor Grampy, please!",
+    "ar": "البروفيسور غرامبي من فضلك!"
    }
   ],
   "question": {
@@ -13806,29 +13891,39 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors_512kb.mp4",
-  "start": 1310,
-  "end": 1330,
-  "sceneAr": "بعد إطعام النبتة من دمه يعتذر سيمور لأنه يحتاج إلى الاحتفاظ ببعض دمه.",
+  "start": 1309,
+  "end": 1333,
+  "sceneAr": "تطالب النبتة أودري جونيور سيمور بالمزيد من دمه، فيعتذر لأنه مصاب بفقر الدم ويقرّر الخروج للتنزّه والتفكير.",
   "lines": [
    {
     "speaker": "Seymour",
-    "en": "That's the best I can do. I'm already anemic.",
-    "ar": "هذا أفضل ما أستطيع فعله. أنا مصاب بفقر الدم أصلًا."
+    "en": "That's the best I can do.",
+    "ar": "هذا أفضل ما أستطيع فعله."
+   },
+   {
+    "speaker": "Audrey Junior",
+    "en": "More! More!",
+    "ar": "المزيد! المزيد!"
    },
    {
     "speaker": "Seymour",
-    "en": "I'd be happy to give you anything I got,",
-    "ar": "يسعدني أن أعطيك أي شيء أملكه،"
+    "en": "But I'm already anemic.",
+    "ar": "لكنني مصاب بفقر الدم أصلًا."
+   },
+   {
+    "speaker": "Audrey Junior",
+    "en": "Feed me more!",
+    "ar": "أطعمني المزيد!"
    },
    {
     "speaker": "Seymour",
-    "en": "but I gotta keep a little blood for myself.",
-    "ar": "لكن عليّ أن أحتفظ بقليل من الدم لنفسي."
+    "en": "Gee, Junior, I'd be happy to give you anything I got, but I gotta keep a little blood for myself or I'll be in worse shape than Ma.",
+    "ar": "يا إلهي يا جونيور، يسعدني أن أعطيك أي شيء أملكه، لكن عليّ أن أحتفظ بقليل من الدم لنفسي وإلا سأكون في حال أسوأ من أمي."
    },
    {
     "speaker": "Seymour",
-    "en": "I'm sorry, Junior. I'll go for a walk. Maybe I'll think of something.",
-    "ar": "أنا آسف يا جونيور. سأخرج للتنزّه، وربما أهتدي إلى فكرة."
+    "en": "I'm sorry, Junior. Well, I'll go for a walk. Maybe I'll think of something.",
+    "ar": "أنا آسف يا جونيور. حسنًا، سأخرج للتنزّه. ربما أهتدي إلى فكرة."
    }
   ],
   "question": {
@@ -13841,50 +13936,50 @@
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "لماذا لا مزيد من دمه؟",
-    "qEn": "Why no more blood?",
+    "qAr": "ماذا تطالب النبتة سيمور؟",
+    "qEn": "What does the plant demand from Seymour?",
     "options": [
      {
-      "en": "Fears needles.",
+      "en": "Water.",
+      "ar": "الماء.",
+      "whyWrongAr": "لم تطلب الماء."
+     },
+     {
+      "en": "More food: 'Feed me more!'",
+      "ar": "المزيد من الطعام: «أطعمني المزيد!»",
+      "whyWrongAr": ""
+     },
+     {
+      "en": "A bigger pot.",
+      "ar": "وعاء أكبر.",
+      "whyWrongAr": "لم تطلب وعاءً."
+     }
+    ],
+    "answer": 1,
+    "whyAr": "كرّرت النبتة «المزيد! المزيد!» ثم قالت: «أطعمني المزيد!»"
+   },
+   {
+    "qAr": "لماذا لا يستطيع سيمور إعطاءها المزيد من دمه؟",
+    "qEn": "Why can't Seymour give it more of his blood?",
+    "options": [
+     {
+      "en": "He fears needles.",
       "ar": "يخاف الإبر.",
       "whyWrongAr": "لا إبر مذكورة."
      },
      {
-      "en": "Anemic; must keep some.",
-      "ar": "فقر دم؛ يحتفظ ببعضه.",
+      "en": "He is already anemic and must keep some blood for himself.",
+      "ar": "هو مصاب بفقر الدم أصلًا وعليه الاحتفاظ ببعض الدم لنفسه.",
       "whyWrongAr": ""
      },
      {
-      "en": "Plant refused.",
-      "ar": "رفضت النبتة.",
-      "whyWrongAr": "لم ترفض النبتة."
+      "en": "The plant refused it.",
+      "ar": "رفضته النبتة.",
+      "whyWrongAr": "النبتة تطالب بالمزيد، لا ترفض."
      }
     ],
     "answer": 1,
-    "whyAr": "قال مصاب بفقر الدم وعليه الاحتفاظ بقليل لنفسه."
-   },
-   {
-    "qAr": "ماذا قرّر بعد الاعتذار؟",
-    "qEn": "After apologising, he decided?",
-    "options": [
-     {
-      "en": "Sleep.",
-      "ar": "النوم.",
-      "whyWrongAr": "لا نوم."
-     },
-     {
-      "en": "Buy plant.",
-      "ar": "شراء نبتة.",
-      "whyWrongAr": "لا شراء نبتة."
-     },
-     {
-      "en": "Walk and think of something.",
-      "ar": "التنزّه والتفكير في فكرة.",
-      "whyWrongAr": ""
-     }
-    ],
-    "answer": 2,
-    "whyAr": "قال سيخرج للتنزّه وربما يهتدي لفكرة."
+    "whyAr": "قال إنه مصاب بفقر الدم، وعليه الاحتفاظ بقليل من الدم لنفسه وإلا صار في حال أسوأ من أمه، ثم خرج للتنزّه ليفكّر."
    }
   ]
  },
@@ -14807,14 +14902,29 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/NightOfTheLivingDead-MPEG/NightOfTheLivingDead.mp4",
-  "start": 362,
-  "end": 382,
-  "sceneAr": "يمازح جوني أخته باربرا في المقبرة قائلًا إنهم قادمون للإمساك بها.",
+  "start": 354,
+  "end": 388,
+  "sceneAr": "يمازح جوني أخته باربرا في المقبرة قائلًا إنهم قادمون للإمساك بها، حتى يظهر رجل قادم نحوهما.",
   "lines": [
    {
+    "speaker": "Johnny",
+    "en": "Well, you used to really be scared here.",
+    "ar": "حسنًا، كنتِ تخافين هنا حقًا في الماضي."
+   },
+   {
     "speaker": "Barbara",
-    "en": "Stop it now, I mean it.",
-    "ar": "توقّف الآن، أنا أعني ما أقول."
+    "en": "Johnny!",
+    "ar": "جوني!"
+   },
+   {
+    "speaker": "Johnny",
+    "en": "You're still afraid.",
+    "ar": "ما زلتِ خائفة."
+   },
+   {
+    "speaker": "Barbara",
+    "en": "Stop it now. I mean it.",
+    "ar": "توقّف الآن. أنا أعني ما أقول."
    },
    {
     "speaker": "Johnny",
@@ -14823,13 +14933,33 @@
    },
    {
     "speaker": "Barbara",
-    "en": "Stop it, you're ignorant.",
-    "ar": "توقّف، أنت جاهل."
+    "en": "Stop it. You're ignorant.",
+    "ar": "توقّف. أنت جاهل."
    },
    {
     "speaker": "Johnny",
-    "en": "They're coming for you, Barbara. There comes one of them now.",
-    "ar": "إنهم قادمون من أجلك يا باربرا. ها هو أحدهم قادم الآن."
+    "en": "They're coming for you, Barbara.",
+    "ar": "إنهم قادمون من أجلك يا باربرا."
+   },
+   {
+    "speaker": "Barbara",
+    "en": "Stop it. You're acting like a child.",
+    "ar": "توقّف. أنت تتصرف كطفل."
+   },
+   {
+    "speaker": "Johnny",
+    "en": "They're coming for you. Look, there comes one of them now.",
+    "ar": "إنهم قادمون من أجلك. انظر، ها هو أحدهم قادم الآن."
+   },
+   {
+    "speaker": "Barbara",
+    "en": "He'll hear you!",
+    "ar": "سيسمعك!"
+   },
+   {
+    "speaker": "Johnny",
+    "en": "Here he comes now. I'm getting out of here.",
+    "ar": "ها هو قادم الآن. سأخرج من هنا."
    }
   ],
   "question": {
@@ -14846,9 +14976,9 @@
     "qEn": "How does Johnny tease Barbara?",
     "options": [
      {
-      "en": "A ghost in car.",
-      "ar": "شبح بالسيارة.",
-      "whyWrongAr": "لا شبح سيارة."
+      "en": "A ghost in the car.",
+      "ar": "شبح في السيارة.",
+      "whyWrongAr": "لا شبح في السيارة."
      },
      {
       "en": "They're coming to get you.",
@@ -14856,17 +14986,17 @@
       "whyWrongAr": ""
      },
      {
-      "en": "He'll leave her.",
-      "ar": "سيتركها.",
-      "whyWrongAr": "لم يهدد بتركها."
+      "en": "He will leave her alone.",
+      "ar": "سيتركها وحدها.",
+      "whyWrongAr": "لم يهدد بتركها؛ قال إنه سيخرج من المكان بعد ظهور الرجل."
      }
     ],
     "answer": 1,
-    "whyAr": "كرر: إنهم قادمون للإمساك بك يا باربرا، ها أحدهم قادم."
+    "whyAr": "كرّر جوني: إنهم قادمون للإمساك بك يا باربرا، ثم أشار إلى رجل قادم وقال: ها هو أحدهم قادم الآن."
    },
    {
-    "qAr": "كيف ردّت باربرا؟",
-    "qEn": "Barbara's response?",
+    "qAr": "كيف ردّت باربرا على مزاحه؟",
+    "qEn": "How did Barbara respond to his teasing?",
     "options": [
      {
       "en": "She laughed.",
@@ -14874,18 +15004,18 @@
       "whyWrongAr": "انزعجت ولم تضحك."
      },
      {
-      "en": "She ran.",
-      "ar": "ركضت.",
-      "whyWrongAr": "لم تركض بالمقطع."
+      "en": "She ran away.",
+      "ar": "هربت راكضة.",
+      "whyWrongAr": "لم تركض في المقطع."
      },
      {
-      "en": "Stop it; you're ignorant.",
-      "ar": "توقف، أنت جاهل.",
+      "en": "She told him to stop and said he was acting like a child.",
+      "ar": "طلبت منه التوقف وقالت إنه يتصرف كطفل.",
       "whyWrongAr": ""
      }
     ],
     "answer": 2,
-    "whyAr": "قالت: توقف الآن، أعني ما أقول، أنت جاهل."
+    "whyAr": "قالت باربرا: توقّف الآن، أنت جاهل، أنت تتصرف كطفل، ثم حذّرته: سيسمعك!"
    }
   ]
  },
@@ -16938,29 +17068,39 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/Bonanza-TheSpanishGrant/Bonanza_-_The_Spanish_Grant_S01-E21.mp4",
-  "start": 205,
-  "end": 242,
-  "sceneAr": "يناقش بن وآدم مع الشريف قتل لوغان وطرد العائلات من أرضها.",
+  "start": 201,
+  "end": 246,
+  "sceneAr": "يُبلّغ بن وآدم الشريف هوكينز بقتل آندي لوغان، فيتمسّك هوكينز برواية السيد لوغا، ويحتجّ آدم بأن القانون يحمي من يطردون العائلات.",
   "lines": [
+   {
+    "speaker": "Sheriff Hawkins",
+    "en": "Ben, Adam.",
+    "ar": "بن، آدم."
+   },
+   {
+    "speaker": "Ben",
+    "en": "I've got a report of a killing. Andy Logan has been shot down in cold blood.",
+    "ar": "لديّ بلاغ عن جريمة قتل. لقد أُطلق النار على آندي لوغان وقُتل بدم بارد."
+   },
+   {
+    "speaker": "Señor Luga",
+    "en": "As a matter of accuracy, he was killed in self-defense. Sheriff Hawkins has all the facts.",
+    "ar": "من باب الدقة، لقد قُتل دفاعًا عن النفس. والشريف هوكينز لديه كل الحقائق."
+   },
+   {
+    "speaker": "Sheriff Hawkins",
+    "en": "That's right, Ben. Señor Luga has already made a complete report on behalf of his men.",
+    "ar": "هذا صحيح يا بن. لقد قدّم السيد لوغا بالفعل تقريرًا كاملًا نيابة عن رجاله."
+   },
    {
     "speaker": "Ben",
     "en": "Well, did he report that it was his men who committed the murder?",
     "ar": "حسنًا، هل أبلغ أن رجاله هم من ارتكبوا القتل؟"
    },
    {
-    "speaker": "Lugar",
-    "en": "There's a difference, Ben.",
-    "ar": "هناك فرق يا بن."
-   },
-   {
-    "speaker": "Lugar",
-    "en": "Logan was given a notice of eviction, so he had no legal right to be on that land.",
-    "ar": "تلقى لوغان إشعار إخلاء، فلم يكن له حق قانوني في البقاء على تلك الأرض."
-   },
-   {
-    "speaker": "Lugar",
-    "en": "And a couple of witnesses saw him attack Señor Lugar's men.",
-    "ar": "ورآه شاهدان يهاجم رجال السيد لوغار."
+    "speaker": "Sheriff Hawkins",
+    "en": "There's a difference, Ben. Logan was given a notice of eviction, so he had no legal right to be on that land. And a couple of witnesses saw him attack Señor Luga's man.",
+    "ar": "هناك فرق يا بن. لقد تلقّى لوغان إشعارًا بالإخلاء، فلم يكن له حق قانوني في البقاء على تلك الأرض. وقد رآه شاهدان يهاجم رجل السيد لوغا."
    },
    {
     "speaker": "Ben",
@@ -16968,7 +17108,7 @@
     "ar": "كل ما كان يفعله هو الدفاع عما كان له."
    },
    {
-    "speaker": "Lugar",
+    "speaker": "Sheriff Hawkins",
     "en": "There's no evidence of that.",
     "ar": "لا دليل على ذلك."
    },
@@ -16978,14 +17118,14 @@
     "ar": "حسنًا، هناك شهادة السيدة لوغان."
    },
    {
-    "speaker": "Lugar",
+    "speaker": "Sheriff Hawkins",
     "en": "Do you think that'll stand up in court, Adam?",
     "ar": "هل تعتقد أن ذلك سيصمد في المحكمة يا آدم؟"
    },
    {
     "speaker": "Adam",
-    "en": "Stand up in court?",
-    "ar": "يصمد في المحكمة؟"
+    "en": "Stand up in court? They talk of lawlessness of the West. Well, this is lawlessness backed up by law. They're evicting families, throwing them out of their homes, killing men, and you protect them.",
+    "ar": "يصمد في المحكمة؟ يتحدثون عن الفوضى وانعدام القانون في الغرب. حسنًا، هذه فوضى يسندها القانون. إنهم يطردون العائلات ويلقون بهم خارج بيوتهم ويقتلون الرجال، وأنتم تحمونهم."
    }
   ],
   "question": {
@@ -16998,50 +17138,50 @@
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "حجة لوغار عن لوغان؟",
-    "qEn": "Lugar's argument about Logan?",
+    "qAr": "ما حجة الشريف هوكينز عن لوغان؟",
+    "qEn": "What is Sheriff Hawkins's argument about Logan?",
     "options": [
      {
-      "en": "Logan was sheriff.",
-      "ar": "لوغان كان شريفًا.",
-      "whyWrongAr": "لا شريف مذكور."
+      "en": "Logan was the sheriff.",
+      "ar": "لوغان كان الشريف.",
+      "whyWrongAr": "الشريف هو هوكينز، لا لوغان."
      },
      {
-      "en": "Eviction notice, no legal right; witnesses saw him attack.",
-      "ar": "إشعار إخلاء ولا حق قانوني؛ شهود رأوه يهاجم.",
+      "en": "He had an eviction notice and no legal right to the land, and witnesses saw him attack.",
+      "ar": "تلقّى إشعار إخلاء ولم يكن له حق قانوني في الأرض، ورآه شهود يهاجم.",
       "whyWrongAr": ""
      },
      {
-      "en": "No witnesses.",
-      "ar": "لا شهود.",
-      "whyWrongAr": "ذكر شاهدين."
+      "en": "There were no witnesses.",
+      "ar": "لم يكن هناك شهود.",
+      "whyWrongAr": "ذكر هوكينز شاهدين."
      }
     ],
     "answer": 1,
-    "whyAr": "قال تلقى إشعار إخلاء فلا حق له بالأرض وشاهدان رأياه يهاجم رجاله."
+    "whyAr": "قال هوكينز إن لوغان تلقّى إشعار إخلاء فلا حق له في الأرض، وإن شاهدين رأياه يهاجم رجل السيد لوغا."
    },
    {
-    "qAr": "دفاع بن ودليله؟",
-    "qEn": "Ben's defence and evidence?",
+    "qAr": "كيف ردّ آدم على سؤال هوكينز عن المحكمة؟",
+    "qEn": "How did Adam reply to Hawkins's question about court?",
     "options": [
      {
-      "en": "Logan fled.",
-      "ar": "لوغان هرب.",
-      "whyWrongAr": "لا هرب مذكور."
+      "en": "He agreed there was no evidence.",
+      "ar": "وافق على أنه لا دليل.",
+      "whyWrongAr": "لم يوافق؛ بل احتجّ بغضب."
      },
      {
-      "en": "Written contract.",
-      "ar": "عقد مكتوب.",
-      "whyWrongAr": "لا عقد مذكور."
-     },
-     {
-      "en": "Defending his own; Mrs Logan's word.",
-      "ar": "يدافع عن ملكه؛ شهادة السيدة لوغان.",
+      "en": "He said it was lawlessness backed up by law.",
+      "ar": "قال إنها فوضى وانعدام قانون يسنده القانون.",
       "whyWrongAr": ""
+     },
+     {
+      "en": "He asked to leave town.",
+      "ar": "طلب مغادرة البلدة.",
+      "whyWrongAr": "لم يطلب ذلك."
      }
     ],
-    "answer": 2,
-    "whyAr": "قال بن كان يدافع عما له، ودليله شهادة السيدة لوغان، فسأل لوغار هل تصمد بالمحكمة."
+    "answer": 1,
+    "whyAr": "كرّر آدم «يصمد في المحكمة؟» ثم قال إن هذه فوضى يسندها القانون، وإنهم يطردون العائلات ويقتلون الرجال والشريف يحميهم."
    }
   ]
  },
@@ -18791,38 +18931,23 @@
   "level": "A1",
   "url": "https://archive.org/download/Betty_Boop_Is_My_Palm_Read_1932/Betty_Boop_Is_My_Palm_Read_1932_512kb.mp4",
   "start": 115,
-  "end": 130,
-  "sceneAr": "بيتي تزور قارئ كفّ يطلب منها التركيز قبل قراءة مستقبلها.",
+  "end": 129,
+  "sceneAr": "يردّد قارئ الكف تعويذة ويطلب من بيتي التركيز قبل أن يكشف حقيقة أيام طفولتها.",
   "lines": [
    {
-    "speaker": "The Fortune Teller",
-    "en": "Walk this way.",
-    "ar": "تفضلي من هنا."
+    "speaker": "Fortune Teller",
+    "en": "Focus, focus! Dibbidi-bibbidi-sibbidi-sand!",
+    "ar": "ركّزي، ركّزي! ديبيدي-بيبيدي-سيبيدي-ساند!"
    },
    {
-    "speaker": "Betty Boop",
-    "en": "Okay.",
-    "ar": "حسنًا."
+    "speaker": "Fortune Teller",
+    "en": "Concentrate! Concentrate!",
+    "ar": "ركّزي! ركّزي!"
    },
    {
-    "speaker": "The Fortune Teller",
-    "en": "Be seated.",
-    "ar": "اجلسي."
-   },
-   {
-    "speaker": "Betty Boop",
-    "en": "Thank you.",
-    "ar": "شكرًا لك."
-   },
-   {
-    "speaker": "The Fortune Teller",
-    "en": "Concentrate. Concentrate.",
-    "ar": "ركّزي، ركّزي."
-   },
-   {
-    "speaker": "The Fortune Teller",
+    "speaker": "Fortune Teller",
     "en": "I will now bare the naked truth of your baby days.",
-    "ar": "سأكشف الآن الحقيقة كاملة عن أيام طفولتك."
+    "ar": "سأكشف الآن الحقيقة العارية عن أيام طفولتك."
    }
   ],
   "question": {
@@ -20053,9 +20178,9 @@
   "kindAr": "كرتون",
   "level": "A1",
   "url": "https://archive.org/download/Casper_the_Friendly_Ghost_-_Spooking_About_Africa_-_1957/CaspertheFriendlyGhost-SpookingAboutAfrica-1957_512kb.mp4",
-  "start": 193,
-  "end": 208,
-  "sceneAr": "كاسبر يقابل الفيل ويزي الذي يعاني من عطس مستمر ويعرّف بنفسه.",
+  "start": 177,
+  "end": 191,
+  "sceneAr": "يقابل كاسبر الفيل ويزي الذي يعاني من عطس مستمر، فيعرّف بنفسه ويلاحظ شدة عطسه.",
   "lines": [
    {
     "speaker": "Casper",
@@ -20074,8 +20199,13 @@
    },
    {
     "speaker": "Casper",
-    "en": "That sneeze has really got you, little pal.",
-    "ar": "هذه العطسة متمكنة منك حقًا يا صديقي الصغير."
+    "en": "Say, that sneeze has really got you, little pal.",
+    "ar": "قل لي، لقد تمكّن منك هذا العطس حقًا يا صديقي الصغير."
+   },
+   {
+    "speaker": "Wheezy",
+    "en": "Yeah.",
+    "ar": "نعم."
    }
   ],
   "question": {
@@ -20947,90 +21077,90 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/DatingDo1949/DatingDo1949.mp4",
-  "start": 512,
-  "end": 532,
-  "sceneAr": "يشرح الراوي درسًا عن أهمية الحضور في الموعد في الوقت المحدد.",
+  "start": 500,
+  "end": 521,
+  "sceneAr": "يستخلص وودي عبرة قصة والديه عن الالتزام بالموعد، وتؤكد والدته أن الأمر ينطبق على الفتاة أيضًا ثم ترسله لينظر في المرآة.",
   "lines": [
    {
-    "speaker": "Narrator",
-    "en": "And the moral of that story is...",
-    "ar": "والعبرة من تلك القصة هي..."
+    "speaker": "Woody",
+    "en": "And the moral of that story is that I should be on time tonight.",
+    "ar": "والعبرة من تلك القصة هي أن عليّ أن أصل في الوقت المحدد الليلة."
    },
    {
-    "speaker": "Narrator",
-    "en": "...that I should be on time when I call for you.",
-    "ar": "...أن عليّ أن أصل في الوقت المحدد عندما آتي لاصطحابك."
+    "speaker": "Father",
+    "en": "Right.",
+    "ar": "صحيح."
    },
    {
-    "speaker": "Narrator",
-    "en": "But the same goes for any girl.",
-    "ar": "لكن الأمر نفسه ينطبق على أي فتاة."
+    "speaker": "Mother",
+    "en": "You bet. And the same goes for any girl who can't be ready on time for a date: she isn't good enough for my boy.",
+    "ar": "بالتأكيد. والأمر نفسه ينطبق على أي فتاة لا تستطيع أن تكون جاهزة في الوقت المحدد لموعد؛ فهي ليست جيدة بما يكفي لابني."
    },
    {
-    "speaker": "Narrator",
-    "en": "Be ready on time for a date.",
-    "ar": "كوني مستعدة في الوقت المحدد للموعد."
+    "speaker": "Mother",
+    "en": "Well, what are you doing?",
+    "ar": "حسنًا، ماذا تفعل؟"
    },
    {
-    "speaker": "Narrator",
-    "en": "So go find a mirror so you can see here is...",
-    "ar": "فاذهبي وابحثي عن مرآة لتري..."
+    "speaker": "Mother",
+    "en": "Oh, go find a mirror so you can see yourself.",
+    "ar": "آه، اذهب وابحث عن مرآة لترى نفسك."
    }
   ],
   "question": {
-   "phrase": "Be ready on time for a date",
-   "meaningAr": "كوني مستعدة في الوقت المحدد للموعد",
-   "note": "عبارة on time تعني في الوقت المحدد تمامًا دون تأخير."
+   "phrase": "can't be ready on time for a date",
+   "meaningAr": "لا تستطيع أن تكون جاهزة في الوقت المحدد لموعد",
+   "note": "عبارة on time تعني في الوقت المحدد تمامًا دون تأخير، وready تعني جاهزة/مستعدة."
   },
   "pdNote": "فيلم تعليمي من مجموعة بريلينجر مكرّس للملكية العامة برخصة المشاع الإبداعي كما هو موثّق في صفحة العنصر.",
   "pdSource": "https://archive.org/details/DatingDo1949",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ما الدرس المستفاد من القصة كما يقوله الراوي؟",
-    "qEn": "What is the moral of the story, as the narrator states it?",
+    "qAr": "ما العبرة التي استخلصها وودي؟",
+    "qEn": "What moral did Woody draw?",
     "options": [
      {
-      "en": "Always bring flowers on a date.",
-      "ar": "أحضر الزهور دائمًا في الموعد.",
-      "whyWrongAr": "لا؛ الدرس عن الالتزام بالوقت."
-     },
-     {
-      "en": "Be on time when you call for your date.",
-      "ar": "احضر في الموعد عندما تمر على شريكتك في الموعد.",
+      "en": "He should be on time tonight.",
+      "ar": "عليه أن يصل في الوقت المحدد الليلة.",
       "whyWrongAr": ""
      },
      {
-      "en": "Never call a girl twice.",
-      "ar": "لا تتصل بفتاة مرتين أبدًا.",
-      "whyWrongAr": "لا؛ لم يُذكر ذلك."
+      "en": "He should bring flowers.",
+      "ar": "عليه أن يحضر زهورًا.",
+      "whyWrongAr": "الزهور تأتي لاحقًا خارج هذا المقطع."
+     },
+     {
+      "en": "He should cancel the date.",
+      "ar": "عليه إلغاء الموعد.",
+      "whyWrongAr": "لم يقل ذلك."
      }
     ],
-    "answer": 1,
-    "whyAr": "يقول: I should be on time when I call for you."
+    "answer": 0,
+    "whyAr": "قال وودي إن العبرة هي أن يصل في الوقت المحدد الليلة."
    },
    {
-    "qAr": "لمن ينطبق الدرس أيضًا؟",
-    "qEn": "To whom else does the lesson apply?",
+    "qAr": "ماذا قالت والدته عن الفتاة؟",
+    "qEn": "What did his mother say about the girl?",
     "options": [
      {
-      "en": "Only to parents.",
-      "ar": "للوالدين فقط.",
-      "whyWrongAr": "لا؛ ينطبق على الفتاة أيضًا."
-     },
-     {
-      "en": "Only to teachers.",
-      "ar": "للمعلمين فقط.",
-      "whyWrongAr": "لا؛ الراوي يقول the same goes for any girl."
-     },
-     {
-      "en": "Any girl: she should be ready on time for a date.",
-      "ar": "أي فتاة: عليها أن تكون جاهزة في الوقت المحدد للموعد.",
+      "en": "Any girl who can't be ready on time isn't good enough for her boy.",
+      "ar": "أي فتاة لا تكون جاهزة في الوقت المحدد ليست جيدة بما يكفي لابنها.",
       "whyWrongAr": ""
+     },
+     {
+      "en": "Girls are always late.",
+      "ar": "الفتيات يتأخرن دائمًا.",
+      "whyWrongAr": "لم تعمّم بهذا الشكل."
+     },
+     {
+      "en": "Ann must bring flowers.",
+      "ar": "على آن إحضار زهور.",
+      "whyWrongAr": "لم تذكر ذلك هنا."
      }
     ],
-    "answer": 2,
-    "whyAr": "يقول الراوي: But the same goes for any girl. Be ready on time for a date."
+    "answer": 0,
+    "whyAr": "قالت إن الأمر نفسه ينطبق على أي فتاة لا تكون جاهزة في الوقت المحدد."
    }
   ]
  },
@@ -21240,19 +21370,19 @@
   "kindAr": "فيلم",
   "level": "A2",
   "url": "https://archive.org/download/HowHones1950/HowHones1950.mp4",
-  "start": 62,
-  "end": 82,
-  "sceneAr": "يناقش الطلاب معنى الأمانة وصعوبتها عندما تتعارض مع رغباتنا.",
+  "start": 86,
+  "end": 98,
+  "sceneAr": "يشرح الطالب ما اكتشفوه عن الأمانة: قد تبدو سهلة، لكنها تصبح مشكلة عندما تتعارض مع رغباتنا.",
   "lines": [
    {
     "speaker": "Student",
-    "en": "That incident came to involve each of us in this room.",
-    "ar": "أصبح ذلك الحادث يمسّ كل واحد منا في هذه الغرفة."
+    "en": "And we found out plenty.",
+    "ar": "وقد اكتشفنا الكثير."
    },
    {
     "speaker": "Student",
-    "en": "We found out that to be honest may sound easy.",
-    "ar": "اكتشفنا أن الأمانة قد تبدو سهلة."
+    "en": "To be honest may sound easy.",
+    "ar": "قد تبدو الأمانة سهلة."
    },
    {
     "speaker": "Student",
@@ -21261,13 +21391,8 @@
    },
    {
     "speaker": "Student",
-    "en": "But it can be a real problem.",
-    "ar": "لكنها قد تكون مشكلة حقيقية."
-   },
-   {
-    "speaker": "Student",
-    "en": "Especially when wanting to be honest conflicts with other things you want to do.",
-    "ar": "خاصة عندما تتعارض الرغبة في الأمانة مع أشياء أخرى تريد فعلها."
+    "en": "But it can be a real problem, especially when wanting to be honest conflicts with other things you want to do.",
+    "ar": "لكنها قد تكون مشكلة حقيقية، خاصة عندما تتعارض الرغبة في الأمانة مع أشياء أخرى تريد فعلها."
    }
   ],
   "question": {
@@ -23376,57 +23501,83 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/royal_wedding/royal_wedding.mp4",
-  "start": 916,
-  "end": 948,
-  "sceneAr": "يدعو جون إلين وأخاها للرقص في حفلة الزفاف الملكي على متن السفينة.",
+  "start": 913.7,
+  "end": 940.5,
+  "sceneAr": "على متن السفينة، يعبّر جون عن سعادته لأن الرجل الذي مع إيلين أخوها لا زوجها، ويخبرها أنها أجمل فتاة على متنها.",
   "lines": [
    {
     "speaker": "John",
-    "en": "I'm very glad you told me, because it means that chap you're with isn't your husband.",
-    "ar": "أنا سعيد جدًا لأنك أخبرتني، لأن ذلك يعني أن الرجل الذي معك ليس زوجك."
+    "en": "Haven't you ever met anyone who held a title before?",
+    "ar": "ألم تقابلي قطّ شخصًا يحمل لقبًا من قبل؟"
    },
    {
     "speaker": "Ellen",
-    "en": "What made you think he was?",
-    "ar": "ما الذي جعلك تظن أنه زوجي؟"
+    "en": "Only Joe Louis.",
+    "ar": "جو لويس فقط."
    },
    {
     "speaker": "John",
-    "en": "I discovered that you were the most attractive girl on board.",
-    "ar": "اكتشفت أنك أجمل فتاة على متن السفينة."
-   },
-   {
-    "speaker": "John",
-    "en": "I kept thinking, what a pity she's married, because that's going to make things terribly difficult.",
-    "ar": "ظللت أفكّر: يا للأسف أنها متزوجة، لأن ذلك سيجعل الأمور صعبة جدًا."
+    "en": "You know, I'm very glad that you're Ellen Bowen.",
+    "ar": "أتعلمين؟ أنا سعيد جدًا لأنك إيلين بوين."
    },
    {
     "speaker": "Ellen",
-    "en": "But it isn't going to be difficult now, is it?",
-    "ar": "لكنها لن تكون صعبة الآن، أليس كذلك؟"
+    "en": "Why?",
+    "ar": "لماذا؟"
    },
    {
     "speaker": "John",
-    "en": "I'm going to miss you so much. Oh, I have a favour to ask you.",
-    "ar": "سأفتقدك كثيرًا. أوه، لديّ طلب أرجوه منك."
+    "en": "Because it means that chap you're with is your brother, not your husband.",
+    "ar": "لأن ذلك يعني أن الرجل الذي معك أخوك، لا زوجك."
+   },
+   {
+    "speaker": "John",
+    "en": "You know what I did last night?",
+    "ar": "أتعلمين ما فعلته الليلة الماضية؟"
+   },
+   {
+    "speaker": "Ellen",
+    "en": "No, what?",
+    "ar": "لا، ماذا؟"
+   },
+   {
+    "speaker": "John",
+    "en": "I surveyed this whole boat and I discovered that you were the most attractive girl on board.",
+    "ar": "لقد تفحّصت هذه السفينة كلها واكتشفت أنك أجمل فتاة على متنها."
+   },
+   {
+    "speaker": "Ellen",
+    "en": "Thank you.",
+    "ar": "شكرًا لك."
+   },
+   {
+    "speaker": "John",
+    "en": "And I kept thinking, what a pity it is she's married, because that's going to make things terribly awkward.",
+    "ar": "وظللت أفكّر: يا للأسف أنها متزوجة، لأن ذلك سيجعل الأمور محرجة جدًا."
+   },
+   {
+    "speaker": "John",
+    "en": "But it isn't going to be awkward at all now.",
+    "ar": "لكنها لن تكون محرجة إطلاقًا الآن."
    }
   ],
   "question": {
    "phrase": "the most attractive girl on board",
    "meaningAr": "أجمل فتاة على متن السفينة",
-   "note": "عبارة on board تعني على متن سفينة أو طائرة."
+   "note": "عبارة on board تعني على متن سفينة أو طائرة.",
+   "verdict": "keep current phrase; valid and verbatim in repaired line 8"
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "لماذا كان جون سعيدًا بما أخبرته به إلين؟",
-    "qEn": "Why was John glad about what Ellen told him?",
+    "qAr": "لماذا كان جون سعيدًا لأنها إيلين بوين؟",
+    "qEn": "Why was John glad that she was Ellen Bowen?",
     "options": [
      {
-      "en": "Because the man with her is not her husband",
-      "ar": "لأن الرجل الذي معها ليس زوجها",
+      "en": "Because the chap with her is her brother, not her husband",
+      "ar": "لأن الرجل الذي معها أخوها، لا زوجها",
       "whyWrongAr": ""
      },
      {
@@ -23437,34 +23588,34 @@
      {
       "en": "Because she agreed to leave the ship",
       "ar": "لأنها وافقت على مغادرة السفينة",
-      "whyWrongAr": "لم توافق إلين على مغادرة السفينة."
+      "whyWrongAr": "لم توافق إيلين على مغادرة السفينة."
      }
     ],
     "answer": 0,
-    "whyAr": "قال جون إنه سعيد لأن ذلك يعني أن الرجل الذي معها ليس زوجها."
+    "whyAr": "قال جون إن ذلك يعني أن الرجل الذي معها أخوها، لا زوجها."
    },
    {
-    "qAr": "ماذا ظل جون يفكر فيه بشأن إلين؟",
-    "qEn": "What had John kept thinking about Ellen?",
+    "qAr": "ما الذي ظن جون أنه سيجعل الأمور محرجة جدًا؟",
+    "qEn": "What did John think would make things terribly awkward?",
     "options": [
      {
-      "en": "That she was the captain's daughter",
-      "ar": "أنها ابنة القبطان",
-      "whyWrongAr": "لم يقل إنها ابنة القبطان."
+      "en": "That Ellen could not dance",
+      "ar": "أن إيلين لا تستطيع الرقص",
+      "whyWrongAr": "لم يذكر قدرتها على الرقص في هذا المشهد."
      },
      {
-      "en": "That it was a pity she was married",
-      "ar": "أنه من المؤسف أنها متزوجة",
+      "en": "That Ellen was married",
+      "ar": "أن إيلين متزوجة",
       "whyWrongAr": ""
      },
      {
-      "en": "That she could not dance",
-      "ar": "أنها لا تستطيع الرقص",
-      "whyWrongAr": "لم يذكر قدرتها على الرقص."
+      "en": "That Ellen was the captain's daughter",
+      "ar": "أن إيلين ابنة القبطان",
+      "whyWrongAr": "لم يقل إنها ابنة القبطان."
      }
     ],
     "answer": 1,
-    "whyAr": "قال إنه ظل يفكر: يا للأسف أنها متزوجة، لأن ذلك سيجعل الأمور صعبة جدًا."
+    "whyAr": "قال إنه ظل يفكر: يا للأسف أنها متزوجة، لأن ذلك سيجعل الأمور محرجة جدًا، لكنها لن تكون محرجة إطلاقًا الآن."
    }
   ]
  },
@@ -23477,100 +23628,135 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/royal_wedding/royal_wedding.mp4",
-  "start": 2838,
-  "end": 2858,
-  "sceneAr": "بعد التدريب يدعو توم إلين وآن إلى حفلة، فتتردد إلين بسبب موعدها.",
+  "start": 2824,
+  "end": 2869,
+  "sceneAr": "ينهي توم التدريب، ثم يدعو آن إلى حفلة إدغار بعد افتتاح العرض غدًا، فتعتذر لأن هال سيتصل بها.",
   "lines": [
    {
     "speaker": "Tom",
-    "en": "All right, everybody, that's all for tonight.",
-    "ar": "حسنًا يا جميعًا، هذا كل شيء الليلة."
-   },
-   {
-    "speaker": "Tom",
-    "en": "We have two numbers we don't have to rehearse.",
-    "ar": "لدينا فقرتان لا نحتاج إلى التدرب عليهما."
+    "en": "All right, everybody. That'll be all for tonight. I'm sorry to keep you working so late.",
+    "ar": "حسنًا يا جميعًا. هذا كل شيء الليلة. آسف لإبقائكم تعملون حتى وقت متأخر."
    },
    {
     "speaker": "Ellen",
-    "en": "That's not bad, is it?",
-    "ar": "هذا ليس سيئًا، أليس كذلك؟"
+    "en": "What about our last two numbers, Tom?",
+    "ar": "ماذا عن فقرتينا الأخيرتين يا توم؟"
    },
    {
     "speaker": "Tom",
-    "en": "We open tomorrow night, you know.",
-    "ar": "سنفتتح العرض غدًا مساءً، كما تعلمين."
+    "en": "We don't have to rehearse those. You were fine in them this afternoon.",
+    "ar": "لا نحتاج إلى التدرب على هاتين. كنتِ جيدة فيهما بعد ظهر اليوم."
+   },
+   {
+    "speaker": "Ellen",
+    "en": "Yeah, I thought so, too. It sure looks pretty good, doesn't it?",
+    "ar": "نعم، ظننت ذلك أيضًا. يبدو العرض جيدًا جدًا، أليس كذلك؟"
+   },
+   {
+    "speaker": "Tom",
+    "en": "Not bad. Anne, don't forget tomorrow night. You're opening.",
+    "ar": "ليس سيئًا. آن، لا تنسي غدًا مساءً. ستفتتحين العرض."
    },
    {
     "speaker": "Anne",
-    "en": "How could I forget?",
-    "ar": "وكيف أنسى؟"
+    "en": "How could I?",
+    "ar": "وكيف لي أن أنسى؟"
    },
    {
     "speaker": "Tom",
-    "en": "John is giving a party afterwards. We'd love to have you.",
-    "ar": "جون يقيم حفلة بعد العرض. يسعدنا أن تأتي."
+    "en": "Oh, yes. Do try to make that. We'd love to have you. No, I meant afterwards. Edgar's giving a party. We'll go together.",
+    "ar": "أوه، نعم. حاولي حقًا أن تحضري ذلك. يسعدنا أن تكوني معنا. لا، قصدت بعد ذلك. إدغار يقيم حفلة. سنذهب معًا."
    },
    {
-    "speaker": "Ellen",
-    "en": "Oh, I forgot all about him.",
-    "ar": "أوه، لقد نسيته تمامًا."
+    "speaker": "Anne",
+    "en": "Oh, Tom, I can't.",
+    "ar": "أوه يا توم، لا أستطيع."
+   },
+   {
+    "speaker": "Tom",
+    "en": "You can't? Why not?",
+    "ar": "لا تستطيعين؟ لماذا؟"
+   },
+   {
+    "speaker": "Anne",
+    "en": "Hal is calling me.",
+    "ar": "هال سيتصل بي."
+   },
+   {
+    "speaker": "Tom",
+    "en": "Well, that's right. I forgot all about him.",
+    "ar": "حسنًا، هذا صحيح. لقد نسيته تمامًا."
+   },
+   {
+    "speaker": "Anne",
+    "en": "Well, it doesn't matter. I wouldn't bother, except I haven't heard from him for such a long time now, and I do have to talk to him.",
+    "ar": "حسنًا، لا يهم. ما كنت لأهتم، لولا أنني لم أسمع منه منذ وقت طويل، وعليّ حقًا أن أتحدث إليه."
+   },
+   {
+    "speaker": "Anne",
+    "en": "I'll be right with you. Sorry, Tom.",
+    "ar": "سأكون معك حالًا. آسفة يا توم."
+   },
+   {
+    "speaker": "Tom",
+    "en": "Well, that's all right. That's all right.",
+    "ar": "حسنًا، لا بأس. لا بأس."
    }
   ],
   "question": {
-   "phrase": "How could I forget?",
-   "meaningAr": "وكيف أنسى؟",
-   "note": "سؤال بلاغي يعني أن النسيان مستحيل، لا طلبًا للمعلومة."
+   "phrase": "How could I?",
+   "meaningAr": "وكيف لي أن أنسى؟",
+   "note": "سؤال بلاغي حُذف منه فعل forget لدلالة السياق عليه، ومعناه أن النسيان مستحيل."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ماذا قال توم عن فقرتين في العرض؟",
-    "qEn": "What did Tom say about two numbers in the show?",
+    "qAr": "ماذا قال توم عن الفقرتين الأخيرتين؟",
+    "qEn": "What did Tom say about the last two numbers?",
     "options": [
      {
-      "en": "They are completely new",
-      "ar": "هما جديدتان تمامًا",
+      "en": "They are completely new.",
+      "ar": "هما جديدتان تمامًا.",
       "whyWrongAr": "لم يصفهما بأنهما جديدتان."
      },
      {
-      "en": "They have been cancelled",
-      "ar": "أُلغيتا",
-      "whyWrongAr": "لم يقل إنهما أُلغيتا؛ قال إنهما لا تحتاجان إلى تدريب."
+      "en": "They have been cancelled.",
+      "ar": "أُلغيتا.",
+      "whyWrongAr": "لم يقل إنهما أُلغيتا."
      },
      {
-      "en": "They do not need to be rehearsed",
-      "ar": "لا تحتاجان إلى التدرب عليهما",
+      "en": "They do not have to be rehearsed.",
+      "ar": "لا تحتاجان إلى التدرب عليهما.",
       "whyWrongAr": ""
      }
     ],
     "answer": 2,
-    "whyAr": "قال توم إن لديهم فقرتين لا يحتاجون إلى التدرب عليهما."
+    "whyAr": "سألت إلين عن الفقرتين الأخيرتين، فقال توم إنهما لا تحتاجان إلى التدرب عليهما وإنهما كانتا جيدتين بعد الظهر."
    },
    {
-    "qAr": "متى يفتتح العرض، ومن يقيم حفلة بعده؟",
-    "qEn": "When does the show open, and who is giving a party afterwards?",
+    "qAr": "لماذا لا تستطيع آن الذهاب إلى حفلة إدغار مع توم؟",
+    "qEn": "Why can't Anne go to Edgar's party with Tom?",
     "options": [
      {
-      "en": "Tomorrow night; John is giving the party",
-      "ar": "غدًا مساءً؛ وجون يقيم الحفلة",
+      "en": "Hal is calling her.",
+      "ar": "هال سيتصل بها.",
       "whyWrongAr": ""
      },
      {
-      "en": "Tonight; Tom is giving the party",
-      "ar": "الليلة؛ وتوم يقيم الحفلة",
-      "whyWrongAr": "التدريب الليلة والافتتاح غدًا، والحفلة يقيمها جون لا توم."
+      "en": "She is opening tomorrow night and must sleep.",
+      "ar": "ستفتتح العرض غدًا مساءً وعليها النوم.",
+      "whyWrongAr": "الافتتاح غدًا، لكن سبب الاعتذار هو اتصال هال."
      },
      {
-      "en": "Next week; Anne is giving the party",
-      "ar": "الأسبوع المقبل؛ وآن تقيم الحفلة",
-      "whyWrongAr": "لم يذكر الأسبوع المقبل ولا حفلة تقيمها آن."
+      "en": "Edgar did not invite her.",
+      "ar": "إدغار لم يدعُها.",
+      "whyWrongAr": "توم دعاها للذهاب معه إلى حفلة إدغار."
      }
     ],
     "answer": 0,
-    "whyAr": "قال توم إنهم يفتتحون غدًا مساءً، وإن جون يقيم حفلة بعد العرض."
+    "whyAr": "قالت آن إنها لا تستطيع لأن هال سيتصل بها، ولم تسمع منه منذ وقت طويل وعليها أن تتحدث إليه."
    }
   ]
  },
@@ -23583,100 +23769,115 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors_512kb.mp4",
-  "start": 415,
-  "end": 447,
-  "sceneAr": "يوشك صاحب المتجر على طرد سيمور، فيعرض عليه نبتة غريبة جديدة لجذب الزبائن.",
+  "start": 403,
+  "end": 445,
+  "sceneAr": "يطرد موشنيك سيمور، فيعرض عليه نبتة مفاجئة غريبة، ويقنعه الزبون بورسون بأنّ المحالّ ذات النباتات الغريبة تحقّق أفضل المبيعات.",
   "lines": [
    {
     "speaker": "Mushnick",
-    "en": "Seymour, you're fired!",
-    "ar": "سيمور، أنت مطرود!"
+    "en": "Excellent. You're fired.",
+    "ar": "ممتاز. أنت مطرود."
    },
    {
-    "speaker": "Seymour",
-    "en": "But that ain't fair, Mr Mushnick.",
-    "ar": "لكن هذا ليس عدلًا يا سيد موشنيك."
-   },
-   {
-    "speaker": "Seymour",
-    "en": "Wait a minute. I've got a special surprise, just for you.",
-    "ar": "انتظر لحظة. لديّ مفاجأة خاصة لك وحدك."
-   },
-   {
-    "speaker": "Seymour",
-    "en": "I'm going to show you a plant like you've never seen before.",
-    "ar": "سأريك نبتة لم ترَ مثلها من قبل."
+    "speaker": "Audrey",
+    "en": "Why don't you give him a chance to resurrect himself?",
+    "ar": "لماذا لا تمنحه فرصة ليبعث نفسه من جديد؟"
    },
    {
     "speaker": "Mushnick",
-    "en": "You can't even sell the plants you've got.",
-    "ar": "أنت لا تستطيع حتى بيع النباتات التي لديك."
+    "en": "I give him a chance to quit.",
+    "ar": "أمنحه فرصة للاستقالة."
    },
    {
     "speaker": "Seymour",
-    "en": "Look, I've been in the flower business for two hundred years, but I've got one job on Skid Row, one stinking job.",
-    "ar": "اسمع، أنا في تجارة الزهور منذ مئتي سنة، لكن لديّ وظيفة واحدة في حيّ الفقراء، وظيفة بائسة واحدة."
+    "en": "I ain't gonna quit.",
+    "ar": "لن أستقيل."
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "You're a brave boy. You're fired.",
+    "ar": "أنت فتى شجاع. أنت مطرود."
    },
    {
     "speaker": "Seymour",
-    "en": "The places with the most weird and unusual plants get the best business.",
-    "ar": "الأماكن التي تعرض أغرب النباتات وأكثرها غرابة تحقق أفضل المبيعات."
+    "en": "But that ain't fair, Mr. Mushnick. You know what I'm doing? I'm working on a special surprise plant just for you. I'm growing a plant like you ain't never seen before.",
+    "ar": "لكن هذا ليس عدلًا يا سيّد موشنيك. أتعرف ما الذي أفعله؟ أعمل على نبتة مفاجئة خاصة لك وحدك. أزرع نبتة لم ترَ مثلها من قبل."
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "Excellent! I can't even sell the plants I got in my shop. Out, you!",
+    "ar": "ممتاز! لا أستطيع حتى بيع النباتات التي في متجري. اخرج أنت!"
+   },
+   {
+    "speaker": "Audrey",
+    "en": "Now wait a minute. He's got a new kind of plant you want to look at.",
+    "ar": "انتظر لحظة الآن. لديه نوع جديد من النباتات تريد أن تنظر إليه."
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "I don't look on flowers. I got ancestors in the flower business for two hundred years, but I got one shop on Skid Row, one stinking shop. I don't even like flowers!",
+    "ar": "أنا لا أنظر إلى الزهور. لديّ أسلاف في تجارة الزهور منذ مئتي سنة، لكن لديّ متجر واحد في حيّ الفقراء، متجر بائس واحد. أنا لا أحبّ الزهور حتى!"
+   },
+   {
+    "speaker": "Burson",
+    "en": "You don't understand what I mean. Look, I've eaten in flower shops all over the world, and I've noticed that the places that have the most weird and unusual plants do the best business.",
+    "ar": "أنت لا تفهم ما أعنيه. اسمع، لقد أكلت في محالّ زهور في كلّ أنحاء العالم، ولاحظت أنّ الأماكن التي لديها أغرب النباتات وأكثرها غرابة تحقّق أفضل المبيعات."
    }
   ],
   "question": {
-   "phrase": "a plant like you've never seen",
+   "phrase": "a plant like you ain't never seen before",
    "meaningAr": "نبتة لم ترَ مثلها من قبل",
-   "note": "تركيب like you've never seen before يصف شيئًا غير مسبوق."
+   "note": "تركيب like you ain't never seen before عاميّ بمعنى لم ترَ مثلها من قبل، وain't نفي عاميّ."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "بماذا بدأ موشنيك كلامه مع سيمور؟",
-    "qEn": "How did Mushnick begin speaking to Seymour?",
+    "qAr": "بماذا بدأ موشنيك كلامه في هذا المشهد؟",
+    "qEn": "How did Mushnick begin in this scene?",
     "options": [
      {
-      "en": "By offering him a raise",
-      "ar": "بعرض زيادة في الأجر عليه",
+      "en": "By offering Seymour a raise",
+      "ar": "بعرض زيادة في الأجر على سيمور",
       "whyWrongAr": "لم يعرض زيادة؛ بل طرده."
      },
      {
-      "en": "By firing him",
-      "ar": "بطرده من العمل",
+      "en": "By firing Seymour",
+      "ar": "بطرد سيمور من العمل",
       "whyWrongAr": ""
      },
      {
-      "en": "By asking him to buy more plants",
-      "ar": "بطلب شراء مزيد من النباتات",
-      "whyWrongAr": "لم يطلب شراء نباتات؛ بل اشتكى أن سيمور لا يبيع ما لديه."
+      "en": "By asking Seymour to buy more plants",
+      "ar": "بطلب شراء مزيد من النباتات من سيمور",
+      "whyWrongAr": "اشتكى أنّه لا يستطيع بيع ما لديه."
      }
     ],
     "answer": 1,
-    "whyAr": "أول ما قاله موشنيك: Seymour, you're fired! أي أنت مطرود."
+    "whyAr": "قال موشنيك: ممتاز. أنت مطرود، وكرّرها بعد رفض سيمور الاستقالة."
    },
    {
-    "qAr": "ما المفاجأة التي عرضها سيمور على موشنيك؟",
-    "qEn": "What surprise did Seymour offer Mushnick?",
+    "qAr": "من قال إنّ المحالّ ذات النباتات الغريبة تحقّق أفضل المبيعات؟",
+    "qEn": "Who said shops with weird plants do the best business?",
     "options": [
      {
-      "en": "A new shop on Skid Row",
-      "ar": "متجر جديد في حي الفقراء",
-      "whyWrongAr": "ذكر حي الفقراء وصفًا لوظيفته، لا عرضًا لمتجر جديد."
+      "en": "Seymour",
+      "ar": "سيمور",
+      "whyWrongAr": "سيمور عرض النبتة ولم يقل ذلك."
      },
      {
-      "en": "A large sum of money",
-      "ar": "مبلغ كبير من المال",
-      "whyWrongAr": "لم يعرض سيمور مالًا على موشنيك."
+      "en": "Audrey",
+      "ar": "أودري",
+      "whyWrongAr": "أودري طلبت أن ينظر إلى النبتة الجديدة."
      },
      {
-      "en": "A plant like he had never seen before",
-      "ar": "نبتة لم يرَ مثلها من قبل",
+      "en": "Burson, the customer",
+      "ar": "بورسون، الزبون",
       "whyWrongAr": ""
      }
     ],
     "answer": 2,
-    "whyAr": "قال سيمور إنه سيريه نبتة لم يرَ مثلها من قبل، لجذب الزبائن."
+    "whyAr": "قال بورسون إنّه أكل في محالّ زهور حول العالم ولاحظ أنّ أغرب النباتات تحقّق أفضل المبيعات."
    }
   ]
  },
@@ -23689,54 +23890,79 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors_512kb.mp4",
-  "start": 2704,
-  "end": 2730,
-  "sceneAr": "تزور ممثلة جمعية محبّي الزهور المتجر لتخبر سيمور بفوزه بجائزة عن نبتته.",
+  "start": 2721,
+  "end": 2766,
+  "sceneAr": "تسأل السيدة هورتنس فيوشتوانغر سيمور إن كان يمكن تربية المزيد من نبتته من البذور، ثم تعلن فوزه بالكأس السنوية للجمعية.",
   "lines": [
    {
-    "speaker": "Mrs Shiva",
-    "en": "I happen to represent the Society of Silent Flower Observers of Southern California.",
-    "ar": "أنا أمثّل جمعية مراقبي الزهور الصامتين في جنوب كاليفورنيا."
+    "speaker": "Seymour",
+    "en": "Raised it in a coffee can.",
+    "ar": "ربّيتها في علبة قهوة."
    },
    {
-    "speaker": "Mrs Shiva",
-    "en": "Tell me, who created this magnificent plant?",
-    "ar": "قولي لي، من صنع هذه النبتة الرائعة؟"
+    "speaker": "Mrs. Feuchtwanger",
+    "en": "This?",
+    "ar": "هذه؟"
+   },
+   {
+    "speaker": "Mrs. Feuchtwanger",
+    "en": "Well, tell me, Mr. Krelboin, is this a freak or can more be raised from the seed?",
+    "ar": "حسنًا، قل لي يا سيد كريلبوين، هل هذه نبتة شاذة أم يمكن تربية المزيد منها من البذور؟"
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "We should live so long.",
+    "ar": "ليتنا نعيش حتى نرى ذلك اليوم."
    },
    {
     "speaker": "Seymour",
-    "en": "I did.",
-    "ar": "أنا فعلت."
+    "en": "I don't think there's going to be any more, Mrs...",
+    "ar": "لا أظن أنه سيكون هناك المزيد يا سيدة..."
    },
    {
-    "speaker": "Mrs Shiva",
-    "en": "And what is its name?",
-    "ar": "وما اسمها؟"
-   },
-   {
-    "speaker": "Seymour",
-    "en": "Audrey Junior.",
-    "ar": "أودري جونيور."
-   },
-   {
-    "speaker": "Mrs Shiva",
-    "en": "Can more be raised from seed?",
-    "ar": "هل يمكن زراعة المزيد منها من البذور؟"
+    "speaker": "Mrs. Feuchtwanger",
+    "en": "Feuchtwanger. Mrs. Hortense Feuchtwanger.",
+    "ar": "فيوشتوانغر. السيدة هورتنس فيوشتوانغر."
    },
    {
     "speaker": "Seymour",
-    "en": "I don't think there are going to be any more, Mrs Shiva.",
-    "ar": "لا أظن أنه سيكون هناك المزيد يا سيدة شيفا."
+    "en": "I think this is going to be the only one, Mrs. Feuchtwanger.",
+    "ar": "أظن أن هذه ستكون الوحيدة يا سيدة فيوشتوانغر."
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "Feuchtwanger.",
+    "ar": "فيوشتوانغر."
+   },
+   {
+    "speaker": "Audrey",
+    "en": "Feuchtwanger?",
+    "ar": "فيوشتوانغر؟"
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "It's probably indigestible anyway.",
+    "ar": "على أي حال، من المحتمل أنها غير قابلة للهضم."
+   },
+   {
+    "speaker": "Mrs. Feuchtwanger",
+    "en": "At any rate, I have the honor to tell you, Seymour Krelboin, that you have been selected to receive the annual trophy of the Society of Silent Flower Observers of Southern California.",
+    "ar": "على أي حال، يشرفني أن أخبرك يا سيمور كريلبوين بأنك اخترت لتلقّي الكأس السنوية لجمعية مراقبي الزهور الصامتين في جنوب كاليفورنيا."
    },
    {
     "speaker": "Seymour",
-    "en": "I think this is going to be the only one.",
-    "ar": "أظن أن هذه ستكون الوحيدة."
+    "en": "A trophy? Me?",
+    "ar": "كأس؟ أنا؟"
+   },
+   {
+    "speaker": "Mushnick",
+    "en": "Such is justice.",
+    "ar": "هذه هي العدالة."
    }
   ],
   "question": {
-   "phrase": "I don't think there are going to be",
-   "meaningAr": "لا أظن أنه سيكون هناك",
+   "phrase": "I don't think there's going to be any more",
+   "meaningAr": "لا أظن أنه سيكون هناك المزيد",
    "note": "نفي I don't think يخفّف التوقّع، وgoing to للمستقبل المتوقّع."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
@@ -23744,50 +23970,50 @@
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "من تمثل السيدة شيفا؟",
-    "qEn": "Whom does Mrs Shiva represent?",
+    "qAr": "ماذا سألت السيدة فيوشتوانغر عن النبتة؟",
+    "qEn": "What did Mrs. Feuchtwanger ask about the plant?",
     "options": [
      {
-      "en": "The Society of Silent Flower Observers of Southern California",
-      "ar": "جمعية مراقبي الزهور الصامتين في جنوب كاليفورنيا",
+      "en": "Whether it is a freak or more can be raised from the seed.",
+      "ar": "إن كانت نبتة شاذة أم يمكن تربية المزيد منها من البذور.",
       "whyWrongAr": ""
      },
      {
-      "en": "A newspaper in Southern California",
-      "ar": "صحيفة في جنوب كاليفورنيا",
-      "whyWrongAr": "لم تقل إنها تمثل صحيفة."
+      "en": "How much it costs.",
+      "ar": "كم ثمنها.",
+      "whyWrongAr": "لم تسأل عن الثمن."
      },
      {
-      "en": "The flower shop's bank",
-      "ar": "مصرف متجر الزهور",
-      "whyWrongAr": "لا علاقة لها بمصرف المتجر."
+      "en": "Whether it needs water.",
+      "ar": "إن كانت تحتاج إلى الماء.",
+      "whyWrongAr": "لم تسأل عن الماء."
      }
     ],
     "answer": 0,
-    "whyAr": "عرّفت بنفسها بأنها تمثل جمعية مراقبي الزهور الصامتين في جنوب كاليفورنيا."
+    "whyAr": "سألت: هل هذه نبتة شاذة أم يمكن تربية المزيد منها من البذور؟ فقال سيمور إنه لا يظن أنه سيكون هناك المزيد."
    },
    {
-    "qAr": "ماذا قال سيمور عن مستقبل نبتة أودري جونيور؟",
-    "qEn": "What did Seymour say about the future of Audrey Junior?",
+    "qAr": "ما الإعلان الذي أخبرت به سيمور؟",
+    "qEn": "What announcement did she make to Seymour?",
     "options": [
      {
-      "en": "Many more will be raised from seed",
-      "ar": "ستُزرع نباتات كثيرة أخرى من البذور",
-      "whyWrongAr": "قال العكس: يظن أنه لن يكون هناك المزيد."
+      "en": "He must sell the plant.",
+      "ar": "عليه بيع النبتة.",
+      "whyWrongAr": "لم تطلب بيعها."
      },
      {
-      "en": "It will probably be the only one",
-      "ar": "من المرجح أن تكون الوحيدة",
+      "en": "He has been selected to receive the society's annual trophy.",
+      "ar": "لقد اختير لتلقّي الكأس السنوية للجمعية.",
       "whyWrongAr": ""
      },
      {
-      "en": "He will sell it the next day",
-      "ar": "سيبيعها في اليوم التالي",
-      "whyWrongAr": "لم يذكر بيعها في اليوم التالي."
+      "en": "The shop will close.",
+      "ar": "سيُغلق المتجر.",
+      "whyWrongAr": "لم تذكر إغلاق المتجر."
      }
     ],
     "answer": 1,
-    "whyAr": "قال إنه لا يظن أنه سيكون هناك المزيد، وإن هذه ستكون الوحيدة."
+    "whyAr": "قالت إنها تتشرف بإخباره بأنه اختير لتلقّي الكأس السنوية لجمعية مراقبي الزهور الصامتين في جنوب كاليفورنيا."
    }
   ]
  },
@@ -24002,19 +24228,19 @@
   "kindAr": "فيلم",
   "level": "C1",
   "url": "https://archive.org/download/the_brain_that_wouldnt_die/the_brain_that_wouldnt_die.mp4",
-  "start": 350,
-  "end": 378,
-  "sceneAr": "يحذّر الأب ابنه الجرّاح من تجاربه الخطيرة في زراعة الأعضاء.",
+  "start": 348,
+  "end": 371,
+  "sceneAr": "يحذّر الأب ابنه الجرّاح من أن عمليته الناجحة ما تزال خطيرة وغير خاضعة للسيطرة، ويسأله عن آثارها اللاحقة.",
   "lines": [
    {
     "speaker": "Father",
-    "en": "It was an amazing, even an extraordinary operation, son.",
-    "ar": "كانت عملية مذهلة، بل استثنائية يا بني."
+    "en": "That was an amazing, even an extraordinary operation, son.",
+    "ar": "كانت تلك عملية مذهلة، بل استثنائية يا بني."
    },
    {
     "speaker": "Father",
-    "en": "Still, it's too risky, too uncontrolled.",
-    "ar": "ومع ذلك فهي خطيرة جدًا وغير خاضعة للسيطرة."
+    "en": "But it still is too risky, too uncontrolled.",
+    "ar": "لكنها ما تزال خطيرة جدًا وغير خاضعة للسيطرة."
    },
    {
     "speaker": "Bill",
@@ -24023,23 +24249,13 @@
    },
    {
     "speaker": "Father",
-    "en": "What about the after-effects?",
-    "ar": "وماذا عن الآثار اللاحقة؟"
+    "en": "And the after-effects? What about them?",
+    "ar": "والآثار اللاحقة؟ ماذا عنها؟"
    },
    {
     "speaker": "Bill",
-    "en": "If we lose the urge to experiment, to explore...",
-    "ar": "إذا فقدنا الرغبة في التجريب والاستكشاف..."
-   },
-   {
-    "speaker": "Father",
-    "en": "Don't explore people before you put a scalpel to one.",
-    "ar": "لا تستكشف الناس قبل أن تضع مشرطًا في أحدهم."
-   },
-   {
-    "speaker": "Father",
-    "en": "An operation like this needs testing under every condition, over and over again.",
-    "ar": "عملية كهذه تحتاج إلى اختبار في كل الظروف، مرارًا وتكرارًا."
+    "en": "You've lost the urge to experiment, to explore.",
+    "ar": "لقد فقدت الرغبة في التجريب والاستكشاف."
    }
   ],
   "question": {
@@ -24072,30 +24288,30 @@
      }
     ],
     "answer": 0,
-    "whyAr": "قال الأب إنها عملية مذهلة بل استثنائية، لكنها خطيرة جدًا وغير خاضعة للسيطرة."
+    "whyAr": "قال الأب إنها عملية مذهلة بل استثنائية، لكنها ما تزال خطيرة جدًا وغير خاضعة للسيطرة."
    },
    {
-    "qAr": "ماذا يطلب الأب قبل اعتماد عملية كهذه؟",
-    "qEn": "What does the father require before such an operation is relied on?",
+    "qAr": "ماذا سأل الأب بعد قول بيل إنه أنقذ حياة الرجل؟",
+    "qEn": "What did the father ask after Bill said he had saved the man's life?",
     "options": [
      {
-      "en": "Selling it to other hospitals at once",
-      "ar": "بيعها لمستشفيات أخرى فورًا",
-      "whyWrongAr": "لم يذكر بيع العملية لأي جهة."
+      "en": "How much the operation cost",
+      "ar": "كم كلّفت العملية",
+      "whyWrongAr": "لم يسأل عن التكلفة."
      },
      {
-      "en": "Testing under every condition, over and over again",
-      "ar": "اختبارها في كل الظروف مرارًا وتكرارًا",
+      "en": "About the after-effects",
+      "ar": "عن الآثار اللاحقة",
       "whyWrongAr": ""
      },
      {
-      "en": "Keeping it secret from patients",
-      "ar": "إخفاءها عن المرضى",
-      "whyWrongAr": "لم يطلب إخفاءها؛ طلب اختبارها جيدًا."
+      "en": "Where the patient lived",
+      "ar": "أين يعيش المريض",
+      "whyWrongAr": "لم يسأل عن مكان سكن المريض."
      }
     ],
     "answer": 1,
-    "whyAr": "قال إن عملية كهذه تحتاج إلى اختبار في كل الظروف، مرارًا وتكرارًا."
+    "whyAr": "سأل الأب عن الآثار اللاحقة: ماذا عنها؟"
    }
   ]
  },
@@ -24795,39 +25011,54 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/fatherslittledividend/FathersLittleDividend.mp4",
-  "start": 518,
+  "start": 504,
   "end": 538,
-  "sceneAr": "يعلم ستانلي أن ابنته تنتظر مولودًا فيدرك أنه سيصبح جدًّا.",
+  "sceneAr": "يدرك ستانلي أنه سيصبح جدًّا، بينما تستعد كاي لمولودها في نوفمبر وتوقظ العائلة تومي لتخبره بالخبر.",
   "lines": [
    {
     "speaker": "Stanley",
-    "en": "First he steals my daughter, now he makes me a grandfather.",
+    "en": "First he steals my daughter, now he makes me a grandpa.",
     "ar": "أولًا يسرق ابنتي، والآن يجعلني جدًّا."
    },
    {
     "speaker": "Ellie",
-    "en": "If I'm not wrong, he's taking it hard.",
-    "ar": "إن لم أكن مخطئة، فهو يتلقى الأمر بصعوبة."
+    "en": "I do wish you'd go to Dr. Barnes. After all, he's taken care of her all her life. I suppose this man is all right, though.",
+    "ar": "أتمنى حقًّا أن تذهبي إلى الدكتور بارنز؛ فقد اعتنى بها طوال حياتها. أظن أن هذا الرجل لا بأس به مع ذلك."
    },
    {
     "speaker": "Kay",
-    "en": "Gracious, November doesn't give me much time, and I have a million things to do.",
-    "ar": "يا إلهي، شهر نوفمبر لا يمنحني وقتًا كافيًا، ولديّ مليون شيء لأفعله."
+    "en": "Good gracious, November doesn't give me much time, and I have a million things to do. Tommy!",
+    "ar": "يا إلهي، شهر نوفمبر لا يمنحني وقتًا كافيًا، ولديّ أشياء كثيرة جدًا لأفعلها. تومي!"
    },
    {
-    "speaker": "Stanley",
-    "en": "Tommy, boy, something wrong?",
-    "ar": "تومي يا بني، هل هناك خطأ ما؟"
+    "speaker": "Ellie",
+    "en": "What do you want him for?",
+    "ar": "لماذا تريدينه؟"
+   },
+   {
+    "speaker": "Kay",
+    "en": "I want to tell him.",
+    "ar": "أريد أن أخبره."
+   },
+   {
+    "speaker": "Ellie",
+    "en": "Tommy, wake up! Tommy boy, do you hear me?",
+    "ar": "تومي، استيقظ! يا تومي، هل تسمعني؟"
    },
    {
     "speaker": "Tommy",
-    "en": "What's the most exciting news? Kay's having a baby.",
-    "ar": "ما أكثر خبر مثير؟ كاي تنتظر مولودًا."
+    "en": "Nothing wrong? What is it? What's the matter?",
+    "ar": "لا يوجد خطأ؟ ما الأمر؟ ما المشكلة؟"
+   },
+   {
+    "speaker": "Ellie",
+    "en": "The most exciting news. Kay's having a baby.",
+    "ar": "أكثر خبر إثارة: كاي تنتظر مولودًا."
    }
   ],
   "question": {
    "phrase": "I have a million things to do",
-   "meaningAr": "لديّ مليون شيء لأفعله",
+   "meaningAr": "لديّ أشياء كثيرة جدًا لأفعلها",
    "note": "عبارة a million things مبالغة شائعة تعني أشياء كثيرة جدًّا، لا مليونًا حرفيًّا."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
@@ -24855,7 +25086,7 @@
      }
     ],
     "answer": 1,
-    "whyAr": "قال تومي إن كاي تنتظر مولودًا، وقال ستانلي إن زوجها يجعله جدًا."
+    "whyAr": "قيل في المشهد إن كاي تنتظر مولودًا، وقال ستانلي إن زوجها يجعله جدًا."
    },
    {
     "qAr": "لماذا قالت كاي إن شهر نوفمبر لا يمنحها وقتًا كافيًا؟",
@@ -24892,44 +25123,59 @@
   "level": "A2",
   "url": "https://archive.org/download/the_inspector_general/the_inspector_general.mp4",
   "start": 1579,
-  "end": 1612,
-  "sceneAr": "في السجن يطلب جورجي الجائع طعامًا وماء فيشرح له السجان مواعيد الوجبات.",
+  "end": 1615,
+  "sceneAr": "في السجن يطلب جورجي الجائع طعامًا وماء، فيشرح له السجان مواعيد الوجبات.",
   "lines": [
    {
     "speaker": "Georgi",
-    "en": "I want some water and some food! Water! Food!",
-    "ar": "أريد بعض الماء. ماء! أريد بعض الطعام!"
+    "en": "I want some water! Water! I want some food!",
+    "ar": "أريد بعض الماء! ماء! أريد بعض الطعام!"
    },
    {
     "speaker": "Jailer",
-    "en": "I'm sorry. The prisoners are fed promptly at three o'clock.",
-    "ar": "أنا آسف؛ يُطعَم السجناء في الثالثة تمامًا."
+    "en": "Oh, I'm sorry. The prisoners are fed promptly at three o'clock.",
+    "ar": "أوه، أنا آسف. يُطعَم السجناء في الثالثة تمامًا."
    },
    {
     "speaker": "Georgi",
-    "en": "Three o'clock?",
-    "ar": "الثالثة؟"
+    "en": "Well, I guess I can hold out till then.",
+    "ar": "حسنًا، أظن أنني أستطيع التحمّل حتى ذلك الحين."
    },
    {
     "speaker": "Jailer",
-    "en": "Wednesday and Saturday. For instance, today is Thursday.",
-    "ar": "الأربعاء والسبت؛ واليوم مثلًا هو الخميس."
+    "en": "Wednesday and Saturday.",
+    "ar": "يومي الأربعاء والسبت."
    },
    {
     "speaker": "Georgi",
-    "en": "For this time I have to wait two days? What kind of a jail is this?",
-    "ar": "وعليّ أن أنتظر يومين هذه المرة؟ أي نوع من السجون هذا؟"
+    "en": "Wednesday?",
+    "ar": "الأربعاء؟"
    },
    {
     "speaker": "Jailer",
-    "en": "It's a nice jail, really it is. We've had some wonderful hangings in here.",
-    "ar": "إنه سجن لطيف، حقًّا؛ فقد شهدنا فيه عمليات شنق رائعة."
+    "en": "But today is Thursday.",
+    "ar": "لكن اليوم هو الخميس."
+   },
+   {
+    "speaker": "Georgi",
+    "en": "What? This time? Look, I haven't eaten in two days.",
+    "ar": "ماذا؟ هذه المرة؟ انظر، لم آكل منذ يومين."
+   },
+   {
+    "speaker": "Georgi",
+    "en": "What kind of a jail is this, where they won't even give a man a crust of bread? All I want is a little bit.",
+    "ar": "أي نوع من السجون هذا، حيث لا يعطون الإنسان حتى كسرة خبز؟ كل ما أريده قليل فقط."
+   },
+   {
+    "speaker": "Jailer",
+    "en": "This is a nice jail. Really, it is. We've had some wonderful hangings here.",
+    "ar": "هذا سجن لطيف. حقًا إنه كذلك. لقد شهدنا هنا عمليات شنق رائعة."
    }
   ],
   "question": {
-   "phrase": "I want some water and some food",
-   "meaningAr": "أريد بعض الماء وبعض الطعام",
-   "note": "نستخدم some مع الأسماء التي لا تُعدّ مثل water وfood عند الطلب المهذب."
+   "phrase": "fed promptly at three o'clock",
+   "meaningAr": "يُطعَمون في الثالثة تمامًا",
+   "note": "كلمة promptly تعني في الموعد تمامًا دون تأخير، وthree o'clock تعني الساعة الثالثة."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
@@ -24959,27 +25205,27 @@
     "whyAr": "قال السجان إن السجناء يُطعَمون في الثالثة تمامًا، يومي الأربعاء والسبت."
    },
    {
-    "qAr": "ما اليوم الحالي في المشهد، وكم على جورجي أن ينتظر؟",
-    "qEn": "What day is it in the scene, and how long must Georgi wait?",
+    "qAr": "ما اليوم الحالي في المشهد، ومنذ متى لم يأكل جورجي؟",
+    "qEn": "What day is it in the scene, and how long has Georgi not eaten?",
     "options": [
      {
-      "en": "Wednesday; until three o'clock",
-      "ar": "الأربعاء؛ حتى الثالثة",
+      "en": "Wednesday; since yesterday",
+      "ar": "الأربعاء؛ منذ أمس",
       "whyWrongAr": "قال السجان إن اليوم هو الخميس."
      },
      {
       "en": "Thursday; two days",
-      "ar": "الخميس؛ يومين",
+      "ar": "الخميس؛ منذ يومين",
       "whyWrongAr": ""
      },
      {
       "en": "Saturday; one hour",
-      "ar": "السبت؛ ساعة واحدة",
-      "whyWrongAr": "اليوم خميس والانتظار يومان، لا ساعة."
+      "ar": "السبت؛ منذ ساعة واحدة",
+      "whyWrongAr": "اليوم خميس ولم يأكل منذ يومين."
      }
     ],
     "answer": 1,
-    "whyAr": "قال السجان إن اليوم هو الخميس، فاشتكى جورجي من أنه سينتظر يومين."
+    "whyAr": "قال السجان إن اليوم هو الخميس، وقال جورجي إنه لم يأكل منذ يومين."
    }
   ]
  },
@@ -25472,50 +25718,85 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/brideless_groom/brideless_groom.mp4",
-  "start": 195,
+  "start": 183,
   "end": 225,
-  "sceneAr": "يعلم شيمب أنه سيرث نصف مليون دولار بشرط أن يتزوج خلال ثمانٍ وأربعين ساعة.",
+  "sceneAr": "يخبر مو شيمب أنّ عمّه كالب مات وترك له خمسمئة ألف دولار بشرط أن يتزوّج خلال ثمانٍ وأربعين ساعة من قراءة الوصية، ولم يتبقَّ له سوى سبع ساعات.",
   "lines": [
    {
     "speaker": "Moe",
-    "en": "Don't you remember your uncle Caleb?",
-    "ar": "ألا تتذكر عمك كالب؟"
+    "en": "Well, shut up and listen. Do you remember your Uncle Caleb?",
+    "ar": "حسنًا، اسكت واستمع. هل تتذكّر عمّك كالب؟"
    },
    {
     "speaker": "Shemp",
-    "en": "Do I? Why, don't tell me that old skinflint finally died and left you five hundred thousand bucks!",
-    "ar": "هل أتذكره؟ لا تقل لي إن ذلك البخيل العجوز مات أخيرًا وترك لك خمسمئة ألف دولار!"
+    "en": "Do I? Why, that old tightwad, he'd steal flies from a blind spider.",
+    "ar": "هل أتذكّره؟ ذلك البخيل العجوز كان يسرق الذباب من عنكبوت أعمى."
    },
    {
     "speaker": "Moe",
-    "en": "Not me, you!",
-    "ar": "ليس لي، بل لك أنت!"
+    "en": "But Shemp, he's—",
+    "ar": "لكن يا شيمب، إنّه..."
    },
    {
     "speaker": "Shemp",
-    "en": "Me? Well, that's fine and dandy, but there's one little catch.",
-    "ar": "أنا؟ حسنًا، هذا رائع، لكن هناك شرطًا صغيرًا واحدًا."
+    "en": "He's a louse and a weasel.",
+    "ar": "إنّه وغد ومحتال."
    },
    {
     "speaker": "Moe",
-    "en": "You get the dough provided you're married.",
-    "ar": "ستحصل على المال بشرط أن تكون متزوجًا."
+    "en": "Yeah? Well, he just died and left you five hundred thousand bucks!",
+    "ar": "حقًا؟ حسنًا، لقد مات للتوّ وترك لك خمسمئة ألف دولار!"
    },
    {
     "speaker": "Shemp",
-    "en": "Married?",
-    "ar": "متزوجًا؟"
+    "en": "Just like that old skinflint. Five hundred thousand bucks! Poor old Uncle Caleb. Like I was saying, he was a swell guy. He'd give you the shirt off his back and throw in the buttons, too.",
+    "ar": "هذا يشبه ذلك البخيل العجوز. خمسمئة ألف دولار! مسكين عمّي كالب العجوز. كما كنت أقول، كان رجلًا رائعًا. كان يعطيك قميصه الذي على ظهره ويضيف الأزرار أيضًا."
+   },
+   {
+    "speaker": "Moe",
+    "en": "But there's one little catch. You get the dough provided you're married.",
+    "ar": "لكن هناك شرطًا صغيرًا واحدًا. ستحصل على المال بشرط أن تكون متزوّجًا."
+   },
+   {
+    "speaker": "Shemp",
+    "en": "So... Married? No, no, fellas! I'm gonna faint!",
+    "ar": "إذن... متزوّجًا؟ لا، لا يا رفاق! سأغمى عليّ!"
+   },
+   {
+    "speaker": "Moe",
+    "en": "Or—",
+    "ar": "أو..."
+   },
+   {
+    "speaker": "Shemp",
+    "en": "Or what?",
+    "ar": "أو ماذا؟"
    },
    {
     "speaker": "Moe",
     "en": "If you get married within forty-eight hours of the reading of the will.",
-    "ar": "إن تزوجت خلال ثمانٍ وأربعين ساعة من قراءة الوصية."
+    "ar": "إن تزوّجت خلال ثمانٍ وأربعين ساعة من قراءة الوصية."
+   },
+   {
+    "speaker": "Larry",
+    "en": "What time was that?",
+    "ar": "متى كان ذلك؟"
+   },
+   {
+    "speaker": "Moe",
+    "en": "Six o'clock, the night before last.",
+    "ar": "الساعة السادسة، في الليلة قبل الماضية."
+   },
+   {
+    "speaker": "Larry",
+    "en": "You just got seven hours to get yourself a bride.",
+    "ar": "لم يتبقَّ لك سوى سبع ساعات لتجد لنفسك عروسًا."
    }
   ],
   "question": {
    "phrase": "If you get married within forty-eight hours",
-   "meaningAr": "إن تزوجت خلال ثمانٍ وأربعين ساعة",
-   "note": "كلمة within تعني خلال مدة لا تتجاوز الحد المذكور، مثل within two days."
+   "meaningAr": "إن تزوّجت خلال ثمانٍ وأربعين ساعة",
+   "note": "كلمة within تعني خلال مدّة لا تتجاوز الحدّ المذكور، مثل within two days."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/Brideless_Groom",
@@ -25527,13 +25808,13 @@
     "options": [
      {
       "en": "His uncle Caleb",
-      "ar": "عمه كالب",
+      "ar": "عمّه كالب",
       "whyWrongAr": ""
      },
      {
       "en": "Moe",
       "ar": "مو",
-      "whyWrongAr": "قال مو: ليس لي، بل لك أنت، فالمال لشيمب من عمه."
+      "whyWrongAr": "مو أخبره بالخبر ولم يترك له المال."
      },
      {
       "en": "A bank in the city",
@@ -25542,30 +25823,30 @@
      }
     ],
     "answer": 0,
-    "whyAr": "سأله مو إن كان يتذكر عمه كالب، ففهم شيمب أن عمه مات وترك المال."
+    "whyAr": "قال مو إنّ عمّه كالب مات للتوّ وترك له خمسمئة ألف دولار."
    },
    {
-    "qAr": "ما شرط حصول شيمب على المال؟",
-    "qEn": "What is the condition for Shemp to get the money?",
+    "qAr": "كم تبقّى لشيمب ليتزوّج؟",
+    "qEn": "How long does Shemp have left to get married?",
     "options": [
      {
-      "en": "He must leave town within a week",
-      "ar": "يجب أن يغادر المدينة خلال أسبوع",
-      "whyWrongAr": "الشرط الزواج خلال ثمانٍ وأربعين ساعة، لا مغادرة المدينة."
+      "en": "Forty-eight hours",
+      "ar": "ثمانٍ وأربعون ساعة",
+      "whyWrongAr": "هذا هو الشرط من قراءة الوصية، وقد مرّ معظم الوقت."
      },
      {
-      "en": "He must get married within forty-eight hours of the reading of the will",
-      "ar": "يجب أن يتزوج خلال ثمانٍ وأربعين ساعة من قراءة الوصية",
+      "en": "Seven hours",
+      "ar": "سبع ساعات",
       "whyWrongAr": ""
      },
      {
-      "en": "He must share it equally with Moe",
-      "ar": "يجب أن يقسمه بالتساوي مع مو",
-      "whyWrongAr": "لم يذكر شرط القسمة مع مو."
+      "en": "One week",
+      "ar": "أسبوع واحد",
+      "whyWrongAr": "لم يذكر أسبوعًا."
      }
     ],
     "answer": 1,
-    "whyAr": "قال مو إنه سيحصل على المال بشرط أن يتزوج خلال ثمانٍ وأربعين ساعة من قراءة الوصية."
+    "whyAr": "قرئت الوصية الساعة السادسة في الليلة قبل الماضية، فقال لاري إنّه لم يتبقَّ سوى سبع ساعات."
    }
   ]
  },
@@ -25982,32 +26263,62 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/PJ_Spurline/PJ_SpurLineToShadyRest.mp4",
-  "start": 374,
-  "end": 402,
-  "sceneAr": "يصل مسؤول السكة الحديد بيدلو إلى المحطة فيفاجأ بأن القطار لا ينتظره.",
+  "start": 373,
+  "end": 414,
+  "sceneAr": "تصعد كيت وبناتها إلى القطار بأمتعتهن، بينما يسأل بيدلو سام دراكر إن كان القطار سيعود إلى الخلف من أجله.",
   "lines": [
    {
+    "speaker": "Floyd",
+    "en": "Sorry, Kate, but them traveling salesmen we picked up are anxious to get to Pixley.",
+    "ar": "آسف يا كيت، لكن الباعة المتجولين الذين أقللناهم متلهفون للوصول إلى بكسلي."
+   },
+   {
+    "speaker": "Charley",
+    "en": "Yeah, sure. Sorry to rush you, Kate.",
+    "ar": "نعم، بالتأكيد. آسف لاستعجالك يا كيت."
+   },
+   {
     "speaker": "Kate",
-    "en": "All right, but first, just to get the facts straight, you did get off that train right down there, didn't you?",
-    "ar": "حسنًا، لكن أولًا، لتوضيح الحقائق، لقد نزلت من ذلك القطار هناك، أليس كذلك؟"
+    "en": "Worked out fine, Charley. Got all our shopping done.",
+    "ar": "سار الأمر على ما يرام يا تشارلي. أنجزنا كل تسوّقنا."
    },
    {
     "speaker": "Charley",
-    "en": "When they get their supplies loaded, they're going to back up that train for me.",
-    "ar": "عندما يحمّلون إمداداتهم، سيعيدون ذلك القطار إلى الخلف من أجلي."
+    "en": "Good.",
+    "ar": "جيد."
    },
    {
-    "speaker": "Floyd",
-    "en": "I wouldn't count on it. They don't even know you're here.",
-    "ar": "لن أعتمد على ذلك؛ فهم لا يعلمون حتى أنك هنا."
+    "speaker": "Kate",
+    "en": "All right, let's get the baggage aboard.",
+    "ar": "حسنًا، لنضع الأمتعة على متن القطار."
    },
    {
     "speaker": "Charley",
-    "en": "Well, when they find out, they'll back up that train for me.",
-    "ar": "حسنًا، عندما يعلمون، سيعيدون ذلك القطار من أجلي."
+    "en": "Don't bother about it, ladies. Ol' Floyd and I will put it on there for you.",
+    "ar": "لا تشغلن بالكن بذلك يا سيدات. أنا وفلويد العجوز سنضعه هناك لكنّ."
    },
    {
-    "speaker": "Floyd",
+    "speaker": "Kate",
+    "en": "Oh, they can help a little. Here.",
+    "ar": "أوه، يمكنهن المساعدة قليلًا. تفضّل."
+   },
+   {
+    "speaker": "Bedloe",
+    "en": "When they get their supplies loaded, are they gonna back up that train for me?",
+    "ar": "عندما ينتهون من تحميل إمداداتهم، هل سيعيدون ذلك القطار إلى الخلف من أجلي؟"
+   },
+   {
+    "speaker": "Sam Drucker",
+    "en": "Wouldn't count on it. They don't even know you're here.",
+    "ar": "لن أعتمد على ذلك. إنهم لا يعلمون حتى أنك هنا."
+   },
+   {
+    "speaker": "Bedloe",
+    "en": "Well, then, by thunder, you're gonna hightail it down that track and tell 'em.",
+    "ar": "حسنًا إذن، بحق السماء، ستسرع على طول تلك السكة وتخبرهم."
+   },
+   {
+    "speaker": "Sam Drucker",
     "en": "I wouldn't count on that either.",
     "ar": "لن أعتمد على ذلك أيضًا."
    }
@@ -26015,57 +26326,57 @@
   "question": {
    "phrase": "They don't even know you're here",
    "meaningAr": "هم لا يعلمون حتى أنك هنا",
-   "note": "كلمة even قبل الفعل تقوّي المفاجأة، وتعني حتى في هذا السياق."
+   "note": "كلمة even قبل الفعل تقوّي المفاجأة، وتعني «حتى» في هذا السياق."
   },
   "pdNote": "حلقات الموسم الأول بالأبيض والأسود في الملكية العامة في الولايات المتحدة لانقضاء حقوق نشرها دون تجديد؛ وأغنية الشارة مستثناة وليست في المقطع.",
   "pdSource": "https://www.fesfilms.com/public-domain/television/pet.html",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ماذا يتوقع تشارلي أن يفعل عمال القطار من أجله؟",
-    "qEn": "What does Charley expect the train crew to do for him?",
+    "qAr": "ماذا يسأل بيدلو سام دراكر؟",
+    "qEn": "What does Bedloe ask Sam Drucker?",
     "options": [
      {
-      "en": "Unload his luggage at the hotel",
-      "ar": "إنزال أمتعته عند الفندق",
-      "whyWrongAr": "لم يتحدث عن أمتعة أو فندق."
-     },
-     {
-      "en": "Give him a free ticket home",
-      "ar": "منحه تذكرة مجانية إلى البيت",
-      "whyWrongAr": "لم يذكر تذكرة مجانية."
-     },
-     {
-      "en": "Back up the train for him after loading supplies",
-      "ar": "إعادة القطار إلى الخلف من أجله بعد تحميل الإمدادات",
+      "en": "Whether the train will back up for him after the supplies are loaded.",
+      "ar": "إن كان القطار سيعود إلى الخلف من أجله بعد تحميل الإمدادات.",
       "whyWrongAr": ""
+     },
+     {
+      "en": "Where Kate's hotel is.",
+      "ar": "أين فندق كيت.",
+      "whyWrongAr": "لم يسأل عن الفندق في هذا المقطع."
+     },
+     {
+      "en": "For a free ticket home.",
+      "ar": "عن تذكرة مجانية إلى البيت.",
+      "whyWrongAr": "لم يذكر تذكرة."
      }
     ],
-    "answer": 2,
-    "whyAr": "قال تشارلي إنهم سيعيدون القطار إلى الخلف من أجله عندما يحمّلون إمداداتهم."
+    "answer": 0,
+    "whyAr": "سأل بيدلو: عندما ينتهون من تحميل إمداداتهم، هل سيعيدون ذلك القطار إلى الخلف من أجلي؟"
    },
    {
-    "qAr": "لماذا يحذره فلويد من الاعتماد على ذلك؟",
-    "qEn": "Why does Floyd warn him not to count on it?",
+    "qAr": "لماذا يحذّره سام من الاعتماد على ذلك؟",
+    "qEn": "Why does Sam warn him not to count on it?",
     "options": [
      {
-      "en": "They do not even know he is here",
-      "ar": "هم لا يعلمون حتى أنه هنا",
+      "en": "They do not even know he is here.",
+      "ar": "هم لا يعلمون حتى أنه هنا.",
       "whyWrongAr": ""
      },
      {
-      "en": "The train has no fuel",
-      "ar": "القطار بلا وقود",
-      "whyWrongAr": "لم يذكر فلويد الوقود سببًا."
+      "en": "The train has no fuel.",
+      "ar": "القطار بلا وقود.",
+      "whyWrongAr": "لم يذكر سام الوقود."
      },
      {
-      "en": "The supplies are too heavy",
-      "ar": "الإمدادات ثقيلة جدًا",
+      "en": "The supplies are too heavy.",
+      "ar": "الإمدادات ثقيلة جدًا.",
       "whyWrongAr": "لم يذكر ثقل الإمدادات."
      }
     ],
     "answer": 0,
-    "whyAr": "قال فلويد إنه لن يعتمد على ذلك لأنهم لا يعلمون حتى أن تشارلي هنا."
+    "whyAr": "قال سام إنه لن يعتمد على ذلك لأنهم لا يعلمون حتى أن بيدلو هنا، ولن يعتمد أيضًا على أن يسرع سام لإخبارهم."
    }
   ]
  },
@@ -26169,28 +26480,68 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
-  "start": 408,
-  "end": 426,
-  "sceneAr": "تطلب هيلدي من والتر أن يصمت قليلًا لتخبره أنها لن تعود للعمل معه.",
+  "start": 409,
+  "end": 436,
+  "sceneAr": "تطلب هيلدي من والتر أن يصمت لتخبره أنّها لن تعود للعمل في الصحيفة، وأنّه لم يعد زوجها ولا رئيسها ولن يكون رئيسها.",
   "lines": [
    {
     "speaker": "Hildy",
-    "en": "Now, would you please be quiet just long enough for me to tell you what I came here to say?",
-    "ar": "الآن، هل تصمت من فضلك مدة تكفي لأخبرك بما جئت لأقوله؟"
+    "en": "Oh, Walter, you're wonderful in a loathsome sort of way. Now, will you please be quiet just long enough for me to tell you what I came up here to say?",
+    "ar": "آه يا والتر، أنت رائع بطريقة بغيضة. الآن، هل تصمت من فضلك مدّة تكفي لأخبرك بما جئت إلى هنا لأقوله؟"
+   },
+   {
+    "speaker": "Walter",
+    "en": "Tell me over lunch.",
+    "ar": "أخبريني أثناء الغداء."
    },
    {
     "speaker": "Hildy",
-    "en": "You're no longer my husband and no longer my boss.",
-    "ar": "لم تعد زوجي ولم تعد رئيسي في العمل."
+    "en": "I have a lunch date already.",
+    "ar": "لديّ موعد غداء بالفعل."
+   },
+   {
+    "speaker": "Walter",
+    "en": "Break it.",
+    "ar": "ألغي الموعد."
+   },
+   {
+    "speaker": "Hildy",
+    "en": "I cannot break it. Will you take your hands off me? What are you playing, osteopath?",
+    "ar": "لا أستطيع إلغاءه. هل ترفع يديك عنّي؟ ما الذي تمثّله، معالج عظام؟"
+   },
+   {
+    "speaker": "Walter",
+    "en": "Temper, temper.",
+    "ar": "اهدئي، اهدئي."
+   },
+   {
+    "speaker": "Hildy",
+    "en": "Oh, listen, Walter. You are no longer my husband and no longer my boss. And you're not going to be my boss.",
+    "ar": "آه، اسمع يا والتر. لم تعد زوجي ولم تعد رئيسي في العمل. ولن تكون رئيسي."
+   },
+   {
+    "speaker": "Walter",
+    "en": "What's that supposed to mean?",
+    "ar": "ما الذي يفترض أن يعنيه ذلك؟"
+   },
+   {
+    "speaker": "Hildy",
+    "en": "Just what I say.",
+    "ar": "ما أقوله تمامًا."
    },
    {
     "speaker": "Walter",
     "en": "You mean you're not coming back to work on the paper?",
-    "ar": "تقصدين أنك لن تعودي للعمل في الصحيفة؟"
+    "ar": "تقصدين أنّك لن تعودي للعمل في الصحيفة؟"
+   },
+   {
+    "speaker": "Hildy",
+    "en": "You're right, Mr. Burns, for the first time today.",
+    "ar": "أنت محقّ يا سيّد بيرنز، لأوّل مرّة اليوم."
    }
   ],
   "question": {
-   "phrase": "You're no longer my husband and no longer my boss",
+   "phrase": "You are no longer my husband and no longer my boss",
    "meaningAr": "لم تعد زوجي ولم تعد رئيسي في العمل",
    "note": "عبارة no longer تعني «لم يعد»، وتأتي قبل الاسم أو الصفة لنفي استمرار الحالة."
   },
@@ -26204,13 +26555,13 @@
     "options": [
      {
       "en": "Be quiet long enough for her to say what she came to say",
-      "ar": "أن يصمت مدة تكفي لتقول ما جاءت لتقوله",
+      "ar": "أن يصمت مدّة تكفي لتقول ما جاءت لتقوله",
       "whyWrongAr": ""
      },
      {
       "en": "Leave the office at once",
       "ar": "أن يغادر المكتب فورًا",
-      "whyWrongAr": "طلبت صمته لتتحدث، لا مغادرته."
+      "whyWrongAr": "طلبت صمته لتتحدّث، لا مغادرته."
      },
      {
       "en": "Call Bruce on the telephone",
@@ -26219,10 +26570,10 @@
      }
     ],
     "answer": 0,
-    "whyAr": "طلبت منه أن يصمت من فضلك مدة تكفي لأخبرك بما جئت لأقوله."
+    "whyAr": "طلبت منه أن يصمت من فضلك مدّة تكفي لأخبرك بما جئت لأقوله."
    },
    {
-    "qAr": "ما العلاقتان اللتان تقول هيلدي إنهما انتهتا؟",
+    "qAr": "ما العلاقتان اللتان تقول هيلدي إنّهما انتهتا؟",
     "qEn": "Which two relationships does Hildy say are over?",
     "options": [
      {
@@ -26237,12 +26588,12 @@
      },
      {
       "en": "He is no longer her editor and no longer her brother",
-      "ar": "لم يعد محررها ولم يعد شقيقها",
+      "ar": "لم يعد محرّرها ولم يعد شقيقها",
       "whyWrongAr": "لم تصفه بشقيقها."
      }
     ],
     "answer": 1,
-    "whyAr": "قالت صراحة: لم تعد زوجي ولم تعد رئيسي في العمل."
+    "whyAr": "قالت صراحة: لم تعد زوجي ولم تعد رئيسي في العمل، ولن تكون رئيسي."
    }
   ]
  },
@@ -26518,85 +26869,125 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
-  "start": 5168,
-  "end": 5184,
-  "sceneAr": "يعتذر الشريف لوالتر بعد إطلاق سراحه ويؤكد أنه كان يؤدي واجبه فقط.",
+  "start": 5165,
+  "end": 5190,
+  "sceneAr": "بعد صدور العفو عن إيرل ويليامز، يأمر العمدة الشريف بفكّ قيود والتر وهيلدي ويعتذر لهما، ثمّ يُري بيتيبون العمدةَ صورة زوجته.",
   "lines": [
    {
-    "speaker": "Sheriff",
-    "en": "I feel I owe you an apology, Walter.",
-    "ar": "أشعر أنني مدين لك باعتذار يا والتر."
+    "speaker": "Mayor",
+    "en": "Pete, take those handcuffs off my friend. I'm amazed that you're doing a thing like that.",
+    "ar": "بيت، فكّ تلك القيود عن صديقي. إنّي مندهش لأنّك تفعل شيئًا كهذا."
+   },
+   {
+    "speaker": "Hildy",
+    "en": "Isn't he awful?",
+    "ar": "أليس فظيعًا؟"
+   },
+   {
+    "speaker": "Mayor",
+    "en": "Walter, you don't know how badly I feel. There was no excuse at all for Pete to fly off the handle.",
+    "ar": "والتر، أنت لا تعرف كم أشعر بالسوء. لم يكن هناك أيّ عذر لبيت ليفقد أعصابه."
    },
    {
     "speaker": "Sheriff",
     "en": "I was only doing my duty, nothing personal.",
-    "ar": "كنت أؤدي واجبي فقط، لا شيء شخصيًا."
+    "ar": "كنت أؤدّي واجبي فقط، لا شيء شخصيًا."
    },
    {
     "speaker": "Walter",
-    "en": "That's what you're saying.",
-    "ar": "هذا ما تقوله أنت."
+    "en": "That's all right.",
+    "ar": "لا بأس."
    },
    {
-    "speaker": "Sheriff",
-    "en": "Here's a picture of my wife, a fine-looking woman.",
-    "ar": "هذه صورة زوجتي، وهي امرأة حسنة المظهر."
+    "speaker": "Mayor",
+    "en": "What'd you say your name was?",
+    "ar": "ما الاسم الذي قلته؟"
+   },
+   {
+    "speaker": "Pettibone",
+    "en": "Pettibone. Yes, here's a picture of my wife.",
+    "ar": "بيتيبون. نعم، هذه صورة زوجتي."
+   },
+   {
+    "speaker": "Mayor",
+    "en": "A fine-looking woman.",
+    "ar": "امرأة حسنة المظهر."
+   },
+   {
+    "speaker": "Walter",
+    "en": "Because you haven't seen her yet.",
+    "ar": "لأنّك لم ترها بعد."
+   },
+   {
+    "speaker": "Mayor",
+    "en": "Well, she's all right.",
+    "ar": "حسنًا، إنّها لا بأس بها."
+   },
+   {
+    "speaker": "Pettibone",
+    "en": "Oh, well, she's good enough for me, if I was to tell my wife—",
+    "ar": "آه، حسنًا، إنّها جيّدة بما يكفي لي، ولو أخبرت زوجتي..."
+   },
+   {
+    "speaker": "Mayor",
+    "en": "I understand perfectly, Mr. Pettibone.",
+    "ar": "أفهم تمامًا يا سيّد بيتيبون."
    }
   ],
   "question": {
    "phrase": "I was only doing my duty",
-   "meaningAr": "كنت أؤدي واجبي فقط",
-   "note": "عبارة do one's duty تعني أداء الواجب، وكلمة only تخفف اللوم بمعنى «فقط»."
+   "meaningAr": "كنت أؤدّي واجبي فقط",
+   "note": "عبارة do one's duty تعني أداء الواجب، وكلمة only تخفّف اللوم بمعنى «فقط»."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "لماذا يعتذر الشريف لوالتر؟",
-    "qEn": "Why does the sheriff apologise to Walter?",
+    "qAr": "ماذا أمر العمدة الشريف أن يفعل؟",
+    "qEn": "What did the mayor order the sheriff to do?",
     "options": [
      {
-      "en": "He forgot Walter's name",
-      "ar": "نسي اسم والتر",
-      "whyWrongAr": "نسيان الاسم ليس سبب الاعتذار المذكور."
+      "en": "Take the handcuffs off his friend",
+      "ar": "أن يفكّ القيود عن صديقه",
+      "whyWrongAr": ""
      },
      {
-      "en": "He lost Walter's newspaper",
-      "ar": "أضاع صحيفة والتر",
-      "whyWrongAr": "لم يذكر إضاعة صحيفة."
+      "en": "Arrest Walter again",
+      "ar": "أن يعتقل والتر من جديد",
+      "whyWrongAr": "أمره بفكّ القيود لا بالاعتقال."
      },
      {
-      "en": "He feels he owes him an apology and was only doing his duty",
-      "ar": "يشعر أنه مدين له باعتذار وكان يؤدي واجبه فقط",
+      "en": "Show him a picture of his wife",
+      "ar": "أن يُريه صورة زوجته",
+      "whyWrongAr": "الصورة أراها بيتيبون للعمدة."
+     }
+    ],
+    "answer": 0,
+    "whyAr": "قال العمدة: بيت، فكّ تلك القيود عن صديقي."
+   },
+   {
+    "qAr": "من أرى العمدةَ صورة زوجته؟",
+    "qEn": "Who showed the mayor a picture of his wife?",
+    "options": [
+     {
+      "en": "The sheriff",
+      "ar": "الشريف",
+      "whyWrongAr": "الشريف قال إنّه كان يؤدّي واجبه فقط."
+     },
+     {
+      "en": "Walter",
+      "ar": "والتر",
+      "whyWrongAr": "والتر علّق على الصورة ولم يُرِها."
+     },
+     {
+      "en": "Pettibone",
+      "ar": "بيتيبون",
       "whyWrongAr": ""
      }
     ],
     "answer": 2,
-    "whyAr": "قال الشريف إنه يشعر أنه مدين لوالتر باعتذار، وإنه كان يؤدي واجبه فقط ولا شيء شخصيًا."
-   },
-   {
-    "qAr": "ماذا أرى الشريف والتر في نهاية المشهد؟",
-    "qEn": "What did the sheriff show Walter at the end?",
-    "options": [
-     {
-      "en": "A picture of his wife",
-      "ar": "صورة زوجته",
-      "whyWrongAr": ""
-     },
-     {
-      "en": "A picture of the jail",
-      "ar": "صورة السجن",
-      "whyWrongAr": "الصورة لزوجته، لا للسجن."
-     },
-     {
-      "en": "His badge",
-      "ar": "شارته",
-      "whyWrongAr": "لم يعرض شارته في المشهد."
-     }
-    ],
-    "answer": 0,
-    "whyAr": "قال: هذه صورة زوجتي، وهي امرأة حسنة المظهر."
+    "whyAr": "قال بيتيبون: هذه صورة زوجتي، فقال العمدة إنّها حسنة المظهر."
    }
   ]
  },
@@ -26958,30 +27349,40 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/meet_john_doe/meet_john_doe.mp4",
-  "start": 7136,
+  "start": 7132,
   "end": 7152,
-  "sceneAr": "تتوسل آن إلى جون ألا ينتحر لأن فكرة جون دو ما تزال حية في الناس.",
+  "sceneAr": "تتوسّل آن إلى جون ألّا ينتحر، وتؤكّد له أنّ حركة جون دو ما تزال حيّة في الناس الذين جاءوا إلى السطح خوفًا منها.",
   "lines": [
    {
     "speaker": "Ann",
-    "en": "It isn't too late, John.",
-    "ar": "لم يفت الأوان بعد يا جون."
+    "en": "Please don't give up. We'll start all over again, just you and I.",
+    "ar": "أرجوك، لا تستسلم. سنبدأ من جديد، أنا وأنت فقط."
    },
    {
     "speaker": "Ann",
-    "en": "John Doe is more than a thousand dead ideas.",
-    "ar": "جون دو أكبر من ألف فكرة ميتة."
+    "en": "It isn't too late. The John Doe movement isn't dead yet.",
+    "ar": "لم يفت الأوان بعد. حركة جون دو لم تمت بعد."
    },
    {
     "speaker": "Ann",
-    "en": "It's alive, and it'll grow by being friendly.",
-    "ar": "إنها حية، وستنمو بأن يكون الناس ودودين بعضهم مع بعض."
+    "en": "You see, John, it isn't dead, or they wouldn't be here.",
+    "ar": "أترى يا جون؟ إنّها لم تمت، وإلّا لما كان هؤلاء هنا."
+   },
+   {
+    "speaker": "Ann",
+    "en": "It's alive in them. They kept it alive by being afraid of it.",
+    "ar": "إنّها حيّة فيهم. لقد أبقوها حيّة بخوفهم منها."
+   },
+   {
+    "speaker": "Ann",
+    "en": "That's why they came up here. Oh, darling!",
+    "ar": "لهذا جاءوا إلى هنا في الأعلى. آه يا حبيبي!"
    }
   ],
   "question": {
    "phrase": "It isn't too late",
    "meaningAr": "لم يفت الأوان بعد",
-   "note": "عبارة too late تعني فوات الأوان، ونفيها يعني أن الفرصة ما تزال قائمة."
+   "note": "عبارة too late تعني فوات الأوان، ونفيها يعني أنّ الفرصة ما تزال قائمة."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
@@ -27003,35 +27404,35 @@
      },
      {
       "en": "Nobody remembers John Doe",
-      "ar": "لا أحد يتذكر جون دو",
-      "whyWrongAr": "قالت العكس: الفكرة حية وستنمو."
+      "ar": "لا أحد يتذكّر جون دو",
+      "whyWrongAr": "قالت العكس: الحركة لم تمت بعد."
      }
     ],
     "answer": 0,
-    "whyAr": "بدأت آن بقولها: لم يفت الأوان بعد يا جون."
+    "whyAr": "قالت آن: لم يفت الأوان بعد، وحركة جون دو لم تمت بعد."
    },
    {
-    "qAr": "كيف ستنمو فكرة جون دو كما قالت آن؟",
-    "qEn": "How will the John Doe idea grow, as Ann said?",
+    "qAr": "كيف بقيت حركة جون دو حيّة كما قالت آن؟",
+    "qEn": "How has the John Doe movement stayed alive, as Ann said?",
     "options": [
-     {
-      "en": "By selling more newspapers",
-      "ar": "ببيع مزيد من الصحف",
-      "whyWrongAr": "لم تذكر بيع الصحف وسيلة لنمو الفكرة."
-     },
      {
       "en": "By people being friendly to one another",
       "ar": "بأن يكون الناس ودودين بعضهم مع بعض",
+      "whyWrongAr": "هذا ليس ما قالته؛ ذكرت خوفهم من الحركة."
+     },
+     {
+      "en": "By powerful people being afraid of it",
+      "ar": "بخوف أصحاب النفوذ منها",
       "whyWrongAr": ""
      },
      {
       "en": "By John giving lectures everywhere",
-      "ar": "بإلقاء جون محاضرات في كل مكان",
-      "whyWrongAr": "النمو بالود بين الناس، لا بمحاضرات جون."
+      "ar": "بإلقاء جون محاضرات في كلّ مكان",
+      "whyWrongAr": "لم تذكر محاضرات؛ قالت إنّ خوفهم أبقاها حيّة."
      }
     ],
     "answer": 1,
-    "whyAr": "قالت إن الفكرة حية وستنمو بأن يكون الناس ودودين بعضهم مع بعض."
+    "whyAr": "قالت إنّ الحركة حيّة فيهم، وإنّهم أبقوها حيّة بخوفهم منها، ولهذا جاءوا إلى السطح."
    }
   ]
  },
@@ -27307,24 +27708,34 @@
   "kindAr": "فيلم",
   "level": "B2",
   "url": "https://archive.org/download/penny_serenade/penny_serenade.mp4",
-  "start": 5410,
-  "end": 5426,
-  "sceneAr": "يتوسل روجر إلى القاضي أن يبقي الطفلة معهما ويصف كيف تعلّق بها.",
+  "start": 5396,
+  "end": 5427,
+  "sceneAr": "يتوسل روجر إلى القاضي أن يبقي الطفلة معهما، ويصف كيف تعلّق بها منذ رأها أول مرة.",
   "lines": [
    {
     "speaker": "Roger",
-    "en": "When she took hold of my finger and held on, she just sort of walked into my heart, Judge.",
-    "ar": "حين أمسكت بإصبعي وتشبثت به، دخلت قلبي ببساطة يا سيادة القاضي."
+    "en": "Well, what I'm trying to say is, Your Honor, the first time I saw her, she looked so little and helpless.",
+    "ar": "ما أحاول قوله يا سيادة القاضي هو أنني حين رأيتها أول مرة بدت صغيرة وعاجزة جدًا."
    },
    {
     "speaker": "Roger",
-    "en": "And she stayed there.",
-    "ar": "وبقيت هناك."
+    "en": "I didn't know babies were so, so little.",
+    "ar": "لم أكن أعلم أن الأطفال صغار إلى هذا الحد."
    },
    {
     "speaker": "Roger",
-    "en": "I didn't know babies were so little and helpless.",
-    "ar": "لم أكن أعلم أن الأطفال صغار وعاجزون إلى هذا الحد."
+    "en": "And then when she took hold of my finger and held on to it, she just sort of walked into my heart, Judge, and she was there to stay.",
+    "ar": "وحين أمسكت بإصبعي وتشبّثت به، دخلت قلبي ببساطة يا سيادة القاضي، وبقيت فيه."
+   },
+   {
+    "speaker": "Roger",
+    "en": "I didn't know I could feel like that.",
+    "ar": "لم أكن أعلم أنني أستطيع أن أشعر هكذا."
+   },
+   {
+    "speaker": "Roger",
+    "en": "I'd always been, well, kind of careless and irresponsible. I wanted to be a big shot.",
+    "ar": "لطالما كنت، حسنًا، مهملًا وغير مسؤول نوعًا ما. كنت أريد أن أكون شخصًا مهمًا."
    }
   ],
   "question": {
@@ -27351,21 +27762,21 @@
       "whyWrongAr": "ذكر إمساكها بإصبعه، لا ضحكها."
      },
      {
-      "en": "She took hold of his finger and held on",
+      "en": "She took hold of his finger and held on to it",
       "ar": "أمسكت بإصبعه وتشبثت به",
       "whyWrongAr": ""
      }
     ],
     "answer": 2,
-    "whyAr": "قال روجر للقاضي إنها حين أمسكت بإصبعه وتشبثت به دخلت قلبه وبقيت هناك."
+    "whyAr": "قال روجر للقاضي إنها حين أمسكت بإصبعه وتشبثت به دخلت قلبه وبقيت فيه."
    },
    {
     "qAr": "ما الذي لم يكن روجر يعلمه عن الأطفال؟",
     "qEn": "What had Roger not known about babies?",
     "options": [
      {
-      "en": "They are so little and helpless",
-      "ar": "أنهم صغار وعاجزون إلى هذا الحد",
+      "en": "They are so little",
+      "ar": "أنهم صغار إلى هذا الحد",
       "whyWrongAr": ""
      },
      {
@@ -27376,11 +27787,11 @@
      {
       "en": "They grow up very fast",
       "ar": "أنهم يكبرون بسرعة كبيرة",
-      "whyWrongAr": "قال إنه لم يعلم صغرهم وعجزهم."
+      "whyWrongAr": "قال إنه لم يعلم صغرهم إلى هذا الحد."
      }
     ],
     "answer": 0,
-    "whyAr": "قال إنه لم يكن يعلم أن الأطفال صغار وعاجزون إلى هذا الحد."
+    "whyAr": "قال إنه لم يكن يعلم أن الأطفال صغار إلى هذا الحد، وبدت له الطفلة صغيرة وعاجزة."
    }
   ]
  },
@@ -27565,57 +27976,62 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/Topper_Returns_41/Topper_Returns_41.mp4",
-  "start": 581,
-  "end": 598,
-  "sceneAr": "تلتقي آن بوالدها لأول مرة وتسأله لماذا لم يستدعها من قبل.",
+  "start": 580,
+  "end": 604,
+  "sceneAr": "يلتقي كارينغتون بابنته آن لأول مرة عشية عيد ميلادها الحادي والعشرين، ويشرح لها لماذا لم يستدعها من قبل.",
   "lines": [
    {
-    "speaker": "Ann",
-    "en": "It's a good, very strange feeling, seeing your own father for the first time.",
-    "ar": "إنه شعور طيب وغريب جدًا أن ترى والدك لأول مرة."
+    "speaker": "Carrington",
+    "en": "I know you must think it very strange, seeing your own father for the first time, on the eve of your twenty-first birthday.",
+    "ar": "أعلم أنك لا بد أن تجدي الأمر غريبًا جدًا، أن تري والدك لأول مرة عشية عيد ميلادك الحادي والعشرين."
    },
    {
     "speaker": "Ann",
-    "en": "Naturally, I wondered why you never sent for me.",
-    "ar": "بطبيعة الحال تساءلت لماذا لم تستدعني قط."
+    "en": "Well, naturally, I wondered why you never sent for me.",
+    "ar": "حسنًا، بطبيعة الحال تساءلت لماذا لم تستدعني قط."
+   },
+   {
+    "speaker": "Carrington",
+    "en": "Your mother loved the Far East, and her last wish was that you'd be brought up in the land she loved so well.",
+    "ar": "كانت والدتك تحب الشرق الأقصى، وكانت أمنيتها الأخيرة أن تُربَّي في الأرض التي أحبّتها كثيرًا."
    },
    {
     "speaker": "Carrington",
     "en": "I wanted to send for you many times, but I had to respect your mother's wishes.",
-    "ar": "أردت استدعاءك مرات كثيرة، لكن كان عليّ احترام رغبات والدتك."
+    "ar": "أردت أن أستدعيك مرات كثيرة، لكن كان عليّ أن أحترم رغبات والدتك."
    }
   ],
   "question": {
    "phrase": "seeing your own father for the first time",
    "meaningAr": "أن ترى والدك لأول مرة",
-   "note": "عبارة for the first time تعني «للمرة الأولى»، وكلمة own تؤكد الملكية."
+   "note": "عبارة for the first time تعني «للمرة الأولى»، وكلمة own تؤكد أن المقصود والدها نفسه."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ما الشعور الذي وصفته آن عند لقاء والدها؟",
-    "qEn": "What feeling did Ann describe on meeting her father?",
+    "qAr": "متى رأت آن والدها لأول مرة؟",
+    "qEn": "When did Ann see her father for the first time?",
     "options": [
      {
-      "en": "No feeling at all",
-      "ar": "لا شعور على الإطلاق",
-      "whyWrongAr": "وصفت شعورًا واضحًا طيبًا وغريبًا."
+      "en": "On her wedding day",
+      "ar": "في يوم زفافها",
+      "whyWrongAr": "لم يذكر المشهد زفافًا."
      },
      {
-      "en": "Anger at being kept waiting",
-      "ar": "غضبًا من إبقائها منتظرة",
-      "whyWrongAr": "وصفت شعورها بالطيب والغريب، لا بالغضب."
-     },
-     {
-      "en": "A good, very strange feeling, seeing him for the first time",
-      "ar": "شعورًا طيبًا وغريبًا جدًا لرؤيته لأول مرة",
+      "en": "On the eve of her twenty-first birthday",
+      "ar": "عشية عيد ميلادها الحادي والعشرين",
       "whyWrongAr": ""
+     },
+     {
+      "en": "When she was a small child",
+      "ar": "حين كانت طفلة صغيرة",
+      "whyWrongAr": "قال والدها إنها تراه لأول مرة الآن."
      }
     ],
-    "answer": 2,
-    "whyAr": "قالت آن إنه شعور طيب وغريب جدًا أن ترى والدك لأول مرة."
+    "answer": 1,
+    "whyAr": "قال كارينغتون إنها ترى والدها لأول مرة عشية عيد ميلادها الحادي والعشرين."
    },
    {
     "qAr": "لماذا لم يستدعِ كارينغتون ابنته من قبل؟",
@@ -27629,7 +28045,7 @@
      {
       "en": "He did not know where she lived",
       "ar": "لم يعلم أين تعيش",
-      "whyWrongAr": "قال إنه أراد استدعاءها مرات كثيرة لكنه احترم رغبات أمها."
+      "whyWrongAr": "قال إنه أراد استدعاءها مرات كثيرة، لكنه احترم رغبات أمها."
      },
      {
       "en": "He was living abroad",
@@ -27828,80 +28244,106 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/Topper_Returns_41/Topper_Returns_41.mp4",
-  "start": 5218,
-  "end": 5234,
-  "sceneAr": "تصر السيدة توبر على ألا تعود في السيارة نفسها بعد ليلة مرعبة.",
+  "start": 5216.0,
+  "end": 5236.8,
+  "sceneAr": "يرفض السائق إيدي أن يقود آل توبر بتلك السيارة، فتقرر السيدة توبر أن تقود إميلي بدلًا منه وأن تجلس هي على حجر كوزمو.",
   "lines": [
    {
-    "speaker": "Mrs. Topper",
-    "en": "From now on, if you want to drive us home, not in that car.",
-    "ar": "من الآن فصاعدًا، إن أردت أن توصلنا إلى البيت، فليس بتلك السيارة."
+    "speaker": "Eddie",
+    "en": "And here I go.",
+    "ar": "وها أنا ذاهب."
    },
    {
     "speaker": "Mrs. Topper",
-    "en": "Enough is enough.",
-    "ar": "لقد بلغ السيل الزبى."
+    "en": "Edward, come back here.",
+    "ar": "إدوارد، عُد إلى هنا."
    },
    {
-    "speaker": "Topper",
-    "en": "Very well, if that's the way you feel about it.",
-    "ar": "حسنًا جدًا، إن كان هذا شعورك حيال الأمر."
+    "speaker": "Eddie",
+    "en": "Not me. From now on, I used to be your chauffeur.",
+    "ar": "لستُ أنا. من الآن فصاعدًا، كنتُ سائقك فيما مضى."
+   },
+   {
+    "speaker": "Eddie",
+    "en": "But you'd better drive us home. Not in that car.",
+    "ar": "لكن من الأفضل أن تقودي بنا إلى البيت. ليس بتلك السيارة."
+   },
+   {
+    "speaker": "Eddie",
+    "en": "Enough is enough, and that's what I've had an abundancy of.",
+    "ar": "لقد بلغ الأمر حدّه، وهذا ما نلتُ منه نصيبًا وافرًا."
+   },
+   {
+    "speaker": "Mrs. Topper",
+    "en": "Very well. If that's the way you feel about it, Emily will drive us.",
+    "ar": "حسنًا جدًا. إن كان هذا شعورك حيال الأمر، فستقود إميلي بنا."
+   },
+   {
+    "speaker": "Mrs. Topper",
+    "en": "And Cosmo, this time I'll sit on your lap.",
+    "ar": "وأنت يا كوزمو، هذه المرة سأجلس على حجرك."
+   },
+   {
+    "speaker": "Cosmo",
+    "en": "All right, dear.",
+    "ar": "حسنًا يا عزيزتي."
    }
   ],
   "question": {
    "phrase": "if that's the way you feel about it",
    "meaningAr": "إن كان هذا شعورك حيال الأمر",
-   "note": "عبارة the way you feel about something تعني موقفك أو شعورك تجاه شيء."
+   "note": "عبارة the way you feel about something تعني موقفك أو شعورك تجاه شيء.",
+   "verdict": "keep current phrase; it is in the repaired lines, spoken by Mrs. Topper"
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
   "source": "Internet Archive",
   "comprehension": [
    {
-    "qAr": "ما الذي ترفضه السيدة توبر من الآن فصاعدًا؟",
-    "qEn": "What does Mrs Topper refuse from now on?",
+    "qAr": "ما الذي يرفضه إيدي؟",
+    "qEn": "What does Eddie refuse to do?",
     "options": [
      {
-      "en": "To leave the house again",
-      "ar": "أن تغادر البيت مرة أخرى",
-      "whyWrongAr": "لم تقل إنها لن تغادر البيت."
-     },
-     {
-      "en": "To drive at night at all",
-      "ar": "أن تقود ليلًا على الإطلاق",
-      "whyWrongAr": "رفضت تلك السيارة تحديدًا، لا القيادة ليلًا عمومًا."
-     },
-     {
-      "en": "To be driven home in that car",
-      "ar": "أن توصل إلى البيت بتلك السيارة",
-      "whyWrongAr": ""
-     }
-    ],
-    "answer": 2,
-    "whyAr": "قالت: من الآن فصاعدًا، إن أردت أن توصلنا إلى البيت، فليس بتلك السيارة."
-   },
-   {
-    "qAr": "كيف رد توبر على طلب زوجته؟",
-    "qEn": "How did Topper respond to his wife's demand?",
-    "options": [
-     {
-      "en": "He agreed, if that is the way she feels about it",
-      "ar": "وافق، إن كان هذا شعورها حيال الأمر",
+      "en": "To drive them home in that car",
+      "ar": "أن يقود بهم إلى البيت بتلك السيارة",
       "whyWrongAr": ""
      },
      {
-      "en": "He argued with her loudly",
-      "ar": "جادلها بصوت عالٍ",
-      "whyWrongAr": "لم يجادل؛ قبل طلبها بهدوء."
+      "en": "To come back into the house",
+      "ar": "أن يعود إلى داخل البيت",
+      "whyWrongAr": "لم يرفض دخول البيت؛ رفض القيادة بتلك السيارة."
      },
      {
-      "en": "He refused to drive her anywhere",
-      "ar": "رفض توصيلها إلى أي مكان",
-      "whyWrongAr": "لم يرفض توصيلها؛ قبل ألا يستخدم تلك السيارة."
+      "en": "To sit on Cosmo's lap",
+      "ar": "أن يجلس على حجر كوزمو",
+      "whyWrongAr": "السيدة توبر هي التي قالت إنها ستجلس على حجر كوزمو."
      }
     ],
     "answer": 0,
-    "whyAr": "قال توبر: حسنًا جدًا، إن كان هذا شعورك حيال الأمر."
+    "whyAr": "قال إيدي إنه كان سائقها فيما مضى، وإن عليها أن تقود بهم إلى البيت، لا بتلك السيارة."
+   },
+   {
+    "qAr": "من ستقود بهم بدلًا من إيدي؟",
+    "qEn": "Who will drive them instead of Eddie?",
+    "options": [
+     {
+      "en": "Mrs. Topper",
+      "ar": "السيدة توبر",
+      "whyWrongAr": "السيدة توبر قررت أن تقود إميلي، ولم تقل إنها ستقود بنفسها."
+     },
+     {
+      "en": "Emily",
+      "ar": "إميلي",
+      "whyWrongAr": ""
+     },
+     {
+      "en": "Cosmo",
+      "ar": "كوزمو",
+      "whyWrongAr": "قالت السيدة توبر إنها ستجلس على حجر كوزمو، لا إنه سيقود."
+     }
+    ],
+    "answer": 1,
+    "whyAr": "قالت السيدة توبر: ستقود إميلي بنا."
    }
   ]
  },
@@ -28172,30 +28614,40 @@
   "kindAr": "فيلم",
   "level": "B1",
   "url": "https://archive.org/download/my_favorite_brunette/my_favorite_brunette.mp4",
-  "start": 3601,
-  "end": 3615,
-  "sceneAr": "تشكر كارلوتا روني على مساعدته فيقرر العودة إلى التصوير وترك التحري.",
+  "start": 3597,
+  "end": 3624,
+  "sceneAr": "تشكر كارلوتا روني على كلّ ما فعله من أجلها، فيقرّر أن يلتزم بالتصوير ويترك الفتيات وشأنهنّ، فتصفه بأنّه رجل شجاع جدًا.",
   "lines": [
    {
     "speaker": "Carlotta",
-    "en": "I'm very grateful for all you've done.",
-    "ar": "أنا ممتنة جدًا لكل ما فعلته."
+    "en": "Oh, Ronnie, I just wanted you to know I'm not really angry with you.",
+    "ar": "آه يا روني، أردت فقط أن تعلم أنّني لست غاضبة منك حقًا."
    },
    {
     "speaker": "Ronnie",
-    "en": "From now on, I'm going to stick to watch-the-birdie and leave the chicks alone.",
-    "ar": "من الآن فصاعدًا سألتزم بالتصوير وأترك الفتيات وشأنهن."
+    "en": "Why not?",
+    "ar": "ولمَ لا؟"
    },
    {
     "speaker": "Carlotta",
-    "en": "I think you're a very brave man.",
-    "ar": "أظن أنك رجل شجاع جدًا."
+    "en": "I'm very grateful for all you've done for me. Even if you were Sam McCloud, you couldn't have accomplished more.",
+    "ar": "أنا ممتنّة جدًا لكلّ ما فعلته من أجلي. حتى لو كنت سام مكلاود، لما استطعت أن تنجز أكثر من ذلك."
+   },
+   {
+    "speaker": "Ronnie",
+    "en": "Look, don't red-apple me. From now on, I'm going to stick to watch-the-birdie and leave the chicks alone.",
+    "ar": "اسمعي، لا تتملّقيني. من الآن فصاعدًا سألتزم بالتصوير وأترك الفتيات وشأنهنّ."
+   },
+   {
+    "speaker": "Carlotta",
+    "en": "Ronnie... I think you're a very brave man.",
+    "ar": "روني... أظنّ أنّك رجل شجاع جدًا."
    }
   ],
   "question": {
-   "phrase": "I'm very grateful for all you've done",
-   "meaningAr": "أنا ممتنة جدًا لكل ما فعلته",
-   "note": "كلمة grateful تعني ممتنًا، وتأتي مع for قبل سبب الامتنان."
+   "phrase": "I'm very grateful for all you've done for me",
+   "meaningAr": "أنا ممتنّة جدًا لكلّ ما فعلته من أجلي",
+   "note": "كلمة grateful تعني ممتنًّا، وتأتي مع for قبل سبب الامتنان."
   },
   "pdNote": "في الملكية العامة في الولايات المتحدة لأن حقوق النشر لم تُجدَّد في موعدها.",
   "pdSource": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
@@ -28217,7 +28669,7 @@
      },
      {
       "en": "Stick to photography and leave the girls alone.",
-      "ar": "أن يلتزم بالتصوير ويترك الفتيات وشأنهن.",
+      "ar": "أن يلتزم بالتصوير ويترك الفتيات وشأنهنّ.",
       "whyWrongAr": ""
      }
     ],
@@ -28230,18 +28682,18 @@
     "options": [
      {
       "en": "As a very brave man.",
-      "ar": "بأنه رجل شجاع جدًا.",
+      "ar": "بأنّه رجل شجاع جدًا.",
       "whyWrongAr": ""
      },
      {
       "en": "As a foolish man.",
-      "ar": "بأنه رجل أحمق.",
+      "ar": "بأنّه رجل أحمق.",
       "whyWrongAr": "هي تشكره وتمدحه لا تذمّه."
      },
      {
       "en": "As a wealthy man.",
-      "ar": "بأنه رجل ثري.",
-      "whyWrongAr": "لا تتحدث عن ثروته."
+      "ar": "بأنّه رجل ثري.",
+      "whyWrongAr": "لا تتحدّث عن ثروته."
      }
     ],
     "answer": 0,
@@ -28440,39 +28892,29 @@
   "kindAr": "مسلسل",
   "level": "B1",
   "url": "https://archive.org/download/Beverly_Hillbillies_Ep04_The_Clampetts_Meet_Mrs_Drysdale/BH04_The_Clampetts_Meet_Mrs_Drysdale.mp4",
-  "start": 463,
+  "start": 462,
   "end": 478,
   "sceneAr": "يتعاطف جيد وغراني مع السيد درايزديل ويعرضان عليه المساعدة.",
   "lines": [
    {
     "speaker": "Jed",
     "en": "Mr. Drysdale, our hearts go out to you.",
-    "ar": "سيد درايزديل، قلوبنا معك."
-   },
-   {
-    "speaker": "Mr. Drysdale",
-    "en": "Now, where's my help?",
-    "ar": "والآن، أين مساعدتي؟"
+    "ar": "سيد درايزديل، قلوبنا معك ونتعاطف معك."
    },
    {
     "speaker": "Granny",
-    "en": "Ain't we, Jed?",
-    "ar": "ألسنا نحن، يا جيد؟"
+    "en": "We're going to help you. Ain't we, Jed?",
+    "ar": "سنساعدك. ألسنا كذلك يا جيد؟"
    },
    {
     "speaker": "Jed",
-    "en": "You bet you we are.",
-    "ar": "بالتأكيد نحن كذلك."
-   },
-   {
-    "speaker": "Jed",
-    "en": "A man is a poor purpose in this world if he can't help his neighbor.",
-    "ar": "لا قيمة للإنسان في هذا العالم إن لم يستطع مساعدة جاره."
+    "en": "You bet you we are. A man is a poor purpose in this world if he can't help his neighbor.",
+    "ar": "بالتأكيد نحن كذلك. لا قيمة للإنسان في هذا العالم إن لم يستطع مساعدة جاره."
    },
    {
     "speaker": "Mr. Drysdale",
-    "en": "Oh, you're very kind.",
-    "ar": "أوه، أنتما لطيفان جدًا."
+    "en": "Oh, you're very kind, but I'll manage. I've been living with it for years.",
+    "ar": "أوه، أنتما لطيفان جدًا، لكنني سأتدبّر أمري. أعيش مع هذا منذ سنوات."
    }
   ],
   "question": {
@@ -28505,15 +28947,15 @@
      }
     ],
     "answer": 2,
-    "whyAr": "يقول جيد إن الإنسان لا قيمة له إن لم يستطع مساعدة جاره، فيعرضان أن يكونا هما المساعدة."
+    "whyAr": "قالت غراني إنهما سيساعدانه، وقال جيد إن الإنسان لا قيمة له إن لم يستطع مساعدة جاره."
    },
    {
     "qAr": "كيف يردّ السيد درايزديل على عرضهما؟",
     "qEn": "How does Mr. Drysdale respond to their offer?",
     "options": [
      {
-      "en": "He says they are very kind.",
-      "ar": "يقول إنهما لطيفان جدًا.",
+      "en": "He says they are very kind, but he will manage.",
+      "ar": "يقول إنهما لطيفان جدًا، لكنه سيتدبر أمره.",
       "whyWrongAr": ""
      },
      {
@@ -28528,7 +28970,7 @@
      }
     ],
     "answer": 0,
-    "whyAr": "كلمة kind تعني لطيف أو كريم الخلق، وقد قالها تقديرًا لعرضهما."
+    "whyAr": "قال إنهما لطيفان جدًا، لكنه سيتدبر أمره، فهو يعيش مع هذا منذ سنوات."
    }
   ]
  },
