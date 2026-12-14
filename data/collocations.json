@@ -1,0 +1,3122 @@
+[
+  {
+    "phrase": "make a decision",
+    "cat": "make",
+    "meaningAr": "يتخذ قرارًا",
+    "example": "We need to make a decision today."
+  },
+  {
+    "phrase": "make a choice",
+    "cat": "make",
+    "meaningAr": "يقوم باختيار",
+    "example": "You have to make a choice now."
+  },
+  {
+    "phrase": "make a mistake",
+    "cat": "make",
+    "meaningAr": "يرتكب خطأ",
+    "example": "Try not to make a mistake."
+  },
+  {
+    "phrase": "make progress",
+    "cat": "make",
+    "meaningAr": "يحرز تقدمًا",
+    "example": "She is starting to make progress in English."
+  },
+  {
+    "phrase": "make money",
+    "cat": "make",
+    "meaningAr": "يكسب المال",
+    "example": "He wants to make money online."
+  },
+  {
+    "phrase": "make friends",
+    "cat": "make",
+    "meaningAr": "يكوّن صداقات",
+    "example": "It is easy to make friends at school."
+  },
+  {
+    "phrase": "make an effort",
+    "cat": "make",
+    "meaningAr": "يبذل جهدًا",
+    "example": "Please make an effort to arrive on time."
+  },
+  {
+    "phrase": "make a plan",
+    "cat": "make",
+    "meaningAr": "يضع خطة",
+    "example": "We should make a plan for the trip."
+  },
+  {
+    "phrase": "make a phone call",
+    "cat": "make",
+    "meaningAr": "يجري مكالمة هاتفية",
+    "example": "I need to make a phone call."
+  },
+  {
+    "phrase": "make an appointment",
+    "cat": "make",
+    "meaningAr": "يحدد موعدًا",
+    "example": "She called to make an appointment with the doctor."
+  },
+  {
+    "phrase": "make a suggestion",
+    "cat": "make",
+    "meaningAr": "يقدم اقتراحًا",
+    "example": "Can I make a suggestion?"
+  },
+  {
+    "phrase": "make a complaint",
+    "cat": "make",
+    "meaningAr": "يقدم شكوى",
+    "example": "He wants to make a complaint about the service."
+  },
+  {
+    "phrase": "make a promise",
+    "cat": "make",
+    "meaningAr": "يقطع وعدًا",
+    "example": "Do not make a promise you cannot keep."
+  },
+  {
+    "phrase": "make a difference",
+    "cat": "make",
+    "meaningAr": "يحدث فرقًا",
+    "example": "Small actions can make a difference."
+  },
+  {
+    "phrase": "make sense",
+    "cat": "make",
+    "meaningAr": "يكون منطقيًا وله معنى",
+    "example": "Your explanation does not make sense."
+  },
+  {
+    "phrase": "make sure",
+    "cat": "make",
+    "meaningAr": "يتأكد",
+    "example": "Please make sure the door is locked."
+  },
+  {
+    "phrase": "make a list",
+    "cat": "make",
+    "meaningAr": "يعد قائمة",
+    "example": "Make a list before you go shopping."
+  },
+  {
+    "phrase": "make a reservation",
+    "cat": "make",
+    "meaningAr": "يقوم بحجز",
+    "example": "We need to make a reservation for dinner."
+  },
+  {
+    "phrase": "make a payment",
+    "cat": "make",
+    "meaningAr": "يدفع مبلغًا",
+    "example": "You can make a payment online."
+  },
+  {
+    "phrase": "make a purchase",
+    "cat": "make",
+    "meaningAr": "يقوم بعملية شراء",
+    "example": "She wants to make a purchase today."
+  },
+  {
+    "phrase": "make an offer",
+    "cat": "make",
+    "meaningAr": "يقدم عرضًا",
+    "example": "They decided to make an offer on the house."
+  },
+  {
+    "phrase": "make a request",
+    "cat": "make",
+    "meaningAr": "يقدم طلبًا",
+    "example": "You can make a request at the front desk."
+  },
+  {
+    "phrase": "make a speech",
+    "cat": "make",
+    "meaningAr": "يلقي خطابًا",
+    "example": "The manager will make a speech tonight."
+  },
+  {
+    "phrase": "make a comment",
+    "cat": "make",
+    "meaningAr": "يبدي تعليقًا",
+    "example": "He did not make a comment."
+  },
+  {
+    "phrase": "make an announcement",
+    "cat": "make",
+    "meaningAr": "يصدر إعلانًا",
+    "example": "The school will make an announcement tomorrow."
+  },
+  {
+    "phrase": "make an impression",
+    "cat": "make",
+    "meaningAr": "يترك انطباعًا",
+    "example": "She wants to make an impression at work."
+  },
+  {
+    "phrase": "make a discovery",
+    "cat": "make",
+    "meaningAr": "يحقق اكتشافًا",
+    "example": "Scientists hope to make a discovery."
+  },
+  {
+    "phrase": "make a contribution",
+    "cat": "make",
+    "meaningAr": "يقدم مساهمة",
+    "example": "Everyone can make a contribution."
+  },
+  {
+    "phrase": "make a change",
+    "cat": "make",
+    "meaningAr": "يجري تغييرًا",
+    "example": "We need to make a change."
+  },
+  {
+    "phrase": "make an improvement",
+    "cat": "make",
+    "meaningAr": "يجري تحسينًا",
+    "example": "She wants to make an improvement to her writing."
+  },
+  {
+    "phrase": "make a profit",
+    "cat": "make",
+    "meaningAr": "يحقق ربحًا",
+    "example": "The business hopes to make a profit."
+  },
+  {
+    "phrase": "make a loss",
+    "cat": "make",
+    "meaningAr": "يتكبد خسارة",
+    "example": "The company may make a loss this year."
+  },
+  {
+    "phrase": "make a living",
+    "cat": "make",
+    "meaningAr": "يكسب رزقه",
+    "example": "He works hard to make a living."
+  },
+  {
+    "phrase": "make a fortune",
+    "cat": "make",
+    "meaningAr": "يجني ثروة",
+    "example": "She hopes to make a fortune one day."
+  },
+  {
+    "phrase": "make a deal",
+    "cat": "make",
+    "meaningAr": "يعقد صفقة",
+    "example": "They want to make a deal."
+  },
+  {
+    "phrase": "make an agreement",
+    "cat": "make",
+    "meaningAr": "يتوصل إلى اتفاق",
+    "example": "The two sides need to make an agreement."
+  },
+  {
+    "phrase": "make arrangements",
+    "cat": "make",
+    "meaningAr": "يقوم بالترتيبات",
+    "example": "We need to make arrangements for the trip."
+  },
+  {
+    "phrase": "make a booking",
+    "cat": "make",
+    "meaningAr": "يقوم بحجز",
+    "example": "I want to make a booking for Friday."
+  },
+  {
+    "phrase": "make a journey",
+    "cat": "make",
+    "meaningAr": "يقوم برحلة",
+    "example": "They plan to make a journey across Australia."
+  },
+  {
+    "phrase": "make a visit",
+    "cat": "make",
+    "meaningAr": "يقوم بزيارة",
+    "example": "We will make a visit to the museum."
+  },
+  {
+    "phrase": "make a noise",
+    "cat": "make",
+    "meaningAr": "يحدث ضوضاء",
+    "example": "Please do not make a noise."
+  },
+  {
+    "phrase": "make a mess",
+    "cat": "make",
+    "meaningAr": "يحدث فوضى",
+    "example": "The children often make a mess."
+  },
+  {
+    "phrase": "make a fire",
+    "cat": "make",
+    "meaningAr": "يشعل نارًا",
+    "example": "We can make a fire outside."
+  },
+  {
+    "phrase": "make a cake",
+    "cat": "make",
+    "meaningAr": "يعد كعكة",
+    "example": "She wants to make a cake for the party."
+  },
+  {
+    "phrase": "make breakfast",
+    "cat": "make",
+    "meaningAr": "يعد الإفطار",
+    "example": "I will make breakfast this morning."
+  },
+  {
+    "phrase": "make lunch",
+    "cat": "make",
+    "meaningAr": "يعد الغداء",
+    "example": "He offered to make lunch."
+  },
+  {
+    "phrase": "make dinner",
+    "cat": "make",
+    "meaningAr": "يعد العشاء",
+    "example": "Mum will make dinner tonight."
+  },
+  {
+    "phrase": "make coffee",
+    "cat": "make",
+    "meaningAr": "يعد القهوة",
+    "example": "Can you make coffee, please?"
+  },
+  {
+    "phrase": "make tea",
+    "cat": "make",
+    "meaningAr": "يعد الشاي",
+    "example": "She likes to make tea for guests."
+  },
+  {
+    "phrase": "make the bed",
+    "cat": "make",
+    "meaningAr": "يرتب السرير",
+    "example": "Please make the bed before you leave."
+  },
+  {
+    "phrase": "make a copy",
+    "cat": "make",
+    "meaningAr": "يصنع نسخة",
+    "example": "I need to make a copy of this document."
+  },
+  {
+    "phrase": "make a film",
+    "cat": "make",
+    "meaningAr": "يصنع فيلمًا",
+    "example": "They want to make a film about the city."
+  },
+  {
+    "phrase": "make music",
+    "cat": "make",
+    "meaningAr": "ينتج الموسيقى",
+    "example": "He loves to make music with his friends."
+  },
+  {
+    "phrase": "make a video",
+    "cat": "make",
+    "meaningAr": "ينتج مقطع فيديو",
+    "example": "She will make a video for her class."
+  },
+  {
+    "phrase": "make a presentation",
+    "cat": "make",
+    "meaningAr": "يقدم عرضًا تقديميًا",
+    "example": "He has to make a presentation tomorrow."
+  },
+  {
+    "phrase": "make a point",
+    "cat": "make",
+    "meaningAr": "يوضح نقطة مهمة",
+    "example": "I want to make a point about safety."
+  },
+  {
+    "phrase": "make an excuse",
+    "cat": "make",
+    "meaningAr": "يقدم عذرًا",
+    "example": "Do not make an excuse; just tell the truth."
+  },
+  {
+    "phrase": "make a wish",
+    "cat": "make",
+    "meaningAr": "يتمنى أمنية",
+    "example": "Close your eyes and make a wish."
+  },
+  {
+    "phrase": "make a start",
+    "cat": "make",
+    "meaningAr": "يبدأ",
+    "example": "We should make a start now."
+  },
+  {
+    "phrase": "make room",
+    "cat": "make",
+    "meaningAr": "يفسح مكانًا",
+    "example": "Please make room for the new student."
+  },
+  {
+    "phrase": "do homework",
+    "cat": "do",
+    "meaningAr": "يؤدي الواجب المنزلي",
+    "example": "Students do homework every evening."
+  },
+  {
+    "phrase": "do housework",
+    "cat": "do",
+    "meaningAr": "يقوم بالأعمال المنزلية",
+    "example": "She has to do housework on Saturdays."
+  },
+  {
+    "phrase": "do the dishes",
+    "cat": "do",
+    "meaningAr": "يغسل الأطباق",
+    "example": "Can you do the dishes after dinner?"
+  },
+  {
+    "phrase": "do the laundry",
+    "cat": "do",
+    "meaningAr": "يغسل الملابس",
+    "example": "I need to do the laundry today."
+  },
+  {
+    "phrase": "do exercise",
+    "cat": "do",
+    "meaningAr": "يمارس الرياضة",
+    "example": "It is important to do exercise every day."
+  },
+  {
+    "phrase": "do yoga",
+    "cat": "do",
+    "meaningAr": "يمارس اليوغا",
+    "example": "She likes to do yoga in the morning."
+  },
+  {
+    "phrase": "do business",
+    "cat": "do",
+    "meaningAr": "يمارس الأعمال التجارية",
+    "example": "They want to do business with our company."
+  },
+  {
+    "phrase": "do research",
+    "cat": "do",
+    "meaningAr": "يجري بحثًا",
+    "example": "Students do research for their projects."
+  },
+  {
+    "phrase": "do a good job",
+    "cat": "do",
+    "meaningAr": "يقوم بعمل جيد",
+    "example": "You can do a good job if you focus."
+  },
+  {
+    "phrase": "do a course",
+    "cat": "do",
+    "meaningAr": "يدرس في دورة تدريبية",
+    "example": "She wants to do a course in design."
+  },
+  {
+    "phrase": "do an exam",
+    "cat": "do",
+    "meaningAr": "يؤدي امتحانًا",
+    "example": "We have to do an exam next week."
+  },
+  {
+    "phrase": "do a test",
+    "cat": "do",
+    "meaningAr": "يؤدي اختبارًا",
+    "example": "The students will do a test tomorrow."
+  },
+  {
+    "phrase": "do your best",
+    "cat": "do",
+    "meaningAr": "يبذل قصارى جهدك",
+    "example": "Please do your best in the exam."
+  },
+  {
+    "phrase": "do harm",
+    "cat": "do",
+    "meaningAr": "يسبب ضررًا",
+    "example": "Too much sugar can do harm to your health."
+  },
+  {
+    "phrase": "do damage",
+    "cat": "do",
+    "meaningAr": "يلحق ضررًا",
+    "example": "The storm may do damage to houses."
+  },
+  {
+    "phrase": "do good",
+    "cat": "do",
+    "meaningAr": "يفعل الخير وينفع",
+    "example": "Volunteering can do good in your community."
+  },
+  {
+    "phrase": "do a favour",
+    "cat": "do",
+    "meaningAr": "يقدم معروفًا",
+    "example": "Can you do a favour for me?"
+  },
+  {
+    "phrase": "do the shopping",
+    "cat": "do",
+    "meaningAr": "يقوم بالتسوق",
+    "example": "She will do the shopping on Friday."
+  },
+  {
+    "phrase": "do the cooking",
+    "cat": "do",
+    "meaningAr": "يتولى الطبخ",
+    "example": "He likes to do the cooking at home."
+  },
+  {
+    "phrase": "do the cleaning",
+    "cat": "do",
+    "meaningAr": "يقوم بالتنظيف",
+    "example": "We do the cleaning every weekend."
+  },
+  {
+    "phrase": "do the washing",
+    "cat": "do",
+    "meaningAr": "يغسل الملابس",
+    "example": "I need to do the washing today."
+  },
+  {
+    "phrase": "do the ironing",
+    "cat": "do",
+    "meaningAr": "يكوي الملابس",
+    "example": "She has to do the ironing tonight."
+  },
+  {
+    "phrase": "do the gardening",
+    "cat": "do",
+    "meaningAr": "يعمل في الحديقة",
+    "example": "He likes to do the gardening on Sundays."
+  },
+  {
+    "phrase": "do a project",
+    "cat": "do",
+    "meaningAr": "ينفذ مشروعًا",
+    "example": "Students will do a project about animals."
+  },
+  {
+    "phrase": "do a survey",
+    "cat": "do",
+    "meaningAr": "يجري استطلاعًا",
+    "example": "They want to do a survey at school."
+  },
+  {
+    "phrase": "do an interview",
+    "cat": "do",
+    "meaningAr": "يجري مقابلة",
+    "example": "The reporter will do an interview with the singer."
+  },
+  {
+    "phrase": "do a degree",
+    "cat": "do",
+    "meaningAr": "يدرس للحصول على درجة جامعية",
+    "example": "She wants to do a degree in business."
+  },
+  {
+    "phrase": "do maths",
+    "cat": "do",
+    "meaningAr": "يدرس الرياضيات",
+    "example": "Children do maths at school every day."
+  },
+  {
+    "phrase": "do science",
+    "cat": "do",
+    "meaningAr": "يدرس العلوم",
+    "example": "We do science in the laboratory."
+  },
+  {
+    "phrase": "do history",
+    "cat": "do",
+    "meaningAr": "يدرس التاريخ",
+    "example": "He chose to do history this year."
+  },
+  {
+    "phrase": "do English",
+    "cat": "do",
+    "meaningAr": "يدرس اللغة الإنجليزية",
+    "example": "She wants to do English at university."
+  },
+  {
+    "phrase": "do well",
+    "cat": "do",
+    "meaningAr": "يبلي بلاء حسنًا",
+    "example": "I hope you do well in your exam."
+  },
+  {
+    "phrase": "do badly",
+    "cat": "do",
+    "meaningAr": "يبلي بلاء سيئًا",
+    "example": "He did not want to do badly in the test."
+  },
+  {
+    "phrase": "do better",
+    "cat": "do",
+    "meaningAr": "يفعل بصورة أفضل",
+    "example": "You can do better next time."
+  },
+  {
+    "phrase": "do nothing",
+    "cat": "do",
+    "meaningAr": "لا يفعل شيئًا",
+    "example": "It is not good to do nothing all day."
+  },
+  {
+    "phrase": "do something",
+    "cat": "do",
+    "meaningAr": "يفعل شيئًا",
+    "example": "We need to do something about this problem."
+  },
+  {
+    "phrase": "do anything",
+    "cat": "do",
+    "meaningAr": "يفعل أي شيء",
+    "example": "He would do anything to help his family."
+  },
+  {
+    "phrase": "do the right thing",
+    "cat": "do",
+    "meaningAr": "يفعل الصواب",
+    "example": "Always try to do the right thing."
+  },
+  {
+    "phrase": "do overtime",
+    "cat": "do",
+    "meaningAr": "يعمل ساعات إضافية",
+    "example": "She has to do overtime this week."
+  },
+  {
+    "phrase": "do a workout",
+    "cat": "do",
+    "meaningAr": "يؤدي تمرينًا رياضيًا",
+    "example": "I want to do a workout at the gym."
+  },
+  {
+    "phrase": "do push-ups",
+    "cat": "do",
+    "meaningAr": "يؤدي تمارين الضغط",
+    "example": "He can do push-ups every morning."
+  },
+  {
+    "phrase": "do sit-ups",
+    "cat": "do",
+    "meaningAr": "يؤدي تمارين المعدة",
+    "example": "She likes to do sit-ups at home."
+  },
+  {
+    "phrase": "do stretches",
+    "cat": "do",
+    "meaningAr": "يقوم بتمارين الإطالة",
+    "example": "Remember to do stretches after running."
+  },
+  {
+    "phrase": "do a dance",
+    "cat": "do",
+    "meaningAr": "يؤدي رقصة",
+    "example": "The children will do a dance at the show."
+  },
+  {
+    "phrase": "do your hair",
+    "cat": "do",
+    "meaningAr": "يصفف شعرك",
+    "example": "You need time to do your hair before the party."
+  },
+  {
+    "phrase": "do your nails",
+    "cat": "do",
+    "meaningAr": "يعتني بأظافرك",
+    "example": "You can do your nails on weekends."
+  },
+  {
+    "phrase": "do your makeup",
+    "cat": "do",
+    "meaningAr": "يضع المكياج",
+    "example": "You need ten minutes to do your makeup."
+  },
+  {
+    "phrase": "do a crossword",
+    "cat": "do",
+    "meaningAr": "يحل الكلمات المتقاطعة",
+    "example": "He likes to do a crossword with his coffee."
+  },
+  {
+    "phrase": "do a puzzle",
+    "cat": "do",
+    "meaningAr": "يحل أحجية",
+    "example": "The children want to do a puzzle together."
+  },
+  {
+    "phrase": "do without",
+    "cat": "do",
+    "meaningAr": "يستغني عن",
+    "example": "We cannot do without water."
+  },
+  {
+    "phrase": "take a break",
+    "cat": "take",
+    "meaningAr": "يأخذ استراحة",
+    "example": "Please take a break and drink some water."
+  },
+  {
+    "phrase": "take a rest",
+    "cat": "take",
+    "meaningAr": "يستريح",
+    "example": "You should take a rest after work."
+  },
+  {
+    "phrase": "take a nap",
+    "cat": "take",
+    "meaningAr": "يأخذ قيلولة",
+    "example": "The baby will take a nap after lunch."
+  },
+  {
+    "phrase": "take a shower",
+    "cat": "take",
+    "meaningAr": "يستحم",
+    "example": "I need to take a shower before work."
+  },
+  {
+    "phrase": "take a bath",
+    "cat": "take",
+    "meaningAr": "يستحم في حوض الاستحمام",
+    "example": "She likes to take a bath in the evening."
+  },
+  {
+    "phrase": "take a walk",
+    "cat": "take",
+    "meaningAr": "يتنزه مشيًا",
+    "example": "We can take a walk in the park."
+  },
+  {
+    "phrase": "take a trip",
+    "cat": "take",
+    "meaningAr": "يقوم برحلة",
+    "example": "They want to take a trip to the coast."
+  },
+  {
+    "phrase": "take a holiday",
+    "cat": "take",
+    "meaningAr": "يأخذ إجازة",
+    "example": "He plans to take a holiday in July."
+  },
+  {
+    "phrase": "take time",
+    "cat": "take",
+    "meaningAr": "يستغرق وقتًا",
+    "example": "Learning a language will take time."
+  },
+  {
+    "phrase": "take your time",
+    "cat": "take",
+    "meaningAr": "خذ وقتك ولا تتعجل",
+    "example": "Take your time; there is no hurry."
+  },
+  {
+    "phrase": "take a photo",
+    "cat": "take",
+    "meaningAr": "يلتقط صورة",
+    "example": "Can you take a photo of us?"
+  },
+  {
+    "phrase": "take notes",
+    "cat": "take",
+    "meaningAr": "يدون ملاحظات",
+    "example": "Students take notes during the lesson."
+  },
+  {
+    "phrase": "take a seat",
+    "cat": "take",
+    "meaningAr": "يجلس",
+    "example": "Please take a seat and wait here."
+  },
+  {
+    "phrase": "take a look",
+    "cat": "take",
+    "meaningAr": "يلقي نظرة",
+    "example": "Can you take a look at this report?"
+  },
+  {
+    "phrase": "take a chance",
+    "cat": "take",
+    "meaningAr": "يجازف",
+    "example": "Sometimes you have to take a chance."
+  },
+  {
+    "phrase": "take a risk",
+    "cat": "take",
+    "meaningAr": "يخاطر",
+    "example": "He decided to take a risk and start a business."
+  },
+  {
+    "phrase": "take responsibility",
+    "cat": "take",
+    "meaningAr": "يتحمل المسؤولية",
+    "example": "You must take responsibility for your actions."
+  },
+  {
+    "phrase": "take care",
+    "cat": "take",
+    "meaningAr": "يعتني بنفسه وينتبه",
+    "example": "Take care and drive safely."
+  },
+  {
+    "phrase": "take care of",
+    "cat": "take",
+    "meaningAr": "يعتني بـ",
+    "example": "She will take care of the children tonight."
+  },
+  {
+    "phrase": "take part in",
+    "cat": "take",
+    "meaningAr": "يشارك في",
+    "example": "Students can take part in the competition."
+  },
+  {
+    "phrase": "take place",
+    "cat": "take",
+    "meaningAr": "يحدث أو يقام",
+    "example": "The meeting will take place tomorrow."
+  },
+  {
+    "phrase": "take action",
+    "cat": "take",
+    "meaningAr": "يتخذ إجراء",
+    "example": "We need to take action now."
+  },
+  {
+    "phrase": "take steps",
+    "cat": "take",
+    "meaningAr": "يتخذ خطوات",
+    "example": "The school will take steps to improve safety."
+  },
+  {
+    "phrase": "take measures",
+    "cat": "take",
+    "meaningAr": "يتخذ تدابير",
+    "example": "The city must take measures to reduce traffic."
+  },
+  {
+    "phrase": "take advice",
+    "cat": "take",
+    "meaningAr": "يأخذ بالنصيحة",
+    "example": "You should take advice from your teacher."
+  },
+  {
+    "phrase": "take an exam",
+    "cat": "take",
+    "meaningAr": "يؤدي امتحانًا",
+    "example": "She will take an exam next month."
+  },
+  {
+    "phrase": "take a test",
+    "cat": "take",
+    "meaningAr": "يخضع لاختبار",
+    "example": "He has to take a test for his licence."
+  },
+  {
+    "phrase": "take a course",
+    "cat": "take",
+    "meaningAr": "يلتحق بدورة",
+    "example": "I want to take a course in cooking."
+  },
+  {
+    "phrase": "take lessons",
+    "cat": "take",
+    "meaningAr": "يتلقى دروسًا",
+    "example": "She wants to take lessons in piano."
+  },
+  {
+    "phrase": "take medicine",
+    "cat": "take",
+    "meaningAr": "يتناول الدواء",
+    "example": "You should take medicine after food."
+  },
+  {
+    "phrase": "take a bus",
+    "cat": "take",
+    "meaningAr": "يستقل الحافلة",
+    "example": "We can take a bus to the city."
+  },
+  {
+    "phrase": "take a train",
+    "cat": "take",
+    "meaningAr": "يستقل القطار",
+    "example": "They will take a train to Sydney."
+  },
+  {
+    "phrase": "take a taxi",
+    "cat": "take",
+    "meaningAr": "يستقل سيارة أجرة",
+    "example": "He decided to take a taxi to the airport."
+  },
+  {
+    "phrase": "take a flight",
+    "cat": "take",
+    "meaningAr": "يستقل رحلة طيران",
+    "example": "We will take a flight in the morning."
+  },
+  {
+    "phrase": "take a job",
+    "cat": "take",
+    "meaningAr": "يتولى وظيفة",
+    "example": "She decided to take a job in a hospital."
+  },
+  {
+    "phrase": "take control",
+    "cat": "take",
+    "meaningAr": "يسيطر على الوضع",
+    "example": "The manager needs to take control of the situation."
+  },
+  {
+    "phrase": "take charge",
+    "cat": "take",
+    "meaningAr": "يتولى القيادة والمسؤولية",
+    "example": "She will take charge of the team."
+  },
+  {
+    "phrase": "take turns",
+    "cat": "take",
+    "meaningAr": "يتناوب",
+    "example": "Children should take turns on the swing."
+  },
+  {
+    "phrase": "take advantage of",
+    "cat": "take",
+    "meaningAr": "يستفيد من",
+    "example": "You should take advantage of this opportunity."
+  },
+  {
+    "phrase": "take into account",
+    "cat": "take",
+    "meaningAr": "يأخذ في الحسبان",
+    "example": "We must take into account the cost."
+  },
+  {
+    "phrase": "take seriously",
+    "cat": "take",
+    "meaningAr": "يأخذ على محمل الجد",
+    "example": "You should take seriously your health."
+  },
+  {
+    "phrase": "take offence",
+    "cat": "take",
+    "meaningAr": "يشعر بالإهانة",
+    "example": "He did not take offence at the joke."
+  },
+  {
+    "phrase": "take pride in",
+    "cat": "take",
+    "meaningAr": "يفتخر بـ",
+    "example": "She can take pride in her work."
+  },
+  {
+    "phrase": "take an interest in",
+    "cat": "take",
+    "meaningAr": "يهتم بـ",
+    "example": "Children take an interest in animals."
+  },
+  {
+    "phrase": "take a deep breath",
+    "cat": "take",
+    "meaningAr": "يأخذ نفسًا عميقًا",
+    "example": "Take a deep breath and relax."
+  },
+  {
+    "phrase": "take a bite",
+    "cat": "take",
+    "meaningAr": "يأخذ قضمة",
+    "example": "He wanted to take a bite of the apple."
+  },
+  {
+    "phrase": "take a sip",
+    "cat": "take",
+    "meaningAr": "يرتشف رشفة",
+    "example": "She stopped to take a sip of water."
+  },
+  {
+    "phrase": "take a message",
+    "cat": "take",
+    "meaningAr": "يتلقى رسالة ويدونها",
+    "example": "Can you take a message for me?"
+  },
+  {
+    "phrase": "take the lead",
+    "cat": "take",
+    "meaningAr": "يتولى الصدارة",
+    "example": "Our team hopes to take the lead."
+  },
+  {
+    "phrase": "take a stand",
+    "cat": "take",
+    "meaningAr": "يتخذ موقفًا",
+    "example": "She decided to take a stand against bullying."
+  },
+  {
+    "phrase": "take sides",
+    "cat": "take",
+    "meaningAr": "ينحاز إلى طرف",
+    "example": "Please do not take sides in this argument."
+  },
+  {
+    "phrase": "take shelter",
+    "cat": "take",
+    "meaningAr": "يحتمي",
+    "example": "We need to take shelter from the rain."
+  },
+  {
+    "phrase": "take cover",
+    "cat": "take",
+    "meaningAr": "يحتمي ويختبئ",
+    "example": "Soldiers had to take cover during the attack."
+  },
+  {
+    "phrase": "take effect",
+    "cat": "take",
+    "meaningAr": "يبدأ مفعوله ويسري",
+    "example": "The new law will take effect next year."
+  },
+  {
+    "phrase": "take shape",
+    "cat": "take",
+    "meaningAr": "يتشكل ويتبلور",
+    "example": "Her plan is starting to take shape."
+  },
+  {
+    "phrase": "take a bow",
+    "cat": "take",
+    "meaningAr": "ينحني تحية للجمهور",
+    "example": "The actor came back to take a bow."
+  },
+  {
+    "phrase": "take the initiative",
+    "cat": "take",
+    "meaningAr": "يأخذ زمام المبادرة",
+    "example": "You should take the initiative at work."
+  },
+  {
+    "phrase": "take pity on",
+    "cat": "take",
+    "meaningAr": "يشفق على",
+    "example": "She decided to take pity on the poor man."
+  },
+  {
+    "phrase": "take a day off",
+    "cat": "take",
+    "meaningAr": "يأخذ يوم إجازة",
+    "example": "He wants to take a day off tomorrow."
+  },
+  {
+    "phrase": "take sick leave",
+    "cat": "take",
+    "meaningAr": "يأخذ إجازة مرضية",
+    "example": "She had to take sick leave last week."
+  },
+  {
+    "phrase": "have breakfast",
+    "cat": "have",
+    "meaningAr": "يتناول الإفطار",
+    "example": "I have breakfast at seven every day."
+  },
+  {
+    "phrase": "have lunch",
+    "cat": "have",
+    "meaningAr": "يتناول الغداء",
+    "example": "We have lunch at school."
+  },
+  {
+    "phrase": "have dinner",
+    "cat": "have",
+    "meaningAr": "يتناول العشاء",
+    "example": "They have dinner together at night."
+  },
+  {
+    "phrase": "have a snack",
+    "cat": "have",
+    "meaningAr": "يتناول وجبة خفيفة",
+    "example": "Children have a snack after school."
+  },
+  {
+    "phrase": "have a drink",
+    "cat": "have",
+    "meaningAr": "يتناول مشروبًا",
+    "example": "Would you like to have a drink?"
+  },
+  {
+    "phrase": "have coffee",
+    "cat": "have",
+    "meaningAr": "يشرب القهوة",
+    "example": "She likes to have coffee in the morning."
+  },
+  {
+    "phrase": "have tea",
+    "cat": "have",
+    "meaningAr": "يشرب الشاي",
+    "example": "We have tea after dinner."
+  },
+  {
+    "phrase": "have a shower",
+    "cat": "have",
+    "meaningAr": "يستحم",
+    "example": "I have a shower every morning."
+  },
+  {
+    "phrase": "have a bath",
+    "cat": "have",
+    "meaningAr": "يستحم في حوض الاستحمام",
+    "example": "The baby will have a bath tonight."
+  },
+  {
+    "phrase": "have a rest",
+    "cat": "have",
+    "meaningAr": "يستريح",
+    "example": "You should have a rest now."
+  },
+  {
+    "phrase": "have a nap",
+    "cat": "have",
+    "meaningAr": "يأخذ قيلولة",
+    "example": "He likes to have a nap after lunch."
+  },
+  {
+    "phrase": "have a break",
+    "cat": "have",
+    "meaningAr": "يأخذ استراحة",
+    "example": "We have a break at ten o'clock."
+  },
+  {
+    "phrase": "have fun",
+    "cat": "have",
+    "meaningAr": "يستمتع",
+    "example": "Children have fun at the park."
+  },
+  {
+    "phrase": "have a good time",
+    "cat": "have",
+    "meaningAr": "يقضي وقتًا ممتعًا",
+    "example": "I hope you have a good time at the party."
+  },
+  {
+    "phrase": "have a party",
+    "cat": "have",
+    "meaningAr": "يقيم حفلة",
+    "example": "They want to have a party on Saturday."
+  },
+  {
+    "phrase": "have a meeting",
+    "cat": "have",
+    "meaningAr": "يعقد اجتماعًا",
+    "example": "We have a meeting every Monday."
+  },
+  {
+    "phrase": "have a conversation",
+    "cat": "have",
+    "meaningAr": "يجري محادثة",
+    "example": "She wants to have a conversation with you."
+  },
+  {
+    "phrase": "have a discussion",
+    "cat": "have",
+    "meaningAr": "يجري نقاشًا",
+    "example": "Students have a discussion in class."
+  },
+  {
+    "phrase": "have an argument",
+    "cat": "have",
+    "meaningAr": "يتناقش بحدة أو يتشاجر",
+    "example": "They did not want to have an argument."
+  },
+  {
+    "phrase": "have a fight",
+    "cat": "have",
+    "meaningAr": "يتشاجر",
+    "example": "The boys started to have a fight."
+  },
+  {
+    "phrase": "have a problem",
+    "cat": "have",
+    "meaningAr": "يواجه مشكلة",
+    "example": "I have a problem with my computer."
+  },
+  {
+    "phrase": "have trouble",
+    "cat": "have",
+    "meaningAr": "يواجه صعوبة",
+    "example": "She may have trouble with this question."
+  },
+  {
+    "phrase": "have difficulty",
+    "cat": "have",
+    "meaningAr": "يواجه صعوبة",
+    "example": "He may have difficulty finding the house."
+  },
+  {
+    "phrase": "have an idea",
+    "cat": "have",
+    "meaningAr": "لديه فكرة",
+    "example": "I have an idea for the project."
+  },
+  {
+    "phrase": "have a dream",
+    "cat": "have",
+    "meaningAr": "يحلم",
+    "example": "Children often have a dream about flying."
+  },
+  {
+    "phrase": "have a look",
+    "cat": "have",
+    "meaningAr": "يلقي نظرة",
+    "example": "Can I have a look at your book?"
+  },
+  {
+    "phrase": "have a try",
+    "cat": "have",
+    "meaningAr": "يحاول",
+    "example": "Please have a try; it is not difficult."
+  },
+  {
+    "phrase": "have a go",
+    "cat": "have",
+    "meaningAr": "يحاول",
+    "example": "You should have a go at this game."
+  },
+  {
+    "phrase": "have a chance",
+    "cat": "have",
+    "meaningAr": "لديه فرصة",
+    "example": "You have a chance to win."
+  },
+  {
+    "phrase": "have an opportunity",
+    "cat": "have",
+    "meaningAr": "لديه فرصة",
+    "example": "Students have an opportunity to travel."
+  },
+  {
+    "phrase": "have experience",
+    "cat": "have",
+    "meaningAr": "لديه خبرة",
+    "example": "She must have experience for this job."
+  },
+  {
+    "phrase": "have knowledge",
+    "cat": "have",
+    "meaningAr": "لديه معرفة",
+    "example": "Teachers have knowledge of their subject."
+  },
+  {
+    "phrase": "have confidence",
+    "cat": "have",
+    "meaningAr": "لديه ثقة",
+    "example": "You need to have confidence in yourself."
+  },
+  {
+    "phrase": "have patience",
+    "cat": "have",
+    "meaningAr": "يتحلى بالصبر",
+    "example": "Parents need to have patience with children."
+  },
+  {
+    "phrase": "have courage",
+    "cat": "have",
+    "meaningAr": "يتحلى بالشجاعة",
+    "example": "You must have courage to speak in public."
+  },
+  {
+    "phrase": "have a headache",
+    "cat": "have",
+    "meaningAr": "يعاني من صداع",
+    "example": "I have a headache today."
+  },
+  {
+    "phrase": "have a cold",
+    "cat": "have",
+    "meaningAr": "مصاب بنزلة برد",
+    "example": "She cannot come because she may have a cold."
+  },
+  {
+    "phrase": "have a fever",
+    "cat": "have",
+    "meaningAr": "يعاني من الحمى",
+    "example": "The child seems to have a fever."
+  },
+  {
+    "phrase": "have a cough",
+    "cat": "have",
+    "meaningAr": "يعاني من السعال",
+    "example": "He seems to have a cough."
+  },
+  {
+    "phrase": "have pain",
+    "cat": "have",
+    "meaningAr": "يشعر بالألم",
+    "example": "Patients may have pain after surgery."
+  },
+  {
+    "phrase": "have a baby",
+    "cat": "have",
+    "meaningAr": "ينجب طفلًا",
+    "example": "They hope to have a baby next year."
+  },
+  {
+    "phrase": "have children",
+    "cat": "have",
+    "meaningAr": "لديه أطفال",
+    "example": "Many families have children at this school."
+  },
+  {
+    "phrase": "have a job",
+    "cat": "have",
+    "meaningAr": "لديه وظيفة",
+    "example": "He is lucky to have a job."
+  },
+  {
+    "phrase": "have a car",
+    "cat": "have",
+    "meaningAr": "يمتلك سيارة",
+    "example": "We have a car for long trips."
+  },
+  {
+    "phrase": "have a house",
+    "cat": "have",
+    "meaningAr": "يمتلك منزلًا",
+    "example": "They have a house near the beach."
+  },
+  {
+    "phrase": "have time",
+    "cat": "have",
+    "meaningAr": "لديه وقت",
+    "example": "Do you have time to help me?"
+  },
+  {
+    "phrase": "have money",
+    "cat": "have",
+    "meaningAr": "لديه مال",
+    "example": "You need to have money for the ticket."
+  },
+  {
+    "phrase": "have an appointment",
+    "cat": "have",
+    "meaningAr": "لديه موعد",
+    "example": "I have an appointment with the doctor."
+  },
+  {
+    "phrase": "have a holiday",
+    "cat": "have",
+    "meaningAr": "يأخذ إجازة",
+    "example": "We will have a holiday in summer."
+  },
+  {
+    "phrase": "have a swim",
+    "cat": "have",
+    "meaningAr": "يسبح",
+    "example": "Children like to have a swim in the pool."
+  },
+  {
+    "phrase": "get a job",
+    "cat": "get",
+    "meaningAr": "يحصل على وظيفة",
+    "example": "She hopes to get a job after university."
+  },
+  {
+    "phrase": "get married",
+    "cat": "get",
+    "meaningAr": "يتزوج",
+    "example": "They plan to get married next year."
+  },
+  {
+    "phrase": "get divorced",
+    "cat": "get",
+    "meaningAr": "ينفصل بالطلاق",
+    "example": "The couple decided to get divorced."
+  },
+  {
+    "phrase": "get ready",
+    "cat": "get",
+    "meaningAr": "يستعد",
+    "example": "Please get ready for school."
+  },
+  {
+    "phrase": "get dressed",
+    "cat": "get",
+    "meaningAr": "يرتدي ملابسه",
+    "example": "Children get dressed in the morning."
+  },
+  {
+    "phrase": "get up",
+    "cat": "get",
+    "meaningAr": "يستيقظ وينهض",
+    "example": "I get up at six every day."
+  },
+  {
+    "phrase": "get home",
+    "cat": "get",
+    "meaningAr": "يصل إلى المنزل",
+    "example": "We will get home late tonight."
+  },
+  {
+    "phrase": "get to work",
+    "cat": "get",
+    "meaningAr": "يصل إلى العمل",
+    "example": "He needs to get to work by nine."
+  },
+  {
+    "phrase": "get a degree",
+    "cat": "get",
+    "meaningAr": "يحصل على درجة جامعية",
+    "example": "She wants to get a degree in medicine."
+  },
+  {
+    "phrase": "get a promotion",
+    "cat": "get",
+    "meaningAr": "يحصل على ترقية",
+    "example": "He hopes to get a promotion this year."
+  },
+  {
+    "phrase": "get a pay rise",
+    "cat": "get",
+    "meaningAr": "يحصل على زيادة في الأجر",
+    "example": "Workers may get a pay rise next month."
+  },
+  {
+    "phrase": "get permission",
+    "cat": "get",
+    "meaningAr": "يحصل على إذن",
+    "example": "You must get permission before you leave."
+  },
+  {
+    "phrase": "get approval",
+    "cat": "get",
+    "meaningAr": "يحصل على موافقة",
+    "example": "The plan needs to get approval first."
+  },
+  {
+    "phrase": "get help",
+    "cat": "get",
+    "meaningAr": "يحصل على مساعدة",
+    "example": "You can get help from your teacher."
+  },
+  {
+    "phrase": "get advice",
+    "cat": "get",
+    "meaningAr": "يحصل على نصيحة",
+    "example": "She wants to get advice from a doctor."
+  },
+  {
+    "phrase": "get information",
+    "cat": "get",
+    "meaningAr": "يحصل على معلومات",
+    "example": "You can get information from the website."
+  },
+  {
+    "phrase": "get a message",
+    "cat": "get",
+    "meaningAr": "يتلقى رسالة",
+    "example": "Did you get a message from Ali?"
+  },
+  {
+    "phrase": "get a letter",
+    "cat": "get",
+    "meaningAr": "يتلقى رسالة بريدية",
+    "example": "I hope to get a letter from my friend."
+  },
+  {
+    "phrase": "get an email",
+    "cat": "get",
+    "meaningAr": "يتلقى بريدًا إلكترونيًا",
+    "example": "You will get an email tomorrow."
+  },
+  {
+    "phrase": "get a call",
+    "cat": "get",
+    "meaningAr": "يتلقى مكالمة",
+    "example": "She may get a call from the school."
+  },
+  {
+    "phrase": "get a ticket",
+    "cat": "get",
+    "meaningAr": "يحصل على تذكرة",
+    "example": "We need to get a ticket for the concert."
+  },
+  {
+    "phrase": "get a visa",
+    "cat": "get",
+    "meaningAr": "يحصل على تأشيرة",
+    "example": "He must get a visa before he travels."
+  },
+  {
+    "phrase": "get a licence",
+    "cat": "get",
+    "meaningAr": "يحصل على رخصة",
+    "example": "She wants to get a licence to drive."
+  },
+  {
+    "phrase": "get a loan",
+    "cat": "get",
+    "meaningAr": "يحصل على قرض",
+    "example": "They hope to get a loan from the bank."
+  },
+  {
+    "phrase": "get a discount",
+    "cat": "get",
+    "meaningAr": "يحصل على خصم",
+    "example": "Students can get a discount at this shop."
+  },
+  {
+    "phrase": "get a refund",
+    "cat": "get",
+    "meaningAr": "يحصل على استرداد للمبلغ",
+    "example": "You can get a refund if the product is broken."
+  },
+  {
+    "phrase": "get a chance",
+    "cat": "get",
+    "meaningAr": "يحصل على فرصة",
+    "example": "I hope to get a chance to speak."
+  },
+  {
+    "phrase": "get an opportunity",
+    "cat": "get",
+    "meaningAr": "يحصل على فرصة",
+    "example": "She may get an opportunity to travel."
+  },
+  {
+    "phrase": "get experience",
+    "cat": "get",
+    "meaningAr": "يكتسب خبرة",
+    "example": "Volunteers get experience by helping others."
+  },
+  {
+    "phrase": "get results",
+    "cat": "get",
+    "meaningAr": "يحقق نتائج",
+    "example": "Hard work helps you get results."
+  },
+  {
+    "phrase": "get better",
+    "cat": "get",
+    "meaningAr": "يتحسن",
+    "example": "Your English will get better with practice."
+  },
+  {
+    "phrase": "get worse",
+    "cat": "get",
+    "meaningAr": "يسوء",
+    "example": "The weather may get worse tonight."
+  },
+  {
+    "phrase": "get tired",
+    "cat": "get",
+    "meaningAr": "يتعب",
+    "example": "Children get tired after playing."
+  },
+  {
+    "phrase": "get hungry",
+    "cat": "get",
+    "meaningAr": "يجوع",
+    "example": "I get hungry before lunch."
+  },
+  {
+    "phrase": "get thirsty",
+    "cat": "get",
+    "meaningAr": "يعطش",
+    "example": "Runners get thirsty in hot weather."
+  },
+  {
+    "phrase": "get angry",
+    "cat": "get",
+    "meaningAr": "يغضب",
+    "example": "Try not to get angry."
+  },
+  {
+    "phrase": "get excited",
+    "cat": "get",
+    "meaningAr": "يتحمس",
+    "example": "Children get excited before a trip."
+  },
+  {
+    "phrase": "get worried",
+    "cat": "get",
+    "meaningAr": "يقلق",
+    "example": "Parents get worried about their children."
+  },
+  {
+    "phrase": "get lost",
+    "cat": "get",
+    "meaningAr": "يتوه ويضيع",
+    "example": "Tourists can get lost in a new city."
+  },
+  {
+    "phrase": "get stuck",
+    "cat": "get",
+    "meaningAr": "يعلق ولا يستطيع التقدم",
+    "example": "Cars can get stuck in traffic."
+  },
+  {
+    "phrase": "get hurt",
+    "cat": "get",
+    "meaningAr": "يصاب",
+    "example": "Players can get hurt during a match."
+  },
+  {
+    "phrase": "get sick",
+    "cat": "get",
+    "meaningAr": "يمرض",
+    "example": "You may get sick in cold weather."
+  },
+  {
+    "phrase": "get wet",
+    "cat": "get",
+    "meaningAr": "يبتل",
+    "example": "Your clothes will get wet in the rain."
+  },
+  {
+    "phrase": "get dry",
+    "cat": "get",
+    "meaningAr": "يجف",
+    "example": "Clothes get dry in the sun."
+  },
+  {
+    "phrase": "get dark",
+    "cat": "get",
+    "meaningAr": "يحل الظلام",
+    "example": "It starts to get dark at six."
+  },
+  {
+    "phrase": "get late",
+    "cat": "get",
+    "meaningAr": "يتأخر الوقت",
+    "example": "It is starting to get late."
+  },
+  {
+    "phrase": "get started",
+    "cat": "get",
+    "meaningAr": "يبدأ",
+    "example": "Let us get started with the lesson."
+  },
+  {
+    "phrase": "get rid of",
+    "cat": "get",
+    "meaningAr": "يتخلص من",
+    "example": "We need to get rid of old boxes."
+  },
+  {
+    "phrase": "get along with",
+    "cat": "get",
+    "meaningAr": "ينسجم مع",
+    "example": "She can get along with everyone."
+  },
+  {
+    "phrase": "get over",
+    "cat": "get",
+    "meaningAr": "يتجاوز أو يتعافى من",
+    "example": "It takes time to get over an illness."
+  },
+  {
+    "phrase": "strong coffee",
+    "cat": "adj-noun",
+    "meaningAr": "قهوة قوية",
+    "example": "She likes strong coffee in the morning."
+  },
+  {
+    "phrase": "heavy rain",
+    "cat": "adj-noun",
+    "meaningAr": "مطر غزير",
+    "example": "Heavy rain flooded the streets."
+  },
+  {
+    "phrase": "heavy traffic",
+    "cat": "adj-noun",
+    "meaningAr": "حركة مرور كثيفة",
+    "example": "There is heavy traffic on the main road."
+  },
+  {
+    "phrase": "strong wind",
+    "cat": "adj-noun",
+    "meaningAr": "رياح قوية",
+    "example": "A strong wind blew the trees."
+  },
+  {
+    "phrase": "bright future",
+    "cat": "adj-noun",
+    "meaningAr": "مستقبل مشرق",
+    "example": "She has a bright future ahead of her."
+  },
+  {
+    "phrase": "deep sleep",
+    "cat": "adj-noun",
+    "meaningAr": "نوم عميق",
+    "example": "He fell into a deep sleep."
+  },
+  {
+    "phrase": "close friend",
+    "cat": "adj-noun",
+    "meaningAr": "صديق مقرب",
+    "example": "Ali is a close friend of mine."
+  },
+  {
+    "phrase": "best friend",
+    "cat": "adj-noun",
+    "meaningAr": "أفضل صديق",
+    "example": "Sara is my best friend."
+  },
+  {
+    "phrase": "good idea",
+    "cat": "adj-noun",
+    "meaningAr": "فكرة جيدة",
+    "example": "That is a good idea."
+  },
+  {
+    "phrase": "bad habit",
+    "cat": "adj-noun",
+    "meaningAr": "عادة سيئة",
+    "example": "Smoking is a bad habit."
+  },
+  {
+    "phrase": "healthy diet",
+    "cat": "adj-noun",
+    "meaningAr": "نظام غذائي صحي",
+    "example": "A healthy diet gives you energy."
+  },
+  {
+    "phrase": "balanced diet",
+    "cat": "adj-noun",
+    "meaningAr": "نظام غذائي متوازن",
+    "example": "Children need a balanced diet."
+  },
+  {
+    "phrase": "fresh air",
+    "cat": "adj-noun",
+    "meaningAr": "هواء نقي",
+    "example": "Open the window for some fresh air."
+  },
+  {
+    "phrase": "clean water",
+    "cat": "adj-noun",
+    "meaningAr": "ماء نظيف",
+    "example": "Everyone needs clean water."
+  },
+  {
+    "phrase": "hot weather",
+    "cat": "adj-noun",
+    "meaningAr": "طقس حار",
+    "example": "Hot weather makes me thirsty."
+  },
+  {
+    "phrase": "cold weather",
+    "cat": "adj-noun",
+    "meaningAr": "طقس بارد",
+    "example": "Cold weather is common in winter."
+  },
+  {
+    "phrase": "warm welcome",
+    "cat": "adj-noun",
+    "meaningAr": "ترحيب حار",
+    "example": "They gave us a warm welcome."
+  },
+  {
+    "phrase": "big decision",
+    "cat": "adj-noun",
+    "meaningAr": "قرار مهم وكبير",
+    "example": "Moving house is a big decision."
+  },
+  {
+    "phrase": "serious problem",
+    "cat": "adj-noun",
+    "meaningAr": "مشكلة خطيرة",
+    "example": "Pollution is a serious problem."
+  },
+  {
+    "phrase": "major problem",
+    "cat": "adj-noun",
+    "meaningAr": "مشكلة رئيسية",
+    "example": "Traffic is a major problem in the city."
+  },
+  {
+    "phrase": "great success",
+    "cat": "adj-noun",
+    "meaningAr": "نجاح كبير",
+    "example": "The event was a great success."
+  },
+  {
+    "phrase": "huge success",
+    "cat": "adj-noun",
+    "meaningAr": "نجاح ضخم",
+    "example": "Her book was a huge success."
+  },
+  {
+    "phrase": "high price",
+    "cat": "adj-noun",
+    "meaningAr": "سعر مرتفع",
+    "example": "The house sold for a high price."
+  },
+  {
+    "phrase": "low price",
+    "cat": "adj-noun",
+    "meaningAr": "سعر منخفض",
+    "example": "You can buy it at a low price."
+  },
+  {
+    "phrase": "high quality",
+    "cat": "adj-noun",
+    "meaningAr": "جودة عالية",
+    "example": "This shop sells high quality shoes."
+  },
+  {
+    "phrase": "low quality",
+    "cat": "adj-noun",
+    "meaningAr": "جودة منخفضة",
+    "example": "Low quality products break easily."
+  },
+  {
+    "phrase": "high speed",
+    "cat": "adj-noun",
+    "meaningAr": "سرعة عالية",
+    "example": "The train travels at high speed."
+  },
+  {
+    "phrase": "full-time job",
+    "cat": "adj-noun",
+    "meaningAr": "وظيفة بدوام كامل",
+    "example": "She has a full-time job at a bank."
+  },
+  {
+    "phrase": "part-time job",
+    "cat": "adj-noun",
+    "meaningAr": "وظيفة بدوام جزئي",
+    "example": "He has a part-time job after school."
+  },
+  {
+    "phrase": "hard work",
+    "cat": "adj-noun",
+    "meaningAr": "عمل شاق",
+    "example": "Success needs hard work."
+  },
+  {
+    "phrase": "easy question",
+    "cat": "adj-noun",
+    "meaningAr": "سؤال سهل",
+    "example": "That was an easy question."
+  },
+  {
+    "phrase": "difficult question",
+    "cat": "adj-noun",
+    "meaningAr": "سؤال صعب",
+    "example": "The teacher asked a difficult question."
+  },
+  {
+    "phrase": "important decision",
+    "cat": "adj-noun",
+    "meaningAr": "قرار مهم",
+    "example": "We must make an important decision."
+  },
+  {
+    "phrase": "final decision",
+    "cat": "adj-noun",
+    "meaningAr": "قرار نهائي",
+    "example": "The final decision is yours."
+  },
+  {
+    "phrase": "quick decision",
+    "cat": "adj-noun",
+    "meaningAr": "قرار سريع",
+    "example": "We need a quick decision."
+  },
+  {
+    "phrase": "careful consideration",
+    "cat": "adj-noun",
+    "meaningAr": "دراسة متأنية",
+    "example": "After careful consideration, she accepted the job."
+  },
+  {
+    "phrase": "strong evidence",
+    "cat": "adj-noun",
+    "meaningAr": "دليل قوي",
+    "example": "There is strong evidence for the theory."
+  },
+  {
+    "phrase": "clear evidence",
+    "cat": "adj-noun",
+    "meaningAr": "دليل واضح",
+    "example": "The photo is clear evidence."
+  },
+  {
+    "phrase": "reliable source",
+    "cat": "adj-noun",
+    "meaningAr": "مصدر موثوق",
+    "example": "Use a reliable source for your research."
+  },
+  {
+    "phrase": "accurate information",
+    "cat": "adj-noun",
+    "meaningAr": "معلومات دقيقة",
+    "example": "The website gives accurate information."
+  },
+  {
+    "phrase": "useful information",
+    "cat": "adj-noun",
+    "meaningAr": "معلومات مفيدة",
+    "example": "This book contains useful information."
+  },
+  {
+    "phrase": "valuable experience",
+    "cat": "adj-noun",
+    "meaningAr": "خبرة قيمة",
+    "example": "Volunteering is a valuable experience."
+  },
+  {
+    "phrase": "wide range",
+    "cat": "adj-noun",
+    "meaningAr": "مجموعة واسعة",
+    "example": "The shop sells a wide range of products."
+  },
+  {
+    "phrase": "large amount",
+    "cat": "adj-noun",
+    "meaningAr": "كمية كبيرة",
+    "example": "He drank a large amount of water."
+  },
+  {
+    "phrase": "small amount",
+    "cat": "adj-noun",
+    "meaningAr": "كمية صغيرة",
+    "example": "Add a small amount of salt."
+  },
+  {
+    "phrase": "high level",
+    "cat": "adj-noun",
+    "meaningAr": "مستوى مرتفع",
+    "example": "She has a high level of English."
+  },
+  {
+    "phrase": "low level",
+    "cat": "adj-noun",
+    "meaningAr": "مستوى منخفض",
+    "example": "The river is at a low level."
+  },
+  {
+    "phrase": "strong opinion",
+    "cat": "adj-noun",
+    "meaningAr": "رأي قوي",
+    "example": "He has a strong opinion about education."
+  },
+  {
+    "phrase": "firm belief",
+    "cat": "adj-noun",
+    "meaningAr": "اعتقاد راسخ",
+    "example": "She has a firm belief in hard work."
+  },
+  {
+    "phrase": "deep concern",
+    "cat": "adj-noun",
+    "meaningAr": "قلق بالغ",
+    "example": "Parents expressed deep concern."
+  },
+  {
+    "phrase": "great interest",
+    "cat": "adj-noun",
+    "meaningAr": "اهتمام كبير",
+    "example": "He shows great interest in science."
+  },
+  {
+    "phrase": "keen interest",
+    "cat": "adj-noun",
+    "meaningAr": "اهتمام شديد",
+    "example": "Students showed a keen interest in the topic."
+  },
+  {
+    "phrase": "active role",
+    "cat": "adj-noun",
+    "meaningAr": "دور فعال",
+    "example": "Parents play an active role in education."
+  },
+  {
+    "phrase": "key role",
+    "cat": "adj-noun",
+    "meaningAr": "دور رئيسي",
+    "example": "Teachers play a key role in society."
+  },
+  {
+    "phrase": "vital role",
+    "cat": "adj-noun",
+    "meaningAr": "دور حيوي",
+    "example": "Water plays a vital role in life."
+  },
+  {
+    "phrase": "main reason",
+    "cat": "adj-noun",
+    "meaningAr": "السبب الرئيسي",
+    "example": "The main reason is the cost."
+  },
+  {
+    "phrase": "possible solution",
+    "cat": "adj-noun",
+    "meaningAr": "حل ممكن",
+    "example": "We need a possible solution to this problem."
+  },
+  {
+    "phrase": "effective solution",
+    "cat": "adj-noun",
+    "meaningAr": "حل فعال",
+    "example": "This is an effective solution."
+  },
+  {
+    "phrase": "practical solution",
+    "cat": "adj-noun",
+    "meaningAr": "حل عملي",
+    "example": "They found a practical solution."
+  },
+  {
+    "phrase": "serious illness",
+    "cat": "adj-noun",
+    "meaningAr": "مرض خطير",
+    "example": "He recovered from a serious illness."
+  },
+  {
+    "phrase": "severe pain",
+    "cat": "adj-noun",
+    "meaningAr": "ألم شديد",
+    "example": "She felt severe pain in her back."
+  },
+  {
+    "phrase": "mild pain",
+    "cat": "adj-noun",
+    "meaningAr": "ألم خفيف",
+    "example": "He has mild pain in his knee."
+  },
+  {
+    "phrase": "sudden change",
+    "cat": "adj-noun",
+    "meaningAr": "تغيير مفاجئ",
+    "example": "There was a sudden change in the weather."
+  },
+  {
+    "phrase": "gradual change",
+    "cat": "adj-noun",
+    "meaningAr": "تغيير تدريجي",
+    "example": "We saw a gradual change over time."
+  },
+  {
+    "phrase": "rapid growth",
+    "cat": "adj-noun",
+    "meaningAr": "نمو سريع",
+    "example": "The city has seen rapid growth."
+  },
+  {
+    "phrase": "steady growth",
+    "cat": "adj-noun",
+    "meaningAr": "نمو مطرد",
+    "example": "The company reported steady growth."
+  },
+  {
+    "phrase": "economic growth",
+    "cat": "adj-noun",
+    "meaningAr": "نمو اقتصادي",
+    "example": "Economic growth creates jobs."
+  },
+  {
+    "phrase": "public transport",
+    "cat": "adj-noun",
+    "meaningAr": "وسائل النقل العام",
+    "example": "Public transport is cheap in this city."
+  },
+  {
+    "phrase": "busy schedule",
+    "cat": "adj-noun",
+    "meaningAr": "جدول مزدحم",
+    "example": "She has a busy schedule today."
+  },
+  {
+    "phrase": "tight deadline",
+    "cat": "adj-noun",
+    "meaningAr": "موعد نهائي ضيق",
+    "example": "We have a tight deadline this week."
+  },
+  {
+    "phrase": "speak fluently",
+    "cat": "verb-adv",
+    "meaningAr": "يتحدث بطلاقة",
+    "example": "She can speak fluently in English."
+  },
+  {
+    "phrase": "whisper softly",
+    "cat": "verb-adv",
+    "meaningAr": "يهمس بهدوء",
+    "example": "He had to whisper softly in the library."
+  },
+  {
+    "phrase": "listen carefully",
+    "cat": "verb-adv",
+    "meaningAr": "يستمع بانتباه",
+    "example": "Please listen carefully to the teacher."
+  },
+  {
+    "phrase": "work hard",
+    "cat": "verb-adv",
+    "meaningAr": "يعمل بجد",
+    "example": "You need to work hard to succeed."
+  },
+  {
+    "phrase": "drive carefully",
+    "cat": "verb-adv",
+    "meaningAr": "يقود بحذر",
+    "example": "Please drive carefully in the rain."
+  },
+  {
+    "phrase": "drive slowly",
+    "cat": "verb-adv",
+    "meaningAr": "يقود ببطء",
+    "example": "You should drive slowly near schools."
+  },
+  {
+    "phrase": "walk quickly",
+    "cat": "verb-adv",
+    "meaningAr": "يمشي بسرعة",
+    "example": "She had to walk quickly to catch the bus."
+  },
+  {
+    "phrase": "run fast",
+    "cat": "verb-adv",
+    "meaningAr": "يركض بسرعة",
+    "example": "He can run fast."
+  },
+  {
+    "phrase": "smile warmly",
+    "cat": "verb-adv",
+    "meaningAr": "يبتسم بود",
+    "example": "She likes to smile warmly at guests."
+  },
+  {
+    "phrase": "laugh loudly",
+    "cat": "verb-adv",
+    "meaningAr": "يضحك بصوت عال",
+    "example": "The children began to laugh loudly."
+  },
+  {
+    "phrase": "cry quietly",
+    "cat": "verb-adv",
+    "meaningAr": "يبكي بهدوء",
+    "example": "She began to cry quietly."
+  },
+  {
+    "phrase": "sleep soundly",
+    "cat": "verb-adv",
+    "meaningAr": "ينام بعمق",
+    "example": "Babies sleep soundly at night."
+  },
+  {
+    "phrase": "wake early",
+    "cat": "verb-adv",
+    "meaningAr": "يستيقظ مبكرًا",
+    "example": "I usually wake early on weekdays."
+  },
+  {
+    "phrase": "arrive early",
+    "cat": "verb-adv",
+    "meaningAr": "يصل مبكرًا",
+    "example": "Please arrive early for the meeting."
+  },
+  {
+    "phrase": "arrive late",
+    "cat": "verb-adv",
+    "meaningAr": "يصل متأخرًا",
+    "example": "Try not to arrive late."
+  },
+  {
+    "phrase": "study hard",
+    "cat": "verb-adv",
+    "meaningAr": "يذاكر بجد",
+    "example": "Students study hard before exams."
+  },
+  {
+    "phrase": "read carefully",
+    "cat": "verb-adv",
+    "meaningAr": "يقرأ بانتباه",
+    "example": "Please read carefully before you sign."
+  },
+  {
+    "phrase": "write clearly",
+    "cat": "verb-adv",
+    "meaningAr": "يكتب بوضوح",
+    "example": "You should write clearly in your exam."
+  },
+  {
+    "phrase": "explain clearly",
+    "cat": "verb-adv",
+    "meaningAr": "يشرح بوضوح",
+    "example": "Teachers explain clearly to students."
+  },
+  {
+    "phrase": "think carefully",
+    "cat": "verb-adv",
+    "meaningAr": "يفكر بعناية",
+    "example": "Think carefully before you answer."
+  },
+  {
+    "phrase": "plan carefully",
+    "cat": "verb-adv",
+    "meaningAr": "يخطط بعناية",
+    "example": "We need to plan carefully for the trip."
+  },
+  {
+    "phrase": "prepare thoroughly",
+    "cat": "verb-adv",
+    "meaningAr": "يستعد استعدادًا كاملًا",
+    "example": "You should prepare thoroughly for the interview."
+  },
+  {
+    "phrase": "check carefully",
+    "cat": "verb-adv",
+    "meaningAr": "يفحص بعناية",
+    "example": "Please check carefully before you submit."
+  },
+  {
+    "phrase": "look closely",
+    "cat": "verb-adv",
+    "meaningAr": "ينظر بدقة وعن قرب",
+    "example": "Look closely at the picture."
+  },
+  {
+    "phrase": "wait patiently",
+    "cat": "verb-adv",
+    "meaningAr": "ينتظر بصبر",
+    "example": "Please wait patiently for your turn."
+  },
+  {
+    "phrase": "speak politely",
+    "cat": "verb-adv",
+    "meaningAr": "يتحدث بأدب",
+    "example": "You should speak politely to others."
+  },
+  {
+    "phrase": "speak loudly",
+    "cat": "verb-adv",
+    "meaningAr": "يتحدث بصوت عال",
+    "example": "Please do not speak loudly in the library."
+  },
+  {
+    "phrase": "speak quietly",
+    "cat": "verb-adv",
+    "meaningAr": "يتحدث بهدوء",
+    "example": "We need to speak quietly in the hospital."
+  },
+  {
+    "phrase": "sing beautifully",
+    "cat": "verb-adv",
+    "meaningAr": "يغني بجمال",
+    "example": "She can sing beautifully."
+  },
+  {
+    "phrase": "play well",
+    "cat": "verb-adv",
+    "meaningAr": "يلعب جيدًا",
+    "example": "Our team hopes to play well today."
+  },
+  {
+    "phrase": "behave badly",
+    "cat": "verb-adv",
+    "meaningAr": "يتصرف بشكل سيئ",
+    "example": "Children should not behave badly in class."
+  },
+  {
+    "phrase": "behave well",
+    "cat": "verb-adv",
+    "meaningAr": "يتصرف بشكل جيد",
+    "example": "Students should behave well at school."
+  },
+  {
+    "phrase": "act quickly",
+    "cat": "verb-adv",
+    "meaningAr": "يتصرف بسرعة",
+    "example": "We need to act quickly in an emergency."
+  },
+  {
+    "phrase": "react calmly",
+    "cat": "verb-adv",
+    "meaningAr": "يتفاعل بهدوء",
+    "example": "Try to react calmly to bad news."
+  },
+  {
+    "phrase": "respond politely",
+    "cat": "verb-adv",
+    "meaningAr": "يرد بأدب",
+    "example": "Please respond politely to the email."
+  },
+  {
+    "phrase": "answer correctly",
+    "cat": "verb-adv",
+    "meaningAr": "يجيب إجابة صحيحة",
+    "example": "She hopes to answer correctly."
+  },
+  {
+    "phrase": "grow rapidly",
+    "cat": "verb-adv",
+    "meaningAr": "ينمو بسرعة",
+    "example": "Children grow rapidly in their first years."
+  },
+  {
+    "phrase": "increase steadily",
+    "cat": "verb-adv",
+    "meaningAr": "يزداد باطراد",
+    "example": "Prices increase steadily every year."
+  },
+  {
+    "phrase": "decrease sharply",
+    "cat": "verb-adv",
+    "meaningAr": "ينخفض انخفاضًا حادًا",
+    "example": "Sales may decrease sharply this month."
+  },
+  {
+    "phrase": "improve significantly",
+    "cat": "verb-adv",
+    "meaningAr": "يتحسن تحسنًا ملحوظًا",
+    "example": "Your English can improve significantly with practice."
+  },
+  {
+    "phrase": "deeply concerned",
+    "cat": "adv-adj",
+    "meaningAr": "قلق للغاية",
+    "example": "Parents are deeply concerned about safety."
+  },
+  {
+    "phrase": "highly likely",
+    "cat": "adv-adj",
+    "meaningAr": "مرجح للغاية",
+    "example": "It is highly likely to rain tomorrow."
+  },
+  {
+    "phrase": "highly motivated",
+    "cat": "adv-adj",
+    "meaningAr": "ذو دافعية عالية",
+    "example": "Our students are highly motivated."
+  },
+  {
+    "phrase": "highly skilled",
+    "cat": "adv-adj",
+    "meaningAr": "ماهر للغاية",
+    "example": "She is a highly skilled doctor."
+  },
+  {
+    "phrase": "highly qualified",
+    "cat": "adv-adj",
+    "meaningAr": "مؤهل تأهيلًا عاليًا",
+    "example": "He is highly qualified for the job."
+  },
+  {
+    "phrase": "highly successful",
+    "cat": "adv-adj",
+    "meaningAr": "ناجح للغاية",
+    "example": "She runs a highly successful business."
+  },
+  {
+    "phrase": "highly effective",
+    "cat": "adv-adj",
+    "meaningAr": "فعال للغاية",
+    "example": "This medicine is highly effective."
+  },
+  {
+    "phrase": "highly recommended",
+    "cat": "adv-adj",
+    "meaningAr": "موصى به بشدة",
+    "example": "This book is highly recommended."
+  },
+  {
+    "phrase": "fully aware",
+    "cat": "adv-adj",
+    "meaningAr": "مدرك تمامًا",
+    "example": "I am fully aware of the risk."
+  },
+  {
+    "phrase": "fully responsible",
+    "cat": "adv-adj",
+    "meaningAr": "مسؤول مسؤولية كاملة",
+    "example": "He is fully responsible for the project."
+  },
+  {
+    "phrase": "fully prepared",
+    "cat": "adv-adj",
+    "meaningAr": "مستعد تمامًا",
+    "example": "She is fully prepared for the exam."
+  },
+  {
+    "phrase": "completely different",
+    "cat": "adv-adj",
+    "meaningAr": "مختلف تمامًا",
+    "example": "The two cities are completely different."
+  },
+  {
+    "phrase": "completely wrong",
+    "cat": "adv-adj",
+    "meaningAr": "خاطئ تمامًا",
+    "example": "Your answer is completely wrong."
+  },
+  {
+    "phrase": "completely sure",
+    "cat": "adv-adj",
+    "meaningAr": "متأكد تمامًا",
+    "example": "I am completely sure about this."
+  },
+  {
+    "phrase": "totally unacceptable",
+    "cat": "adv-adj",
+    "meaningAr": "غير مقبول تمامًا",
+    "example": "His behaviour was totally unacceptable."
+  },
+  {
+    "phrase": "extremely important",
+    "cat": "adv-adj",
+    "meaningAr": "مهم للغاية",
+    "example": "Education is extremely important."
+  },
+  {
+    "phrase": "extremely difficult",
+    "cat": "adv-adj",
+    "meaningAr": "صعب للغاية",
+    "example": "This question is extremely difficult."
+  },
+  {
+    "phrase": "extremely useful",
+    "cat": "adv-adj",
+    "meaningAr": "مفيد للغاية",
+    "example": "This app is extremely useful."
+  },
+  {
+    "phrase": "extremely busy",
+    "cat": "adv-adj",
+    "meaningAr": "مشغول للغاية",
+    "example": "She is extremely busy today."
+  },
+  {
+    "phrase": "deeply sorry",
+    "cat": "adv-adj",
+    "meaningAr": "آسف بشدة",
+    "example": "I am deeply sorry for the mistake."
+  },
+  {
+    "phrase": "deeply grateful",
+    "cat": "adv-adj",
+    "meaningAr": "ممتن بشدة",
+    "example": "We are deeply grateful for your help."
+  },
+  {
+    "phrase": "deeply disappointed",
+    "cat": "adv-adj",
+    "meaningAr": "خائب الأمل بشدة",
+    "example": "He was deeply disappointed with the result."
+  },
+  {
+    "phrase": "bitterly disappointed",
+    "cat": "adv-adj",
+    "meaningAr": "خائب الأمل بمرارة",
+    "example": "She was bitterly disappointed to lose."
+  },
+  {
+    "phrase": "seriously ill",
+    "cat": "adv-adj",
+    "meaningAr": "مريض مرضًا خطيرًا",
+    "example": "His father is seriously ill."
+  },
+  {
+    "phrase": "seriously injured",
+    "cat": "adv-adj",
+    "meaningAr": "مصاب إصابة خطيرة",
+    "example": "Two people were seriously injured in the accident."
+  },
+  {
+    "phrase": "badly injured",
+    "cat": "adv-adj",
+    "meaningAr": "مصاب إصابة بالغة",
+    "example": "The driver was badly injured."
+  },
+  {
+    "phrase": "badly damaged",
+    "cat": "adv-adj",
+    "meaningAr": "متضرر بشدة",
+    "example": "The house was badly damaged by fire."
+  },
+  {
+    "phrase": "widely available",
+    "cat": "adv-adj",
+    "meaningAr": "متاح على نطاق واسع",
+    "example": "This product is widely available online."
+  },
+  {
+    "phrase": "widely known",
+    "cat": "adv-adj",
+    "meaningAr": "معروف على نطاق واسع",
+    "example": "She is widely known as a singer."
+  },
+  {
+    "phrase": "widely used",
+    "cat": "adv-adj",
+    "meaningAr": "مستخدم على نطاق واسع",
+    "example": "English is widely used around the world."
+  },
+  {
+    "phrase": "closely related",
+    "cat": "adv-adj",
+    "meaningAr": "مرتبط ارتباطًا وثيقًا",
+    "example": "Health and diet are closely related."
+  },
+  {
+    "phrase": "directly responsible",
+    "cat": "adv-adj",
+    "meaningAr": "مسؤول مسؤولية مباشرة",
+    "example": "The manager is directly responsible for the team."
+  },
+  {
+    "phrase": "financially stable",
+    "cat": "adv-adj",
+    "meaningAr": "مستقر ماليًا",
+    "example": "The company is financially stable."
+  },
+  {
+    "phrase": "environmentally friendly",
+    "cat": "adv-adj",
+    "meaningAr": "صديق للبيئة",
+    "example": "We need environmentally friendly products."
+  },
+  {
+    "phrase": "user-friendly",
+    "cat": "adv-adj",
+    "meaningAr": "سهل الاستخدام",
+    "example": "This website is user-friendly."
+  },
+  {
+    "phrase": "well-known",
+    "cat": "adv-adj",
+    "meaningAr": "معروف جيدًا",
+    "example": "He is a well-known actor."
+  },
+  {
+    "phrase": "well-prepared",
+    "cat": "adv-adj",
+    "meaningAr": "مستعد جيدًا",
+    "example": "She was well-prepared for the interview."
+  },
+  {
+    "phrase": "well-educated",
+    "cat": "adv-adj",
+    "meaningAr": "متعلم تعليمًا جيدًا",
+    "example": "He is a well-educated man."
+  },
+  {
+    "phrase": "poorly paid",
+    "cat": "adv-adj",
+    "meaningAr": "منخفض الأجر",
+    "example": "Many workers are poorly paid."
+  },
+  {
+    "phrase": "highly paid",
+    "cat": "adv-adj",
+    "meaningAr": "مرتفع الأجر",
+    "example": "She has a highly paid job."
+  },
+  {
+    "phrase": "business meeting",
+    "cat": "business",
+    "meaningAr": "اجتماع عمل",
+    "example": "We have a business meeting at ten."
+  },
+  {
+    "phrase": "business trip",
+    "cat": "business",
+    "meaningAr": "رحلة عمل",
+    "example": "She went on a business trip to Dubai."
+  },
+  {
+    "phrase": "business plan",
+    "cat": "business",
+    "meaningAr": "خطة عمل",
+    "example": "Every company needs a business plan."
+  },
+  {
+    "phrase": "business partner",
+    "cat": "business",
+    "meaningAr": "شريك تجاري",
+    "example": "He is my business partner."
+  },
+  {
+    "phrase": "business owner",
+    "cat": "business",
+    "meaningAr": "مالك شركة",
+    "example": "She is a business owner in Sydney."
+  },
+  {
+    "phrase": "small business",
+    "cat": "business",
+    "meaningAr": "شركة صغيرة",
+    "example": "He runs a small business."
+  },
+  {
+    "phrase": "family business",
+    "cat": "business",
+    "meaningAr": "عمل عائلي",
+    "example": "They own a family business."
+  },
+  {
+    "phrase": "online business",
+    "cat": "business",
+    "meaningAr": "عمل عبر الإنترنت",
+    "example": "She started an online business."
+  },
+  {
+    "phrase": "launch a business",
+    "cat": "business",
+    "meaningAr": "يطلق عملًا تجاريًا",
+    "example": "They plan to launch a business next year."
+  },
+  {
+    "phrase": "run a business",
+    "cat": "business",
+    "meaningAr": "يدير عملًا تجاريًا",
+    "example": "It is hard to run a business."
+  },
+  {
+    "phrase": "start a business",
+    "cat": "business",
+    "meaningAr": "يبدأ عملًا تجاريًا",
+    "example": "He wants to start a business."
+  },
+  {
+    "phrase": "close a deal",
+    "cat": "business",
+    "meaningAr": "يبرم صفقة",
+    "example": "We hope to close a deal today."
+  },
+  {
+    "phrase": "sign a contract",
+    "cat": "business",
+    "meaningAr": "يوقع عقدًا",
+    "example": "She will sign a contract tomorrow."
+  },
+  {
+    "phrase": "meet a deadline",
+    "cat": "business",
+    "meaningAr": "يلتزم بالموعد النهائي",
+    "example": "We must meet a deadline on Friday."
+  },
+  {
+    "phrase": "miss a deadline",
+    "cat": "business",
+    "meaningAr": "يفوت الموعد النهائي",
+    "example": "Try not to miss a deadline."
+  },
+  {
+    "phrase": "set a goal",
+    "cat": "business",
+    "meaningAr": "يضع هدفًا",
+    "example": "You should set a goal for this year."
+  },
+  {
+    "phrase": "achieve a goal",
+    "cat": "business",
+    "meaningAr": "يحقق هدفًا",
+    "example": "Hard work helps you achieve a goal."
+  },
+  {
+    "phrase": "reach a target",
+    "cat": "business",
+    "meaningAr": "يصل إلى الهدف المستهدف",
+    "example": "The team hopes to reach a target this month."
+  },
+  {
+    "phrase": "increase sales",
+    "cat": "business",
+    "meaningAr": "يزيد المبيعات",
+    "example": "Advertising can increase sales."
+  },
+  {
+    "phrase": "reduce costs",
+    "cat": "business",
+    "meaningAr": "يخفض التكاليف",
+    "example": "The company wants to reduce costs."
+  },
+  {
+    "phrase": "cut costs",
+    "cat": "business",
+    "meaningAr": "يخفض التكاليف",
+    "example": "We need to cut costs this year."
+  },
+  {
+    "phrase": "generate revenue",
+    "cat": "business",
+    "meaningAr": "يحقق إيرادات",
+    "example": "Online sales generate revenue."
+  },
+  {
+    "phrase": "raise funds",
+    "cat": "business",
+    "meaningAr": "يجمع الأموال",
+    "example": "Charities raise funds for poor families."
+  },
+  {
+    "phrase": "invest money",
+    "cat": "business",
+    "meaningAr": "يستثمر المال",
+    "example": "He wants to invest money in property."
+  },
+  {
+    "phrase": "market share",
+    "cat": "business",
+    "meaningAr": "حصة سوقية",
+    "example": "The company increased its market share."
+  },
+  {
+    "phrase": "target market",
+    "cat": "business",
+    "meaningAr": "السوق المستهدف",
+    "example": "Young people are our target market."
+  },
+  {
+    "phrase": "customer service",
+    "cat": "business",
+    "meaningAr": "خدمة العملاء",
+    "example": "Good customer service builds trust."
+  },
+  {
+    "phrase": "customer satisfaction",
+    "cat": "business",
+    "meaningAr": "رضا العملاء",
+    "example": "Customer satisfaction is very important."
+  },
+  {
+    "phrase": "brand awareness",
+    "cat": "business",
+    "meaningAr": "الوعي بالعلامة التجارية",
+    "example": "Ads can increase brand awareness."
+  },
+  {
+    "phrase": "digital marketing",
+    "cat": "business",
+    "meaningAr": "التسويق الرقمي",
+    "example": "She studies digital marketing."
+  },
+  {
+    "phrase": "sales team",
+    "cat": "business",
+    "meaningAr": "فريق المبيعات",
+    "example": "Our sales team works hard."
+  },
+  {
+    "phrase": "human resources",
+    "cat": "business",
+    "meaningAr": "الموارد البشرية",
+    "example": "She works in human resources."
+  },
+  {
+    "phrase": "job interview",
+    "cat": "business",
+    "meaningAr": "مقابلة عمل",
+    "example": "He has a job interview tomorrow."
+  },
+  {
+    "phrase": "job application",
+    "cat": "business",
+    "meaningAr": "طلب وظيفة",
+    "example": "Send your job application by email."
+  },
+  {
+    "phrase": "cover letter",
+    "cat": "business",
+    "meaningAr": "خطاب تعريفي",
+    "example": "Write a cover letter for the job."
+  },
+  {
+    "phrase": "work experience",
+    "cat": "business",
+    "meaningAr": "خبرة عملية",
+    "example": "Students need work experience."
+  },
+  {
+    "phrase": "annual report",
+    "cat": "business",
+    "meaningAr": "تقرير سنوي",
+    "example": "The company published its annual report."
+  },
+  {
+    "phrase": "financial report",
+    "cat": "business",
+    "meaningAr": "تقرير مالي",
+    "example": "Please read the financial report."
+  },
+  {
+    "phrase": "cash flow",
+    "cat": "business",
+    "meaningAr": "التدفق النقدي",
+    "example": "Good cash flow keeps a business alive."
+  },
+  {
+    "phrase": "profit margin",
+    "cat": "business",
+    "meaningAr": "هامش الربح",
+    "example": "The profit margin is small."
+  },
+  {
+    "phrase": "break even",
+    "cat": "business",
+    "meaningAr": "يصل إلى نقطة التعادل",
+    "example": "The shop hopes to break even this year."
+  },
+  {
+    "phrase": "go bankrupt",
+    "cat": "business",
+    "meaningAr": "يفلس",
+    "example": "A company can go bankrupt without customers."
+  },
+  {
+    "phrase": "stock market",
+    "cat": "business",
+    "meaningAr": "سوق الأسهم",
+    "example": "Prices fell on the stock market."
+  },
+  {
+    "phrase": "share price",
+    "cat": "business",
+    "meaningAr": "سعر السهم",
+    "example": "The share price rose today."
+  },
+  {
+    "phrase": "interest rate",
+    "cat": "business",
+    "meaningAr": "سعر الفائدة",
+    "example": "The interest rate is high."
+  },
+  {
+    "phrase": "exchange rate",
+    "cat": "business",
+    "meaningAr": "سعر الصرف",
+    "example": "Check the exchange rate before you travel."
+  },
+  {
+    "phrase": "tax return",
+    "cat": "business",
+    "meaningAr": "إقرار ضريبي",
+    "example": "He must submit his tax return."
+  },
+  {
+    "phrase": "income tax",
+    "cat": "business",
+    "meaningAr": "ضريبة الدخل",
+    "example": "Workers pay income tax."
+  },
+  {
+    "phrase": "board meeting",
+    "cat": "business",
+    "meaningAr": "اجتماع مجلس الإدارة",
+    "example": "The board meeting starts at nine."
+  },
+  {
+    "phrase": "press release",
+    "cat": "business",
+    "meaningAr": "بيان صحفي",
+    "example": "The company issued a press release."
+  },
+  {
+    "phrase": "wake up",
+    "cat": "daily",
+    "meaningAr": "يستيقظ",
+    "example": "I wake up at six every morning."
+  },
+  {
+    "phrase": "brush your teeth",
+    "cat": "daily",
+    "meaningAr": "ينظف أسنانك بالفرشاة",
+    "example": "Brush your teeth before bed."
+  },
+  {
+    "phrase": "wash your face",
+    "cat": "daily",
+    "meaningAr": "يغسل وجهك",
+    "example": "Wash your face with warm water."
+  },
+  {
+    "phrase": "go to work",
+    "cat": "daily",
+    "meaningAr": "يذهب إلى العمل",
+    "example": "He has to go to work early."
+  },
+  {
+    "phrase": "go to school",
+    "cat": "daily",
+    "meaningAr": "يذهب إلى المدرسة",
+    "example": "Children go to school by bus."
+  },
+  {
+    "phrase": "come home",
+    "cat": "daily",
+    "meaningAr": "يعود إلى المنزل",
+    "example": "She will come home at five."
+  },
+  {
+    "phrase": "go shopping",
+    "cat": "daily",
+    "meaningAr": "يذهب للتسوق",
+    "example": "We go shopping on Saturdays."
+  },
+  {
+    "phrase": "buy groceries",
+    "cat": "daily",
+    "meaningAr": "يشتري مستلزمات الطعام",
+    "example": "I need to buy groceries today."
+  },
+  {
+    "phrase": "cook dinner",
+    "cat": "daily",
+    "meaningAr": "يعد العشاء",
+    "example": "She likes to cook dinner for her family."
+  },
+  {
+    "phrase": "wash the dishes",
+    "cat": "daily",
+    "meaningAr": "يغسل الأطباق",
+    "example": "Please wash the dishes after lunch."
+  },
+  {
+    "phrase": "clean the house",
+    "cat": "daily",
+    "meaningAr": "ينظف المنزل",
+    "example": "We clean the house every weekend."
+  },
+  {
+    "phrase": "tidy the room",
+    "cat": "daily",
+    "meaningAr": "يرتب الغرفة",
+    "example": "Please tidy the room before guests arrive."
+  },
+  {
+    "phrase": "take out the rubbish",
+    "cat": "daily",
+    "meaningAr": "يخرج القمامة",
+    "example": "Remember to take out the rubbish tonight."
+  },
+  {
+    "phrase": "water the plants",
+    "cat": "daily",
+    "meaningAr": "يسقي النباتات",
+    "example": "She likes to water the plants in the morning."
+  },
+  {
+    "phrase": "feed the cat",
+    "cat": "daily",
+    "meaningAr": "يطعم القطة",
+    "example": "Please feed the cat before you leave."
+  },
+  {
+    "phrase": "walk the dog",
+    "cat": "daily",
+    "meaningAr": "ينزه الكلب",
+    "example": "He likes to walk the dog in the park."
+  },
+  {
+    "phrase": "watch TV",
+    "cat": "daily",
+    "meaningAr": "يشاهد التلفاز",
+    "example": "Children watch TV after school."
+  },
+  {
+    "phrase": "listen to music",
+    "cat": "daily",
+    "meaningAr": "يستمع إلى الموسيقى",
+    "example": "I listen to music on the bus."
+  },
+  {
+    "phrase": "read a book",
+    "cat": "daily",
+    "meaningAr": "يقرأ كتابًا",
+    "example": "She likes to read a book before bed."
+  },
+  {
+    "phrase": "check your phone",
+    "cat": "daily",
+    "meaningAr": "يتحقق من هاتفك",
+    "example": "Do not check your phone while driving."
+  },
+  {
+    "phrase": "send a message",
+    "cat": "daily",
+    "meaningAr": "يرسل رسالة",
+    "example": "Please send a message when you arrive."
+  },
+  {
+    "phrase": "answer the phone",
+    "cat": "daily",
+    "meaningAr": "يرد على الهاتف",
+    "example": "Can you answer the phone, please?"
+  },
+  {
+    "phrase": "charge your phone",
+    "cat": "daily",
+    "meaningAr": "يشحن هاتفك",
+    "example": "Remember to charge your phone tonight."
+  },
+  {
+    "phrase": "set an alarm",
+    "cat": "daily",
+    "meaningAr": "يضبط منبهًا",
+    "example": "Set an alarm for six o'clock."
+  },
+  {
+    "phrase": "turn off the alarm",
+    "cat": "daily",
+    "meaningAr": "يطفئ المنبه",
+    "example": "I forgot to turn off the alarm."
+  },
+  {
+    "phrase": "lock the door",
+    "cat": "daily",
+    "meaningAr": "يقفل الباب",
+    "example": "Please lock the door when you leave."
+  },
+  {
+    "phrase": "open the window",
+    "cat": "daily",
+    "meaningAr": "يفتح النافذة",
+    "example": "Open the window for fresh air."
+  },
+  {
+    "phrase": "close the window",
+    "cat": "daily",
+    "meaningAr": "يغلق النافذة",
+    "example": "Please close the window; it is cold."
+  },
+  {
+    "phrase": "turn on the light",
+    "cat": "daily",
+    "meaningAr": "يشغل الضوء",
+    "example": "Turn on the light, please."
+  },
+  {
+    "phrase": "turn off the light",
+    "cat": "daily",
+    "meaningAr": "يطفئ الضوء",
+    "example": "Please turn off the light before bed."
+  },
+  {
+    "phrase": "brush your hair",
+    "cat": "daily",
+    "meaningAr": "يمشط شعرك",
+    "example": "Brush your hair before school."
+  },
+  {
+    "phrase": "put on your shoes",
+    "cat": "daily",
+    "meaningAr": "يرتدي حذاءك",
+    "example": "Put on your shoes; we are leaving."
+  },
+  {
+    "phrase": "take off your shoes",
+    "cat": "daily",
+    "meaningAr": "يخلع حذاءك",
+    "example": "Please take off your shoes at the door."
+  },
+  {
+    "phrase": "wear a jacket",
+    "cat": "daily",
+    "meaningAr": "يرتدي سترة",
+    "example": "You should wear a jacket today."
+  },
+  {
+    "phrase": "carry a bag",
+    "cat": "daily",
+    "meaningAr": "يحمل حقيبة",
+    "example": "She has to carry a bag to school."
+  },
+  {
+    "phrase": "wait for the bus",
+    "cat": "daily",
+    "meaningAr": "ينتظر الحافلة",
+    "example": "We wait for the bus every morning."
+  },
+  {
+    "phrase": "cross the street",
+    "cat": "daily",
+    "meaningAr": "يعبر الشارع",
+    "example": "Look both ways before you cross the street."
+  },
+  {
+    "phrase": "drive to work",
+    "cat": "daily",
+    "meaningAr": "يقود إلى العمل",
+    "example": "He likes to drive to work."
+  },
+  {
+    "phrase": "park the car",
+    "cat": "daily",
+    "meaningAr": "يركن السيارة",
+    "example": "You can park the car here."
+  },
+  {
+    "phrase": "go for a walk",
+    "cat": "daily",
+    "meaningAr": "يذهب في نزهة مشيًا",
+    "example": "Let us go for a walk after dinner."
+  },
+  {
+    "phrase": "go to bed",
+    "cat": "daily",
+    "meaningAr": "يذهب إلى النوم",
+    "example": "Children go to bed early."
+  },
+  {
+    "phrase": "fall asleep",
+    "cat": "daily",
+    "meaningAr": "يغفو وينام",
+    "example": "Babies fall asleep after feeding."
+  },
+  {
+    "phrase": "sleep well",
+    "cat": "daily",
+    "meaningAr": "ينام جيدًا",
+    "example": "I hope you sleep well tonight."
+  },
+  {
+    "phrase": "exercise regularly",
+    "cat": "daily",
+    "meaningAr": "يمارس الرياضة بانتظام",
+    "example": "You should exercise regularly."
+  },
+  {
+    "phrase": "eat healthy food",
+    "cat": "daily",
+    "meaningAr": "يتناول طعامًا صحيًا",
+    "example": "Try to eat healthy food every day."
+  },
+  {
+    "phrase": "drink water",
+    "cat": "daily",
+    "meaningAr": "يشرب الماء",
+    "example": "Remember to drink water during the day."
+  },
+  {
+    "phrase": "visit a doctor",
+    "cat": "daily",
+    "meaningAr": "يزور الطبيب",
+    "example": "You should visit a doctor if you feel sick."
+  },
+  {
+    "phrase": "pay the bill",
+    "cat": "daily",
+    "meaningAr": "يدفع الفاتورة",
+    "example": "Please pay the bill at the counter."
+  },
+  {
+    "phrase": "pay rent",
+    "cat": "daily",
+    "meaningAr": "يدفع الإيجار",
+    "example": "We pay rent every month."
+  },
+  {
+    "phrase": "save money",
+    "cat": "daily",
+    "meaningAr": "يدخر المال",
+    "example": "She tries to save money every week."
+  }
+]

@@ -830,6 +830,8 @@
      ["#/practice", "🏋️", "تدرّب", "Practice", "14 وضع تدريب: استماع، نطق، كتابة، مفردات"],
      ["#/plan", "🗓️", "خطتي — 30 يوم", "My 30-Day Plan", "خطة يومية تُوصلك إلى الطلاقة خطوة بخطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
+     ["#/phrasals", "⚡", "أفعال مركبة", "Phrasal Verbs", arDigits(phrasalList().length) + " فعل مركب بالمعنى والمثال — ابحث واستمع وتعلّم"],
+     ["#/collocations", "🧩", "تراكيب ثابتة", "Collocations", arDigits((KALIMA.collocations || []).length) + " تركيب شائع بالمعنى والمثال — تحدّث كما يتحدث أهل اللغة"],
      ["#/exam", "🎓", "تدريب الامتحانات", "Exam Practice", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi>IELTS</bdi> و <bdi>TOEFL</bdi> و <bdi>PTE</bdi>"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
@@ -1917,6 +1919,113 @@
     window.scrollTo(0, 0);
   }
 
+
+  /* ---------- Phrasal Verbs + Collocations sections (2026-12-15) ---------- */
+  function phrasalList() {
+    if (KALIMA._phrasalList) return KALIMA._phrasalList;
+    var seen = {}, out = [];
+    (KALIMA.content || []).forEach(function (d) {
+      (d.phrasals || []).forEach(function (p) {
+        var k = String(p.verb || "").trim().toLowerCase();
+        if (!k || seen[k]) return; seen[k] = true;
+        out.push({ front: p.verb, meaning: p.meaningAr, example: p.example, source: d.titleAr });
+      });
+    });
+    (KALIMA.phrasalsExtra || []).forEach(function (p) {
+      var k = String(p.verb || "").trim().toLowerCase();
+      if (!k || seen[k]) return; seen[k] = true;
+      out.push({ front: p.verb, meaning: p.meaningAr, example: p.example, source: "✦ إضافة KALIMA" });
+    });
+    out.sort(function (a, b) { return a.front.toLowerCase() < b.front.toLowerCase() ? -1 : 1; });
+    KALIMA._phrasalList = out;
+    return out;
+  }
+  var COLLOC_CATS = [["all","الكل"],["make","make"],["do","do"],["take","take"],["have","have"],["get","get"],
+    ["adj-noun","صفة + اسم"],["verb-adv","فعل + حال"],["adv-adj","حال + صفة"],["business","أعمال"],["daily","الحياة اليومية"]];
+  function vWordList(opts) {
+    view.appendChild(el("h2", "section-title", bi(opts.titleAr, opts.titleEn)));
+    view.appendChild(el("p", "muted", opts.intro));
+    var query = "", cat = "all", page = 0, PER = 20;
+    var wrap = el("div"); view.appendChild(wrap);
+    var tools = el("div", "vocab-tools");
+    var search = el("input", "vocab-search"); search.type = "search";
+    search.placeholder = "ابحث بالعبارة أو المعنى أو المثال…";
+    search.setAttribute("aria-label", "بحث");
+    tools.appendChild(search);
+    var sel = null;
+    if (opts.cats) {
+      sel = el("select", "vocab-filter"); sel.setAttribute("aria-label", "تصفية حسب القسم");
+      opts.cats.forEach(function (c) { var o = el("option", "", esc(c[1])); o.value = c[0]; sel.appendChild(o); });
+      tools.appendChild(sel);
+    }
+    wrap.appendChild(tools);
+    var listWrap = el("div"); wrap.appendChild(listWrap);
+    function filtered() {
+      var q = query.trim().toLowerCase();
+      return opts.items.filter(function (it, idx) {
+        it._idx = idx;
+        if (cat !== "all" && it.cat !== cat) return false;
+        if (!q) return true;
+        return String(it.front).toLowerCase().indexOf(q) !== -1 ||
+          String(it.meaning || "").indexOf(q) !== -1 ||
+          String(it.example || "").toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    function renderList() {
+      listWrap.innerHTML = "";
+      var all = filtered();
+      var pages = Math.max(1, Math.ceil(all.length / PER));
+      if (page >= pages) page = pages - 1; if (page < 0) page = 0;
+      listWrap.appendChild(el("p", "muted", arDigits(all.length) + " " + opts.unit + " · صفحة " + arDigits(page + 1) + " من " + arDigits(pages)));
+      if (!all.length) listWrap.appendChild(el("p", "card center", "لا توجد نتائج مطابقة — جرّب كلمة أخرى."));
+      all.slice(page * PER, page * PER + PER).forEach(function (it) {
+        var locked = !isSubscribed() && (it._idx % 4 === 3);
+        var card = el("div", "flash-card vocab-card");
+        if (locked) {
+          card.innerHTML = '<div class="vocab-verb">' + esc(it.front) + '</div>' +
+            '<div class="vocab-meaning">🔒 أكمل بالاشتراك لفتح المعنى والمثال</div>';
+          var b = el("button", "btn btn-gold", "اشترك — $2.99/شهر");
+          b.addEventListener("click", openSubscribe);
+          card.appendChild(b);
+        } else {
+          card.innerHTML = '<div class="vocab-verb">' + esc(it.front) + '</div>' +
+            '<div class="vocab-meaning">' + esc(it.meaning || "") + '</div>' +
+            (it.example ? '<div class="vocab-example">“' + esc(it.example) + '”</div>' : "") +
+            (it.source ? '<div class="vocab-source">' + esc(it.source) + '</div>' : "");
+          var row = el("div");
+          row.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:.5rem;flex-wrap:wrap";
+          var say = el("button", "btn btn-ghost", "🔊 استمع");
+          say.addEventListener("click", function () { speak(it.example || it.front, { lang: "en-GB" }); });
+          row.appendChild(say); card.appendChild(row);
+        }
+        listWrap.appendChild(card);
+      });
+      var pager = el("div");
+      pager.style.cssText = "display:flex;gap:.5rem;justify-content:center;margin-top:1rem";
+      var prev = el("button", "btn btn-ghost", "← السابقة"); prev.disabled = page === 0;
+      prev.addEventListener("click", function () { page--; renderList(); window.scrollTo(0,0); });
+      var next = el("button", "btn btn-ghost", "التالية →"); next.disabled = page >= pages - 1;
+      next.addEventListener("click", function () { page++; renderList(); window.scrollTo(0,0); });
+      pager.appendChild(prev); pager.appendChild(next); listWrap.appendChild(pager);
+    }
+    search.addEventListener("input", function () { query = search.value; page = 0; renderList(); });
+    if (sel) sel.addEventListener("change", function () { cat = sel.value; page = 0; renderList(); });
+    renderList();
+  }
+  function vPhrasals() {
+    vWordList({ titleAr: "⚡ أفعال مركبة", titleEn: "Phrasal Verbs", unit: "فعل مركب",
+      intro: arDigits(phrasalList().length) + " فعل مركب بالمعنى العربي ومثال من الحياة — ابحث واستمع وتدرّب. الموقع مجانًا للتدريب والتعليم.",
+      items: phrasalList() });
+  }
+  function vCollocations() {
+    var items = (KALIMA.collocations || []).map(function (c) {
+      return { front: c.phrase, meaning: c.meaningAr, example: c.example, cat: c.cat };
+    });
+    vWordList({ titleAr: "🧩 تراكيب ثابتة", titleEn: "Collocations", unit: "تركيب", cats: COLLOC_CATS,
+      intro: arDigits(items.length) + " تركيب ثابت شائع بالمعنى العربي ومثال — الكلمات التي تأتي معًا دائمًا، لتتحدث بطبيعية. الموقع مجانًا للتدريب والتعليم.",
+      items: items });
+  }
+
   /* ---------- router ---------- */
   function render() {
     stopAudio();
@@ -1953,6 +2062,8 @@
       case "placement":
         if (window.Practice) Practice.renderPlacement(view); else vHome();
         break;
+      case "phrasals": vPhrasals(); break;
+      case "collocations": vCollocations(); break;
       case "vocab":
         if (window.Practice) Practice.renderVocab(view); else vHome();
         break;
@@ -2005,6 +2116,7 @@
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
       fetch("data/idioms-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/collocations.json?v=3.57").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
       KALIMA.content = all[0];
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
@@ -2025,6 +2137,7 @@
       // vocab section only; a missing file degrades to an empty list.
       KALIMA.phrasalsExtra = all[4] || [];
       KALIMA.idiomsExtra = all[7] || [];
+      KALIMA.collocations = all[8] || [];
       // Daily phrases (round 3.8): merge the Volume 4 meta (tr + voice)
       // onto the phrases by ID, and index by ID and by category (each
       // category array in ID order, so the free-tier rule is stable).
