@@ -1002,14 +1002,16 @@
   function stageDayFor(level) {
     return { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25, C2: 30 }[level] || 1;
   }
-  // Round 3.14 follow-up (Mohsen, 2026-12-12): the top rung is reachable —
-  // 95%+ scores C2 (Superior). 85–94% stays C1 (Proficient).
+  // Round 3.73 recalibration (Mohsen, 2026-12-15): test was too easy —
+  // an ordinary 15-year-old scored 91%. Every skill now draws mostly
+  // B2/C1/C2 items, and thresholds are stricter: C2 needs 90%+ on this
+  // harder paper, C1 75-89, B2 60-74, B1 45-59, A2 30-44, A1 below 30.
   function levelFor(pct) {
     if (pct < 30) return "A1";
-    if (pct < 50) return "A2";
-    if (pct < 70) return "B1";
-    if (pct < 85) return "B2";
-    if (pct < 95) return "C1";
+    if (pct < 45) return "A2";
+    if (pct < 60) return "B1";
+    if (pct < 75) return "B2";
+    if (pct < 90) return "C1";
     return "C2";
   }
   // Writing prompts (2 of 14 are picked at random each run).
@@ -1601,6 +1603,352 @@
   // is visibly in each scene picture (each image viewed 2026-12-13).
   // Story-only details (permission form, school trip, creek, licence,
   // phone) removed: a learner cannot say what the picture does not show.
+
+  // Round 3.73 HARD banks (original, written for KALIMA): C1/C2 passages
+  // with uncommon vocabulary, advanced vocab/grammar, hard SMW/HIW,
+  // C2 repeat sentences, argumentative writing prompts.
+  READING_PASSAGES = READING_PASSAGES.concat([
+{ id:"R19", level:"C1", levelAr:"صعب جدًا", title:"The Paradox of the Vanishing Ice", passage:"Paradoxically, the retreat of Arctic sea ice may temporarily accelerate warming elsewhere, even though open water is ostensibly cooler than the sunlit surface it replaces. Ice is highly reflective, so its disappearance exposes dark ocean that absorbs heat, exacerbating regional temperatures. Yet scientists caution that this feedback, while inherent to the system, does not operate uniformly. In some coastal areas, increased evaporation generates low cloud that mitigates solar radiation, partially offsetting the initial warming. The net effect therefore remains ambiguous in magnitude, though not in direction. To scrutinise competing models, researchers compare satellite records with buoy data, finding that models underestimating cloud formation tend to overstate near-term warming. The implication is nuanced: mitigation is possible, but it cannot be assumed to undermine the broader trajectory.", questions:[{prompt:"ما الاستنتاج الأدق من النص؟",promptEn:"What is the most accurate conclusion from the passage?",opts:["Cloud formation may reduce, but not reverse, warming from ice loss","Cloud formation will fully cancel warming from ice loss","Open water reflects more sunlight than ice does","Models that ignore clouds understate near-term warming"],correct:0},{prompt:"ما معنى كلمة ostensibly في السياق؟",promptEn:"What does 'ostensibly' mean in context?",opts:["Apparently, though not necessarily truly","Certainly and beyond doubt","Rarely and only in winter","Visibly to satellites only"],correct:0}] },
+{ id:"R20", level:"C1", levelAr:"صعب جدًا", title:"When Cheap Money Becomes Expensive", passage:"Central banks ostensibly lower interest rates to stimulate borrowing, yet prolonged cheap money can paradoxically undermine the investment it was meant to encourage. When returns on safe assets remain negligible, firms may pursue speculative acquisitions rather than scrutinise long-term productivity, while households accumulate debt whose burden is ambiguous until rates rise. Economists stress, however, that correlation is not causation: weak investment during low-rate periods may reflect inherent pessimism about demand, not the policy itself. Nuanced evidence suggests the effect depends on context. Where banks are well capitalised, cheap credit mitigates downturns; where lending standards have eroded, it exacerbates fragility. Thus the question is not whether low rates work, but under what institutional conditions their benefits genuinely outweigh their potentially serious distortions over time.", questions:[{prompt:"لماذا يحذّر الكاتب من الخلط بين الارتباط والسببية؟",promptEn:"Why does the writer warn against confusing correlation with causation?",opts:["Weak investment might stem from pessimism rather than low rates","Low rates always cause weak investment","Banks never lend during downturns","Households refuse to borrow when rates are low"],correct:0},{prompt:"ما معنى كلمة eroded في السياق؟",promptEn:"What does 'eroded' mean in context?",opts:["Gradually weakened","Suddenly abolished by law","Carefully strengthened","Measured precisely"],correct:0}] },
+{ id:"R21", level:"C1", levelAr:"صعب جدًا", title:"The Archive That Rewrote a Rebellion", passage:"Historians once portrayed the 1848 uprising as a spontaneous outburst, but newly scrutinised tax records suggest a more ambiguous origins story. Village councils had petitioned for relief for a decade, and their correspondence, though ostensibly deferential, contained coded threats that officials chose to ignore. Paradoxically, the government's attempt to mitigate unrest by reducing one levy exacerbated resentment, because neighbouring districts, excluded from the concession, perceived the policy as inherently unjust. The rebellion was therefore neither wholly planned nor wholly impulsive. Its leaders exploited grievances they had not created, while local disputes undermined any unified programme. The archive does not replace one simple narrative with another; rather, it reveals nuance that earlier accounts, reliant on official proclamations, had flattened into caricature.", questions:[{prompt:"لماذا زاد خفض الضريبة من الاستياء؟",promptEn:"Why did reducing the tax increase resentment?",opts:["Excluded neighbouring districts saw it as unfair","The reduction was too large for villages to accept","Officials raised another levy immediately","Village councils had demanded higher taxes"],correct:0},{prompt:"ما معنى كلمة deferential في السياق؟",promptEn:"What does 'deferential' mean in context?",opts:["Respectfully submissive in tone","Openly rebellious","Legally binding","Written in code only"],correct:0}] },
+{ id:"R22", level:"C1", levelAr:"صعب جدًا", title:"Why We Remember Insults", passage:"Negative experiences are often remembered more vividly than pleasant ones, a bias that is ostensibly maladaptive yet may have inherent evolutionary value. Psychologists argue that the brain scrutinises threats more thoroughly, encoding contextual detail that could mitigate future harm. Paradoxically, however, this vigilance can exacerbate anxiety in environments where dangers are social rather than physical: a single ambiguous remark is rehearsed repeatedly, while neutral interactions fade. Studies show the effect is nuanced rather than universal. Individuals trained in cognitive reframing recall criticism less intrusively, not because they suppress it, but because they reinterpret its significance. Memory, then, is not a passive archive; it is an active editor whose priorities can undermine wellbeing when ancient mechanisms confront modern, ubiquitous social evaluation.", questions:[{prompt:"كيف يقلّل إعادة التأطير المعرفي من تطفّل الذكريات السلبية؟",promptEn:"How does cognitive reframing reduce intrusive negative memories?",opts:["By reinterpreting the significance of criticism","By suppressing all memory of criticism","By avoiding social interaction entirely","By making pleasant memories disappear"],correct:0},{prompt:"ما معنى كلمة vigilance في السياق؟",promptEn:"What does 'vigilance' mean in context?",opts:["Careful watchfulness for danger","Deliberate forgetfulness","Social popularity","Physical exhaustion"],correct:0}] },
+{ id:"R23", level:"C2", levelAr:"صعب جدًا", title:"The Algorithm That Learned to Hesitate", passage:"Engineers ostensibly designed the diagnostic algorithm to be decisive, yet its most valuable feature proved to be its capacity to hesitate. When confronted with ambiguous scans, earlier systems forced a classification, exacerbating error by concealing uncertainty behind spurious precision. The revised model, by contrast, flags cases whose inherent ambiguity warrants human scrutiny, paradoxically improving overall accuracy by refusing to answer. Critics initially argued that such abstention would undermine clinical workflow, flooding specialists with referrals. In practice, referrals rose only modestly, while serious misdiagnoses fell sharply, suggesting that the ubiquitous pressure for automation had obscured a nuanced truth: intelligence, artificial or otherwise, consists not merely in producing answers, but in recognising the boundaries of one's competence and mitigating harm when evidence is insufficient.", questions:[{prompt:"لماذا حسّن الامتناع عن الإجابة دقة النظام؟",promptEn:"Why did refusing to answer improve the system's accuracy?",opts:["Ambiguous cases were passed to humans instead of being misclassified","Specialists stopped reviewing scans altogether","The algorithm became faster at classifying","Referrals fell sharply after the change"],correct:0},{prompt:"ما معنى كلمة spurious في السياق؟",promptEn:"What does 'spurious' mean in context?",opts:["False or misleading despite appearing genuine","Extremely precise and reliable","Generated by human specialists","Visible only on scans"],correct:0}] },
+{ id:"R24", level:"C2", levelAr:"صعب جدًا", title:"Restoration or Invention?", passage:"When conservators removed centuries of varnish from the portrait, they ostensibly recovered the artist's original palette, yet the revelation provoked an ambiguous dispute about authenticity. The vivid blues beneath had been muted for generations; audiences who cherished the painting's sombre mood now confronted a work that felt paradoxically both older and unfamiliar. To scrutinise the dilemma is to recognise that restoration is never purely subtractive. Every intervention embodies judgements about which historical layer deserves privilege, and those judgements can undermine the very heritage they aim to preserve. Mitigating this risk requires transparency: documenting decisions, retaining samples, and admitting uncertainty. The painting's inherent identity, it turns out, is not a fixed essence awaiting liberation, but a negotiated accumulation of intentions, accidents, and interpretations.", questions:[{prompt:"ما الفكرة المركزية للنص عن الترميم؟",promptEn:"What is the central idea about restoration?",opts:["It involves interpretive judgements, not merely removing layers","It always recovers a fixed original essence","Varnish should never be removed from paintings","Audiences prefer sombre colours to vivid ones"],correct:0},{prompt:"ما معنى كلمة sombre في السياق؟",promptEn:"What does 'sombre' mean in context?",opts:["Dark and subdued in mood","Bright and cheerful","Damaged beyond repair","Painted recently"],correct:0}] },
+{ id:"R25", level:"C2", levelAr:"صعب جدًا", title:"The Precedent Nobody Intended", passage:"A court ruling ostensibly concerned a narrow dispute over harbour fees, yet its reasoning has paradoxically reshaped environmental law. By holding that regulators must scrutinise cumulative effects, not merely isolated discharges, judges created a precedent whose implications extend far beyond ports. Industry groups argue the decision exacerbates uncertainty, since projects once deemed compliant may now be challenged on ambiguous aggregate grounds. Environmental lawyers counter that the older approach undermined protection by fragmenting harm into negligible increments. The ruling's nuance is easily missed: it does not prohibit development, nor does it mandate particular outcomes; it requires agencies to justify decisions against the full context. Whether this procedural burden mitigates ecological damage or merely delays it remains contingent on how rigorously lower courts apply the principle.", questions:[{prompt:"ماذا يفرض الحكم فعليًا على الجهات التنظيمية؟",promptEn:"What does the ruling actually require of regulators?",opts:["To justify decisions considering cumulative effects","To prohibit all harbour development","To approve projects deemed compliant","To set specific pollution limits themselves"],correct:0},{prompt:"ما معنى كلمة contingent في السياق؟",promptEn:"What does 'contingent' mean in context?",opts:["Dependent on conditions","Guaranteed regardless of circumstances","Already decided by lower courts","Irrelevant to the outcome"],correct:0}] },
+{ id:"R26", level:"C2", levelAr:"صعب جدًا", title:"Sleep, the Brain's Night Shift", passage:"Sleep was long regarded as passive recovery, but research reveals an industrious nocturnal regime whose disruption exacerbates conditions from diabetes to depression. During deep sleep, the brain ostensibly clears metabolic waste through channels that widen as neurons shrink, a process whose efficiency declines with age. Paradoxically, sedatives that prolong unconsciousness may undermine this cleansing, because drug-induced sleep lacks the inherent architecture of natural cycles. The evidence, however, is nuanced: associations between poor sleep and illness do not by themselves establish causation, since pain and anxiety also fragment rest. Trials that improve sleep hygiene mitigate symptoms modestly rather than dramatically. Scrutinising such findings cautions against ubiquitous wellness claims; sleep matters profoundly, but it is neither a panacea nor a variable isolated from the lives surrounding it.", questions:[{prompt:"لماذا قد تضرّ المهدئات بتنظيف الدماغ رغم إطالة النوم؟",promptEn:"Why might sedatives harm brain cleansing despite prolonging sleep?",opts:["Drug-induced sleep lacks natural sleep architecture","Sedatives widen neuronal channels too much","Sedatives prevent unconsciousness entirely","Natural sleep has no cycles"],correct:0},{prompt:"ما معنى كلمة panacea في السياق؟",promptEn:"What does 'panacea' mean in context?",opts:["A cure for all problems","A type of sedative","A metabolic waste product","A modest improvement"],correct:0}] },
+{ id:"R27", level:"C2", levelAr:"صعب جدًا", title:"Teaching What Cannot Be Tested", passage:"Schools ostensibly value curiosity, yet accountability systems that scrutinise only measurable outcomes may paradoxically undermine it. When funding hinges on standardised scores, teachers rationally narrow curricula, exacerbating the marginalisation of discussion, experimentation, and ambiguous questions without predetermined answers. Defenders of testing counter that without objective benchmarks, inequity flourishes undetected, and that claims about creativity are inherently vague. Both positions capture a nuance the other neglects. Evidence suggests assessment need not be antithetical to inquiry if it samples broader competencies and mitigates perverse incentives by reporting growth rather than rank alone. The deeper dilemma is ubiquitous: institutions profess to cultivate judgement, but judgement resists the very quantification that bureaucracies require to demonstrate that such cultivation has genuinely occurred in practice over time.", questions:[{prompt:"كيف يمكن للاختبارات أن تتعايش مع الاستقصاء وفق النص؟",promptEn:"How can testing coexist with inquiry, according to the passage?",opts:["By assessing broader competencies and growth, not rank alone","By abolishing all objective benchmarks","By narrowing curricula further","By funding schools solely on scores"],correct:0},{prompt:"ما معنى كلمة antithetical في السياق؟",promptEn:"What does 'antithetical' mean in context?",opts:["Directly opposed","Closely related","Easily measured","Institutionally required"],correct:0}] },
+{ id:"R28", level:"C2", levelAr:"صعب جدًا", title:"The Wetland That Filters a City", passage:"At the city's edge, a restored wetland ostensibly serves as flood defence, yet its more consequential role may be invisible. Microbial communities in its saturated soils metabolise agricultural runoff, mitigating nutrient loads that would otherwise exacerbate algal blooms downstream. Paradoxically, the wetland's efficiency depends on periodic inundation that residents perceive as failure, prompting demands for embankments that would undermine its inherent function. Engineers must therefore scrutinise not only hydrology but public expectation, since ambiguous success — water spreading where it is meant to spread — can look indistinguishable from neglect. Long-term monitoring reveals a nuanced pattern: filtration improves as vegetation matures, but extreme drought reverses gains. Protecting such ubiquitous yet undervalued systems requires tolerating landscapes that perform best when they appear least controlled.", questions:[{prompt:"لماذا قد تضرّ السدود الترابية بوظيفة الأراضي الرطبة؟",promptEn:"Why might embankments harm the wetland's function?",opts:["Its efficiency depends on periodic flooding","Embankments attract algal blooms directly","Residents prefer inundation to dry land","Microbes require completely dry soil"],correct:0},{prompt:"ما معنى كلمة inundation في السياق؟",promptEn:"What does 'inundation' mean in context?",opts:["Flooding with water","Filtering of nutrients","Drying out completely","Construction of embankments"],correct:0}] }
+]);
+// KALIMA placement test — ORIGINAL hard item banks.
+// ADV_VOCAB_ITEMS: 40 (20 Proficient / 20 Superior). opts[0] is correct (correct: 0).
+// ADV_GRAMMAR_HARD: 12 Superior. opts[0] is the target.
+// SMW_HARD: 8 (4 Proficient / 4 Superior). opts[0] is the missing word.
+// HIW_HARD: 8 (4 Proficient / 4 Superior), exactly 2 changed words each,
+// matching HIW_ITEMS in practice.js.
+
+var ADV_VOCAB_ITEMS = [
+  { word: "ubiquitous", sentence: "Smartphones have become ___; even in remote villages, people check messages, prices and weather on them throughout the day.",
+    opts: ["present almost everywhere", "admired by almost everyone", "discussed almost every day", "available only to wealthy people"], correct: 0,
+    meaningAr: "موجود في كل مكان تقريبًا", level: "Proficient" },
+  { word: "meticulous", sentence: "She kept ___ records of every payment, noting the date, amount and reason so that nothing could later be disputed.",
+    opts: ["extremely careful and detailed", "surprisingly brief and informal", "kept secret from everyone else", "written in a complicated style"], correct: 0,
+    meaningAr: "دقيق جدًا ويهتم بأدق التفاصيل", level: "Proficient" },
+  { word: "ambiguous", sentence: "His reply was so ___ that half the committee thought he had agreed, while the other half were certain he had refused.",
+    opts: ["open to more than one interpretation", "rude enough to offend everyone present", "longer than anyone had expected", "expressed in unusually technical language"], correct: 0,
+    meaningAr: "غامض ويحتمل أكثر من تفسير", level: "Proficient" },
+  { word: "scrutinise", sentence: "Before signing, the lawyer advised her to ___ every clause, because a single overlooked condition could cost her the house.",
+    opts: ["examine very carefully", "rewrite in simpler words", "discuss with the other party", "remove anything unnecessary from"], correct: 0,
+    meaningAr: "يفحص بدقة شديدة", level: "Proficient" },
+  { word: "undermine", sentence: "Repeatedly contradicting the manager in front of clients will ___ her authority, even if your criticisms are technically correct.",
+    opts: ["gradually weaken", "openly challenge", "accidentally reveal", "temporarily replace"], correct: 0,
+    meaningAr: "يُضعف تدريجيًا / يقوّض", level: "Proficient" },
+  { word: "plausible", sentence: "A delayed train is a ___ explanation for his lateness, though we have no proof that it is what actually happened.",
+    opts: ["seeming reasonable and possibly true", "proven beyond any reasonable doubt", "too complicated for most people to follow", "intended to make people laugh"], correct: 0,
+    meaningAr: "يبدو معقولًا ومحتملًا", level: "Proficient" },
+  { word: "comprehensive", sentence: "The guide is ___: it covers visas, housing, transport, schools and healthcare, leaving almost no practical question unanswered.",
+    opts: ["complete and including everything important", "written for specialists rather than beginners", "accurate in most but not all details", "arranged in alphabetical order throughout"], correct: 0,
+    meaningAr: "شامل ويغطي كل الجوانب المهمة", level: "Proficient" },
+  { word: "deteriorate", sentence: "Without regular maintenance, the bridge will ___ until repairs that are cheap today become dangerously expensive.",
+    opts: ["gradually become worse", "slowly become more popular", "suddenly collapse without warning", "need to be inspected more often"], correct: 0,
+    meaningAr: "يتدهور تدريجيًا", level: "Proficient" },
+  { word: "candid", sentence: "In a ___ interview, the director admitted that the project had failed largely because of her own decisions.",
+    opts: ["honest and direct, even about uncomfortable facts", "carefully prepared to avoid difficult questions", "given only to a small group of journalists", "focused mainly on plans for the future"], correct: 0,
+    meaningAr: "صريح وصادق حتى في الأمور المحرجة", level: "Proficient" },
+  { word: "obscure", sentence: "He cited an ___ nineteenth-century pamphlet that almost no other historian had ever heard of, let alone read.",
+    opts: ["little known and rarely encountered", "difficult to read because of poor printing", "deliberately written to mislead readers", "published without the author's permission"], correct: 0,
+    meaningAr: "غير معروف ونادرًا ما يُصادَف", level: "Proficient" },
+  { word: "resilient", sentence: "Children can be remarkably ___; after the flood destroyed their school, many had adapted to new routines within weeks.",
+    opts: ["able to recover quickly from difficulties", "willing to accept help from strangers", "unaware of how serious a problem is", "physically stronger than most adults"], correct: 0,
+    meaningAr: "قادر على التعافي سريعًا من الصعوبات", level: "Proficient" },
+  { word: "profound", sentence: "Losing her father had a ___ effect on her outlook: questions that once seemed trivial suddenly felt urgent and personal.",
+    opts: ["very deep and far-reaching", "noticeable but only temporary", "difficult for other people to understand", "mainly emotional rather than practical"], correct: 0,
+    meaningAr: "عميق وبعيد الأثر", level: "Proficient" },
+  { word: "arbitrary", sentence: "Applicants complained that the deadline was ___: it fell on a public holiday for no stated reason and exceptions were granted at random.",
+    opts: ["based on chance or personal whim, not a clear rule", "strictly enforced without any exceptions", "announced too late for people to meet", "different in each region of the country"], correct: 0,
+    meaningAr: "تعسّفي، بلا قاعدة واضحة", level: "Proficient" },
+  { word: "coherent", sentence: "Although she spoke without notes, her argument was perfectly ___: each point followed logically from the one before it.",
+    opts: ["clear, logical and well connected", "delivered in a calm and confident voice", "supported by a large amount of evidence", "short enough for everyone to remember"], correct: 0,
+    meaningAr: "متماسك وواضح التسلسل المنطقي", level: "Proficient" },
+  { word: "discreet", sentence: "A good doctor is ___ about patients' private information, never mentioning it where others might overhear.",
+    opts: ["careful not to reveal private matters", "skilled at explaining complex problems", "reluctant to make decisions alone", "polite even to difficult people"], correct: 0,
+    meaningAr: "كتوم وحريص على عدم إفشاء الأمور الخاصة", level: "Proficient" },
+  { word: "exacerbate", sentence: "Cutting bus services will only ___ traffic congestion, forcing still more commuters into their cars.",
+    opts: ["make an existing problem worse", "draw public attention to a problem", "delay a problem until later", "spread a problem to other areas"], correct: 0,
+    meaningAr: "يُفاقم مشكلة قائمة ويجعلها أسوأ", level: "Proficient" },
+  { word: "impartial", sentence: "A judge must remain ___, favouring neither side even when one party is far more sympathetic than the other.",
+    opts: ["fair and not favouring either side", "calm under pressure from the public", "willing to hear every witness twice", "strict about following courtroom procedure"], correct: 0,
+    meaningAr: "محايد لا ينحاز لأي طرف", level: "Proficient" },
+  { word: "intricate", sentence: "The watchmaker repaired the ___ mechanism, in which hundreds of tiny gears had to mesh in exactly the right order.",
+    opts: ["complex, with many small detailed parts", "expensive because of the materials used", "designed to be repaired by its owner", "old-fashioned compared with modern designs"], correct: 0,
+    meaningAr: "معقّد وذو تفاصيل دقيقة كثيرة", level: "Proficient" },
+  { word: "negligible", sentence: "The difference in price is ___ — barely a few cents — so choose whichever model you prefer for other reasons.",
+    opts: ["so small that it hardly matters", "impossible to calculate accurately", "likely to increase over time", "hidden from most customers"], correct: 0,
+    meaningAr: "ضئيل جدًا بحيث لا يكاد يُذكر", level: "Proficient" },
+  { word: "tentative", sentence: "They reached a ___ agreement, but both sides stressed that it could still change after the final figures were checked.",
+    opts: ["not yet definite or final", "kept secret until it is signed", "accepted by everyone without discussion", "more generous than either side expected"], correct: 0,
+    meaningAr: "مبدئي وغير نهائي بعد", level: "Proficient" },
+  { word: "ephemeral", sentence: "Fame on social media is often ___: a video adored by millions on Monday may be forgotten entirely by Friday.",
+    opts: ["lasting for a very short time", "achieved without any real talent", "dependent on constant publicity", "shared equally among many people"], correct: 0,
+    meaningAr: "زائل / قصير العمر جدًا", level: "Superior" },
+  { word: "pernicious", sentence: "The rumour had a ___ effect, quietly poisoning relations between neighbours who had trusted each other for decades.",
+    opts: ["harmful in a gradual, insidious way", "immediately obvious to everyone affected", "intended to embarrass one person only", "difficult to prove in a court of law"], correct: 0,
+    meaningAr: "ضارّ على نحو خفيّ وتدريجي", level: "Superior" },
+  { word: "equivocal", sentence: "Asked whether he would resign, the minister gave an ___ answer that neither confirmed nor denied the reports.",
+    opts: ["deliberately unclear, avoiding a definite position", "surprisingly brief for such an important question", "angry enough to end the interview early", "based on information he could not disclose"], correct: 0,
+    meaningAr: "ملتبس عمدًا ويتجنب موقفًا حاسمًا", level: "Superior" },
+  { word: "intransigent", sentence: "Both sides remained ___ throughout the talks, refusing every compromise and repeating their original demands word for word.",
+    opts: ["unwilling to change position or compromise", "unable to understand the other side's language", "more concerned with publicity than results", "represented by lawyers rather than leaders"], correct: 0,
+    meaningAr: "متعنّت يرفض أي تنازل أو حل وسط", level: "Superior" },
+  { word: "surreptitious", sentence: "He took a ___ glance at his phone under the table, hoping the examiner would not notice.",
+    opts: ["done secretly so as not to be noticed", "repeated several times in quick succession", "intended to attract another person's attention", "made possible by a moment's carelessness"], correct: 0,
+    meaningAr: "سرّيّ خفيّ حتى لا يلاحظه أحد", level: "Superior" },
+  { word: "vociferous", sentence: "A ___ minority dominated the meeting, shouting down every speaker who dared to support the proposal.",
+    opts: ["loudly and forcefully expressing opinions", "well organised despite its small numbers", "representing most people in the district", "reluctant to speak in public settings"], correct: 0,
+    meaningAr: "صاخب في التعبير عن رأيه بقوة", level: "Superior" },
+  { word: "magnanimous", sentence: "In a ___ gesture, the champion praised her defeated opponent and insisted the victory could easily have gone the other way.",
+    opts: ["generous and forgiving, especially towards a rival", "calculated to win favourable publicity", "unusual for someone of her experience", "made only after pressure from her coach"], correct: 0,
+    meaningAr: "كريم النفس ومتسامح، خاصة مع الخصم", level: "Superior" },
+  { word: "fastidious", sentence: "He is ___ about his shirts: each one is ironed twice and hung facing the same direction, a centimetre apart.",
+    opts: ["excessively attentive to detail and cleanliness", "willing to spend a great deal of money", "reluctant to let anyone else help him", "proud of owning things nobody else has"], correct: 0,
+    meaningAr: "شديد التدقيق في التفاصيل والنظافة", level: "Superior" },
+  { word: "perfunctory", sentence: "The guard gave the bags a ___ glance — barely a second each — and waved everyone through without opening a single one.",
+    opts: ["done quickly with little care or interest", "repeated whenever something looked suspicious", "carried out according to strict regulations", "intended to reassure nervous passengers"], correct: 0,
+    meaningAr: "يُؤدَّى على عجل ودون اهتمام حقيقي", level: "Superior" },
+  { word: "circumspect", sentence: "After the scandal, officials became ___ in their public statements, checking every word with lawyers before speaking.",
+    opts: ["cautious and unwilling to take risks", "reluctant to appear in public at all", "critical of how the press reported events", "united in defending their former colleague"], correct: 0,
+    meaningAr: "حذر جدًا ويتجنب المخاطرة", level: "Superior" },
+  { word: "recalcitrant", sentence: "The ___ committee member ignored every instruction from the chair and continued speaking long after his time had expired.",
+    opts: ["stubbornly refusing to obey or cooperate", "newly appointed and still learning procedures", "speaking on behalf of a large constituency", "known for asking unusually detailed questions"], correct: 0,
+    meaningAr: "عنيد يرفض الطاعة والتعاون", level: "Superior" },
+  { word: "ostensibly", sentence: "He travelled to the capital ___ to attend a conference, though everyone suspected the real purpose was a secret negotiation.",
+    opts: ["apparently, but perhaps not really", "reluctantly, after being ordered to", "regularly, several times every year", "alone, without any of his advisers"], correct: 0,
+    meaningAr: "ظاهريًا، لكن ربما ليس في الحقيقة", level: "Superior" },
+  { word: "deleterious", sentence: "Sleep deprivation has ___ effects on memory, judgement and even the immune system, researchers warned.",
+    opts: ["harmful, especially to health", "immediate but quickly reversible", "difficult to measure in a laboratory", "different for younger and older people"], correct: 0,
+    meaningAr: "ضارّ، خاصة بالصحة", level: "Superior" },
+  { word: "innocuous", sentence: "What looked like a threatening message turned out to be ___: a birthday reminder sent to the wrong number.",
+    opts: ["harmless and not intended to offend", "written in a language nobody recognised", "impossible to trace to its sender", "funny only to the person who sent it"], correct: 0,
+    meaningAr: "غير مؤذٍ ولا يقصد الإساءة", level: "Superior" },
+  { word: "loquacious", sentence: "Our taxi driver was so ___ that by the end of the twenty-minute ride we knew his life story, his opinions and his children's exam results.",
+    opts: ["very talkative", "unusually cheerful", "extremely well informed", "surprisingly honest"], correct: 0,
+    meaningAr: "ثرثار / كثير الكلام جدًا", level: "Superior" },
+  { word: "penchant", sentence: "She has a ___ for old maps, filling every wall of her flat with charts of coastlines that no longer exist.",
+    opts: ["strong liking or tendency towards something", "rare talent for understanding something", "large collection bought over many years", "professional qualification in a subject"], correct: 0,
+    meaningAr: "ميل شديد / ولع بشيء ما", level: "Superior" },
+  { word: "acquiesce", sentence: "Rather than prolong the argument, she chose to ___ to her colleagues' plan, though she privately thought it would fail.",
+    opts: ["accept reluctantly without protest", "object formally in writing", "persuade others to change their minds", "delay a decision until more evidence arrives"], correct: 0,
+    meaningAr: "يرضخ ويقبل على مضض دون اعتراض", level: "Superior" },
+  { word: "disparage", sentence: "It is easy to ___ other people's work from a safe distance; producing something better yourself is far harder.",
+    opts: ["speak of as worthless or inferior", "compare with your own achievements", "ignore completely rather than criticise", "praise in public while doubting in private"], correct: 0,
+    meaningAr: "يستخفّ بشيء ويصفه بأنه عديم القيمة", level: "Superior" },
+  { word: "tenuous", sentence: "The link between the two events is ___ at best: they happened in the same week, but no evidence connects them.",
+    opts: ["weak and easily doubted", "obvious once it is pointed out", "important for understanding both events", "denied by everyone officially involved"], correct: 0,
+    meaningAr: "واهٍ وضعيف يسهل التشكيك فيه", level: "Superior" },
+  { word: "esoteric", sentence: "The lecture was so ___ that even postgraduate students struggled, full of references to theories only a handful of specialists had read.",
+    opts: ["understood by only a small group of specialists", "delivered in an unusually formal style", "concerned with events in the distant past", "deliberately provocative in its conclusions"], correct: 0,
+    meaningAr: "لا يفهمه إلا قلة من المتخصصين", level: "Superior" }
+];
+
+var ADV_GRAMMAR_HARD = [
+  { shown: "Hardly had she sat down ________ the fire alarm went off.",
+    opts: ["when", "than", "then", "that"],
+    target: "when",
+    completed: "Hardly had she sat down when the fire alarm went off.",
+    meaningAr: "ما كادت تجلس حتى انطلق إنذار الحريق.",
+    explainAr: "التركيبة الثابتة هي «Hardly/Scarcely had + الفاعل + التصريف الثالث + when + جملة في الماضي البسيط»، وتعني «ما كاد... حتى...». لماذا تخطئ بقية الخيارات؟ «than» تأتي مع «No sooner had... than» لا مع «Hardly»؛ و«then» ظرف بمعنى «ثم» لا يربط الجملتين؛ و«that» لا تدخل في هذه التركيبة أصلًا.",
+    explainEn: "The fixed pattern is “Hardly/Scarcely had + subject + past participle + when + simple-past clause”, meaning one event followed immediately after the other. Why the others fail: “than” belongs to “No sooner had... than”, not to “Hardly”; “then” is an adverb (“next”) and cannot link the clauses; “that” never appears in this pattern.",
+    level: "Superior" },
+  { shown: "Not until midnight ________ that the results had been announced.",
+    opts: ["did we learn", "we learned", "we did learn", "did we learned"],
+    target: "did we learn",
+    completed: "Not until midnight did we learn that the results had been announced.",
+    meaningAr: "لم نعلم أن النتائج قد أُعلنت إلا عند منتصف الليل.",
+    explainAr: "عندما تبدأ الجملة بـ«Not until» يحدث قلب (Inversion): يتقدّم الفعل المساعد على الفاعل كما في السؤال: «Not until midnight did we learn». لماذا تخطئ بقية الخيارات؟ «we learned» ترتيب عادي بلا قلب، ولا يصح بعد «Not until» في أول الجملة؛ و«we did learn» فيها «did» للتوكيد لكن الفاعل قبلها؛ و«did we learned» خطأ لأن الفعل بعد «did» يأتي في صيغته الأساسية «learn».",
+    explainEn: "When a sentence begins with “Not until”, the auxiliary and subject invert, as in a question: “Not until midnight did we learn”. Why the others fail: “we learned” is normal word order with no inversion, which cannot follow sentence-initial “Not until”; “we did learn” keeps the subject before emphatic “did”; “did we learned” is wrong because the verb after “did” stays in its base form “learn”.",
+    level: "Superior" },
+  { shown: "Were it not for your help, I ________ struggling with this application.",
+    opts: ["would still be", "would still have been", "will still be", "am still"],
+    target: "would still be",
+    completed: "Were it not for your help, I would still be struggling with this application.",
+    meaningAr: "لولا مساعدتك، لكنت ما زلت أعاني مع هذا الطلب حتى الآن.",
+    explainAr: "عبارة «Were it not for» تعني «لولا» وتفيد شرطًا افتراضيًا في الحاضر، فتأتي النتيجة «would + الفعل الأساسي»: would still be. لماذا تخطئ بقية الخيارات؟ «would still have been» نتيجة في الماضي، بينما كلمة «still» تدل على الحاضر؛ و«will still be» مستقبل حقيقي لا افتراضي؛ و«am still» مضارع يذكر حقيقة ويناقض معنى «لولا».",
+    explainEn: "“Were it not for” means “if it were not for” — an unreal present condition — so the result is “would + base verb”: would still be. Why the others fail: “would still have been” puts the result in the past, but “still” points to the present; “will still be” is a real future, not a hypothetical; “am still” states a fact and contradicts “if it were not for”.",
+    level: "Superior" },
+  { shown: "The committee insisted that the report ________ in full, without any sections removed.",
+    opts: ["be published", "is published", "was published", "publishes"],
+    target: "be published",
+    completed: "The committee insisted that the report be published in full, without any sections removed.",
+    meaningAr: "أصرّت اللجنة على أن يُنشر التقرير كاملًا دون حذف أي قسم منه.",
+    explainAr: "بعد أفعال مثل «insist» بمعنى المطالبة يأتي الفعل في صيغة المصدر المجرد (Mandative Subjunctive): «that the report be published»، أي «be» لا «is» ولا «was»، مهما كان زمن الجملة الرئيسة. لماذا تخطئ بقية الخيارات؟ «is published» و«was published» صيغتا خبر عاديتان لا تفيدان المطالبة؛ و«publishes» مبني للمعلوم يجعل التقرير هو من ينشر، وهو عكس المعنى.",
+    explainEn: "After verbs of demanding such as “insist”, the verb takes the base form (mandative subjunctive): “that the report be published” — “be”, not “is” or “was”, whatever the tense of the main clause. Why the others fail: “is published” and “was published” are ordinary statement forms and do not express a demand; “publishes” is active and makes the report the publisher — the opposite meaning.",
+    level: "Superior" },
+  { shown: "If he were a more patient man, he ________ for the results instead of resigning yesterday.",
+    opts: ["would have waited", "would wait", "will wait", "waited"],
+    target: "would have waited",
+    completed: "If he were a more patient man, he would have waited for the results instead of resigning yesterday.",
+    meaningAr: "لو كان رجلًا أكثر صبرًا، لكان انتظر النتائج بدلًا من أن يستقيل أمس.",
+    explainAr: "هذه جملة شرطية مختلطة (Mixed Conditional): الشرط صفة دائمة في الحاضر «If he were» (وهو ليس كذلك)، لكن النتيجة في الماضي بدليل «yesterday»، فتأتي «would have + التصريف الثالث»: would have waited. لماذا تخطئ بقية الخيارات؟ «would wait» نتيجة في الحاضر وتناسب جملة بلا «yesterday»؛ و«will wait» مستقبل حقيقي لا يصح بعد شرط افتراضي؛ و«waited» ماضٍ بسيط يذكر حقيقة، وهو عكس ما حدث.",
+    explainEn: "This is a mixed conditional: the condition is a permanent present trait (“If he were” — he is not), but the result is in the past, as “yesterday” shows, so it is “would have + past participle”: would have waited. Why the others fail: “would wait” puts the result in the present and fits a sentence without “yesterday”; “will wait” is a real future and cannot follow an unreal condition; “waited” states a past fact — the opposite of what happened.",
+    level: "Superior" },
+  { shown: "________ surprised us most was how calmly she accepted the verdict.",
+    opts: ["What", "That", "It", "Which"],
+    target: "What",
+    completed: "What surprised us most was how calmly she accepted the verdict.",
+    meaningAr: "أكثر ما أدهشنا هو مدى هدوئها في تقبّل الحكم.",
+    explainAr: "هذه جملة مشقوقة (Cleft Sentence) تبدأ بـ«What»: التركيبة «What + جملة + was + الشيء المراد التركيز عليه»، وتعني «أكثر ما... هو...». لماذا تخطئ بقية الخيارات؟ «That surprised us most was...» تركيبة غير صحيحة هنا؛ و«It» تحتاج تركيبة أخرى هي «It was... that»؛ و«Which» تُستخدم للاختيار بين بدائل معروفة، لا لهذا التركيز.",
+    explainEn: "This is a “What”-cleft: the pattern is “What + clause + was + the focused point”, meaning “the thing that... most was...”. Why the others fail: “That surprised us most was...” is not a possible structure here; “It” needs the different pattern “It was... that”; “Which” is for choosing between known alternatives, not for this kind of focus.",
+    level: "Superior" },
+  { shown: "________ twice by the council, the proposal was finally approved in a revised form.",
+    opts: ["Having been rejected", "Having rejected", "Rejecting", "To reject"],
+    target: "Having been rejected",
+    completed: "Having been rejected twice by the council, the proposal was finally approved in a revised form.",
+    meaningAr: "بعد أن رُفض الاقتراح مرتين من المجلس، اعتُمد أخيرًا في صورة معدّلة.",
+    explainAr: "هذه جملة وصفية بالتصريف (Participle Clause) في صيغة المبني للمجهول التام: «Having been rejected» تعني «بعد أن رُفض»، لأن الاقتراح وقع عليه الرفض واكتمل قبل الاعتماد. لماذا تخطئ بقية الخيارات؟ «Having rejected» و«Rejecting» صيغتا مبني للمعلوم تجعلان الاقتراح هو من رفض المجلس؛ و«To reject» مصدر يفيد الغرض («لكي يرفض») ولا يصف الاقتراح هنا.",
+    explainEn: "This is a perfect passive participle clause: “Having been rejected” means “after it had been rejected”, because the proposal received the rejection, which was complete before the approval. Why the others fail: “Having rejected” and “Rejecting” are active forms that make the proposal reject the council; “To reject” is an infinitive of purpose (“in order to reject”) and cannot describe the proposal here.",
+    level: "Superior" },
+  { shown: "Rarely ________ a debut novel receive such unanimous praise from the critics.",
+    opts: ["does", "do", "is", "has"],
+    target: "does",
+    completed: "Rarely does a debut novel receive such unanimous praise from the critics.",
+    meaningAr: "نادرًا ما تحظى رواية أولى بمثل هذا الإشادة الجماعية من النقاد.",
+    explainAr: "عندما تبدأ الجملة بكلمة ذات معنى سلبي مثل «Rarely» يحدث قلب (Inversion): يتقدّم الفعل المساعد على الفاعل: «Rarely does a debut novel receive». لماذا تخطئ بقية الخيارات؟ «do» لا توافق الفاعل المفرد «a debut novel»؛ و«is» تحتاج فعلًا بـ-ing مثل «receiving» لا الفعل الأساسي «receive»؛ و«has» تحتاج التصريف الثالث «received».",
+    explainEn: "When a sentence begins with a negative adverb such as “Rarely”, the auxiliary and subject invert: “Rarely does a debut novel receive”. Why the others fail: “do” does not agree with the singular subject “a debut novel”; “is” would need an -ing form (“receiving”), not the base verb “receive”; “has” would need the past participle “received”.",
+    level: "Superior" },
+  { shown: "Only by working together ________ solve a problem of this scale.",
+    opts: ["can we", "we can", "can us", "we could to"],
+    target: "can we",
+    completed: "Only by working together can we solve a problem of this scale.",
+    meaningAr: "لا يمكننا حل مشكلة بهذا الحجم إلا بالعمل معًا.",
+    explainAr: "عندما تبدأ الجملة بـ«Only by...» يحدث قلب (Inversion) في الجملة الرئيسة: يتقدّم الفعل المساعد على الفاعل: «Only by working together can we solve». لماذا تخطئ بقية الخيارات؟ «we can» ترتيب عادي بلا قلب، ولا يصح بعد «Only» في أول الجملة؛ و«can us» خطأ لأن «us» ضمير مفعول به لا فاعل؛ و«we could to» تركيبة غير صحيحة أصلًا، إذ لا يأتي «to» بعد «could».",
+    explainEn: "When a sentence begins with “Only by...”, the main clause inverts: the auxiliary comes before the subject — “Only by working together can we solve”. Why the others fail: “we can” is normal word order with no inversion, which cannot follow sentence-initial “Only”; “can us” is wrong because “us” is an object pronoun, not a subject; “we could to” is not a possible form — “to” never follows “could”.",
+    level: "Superior" },
+  { shown: "Were she ________ the offer, she would have to move abroad within a month.",
+    opts: ["to accept", "accept", "accepting", "accepted"],
+    target: "to accept",
+    completed: "Were she to accept the offer, she would have to move abroad within a month.",
+    meaningAr: "لو قبلت العرض، لاضطرت إلى الانتقال إلى الخارج خلال شهر.",
+    explainAr: "عبارة «Were she to accept» صيغة رسمية بالقلب تعني «If she accepted / If she were to accept»، أي احتمال افتراضي في المستقبل، ويأتي بعدها المصدر بـ«to». لماذا تخطئ بقية الخيارات؟ «accept» وحدها لا تدخل في هذه التركيبة؛ و«accepting» صيغة استمرارية لا تصح هنا؛ و«accepted» ماضٍ لا يأتي بعد «Were she».",
+    explainEn: "“Were she to accept” is a formal inverted conditional meaning “If she accepted / were to accept” — a hypothetical future possibility — and it is followed by the to-infinitive. Why the others fail: “accept” alone cannot enter this structure; “accepting” is a continuous form and does not fit; “accepted” is a past form and never follows “Were she”.",
+    level: "Superior" },
+  { shown: "He spoke about the city as if he ________ there all his life, though he had only visited once.",
+    opts: ["had lived", "lives", "has lived", "will live"],
+    target: "had lived",
+    completed: "He spoke about the city as if he had lived there all his life, though he had only visited once.",
+    meaningAr: "تحدث عن المدينة وكأنه عاش فيها طوال حياته، رغم أنه لم يزرها إلا مرة واحدة.",
+    explainAr: "بعد «as if» لوصف موقف غير حقيقي في الماضي يأتي الماضي التام: «as if he had lived»، لأن الكلام في الماضي «spoke» والعيش المزعوم أسبق منه وغير واقعي. لماذا تخطئ بقية الخيارات؟ «lives» مضارع يوحي بأن الأمر حقيقي الآن؛ و«has lived» مضارع تام يربط الأمر بالحاضر؛ و«will live» مستقبل لا يناسب «spoke» ولا معنى «وكأنه».",
+    explainEn: "After “as if” describing an unreal situation before a past moment, the past perfect is used: “as if he had lived” — the speaking is past (“spoke”) and the supposed living is earlier and unreal. Why the others fail: “lives” suggests it is really true now; “has lived” links it to the present; “will live” is future and clashes with both “spoke” and the “as if” meaning.",
+    level: "Superior" },
+  { shown: "Under no circumstances ________ your password with anyone, even a colleague you trust.",
+    opts: ["should you share", "you should share", "should you shared", "you share should"],
+    target: "should you share",
+    completed: "Under no circumstances should you share your password with anyone, even a colleague you trust.",
+    meaningAr: "لا تشارك كلمة المرور الخاصة بك مع أي شخص تحت أي ظرف، حتى مع زميل تثق به.",
+    explainAr: "عندما تبدأ الجملة بعبارة ذات معنى سلبي مثل «Under no circumstances» يحدث قلب (Inversion): يتقدّم الفعل المساعد على الفاعل: «should you share». لماذا تخطئ بقية الخيارات؟ «you should share» ترتيب عادي بلا قلب، ولا يصح بعد هذه العبارة في أول الجملة؛ و«should you shared» خطأ لأن الفعل بعد «should» يأتي في صيغته الأساسية؛ و«you share should» ترتيب كلمات غير ممكن أصلًا.",
+    explainEn: "When a sentence begins with a negative phrase such as “Under no circumstances”, the auxiliary and subject invert: “should you share”. Why the others fail: “you should share” is normal word order with no inversion, which cannot follow this phrase at the start; “should you shared” is wrong because the verb after “should” stays in its base form; “you share should” is not a possible word order at all.",
+    level: "Superior" }
+];
+
+var SMW_HARD = [
+  { audio: "The new policy was introduced with the best of", missing: "intentions",
+    opts: ["intentions", "inventions", "attentions", "interventions"], level: "Proficient" },
+  { audio: "She has a remarkable ability to remain calm under", missing: "pressure",
+    opts: ["pressure", "pleasure", "measure", "treasure"], level: "Proficient" },
+  { audio: "The evidence pointed overwhelmingly to one inescapable", missing: "conclusion",
+    opts: ["conclusion", "confusion", "collusion", "contusion"], level: "Proficient" },
+  { audio: "He was praised for taking responsibility rather than passing the", missing: "buck",
+    opts: ["buck", "book", "block", "luck"], level: "Proficient" },
+  { audio: "The author's argument rests on a distinction that is more apparent than", missing: "real",
+    opts: ["real", "rare", "rear", "regal"], level: "Superior" },
+  { audio: "Far from resolving the dispute, the intervention only added fuel to the", missing: "fire",
+    opts: ["fire", "fury", "fever", "fibre"], level: "Superior" },
+  { audio: "She accepted the criticism with good grace and without a trace of", missing: "bitterness",
+    opts: ["bitterness", "business", "brightness", "bewilderment"], level: "Superior" },
+  { audio: "The committee's decision, though unpopular, was bound by long-established", missing: "precedent",
+    opts: ["precedent", "president", "precedence", "presence"], level: "Superior" }
+];
+
+var HIW_HARD = [
+  { spoken: "The committee postponed its decision pending further scrutiny of the evidence.",
+    shown: ["The", "committee", "delayed", "its", "verdict", "pending", "further", "scrutiny", "of", "the", "evidence."],
+    changed: [2, 4], level: "Proficient" },
+  { spoken: "Rising inflation has eroded the purchasing power of households on fixed incomes.",
+    shown: ["Rising", "inflation", "has", "reduced", "the", "spending", "power", "of", "households", "on", "fixed", "incomes."],
+    changed: [3, 5], level: "Proficient" },
+  { spoken: "The minister conceded that the reforms would take considerably longer than anticipated.",
+    shown: ["The", "minister", "admitted", "that", "the", "changes", "would", "take", "considerably", "longer", "than", "anticipated."],
+    changed: [2, 5], level: "Proficient" },
+  { spoken: "Regular exercise is widely regarded as essential for maintaining both physical and mental health.",
+    shown: ["Regular", "exercise", "is", "widely", "considered", "as", "vital", "for", "maintaining", "both", "physical", "and", "mental", "health."],
+    changed: [4, 6], level: "Proficient" },
+  { spoken: "The novel's enduring appeal lies in its unflinching portrayal of moral ambiguity.",
+    shown: ["The", "novel's", "lasting", "appeal", "lies", "in", "its", "relentless", "portrayal", "of", "moral", "ambiguity."],
+    changed: [2, 7], level: "Superior" },
+  { spoken: "Negotiations collapsed after both sides refused to make even modest concessions.",
+    shown: ["Negotiations", "failed", "after", "both", "sides", "refused", "to", "make", "even", "minor", "concessions."],
+    changed: [1, 9], level: "Superior" },
+  { spoken: "Her meticulous research uncovered discrepancies that earlier scholars had entirely overlooked.",
+    shown: ["Her", "careful", "research", "revealed", "discrepancies", "that", "earlier", "scholars", "had", "entirely", "overlooked."],
+    changed: [1, 3], level: "Superior" },
+  { spoken: "The regulations were ostensibly designed to protect consumers from misleading advertising.",
+    shown: ["The", "regulations", "were", "apparently", "intended", "to", "protect", "consumers", "from", "misleading", "advertising."],
+    changed: [3, 4], level: "Superior" }
+];
+
+// KALIMA placement — hard items (original)
+// REPEAT_C2: 30 sentences, 16-22 words each
+var REPEAT_C2 = [
+  {sentence:"Although the committee had initially dismissed the proposal as impractical, subsequent evidence compelled its members to reconsider their entrenched assumptions entirely.", meaningAr:"على الرغم من أن اللجنة رفضت الاقتراح في البداية باعتباره غير عملي، فإن الأدلة اللاحقة أجبرت أعضاءها على إعادة النظر في افتراضاتهم الراسخة بالكامل.", cefr:"C2", level:"Superior"},
+  {sentence:"Had the negotiations not collapsed over a seemingly trivial clause, the merger might have reshaped the entire regional energy market.", meaningAr:"لو لم تنهار المفاوضات بسبب بند بدا تافهًا في الظاهر، لربما أعاد الاندماج تشكيل سوق الطاقة الإقليمية بأكملها.", cefr:"C2", level:"Superior"},
+  {sentence:"The novelist, whose earlier works were celebrated for their restraint, surprised critics by adopting an unapologetically ornate and digressive narrative style.", meaningAr:"فاجأ الروائي، الذي احتُفي بأعماله السابقة لما اتسمت به من ضبط النفس، النقادَ بتبنيه أسلوبًا سرديًا مزخرفًا واستطراديًا دون أي اعتذار.", cefr:"C2", level:"Superior"},
+  {sentence:"Not until the auditors scrutinised the accounts did they uncover the elaborate scheme through which funds had been systematically diverted.", meaningAr:"لم يكتشف المدققون المخطط المعقد الذي حُوّلت من خلاله الأموال بصورة منهجية إلا بعد أن فحصوا الحسابات بدقة.", cefr:"C2", level:"Superior"},
+  {sentence:"While technological innovation undoubtedly enhances productivity, it simultaneously renders certain specialised skills obsolete, thereby exacerbating inequality between highly qualified and unskilled workers.", meaningAr:"بينما يعزز الابتكار التكنولوجي الإنتاجية بلا شك، فإنه في الوقت نفسه يجعل مهارات متخصصة معينة عتيقة، مما يفاقم عدم المساواة بين العمال ذوي المؤهلات العالية وغير المهرة.", cefr:"C2", level:"Superior"},
+  {sentence:"The architect insisted that, were the budget to be doubled, the design could incorporate materials of considerably greater durability and elegance.", meaningAr:"أصر المهندس المعماري على أنه لو ضُوعفت الميزانية، لأمكن أن يتضمن التصميم مواد ذات متانة وأناقة أكبر بكثير.", cefr:"C2", level:"Superior"},
+  {sentence:"Few phenomena illustrate the fragility of ecosystems as starkly as the precipitous decline of pollinators following the introduction of invasive species.", meaningAr:"قلة من الظواهر توضح هشاشة النظم البيئية بوضوح صارخ كما يفعل الانخفاض الحاد في أعداد الملقحات عقب إدخال الأنواع الغازية.", cefr:"C2", level:"Superior"},
+  {sentence:"She spoke with such measured eloquence that even her most vociferous opponents were momentarily silenced, if not entirely persuaded by her reasoning.", meaningAr:"تحدثت ببلاغة متزنة إلى حد أن حتى أشد معارضيها صخبًا صمتوا لحظيًا، إن لم يكونوا قد اقتنعوا تمامًا بمنطقها.", cefr:"C2", level:"Superior"},
+  {sentence:"Unless governments impose stringent regulations on emissions, coastal cities will inevitably face inundation, displacement, and the erosion of their cultural heritage.", meaningAr:"ما لم تفرض الحكومات لوائح صارمة على الانبعاثات، فستواجه المدن الساحلية حتمًا الغمر والنزوح وتآكل تراثها الثقافي.", cefr:"C2", level:"Superior"},
+  {sentence:"The historian argued that memory, far from being a faithful record, is continually reconstructed in accordance with present political necessities and anxieties.", meaningAr:"جادل المؤرخ بأن الذاكرة، بدلًا من أن تكون سجلًا أمينًا، يعاد بناؤها باستمرار وفقًا للضرورات والمخاوف السياسية الراهنة.", cefr:"C2", level:"Superior"},
+  {sentence:"So intricate was the legal argument that the judge requested a recess in order to examine the precedents cited by counsel.", meaningAr:"كانت الحجة القانونية معقدة إلى حد أن القاضي طلب استراحة من أجل فحص السوابق التي استشهد بها المحامي.", cefr:"C2", level:"Superior"},
+  {sentence:"Despite having been warned repeatedly about the perils of speculation, investors continued to pour capital into ventures whose profitability remained highly dubious.", meaningAr:"على الرغم من تحذير المستثمرين مرارًا من مخاطر المضاربة، فقد واصلوا ضخ رؤوس الأموال في مشاريع ظلت ربحيتها موضع شك كبير.", cefr:"C2", level:"Superior"},
+  {sentence:"It is precisely because language shapes perception that policymakers must choose their terminology with scrupulous care when addressing contentious social issues.", meaningAr:"لأن اللغة تشكل الإدراك تحديدًا، يجب على صناع السياسات اختيار مصطلحاتهم بعناية فائقة عند تناول القضايا الاجتماعية المثيرة للجدل.", cefr:"C2", level:"Superior"},
+  {sentence:"The expedition, which had been meticulously planned over several years, was ultimately thwarted by weather conditions no forecast had accurately anticipated beforehand.", meaningAr:"أُحبطت الرحلة الاستكشافية، التي خُطط لها بدقة متناهية على مدى سنوات عدة، في نهاية المطاف بسبب ظروف جوية لم تتوقعها أي تنبؤات بدقة مسبقًا.", cefr:"C2", level:"Superior"},
+  {sentence:"Rarely does a scientific breakthrough emerge in isolation; more often, it culminates decades of incremental research conducted by largely unacknowledged teams.", meaningAr:"نادرًا ما ينشأ اختراق علمي بمعزل عن غيره؛ ففي أغلب الأحيان يكون تتويجًا لعقود من البحث التراكمي الذي أجرته فرق لم تحظَ بالتقدير إلى حد كبير.", cefr:"C2", level:"Superior"},
+  {sentence:"Were it not for the whistleblower's courage, the corruption that permeated the institution might have remained concealed from public scrutiny indefinitely.", meaningAr:"لولا شجاعة المبلّغ عن المخالفات، لربما ظل الفساد الذي تغلغل في المؤسسة مخفيًا عن الرقابة العامة إلى أجل غير مسمى.", cefr:"C2", level:"Superior"},
+  {sentence:"The philosopher contended that moral responsibility cannot be abdicated merely because an individual was obeying orders issued by a superior authority.", meaningAr:"جادل الفيلسوف بأن المسؤولية الأخلاقية لا يمكن التنصل منها لمجرد أن الفرد كان يطيع أوامر صادرة عن سلطة أعلى.", cefr:"C2", level:"Superior"},
+  {sentence:"By the time the restoration was completed, craftsmen had revived techniques that had lain dormant for nearly three centuries in obscurity.", meaningAr:"بحلول الوقت الذي اكتمل فيه الترميم، كان الحرفيون قد أحيوا تقنيات ظلت خاملة في طي النسيان لما يقرب من ثلاثة قرون.", cefr:"C2", level:"Superior"},
+  {sentence:"However persuasive the advertisement may appear, consumers ought to examine whether its claims are substantiated by evidence or merely rhetorical embellishment.", meaningAr:"مهما بدا الإعلان مقنعًا، ينبغي للمستهلكين أن يفحصوا ما إذا كانت ادعاءاته مدعومة بالأدلة أم أنها مجرد زخرفة بلاغية.", cefr:"C2", level:"Superior"},
+  {sentence:"The symphony, composed during a period of profound personal bereavement, juxtaposes passages of serene contemplation with outbursts of almost unbearable anguish.", meaningAr:"تجمع السيمفونية، التي أُلفت خلال فترة من الفقد الشخصي العميق، بين مقاطع من التأمل الهادئ وانفجارات من الألم الذي يكاد لا يُحتمل.", cefr:"C2", level:"Superior"},
+  {sentence:"Only when the data were disaggregated by region did the stark disparities concealed within the national averages become unmistakably apparent to researchers.", meaningAr:"لم تصبح الفوارق الصارخة المخفية داخل المتوسطات الوطنية واضحة بلا لبس للباحثين إلا عندما صُنفت البيانات حسب المنطقة.", cefr:"C2", level:"Superior"},
+  {sentence:"The treaty, albeit imperfect, represented a significant departure from decades of mutual suspicion that had poisoned relations between the neighbouring states.", meaningAr:"مثّلت المعاهدة، وإن كانت غير كاملة، خروجًا كبيرًا عن عقود من الشك المتبادل الذي سمّم العلاقات بين الدولتين المتجاورتين.", cefr:"C2", level:"Superior"},
+  {sentence:"Little did the residents suspect that the innocuous factory on the outskirts was discharging contaminants into the river upon which they depended.", meaningAr:"لم يكن السكان يشتبهون قط في أن المصنع الذي بدا غير ضار في الضواحي كان يصرف الملوثات في النهر الذي يعتمدون عليه.", cefr:"C2", level:"Superior"},
+  {sentence:"She maintained that creativity flourishes not in the absence of constraints, but rather when artists are compelled to transcend them ingeniously.", meaningAr:"أكدت أن الإبداع لا يزدهر في غياب القيود، بل عندما يُجبر الفنانون على تجاوزها ببراعة.", cefr:"C2", level:"Superior"},
+  {sentence:"The minister's resignation, precipitated by revelations of impropriety, cast a long shadow over a government already beset by economic stagnation and unrest.", meaningAr:"ألقت استقالة الوزير، التي عجّلت بها اكتشافات تتعلق بسوء التصرف، بظل طويل على حكومة تعاني أصلًا من الركود الاقتصادي والاضطراب.", cefr:"C2", level:"Superior"},
+  {sentence:"Insofar as education cultivates critical thinking, it constitutes the most enduring safeguard against manipulation, dogmatism, and the erosion of democratic institutions.", meaningAr:"بقدر ما ينمي التعليم التفكير النقدي، فإنه يشكل الضمانة الأكثر ديمومة ضد التلاعب والتعصب وتآكل المؤسسات الديمقراطية.", cefr:"C2", level:"Superior"},
+  {sentence:"The manuscript, long presumed lost, resurfaced in a private collection whose owner was wholly unaware of its extraordinary historical significance and value.", meaningAr:"عادت المخطوطة، التي افُترض منذ زمن طويل أنها مفقودة، إلى الظهور في مجموعة خاصة كان مالكها يجهل تمامًا أهميتها وقيمتها التاريخية الاستثنائية.", cefr:"C2", level:"Superior"},
+  {sentence:"Granted that automation may displace routine employment, it also creates opportunities for work that demands judgment, empathy, and distinctly human ingenuity.", meaningAr:"حتى لو سلّمنا بأن الأتمتة قد تحل محل الوظائف الروتينية، فإنها تخلق أيضًا فرصًا لعمل يتطلب الحكم السليم والتعاطف والإبداع الإنساني المميز.", cefr:"C2", level:"Superior"},
+  {sentence:"No sooner had the verdict been announced than commentators began questioning whether justice had truly been served or merely theatrically performed.", meaningAr:"ما إن أُعلن الحكم حتى بدأ المعلقون يتساءلون عما إذا كانت العدالة قد تحققت فعلًا أم أنها مُثّلت مسرحيًا فحسب.", cefr:"C2", level:"Superior"},
+  {sentence:"The biographer sought to reconcile the subject's public magnanimity with private correspondence that revealed a temperament marked by resentment and calculated ambition.", meaningAr:"سعى كاتب السيرة إلى التوفيق بين كرم الشخصية موضوع السيرة في العلن ومراسلاتها الخاصة التي كشفت عن طبع يتسم بالاستياء والطموح المحسوب.", cefr:"C2", level:"Superior"},
+];
+
+// WRITING_HARD: 10 argumentative/formal prompts
+var WRITING_HARD = [
+  {ar:"اكتب مقالًا رسميًا تناقش فيه ما إذا كان ينبغي على الحكومات تقييد وسائل التواصل الاجتماعي لحماية الصحة العامة، مع الاعتراف بحجة مضادة والرد عليها.", en:"Write a formal argument of 60-90 words on whether governments should restrict social media to protect public health. Acknowledge a counterargument, explain cause and effect, and reach an evaluated conclusion.", keywords:["regulation","misinformation","freedom","consequently","nevertheless","safeguard"], minWords:50, level:"Superior"},
+  {ar:"اكتب رأيًا رسميًا حول ما إذا كانت الأتمتة تهدد كرامة العمل الإنساني أم تخلق فرصًا أفضل، مع الموازنة بين المكاسب والخسائر.", en:"Write a formal opinion essay of 60-90 words on whether automation threatens the dignity of human work or creates better opportunities. Weigh benefits against losses and justify your position.", keywords:["automation","displacement","productivity","whereas","ultimately","livelihood"], minWords:50, level:"Proficient"},
+  {ar:"اكتب مقالًا تناقش فيه ما إذا كان التعليم الجامعي المجاني استثمارًا عادلًا أم عبئًا غير مستدام على دافعي الضرائب.", en:"Write a formal argument of 60-90 words on whether free university education is a fair investment or an unsustainable burden on taxpayers. Include a concession and evaluate long-term consequences.", keywords:["tuition","equity","taxpayer","investment","admittedly","sustainable"], minWords:50, level:"Superior"},
+  {ar:"اكتب رأيًا حول ما إذا كان ينبغي معاقبة الشركات بشدة على الانبعاثات حتى لو ارتفعت الأسعار على المستهلكين.", en:"Write a formal opinion piece of 60-90 words on whether companies should face severe penalties for emissions even if consumer prices rise. Address cause and effect and assess competing priorities.", keywords:["emissions","penalty","consumer","deterrent","however","transition"], minWords:50, level:"Proficient"},
+  {ar:"اكتب مقالًا رسميًا تناقش فيه ما إذا كان العمل عن بُعد يقوّي الإنتاجية أم يضعف التماسك المؤسسي والابتكار.", en:"Write a formal argument of 60-90 words on whether remote work strengthens productivity or weakens organisational cohesion and innovation. Concede a valid opposing point before defending your conclusion.", keywords:["remote","cohesion","innovation","flexibility","conversely","evaluate"], minWords:50, level:"Superior"},
+  {ar:"اكتب رأيًا حول ما إذا كان الحفاظ على التراث الثقافي يبرر تقييد التطوير العمراني في المدن سريعة النمو.", en:"Write a formal opinion essay of 60-90 words on whether preserving cultural heritage justifies restricting urban development in rapidly growing cities. Balance identity against housing needs and reach a reasoned judgement.", keywords:["heritage","preservation","development","housing","although","compromise"], minWords:50, level:"Proficient"},
+  {ar:"اكتب مقالًا تناقش فيه ما إذا كان الذكاء الاصطناعي في القضاء يعزز العدالة أم يهدد المساءلة الإنسانية.", en:"Write a formal argument of 60-90 words on whether artificial intelligence in courts enhances justice or threatens human accountability. Examine bias, transparency, and the limits of algorithmic judgement.", keywords:["algorithm","bias","transparency","accountability","therefore","oversight"], minWords:50, level:"Superior"},
+  {ar:"اكتب رأيًا رسميًا حول ما إذا كان ينبغي أن تكون الرعاية الصحية الوقائية إلزامية رغم اعتراضات الحرية الفردية.", en:"Write a formal opinion piece of 60-90 words on whether preventive healthcare should be compulsory despite objections based on individual liberty. Acknowledge the objection, then evaluate the public benefit.", keywords:["prevention","compulsory","liberty","public","nevertheless","cost-effective"], minWords:50, level:"Proficient"},
+  {ar:"اكتب مقالًا تناقش فيه ما إذا كانت العولمة الثقافية تثري المجتمعات أم تمحو الهويات المحلية تدريجيًا.", en:"Write a formal argument of 60-90 words on whether cultural globalisation enriches societies or gradually erases local identities. Use concession and cause-effect reasoning to support an evaluated conclusion.", keywords:["globalisation","identity","diversity","erosion","yet","adaptation"], minWords:50, level:"Superior"},
+  {ar:"اكتب رأيًا حول ما إذا كان ينبغي خفض سن التصويت، مع تقييم النضج والمشاركة المدنية والمخاطر المحتملة.", en:"Write a formal opinion essay of 60-90 words on whether the voting age should be lowered. Evaluate maturity, civic participation, and potential risks, and address the strongest counterargument.", keywords:["voting","maturity","participation","representation","despite","democracy"], minWords:50, level:"Proficient"},
+];
+
+
+  SMW_ITEMS = SMW_ITEMS.concat(SMW_HARD);
+  HIW_ITEMS = HIW_ITEMS.concat(HIW_HARD);
+  REPEAT_SENTENCES = REPEAT_SENTENCES.concat(REPEAT_C2);
+  WRITING_PROMPTS = WRITING_PROMPTS.concat(WRITING_HARD);
+  ADV_GRAMMAR_ITEMS = ADV_GRAMMAR_ITEMS.concat(ADV_GRAMMAR_HARD);
   var DI_KEYWORDS = {
     "PTE-021": { keywords: ["girl", "counter", "woman", "paper"],
       model: "A man and a young girl with a school backpack are standing at a counter. The woman behind the counter is pointing at a paper and explaining something to them." },
@@ -3009,7 +3357,7 @@
       // Round 3.67: 3 REPEAT-SENTENCE questions (Listening) — one each
       // at B1, B2, C1, drawn at random from the 90-sentence bank
       // (unseen-first; distinct sentences guaranteed by distinct levels).
-      ["B1", "B2", "C1"].forEach(function (cefr) {
+      ["B2", "C1", "C2"].forEach(function (cefr) {
         var item = pickFreshOne(REPEAT_SENTENCES.filter(function (x) { return x.cefr === cefr; }),
           function (x) { return "repeat:" + x.sentence; });
         if (!item) return;
@@ -3031,10 +3379,10 @@
       // contributes exactly ONE question (B2 drops from 2 to 1), keeping
       // the total at 4 passage questions. The passage's level maps to
       // the site level: A2 → Basic, B1/B2 → Intermediate, C1 → Proficient.
-      var PASSAGE_LEVEL = { A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient" };
-      var byLevel = { A2: [], B1: [], B2: [], C1: [] };
+      var PASSAGE_LEVEL = { A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient", C2: "Superior" };
+      var byLevel = { A2: [], B1: [], B2: [], C1: [], C2: [] };
       READING_PASSAGES.forEach(function (rp) { byLevel[rp.level].push(rp); });
-      ["A2", "B1", "B2", "C1"].forEach(function (lv) {
+      ["B1", "B2", "C1", "C2"].forEach(function (lv) {
         var rp = pickFreshOne(byLevel[lv], function (x) { return "passage:" + x.id; });
         if (rp) drawnKeys.push("passage:" + rp.id);
         if (!rp) return;
@@ -3050,7 +3398,7 @@
       // under Reading (understanding words in context is reading).
       var pvAll = [];
       allDlg.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push({ p: p, d: d }); }); });
-      pickFresh(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 4,
+      pickFresh(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 2,
         function (e) { return "verb:" + lineKey(e.p.verb); }).forEach(function (e) {
         var p = e.p;
         drawnKeys.push("verb:" + lineKey(p.verb), "dlg:" + e.d.id);
@@ -3078,6 +3426,18 @@
           prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?",
           verb: p.verb, opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
+      // Round 3.73: 2 advanced uncommon-vocab-in-context items (1 C1 + 1 C2).
+      ["Proficient", "Superior"].forEach(function (lv) {
+        var av = pickFreshOne(ADV_VOCAB_ITEMS.filter(function (x) { return x.level === lv; }),
+          function (x) { return "advvocab:" + x.word; });
+        if (!av) return;
+        drawnKeys.push("advvocab:" + av.word);
+        var avOpts = shuffle(av.opts.slice());
+        qs.push({ skill: "Reading", skillAr: "قراءة", level: av.level, advVocab: true,
+          prompt: "ما معنى كلمة «" + av.word + "» في هذه الجملة؟ — “" + av.sentence + "”",
+          promptEn: "What does “" + av.word + "” mean in this sentence? “" + av.sentence + "”",
+          verb: av.word, opts: avOpts, correct: avOpts.indexOf(av.opts[av.correct]), example: av.sentence, meaningAr: av.meaningAr || "" });
+      });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
       // Round 3.11: grammar is a CATEGORY, not a skill — these count under
       // Writing (grammar accuracy is part of writing; the writing rubric
@@ -3090,17 +3450,17 @@
       // past perfect passive; the other two stay random dialogue lines
       // (Intermediate). The fixed items are built FIRST so the random
       // grammar pool cannot shrink the test (it keeps trying until 2).
-      pickFresh(ADV_GRAMMAR_ITEMS, 2, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
+      pickFresh(ADV_GRAMMAR_ITEMS, 3, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
         drawnKeys.push("advgrammar:" + g.shown);
         var gOpts = shuffle(g.opts.slice());
-        qs.push({ skill: "Writing", skillAr: "كتابة", level: "Proficient",
+        qs.push({ skill: "Writing", skillAr: "كتابة", level: g.level || "Proficient",
           prompt: "أكمل الكلمة الناقصة:", promptEn: g.shown,
           opts: gOpts, correct: gOpts.indexOf(g.target), target: g.target, completed: g.completed,
           meaningAr: g.meaningAr || "", explainAr: g.explainAr || "", explainEn: g.explainEn || "" });
       });
       var grammarBuilt = 0;
       unseenFirst(shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; }))).forEach(function (d) {
-        if (grammarBuilt >= 2) return;
+        if (grammarBuilt >= 1) return;
         var avail = longLinesOf(d);
         if (!avail.length) return;
         var line = avail[Math.floor(Math.random() * avail.length)].l;
@@ -3127,7 +3487,7 @@
       // (1 of 8, random); the other stays random (Intermediate). The
       // curated line is built FIRST so its dialogue/line is marked used
       // before the random pool runs.
-      pickFresh(ADV_SPEAK_LINES, 1, function (r) { return "advspeak:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
+      pickFresh(ADV_SPEAK_LINES, 2, function (r) { return "advspeak:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
         var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
         if (!d || !d.lines[ref.li]) return;
         drawnKeys.push("advspeak:" + ref.dialogueId + ":" + ref.li, "dlg:" + d.id);
@@ -3135,19 +3495,8 @@
         qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: ref.li, level: "Proficient",
           prompt: "قُل هذه الجملة بصوتك:", promptEn: d.lines[ref.li].en, speak: true });
       });
-      pickFresh(allDlg.filter(function (d) {
-        return freeDlg(d) && d.lines.length && longLinesOf(d).length;
-      }), 1, function (d) { return "dlg:" + d.id; }).forEach(function (d) {
-        drawnKeys.push("dlg:" + d.id);
-        var longLines = longLinesOf(d);
-        if (!longLines.length) return;
-        var pick = longLines[Math.floor(Math.random() * longLines.length)];
-        markDlg(d); usedLines[lineKey(pick.l.en)] = true;
-        qs.push({ skill: "Speaking", skillAr: "تحدث", d: d, li: pick.i, level: "Intermediate",
-          prompt: "قُل هذه الجملة بصوتك:", promptEn: pick.l.en, speak: true });
-      });
       // 2 writing: free-text prompts (2 of 14, random), scored on keywords + length.
-      pickFresh(WRITING_PROMPTS, 2, function (p) { return "writing:" + p.en; }).forEach(function (p) {
+      pickFresh(WRITING_PROMPTS.filter(function (p) { return p.level === "Proficient" || p.level === "Superior"; }), 2, function (p) { return "writing:" + p.en; }).forEach(function (p) {
         drawnKeys.push("writing:" + p.en);
         qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en, level: p.level || "Intermediate",
           keywords: p.keywords, minWords: p.minWords, write: true });
@@ -3166,7 +3515,7 @@
       // 25, scoring unchanged, every question tagged with its level.
       // (a) Select Missing Word (Listening): TTS reads the sentence
       // without its final word, then a beep; pick the missing word.
-      var smw = pickFreshOne(SMW_ITEMS, function (x) { return "smw:" + x.audio; });
+      var smw = pickFreshOne(SMW_ITEMS.filter(function (x) { return x.level === "Proficient" || x.level === "Superior"; }), function (x) { return "smw:" + x.audio; });
       if (smw) drawnKeys.push("smw:" + smw.audio);
       if (smw) {
         var smwOpts = shuffle(smw.opts.slice());
@@ -3178,7 +3527,7 @@
       // (e) Highlight Incorrect Word (Listening): TTS speaks the CORRECT
       // text while the screen shows a transcript with some words changed;
       // click the words that differ from what you hear.
-      var hiw = pickFreshOne(HIW_ITEMS, function (x) { return "hiw:" + x.spoken; });
+      var hiw = pickFreshOne(HIW_ITEMS.filter(function (x) { return x.level === "Proficient" || x.level === "Superior"; }), function (x) { return "hiw:" + x.spoken; });
       if (hiw) drawnKeys.push("hiw:" + hiw.spoken);
       if (hiw) {
         qs.push({ skill: "Listening", skillAr: "استماع", hiw: true, level: hiw.level || "Intermediate",
@@ -3345,7 +3694,7 @@
           function repFinish(heard, sc, via) {
             if (repDone) return;
             repDone = true;
-            var okRep = sc >= 70;
+            var okRep = sc >= 80;
             answers.push({ skill: q.skill, level: q.level, ok: okRep, score: sc,
               detail: { kind: "repeat-sentence", sentence: q.sentence, meaningAr: q.meaningAr || "", heard: heard || "", via: via, score: sc } });
             fb.innerHTML = explainHtml(okRep, q.sentence,
@@ -3442,10 +3791,10 @@
                 var heardN = norm(res.heard);
                 var hit = q.speakKeywords.filter(function (k) { return (" " + heardN + " ").indexOf(" " + k + " ") !== -1; });
                 sc = Math.round(hit.length / q.speakKeywords.length * 100);
-                okSpeak = sc >= 70;
+                okSpeak = sc >= 80;
               } else {
                 sc = res.result.score;
-                okSpeak = sc >= 70;
+                okSpeak = sc >= 80;
               }
               // Round 3.13: record the answer detail for the detailed
               // mistakes report — transcript vs expected line/model.
@@ -3503,7 +3852,7 @@
             if (!text.trim()) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
             doneWrite = true;
             var r = scoreWriting(text, q);
-            var okWrite = r.score >= 60;
+            var okWrite = r.score >= 70;
             answers.push({ skill: q.skill, level: q.level, ok: okWrite, score: r.score,
               detail: { kind: "write", promptAr: q.prompt, promptEn: q.promptEn, text: text, score: r.score, found: (r.found || []).slice(), total: r.total, keywords: q.keywords.slice() } });
             // Round 3.5 (fix 2): list the EXPECTED keywords, so the user can
@@ -3572,7 +3921,7 @@
             var hits = q.changed.filter(function (ci) { return picked[ci]; }).length;
             var falsePos = Object.keys(picked).filter(function (k) { return q.changed.indexOf(+k) === -1; }).length;
             var sc = Math.max(0, Math.round((hits - falsePos) / q.changed.length * 100));
-            var okH = sc >= 70;
+            var okH = sc >= 80;
             answers.push({ skill: q.skill, level: q.level, ok: okH, score: sc,
               detail: { kind: "hiw", spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: Object.keys(picked).map(function (k) { return +k; }), score: sc } });
             hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip, ci) {
@@ -3702,7 +4051,7 @@
               detailAr = "الترجمة: «" + heardLine.ar + "»";
               detailEn = "";
               qDetail = { kind: "listen", line: heardLine.en, lineAr: heardLine.ar, chosen: opt, correct: heardLine.en };
-            } else if (q.prompt && q.prompt.indexOf("معنى الفعل المركب") !== -1) { // 3.12: prompt now starts "ما معنى…" — match anywhere, not just at 0
+            } else if (q.advVocab || (q.prompt && q.prompt.indexOf("معنى الفعل المركب") !== -1)) { // 3.12: prompt now starts "ما معنى…" — match anywhere, not just at 0
               correctText = q.opts[q.correct];
               detailAr = q.example ? "مثال على الاستخدام: «" + q.example + "»" : "";
               detailEn = q.example ? "Example: “" + q.example + "”" : "";
