@@ -2495,6 +2495,25 @@
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("خطتك لتحسين مستواك 📈", "Your Improvement Plan")));
+    // v3.37 follow gate (Mohsen): plan unlocks with the follower code
+    // posted on the KALIMA Facebook Page / TikTok. Level stays free.
+    if (!localStorage.getItem("kalimaFollowUnlocked")) {
+      var gate = mkEl("div", "card center");
+      gate.innerHTML = "<h3>🔑 خطتك جاهزة — افتحها بكود المتابعين</h3>" +
+        "<p>الموقع مجانًا للتدريب والتعليم، وخطة التحسين الكاملة هدية لمتابعينا. تابع صفحة KALIMA على فيسبوك أو تيك توك، وهتلاقي الكود هناك — اكتبه هنا وخطتك تتفتح على طول.</p>" +
+        "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>تابعنا على فيسبوك</a> " +
+        "<a class='btn btn-ghost' href='https://www.tiktok.com/@theknight484' target='_blank' rel='noopener'>تابعنا على تيك توك</a></p>" +
+        "<p><input id='follow-code' type='text' placeholder='اكتب الكود هنا' style='padding:10px;border-radius:10px;text-align:center'> " +
+        "<button class='btn btn-gold' id='follow-unlock' type='button'>افتح خطتي</button></p>" +
+        "<p class='muted' id='follow-msg'></p>";
+      el.appendChild(gate);
+      gate.querySelector("#follow-unlock").addEventListener("click", function () {
+        var v = (gate.querySelector("#follow-code").value || "").trim().toUpperCase();
+        if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); renderImprove(el); }
+        else gate.querySelector("#follow-msg").textContent = "الكود مش صح — تأكد منه من صفحة فيسبوك أو تيك توك.";
+      });
+      return;
+    }
     Store.get("placementResult", null).then(function (saved) {
       if (!saved || !saved.level || !Array.isArray(saved.answers)) {
         // No-result state: the plan is built from a placement result,

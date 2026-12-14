@@ -137,7 +137,7 @@
   // Same set on every load, for every user — never Math.random.
   // 115 free of 229 (50.2%): vol1 44, vol2-1 8, vol2-2 9, vol2-3 10,
   // vol2-4 8, vol2-5 10, vol2-6 10, vol3 16.
-  function isFree(d) { return ((d.num - 1) % CFG.FREE_EVERY) === 0; }
+  function isFree(d) { return ((d.num - 1) % 4) !== 3; } // 75% free (Mohsen 2026-12-14)
   function isSubscribed() { return !!(window.Auth && Auth.user && Auth.user.subscribed); }
   function isLocked(d) { return !isSubscribed() && !isFree(d); }
   function freeDialogueCount() { return (KALIMA.content || []).filter(isFree).length; }
@@ -149,7 +149,7 @@
     var pte = KALIMA.pte || [];
     var same = pte.filter(function (x) { return x.type === it.type; });
     same.sort(function (a, b) { return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0); });
-    for (var i = 0; i < same.length; i++) if (same[i].id === it.id) return i % 2 === 0;
+    for (var i = 0; i < same.length; i++) if (same[i].id === it.id) return i % 4 !== 3;
     return false;
   }
   function freeBankCount() { return (KALIMA.pte || []).filter(isBankItemFree).length; }
@@ -171,7 +171,7 @@
   function phrasesOfCat(cat) { return (KALIMA.phraseCats && KALIMA.phraseCats[cat]) || []; }
   function isPhraseFree(p) {
     var same = phrasesOfCat(p.category);
-    for (var i = 0; i < same.length; i++) if (same[i].id === p.id) return i % 2 === 0;
+    for (var i = 0; i < same.length; i++) if (same[i].id === p.id) return i % 4 !== 3;
     return false;
   }
   function freePhraseCount() { return (KALIMA.phrases || []).filter(isPhraseFree).length; }
@@ -684,6 +684,7 @@
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
       "<p>جمل يومية وحوارات من الحياة الحقيقية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. الموقع مجانًا للتدريب والتعليم.</p>" +
       "<p class='en-sub'>Daily phrases and real-life dialogues — British & American audio, translation, pronunciation, video, practice and tests.</p>" +
+      '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://payhip.com/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
 
