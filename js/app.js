@@ -1,5 +1,5 @@
 // KALIMA website — core app (v1). Vanilla JS SPA, hash router.
-// Data: content.json (704 dialogues), media.json, pte.json, plan.json.
+// Data: content.json (1016 dialogues), media.json, pte.json, plan.json.
 // Practice views (hub/modes/placement/vocab/exam bank/challenge) live in js/practice.js.
 (function () {
   "use strict";
@@ -2138,6 +2138,7 @@
   function loadData() {
     return Promise.all([
       fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
+      fetch("data/content2.json?v=1016").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       fetch("data/pte.json?v=3.35").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
@@ -2151,7 +2152,7 @@
       fetch("data/idioms-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/collocations.json?v=3.58").then(function (r) { return r.json(); }).catch(function () { return []; }),
     ]).then(function (all) {
-      KALIMA.content = all[0];
+      KALIMA.content = all[0].concat(all[1] || []); // 704 + 312 = 1016 dialogues
       // Sanitize quiz objects (round 3): drop any malformed q1/q3 so the
       // dialogue quiz, quiz modes, challenge and placement never render
       // garbage option buttons (e.g. the old Part 03/06 q3s whose opts were
@@ -2163,20 +2164,20 @@
         });
       });
       if (dropped) console.warn("KALIMA: dropped " + dropped + " invalid quiz object(s) (q1/q3).");
-      KALIMA.media = all[1];
-      KALIMA.pte = all[2];
-      KALIMA.plan = all[3];
+      KALIMA.media = all[2];
+      KALIMA.pte = all[3];
+      KALIMA.plan = all[4];
       // Extra original phrasal verbs (round 3.1, Task I): merged into the
       // vocab section only; a missing file degrades to an empty list.
-      KALIMA.phrasalsExtra = all[4] || [];
-      KALIMA.idiomsExtra = all[7] || [];
-      KALIMA.collocations = all[8] || [];
+      KALIMA.phrasalsExtra = all[5] || [];
+      KALIMA.idiomsExtra = all[8] || [];
+      KALIMA.collocations = all[9] || [];
       // Daily phrases (round 3.8): merge the Volume 4 meta (tr + voice)
       // onto the phrases by ID, and index by ID and by category (each
       // category array in ID order, so the free-tier rule is stable).
-      KALIMA.phrases = all[5] || [];
+      KALIMA.phrases = all[6] || [];
       var metaById = {};
-      (all[6] || []).forEach(function (m) { if (m && m.id) metaById[m.id] = m; });
+      (all[7] || []).forEach(function (m) { if (m && m.id) metaById[m.id] = m; });
       KALIMA.phraseById = {};
       KALIMA.phraseCats = {};
       KALIMA.phrases.forEach(function (p) {
