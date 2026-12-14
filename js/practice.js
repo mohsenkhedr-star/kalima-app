@@ -1950,7 +1950,7 @@
   // below it the identity row: the editable photo square, the level +
   // date, and the Overall Score badge (teal header + big number).
   var when = "";
-  try { when = new Date(result.at).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
+  try { when = new Date(result.at).toLocaleDateString("ar-EG-u-nu-latn", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
   var headerHtml = "<div class='report-header'>" +
     "<div class='report-brand'><span class='report-brand-name'>KALIMA</span>" +
     "<span class='report-brand-sub'>English · تعلّم الإنجليزية كما تُقال</span>" +
@@ -2679,7 +2679,7 @@
         Store.get("placement", null).then(function (legacy) {
           if (!legacy || !legacy.level) return;
           var whenL = "";
-          try { whenL = new Date(legacy.at).toLocaleDateString("ar-EG"); } catch (e) {}
+          try { whenL = new Date(legacy.at).toLocaleDateString("ar-EG-u-nu-latn"); } catch (e) {}
           var pctL = (legacy.score != null) ? legacy.score + "%" : "";
           var cardL = mkEl("div", "card center");
           cardL.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
@@ -2692,7 +2692,7 @@
         return;
       }
       var when = "";
-      try { when = new Date(saved.at).toLocaleDateString("ar-EG"); } catch (e) {}
+      try { when = new Date(saved.at).toLocaleDateString("ar-EG-u-nu-latn"); } catch (e) {}
       var card = mkEl("div", "card center");
       card.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
         "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>" +

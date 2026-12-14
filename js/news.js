@@ -36,7 +36,7 @@
   function arDate(iso) {
     // "2026-12-11" -> "الجمعة 11 ديسمبر 2026" (Arabic, Australia/Sydney)
     try {
-      return new Date(iso + "T12:00:00+11:00").toLocaleDateString("ar-EG", {
+      return new Date(iso + "T12:00:00+11:00").toLocaleDateString("ar-EG-u-nu-latn", {
         weekday: "long", day: "numeric", month: "long", year: "numeric",
         timeZone: "Australia/Sydney"
       });

@@ -208,7 +208,7 @@
       return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
     }).join(" ");
   }
-  function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("ar-EG"); } catch (e) { return ""; } }
+  function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("ar-EG-u-nu-latn"); } catch (e) { return ""; } }
 
   /* ---------- speech (device TTS fallback — only for lines with no MP3) ---------- */
   // Voices load asynchronously: getVoices() is often empty on first call, and
