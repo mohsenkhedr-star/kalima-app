@@ -732,3 +732,5 @@ h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
 .minute-fb{margin-top:10px}
 
 .hero{padding:18px 16px}.hero-h1-slim{font-size:1.5rem;margin:.2em 0}
+
+.hero{padding:12px}.hero-start{font-size:1.05rem}.stats-cell{padding:8px}.stats-num{font-size:1.3rem}.daily-card{padding:12px}.card{padding:14px}
