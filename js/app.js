@@ -678,7 +678,7 @@
       "<p class='hero-start'>حدّد مستواك الآن — عشان تعرف تبدأ منين بالظبط</p>" +
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
-      '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://payhip.com/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
+      '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://www.facebook.com/profile.php?id=61597349909370" target="_blank" rel="noopener">❤️ ادعم KALIMA على فيسبوك — الموقع مجاني والدعم اختياري</a></div>' +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
 
