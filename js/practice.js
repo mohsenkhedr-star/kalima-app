@@ -3578,6 +3578,16 @@ var WRITING_HARD = [
       // fresh ones (capped at the last 300 keys ≈ 12 runs).
       placementSeen = placementSeen.concat(drawnKeys).slice(-300);
       Store.set("placementSeen", placementSeen);
+      // Internal difficulty mix (Mohsen 2026-12-15): mostly medium +
+      // hard, very few easy — by construction above this is 1 easy
+      // (B1 passage), ~7 medium (B2/Intermediate slots), ~17 hard
+      // (C1/C2 slots). Tags are internal only, never shown.
+      var LEVEL_CEFR = { Basic: "A2", Intermediate: "B2", Proficient: "C1", Superior: "C2" };
+      qs.forEach(function (q) {
+        if (!q.cefr) q.cefr = q.passageLevel || LEVEL_CEFR[q.level] || "B2";
+        q.difficulty = (q.cefr === "A2" || q.cefr === "B1") ? "easy"
+          : (q.cefr === "B2" ? "medium" : "hard");
+      });
       return shuffle(qs);
     }
 
@@ -4298,6 +4308,43 @@ var WRITING_HARD = [
     // free 50% (App.isBankItemFree — every 2nd item within each type);
     // locked items show the lock treatment instead of a start button.
     function itemFree(it) { return subscribed() || App.isBankItemFree(it); }
+    // Internal difficulty balancing (Mohsen 2026-12-15): every item
+    // carries internal cefr/difficulty tags (data/pte.json, ~30% easy /
+    // 40% medium / 30% hard bank-wide) that are NEVER shown and have no
+    // filter UI. The list is interleaved in that proportion — adjusted
+    // by the user's placement level when known — so working through
+    // the bank (and "next question") is a balanced set, not a run of
+    // one difficulty.
+    var userCefr = null;
+    Store.get("placementResult", null).then(function (r) {
+      if (r && r.level) userCefr = r.level;
+    });
+    function balancedOrder(list) {
+      var w = { easy: 3, medium: 4, hard: 3 };
+      if (userCefr === "A1" || userCefr === "A2" || userCefr === "B1") w = { easy: 5, medium: 4, hard: 1 };
+      else if (userCefr === "C1" || userCefr === "C2") w = { easy: 1, medium: 4, hard: 5 };
+      var buckets = { easy: [], medium: [], hard: [] };
+      list.forEach(function (it) {
+        (buckets[it.difficulty] || buckets.medium).push(it);
+      });
+      var pattern = [];
+      ["easy", "medium", "hard"].forEach(function (k) {
+        for (var i = 0; i < w[k]; i++) pattern.push(k);
+      });
+      var out = [], idx = { easy: 0, medium: 0, hard: 0 }, guard = 0;
+      while (out.length < list.length && guard++ < list.length * 4 + 40) {
+        var progressed = false;
+        for (var pi = 0; pi < pattern.length && out.length < list.length; pi++) {
+          var k = pattern[pi];
+          if (idx[k] < buckets[k].length) { out.push(buckets[k][idx[k]++]); progressed = true; }
+        }
+        if (!progressed) break;
+      }
+      ["easy", "medium", "hard"].forEach(function (k) {
+        while (idx[k] < buckets[k].length) out.push(buckets[k][idx[k]++]);
+      });
+      return out;
+    }
     function render() {
       wrap.innerHTML = "";
       Store.get("pte", {}).then(function (done) {
@@ -4322,7 +4369,7 @@ var WRITING_HARD = [
         });
         sel.addEventListener("change", function () { type = sel.value; render(); });
         wrap.appendChild(sel);
-        var list = items.filter(function (it) { return type === "All" || it.type === type; });
+        var list = balancedOrder(items.filter(function (it) { return type === "All" || it.type === type; }));
         if (!list.length) wrap.appendChild(mkEl("p", "card center", "لا توجد أسئلة هنا بعد."));
         list.forEach(function (it, li) {
           var card = mkEl("div", "card");
