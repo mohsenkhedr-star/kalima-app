@@ -682,6 +682,20 @@
     // Task P), so a visitor without a subscription can actually open it.
     var freePool = KALIMA.content.filter(function (d) { return isFree(d); });
     var pick = freePool[(day * 7) % freePool.length];
+    // v3.64 (Mohsen approved preview): highlighted placement box FIRST.
+    var placementBox = el("section", "placement-hero");
+    placementBox.setAttribute("aria-label", "اختبار تحديد المستوى");
+    placementBox.innerHTML =
+      '<div class="placement-inner"><div>' +
+      '<span class="placement-badge">🎯 ابدأ من هنا — مجانًا</span>' +
+      '<h2>حدّد مستواك الآن</h2>' +
+      '<p class="placement-lead">اختبار تحديد مستوى مجاني، وبعده تقرير مفصّل في المهارات الأربع وخطة تحسين أسبوعية شاملة تناسب مستواك — تعرف تبدأ منين بالظبط.</p>' +
+      '<div class="placement-steps"><span>1 · اختبار المستوى</span><span>2 · تقرير المهارات الأربع</span><span>3 · خطة تحسين أسبوعية</span></div>' +
+      '</div><div class="placement-cta">' +
+      '<a class="btn-placement" href="#/placement">🎯 حدّد مستواك الآن</a>' +
+      '<small>مجاني — من غير تسجيل مسبق</small>' +
+      '</div></div>';
+    view.appendChild(placementBox);
     var hero = el("div", "hero");
     // Round 3.10 (fix 1): the placement test is the FIRST thing a new
     // user must do, so its CTA sits on its OWN ROW at the very top of
@@ -689,8 +703,8 @@
     // "start by finding your level" line above it. The books button
     // moves to a second row underneath. (Nav item unchanged.)
     hero.innerHTML =
-      "<p class='hero-start'>حدّد مستواك الآن — عشان تعرف تبدأ منين بالظبط</p>" +
-      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
+      "<p class='hero-start'>تعلّم الإنجليزية كما تُقال في الحياة اليومية</p>" +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><a class="btn btn-ghost" href="#/books">📚 تصفّح الأقسام</a></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
       '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
@@ -722,10 +736,16 @@
     }
     cells += statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions") +
       statCell(pvCount, "فعل مركب", "Phrasal verbs") +
+      statCell((KALIMA.collocations || []).length, "تركيب ثابت", "Collocations") +
       statCell(idCount, "تعبير", "Idioms") +
-      statCell((KALIMA.content || []).length, "حوار", "Dialogues");
+      statCell((KALIMA.content || []).length, "حوار", "Dialogues") +
+      '<div class="stats-cell"><div class="stats-num" id="stats-podcast">…</div><div class="stats-label">حلقة Podcast</div><div class="en-sub">Podcast episodes</div></div>';
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
+    fetch("data/podcast.json?v=3.63").then(function (r) { return r.json(); }).then(function (eps) {
+      var n = document.getElementById("stats-podcast");
+      if (n && Array.isArray(eps)) n.textContent = eps.length.toLocaleString("en-US");
+    }).catch(function () {});
 
     // v3.36: عبارة اليوم (flip card) + تحدي الدقيقة (one quick MCQ)
     (function(){
@@ -2066,6 +2086,7 @@
     var route = parts[0] || "home";
     var arg = parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null;
     view.innerHTML = "";
+    document.body.classList.toggle("route-home", route === "home");
     setActiveNav(route);
     if (!KALIMA.content) { view.innerHTML = '<div class="card center"><p>… جاري تحميل المحتوى</p></div>'; return; }
     switch (route) {
