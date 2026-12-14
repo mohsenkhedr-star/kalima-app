@@ -723,16 +723,26 @@
         "<div class='daily-card flip' id='daily-flip' role='button' tabindex='0'>"+
         "<div class='daily-tag'>✨ عبارة اليوم</div>"+
         "<div class='daily-en' dir='ltr'>"+esc(ph.en)+"</div>"+
-        "<div class='daily-hint'>خمّن المعنى… ثم اضغط لتكشفه</div>"+
-        "<div class='daily-ar' hidden>"+esc(ph.ar)+"</div>"+
+        "<div class='daily-hint'>اسمعها، واكتب معناها بالعربي:</div>"+
+        "<input class='daily-guess' type='text' placeholder='اكتب المعنى هنا…' style='width:90%;padding:9px;border-radius:10px;text-align:center'>"+
+        "<div class='daily-ar' hidden></div>"+
+        "<button class='btn btn-gold daily-check' type='button'>صحّح لي</button> "+
         "<button class='btn btn-ghost daily-say' type='button'>🔊 اسمعها</button></div>"+
         "<div class='daily-card' id='minute-card'><div class='daily-tag'>⏱️ تحدي الدقيقة</div><div id='minute-body'></div></div>";
       view.appendChild(wrap);
       var flip=wrap.querySelector("#daily-flip");
       flip.addEventListener("click",function(e){
         if(e.target.closest(".daily-say")){ if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(ph.en);u.lang="en-GB";speechSynthesis.speak(u);} return; }
-        var ar=flip.querySelector(".daily-ar"), hint=flip.querySelector(".daily-hint");
-        ar.hidden=!ar.hidden; hint.hidden=!ar.hidden;
+        if(e.target.closest(".daily-check")){
+          var g=(flip.querySelector(".daily-guess").value||"").trim();
+          var norm=function(t){return t.replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0600-\u06FF ]/g," ").split(/\s+/).filter(function(w){return w.length>2;});};
+          var gw=norm(g), aw=norm(ph.ar);
+          var hit=gw.filter(function(w){return aw.indexOf(w)>=0;}).length;
+          var ok=gw.length && hit>=Math.min(2,aw.length);
+          var ar=flip.querySelector(".daily-ar"); ar.hidden=false;
+          ar.innerHTML=(ok?"✅ صح! أحسنت.<br>":"❌ مش بالظبط.<br>")+"المعنى الصحيح: <b>"+esc(ph.ar)+"</b>";
+          return;
+        }
       });
       var q=pool[(seed*13+7)%pool.length];
       var opts=[q]; var i=1;
