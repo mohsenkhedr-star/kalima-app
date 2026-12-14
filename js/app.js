@@ -680,8 +680,7 @@
       "<p class='hero-start'>ابدأ باختبار مستواك — عشان تعرف تبدأ منين بالظبط</p>" +
       "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
-      "<p>جمل يومية وحوارات من الحياة الحقيقية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. الموقع مجانًا للتدريب والتعليم.</p>" +
-      "<p class='en-sub'>Daily phrases and real-life dialogues — British & American audio, translation, pronunciation, video, practice and tests.</p>" +
+      "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
       '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://payhip.com/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
