@@ -773,13 +773,18 @@
     var stats = el("div", "grid grid-3");
     view.appendChild(stats);
     Store.getStats().then(function (s) {
+      var unlocked = !!localStorage.getItem("kalimaFollowUnlocked");
       stats.innerHTML =
         '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة</div><div class="en-sub">Dialogues completed</div></div>' +
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div><div class="en-sub">Day streak</div></div>' +
-        '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " (" + s.placement.score + "%)" : "") + '</div><div class="en-sub">Your level</div></div>';
+        '<div class="stat-card"><div class="num">' + (s.placement && unlocked ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement && unlocked ? " (" + s.placement.score + "%)" : (s.placement ? " — نتيجتك جاهزة، افتحها بكود المتابعين" : "")) + '</div><div class="en-sub">Your level</div></div>';
       // Task M: onboarding banner / level chip.
       Store.get("onboardDismissed", null).then(function (dismissed) {
-        if (s.placement) {
+        if (s.placement && !localStorage.getItem("kalimaFollowUnlocked")) {
+          onboard.innerHTML = "<div class='level-chip'>" +
+            "<span>🔑 نتيجتك جاهزة — افتحها بكود المتابعين</span>" +
+            "<a class='btn btn-gold' href='#/placement'>اعرض نتيجتي ←</a></div>";
+        } else if (s.placement) {
           // Saved placement → compact chip: level + stage wording + the
           // stage button (same destination as the results screen) + retake.
           var lvl = s.placement.level;
@@ -1351,7 +1356,7 @@
         '<div class="stat-card"><div class="num">' + s.avgScore + '%</div><div>متوسط درجاتك</div></div>' +
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
         '<div class="stat-card"><div class="num">' + s.vocabKnown + '</div><div>كلمات تعرفها (' + s.vocabTotal + ' مُتعلَّمة)</div></div>' +
-        '<div class="stat-card"><div class="num">' + (s.placement ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement ? " · " + s.placement.score + "% · " + fmtDate(s.placement.at) : "") + '</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.placement && localStorage.getItem("kalimaFollowUnlocked") ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement && localStorage.getItem("kalimaFollowUnlocked") ? " · " + s.placement.score + "% · " + fmtDate(s.placement.at) : (s.placement ? " — نتيجتك جاهزة، افتحها بكود المتابعين" : "")) + '</div></div>' +
         '<div class="stat-card"><div class="num">' + s.pteDone + '/' + (KALIMA.pte || []).length + '</div><div>أسئلة بنك الامتحانات محلولة</div></div>';
       view.appendChild(c);
       var perBook = el("div", "card");

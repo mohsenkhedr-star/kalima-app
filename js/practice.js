@@ -2212,6 +2212,8 @@
     if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1");
       c.querySelector("#report-detail").hidden = false;
       c.querySelector("#report-gate").hidden = true;
+      var pb=c.querySelector("#pl-print-report"); if(pb) pb.style.display="";
+      var pn=c.querySelector("#pl-print-note"); if(pn) pn.style.display="";
     } else c.querySelector("#report-msg").textContent = "الكود مش صح — هتلاقيه على صفحة فيسبوك.";
   });
   var again = mkEl("button", "btn btn-ghost", "أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺");
@@ -2222,9 +2224,13 @@
   // and keeps the report colours exact.
   var printBtn = mkEl("button", "btn btn-teal no-print", "🖨️ اطبع التقرير <span class='en-gloss'>· <bdi>Print Report</bdi></span>");
   printBtn.id = "pl-print-report";
+  if (!localStorage.getItem("kalimaFollowUnlocked")) printBtn.style.display = "none";
   printBtn.addEventListener("click", function () { window.print(); });
   c.appendChild(printBtn);
-  c.appendChild(mkEl("p", "muted no-print", "احفظ التقرير بصيغة PDF لمراجعته لاحقًا. <span class='ltr'>Save the report as a PDF to review it later.</span>"));
+  var printNote = mkEl("p", "muted no-print", "احفظ التقرير بصيغة PDF لمراجعته لاحقًا. <span class='ltr'>Save the report as a PDF to review it later.</span>");
+  printNote.id = "pl-print-note";
+  if (!localStorage.getItem("kalimaFollowUnlocked")) printNote.style.display = "none";
+  c.appendChild(printNote);
   // Animate the breakdown bars now that they are in the DOM.
   setTimeout(function () {
     c.querySelectorAll(".breakdown-fill[data-w]").forEach(function (bar) {
@@ -2699,7 +2705,9 @@
           var pctL = (legacy.score != null) ? legacy.score + "%" : "";
           var cardL = mkEl("div", "card center");
           cardL.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
-            "<p>مستواك: <b class='gold'>" + esc(legacy.level) + " — " + esc(levelAr(legacy.level)) + "</b>" + (pctL ? " · " + pctL : "") + (whenL ? " · " + esc(whenL) : "") + "</p>" +
+            (localStorage.getItem("kalimaFollowUnlocked")
+              ? "<p>مستواك: <b class='gold'>" + esc(legacy.level) + " — " + esc(levelAr(legacy.level)) + "</b>" + (pctL ? " · " + pctL : "") + (whenL ? " · " + esc(whenL) : "") + "</p>"
+              : "<p>🔑 نتيجتك جاهزة — افتحها بكود المتابعين من صفحة فيسبوك.</p>") +
             "<p class='muted'>هذه النتيجة من اختبار قديم، والنتيجة الكاملة غير محفوظة — أعد الاختبار لترى التفاصيل.</p>" +
             "<p><button class='btn btn-gold' id='pl-retake-legacy'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
           el.appendChild(cardL);
@@ -2711,7 +2719,9 @@
       try { when = new Date(saved.at).toLocaleDateString("ar-EG-u-nu-latn"); } catch (e) {}
       var card = mkEl("div", "card center");
       card.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
-        "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>" +
+        (localStorage.getItem("kalimaFollowUnlocked")
+          ? "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>"
+          : "<p>🔑 نتيجتك جاهزة — افتحها بكود المتابعين من صفحة فيسبوك.</p>") +
         "<p><button class='btn btn-gold' id='pl-show-last'>اعرض النتيجة</button> " +
         "<button class='btn btn-ghost' id='pl-retake'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
       el.appendChild(card);
