@@ -12,7 +12,8 @@ window.KALIMA_CONFIG = {
     price: 2.99,
     currency: "USD",
     period: "month",
-    provider: null, // TODO: plug in a payment provider (e.g. Stripe) when decided
+    provider: "stripe",
+    paymentLink: "https://buy.stripe.com/dRm8wP1go5oE8h593o2cg00",
   },
   BOOKS: [
     { id: "vol1", num: 1, titleEn: "Volume 1 — Everyday Connections", titleAr: "المجلد الأول — تواصل يومي", payhipPrice: 8.99, blurbEn: "40 chapters of real-life English: greetings, shopping, work, travel and more.", blurbAr: "40 فصل من الإنجليزية الحقيقية: تحيات، تسوق، شغل، سفر والمزيد." },

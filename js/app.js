@@ -849,7 +849,7 @@
       ds.forEach(function (d) { view.appendChild(dlgRow(d, { done: !!done[d.id] })); });
       var sub = el("div", "card center");
       sub.innerHTML = "<p>أكمل تدريبك على كل الحوارات والجمل والأفلام — الموقع مجانًا للتدريب والتعليم.</p>" +
-        '<a class="btn btn-gold" href="#/membership">اشترك — $4٫99/شهر</a>';
+        '<a class="btn btn-gold" href="#/membership">اشترك — $2.99/شهر</a>';
       view.appendChild(sub);
     });
   }
@@ -1386,16 +1386,14 @@
       '<div class="card" style="border:2px solid var(--gold)"><h3>⭐ اشتراك شهري — Full</h3><p class="price-tag">$' + sub.price.toFixed(2) + ' <small>/ شهر</small></p>' +
       "<ul><li>كل الحوارات الـ " + arDigits((KALIMA.content || []).length) + "</li><li>كل الجمل اليومية الـ " + arDigits((KALIMA.phrases || []).length) + " مع النطق والترجمة</li><li>كل أوضاع التدريب الـ 14</li><li>بنك التدريب على الامتحانات كامل (" + arDigits((KALIMA.pte || []).length) + " سؤال)</li><li>خطة الـ 30 يوم كاملة</li><li>تقدّمك محفوظ في حسابك على أي جهاز</li><li>إلغاء في أي وقت</li></ul>" +
       '<p><button class="btn btn-gold btn-block" id="btn-sub">اشترك — $' + sub.price.toFixed(2) + '/شهر</button></p>' +
-      '<p class="small muted">الدفع لم يُوصَّل بعد — لم يُحدَّد مزوّد الدفع (مثل Stripe) بعد. اضغط «اشترك» وسنسجّل اهتمامك ونُبلغك فور تفعيل الدفع. لن يتم أي خصم الآن.</p></div>' +
+      '<p class="small muted">الدفع آمن عبر Stripe. إلغاء في أي وقت.</p></div>' +
       "</div>" +
-      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $8٫99، الأجزاء $6٫99–$7٫99، المجموعة الكاملة $24٫99. الاشتراك الشهري للموقع منفصل عن شراء الكتب.</p></div>' +
+      '<div class="card"><h3>📚 الكتب (E-books)</h3><p>الكتب نفسها (PDF/EPUB التفاعلية) تُباع بشكل منفصل على <a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">Payhip — payhip.com/kalimaenglish</a>: المجلد الأول $8.99، الأجزاء $6.99–$7.99، المجموعة الكاملة $24.99. الاشتراك الشهري للموقع منفصل عن شراء الكتب.</p></div>' +
       (u ? '<div class="card"><h3>📷 صورتك · Your photo</h3><p class="muted">صورتك تظهر في تقرير نتيجة اختبار تحديد المستوى وفي حسابك. اضغط على المربع لرفع صورة من جهازك — وإلا يبقى فارغًا.</p><div class="report-photo" id="profile-photo">' + profilePhotoSquareHtml(null) + '</div></div>' : "");
     view.appendChild(wrap);
     if (u) wireProfilePhoto(wrap.querySelector("#profile-photo"));
     document.getElementById("btn-sub").addEventListener("click", function () {
-      Store.set("interest", { subscribe: true, at: Date.now() }).then(function () {
-        toast("تم! سجّلنا اهتمامك بالاشتراك — سنُبلغك فور توصيل الدفع");
-      });
+      window.open("https://buy.stripe.com/dRm8wP1go5oE8h593o2cg00", "_blank", "noopener");
     });
   }
 
@@ -1534,7 +1532,7 @@
       card.innerHTML =
         '<div class="line-en">' + esc(p.en) + "</div>" +
         "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" +
-        '<p><a class="btn btn-gold" href="#/membership">اشترك لتسمع هذه الجملة — $4٫99/شهر</a></p>';
+        '<p><a class="btn btn-gold" href="#/membership">اشترك لتسمع هذه الجملة — $2.99/شهر</a></p>';
       return card;
     }
     card.innerHTML =
