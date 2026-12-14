@@ -550,9 +550,7 @@
 
   // Western digits -> Arabic-Indic digits, for counts shown in Arabic text
   // (e.g. bank size). Keeps counts dynamic: they follow the loaded data.
-  function arDigits(n) {
-    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
-  }
+  function arDigits(n) { return Number(n).toLocaleString("en-US"); }
 
   /* ---------- gating ---------- */
   // Free dialogues (every 2nd per book — 50%, Task P) open WITHOUT an
@@ -596,7 +594,7 @@
       '<p class="ltr small muted">' + esc(b.titleEn) + "</p>" +
       "<p>" + esc(b.blurbAr) + "</p>" +
       "<p><span class='chip'>" + ds.length + " حوار</span>" +
-      "<span class='badge-free'>" + ds.filter(isFree).length + " مجانًا</span></p>" +
+      "</p>" +
       '<p><span class="price">الكتاب على Payhip: $' + b.payhipPrice.toFixed(2) + "</span> " +
       '<a href="' + CFG.PAYHIP_STORE + '" target="_blank" rel="noopener">اشترِ الكتاب</a></p>' +
       '<button class="btn btn-teal btn-block">افتح الحوارات</button>';
@@ -679,9 +677,9 @@
     hero.innerHTML =
       "<h1>تعلّم الإنجليزية من مواقف حقيقية مصوّرة 🎬</h1>" +
       "<p class='en-sub'>Learn English from real-life situations</p>" +
-      "<p class='hero-start'>ابدأ بالجمل اليومية — أقوى بداية للمذاكرة</p>" +
-      "<p class='en-sub hero-start-en'>Start with daily phrases</p>" +
-      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
+      "<p class='hero-start'>ابدأ باختبار مستواك — عشان تعرف تبدأ منين بالظبط</p>" +
+      "<p class='en-sub hero-start-en'>Start by finding your level</p>" +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d placement-hero-cta" href="#/placement">🎯 اختبر مستواك <span class="en-gloss">· <bdi>Find Your Level</bdi></span></a><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a></div>' +
       "<p>جمل يومية وحوارات من الحياة الحقيقية — صوت بريطاني وأمريكي، ترجمة ونطق، فيديو، تدريبات واختبارات. الموقع مجانًا للتدريب والتعليم.</p>" +
       "<p class='en-sub'>Daily phrases and real-life dialogues — British & American audio, translation, pronunciation, video, practice and tests.</p>" +
       '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://payhip.com/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
@@ -1612,7 +1610,7 @@
       });
       var sec = el("div", "card");
       var h = "<h3>" + esc(t.ar) + "</h3><p class='en-sub'>" + esc(t.en) + "</p>" +
-        "<p class='muted'>" + arDigits(total) + " جملة · " + arDigits(free) + " مجانًا</p><p>";
+        "<p class='muted'>" + arDigits(total) + " جملة</p><p>";
       t.cats.forEach(function (c) {
         h += "<a class='chip' href='#/phrases/" + encodeURIComponent(c) + "'>" + esc(catName(c)) + " — " + arDigits(phrasesOfCat(c).length) + "</a>";
       });
@@ -1632,7 +1630,7 @@
     if (!list.length) { vPhrases(); return; }
     view.appendChild(el("p", "", '<a href="#/phrases">← كل الجمل اليومية</a>'));
     view.appendChild(el("h2", "section-title", catName(cat)));
-    view.appendChild(el("p", "muted", arDigits(list.length) + " جملة · " + arDigits(list.filter(isPhraseFree).length) + " مجانًا (كل جملة ثانية)"));
+    view.appendChild(el("p", "muted", arDigits(list.length) + " جملة"));
     var ctl = el("div", "card");
     ctl.innerHTML = speedSelectorHtml();
     view.appendChild(ctl);
@@ -1796,7 +1794,7 @@
       "<h2>🎧 استمع إلى جمل هذه الصفحة</h2>" +
       "<p class='muted'>" + arDigits(items.length) + " جملة" +
       (free ? " · كلها مجانية من الكتاب" :
-        " · " + arDigits(freeIdx.length) + " مجانية تُسمع هنا" +
+        "" +
         (lockedCount ? " · " + arDigits(lockedCount) + " جملة للمشتركين لن تُقال أثناء التشغيل" : "")) + "</p>" +
       "<p class='small muted'>إذا لم يعمل الصوت تلقائيًا، اضغط زر التشغيل ▶ — الصوت بصوت إنجليزي بريطاني من جهازك.</p>";
     view.appendChild(head);
