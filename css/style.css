@@ -267,11 +267,13 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .vocab-search { flex: 1 1 220px; min-width: 0; }
 .vocab-filter { flex: 0 1 260px; min-width: 180px; width: auto; }
 .vocab-card { padding: 1.2rem 1.2rem; }
-.vocab-verb { font-size: 1.3rem; font-weight: 800; color: var(--teal); direction: ltr; text-align: center; line-height: 1.4; }
-.vocab-meaning { font-size: 1rem; text-align: center; }
-.vocab-example { font-size: .95rem; direction: ltr; text-align: left; color: #33413f; background: #f6f4ec; border-radius: 8px; padding: .5rem .7rem; }
-.vocab-source { font-size: .92rem; color: var(--muted); text-align: center; }
-.vocab-badge { display: inline-block; background: var(--gold-2); color: var(--teal); font-weight: 800; font-size: .88rem; border-radius: 20px; padding: .15em .7em; }
+.vocab-verb { font-size: clamp(1.35rem, 4.5vw, 1.55rem); font-weight: 800; color: var(--teal); direction: ltr; text-align: center; line-height: 1.45; }
+.vocab-meaning { font-size: clamp(1.08rem, 3.5vw, 1.18rem); line-height: 1.75; text-align: center; }
+/* Mohsen 2026-12-15: example sentence was too small to read comfortably —
+   bumped from .95rem to a responsive ~1.2rem with roomier line-height. */
+.vocab-example { font-size: clamp(1.12rem, 3.8vw, 1.28rem); line-height: 1.75; font-weight: 600; direction: ltr; text-align: left; color: #22332f; background: #f6f4ec; border-radius: 10px; padding: .75rem .95rem; }
+.vocab-source { font-size: 1rem; line-height: 1.7; color: var(--muted); text-align: center; }
+.vocab-badge { display: inline-block; background: var(--gold-2); color: var(--teal); font-weight: 800; font-size: .95rem; border-radius: 20px; padding: .15em .7em; }
 
 /* ---------- round 3.1 — home statistics strip (Task K) ---------- */
 /* Live counts from the loaded data; gold numbers on deep teal, Arabic label
@@ -816,3 +818,6 @@ body.route-home .grid-2{grid-template-columns:repeat(auto-fill,minmax(272px,1fr)
 /* v3.65 green section-card icons (preview design) */
 .mode-card .card-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:.55rem;background:linear-gradient(145deg,#14635f,#0b3b3a);color:#e3b505;box-shadow:0 6px 16px rgba(11,59,58,.35)}
 .mode-card .card-icon svg{width:27px;height:27px}
+.clip-catch{width:100%;font-size:1.1rem;line-height:1.7;padding:.6rem;border:1px solid var(--line,#ddd);border-radius:10px;margin:.4rem 0 .6rem;box-sizing:border-box}
+.clip-catch-feedback p{margin:.3rem 0;line-height:1.8}
+.clip-reveal:disabled{opacity:.45;cursor:not-allowed}
