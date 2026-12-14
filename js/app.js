@@ -1,5 +1,5 @@
 // KALIMA website — core app (v1). Vanilla JS SPA, hash router.
-// Data: content.json (229 dialogues), media.json, pte.json, plan.json.
+// Data: content.json (704 dialogues), media.json, pte.json, plan.json.
 // Practice views (hub/modes/placement/vocab/exam bank/challenge) live in js/practice.js.
 (function () {
   "use strict";
@@ -2137,7 +2137,7 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json").then(function (r) { return r.json(); }),
+      fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       fetch("data/pte.json?v=3.35").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
