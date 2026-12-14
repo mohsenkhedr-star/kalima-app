@@ -21,7 +21,7 @@
 
   function loadClips() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/clips.json?v=3.28").then(function (r) {
+    return fetch("data/clips.json?v=3.68").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (items) { cache = items; return items; });
@@ -344,6 +344,12 @@
     card.className = "card clip-card";
     card.setAttribute("data-clip-id", clip.id);
     var answered = false;
+    var phraseLine = -1;
+    (clip.lines || []).forEach(function (l, i) {
+      if (phraseLine < 0 && l.en.toLowerCase().indexOf((clip.question.phrase || "").toLowerCase()) !== -1) phraseLine = i;
+    });
+    var phraseSpeaker = phraseLine >= 0 ? clip.lines[phraseLine].speaker : "";
+    var phraseWords = words(clip.question.phrase).length;
 
     var h = '<div><span class="news-badge" style="background:#6d28d9">' + esc(clip.kindAr) + '</span> ' +
       '<span class="news-badge" style="background:#0e7490">' + esc(clip.level) + '</span></div>' +
@@ -359,14 +365,26 @@
       '<button class="btn btn-ghost clip-sp" data-r="1" type="button">1x طبيعي</button></span>' +
       '<div class="clip-progress"><div class="clip-progress-bar"></div></div>' +
       '<span class="clip-time muted small"></span></div>' +
-      '<div class="clip-q"><h4>✍️ اكتب العبارة الأساسية اللي اتقالت</h4>' +
-      '<p class="muted small">استمع إلى المقطع القصير ثم اكتب العبارة الأساسية كما سمعتها بالضبط.</p>' +
-      '<input class="clip-input ltr" type="text" dir="ltr" autocomplete="off" ' +
-      'placeholder="Type the phrase you heard…" aria-label="اكتب العبارة التي سمعتها">' +
+      '<div class="clip-q"><h4>🎧 اكتب الجمل اللي قدرت تلقطها</h4>' +
+      '<p class="muted small">المقطع فيه ' + clip.lines.length + ' جمل/أجزاء حوار. شاهد واستمع أكثر من مرة، ' +
+      'واكتب كل جملة قدرت تلقطها (جملة في كل سطر). هنحسب لك كم جملة لقطت ودرجتك، ' +
+      'وبعد المحاولة — أو لو استسلمت — تقدر تفتح نص المقطع الكامل.</p>' +
+      '<textarea class="clip-catch ltr" dir="ltr" rows="4" autocomplete="off" ' +
+      'placeholder="Type the sentences you could catch, one per line…" aria-label="اكتب الجمل التي استطعت التقاطها"></textarea>' +
       '<div class="clip-row">' +
-      '<button class="btn btn-gold clip-check" type="button">تحقّق من إجابتي</button>' +
+      '<button class="btn btn-gold clip-catch-check" type="button">تحقّق: كم جملة لقطت؟</button>' +
       '<button class="btn btn-ghost clip-replay" type="button">↺ إعادة المقطع</button>' +
-      '<button class="btn btn-ghost clip-reveal" type="button">إظهار النص</button>' +
+      '<button class="btn btn-ghost clip-giveup" type="button">🏳️ استسلمت — أظهر النص</button>' +
+      '</div><div class="clip-catch-feedback" aria-live="polite"></div></div>' +
+      '<div class="clip-q"><h4>🎯 عبارة مستهدفة من المقطع</h4>' +
+      '<p class="muted small">ركّز الآن على عبارة واحدة محددة' +
+      (phraseSpeaker ? ' قالها <b class="ltr">' + esc(phraseSpeaker) + '</b>' : '') +
+      ' ومعناها: «' + esc(clip.question.meaningAr) + '» (' + phraseWords + ' كلمات). اكتبها كما سمعتها بالضبط.</p>' +
+      '<input class="clip-input ltr" type="text" dir="ltr" autocomplete="off" ' +
+      'placeholder="Type the target phrase…" aria-label="اكتب العبارة المستهدفة">' +
+      '<div class="clip-row">' +
+      '<button class="btn btn-gold clip-check" type="button">تحقّق من العبارة</button>' +
+      '<button class="btn btn-ghost clip-reveal" type="button" disabled title="يُفتح بعد محاولة أو استسلام">📜 إظهار نص المقطع</button>' +
       '</div><div class="clip-feedback" aria-live="polite"></div></div>' +
       '<div class="shdw-panel">' +
       '<h4>🎙️ تدريب الترديد · <span class="ltr">Shadowing</span></h4>' +
@@ -374,7 +392,7 @@
       'محاولًا تقليد النطق والإيقاع. لن تظهر العبارة المستهدفة قبل محاولتك حتى لا تفسد سؤال الاستماع أعلاه؛ ' +
       'ويمكنك إظهارها إن أردت القراءة مع الصوت.</p>' +
       '<ol class="shdw-steps">' +
-      '<li><b>استمع إلى العبارة:</b> شغّل المقطع بالسرعة التي اخترتها أعلاه، وركّز على العبارة الأساسية.' +
+      '<li><b>استمع إلى العبارة:</b> شغّل المقطع بالسرعة التي اخترتها أعلاه، وركّز على العبارة المستهدفة.' +
       '<div class="shdw-row">' +
       '<button class="btn btn-gold shdw-listen" type="button">▶ استمع إلى المقطع</button>' +
       '<button class="btn btn-ghost shdw-slow" type="button">🐢 إعادة بطيئة 0.5x</button>' +
@@ -416,6 +434,8 @@
     card.innerHTML = h;
 
     var video = card.querySelector(".clip-video");
+    video.volume = 1; video.muted = false;
+    try { video.preservesPitch = true; } catch (e) {}
     var input = card.querySelector(".clip-input");
     var feedback = card.querySelector(".clip-feedback");
     var script = card.querySelector(".clip-script");
@@ -633,9 +653,65 @@
     shdwRecordBtn.addEventListener("click", shdwStart);
     shdwRetryBtn.addEventListener("click", shdwStart);
 
-    card.querySelector(".clip-reveal").addEventListener("click", function () {
+    var revealBtn = card.querySelector(".clip-reveal");
+    function unlockScript() {
+      revealBtn.disabled = false;
+      revealBtn.removeAttribute("title");
+    }
+    function showScript() {
+      unlockScript();
+      script.style.display = "";
+      revealBtn.textContent = "إخفاء نص المقطع";
+    }
+    revealBtn.addEventListener("click", function () {
+      if (revealBtn.disabled) return;
       script.style.display = script.style.display === "none" ? "" : "none";
-      this.textContent = script.style.display === "none" ? "إظهار النص" : "إخفاء النص";
+      this.textContent = script.style.display === "none" ? "📜 إظهار نص المقطع" : "إخفاء نص المقطع";
+    });
+    card.querySelector(".clip-giveup").addEventListener("click", function () {
+      showScript();
+      script.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    // Catch-sentences scoring: fuzzy match each typed sentence to best transcript line.
+    card.querySelector(".clip-catch-check").addEventListener("click", function () {
+      var fb = card.querySelector(".clip-catch-feedback");
+      var typed = card.querySelector(".clip-catch").value.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (!typed.length) {
+        fb.innerHTML = '<p class="clip-fb-warn">اكتب جملة واحدة على الأقل مما لقطته، أو اضغط «استسلمت» لإظهار النص.</p>';
+        return;
+      }
+      var used = {}, results = [];
+      typed.forEach(function (t) {
+        var best = -1, bestPct = 0;
+        clip.lines.forEach(function (l, i) {
+          if (used[i]) return;
+          var d = diffWords(t, l.en);
+          var pct = d.total ? d.matched / d.total : 0;
+          // also credit catching a long phrase inside a line
+          var tw = words(t), lw = words(l.en);
+          var hit = tw.filter(function (w) { return lw.indexOf(w) !== -1; }).length;
+          pct = Math.max(pct, tw.length ? (hit / tw.length) * Math.min(1, tw.length / Math.max(3, lw.length)) : 0);
+          if (pct > bestPct) { bestPct = pct; best = i; }
+        });
+        if (best >= 0 && bestPct >= 0.5) { used[best] = true; results.push({ t: t, line: best, pct: Math.round(bestPct * 100) }); }
+        else results.push({ t: t, line: -1, pct: Math.round(bestPct * 100) });
+      });
+      var caught = results.filter(function (r) { return r.line >= 0; }).length;
+      var total = clip.lines.length;
+      var score = Math.round(results.reduce(function (a, r) { return a + (r.line >= 0 ? r.pct : 0); }, 0) / total);
+      var html = '<p class="' + (caught === total ? "clip-fb-ok" : caught ? "clip-fb-near" : "clip-fb-bad") + '">' +
+        (caught === total ? "✅ مذهل! " : caught ? "👏 أحسنت! " : "💪 محاولة جيدة — ") +
+        "لقطت <b>" + caught + " من " + total + "</b> جمل/أجزاء، ودرجتك <b>" + score + "%</b>.</p>";
+      results.forEach(function (r) {
+        html += r.line >= 0
+          ? '<p>✅ <span class="ltr">“' + esc(r.t) + '”</span> — مطابقة ' + r.pct + '% للجملة رقم ' + (r.line + 1) + '.</p>'
+          : '<p>❓ <span class="ltr">“' + esc(r.t) + '”</span> — لم نجدها بهذا الشكل في النص؛ قارنها بالنص الكامل أدناه.</p>';
+      });
+      var missed = clip.lines.map(function (l, i) { return i; }).filter(function (i) { return !used[i]; });
+      if (missed.length) html += '<p class="muted">فاتتك الجمل أرقام: ' + missed.map(function (i) { return i + 1; }).join("، ") +
+        ' — افتح النص الكامل وقارن، ثم أعد الاستماع وركّز عليها.</p>';
+      fb.innerHTML = html;
+      unlockScript();
     });
 
     function check() {
@@ -667,7 +743,7 @@
       }
       html += '<p class="muted">💡 ' + esc(clip.question.note) + '</p>';
       feedback.innerHTML = html;
-      if (!answered) { answered = true; script.style.display = ""; }
+      if (!answered) { answered = true; unlockScript(); }
     }
     // Comprehension MCQs (2-3 per clip) with teaching feedback
     var comp = card.querySelector(".clip-comp");
