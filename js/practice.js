@@ -948,8 +948,8 @@
       "<p class='explain-en ltr'><b>How to build your answer:</b> " + tipEn + "</p></div>";
   }
   function skipExplainHtml() {
-    return "<div class='explain-block'><p>تم تخطي هذا السؤال، ولن يُحتسب في النتيجة.</p>" +
-      "<p class='explain-en'>This question was skipped and will not count toward your result.</p></div>";
+    return "<div class='explain-block'><p>تم تخطي هذا السؤال، ويُحتسب إجابة خاطئة (0) في النتيجة.</p>" +
+      "<p class='explain-en'>This question was skipped and counts as a wrong answer (0) in your result.</p></div>";
   }
   // Round 3.13: question kind + short label, shared by the per-answer
   // detail records (detailed mistakes report) and by skipped answers.
@@ -1783,6 +1783,15 @@
   function renderPlacementResults(container, result, onRetake) {
     var level = result.level, pct = result.pct, correct = result.correct,
         total = result.total, skippedN = result.skippedN, recDay = result.recDay;
+    // Skipped = wrong: recompute from answers so old saved reports
+    // (skipped excluded) are corrected too. Denominator = all questions.
+    if (result.answers && result.answers.length) {
+      total = result.answers.length;
+      correct = result.answers.filter(function (a) { return a.ok; }).length;
+      skippedN = result.answers.filter(function (a) { return a.skipped || a.score == null; }).length;
+      pct = total ? Math.round((correct / total) * 100) : 0;
+      level = levelFor(pct); recDay = stageDayFor(level);
+    }
     // Back from a guidance link must land back on THIS screen, not the
     // intro: any link clicked inside the results arms a session flag that
     // renderPlacement() reads (and clears) on its next render. Buttons
@@ -1821,9 +1830,9 @@
   }
   // Per-skill average (null when the skill was fully skipped).
   function skillAvg(s) {
-    var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
+    var rs = result.answers.filter(function (a) { return a.skill === s; });
     if (!rs.length) return null;
-    return Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+    return Math.round(rs.reduce(function (x, r) { return x + (r.score || 0); }, 0) / rs.length);
   }
   function skillPie(s) {
     // Round 3.15 §4: slimmer ring — rO 50 / rI 35 (band 15, ~a third
@@ -2016,14 +2025,14 @@
     }
     out += PLACEMENT_SKILLS.map(function (s) {
       var as = result.answers.filter(function (a) { return a.skill === s; });
-      var scored = as.filter(function (a) { return a.score != null; });
+      var scored = as; // skipped count as wrong (score 0 / legacy null)
       var okN = scored.filter(function (a) { return a.ok; }).length;
       var wrong = scored.filter(function (a) { return !a.ok; });
       var skipped = as.filter(function (a) { return a.skipped; });
       // Round 3.14: the skill's level (from its average, via the existing
       // CEFR mapping — no new mapping) shows in the section header and
       // as a fifth column in the counts table.
-      var avg = scored.length ? Math.round(scored.reduce(function (x, r) { return x + r.score; }, 0) / scored.length) : null;
+      var avg = scored.length ? Math.round(scored.reduce(function (x, r) { return x + (r.score || 0); }, 0) / scored.length) : null;
       var skLvl = avg == null ? "متخطَّى" : levelChip(siteLevelForCeFR(levelFor(avg)));
       var sec = "<div class='detail-skill' style='border-inline-start:4px solid " + SKILL_COLORS[s] + "'>" +
         "<h4><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span>" + PLACEMENT_NAMES[s] + " · " + PIE_NAMES_EN[s] + " <span class='detail-skill-level'>· " + (avg == null ? "متخطَّى" : "مستواك: " + skLvl) + "</span></h4>" +
@@ -2037,7 +2046,7 @@
       if (skipped.length) {
         var labels = skipped.map(function (a) { return (a.detail && a.detail.label) || ""; }).filter(Boolean);
         sec += "<p class='detail-skipped'>تم تخطي: " + (labels.length ? esc(labels.join("، ")) : skipped.length + " أسئلة") + "</p>" +
-          "<p class='detail-en'>Skipped questions are not counted in the result.</p>";
+          "<p class='detail-en'>Skipped questions count as wrong answers (0) in the result.</p>";
       }
       sec += "<p class='detail-mistakes-title'>الأخطاء والتصحيح · Mistakes &amp; corrections:</p>";
       if (!hasDetail) {
@@ -2102,7 +2111,7 @@
   // Round 3.2 (bug 4): one short formal-Arabic + English feedback
   // sentence per skill, reflecting that skill's result.
   function skillFeedback(avg, skipped) {
-    if (skipped) return { ar: "تم تخطي هذه المهارة، ولن تُحتسب في النتيجة — جرّبها في المرة القادمة.", en: "This skill was skipped and does not count toward your result — try it next time." };
+    if (skipped) return { ar: "تم تخطي أسئلة هذه المهارة وتُحتسب خاطئة (0) — جرّبها في المرة القادمة.", en: "This skill was skipped and counts as 0 — try it next time." };
     if (avg >= 70) return { ar: "أداء قوي في هذه المهارة — واصل التقدم بنفس المستوى.", en: "Strong performance in this skill — keep it up." };
     if (avg >= 40) return { ar: "أداء مقبول في هذه المهارة — يحتاج إلى مزيد من التدريب.", en: "Fair performance in this skill — it needs more practice." };
     return { ar: "هذه المهارة تحتاج إلى تركيز وتدريب إضافي.", en: "This skill needs focused practice." };
@@ -2157,25 +2166,25 @@
       weak: { ar: "استمع إلى الحوارين التاليين وكرر كل سطر بصوت عالٍ بعد سماعه، ثم أعد الاستماع دون قراءة الترجمة.", en: "Listen to the two dialogues below and repeat each line aloud after hearing it, then listen again without reading the translation." },
       medium: { ar: "استمع إلى الحوار التالي دون قراءة الترجمة أولاً، وكرر الأسطر التي فاتتك حتى تسمعها بوضوح.", en: "Listen to the dialogue below without reading the translation first, and repeat the lines you missed until you hear them clearly." },
       strong: { ar: "أداء ممتاز في الاستماع — تحدَّ نفسك بحوار أصعب وبأسئلة بنك الامتحانات.", en: "Excellent listening — challenge yourself with a harder dialogue and the exam bank." },
-      skipped: { ar: "تم تخطي مهارة الاستماع في هذا الاختبار — جرّبها الآن بالاستماع والتكرار.", en: "Listening was skipped in this test — try it now with listen and repeat." }
+      skipped: { ar: "أسئلة مهارة الاستماع المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بالاستماع والتكرار.", en: "Listening was skipped in this test — try it now with listen and repeat." }
     },
     Reading: {
       weak: { ar: "اقرأ الفقرة ببطء، وابحث عن الإجابة داخل الفقرة نفسها قبل أن تختار، ثم راجع بطاقات الأفعال المركبة والتعابير — احفظ خمسة أفعال جديدة كل يوم مع أمثلتها ولاحظها في الحوارات.", en: "Read the passage slowly and find the answer inside the passage itself before choosing. Then review the phrasal-verb and idiom cards — learn five new verbs a day with their examples and notice them in the dialogues." },
       medium: { ar: "اقرأ الفقرة بتركيز، وحدد الفكرة الرئيسية قبل الإجابة عن الأسئلة، وراجع الأفعال المركبة التي أخطأت فيها بالبطاقات السريعة.", en: "Read the passage carefully and identify the main idea before answering the questions, and drill the phrasal verbs you got wrong with the flashcards." },
       strong: { ar: "أداء ممتاز في القراءة — تحدَّ نفسك بفقرة أصعب وبأسئلة القراءة في بنك الامتحانات، وبتعابير جديدة.", en: "Excellent reading — challenge yourself with a harder passage and the reading questions in the exam bank, and with new idioms." },
-      skipped: { ar: "تم تخطي مهارة القراءة في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الفقرات.", en: "Reading was skipped in this test — try it now with the passage comprehension questions." }
+      skipped: { ar: "أسئلة مهارة القراءة المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الفقرات.", en: "Reading was skipped in this test — try it now with the passage comprehension questions." }
     },
     Speaking: {
       weak: { ar: "سجّل كل سطر بصوتك وقارن نطقك بالنموذج، وكرر الأسطر التي حصلت فيها على درجة منخفضة، وابدأ بالحوار التالي.", en: "Record each line in your own voice and compare your pronunciation with the model, repeat the lines you scored low on, and start with the dialogue below." },
       medium: { ar: "سجّل الحوار التالي سطراً سطراً، وركز على نطق الكلمات التي صعُبت عليك.", en: "Record the dialogue below line by line, focusing on the words you found hard to pronounce." },
       strong: { ar: "أداء ممتاز في التحدث — تحدَّ نفسك بتقليد المشهد كاملاً وبالاختبار المختلط.", en: "Excellent speaking — challenge yourself by shadowing the whole scene and taking the mixed challenge test." },
-      skipped: { ar: "تم تخطي مهارة التحدث في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
+      skipped: { ar: "أسئلة مهارة التحدث المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
     },
     Writing: {
       weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على «املأ الفراغ» لتحسين ترتيب الكلمات والقواعد، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise fill-in-the-blank for word order and grammar, and start with the dialogue below." },
       medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك الخاصة، ثم راجع عدد الكلمات والكلمات المفتاحية، وأعد أسئلة «املأ الفراغ» التي أخطأت فيها.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords, and redo the fill-in-the-blank questions you got wrong." },
       strong: { ar: "أداء ممتاز في الكتابة — تحدَّ نفسك بالاختبار المختلط وبأسئلة الكتابة في بنك الامتحانات.", en: "Excellent writing — challenge yourself with the mixed challenge test and the writing questions in the exam bank." },
-      skipped: { ar: "تم تخطي مهارة الكتابة في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
+      skipped: { ar: "أسئلة مهارة الكتابة المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
     }
   };
   function guideLinks(s, band) {
@@ -2282,13 +2291,13 @@
     "<p class='muted ltr'>You answered <b>" + correct + " out of " + total + "</b> questions correctly (" + pct + "%)." + (skippedN ? " " + skippedN + " question" + (skippedN > 1 ? "s" : "") + " skipped." : "") + "</p>" +
     breakdownHtml() +
     PLACEMENT_SKILLS.map(function (s) {
-      var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
+      var rs = result.answers.filter(function (a) { return a.skill === s; });
       if (!rs.length) {
         var fbSk = skillFeedback(0, true);
         return "<div class='skill-bar-row'><div class='skill-bar-label'><span><span class='pie-swatch' style='background:" + SKILL_COLORS[s] + "'></span> " + PLACEMENT_NAMES[s] + "</span><span>متخطَّى</span></div>" +
           "<p class='skill-feedback'>" + fbSk.ar + "</p><p class='skill-feedback-en ltr'>" + fbSk.en + "</p>" + guideHtml(s, rs, 0, 0) + "</div>";
       }
-      var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+      var a = Math.round(rs.reduce(function (x, r) { return x + (r.score || 0); }, 0) / rs.length);
       var okN = rs.filter(function (r) { return r.ok; }).length;
       var fb = skillFeedback(a, false);
       // Round 3.14: the skill's level (from its average, via the existing
@@ -2563,9 +2572,9 @@
   function buildImprovePlan(result) {
     var avgs = {}, skipped = {};
     PLACEMENT_SKILLS.forEach(function (s) {
-      var rs = (result.answers || []).filter(function (a) { return a.skill === s && a.score != null; });
+      var rs = (result.answers || []).filter(function (a) { return a.skill === s; });
       if (!rs.length) { avgs[s] = null; skipped[s] = true; }
-      else avgs[s] = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+      else avgs[s] = Math.round(rs.reduce(function (x, r) { return x + (r.score || 0); }, 0) / rs.length);
     });
     var order = PLACEMENT_SKILLS.slice().sort(function (a, b) {
       return (avgs[a] == null ? 0 : avgs[a]) - (avgs[b] == null ? 0 : avgs[b]);
@@ -3372,7 +3381,7 @@
           repSkip.addEventListener("click", function () {
             if (repDone) return;
             repDone = true;
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: null, skipped: true,
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: "repeat-sentence", skipped: true, label: qShortLabel(q) } });
             fb.innerHTML = skipExplainHtml();
             repBtn.disabled = true; repRec.disabled = true; repType.disabled = true; repSkip.disabled = true; repTa.disabled = true;
@@ -3458,7 +3467,7 @@
           skipBtn.addEventListener("click", function () {
             if (doneSpeak) return;
             doneSpeak = true;
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: null, skipped: true,
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: qKind(q), skipped: true, label: qShortLabel(q) } });
             fb.innerHTML = skipExplainHtml();
             recBtn.disabled = true; skipBtn.disabled = true;
@@ -3515,7 +3524,7 @@
           skipW.addEventListener("click", function () {
             if (doneWrite) return;
             doneWrite = true;
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: null, skipped: true,
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: "write", skipped: true, label: q.prompt } });
             fb.innerHTML = skipExplainHtml();
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
@@ -3735,15 +3744,14 @@
         stage.appendChild(box);
       }
       function finish() {
-        // Skipped questions (score null) are excluded from the average and
-        // from the level — never divide by zero.
-        var scored = answers.filter(function (a) { return a.score != null; });
+        // Skipped questions count as WRONG (0): denominator is ALL
+        // questions in the test (25), never only answered ones.
         var correct = answers.filter(function (a) { return a.ok; }).length;
-        var total = scored.length;
+        var total = answers.length;
         var pct = total ? Math.round((correct / total) * 100) : 0;
         var level = levelFor(pct);
         var recDay = stageDayFor(level);
-        var skippedN = answers.length - total;
+        var skippedN = answers.filter(function (a) { return a.skipped; }).length;
         var result = { level: level, pct: pct, correct: correct, total: total,
           skippedN: skippedN, recDay: recDay, answers: answers, at: Date.now() };
         Store.savePlacement(level, pct);
@@ -4431,16 +4439,16 @@
         }
       }
       function finish() {
-        var scored = results.filter(function (r) { return r.score != null; });
-        var avg = scored.length ? Math.round(scored.reduce(function (a, r) { return a + r.score; }, 0) / scored.length) : 0;
+        var scored = results; // skipped count as 0
+        var avg = scored.length ? Math.round(scored.reduce(function (a, r) { return a + (r.score || 0); }, 0) / scored.length) : 0;
         var skills = ["Reading", "Writing", "Listening", "Speaking"];
         var skillNames = { Reading: "قراءة", Writing: "كتابة", Listening: "استماع", Speaking: "تحدث" };
         var html = "<p style='font-size:1.6rem'>نتيجتك الكلية: <b class='gold'>" + avg + "%</b></p>" +
-          "<p class='muted'>(" + scored.length + " سؤال محسوب" + (results.length - scored.length ? " · " + (results.length - scored.length) + " متخطَّى" : "") + ")</p>" +
+          "<p class='muted'>(" + scored.length + " سؤال" + (results.length - scored.length ? " · " + (results.length - scored.length) + " متخطَّى" : "") + ")</p>" +
           skills.map(function (s) {
             var rs = scored.filter(function (r) { return r.skill === s; });
             if (!rs.length) return "<p>" + skillNames[s] + ": — (لا توجد أسئلة)</p>";
-            var a = Math.round(rs.reduce(function (x, r) { return x + r.score; }, 0) / rs.length);
+            var a = Math.round(rs.reduce(function (x, r) { return x + (r.score || 0); }, 0) / rs.length);
             return "<p>" + skillNames[s] + " — " + a + "%</p><div class='progress-bar'><div style='width:" + a + "%'></div></div>";
           }).join("");
         Store.set("challenge", { score: avg, at: Date.now() });
