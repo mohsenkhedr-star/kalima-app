@@ -704,11 +704,15 @@
     // moves to a second row underneath. (Nav item unchanged.)
     hero.innerHTML =
       "<p class='hero-start'>تعلّم الإنجليزية كما تُقال في الحياة اليومية</p>" +
-      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><a class="btn btn-ghost" href="#/books">📚 تصفّح الأقسام</a></div>' +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><button class="btn btn-ghost" type="button" id="btn-browse-sections">🧭 تصفّح الأقسام</button></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
       '<div class="cta-row"><a class="btn btn-ghost support-btn" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener">❤️ ادعم KALIMA — الموقع مجاني والدعم اختياري</a></div>' +
       '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
+    hero.querySelector("#btn-browse-sections").addEventListener("click", function () {
+      var t = document.getElementById("learning-sections");
+      if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     // Task K: site statistics strip — every number is computed LIVE from
     // the loaded data, never hardcoded, so the strip grows automatically
@@ -838,16 +842,16 @@
     view.appendChild(el("p", "en-sub", "Suggested dialogue of the day"));
     view.appendChild(dlgRow(pick));
 
-    var h3 = el("h2", "section-title", "ابدأ من هنا");
+    var h3 = el("h2", "section-title", "أقسام التعلم"); h3.id = "learning-sections";
     view.appendChild(h3);
-    view.appendChild(el("p", "en-sub", "Start here"));
+    view.appendChild(el("p", "en-sub", "Learning sections — choose where to start"));
     var grid = el("div", "grid grid-2");
     var CARD_ICONS = {"#/phrases": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/></svg>", "#/clips": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M2 9h20M7 4v5M17 4v5M10 13.5l5 2.5-5 2.5z\"/></svg>", "#/news": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9\"/><path d=\"M18 14h-8M15 18h-5M10 6h8v4h-8z\"/></svg>", "#/podcast": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z\"/></svg>", "#/phrasals": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/></svg>", "#/collocations": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>", "#/idioms": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/></svg>", "#/books": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/></svg>", "#/practice": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>", "#/plan": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4\"/></svg>", "#/vocab": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/></svg>", "#/exam": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 10 12 5 2 10l10 5 10-5z\"/><path d=\"M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5\"/><path d=\"M22 10v6\"/></svg>"};
     [["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
      ["#/clips", "🎬", "تعلم من الأفلام", "Learn from Movies", "مقاطع قصيرة من أفلام ومسلسلات مع أسئلة فهم وتدريب ترديد"],
      ["#/news", "📰", "أخبار اليوم", "Live News", "أخبار اليوم بالإنجليزية المبسطة مع عبارات من الميديا"],
      ["#/podcast", "🎧", "Podcast", "Podcast", "حلقات إنجليزية مبسطة مع النص والكلمات المفتاحية وأسئلة فهم"],
-     ["#/books", "📚", "كتبي", "My Books", "تصفّح الكتب وافتح الحوارات المصورة"],
+     ["#/books", "📚", "مجموعات الحوارات", "Dialogue Collections", arDigits(CFG.BOOKS.length) + " مجموعات فيها " + arDigits((KALIMA.content || []).length) + " حوار مصوّر موزّع عليها — افتح مجموعة وتدرّب"],
      ["#/practice", "🏋️", "تدرّب", "Practice", "14 وضع تدريب: استماع، نطق، كتابة، مفردات"],
      ["#/plan", "🗓️", "خطتي — 30 يوم", "My 30-Day Plan", "خطة يومية تُوصلك إلى الطلاقة خطوة بخطوة"],
      ["#/vocab", "🃏", "كلماتي", "My Words", "بطاقات الأفعال المركبة والتعابير"],
@@ -870,8 +874,8 @@
   }
 
   function vBooks() {
-    view.appendChild(el("h2", "section-title", bi("كتبي — " + arDigits(CFG.BOOKS.length) + " كتب · " + arDigits((KALIMA.content || []).length) + " حوار", "My Books")));
-    view.appendChild(el("p", "muted", "الموقع مجانًا للتدريب والتعليم — افتح الحوارات وتدرّب دون حساب. الكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("h2", "section-title", bi("مجموعات الحوارات — " + arDigits(CFG.BOOKS.length) + " مجموعات · " + arDigits((KALIMA.content || []).length) + " حوار", "Dialogue Collections")));
+    view.appendChild(el("p", "muted", "الحوارات الـ" + arDigits((KALIMA.content || []).length) + " موزّعة على " + arDigits(CFG.BOOKS.length) + " مجموعات حسب الموضوع والمستوى — افتح أي مجموعة وتدرّب على حواراتها. الموقع مجانًا للتدريب والتعليم، والكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
     view.appendChild(grid);
