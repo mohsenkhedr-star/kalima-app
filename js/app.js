@@ -718,6 +718,46 @@
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
 
+    // v3.36: عبارة اليوم (flip card) + تحدي الدقيقة (one quick MCQ)
+    (function(){
+      var pool=(KALIMA.phrases||[]); if(!pool.length) return;
+      var now=new Date(), seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+      var ph=pool[seed%pool.length];
+      var wrap=el("div","daily-duo");
+      wrap.innerHTML=
+        "<div class='daily-card flip' id='daily-flip' role='button' tabindex='0'>"+
+        "<div class='daily-tag'>✨ عبارة اليوم</div>"+
+        "<div class='daily-en' dir='ltr'>"+esc(ph.en)+"</div>"+
+        "<div class='daily-hint'>خمّن المعنى… ثم اضغط لتكشفه</div>"+
+        "<div class='daily-ar' hidden>"+esc(ph.ar)+"</div>"+
+        "<button class='btn btn-ghost daily-say' type='button'>🔊 اسمعها</button></div>"+
+        "<div class='daily-card' id='minute-card'><div class='daily-tag'>⏱️ تحدي الدقيقة</div><div id='minute-body'></div></div>";
+      view.appendChild(wrap);
+      var flip=wrap.querySelector("#daily-flip");
+      flip.addEventListener("click",function(e){
+        if(e.target.closest(".daily-say")){ if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(ph.en);u.lang="en-GB";speechSynthesis.speak(u);} return; }
+        var ar=flip.querySelector(".daily-ar"), hint=flip.querySelector(".daily-hint");
+        ar.hidden=!ar.hidden; hint.hidden=!ar.hidden;
+      });
+      var q=pool[(seed*13+7)%pool.length];
+      var opts=[q]; var i=1;
+      while(opts.length<4){ var c=pool[(seed*29+i*101)%pool.length]; if(opts.indexOf(c)<0) opts.push(c); i++; }
+      opts.sort(function(a,b){return ((seed+a.id.charCodeAt(3))%7)-((seed+b.id.charCodeAt(3))%7);});
+      var body=wrap.querySelector("#minute-body");
+      body.innerHTML="<p class='minute-q'>ما معنى هذه العبارة؟</p><div class='daily-en' dir='ltr'>"+esc(q.en)+"</div>"+
+        opts.map(function(o){return "<button class='btn btn-ghost minute-opt' type='button' data-id='"+esc(o.id)+"'>"+esc(o.ar)+"</button>";}).join("")+
+        "<div class='minute-fb' hidden></div>";
+      body.querySelectorAll(".minute-opt").forEach(function(b){
+        b.addEventListener("click",function(){
+          var ok=b.getAttribute("data-id")===q.id, fb=body.querySelector(".minute-fb");
+          fb.hidden=false;
+          fb.innerHTML= ok? "✅ أحسنت! المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على المزيد ←</a>"
+                         : "❌ ليست هذه. المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على المزيد ←</a>";
+          body.querySelectorAll(".minute-opt").forEach(function(x){x.disabled=true;});
+        });
+      });
+    })();
+
     // Daily News English (free section): homepage card, today's top 3.
     if (window.News) {
       var newsHome = el("div", "news-home-slot");

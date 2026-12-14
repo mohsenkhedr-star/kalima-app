@@ -721,3 +721,12 @@ h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
 .pass-rules li { color: var(--muted); font-weight: 600; line-height: 1.7; }
 .pass-rules li .rule-mark { display: inline-block; width: 1.2em; text-align: center; font-weight: 800; }
 .pass-rules li.rule-ok { color: var(--ok); }
+
+.daily-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:700px){.daily-duo{grid-template-columns:1fr}}
+.daily-card{background:var(--surface,#fff);border:2px solid #d4af37;border-radius:16px;padding:18px;text-align:center}
+.daily-tag{font-weight:700;margin-bottom:10px}
+.daily-en{font-size:1.25rem;font-weight:700;margin:8px 0}
+.daily-ar{font-size:1.15rem;margin:10px 0}
+.minute-opt{display:block;width:100%;margin:8px 0}
+.minute-fb{margin-top:10px}
