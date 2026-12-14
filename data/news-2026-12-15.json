@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-15-01",
+  "date": "2026-12-15",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Investment firm AJ Bell hit by suspected cyber-attack",
+  "headlineAr": "شركة الاستثمار AJ Bell تتعرض لهجوم إلكتروني مشتبه به",
+  "summaryEn": "The investment firm AJ Bell says it has found a security incident and is contacting customers who may be affected. The company is the latest business to be hit by a suspected cyber-attack. Attacks like this remind customers to watch their accounts and be careful with strange messages.",
+  "summaryAr": "تقول شركة الاستثمار AJ Bell إنها اكتشفت حادثًا أمنيًا وإنها تتواصل مع العملاء الذين قد يكونون متأثرين. والشركة هي أحدث مؤسسة تتعرض لهجوم إلكتروني مشتبه به. وتذكّر مثل هذه الهجمات العملاء بمراقبة حساباتهم والحذر من الرسائل الغريبة.",
+  "phrases": [
+   {
+    "en": "cyber-attack",
+    "ar": "هجوم إلكتروني",
+    "note": "An attack on computer systems, often to steal data or money."
+   },
+   {
+    "en": "security incident",
+    "ar": "حادث أمني",
+    "note": "The formal phrase companies use for a possible data or system problem."
+   },
+   {
+    "en": "affected customers",
+    "ar": "العملاء المتأثرون",
+    "note": "Customers who may have been harmed or put at risk by an event."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-02",
+  "date": "2026-12-15",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "BP agrees $3.6bn deal to leave North Sea after 60 years",
+  "headlineAr": "BP توافق على صفقة بقيمة 3.6 مليار دولار للخروج من بحر الشمال بعد 60 عامًا",
+  "summaryEn": "The energy company BP has agreed a deal worth $3.6 billion to leave the North Sea after 60 years there. The move is likely to start fresh debate about Britain's energy strategy. People will also ask what it means for the future of oil and gas.",
+  "summaryAr": "وافقت شركة الطاقة BP على صفقة بقيمة 3.6 مليار دولار لمغادرة بحر الشمال بعد 60 عامًا هناك. ومن المرجح أن تفتح الخطوة نقاشًا جديدًا حول استراتيجية الطاقة في بريطانيا. وسيتساءل الناس أيضًا عما تعنيه لمستقبل النفط والغاز.",
+  "phrases": [
+   {
+    "en": "to agree a deal",
+    "ar": "يوافق على صفقة",
+    "note": "To reach an agreement, usually about buying or selling something."
+   },
+   {
+    "en": "energy strategy",
+    "ar": "استراتيجية الطاقة",
+    "note": "A country's long-term plan for producing and using energy."
+   },
+   {
+    "en": "to trigger debate",
+    "ar": "يثير نقاشًا",
+    "note": "Media phrase: an event 'triggers debate' when it makes people argue about a topic."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-03",
+  "date": "2026-12-15",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "UK forces chief warns Russia may step up hybrid warfare",
+  "headlineAr": "قائد القوات البريطانية يحذر من أن روسيا قد تصعّد الحرب الهجينة ضد أوروبا",
+  "summaryEn": "Britain's armed forces chief, Sir Richard Knighton, warns that Russia is likely to increase hybrid warfare against Europe. Hybrid warfare means attacks below the level of open war, such as cyber-attacks and disinformation. He also says intelligence suggests Russia may put more pressure on Ukraine next year.",
+  "summaryAr": "يحذر قائد القوات المسلحة البريطانية، السير ريتشارد نايتون، من أن روسيا من المرجح أن تزيد الحرب الهجينة ضد أوروبا. وتعني الحرب الهجينة هجمات دون مستوى الحرب المفتوحة، مثل الهجمات الإلكترونية والمعلومات المضللة. ويقول أيضًا إن المعلومات الاستخباراتية تشير إلى أن روسيا قد تزيد الضغط على أوكرانيا العام المقبل.",
+  "phrases": [
+   {
+    "en": "hybrid warfare",
+    "ar": "الحرب الهجينة",
+    "note": "Attacks below open war: cyber-attacks, sabotage and disinformation."
+   },
+   {
+    "en": "to step up",
+    "ar": "يصعّد / يزيد",
+    "note": "To increase the level or speed of something."
+   },
+   {
+    "en": "intelligence suggests",
+    "ar": "تشير المعلومات الاستخباراتية إلى",
+    "note": "Media phrase for what secret information shows, without full proof."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-04",
+  "date": "2026-12-15",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Blair: Britain must build more data centres for AI",
+  "headlineAr": "بلير: يجب على بريطانيا بناء مزيد من مراكز البيانات لدعم الذكاء الاصطناعي",
+  "summaryEn": "Former British prime minister Tony Blair says the UK must build more data centres to support artificial intelligence. He compared AI without data centres to the industrial revolution without coal. Data centres are the large buildings full of computers that power modern AI services.",
+  "summaryAr": "يقول رئيس الوزراء البريطاني السابق توني بلير إنه يجب على بريطانيا بناء مزيد من مراكز البيانات لدعم الذكاء الاصطناعي. وقد شبّه الذكاء الاصطناعي دون مراكز بيانات بالثورة الصناعية دون فحم. ومراكز البيانات هي المباني الكبيرة المليئة بالحواسيب التي تشغّل خدمات الذكاء الاصطناعي الحديثة.",
+  "phrases": [
+   {
+    "en": "data centre",
+    "ar": "مركز بيانات",
+    "note": "A large building full of computers that store and process data. US spelling: data center."
+   },
+   {
+    "en": "former prime minister",
+    "ar": "رئيس الوزراء السابق",
+    "note": "'Former' means someone who held a job before, but not now."
+   },
+   {
+    "en": "the industrial revolution",
+    "ar": "الثورة الصناعية",
+    "note": "The period when machines and factories changed how people worked."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cjkgk7zqvweqo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-05",
+  "date": "2026-12-15",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Why winter sunlight can help your mood",
+  "headlineAr": "لماذا يمكن لضوء الشمس في الشتاء أن يساعد على تحسين المزاج",
+  "summaryEn": "Professor Hester Parr explains why getting outside into winter sunlight can help people feel better. She talks about how to 'winter well' and fight seasonal affective disorder, known as SAD. This condition makes some people feel low and tired during the darker months.",
+  "summaryAr": "تشرح البروفيسورة هيستر بار لماذا يمكن للخروج إلى ضوء الشمس في الشتاء أن يساعد الناس على الشعور بتحسن. وتتحدث عن كيفية قضاء الشتاء بصحة جيدة ومحاربة الاضطراب العاطفي الموسمي المعروف باسم SAD. ويجعل هذا الاضطراب بعض الناس يشعرون بالحزن والتعب خلال الأشهر الأكثر ظلامًا.",
+  "phrases": [
+   {
+    "en": "seasonal affective disorder (SAD)",
+    "ar": "الاضطراب العاطفي الموسمي",
+    "note": "Low mood linked to darker winter months; SAD is the short form."
+   },
+   {
+    "en": "to feel low",
+    "ar": "يشعر بالحزن / بانخفاض المعنويات",
+    "note": "A gentle everyday phrase for feeling sad or without energy."
+   },
+   {
+    "en": "to get outside",
+    "ar": "يخرج إلى الهواء الطلق",
+    "note": "To leave the house and spend time outdoors."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/videos/cq4gn7yvndzzo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-06",
+  "date": "2026-12-15",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Peru declares nationwide dengue emergency amid El Niño heat",
+  "headlineAr": "بيرو تعلن حالة طوارئ على مستوى البلاد بسبب حمى الضنك مع حرارة النينيو",
+  "summaryEn": "Peru has declared a nationwide emergency because of dengue fever, as heat linked to El Niño fuels the outbreak. Dengue is a disease spread by mosquitoes, and hot weather can help the insects multiply. An emergency declaration lets authorities act faster to protect the public.",
+  "summaryAr": "أعلنت بيرو حالة طوارئ على مستوى البلاد بسبب حمى الضنك، إذ تغذي الحرارة المرتبطة بظاهرة النينيو تفشي المرض. وحمى الضنك مرض ينقله البعوض، ويمكن للطقس الحار أن يساعد الحشرات على التكاثر. ويسمح إعلان الطوارئ للسلطات بالتصرف بسرعة أكبر لحماية الجمهور.",
+  "phrases": [
+   {
+    "en": "to declare an emergency",
+    "ar": "يعلن حالة طوارئ",
+    "note": "When a government officially says a situation is urgent and dangerous."
+   },
+   {
+    "en": "nationwide",
+    "ar": "على مستوى البلاد",
+    "note": "Happening in or covering the whole country."
+   },
+   {
+    "en": "outbreak",
+    "ar": "تفشٍّ (لمرض)",
+    "note": "A sudden increase in cases of a disease in an area."
+   }
+  ],
+  "sourceName": "Reuters",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdjNqWDlCVHdNYXFMclFiUlBHMmZXTHBZWTVBb1VBQmU4dC1kelF2QVZiV0ttX1ZJR29GSXBteEpHbzNJX3JmNkpHRVk0QjMyUEM0cWF1VHZGbzJOSWcwc3RSY0pXejhKTVFzWDdDa3FtbzBKdk1KdDRXZGFQR2dQR1RfY1NtZS1QSWptUy1VNnJBM3BrbklyY2NVVkN4dlRnLXRkT3FJaGhfRTRq?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-15-07",
+  "date": "2026-12-15",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Tyson Fury does not need to fight again, says Warren",
+  "headlineAr": "وارن: تايسون فيوري لا يحتاج إلى القتال مجددًا",
+  "summaryEn": "Boxing promoter Frank Warren says he does not feel Tyson Fury needs to fight again. Even so, a rematch with Anthony Joshua could still happen. A rematch is a second fight between the same two boxers, and fans have wanted this one for years.",
+  "summaryAr": "يقول مروّج الملاكمة فرانك وارن إنه لا يشعر بأن تايسون فيوري يحتاج إلى القتال مجددًا. ومع ذلك، يمكن أن تحدث مباراة إعادة مع أنتوني جوشوا. ومباراة الإعادة هي نزال ثانٍ بين الملاكمين نفسيهما، وقد طالب المشجعون بهذا النزال منذ سنوات.",
+  "phrases": [
+   {
+    "en": "rematch",
+    "ar": "مباراة إعادة",
+    "note": "A second match between the same opponents."
+   },
+   {
+    "en": "promoter",
+    "ar": "مروّج (في الملاكمة)",
+    "note": "The person who organises and sells a boxing match."
+   },
+   {
+    "en": "could still happen",
+    "ar": "يمكن أن يحدث رغم ذلك",
+    "note": "Used for something possible even when it seems unlikely."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/boxing/articles/cwr7gdk553g5o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-08",
+  "date": "2026-12-15",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Vasseur resigns as Ferrari team boss after difficult season",
+  "headlineAr": "فاسور يستقيل من منصب مدير فريق فيراري بعد موسم صعب",
+  "summaryEn": "Frederic Vasseur has resigned as Ferrari's Formula 1 team principal with immediate effect. His departure comes after a difficult season for the famous Italian team. In Formula 1, the team principal is the boss who leads the whole racing team.",
+  "summaryAr": "استقال فريديريك فاسور من منصب مدير فريق فيراري في الفورمولا 1 بأثر فوري. وتأتي مغادرته بعد موسم صعب للفريق الإيطالي الشهير. وفي الفورمولا 1، مدير الفريق هو المسؤول الذي يقود فريق السباق بأكمله.",
+  "phrases": [
+   {
+    "en": "to resign",
+    "ar": "يستقيل",
+    "note": "To officially leave a job by your own decision."
+   },
+   {
+    "en": "with immediate effect",
+    "ar": "بأثر فوري",
+    "note": "Starting now, not at a later date; formal media phrase."
+   },
+   {
+    "en": "team principal",
+    "ar": "مدير الفريق",
+    "note": "The boss of a Formula 1 team."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/formula1/articles/c6lywezvrrn8o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-09",
+  "date": "2026-12-15",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Gisèle Pelicot and Joanne Young meet for the first time",
+  "headlineAr": "جيزيل بيليكو وجوان يونغ تلتقيان للمرة الأولى",
+  "summaryEn": "Gisèle Pelicot and Joanne Young have met for the first time in Paris, brought together by BBC Newsnight. Both women spoke out after being drugged and abused by their husbands without their knowledge. 'We've lived the same stories,' Pelicot told Young during their emotional meeting.",
+  "summaryAr": "التقت جيزيل بيليكو وجوان يونغ للمرة الأولى في باريس، في لقاء نظمه برنامج نيوزنايت من BBC. وقد تحدثت المرأتان علنًا بعد تعرضهما للتخدير والإساءة من زوجيهما دون علمهما. وقالت بيليكو ليونغ خلال لقائهما المؤثر: «لقد عشنا القصص نفسها».",
+  "phrases": [
+   {
+    "en": "to speak out",
+    "ar": "يتحدث علنًا / يرفع صوته",
+    "note": "To say publicly what you think, especially about injustice."
+   },
+   {
+    "en": "for the first time",
+    "ar": "للمرة الأولى",
+    "note": "Happening on the first occasion."
+   },
+   {
+    "en": "without their knowledge",
+    "ar": "دون علمهما",
+    "note": "When something happens and the person does not know about it."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-15-10",
+  "date": "2026-12-15",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "A £100m rocket part and Europe's space dilemma",
+  "headlineAr": "جزء صاروخ بقيمة 100 مليون جنيه ومعضلة أوروبا في مجال الفضاء",
+  "summaryEn": "A rocket part worth £100 million is gathering dust in Stevenage, England. The story shows Europe's space dilemma: some Europeans dream of reaching space without relying on the United States. But building that independence comes with a very high price tag.",
+  "summaryAr": "يجمع جزء من صاروخ بقيمة 100 مليون جنيه إسترليني الغبار في ستيفنيج بإنجلترا. ويُظهر الخبر معضلة أوروبا في مجال الفضاء: فبعض الأوروبيين يحلمون بالوصول إلى الفضاء دون الاعتماد على الولايات المتحدة. لكن بناء هذا الاستقلال له ثمن باهظ جدًا.",
+  "phrases": [
+   {
+    "en": "to gather dust",
+    "ar": "يجمع الغبار / يُترك دون استخدام",
+    "note": "To sit unused for a long time."
+   },
+   {
+    "en": "dilemma",
+    "ar": "معضلة",
+    "note": "A difficult choice between two options."
+   },
+   {
+    "en": "to rely on",
+    "ar": "يعتمد على",
+    "note": "To depend on someone or something for help."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cwyvd0j1ml0lo?at_medium=RSS&at_campaign=rss"
+ }
+]
