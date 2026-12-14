@@ -2157,7 +2157,15 @@
   // the overall % below them, the Skills Breakdown bars, the per-skill
   // feedback + guides, the detailed mistakes report, the CEFR
   // equivalents, the Test Information grid, and the stage CTA.
-  var html = headerHtml + identityHtml +
+  var html =     (localStorage.getItem("kalimaFollowUnlocked") ? "" :
+      "<div class='card center' id='report-gate'><h3>🔑 نتيجتك جاهزة</h3>" +
+      "<p>فضلًا وليس أمرًا: اعمل لايك لصفحة KALIMA على فيسبوك وتابع متجرنا على Payhip، وهتلاقي كود المتابعين على الصفحة — اكتبه هنا ويظهر مستواك وتقريرك الكامل وخطة تحسينك.</p>" +
+      "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 اعمل لايك لصفحتنا على فيسبوك</a> " +
+      "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a></p>" +
+      "<p><input id='report-code' type='text' placeholder='اكتب الكود هنا' style='padding:9px;border-radius:10px;text-align:center'> " +
+      "<button class='btn btn-gold' id='report-unlock' type='button'>اعرض نتيجتي</button></p><p class='muted' id='report-msg'></p></div>") +
+    "<div id='report-detail'" + (localStorage.getItem("kalimaFollowUnlocked") ? "" : " hidden") + ">" +
+    headerHtml + identityHtml +
     "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
     "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
     "<h3>المهارات التواصلية · Communicative Skills</h3>" +
@@ -2166,14 +2174,6 @@
     overallHtml +
     "<p>أجبت إجابة صحيحة عن <b>" + correct + " من أصل " + total + "</b> سؤال (" + pct + "%)" + (skippedN ? " · تم تخطي " + skippedN + " سؤال" : "") + "</p>" +
     "<p class='muted ltr'>You answered <b>" + correct + " out of " + total + "</b> questions correctly (" + pct + "%)." + (skippedN ? " " + skippedN + " question" + (skippedN > 1 ? "s" : "") + " skipped." : "") + "</p>" +
-    (localStorage.getItem("kalimaFollowUnlocked") ? "" :
-      "<div class='card center' id='report-gate'><h3>🔑 تقريرك الكامل جاهز</h3>" +
-      "<p>فضلًا وليس أمرًا: اعمل لايك لصفحة KALIMA على فيسبوك وتابع متجرنا على Payhip، وهتلاقي كود المتابعين على الصفحة — اكتبه هنا ويتفتح تقريرك الكامل وخطة تحسينك.</p>" +
-      "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 اعمل لايك لصفحتنا على فيسبوك</a> " +
-      "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a></p>" +
-      "<p><input id='report-code' type='text' placeholder='اكتب الكود هنا' style='padding:9px;border-radius:10px;text-align:center'> " +
-      "<button class='btn btn-gold' id='report-unlock' type='button'>افتح تقريري</button></p><p class='muted' id='report-msg'></p></div>") +
-    "<div id='report-detail'" + (localStorage.getItem("kalimaFollowUnlocked") ? "" : " hidden") + ">" +
     breakdownHtml() +
     PLACEMENT_SKILLS.map(function (s) {
       var rs = result.answers.filter(function (a) { return a.skill === s && a.score != null; });
@@ -2192,7 +2192,7 @@
     }).join("") +
     detailReportHtml() +
     equivHtml +
-    testInfoHtml + "</div>" +
+    testInfoHtml +
     "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
     "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
     "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
@@ -2203,7 +2203,7 @@
     // THIS result (weakest skills first, week by week). Opens inside
     // the site (#/improve); the plan page handles the no-result case.
     "<p><a class='btn btn-gold' href='#/improve'>🚀 ابدأ رحلتك لتحسين مستواك من هنا <span class='en-gloss'>· <bdi>Start Your Improvement Journey</bdi></span> ←</a></p>" +
-    "<p class='muted ltr no-print'>Start your improvement journey here — a week-by-week plan with concrete material.</p>";
+    "<p class='muted ltr no-print'>Start your improvement journey here — a week-by-week plan with concrete material.</p></div>";
   var c = finishCard(container, "نتيجتك 🎉", html);
   wireReportPhoto(c);
   var ru = c.querySelector("#report-unlock");
