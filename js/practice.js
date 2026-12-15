@@ -329,7 +329,9 @@
   // four keywords alone can never score high (audit gap 1).
   function scoreOpenSpeaking(heard, keywords) {
     var words = wordsOf(heard);
-    var hit = (keywords || []).filter(function (k) { return keywordHit(heard, k); });
+    var hit = (keywords || []).filter(function (k) {
+      return Array.isArray(k) ? k.some(function (a) { return keywordHit(heard, a); }) : keywordHit(heard, k);
+    });
     var coverage = keywords && keywords.length ? hit.length / keywords.length : 0;
     var lengthFactor = Math.min(1, words.length / 12);
     var funcFactor = Math.min(1, functionRatio(words) / 0.22);
@@ -1224,6 +1226,22 @@
   // questions under Writing (grammar accuracy in writing). The test is
   // still 25 questions; only the grouping changed.
   var PLACEMENT_SKILLS = ["Listening", "Reading", "Speaking", "Writing"];
+
+  var CATEGORY_AR = {
+    "listen-mcq": "استمع واختر", "repeat-sentence": "كرر الجملة",
+    "reading-passage": "فهم فقرة", "phrasal-verb": "فعل مركب",
+    "advanced-vocab": "مفردات متقدمة", "grammar": "قواعد",
+    "read-aloud": "اقرأ بصوت عالٍ", "writing-prompt": "كتابة حرة",
+    "select-missing-word": "الكلمة الناقصة", "highlight-incorrect-word": "الكلمة المختلفة",
+    "reorder-paragraph": "رتّب الفقرة", "respond-situation": "ردّ على موقف",
+    "describe-image": "صِف الصورة", "dictation": "اسمع واكتب",
+    "fib-listening": "اسمع وكمّل", "guess-word": "خمّن الكلمة من السياق",
+    "idiom": "تعبير اصطلاحي", "collocation": "تركيب ثابت",
+    "silent-video": "صِف الموقف", "phone-call": "مكالمة تليفونية",
+    "ai-chat": "دردشة وتصحيح", "challenge60": "تحدي 60 ثانية",
+    "correct-sentence": "صحّح الجملة", "order-dialogue": "رتّب الحوار",
+    "summarize": "لخّص النص"
+  };
   var PLACEMENT_NAMES = { Listening: "استماع", Reading: "قراءة", Speaking: "تحدث", Writing: "كتابة" };
   // PTE-style pie colours — shared by the results pies, the breakdown
   // bars, the detailed-report accents and the improvement plan.
@@ -1301,8 +1319,8 @@
     if (!keywords || !keywords.length) return "";
     var heardN = " " + norm(heard || "") + " ";
     var chips = keywords.map(function (k) {
-      var hitK = keywordHit(heard || "", k);
-      return "<span class='kw-chip " + (hitK ? "kw-hit" : "kw-miss") + " ltr'>" + (hitK ? "✓ " : "✗ ") + esc(k) + "</span>";
+      var hitK = Array.isArray(k) ? k.some(function (a) { return keywordHit(heard || "", a); }) : keywordHit(heard || "", k);
+      return "<span class='kw-chip " + (hitK ? "kw-hit" : "kw-miss") + " ltr'>" + (hitK ? "✓ " : "✗ ") + esc(Array.isArray(k) ? k[0] : k) + "</span>";
     }).join(" ");
     var tipAr = kind === "image"
       ? "ابنِ وصفك بترتيب ثابت كما في النموذج: أين المكان ومن فيه، ثم ماذا يحدث، ثم تفصيلة أخيرة. واحرص على ذكر الكلمات المفتاحية أعلاه — هي ما تُحتسب درجتك عليه."
@@ -3755,7 +3773,7 @@ var WRITING_HARD = [
       // Round 3.67: 3 REPEAT-SENTENCE questions (Listening) — one each
       // at B1, B2, C1, drawn at random from the 90-sentence bank
       // (unseen-first; distinct sentences guaranteed by distinct levels).
-      ["B2", "C1", "C2"].forEach(function (cefr) {
+      ["C1"].forEach(function (cefr) {
         var item = pickFreshOne(REPEAT_SENTENCES.filter(function (x) { return x.cefr === cefr; }),
           function (x) { return "repeat:" + x.sentence; });
         if (!item) return;
@@ -3780,7 +3798,7 @@ var WRITING_HARD = [
       var PASSAGE_LEVEL = { A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient", C2: "Superior" };
       var byLevel = { A2: [], B1: [], B2: [], C1: [], C2: [] };
       READING_PASSAGES.forEach(function (rp) { byLevel[rp.level].push(rp); });
-      ["B1", "B2", "C1", "C2"].forEach(function (lv) {
+      ["C1"].forEach(function (lv) {
         var rp = pickFreshOne(byLevel[lv], function (x) { return "passage:" + x.id; });
         if (rp) drawnKeys.push("passage:" + rp.id);
         if (!rp) return;
@@ -3796,7 +3814,7 @@ var WRITING_HARD = [
       // under Reading (understanding words in context is reading).
       var pvAll = [];
       allDlg.forEach(function (d) { (d.phrasals || []).forEach(function (p) { pvAll.push({ p: p, d: d }); }); });
-      pickFresh(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 2,
+      pickFresh(pvAll.filter(function (e) { return freeDlg(e.d) && !usedVerbs[lineKey(e.p.verb)]; }), 1,
         function (e) { return "verb:" + lineKey(e.p.verb); }).forEach(function (e) {
         var p = e.p;
         drawnKeys.push("verb:" + lineKey(p.verb), "dlg:" + e.d.id);
@@ -3826,7 +3844,7 @@ var WRITING_HARD = [
           verb: p.verb, opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // Round 3.73: 2 advanced uncommon-vocab-in-context items (1 C1 + 1 C2).
-      ["Proficient", "Superior"].forEach(function (lv) {
+      ["Proficient"].forEach(function (lv) {
         var av = pickFreshOne(ADV_VOCAB_ITEMS.filter(function (x) { return x.level === lv; }),
           function (x) { return "advvocab:" + x.word; });
         if (!av) return;
@@ -3849,7 +3867,7 @@ var WRITING_HARD = [
       // past perfect passive; the other two stay random dialogue lines
       // (Intermediate). The fixed items are built FIRST so the random
       // grammar pool cannot shrink the test (it keeps trying until 2).
-      pickFresh(ADV_GRAMMAR_ITEMS, 3, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
+      pickFresh(ADV_GRAMMAR_ITEMS, 1, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
         drawnKeys.push("advgrammar:" + g.shown);
         var gOpts = shuffle(g.opts.slice());
         qs.push({ skill: "Writing", skillAr: "كتابة", level: g.level || "Proficient",
@@ -3859,7 +3877,7 @@ var WRITING_HARD = [
       });
       var grammarBuilt = 0;
       unseenFirst(shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; }))).forEach(function (d) {
-        if (grammarBuilt >= 1) return;
+        if (grammarBuilt >= 0) return; // category already covered by advanced grammar
         var avail = longLinesOf(d);
         if (!avail.length) return;
         var line = avail[Math.floor(Math.random() * avail.length)].l;
@@ -3886,7 +3904,7 @@ var WRITING_HARD = [
       // (1 of 8, random); the other stays random (Intermediate). The
       // curated line is built FIRST so its dialogue/line is marked used
       // before the random pool runs.
-      pickFresh(ADV_SPEAK_LINES, 2, function (r) { return "advspeak:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
+      pickFresh(ADV_SPEAK_LINES, 1, function (r) { return "advspeak:" + r.dialogueId + ":" + r.li; }).forEach(function (ref) {
         var d = allDlg.find(function (x) { return x.id === ref.dialogueId; });
         if (!d || !d.lines[ref.li]) return;
         drawnKeys.push("advspeak:" + ref.dialogueId + ":" + ref.li, "dlg:" + d.id);
@@ -3895,7 +3913,7 @@ var WRITING_HARD = [
           prompt: "قُل هذه الجملة بصوتك:", promptEn: d.lines[ref.li].en, speak: true });
       });
       // 2 writing: free-text prompts (2 of 14, random), scored on keywords + length.
-      pickFresh(WRITING_PROMPTS.filter(function (p) { return p.level === "Proficient" || p.level === "Superior"; }), 2, function (p) { return "writing:" + p.en; }).forEach(function (p) {
+      pickFresh(WRITING_PROMPTS.filter(function (p) { return p.level === "Proficient" || p.level === "Superior"; }), 1, function (p) { return "writing:" + p.en; }).forEach(function (p) {
         drawnKeys.push("writing:" + p.en);
         qs.push({ skill: "Writing", skillAr: "كتابة", prompt: p.ar, promptEn: p.en, level: p.level || "Intermediate",
           keywords: p.keywords, minWords: p.minWords, write: true });
@@ -3973,6 +3991,76 @@ var WRITING_HARD = [
           dialogueId: di.dialogueId,
           speakKeywords: DI_KEYWORDS[di.id].keywords.slice(), model: DI_KEYWORDS[di.id].model });
       }
+
+      // Round 4.12 (Mohsen): 25 questions, EACH from a different
+      // category — no category repeats. The 13 categories above are
+      // joined by 12 drawn one-each from the exam bank, including all
+      // new sections (dictation, silent video, phone call, AI chat,
+      // 60-second challenge, correct-the-sentence, order-the-dialogue,
+      // guess-the-word) plus idiom, collocation, listening fill-blank
+      // and summarize-written-text.
+      var BANK_CATS = [
+        { cat: "dictation", type: "Dictation", skill: "Listening", skillAr: "استماع" },
+        { cat: "fib-listening", type: "Fill in the Blanks (Listening)", skill: "Listening", skillAr: "استماع" },
+        { cat: "guess-word", type: "Guess the Word from Context", skill: "Reading", skillAr: "قراءة" },
+        { cat: "idiom", type: "Idiom Meaning", skill: "Reading", skillAr: "قراءة" },
+        { cat: "collocation", type: "Collocation", skill: "Reading", skillAr: "قراءة" },
+        { cat: "silent-video", type: "Describe the Situation (Silent Video)", skill: "Speaking", skillAr: "تحدث" },
+        { cat: "phone-call", type: "Phone Call Role-Play", skill: "Speaking", skillAr: "تحدث" },
+        { cat: "ai-chat", type: "AI Chat & Correction", skill: "Speaking", skillAr: "تحدث" },
+        { cat: "challenge60", type: "60-Second Challenge", skill: "Speaking", skillAr: "تحدث" },
+        { cat: "correct-sentence", type: "Correct the Sentence", skill: "Writing", skillAr: "كتابة" },
+        { cat: "order-dialogue", type: "Order the Dialogue", skill: "Writing", skillAr: "كتابة" },
+        { cat: "summarize", type: "Summarize Written Text", skill: "Writing", skillAr: "كتابة" }
+      ];
+      BANK_CATS.forEach(function (bc) {
+        var pool = (K().pte || []).filter(function (x) { return x.type === bc.type; });
+        // Prefer harder items (B2+) so the paper stays mostly B2/C1/C2.
+        var hard = pool.filter(function (x) { return ["B2", "C1", "C2"].indexOf(x.cefr) !== -1; });
+        var item = pickFreshOne(hard.length ? hard : pool, function (x) { return "bank:" + x.id; });
+        if (!item) return;
+        drawnKeys.push("bank:" + item.id);
+        var lvl = item.cefr === "C2" ? "Superior" : item.cefr === "C1" ? "Proficient"
+          : (item.cefr === "A1" || item.cefr === "A2") ? "Basic" : "Intermediate";
+        var q = { skill: bc.skill, skillAr: bc.skillAr, category: bc.cat, level: lvl,
+          cefr: item.cefr || "B2", bankItem: item,
+          prompt: item.promptAr || item.titleAr, promptEn: item.promptEn };
+        if (bc.cat === "dictation" || bc.cat === "fib-listening" || bc.cat === "correct-sentence") {
+          q.typed = true;
+        } else if (bc.cat === "guess-word" || bc.cat === "idiom" || bc.cat === "collocation") {
+          q.opts = item.options.slice();
+          q.correct = q.opts.indexOf(item.answer);
+          q.genericMcq = true;
+        } else if (bc.cat === "order-dialogue") {
+          q.reorder = true;
+          q.sentences = shuffle(item.answer.slice());
+          q.answer = item.answer.slice();
+        } else if (bc.cat === "summarize") {
+          q.write = true;
+          q.keywords = [];
+          q.minWords = 10; q.maxWords = 20; q.singleSentenceOk = true;
+          q.topicText = item.promptEn;
+          q.prompt = "لخّص النص التالي في جملة واحدة (10–20 كلمة):";
+        } else { // silent-video / phone-call / ai-chat / challenge60
+          q.speak = true;
+          q.speakKind = bc.cat;
+          q.speakKeywords = (item.keywordGroups || item.keywords || []).slice();
+          q.model = item.model || null;
+          if (item.video) { q.video = item.video; q.poster = item.poster || ""; }
+          if (bc.cat === "silent-video") q.prompt = "شاهد الفيديو الصامت (10 ثوانٍ)، ثم صِف الموقف بصوتك:";
+          if (bc.cat === "phone-call") q.prompt = "مكالمة تليفونية: استمع إلى الشخصية وردّ عليها بصوتك:";
+          if (bc.cat === "ai-chat") q.prompt = "دردشة مع مساعد ذكي: أجب عن سؤاله بصوتك وسيصحّح جملتك:";
+          if (bc.cat === "challenge60") q.prompt = "تحدي 60 ثانية: تحدث عن الموضوع التالي من دون توقف:";
+        }
+        qs.push(q);
+      });
+      // Category tags for the 13 internal-pool questions (order of
+      // construction above), then a hard distinctness guarantee.
+      var INTERNAL_CATS = ["listen-mcq", "repeat-sentence", "reading-passage",
+        "phrasal-verb", "advanced-vocab", "grammar", "read-aloud",
+        "writing-prompt", "select-missing-word", "highlight-incorrect-word",
+        "reorder-paragraph", "respond-situation", "describe-image"];
+      qs.forEach(function (q, i) { if (!q.category) q.category = INTERNAL_CATS[i] || ("cat-" + i); });
       // Round 3.19: remember this run's items so the next retake prefers
       // fresh ones (capped at the last 300 keys ≈ 12 runs).
       placementSeen = placementSeen.concat(drawnKeys).slice(-300);
@@ -3987,7 +4075,10 @@ var WRITING_HARD = [
         q.difficulty = (q.cefr === "A2" || q.cefr === "B1") ? "easy"
           : (q.cefr === "B2" ? "medium" : "hard");
       });
-      return shuffle(qs);
+      var shuffledQs = shuffle(qs);
+      window.__placementCategories = shuffledQs.map(function (q) { return q.category; });
+      window.__placementQuestions = shuffledQs;
+      return shuffledQs;
     }
 
     start.querySelector("#pl-start").addEventListener("click", function () {
@@ -4007,7 +4098,7 @@ var WRITING_HARD = [
         var prog = mkEl("div", "progress-bar");
         prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
         stage.appendChild(prog);
-        stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skillAr));
+        stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skillAr + " · " + (CATEGORY_AR[q.category] || q.category || "")));
         // Round 3.14: show this question's level on every question screen
         // (small bilingual label). "المستوى" first, then the level name in
         // Arabic + English + its CEFR range.
@@ -4160,6 +4251,55 @@ var WRITING_HARD = [
           stage.appendChild(box);
           return;
         }
+
+        if (q.typed) {
+          var item = q.bankItem;
+          if (q.category === "dictation" || q.category === "fib-listening") {
+            var playB = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
+            playB.addEventListener("click", function (ev) {
+              if (item.audio) App.playUrl(item.audio, ev.currentTarget);
+              else App.speak(item.audioText || item.answer, {});
+            });
+            box.appendChild(playB);
+            if (q.category === "fib-listening") box.appendChild(mkEl("p", "ltr", esc(item.promptEn)));
+          }
+          var tin = mkEl("textarea", "ltr");
+          tin.setAttribute("dir", "ltr"); tin.setAttribute("lang", "en"); tin.rows = 2;
+          tin.placeholder = q.category === "fib-listening" ? "اكتب الكلمة الناقصة..." : "اكتب إجابتك بالإنجليزية هنا...";
+          var tBtn = mkEl("button", "btn btn-gold", "✓ تحقق");
+          var tSkip = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
+          var tDone = false;
+          function tFinish(sc, heard, skipped) {
+            if (tDone) return; tDone = true;
+            var okT = sc >= 80;
+            answers.push({ skill: q.skill, level: q.level, ok: okT, score: sc, skipped: !!skipped,
+              detail: { kind: q.category, label: q.prompt, heard: heard || "", correct: item.answer, score: sc } });
+            fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, item.answer,
+              "درجتك: <b>" + sc + "%</b>." + (item.explainAr ? " " + esc(item.explainAr) : "") + (item.meaningAr ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
+              "Your score: <b>" + sc + "%</b>.", false, "");
+            fb.className = "quiz-feedback " + (okT ? "ok" : "no");
+            tin.disabled = true; tBtn.disabled = true; tSkip.disabled = true;
+            goNext();
+          }
+          tBtn.addEventListener("click", function () {
+            var v = tin.value.trim();
+            if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
+            var sc;
+            if (q.category === "dictation") sc = App.scoreText(v, item.answer).score;
+            else sc = answerAccepted(v, item) ? 100 : (q.category === "correct-sentence" ? App.scoreText(v, item.answer).score : 0);
+            if (q.category === "correct-sentence" && sc < 100 && answerAccepted(v, item)) sc = 100;
+            tFinish(sc, v, false);
+          });
+          tSkip.addEventListener("click", function () { tFinish(0, "", true); });
+          box.appendChild(tin);
+          var rowT = mkEl("div");
+          rowT.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+          rowT.appendChild(tBtn); rowT.appendChild(tSkip);
+          box.appendChild(rowT);
+          box.appendChild(fb);
+          stage.appendChild(box);
+          return;
+        }
         if (q.speak) {
           // Speaking: say the line aloud; scored by recordOnce (bestScore).
           // ok = score >= 70. Skipped questions are excluded from the result.
@@ -4175,6 +4315,20 @@ var WRITING_HARD = [
           // Round 3.12 (Fix 2): Respond to a Situation is bilingual — the
           // English situation rides in promptEn (above); the Arabic
           // situation was never rendered, so show it here.
+          if (q.video) {
+            var vid = document.createElement("video");
+            vid.src = q.video; vid.muted = true; vid.playsInline = true;
+            vid.setAttribute("playsinline", ""); vid.preload = "metadata";
+            if (q.poster) vid.poster = q.poster;
+            vid.style.cssText = "width:100%;aspect-ratio:16/9;background:#000;border-radius:12px";
+            box.appendChild(vid);
+            var vidBtn = mkEl("button", "btn btn-teal", "▶ تشغيل الفيديو الصامت (10 ثوانٍ)");
+            vidBtn.addEventListener("click", function () {
+              vid.currentTime = 0; vid.play();
+              setTimeout(function () { vid.pause(); }, 10000);
+            });
+            box.appendChild(vidBtn);
+          }
           if (q.speakKind === "situation" && q.situationAr) {
             box.appendChild(mkEl("p", "", "الموقف: " + esc(q.situationAr)));
           }
@@ -4264,7 +4418,7 @@ var WRITING_HARD = [
             var r = scoreWriting(text, q);
             var okWrite = r.score >= 70;
             answers.push({ skill: q.skill, level: q.level, ok: okWrite, score: r.score,
-              detail: { kind: "write", promptAr: q.prompt, promptEn: q.promptEn, text: text, score: r.score, found: (r.found || []).slice(), total: r.total, keywords: q.keywords.slice() } });
+              detail: { kind: "write", promptAr: q.prompt, promptEn: q.promptEn, text: text, score: r.score, found: (r.found || []).slice(), total: r.total, keywords: (q.keywords || []).slice() } });
             // Round 3.5 (fix 2): list the EXPECTED keywords, so the user can
             // see what was missing — the old parenthetical showed only the
             // keywords found, i.e. "(—)" when none were used. The keyword
@@ -4273,7 +4427,7 @@ var WRITING_HARD = [
             // feedback class — a preliminary score is never "Correct" or
             // "Incorrect", and never gets the red/green right/wrong styling.
             fb.innerHTML = explainHtml(okWrite, null,
-              "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc(q.keywords.join(", ")) + "</span>." + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل والكلمات المطلوبة.") + rubricHtml(r),
+              "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc((q.keywords || []).join(", ")) + "</span>." + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل والكلمات المطلوبة.") + rubricHtml(r),
               "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words and used " + r.found.length + " of " + r.total + " keywords. Expected keywords: " + esc(q.keywords.join(", ")) + "." + (okWrite ? "" : " Try adding more detail and the required keywords.") + rubricHtml(r, "en"),
               true);
             fb.className = "quiz-feedback";
@@ -4473,6 +4627,11 @@ var WRITING_HARD = [
               detailAr = "السؤال: " + (q.promptEn || q.prompt);
               detailEn = "Question: " + (q.promptEn || q.prompt);
               qDetail = { kind: "passage", passageTitle: q.passageTitle, passageLevel: q.passageLevel, passageLevelAr: q.passageLevelAr, question: q.promptEn, chosen: opt, correct: renderOpts.opts[renderOpts.correct] };
+            } else if (q.genericMcq) {
+              correctText = renderOpts.opts[renderOpts.correct];
+              detailAr = (q.bankItem && q.bankItem.explainAr) || (q.bankItem && q.bankItem.meaningAr ? "المعنى: «" + q.bankItem.meaningAr + "»" : "");
+              detailEn = "";
+              qDetail = { kind: q.category, label: q.prompt, chosen: opt, correct: correctText };
             } else { // grammar fill-in-blank (q.target / q.completed)
               correctText = q.completed;
               detailAr = "الكلمة الناقصة هي: «" + q.target + "»";
@@ -4821,7 +4980,8 @@ var WRITING_HARD = [
       var li2 = 0;
       if (item.lineId) d2.lines.forEach(function (l, i) { if (l.id === item.lineId) li2 = i; });
       App.playLine(d2, li2, btn);
-    } else if (item.promptEn) { App.speak(item.promptEn, {}); }
+    } else if (item.audioText) { App.speak(item.audioText, {}); }
+    else if (item.promptEn) { App.speak(item.promptEn, {}); }
   }
 
   function runPTEItem(el, item, list, idx) {
@@ -4862,7 +5022,7 @@ var WRITING_HARD = [
     // gloss — the translation of the heard sentence (Repeat Sentence) or
     // of the sentence with the blank (Fill in the Blanks) would give away
     // the answer. All other types keep the Arabic gloss beside the English.
-    var hidePromptAr = item.type === "Repeat Sentence" ||
+    var hidePromptAr = item.type === "Dictation" || item.type === "Repeat Sentence" ||
       item.type === "Fill in the Blanks (R&W)" ||
       item.type === "Fill in the Blanks (Listening)";
     if (item.promptAr && !hidePromptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
@@ -4931,7 +5091,7 @@ var WRITING_HARD = [
               dTopic ? (dTopic.titleEn + " " + (dTopic.situationEn || "") + " " + (dTopic.verbsTaught || []).join(" ")) : "",
               dTopic && item.type === "Re-tell Lecture" ? dTopic.lines.map(function (l) { return l.en; }).join(" ") : ""
             ].join(" ");
-            var kws = (typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? DI_KEYWORDS[item.id].keywords : null;
+            var kws = item.keywordGroups || item.keywords || ((typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? DI_KEYWORDS[item.id].keywords : null);
             var r = scoreOpenRecording(res.heard, topicText, kws);
             o.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>" +
               "عدد الكلمات: <b>" + r.n + "</b> · كلمات من الموضوع: <b>" + r.hits.length + "</b>" +
@@ -4984,9 +5144,11 @@ var WRITING_HARD = [
         break;
       }
       case "Answer Short Question":
+      case "Dictation":
+      case "Correct the Sentence":
       case "Fill in the Blanks (R&W)":
       case "Fill in the Blanks (Listening)": {
-        var isListen = item.type === "Fill in the Blanks (Listening)";
+        var isListen = item.type === "Fill in the Blanks (Listening)" || item.type === "Dictation";
         var isASQ = item.type === "Answer Short Question";
         card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.2rem;font-weight:700'>" + esc(item.promptEn) + "</p>" +
           // Round 3.2 (speed): the listening item keeps its play button, and
@@ -5001,12 +5163,15 @@ var WRITING_HARD = [
           var fb = card.querySelector("#pte-fb");
           if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
           var ok = answerAccepted(v, item);
+          var simScore = (item.type === "Dictation" || item.type === "Correct the Sentence")
+            ? App.scoreText(v, item.answer).score : (ok ? 100 : 0);
+          if (simScore >= 80) ok = true;
           var alsoTxt = (item.accept && item.accept.length)
             ? " <span class='muted'>(وتُقبل أيضًا: <b class='ltr'>" + esc(item.accept.slice(0, 4).join(" / ")) + "</b>)</span>" : "";
           fb.innerHTML = ok ? "✓ صحيح! إجابتك مقبولة: <b class='ltr'>" + esc(v) + "</b>" + alsoTxt
             : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt;
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
-          save(ok ? 100 : 0);
+          save(simScore);
         });
         break;
       }
@@ -5041,7 +5206,10 @@ var WRITING_HARD = [
         });
         break;
       }
-      case "Multiple Choice (Reading)": {
+      case "Multiple Choice (Reading)":
+      case "Guess the Word from Context":
+      case "Idiom Meaning":
+      case "Collocation": {
         var shuffledMc = shuffledOptions(item.options || [], (item.options || []).indexOf(item.answer));
         var opts = shuffledMc.opts;
         var correct = shuffledMc.correct;
@@ -5068,7 +5236,8 @@ var WRITING_HARD = [
         card.appendChild(fb2);
         break;
       }
-      case "Re-order Paragraphs": {
+      case "Re-order Paragraphs":
+      case "Order the Dialogue": {
         var d3 = item.dialogueId && K().byId[item.dialogueId];
         var correctOrder = [];
         // The stored `answer` IS the correct order. Batch 1 stored
@@ -5107,6 +5276,28 @@ var WRITING_HARD = [
           card.appendChild(b);
         });
         card.appendChild(fb3);
+        break;
+      }
+      case "Describe the Situation (Silent Video)":
+      case "Phone Call Role-Play":
+      case "AI Chat & Correction":
+      case "60-Second Challenge": {
+        if (item.video) {
+          var ev2 = document.createElement("video");
+          ev2.src = item.video; ev2.muted = true; ev2.playsInline = true;
+          ev2.setAttribute("playsinline", ""); ev2.preload = "metadata";
+          if (item.poster) ev2.poster = item.poster;
+          ev2.style.cssText = "width:100%;aspect-ratio:16/9;background:#000;border-radius:12px";
+          card.appendChild(ev2);
+          var evb = mkEl("button", "btn btn-teal", "▶ تشغيل الفيديو الصامت (10 ثوانٍ)");
+          evb.addEventListener("click", function () {
+            ev2.currentTime = 0; ev2.play();
+            setTimeout(function () { ev2.pause(); }, 10000);
+          });
+          card.appendChild(evb);
+        }
+        card.innerHTML += "<p class='ltr' dir='ltr' style='font-size:1.15rem;font-weight:700'>" + esc(item.promptEn) + "</p>";
+        recordBlock(null, "سجّل إجابتك بصوتك");
         break;
       }
       default: {

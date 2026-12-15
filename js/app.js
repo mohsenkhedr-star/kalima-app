@@ -2511,7 +2511,7 @@
       fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=1016").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=4.05").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=4.12").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
