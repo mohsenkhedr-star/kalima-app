@@ -687,7 +687,7 @@
     placementBox.setAttribute("aria-label", "اختبار تحديد المستوى");
     placementBox.innerHTML =
       '<div class="placement-inner"><div>' +
-      '<span class="placement-badge">🎯 ابدأ من هنا — مجانًا</span>' +
+      '<span class="placement-badge">🎯 إبدأ من هنا — مجانًا</span>' +
       '<h2>حدّد مستواك الآن</h2>' +
       '<p class="placement-lead">اختبار تحديد مستوى مجاني، وبعده تقرير مفصّل في المهارات الأربع وخطة تحسين أسبوعية شاملة تناسب مستواك — تعرف تبدأ منين بالظبط.</p>' +
       '<div class="placement-steps"><span>1 · اختبار المستوى</span><span>2 · تقرير المهارات الأربع</span><span>3 · خطة تحسين أسبوعية</span></div>' +
@@ -704,7 +704,7 @@
     // moves to a second row underneath. (Nav item unchanged.)
     hero.innerHTML =
       "<p class='hero-start'>تعلّم الإنجليزية كما تُقال في الحياة اليومية</p>" +
-      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><button class="btn btn-ghost" type="button" id="btn-browse-sections">🧭 تصفّح الأقسام</button></div>' +
+      '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d btn-daily-phrases" href="#/phrases">💬 إبدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><button class="btn btn-ghost" type="button" id="btn-browse-sections">🧭 تصفّح الأقسام</button></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
       '<div class="support-box"><div class="support-text"><h3>❤️ ادعم KALIMA</h3><p>الموقع مجاني للتدريب والتعليم، والدعم اختياري — دعمك يساعدنا نكمل ونضيف محتوى جديد كل يوم.</p></div><a class="support-square" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener" aria-label="ادعم KALIMA"><span class="support-heart">❤️</span><span>ادعم<br>KALIMA</span></a></div>' +
       '<div class="cta-row hero-trio"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
@@ -830,9 +830,9 @@
           var stageMap = { A1: 1, A2: 5, B1: 11, B2: 18, C1: 25, C2: 30 }; // fallback; source of truth is Practice.stageDayFor
           var dayN = (window.Practice && Practice.stageDayFor) ? Practice.stageDayFor(lvl) : (stageMap[lvl] || 1);
           onboard.innerHTML = "<div class='level-chip'>" +
-            "<span>🎯 مستواك: <b>" + esc(lvl) + "</b> — ابدأ من هذه المرحلة</span>" +
+            "<span>🎯 مستواك: <b>" + esc(lvl) + "</b> — إبدأ من هذه المرحلة</span>" +
             "<span class='en-sub'>Your level: <b>" + esc(lvl) + "</b> — start from this stage.</span>" +
-            "<a class='btn btn-gold' href='#/plan/day-" + dayN + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a>" +
+            "<a class='btn btn-gold' href='#/plan/day-" + dayN + "'>إبدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a>" +
             "<a class='level-retake' href='#/placement'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</a></div>";
         } else if (!dismissed) { onboard.innerHTML = ""; }
       });

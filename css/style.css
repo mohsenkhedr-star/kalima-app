@@ -971,3 +971,8 @@ body.route-home .dlg-row.daily-dlg:hover{transform:translateY(-5px);
 
 /* v3.95 (Mohsen): tighter spacing between the 7 stats squares */
 body.route-home .stats-strip{gap:.55rem}
+
+/* v3.96 (Mohsen): Daily Phrases button text larger to fill its rectangle */
+.cta-hero .btn-daily-phrases{font-size:clamp(1.28rem,2.4vw,1.5rem);font-weight:900;line-height:1.35;padding:.72em 1.25em;max-width:460px;white-space:normal;text-align:center}
+.cta-hero .btn-daily-phrases .en-gloss{font-size:.82em}
+@media(max-width:560px){.cta-hero .btn-daily-phrases{font-size:1.22rem;max-width:100%}}
