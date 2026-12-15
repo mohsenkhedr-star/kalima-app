@@ -841,7 +841,7 @@
     var h2 = el("h2", "section-title", "حوار اليوم المقترح");
     view.appendChild(h2);
     view.appendChild(el("p", "en-sub", "Suggested dialogue of the day"));
-    view.appendChild(dlgRow(pick));
+    var pickRow = dlgRow(pick); pickRow.classList.add("daily-dlg"); view.appendChild(pickRow);
 
     var h3 = el("h2", "section-title", "أقسام التعلم"); h3.id = "learning-sections";
     view.appendChild(h3);
