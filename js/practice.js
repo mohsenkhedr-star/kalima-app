@@ -3089,7 +3089,7 @@ var WRITING_HARD = [
   var ru = c.querySelector("#report-unlock");
   if (ru) ru.addEventListener("click", function () {
     var v = (c.querySelector("#report-code").value || "").trim().toUpperCase();
-    if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1");
+    if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); if (window.fbq) { try { fbq("trackCustom", "FollowGateUnlock"); } catch (e) {} } if (window.gtag) { try { gtag("event", "follow_gate_unlock"); } catch (e) {} }
       c.querySelector("#report-detail").hidden = false;
       c.querySelector("#report-gate").hidden = true;
       var pb=c.querySelector("#pl-print-report"); if(pb) pb.style.display="";
@@ -3487,7 +3487,7 @@ var WRITING_HARD = [
       el.appendChild(gate);
       gate.querySelector("#follow-unlock").addEventListener("click", function () {
         var v = (gate.querySelector("#follow-code").value || "").trim().toUpperCase();
-        if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); renderImprove(el); }
+        if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); if (window.fbq) { try { fbq("trackCustom", "FollowGateUnlock"); } catch (e) {} } if (window.gtag) { try { gtag("event", "follow_gate_unlock"); } catch (e) {} } renderImprove(el); }
         else gate.querySelector("#follow-msg").textContent = "الكود مش صح — تأكد منه من صفحة فيسبوك أو تيك توك.";
       });
       return;
@@ -4084,6 +4084,7 @@ var WRITING_HARD = [
 
     start.querySelector("#pl-start").addEventListener("click", function () {
       if (window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
+      if (window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
       var qs = buildQuestions();
       if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
       var idx = 0, answers = [];
@@ -4675,6 +4676,8 @@ var WRITING_HARD = [
         var skippedN = answers.filter(function (a) { return a.skipped; }).length;
         var result = { level: level, pct: pct, correct: correct, total: total,
           skippedN: skippedN, recDay: recDay, answers: answers, at: Date.now() };
+        if (window.fbq) { try { fbq("trackCustom", "PlacementComplete", { level: level, pct: pct }); } catch (e) {} }
+        if (window.gtag) { try { gtag("event", "placement_complete", { level: level, pct: pct, skipped: skippedN }); } catch (e) {} }
         Store.savePlacement(level, pct);
         // Round 3.3 (bug 2): save the FULL result so the results screen
         // (pie, equivalents, per-skill feedback + guidance) can be restored
