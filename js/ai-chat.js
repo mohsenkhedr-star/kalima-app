@@ -71,9 +71,9 @@
   var RULES = [
     [/\bi am go\b/gi, "I go", "مع العادة اليومية نقول I go من غير am"],
     [/\bi am agree\b/gi, "I agree", "agree فعل، لا يحتاج am"],
-    [/\bhe don't\b/gi, "he doesn't", "مع he/she/it نقول doesn't"],
-    [/\bshe don't\b/gi, "she doesn't", "مع he/she/it نقول doesn't"],
-    [/\bit don't\b/gi, "it doesn't", "مع he/she/it نقول doesn't"],
+    [/\bhe don'?t\b/gi, "he doesn't", "مع he/she/it نقول doesn't"],
+    [/\bshe don'?t\b/gi, "she doesn't", "مع he/she/it نقول doesn't"],
+    [/\bit don'?t\b/gi, "it doesn't", "مع he/she/it نقول doesn't"],
     [/\bhe have\b/gi, "he has", "مع he/she/it نقول has"],
     [/\bshe have\b/gi, "she has", "مع he/she/it نقول has"],
     [/\bi has\b/gi, "I have", "مع I نقول have"],
