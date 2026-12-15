@@ -874,12 +874,66 @@
     }
   }
 
+  function newDialogues() {
+    return (KALIMA.content || []).filter(function (d) { return String(d.id).indexOf("X-") === 0; });
+  }
   function vBooks() {
-    view.appendChild(el("h2", "section-title", bi("مجموعات الحوارات — " + arDigits(CFG.BOOKS.length) + " مجموعات · " + arDigits((KALIMA.content || []).length) + " حوار", "Dialogue Collections")));
-    view.appendChild(el("p", "muted", "الحوارات الـ" + arDigits((KALIMA.content || []).length) + " موزّعة على " + arDigits(CFG.BOOKS.length) + " مجموعات حسب الموضوع والمستوى — افتح أي مجموعة وتدرّب على حواراتها. الموقع مجانًا للتدريب والتعليم، والكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("h2", "section-title", bi("مجموعات الحوارات — " + arDigits((KALIMA.content || []).length) + " حوار", "Dialogue Collections")));
+    view.appendChild(el("p", "muted", "الحوارات الجديدة في مجلد مستقل تفتحه مباشرة، ومجلدات الكتب منفصلة تحتها. الموقع مجانًا للتدريب والتعليم، والكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    var nd = newDialogues();
+    var folder = el("div", "card book-card");
+    folder.style.cssText = "border:3px solid #c9a227;margin-bottom:1.2rem;cursor:pointer";
+    folder.innerHTML = "<h3>🆕 الحوارات الجديدة — مجلد مستقل</h3>" +
+      '<p class="ltr small muted">New Dialogues</p>' +
+      "<p>" + arDigits(nd.length) + " حوار جديد مضاف للموقع، يفتح مباشرة من غير ما تدخل على مجلدات الكتب — ابحث وصفِّ حسب الموضوع وتدرّب.</p>" +
+      '<button class="btn btn-gold btn-block">افتح الحوارات الجديدة</button>';
+    folder.addEventListener("click", function () { navigate("dialogues"); });
+    view.appendChild(folder);
+    view.appendChild(el("h2", "section-title", bi("مجلدات الكتب", "Book Volumes")));
     var grid = el("div", "grid grid-books");
     CFG.BOOKS.forEach(function (b) { grid.appendChild(bookCard(b)); });
     view.appendChild(grid);
+  }
+  function vDialogues() {
+    var nd = newDialogues();
+    view.appendChild(el("h2", "section-title", bi("🆕 الحوارات الجديدة — " + arDigits(nd.length) + " حوار", "New Dialogues")));
+    view.appendChild(el("p", "muted", "حوارات جديدة مضافة للموقع، مستقلة عن مجلدات الكتب — افتح أي حوار مباشرة وتدرّب. الموقع مجانًا للتدريب والتعليم."));
+    var back = el("p", "", '<a href="#/books">← رجوع لمجموعات الحوارات ومجلدات الكتب</a>');
+    view.appendChild(back);
+    var secs = [];
+    nd.forEach(function (d) { var a = d.section && d.section.ar; if (a && secs.indexOf(a) === -1) secs.push(a); });
+    secs.sort();
+    var tools = el("div", "vocab-tools");
+    var search = el("input", "vocab-search"); search.type = "search";
+    search.placeholder = "ابحث بعنوان الحوار…"; search.setAttribute("aria-label", "بحث في الحوارات الجديدة");
+    var sel = el("select", "vocab-filter"); sel.setAttribute("aria-label", "تصفية حسب الموضوع");
+    var o0 = el("option", "", "كل الموضوعات"); o0.value = "all"; sel.appendChild(o0);
+    secs.forEach(function (a) { var o = el("option", "", esc(a)); o.value = a; sel.appendChild(o); });
+    tools.appendChild(search); tools.appendChild(sel); view.appendChild(tools);
+    var listWrap = el("div"); view.appendChild(listWrap);
+    var shown = 60;
+    function renderList() {
+      var q = search.value.trim().toLowerCase(), cat = sel.value;
+      var all = nd.filter(function (d) {
+        if (cat !== "all" && (!d.section || d.section.ar !== cat)) return false;
+        if (!q) return true;
+        return String(d.titleAr || "").indexOf(q) !== -1 || String(d.titleEn || "").toLowerCase().indexOf(q) !== -1;
+      });
+      listWrap.innerHTML = "";
+      listWrap.appendChild(el("p", "muted", arDigits(all.length) + " حوار"));
+      if (!all.length) listWrap.appendChild(el("p", "card center", "لا توجد نتائج مطابقة — جرّب كلمة أخرى."));
+      Store.get("completed", {}).then(function (done) {
+        all.slice(0, shown).forEach(function (d) { listWrap.appendChild(dlgRow(d, { done: !!done[d.id] })); });
+        if (all.length > shown) {
+          var more = el("button", "btn btn-gold btn-block", "عرض المزيد (" + arDigits(all.length - shown) + " حوار متبقٍّ)");
+          more.addEventListener("click", function () { shown += 60; renderList(); });
+          listWrap.appendChild(more);
+        }
+      });
+    }
+    search.addEventListener("input", function () { shown = 60; renderList(); });
+    sel.addEventListener("change", function () { shown = 60; renderList(); });
+    renderList();
   }
 
   function vBook(bookId) {
@@ -2098,6 +2152,7 @@
     switch (route) {
       case "home": vHome(); break;
       case "books": vBooks(); break;
+      case "dialogues": vDialogues(); break;
       case "book": vBook(arg); break;
       case "dialogue": vDialogue(arg); break;
       case "phrases": vPhrases(arg); break;
