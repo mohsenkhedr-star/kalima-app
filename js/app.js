@@ -1109,6 +1109,12 @@
     [["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
      ["#/clips", "🎬", "تعلم من الأفلام", "Learn from Movies", "مقاطع قصيرة من أفلام ومسلسلات مع أسئلة فهم وتدريب ترديد"],
      ["#/silent-speaking", "🎙️", "صِف الموقف", "Describe the Situation", "250 فيديو صامتًا (10 ثوانٍ) من أفلام ومسلسلات — شاهده ثم صِف الموقف بصوتك واحصل على درجتك"],
+     ["#/conversation", "🗣️", "محادثة صوتية مع شخصية", "Voice Conversation", "12 موقفًا حقيقيًا: تحدث مع نادل أو مدير أو طبيب بصوتك واحصل على درجتك"],
+     ["#/dictation", "🎧", "اسمع واكتب", "Listen & Write", "60 جملة بلهجات بريطانية وأمريكية وأسترالية وهندية — اكتب ما سمعته بالضبط"],
+     ["#/correct-sentence", "✏️", "صحّح الجملة", "Correct the Sentence", "60 جملة في كل منها خطأ قواعد واحد — صحّحه وتعلّم القاعدة"],
+     ["#/order-dialogue", "🔀", "رتّب الحوار", "Order the Dialogue", "30 حوارًا ملخبط الجمل — رتّبه بالترتيب الصحيح"],
+     ["#/guess-word", "🔍", "خمّن الكلمة من السياق", "Guess from Context", "60 فقرة: خمّن معنى الكلمة من السياق كما في IELTS وTOEFL"],
+     ["#/challenge60", "⏱️", "تحدي 60 ثانية", "60-Second Challenge", "60 موضوعًا مفاجئًا: تحدث دقيقة كاملة من غير توقف واحصل على درجتك"],
      ["#/news", "📰", "أخبار اليوم", "Live News", "أخبار اليوم بالإنجليزية المبسطة مع عبارات من الميديا"],
      ["#/podcast", "🎧", "Podcast", "Podcast", "حلقات إنجليزية مبسطة مع النص والكلمات المفتاحية وأسئلة فهم"],
      ["#/books", "📚", "مجموعات الحوارات", "Dialogue Collections", arDigits(CFG.BOOKS.length) + " مجموعات فيها " + arDigits((KALIMA.content || []).length) + " حوار مصوّر موزّع عليها — افتح مجموعة وتدرّب"],
@@ -2459,6 +2465,18 @@
       case "silent-speaking":
         if (window.SilentSpeaking) SilentSpeaking.renderPage(view, arg); else vHome();
         break;
+      case "conversation":
+        if (window.Training6) Training6.renderConversation(view); else vHome(); break;
+      case "dictation":
+        if (window.Training6) Training6.renderDictation(view); else vHome(); break;
+      case "correct-sentence":
+        if (window.Training6) Training6.renderCorrect(view); else vHome(); break;
+      case "order-dialogue":
+        if (window.Training6) Training6.renderOrder(view); else vHome(); break;
+      case "guess-word":
+        if (window.Training6) Training6.renderGuess(view); else vHome(); break;
+      case "challenge60":
+        if (window.Training6) Training6.renderChallenge60(view); else vHome(); break;
       case "podcast":
         if (window.Podcast) Podcast.renderPage(view, arg); else vHome();
         break;

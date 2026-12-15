@@ -1,0 +1,464 @@
+/* KALIMA — 6 new training features (Mohsen 2026-12-16, in order):
+   1 voice conversation character, 2 listen-write dictation (accents),
+   3 correct the sentence, 4 order the dialogue, 5 guess word from
+   context, 6 60-second speaking challenge. Real-exam style scoring:
+   generous valid alternatives, feedback explains why + model answer.
+   Data: data/training6.json */
+(function () {
+  "use strict";
+  var cache = null;
+  function load() {
+    if (cache) return Promise.resolve(cache);
+    return fetch("data/training6.json?v=4.08").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
+    }).then(function (d) { cache = d; return d; });
+  }
+  function esc(s) {
+    return window.App && App.esc ? App.esc(s)
+      : String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(arr, idx) { return arr[((idx % arr.length) + arr.length) % arr.length]; }
+  function randIdx(arr) { return Math.floor(Math.random() * arr.length); }
+
+  /* ---------- shared scoring helpers ---------- */
+  var FUNC = {};
+  ("the a an is are was were be been being am to of in on for with and but or if this that it its they them their we our you your i my me he she his her him us as at by from not no can could should would will may might must have has had do does did than then so such more most other into about over after before between through when while who which what there here also very just because although however therefore").split(" ").forEach(function (w) { FUNC[w] = true; });
+  var LINKERS = ["because","then","while","however","although","but","so","after","before","when","first","finally","meanwhile","suddenly","instead","also","for example","in my opinion","on the other hand"];
+  function norm(t) {
+    return " " + String(t || "").toLowerCase().replace(/[’‘]/g, "'")
+      .replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not")
+      .replace(/\bdon't\b/g, "do not").replace(/\bdoesn't\b/g, "does not")
+      .replace(/\bdidn't\b/g, "did not").replace(/\bit's\b/g, "it is")
+      .replace(/\bi'm\b/g, "i am").replace(/\bthere's\b/g, "there is")
+      .replace(/\bcentre\b/g, "center").replace(/\bneighbour/g, "neighbor")
+      .replace(/\bfavourite\b/g, "favorite").replace(/\borganise/g, "organize")
+      .replace(/\s+/g, " ").trim() + " ";
+  }
+  function variants(w) {
+    var out = [w]; if (!/^[a-z]+$/.test(w)) return out;
+    out.push(w + "s", w + "es", w + "ed", w + "ing", w + "ly");
+    if (/ing$/.test(w)) out.push(w.slice(0,-3), w.slice(0,-3)+"e", w.slice(0,-3)+"ed");
+    if (/ed$/.test(w)) out.push(w.slice(0,-2), w.slice(0,-1), w.slice(0,-2)+"ing");
+    if (/e$/.test(w)) out.push(w.slice(0,-1)+"ing", w.slice(0,-1)+"ed");
+    if (/y$/.test(w)) out.push(w.slice(0,-1)+"ies", w.slice(0,-1)+"ied");
+    return out;
+  }
+  function groupHit(t, group) {
+    return (group || []).some(function (form) {
+      var f = norm(form).trim(); if (!f) return false;
+      if (f.indexOf(" ") !== -1) {
+        if (t.indexOf(" " + f + " ") !== -1) return true;
+        var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        return toks.length > 1 && toks.every(function (w) {
+          return variants(w).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+        });
+      }
+      return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+    });
+  }
+  function scoreGroups(text, groups) {
+    var t = norm(text), hit = [], missed = [];
+    (groups || []).forEach(function (g) { (groupHit(t, g) ? hit : missed).push(g); });
+    return { hit: hit, missed: missed, ratio: groups && groups.length ? hit.length / groups.length : 0 };
+  }
+  function fluencyOf(text, targetWords) {
+    var words = norm(text).trim().split(" ").filter(Boolean);
+    if (!words.length) return { ratio: 0, words: 0 };
+    var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
+    var hasVerb = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w); });
+    var lengthF = Math.min(1, words.length / (targetWords || 25));
+    var funcF = Math.min(1, funcRatio / 0.2);
+    var gate = words.length < 5 ? 0.4 : (funcRatio < 0.06 ? 0.6 : 1);
+    return { ratio: gate * lengthF * (0.35 + 0.65 * funcF) * (hasVerb ? 1 : 0.5), words: words.length };
+  }
+  function lcsScore(aText, bText) {
+    var a = norm(aText).trim().split(" ").filter(Boolean), b = norm(bText).trim().split(" ").filter(Boolean);
+    if (!a.length || !b.length) return 0;
+    var dp = []; for (var i = 0; i <= a.length; i++) dp.push(new Array(b.length + 1).fill(0));
+    for (var x = 1; x <= a.length; x++) for (var y = 1; y <= b.length; y++)
+      dp[x][y] = a[x-1] === b[y-1] ? dp[x-1][y-1] + 1 : Math.max(dp[x-1][y], dp[x][y-1]);
+    return dp[a.length][b.length] / Math.max(a.length, b.length);
+  }
+  function bar(label, v) {
+    return '<p>' + label + ': <b>' + v + '%</b></p><div class="t6-bar"><i style="width:' + v + '%"></i></div>';
+  }
+  function save(key, id, score) {
+    try { var p = JSON.parse(localStorage.getItem(key) || "{}"); p[id] = Math.max(p[id] || 0, score); localStorage.setItem(key, JSON.stringify(p)); } catch (e) {}
+  }
+  var CSS = ".t6-bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}.t6-bar i{display:block;height:100%;background:#0e7490}" +
+    ".t6-score{font-size:1.6em;font-weight:800}.t6-chat{max-height:340px;overflow:auto}.t6-bubble{padding:.6em .9em;border-radius:14px;margin:.4em 0;max-width:88%}" +
+    ".t6-them{background:#eef4f4}.t6-me{background:#fdf3d7;margin-inline-start:auto}.t6-opt{display:block;width:100%;text-align:start;margin:.35em 0}" +
+    ".t6-line{display:block;width:100%;text-align:start;margin:.35em 0}.t6-line.picked{opacity:.45}.t6-timer{font-size:2em;font-weight:800}" +
+    ".t6-dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#c0392b;margin-inline-end:.4em;animation:t6p 1s infinite}@keyframes t6p{50%{opacity:.3}}";
+  function injectCss() {
+    if (document.getElementById("t6-css")) return;
+    var st = document.createElement("style"); st.id = "t6-css"; st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function head(titleAr, titleEn, introAr) {
+    return '<h2 class="section-title">' + titleAr + ' · <span class="ltr">' + titleEn + '</span></h2>' +
+      '<p class="en-sub ltr" dir="ltr">' + titleEn + '</p><div class="card"><p>' + introAr + '</p>';
+  }
+  function speakText(text, lang, rate) {
+    if (window.App && App.speak) return App.speak(text, { lang: lang || "en-GB" });
+    try { var u = new SpeechSynthesisUtterance(text); u.lang = lang || "en-GB"; if (rate) u.rate = rate; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+    return Promise.resolve(true);
+  }
+  // Speech recognition helper: onDone(transcript). Returns false if unsupported.
+  function listen(statusEl, onDone) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { statusEl.innerHTML = "🎙️ هذا المتصفح لا يدعم التعرّف على الصوت — جرّب Chrome، أو اكتب إجابتك (نفس معايير الدرجة)."; return null; }
+    var rec; try { rec = new SR(); } catch (e) { return null; }
+    rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
+    var finals = [], active = true, finished = false, restarts = 0;
+    function heard() { return finals.join(" ").replace(/\s+/g, " ").trim(); }
+    var ctl = { stop: function () {
+      if (finished) return; finished = true; active = false;
+      try { rec.stop(); } catch (e) {}
+      onDone(heard());
+    }};
+    rec.onresult = function (ev) {
+      for (var k = ev.resultIndex; k < ev.results.length; k++)
+        if (ev.results[k].isFinal) finals.push(ev.results[k][0].transcript);
+      statusEl.innerHTML = '<span class="t6-dot"></span>يستمع إليك الآن… <span class="ltr">' + esc(heard()) + "</span>";
+    };
+    rec.onerror = function (ev) {
+      if (ev.error === "no-speech" || ev.error === "aborted") return;
+      if (finished) return; finished = true; active = false;
+      statusEl.textContent = "تعذّر سماعك — تأكد من السماح بالميكروفون، أو اكتب إجابتك.";
+      onDone("");
+    };
+    rec.onend = function () {
+      if (!active || finished) return;
+      if (restarts < 20) { restarts++; try { rec.start(); } catch (e) { ctl.stop(); } }
+      else ctl.stop();
+    };
+    statusEl.innerHTML = '<span class="t6-dot"></span>يستمع إليك الآن… تحدث بالإنجليزية';
+    try { rec.start(); } catch (e) { return null; }
+    return ctl;
+  }
+  function answerBox(idPrefix) {
+    return '<div><button type="button" class="btn btn-gold" id="' + idPrefix + '-rec">🎙️ تحدث</button> ' +
+      '<button type="button" class="btn btn-ghost" id="' + idPrefix + '-done" hidden>أنهيتُ — احسب درجتي</button></div>' +
+      '<p id="' + idPrefix + '-status" aria-live="polite"></p>' +
+      '<textarea id="' + idPrefix + '-text" class="ltr" dir="ltr" rows="3" style="width:100%" placeholder="…or type your answer here"></textarea>' +
+      '<div><button type="button" class="btn btn-gold" id="' + idPrefix + '-check">تحقّق واحسب درجتي</button></div>';
+  }
+  function wireAnswer(el, idPrefix, onAnswer) {
+    var ctl = null;
+    var recBtn = el.querySelector("#" + idPrefix + "-rec"), doneBtn = el.querySelector("#" + idPrefix + "-done"),
+        status = el.querySelector("#" + idPrefix + "-status");
+    recBtn.addEventListener("click", function () {
+      recBtn.disabled = true; doneBtn.hidden = false;
+      ctl = listen(status, function (h) {
+        recBtn.disabled = false; doneBtn.hidden = true;
+        if (h) { el.querySelector("#" + idPrefix + "-text").value = h; onAnswer(h); }
+      });
+      if (!ctl) { recBtn.disabled = false; doneBtn.hidden = true; }
+    });
+    doneBtn.addEventListener("click", function () { if (ctl) ctl.stop(); });
+    el.querySelector("#" + idPrefix + "-check").addEventListener("click", function () {
+      onAnswer(el.querySelector("#" + idPrefix + "-text").value);
+    });
+  }
+  function loading(el, title) { injectCss(); if (window.App && App.stopAudio) App.stopAudio(); el.innerHTML = '<div class="card center"><p>… جاري تحميل ' + title + '</p></div>'; }
+  function failed(el, title) { el.innerHTML = '<div class="card center"><h2>' + title + '</h2><p>تعذّر التحميل الآن — حاول مرة أخرى.</p></div>'; }
+
+  /* ================= 1. Voice conversation ================= */
+  function renderConversation(el) {
+    loading(el, "المحادثة");
+    return load().then(function (d) {
+      var items = d.scenarios || [], idx = randIdx(items);
+      function draw() {
+        var sc = items[idx], turn = 0, scores = [];
+        el.innerHTML = head("🗣️ محادثة صوتية مع شخصية", "Voice Conversation",
+          "تحدث مع شخصية في موقف حقيقي (<b>" + items.length + " موقفًا</b>: مطعم، مقابلة عمل، فندق…). الشخصية تتكلم بصوتها، وأنت ترد بصوتك أو بالكتابة. الدرجة على إتمام المهمة في كل رد (أي صياغة صحيحة تُحتسب) + الطلاقة.") +
+          '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span></p>' +
+          '<div class="t6-chat" id="cv-chat"></div><p id="cv-hint" class="muted"></p>' +
+          answerBox("cv") +
+          '<div id="cv-fb" aria-live="polite"></div>' +
+          '<div><button type="button" class="btn btn-ghost" id="cv-next">موقف آخر ↻</button></div></div>';
+        var chat = el.querySelector("#cv-chat");
+        function bubble(cls, who, text) {
+          var b = document.createElement("div"); b.className = "t6-bubble " + cls;
+          b.innerHTML = '<b class="ltr">' + esc(who) + ':</b> <span class="ltr" dir="ltr">' + esc(text) + "</span>";
+          chat.appendChild(b); chat.scrollTop = chat.scrollHeight;
+        }
+        function ask() {
+          var t = sc.turns[turn];
+          bubble("t6-them", sc.character, t.say);
+          el.querySelector("#cv-hint").innerHTML = "💡 دورك: " + esc(t.promptAr);
+          speakText(t.say, "en-GB");
+        }
+        el.querySelector("#cv-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
+        wireAnswer(el, "cv", function (text) {
+          if (!String(text || "").trim()) return;
+          var t = sc.turns[turn];
+          bubble("t6-me", "You", text);
+          var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
+          var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.55 + 0.45 * g.ratio));
+          scores.push(s);
+          var fb = el.querySelector("#cv-fb");
+          fb.innerHTML = '<p>درجة هذا الرد: <b>' + s + '%</b>' +
+            (g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
+            '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
+          el.querySelector("#cv-text").value = "";
+          turn++;
+          if (turn < sc.turns.length) { setTimeout(ask, 600); }
+          else {
+            var total = Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length);
+            bubble("t6-them", sc.character, total >= 70 ? "Great talking to you. Goodbye!" : "Thank you. Goodbye!");
+            el.querySelector("#cv-hint").innerHTML = "";
+            fb.innerHTML += '<hr><p class="t6-score">درجتك في المحادثة: ' + total + '%</p><p class="muted">' +
+              (total >= 75 ? "محادثة قوية — أنجزتَ الموقف بطلاقة." : total >= 50 ? "محادثة جيدة — راجع الردود النموذجية وحاول موقفًا آخر." : "حاول مرة أخرى مستخدمًا التلميحات والردود النموذجية.") + "</p>";
+            save("kalima-conversation", sc.id, total);
+          }
+        });
+        ask();
+      }
+      draw();
+    }).catch(function () { failed(el, "🗣️ محادثة صوتية"); });
+  }
+
+  /* ================= 2. Dictation ================= */
+  var ACCENTS = [["en-GB","بريطاني 🇬🇧"],["en-US","أمريكي 🇺🇸"],["en-AU","أسترالي 🇦🇺"],["en-IN","هندي 🇮🇳"]];
+  function renderDictation(el) {
+    loading(el, "الإملاء");
+    return load().then(function (d) {
+      var items = d.dictation || [], idx = randIdx(items), accent = "en-GB", plays = 0;
+      function draw() {
+        var item = items[idx]; plays = 0;
+        el.innerHTML = head("🎧 اسمع واكتب", "Listen & Write — Dictation",
+          "اسمع الجملة بلهجة تختارها واكتب ما سمعته بالضبط (<b>" + items.length + " جملة</b>). الدرجة على الكلمات الصحيحة بترتيبها، واختلاف الإملاء البريطاني/الأمريكي لا ينقّص درجتك.") +
+          '<p>اللهجة: ' + ACCENTS.map(function (a) {
+            return '<button type="button" class="btn ' + (accent === a[0] ? "btn-gold" : "btn-ghost") + '" data-acc="' + a[0] + '">' + a[1] + "</button>";
+          }).join(" ") + '</p>' +
+          '<p class="muted small">الجملة ' + (idx + 1) + " من " + items.length + " · المستوى " + esc(item.level) + '</p>' +
+          '<div><button type="button" class="btn btn-gold" id="dt-play">▶ اسمع الجملة</button> ' +
+          '<button type="button" class="btn btn-ghost" id="dt-slow">🐢 ببطء</button> ' +
+          '<button type="button" class="btn btn-ghost" id="dt-next">جملة أخرى ↻</button></div>' +
+          '<p class="muted small" id="dt-plays"></p>' +
+          '<textarea id="dt-text" class="ltr" dir="ltr" rows="3" style="width:100%" placeholder="Type exactly what you heard…"></textarea>' +
+          '<div><button type="button" class="btn btn-gold" id="dt-check">تحقّق واحسب درجتي</button></div>' +
+          '<div id="dt-fb" aria-live="polite"></div></div>';
+        el.querySelectorAll("[data-acc]").forEach(function (b) {
+          b.addEventListener("click", function () { accent = b.getAttribute("data-acc"); draw(); });
+        });
+        function play(rate) {
+          plays++;
+          el.querySelector("#dt-plays").textContent = "سمعتَها " + plays + " مرة" + (plays > 3 ? " — في الامتحان الحقيقي حاول ألا تتجاوز 3 مرات." : "");
+          if (rate && window.speechSynthesis) {
+            try { var u = new SpeechSynthesisUtterance(item.en); u.lang = accent; u.rate = rate; speechSynthesis.cancel(); speechSynthesis.speak(u); return; } catch (e) {}
+          }
+          speakText(item.en, accent);
+        }
+        el.querySelector("#dt-play").addEventListener("click", function () { play(0); });
+        el.querySelector("#dt-slow").addEventListener("click", function () { play(0.65); });
+        el.querySelector("#dt-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
+        el.querySelector("#dt-check").addEventListener("click", function () {
+          var text = el.querySelector("#dt-text").value;
+          var score = Math.round(100 * lcsScore(text, item.en));
+          var want = norm(item.en).trim().split(" "), got = norm(text).trim().split(" ").filter(Boolean);
+          var missing = want.filter(function (w) { return got.indexOf(w) === -1; });
+          el.querySelector("#dt-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + score + '%</p>' +
+            '<p><b>الجملة الصحيحة:</b> <span class="ltr" dir="ltr">' + esc(item.en) + "</span></p>" +
+            '<p class="muted">' + esc(item.ar) + "</p>" +
+            (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr">' + esc(missing.join(" · ")) + "</span></p>" : "<p>كتبتَ كل الكلمات — أحسنت!</p>") +
+            '<p class="muted small">سمعتَها ' + plays + " مرة.</p>";
+          save("kalima-dictation", "d" + idx, score);
+        });
+      }
+      draw();
+    }).catch(function () { failed(el, "🎧 اسمع واكتب"); });
+  }
+
+  /* ================= 3. Correct the sentence ================= */
+  function renderCorrect(el) {
+    loading(el, "تصحيح الجملة");
+    return load().then(function (d) {
+      var items = d.correct || [], idx = randIdx(items);
+      function draw() {
+        var item = items[idx];
+        el.innerHTML = head("✏️ صحّح الجملة", "Correct the Sentence",
+          "في كل جملة <b>خطأ قواعد واحد</b> (<b>" + items.length + " جملة</b>). اكتب الجملة كاملة بعد تصحيحها — أي صياغة صحيحة تُحتسب.") +
+          '<p class="muted small">الجملة ' + (idx + 1) + " من " + items.length + " · المستوى " + esc(item.level) + '</p>' +
+          '<p class="ltr" dir="ltr" style="font-size:1.15em;font-weight:700">' + esc(item.wrong) + "</p>" +
+          '<textarea id="cs-text" class="ltr" dir="ltr" rows="2" style="width:100%" placeholder="Write the corrected sentence…"></textarea>' +
+          '<div><button type="button" class="btn btn-gold" id="cs-check">تحقّق</button> ' +
+          '<button type="button" class="btn btn-ghost" id="cs-next">جملة أخرى ↻</button></div>' +
+          '<div id="cs-fb" aria-live="polite"></div></div>';
+        el.querySelector("#cs-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
+        el.querySelector("#cs-check").addEventListener("click", function () {
+          var text = el.querySelector("#cs-text").value;
+          var best = Math.max.apply(null, item.answers.map(function (a) { return lcsScore(text, a); }));
+          var exact = item.answers.some(function (a) { return norm(text) === norm(a); });
+          var score = exact ? 100 : Math.round(100 * best * best);
+          el.querySelector("#cs-fb").innerHTML = '<hr><p class="t6-score">' + (exact ? "✅ صحيحة تمامًا!" : "درجتك: " + score + "%") + "</p>" +
+            '<p><b>التصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.answers[0]) + "</span>" +
+            (item.answers.length > 1 ? '<br><b>صياغة صحيحة أخرى:</b> <span class="ltr" dir="ltr">' + esc(item.answers[1]) + "</span>" : "") + "</p>" +
+            '<p><b>القاعدة:</b> ' + esc(item.ruleAr) + "</p>";
+          save("kalima-correct", "c" + idx, score);
+        });
+      }
+      draw();
+    }).catch(function () { failed(el, "✏️ صحّح الجملة"); });
+  }
+
+  /* ================= 4. Order the dialogue ================= */
+  function renderOrder(el) {
+    loading(el, "ترتيب الحوار");
+    return load().then(function (d) {
+      var items = d.dialogues || [], idx = randIdx(items);
+      function draw() {
+        var item = items[idx], chosen = [];
+        var shuffled = shuffle(item.lines.map(function (l, i) { return { l: l, i: i }; }));
+        if (shuffled.every(function (x, i) { return x.i === i; })) shuffled.reverse();
+        el.innerHTML = head("🔀 رتّب الحوار", "Order the Dialogue",
+          "جمل الحوار ملخبطة (<b>" + items.length + " حوارًا</b>). اضغط الجمل بالترتيب الصحيح من الأولى إلى الأخيرة. الدرجة على الأزواج المتجاورة الصحيحة كما في الامتحانات الحقيقية.") +
+          '<p class="muted small">' + esc(item.titleAr) + ' · <span class="ltr">' + esc(item.titleEn) + "</span> · المستوى " + esc(item.level) + '</p>' +
+          '<div id="od-chosen"></div><hr><div id="od-pool"></div>' +
+          '<div><button type="button" class="btn btn-gold" id="od-check">تحقّق واحسب درجتي</button> ' +
+          '<button type="button" class="btn btn-ghost" id="od-reset">إعادة ↺</button> ' +
+          '<button type="button" class="btn btn-ghost" id="od-next">حوار آخر ↻</button></div>' +
+          '<div id="od-fb" aria-live="polite"></div></div>';
+        var pool = el.querySelector("#od-pool"), chosenEl = el.querySelector("#od-chosen");
+        function renderPool() {
+          pool.innerHTML = "";
+          shuffled.forEach(function (x) {
+            if (chosen.indexOf(x.i) !== -1) return;
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "btn btn-ghost t6-line ltr"; b.dir = "ltr"; b.textContent = x.l;
+            b.addEventListener("click", function () { chosen.push(x.i); renderPool(); renderChosen(); });
+            pool.appendChild(b);
+          });
+        }
+        function renderChosen() {
+          chosenEl.innerHTML = chosen.length ? "<p><b>ترتيبك:</b></p>" : '<p class="muted">اضغط أول جملة في الحوار…</p>';
+          chosen.forEach(function (i, pos) {
+            var p = document.createElement("p"); p.className = "ltr"; p.dir = "ltr";
+            p.textContent = (pos + 1) + ". " + item.lines[i];
+            chosenEl.appendChild(p);
+          });
+        }
+        renderPool(); renderChosen();
+        el.querySelector("#od-reset").addEventListener("click", draw);
+        el.querySelector("#od-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
+        el.querySelector("#od-check").addEventListener("click", function () {
+          if (chosen.length < item.lines.length) {
+            el.querySelector("#od-fb").innerHTML = '<p class="muted">رتّب كل الجمل أولًا (' + chosen.length + " من " + item.lines.length + ").</p>"; return;
+          }
+          var pairs = 0;
+          for (var i = 0; i + 1 < chosen.length; i++) if (chosen[i + 1] === chosen[i] + 1) pairs++;
+          var score = Math.round(100 * pairs / (item.lines.length - 1));
+          el.querySelector("#od-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + score + '%</p>' +
+            "<p><b>الترتيب الصحيح:</b></p>" + item.lines.map(function (l, i) {
+              return '<p class="ltr" dir="ltr">' + (i + 1) + ". " + esc(l) + "</p>";
+            }).join("");
+          save("kalima-order", "o" + idx, score);
+        });
+      }
+      draw();
+    }).catch(function () { failed(el, "🔀 رتّب الحوار"); });
+  }
+
+  /* ================= 5. Guess word from context ================= */
+  function renderGuess(el) {
+    loading(el, "تخمين الكلمة");
+    return load().then(function (d) {
+      var items = d.context || [], idx = randIdx(items), streak = 0, answered = 0, right = 0;
+      function draw() {
+        var item = items[idx];
+        var opts = shuffle(item.options.map(function (o, i) { return { o: o, ok: i === item.answer }; }));
+        var passage = esc(item.passage).replace(/\*\*(.+?)\*\*/g, "<b><u>$1</u></b>");
+        el.innerHTML = head("🔍 خمّن الكلمة من السياق", "Guess the Word from Context",
+          "اقرأ الفقرة وخمّن معنى الكلمة المظللة من السياق (<b>" + items.length + " فقرة</b>) — مهارة أساسية في IELTS وTOEFL.") +
+          '<p class="muted small">الفقرة ' + (idx + 1) + " من " + items.length + " · المستوى " + esc(item.level) +
+          (answered ? " · نتيجتك حتى الآن: " + right + "/" + answered : "") + '</p>' +
+          '<p class="ltr" dir="ltr" style="font-size:1.1em">' + passage + "</p>" +
+          '<p class="ltr" dir="ltr">What does "<b>' + esc(item.word) + '</b>" mean here?</p>' +
+          '<div id="gw-opts">' + opts.map(function (x, i) {
+            return '<button type="button" class="btn btn-ghost t6-opt ltr" dir="ltr" data-i="' + i + '">' + esc(x.o) + "</button>";
+          }).join("") + "</div>" +
+          '<div id="gw-fb" aria-live="polite"></div>' +
+          '<div><button type="button" class="btn btn-ghost" id="gw-next">فقرة أخرى ↻</button></div></div>';
+        el.querySelector("#gw-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
+        el.querySelectorAll("#gw-opts button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var x = opts[Number(b.getAttribute("data-i"))];
+            answered++; if (x.ok) { right++; streak++; } else streak = 0;
+            el.querySelectorAll("#gw-opts button").forEach(function (bb, i) {
+              bb.disabled = true;
+              if (opts[i].ok) bb.classList.add("btn-gold");
+            });
+            el.querySelector("#gw-fb").innerHTML = '<hr><p class="t6-score">' + (x.ok ? "✅ صحيحة!" : "❌ ليست هذه") + "</p>" +
+              '<p><b>المعنى الصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.options[item.answer]) + "</span></p>" +
+              "<p><b>كيف عرفنا من السياق؟</b> " + esc(item.explainAr) + "</p>" +
+              '<p class="muted small">نتيجتك: ' + right + "/" + answered + (streak >= 3 ? " · سلسلة صحيحة: " + streak + " 🔥" : "") + "</p>";
+            save("kalima-guess", "g" + idx, x.ok ? 100 : 0);
+          });
+        });
+      }
+      draw();
+    }).catch(function () { failed(el, "🔍 خمّن الكلمة"); });
+  }
+
+  /* ================= 6. 60-second challenge ================= */
+  function renderChallenge60(el) {
+    loading(el, "تحدي الدقيقة");
+    return load().then(function (d) {
+      var items = d.topics || [], idx = randIdx(items);
+      function draw() {
+        var item = items[idx], timer = null, left = 60, started = false;
+        el.innerHTML = head("⏱️ تحدي 60 ثانية", "60-Second Speaking Challenge",
+          "موضوع مفاجئ (<b>" + items.length + " موضوعًا</b>): تحدث <b>دقيقة كاملة</b> من غير توقف. الدرجة على الطلاقة (عدد الكلمات) والمحتوى وتنوّع اللغة — كما في IELTS Speaking.") +
+          '<p class="muted small">المستوى ' + esc(item.level) + '</p>' +
+          '<p class="ltr" dir="ltr" style="font-size:1.2em;font-weight:700">' + esc(item.topicEn) + "</p>" +
+          '<p class="muted">' + esc(item.topicAr) + "</p>" +
+          '<p class="muted small">💡 أفكار تساعدك: ' + esc(item.ideasAr) + '</p>' +
+          '<p class="t6-timer center" id="ch-timer">60</p>' +
+          answerBox("ch") +
+          '<div id="ch-fb" aria-live="polite"></div>' +
+          '<div><button type="button" class="btn btn-ghost" id="ch-next">موضوع آخر ↻</button></div></div>';
+        el.querySelector("#ch-next").addEventListener("click", function () { if (timer) clearInterval(timer); idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
+        function startTimer() {
+          if (started) return; started = true;
+          timer = setInterval(function () {
+            left--;
+            var t = el.querySelector("#ch-timer"); if (t) t.textContent = Math.max(0, left);
+            if (left <= 0) { clearInterval(timer); var done = el.querySelector("#ch-done"); if (done && !done.hidden) done.click(); }
+          }, 1000);
+        }
+        el.querySelector("#ch-rec").addEventListener("click", startTimer);
+        el.querySelector("#ch-text").addEventListener("input", startTimer);
+        wireAnswer(el, "ch", function (text) {
+          if (timer) clearInterval(timer);
+          if (!String(text || "").trim()) return;
+          var g = scoreGroups(text, item.keywords), f = fluencyOf(text, 110);
+          var words = norm(text).trim().split(" ").filter(Boolean);
+          var linkers = LINKERS.filter(function (l) { return norm(text).indexOf(" " + l + " ") !== -1; }).length;
+          var distinct = {}; words.forEach(function (w) { if (w.length > 3 && !FUNC[w]) distinct[w] = true; });
+          var range = Math.min(1, 0.5 * Math.min(1, linkers / 4) + 0.5 * Math.min(1, Object.keys(distinct).length / 45));
+          var score = Math.round(100 * (0.45 * f.ratio + 0.35 * g.ratio + 0.20 * range) * (0.6 + 0.4 * g.ratio));
+          el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + score + '%</p>' +
+            '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
+            bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +
+            bar("المحتوى — نقاط الموضوع (35%)", Math.round(g.ratio * 100)) +
+            bar("تنوّع اللغة وكلمات الربط (20%)", Math.round(range * 100)) +
+            (g.missed.length ? '<p><b>كلمات كان يجب أن تستخدمها:</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
+          save("kalima-challenge60", "t" + idx, score);
+        });
+      }
+      draw();
+    }).catch(function () { failed(el, "⏱️ تحدي 60 ثانية"); });
+  }
+
+  window.Training6 = {
+    renderConversation: renderConversation, renderDictation: renderDictation,
+    renderCorrect: renderCorrect, renderOrder: renderOrder,
+    renderGuess: renderGuess, renderChallenge60: renderChallenge60,
+    _test: { norm: norm, scoreGroups: scoreGroups, fluencyOf: fluencyOf, lcsScore: lcsScore }
+  };
+})();
