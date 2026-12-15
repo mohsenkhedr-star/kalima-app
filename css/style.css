@@ -939,3 +939,24 @@ body.route-home .dlg-row.daily-dlg{
   transition:transform .25s ease,box-shadow .25s ease}
 body.route-home .dlg-row.daily-dlg:hover{transform:translateY(-5px);
   box-shadow:0 28px 48px rgba(3,26,24,.6),0 10px 0 rgba(6,40,38,.8),0 0 0 4px rgba(227,181,5,.4),inset 0 2px 0 rgba(255,255,255,.7)}
+
+/* v3.92 (Mohsen): support KALIMA — square prominent button on left inside big rectangle */
+.support-box{display:flex;align-items:center;gap:1.2rem;margin:1rem auto;max-width:760px;
+  background:linear-gradient(160deg,#fffdf6 0%,#f7efcf 60%,#e9f0e4 100%);
+  border:3.5px solid #14635f;border-top:8px solid var(--gold-2,#e3b505);border-bottom:7px solid #0b3b3a;
+  border-radius:18px;padding:1.1rem 1.3rem;text-align:start;
+  box-shadow:0 18px 36px rgba(3,26,24,.5),0 6px 0 rgba(6,40,38,.75),inset 0 2px 0 rgba(255,255,255,.7)}
+.support-text{flex:1;min-width:0}
+.support-text h3{margin:.1rem 0 .4rem;font-size:1.35rem;color:#0b3b3a}
+.support-text p{margin:0;color:#3c4a44;line-height:1.7}
+.support-square{flex:0 0 auto;width:150px;height:150px;aspect-ratio:1/1;margin-inline-start:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+  background:linear-gradient(150deg,#175f5a 0%,#0b3b3a 55%,#062826 100%);color:#fff8d6;
+  border:3.5px solid var(--gold-2,#e3b505);border-bottom:7px solid #8a6d14;border-radius:18px;
+  font-size:1.25rem;font-weight:900;line-height:1.35;text-decoration:none;text-align:center;
+  box-shadow:0 16px 32px rgba(3,26,24,.55),0 6px 0 rgba(6,40,38,.85),inset 0 2px 0 rgba(255,248,214,.5);
+  transition:transform .25s ease,box-shadow .25s ease}
+.support-square:hover{transform:translateY(-6px) scale(1.03);color:#fff;
+  box-shadow:0 28px 48px rgba(3,26,24,.6),0 10px 0 rgba(6,40,38,.85),0 0 0 4px rgba(227,181,5,.4),inset 0 2px 0 rgba(255,248,214,.6)}
+.support-heart{font-size:2.6rem;line-height:1}
+@media(max-width:560px){.support-square{width:118px;height:118px;font-size:1.05rem}.support-heart{font-size:2rem}}
