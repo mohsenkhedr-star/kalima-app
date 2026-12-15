@@ -726,24 +726,25 @@
     });
     (KALIMA.phrasalsExtra || []).forEach(function (p) { var k = String(p.verb || "").trim().toLowerCase(); if (k && !seenPv[k]) { seenPv[k] = true; pvCount++; } });
     (KALIMA.idiomsExtra || []).forEach(function (x) { var k = String(x.idiom || "").trim().toLowerCase(); if (k && !seenId[k]) { seenId[k] = true; idCount++; } });
-    function statCell(num, ar, en) {
+    function statCell(num, ar, en, href) {
       // Round 3.17 (Mohsen): stats-strip numbers in Latin digits with
       // comma separators (229, 10,100) — strip only; arDigits stays
       // everywhere else on the site.
-      return '<div class="stats-cell"><div class="stats-num" data-n="' + num + '">' + Number(num).toLocaleString("en-US") + '</div><div class="stats-label">' + ar + '</div><div class="en-sub">' + en + '</div></div>';
+      // v3.87 (Mohsen): each stats square is clickable to its content.
+      return '<a class="stats-cell" href="' + href + '" aria-label="' + ar + '"><div class="stats-num" data-n="' + num + '">' + Number(num).toLocaleString("en-US") + '</div><div class="stats-label">' + ar + '</div><div class="en-sub">' + en + '</div></a>';
     }
     // Round 3.29 (Mohsen): biggest numbers first — 10,100 phrases first,
     // 229 dialogues last (far left in RTL).
     var cells = "";
     if (KALIMA.phrases && KALIMA.phrases.length) {
-      cells += statCell(KALIMA.phrases.length, "جملة محادثة يومية", "Daily phrases");
+      cells += statCell(KALIMA.phrases.length, "جملة محادثة يومية", "Daily phrases", "#/phrases");
     }
-    cells += statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions") +
-      statCell(pvCount, "فعل مركب", "Phrasal verbs") +
-      statCell((KALIMA.collocations || []).length, "تركيب ثابت", "Collocations") +
-      statCell(idCount, "تعبير", "Idioms") +
-      statCell((KALIMA.content || []).length, "حوار", "Dialogues") +
-      '<div class="stats-cell"><div class="stats-num" id="stats-podcast">…</div><div class="stats-label">حلقة Podcast</div><div class="en-sub">Podcast episodes</div></div>';
+    cells += statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions", "#/exam") +
+      statCell(pvCount, "فعل مركب", "Phrasal verbs", "#/phrasals") +
+      statCell((KALIMA.collocations || []).length, "تركيب ثابت", "Collocations", "#/collocations") +
+      statCell(idCount, "تعبير", "Idioms", "#/idioms") +
+      statCell((KALIMA.content || []).length, "حوار", "Dialogues", "#/books") +
+      '<a class="stats-cell" href="#/podcast" aria-label="حلقة Podcast"><div class="stats-num" id="stats-podcast">…</div><div class="stats-label">حلقة Podcast</div><div class="en-sub">Podcast episodes</div></a>';
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
     fetch("data/podcast.json?v=3.63").then(function (r) { return r.json(); }).then(function (eps) {
