@@ -964,3 +964,7 @@ body.route-home .dlg-row.daily-dlg:hover{transform:translateY(-5px);
 /* v3.93 (Mohsen): hero trio buttons a bit bigger */
 .hero-trio{gap:.8rem}
 .hero-trio .btn{font-size:1.12rem;padding:.75em 1.35em;border-width:2.5px;border-radius:14px}
+
+/* v3.94 (Mohsen): daily phrases + browse sections buttons bigger like hero trio */
+.cta-hero{gap:.8rem}
+.cta-hero .btn{font-size:1.12rem;padding:.75em 1.35em;border-width:2.5px;border-radius:14px;max-width:340px}
