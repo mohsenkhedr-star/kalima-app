@@ -1,0 +1,301 @@
+/* KALIMA — AI Chat Character (Mohsen 2026-12-16): AI asks in a scenario,
+   mic auto-opens, student answers by voice/text, AI corrects the sentence,
+   says the better way, writes the correct sentence, continues the dialogue,
+   final evaluation. Free browser SpeechSynthesis + SpeechRecognition only. */
+(function () {
+  "use strict";
+  var cache = null;
+  function load() {
+    if (cache) return Promise.resolve(cache);
+    return fetch("data/ai-chat.json?v=4.10").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
+    }).then(function (d) { cache = d; return d; });
+  }
+  function esc(s) {
+    return window.App && App.esc ? App.esc(s)
+      : String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
+  var FUNC = {};
+  ("the a an is are was were be been being am to of in on for with and but or if this that it its they them their we our you your i my me he she his her him us as at by from not no can could should would will may might must have has had do does did than then so such more most other into about over after before between through when while who which what there here also very just because although however therefore").split(" ").forEach(function (w) { FUNC[w] = true; });
+  function norm(t) {
+    return " " + String(t || "").toLowerCase().replace(/[’‘]/g, "'")
+      .replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not")
+      .replace(/\bdon't\b/g, "do not").replace(/\bdoesn't\b/g, "does not")
+      .replace(/\bdidn't\b/g, "did not").replace(/\bit's\b/g, "it is")
+      .replace(/\bi'm\b/g, "i am").replace(/\bthere's\b/g, "there is")
+      .replace(/\bcentre\b/g, "center").replace(/\bneighbour/g, "neighbor")
+      .replace(/\bfavourite\b/g, "favorite").replace(/\borganise/g, "organize")
+      .replace(/\s+/g, " ").trim() + " ";
+  }
+  function variants(w) {
+    var out = [w]; if (!/^[a-z]+$/.test(w)) return out;
+    out.push(w + "s", w + "es", w + "ed", w + "ing", w + "ly");
+    if (/ing$/.test(w)) out.push(w.slice(0, -3), w.slice(0, -3) + "e", w.slice(0, -3) + "ed");
+    if (/ed$/.test(w)) out.push(w.slice(0, -2), w.slice(0, -1), w.slice(0, -2) + "ing");
+    if (/e$/.test(w)) out.push(w.slice(0, -1) + "ing", w.slice(0, -1) + "ed");
+    if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
+    return out;
+  }
+  function groupHit(t, group) {
+    return (group || []).some(function (form) {
+      var f = norm(form).trim(); if (!f) return false;
+      if (f.indexOf(" ") !== -1) {
+        if (t.indexOf(" " + f + " ") !== -1) return true;
+        var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        return toks.length > 1 && toks.every(function (w) {
+          return variants(w).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+        });
+      }
+      return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+    });
+  }
+  function scoreGroups(text, groups) {
+    var t = norm(text), hit = [], missed = [];
+    (groups || []).forEach(function (g) { (groupHit(t, g) ? hit : missed).push(g); });
+    return { hit: hit, missed: missed, ratio: groups && groups.length ? hit.length / groups.length : 0 };
+  }
+  function fluencyOf(text, targetWords) {
+    var words = norm(text).trim().split(" ").filter(Boolean);
+    if (!words.length) return { ratio: 0, words: 0 };
+    var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
+    var hasVerb = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w); });
+    var lengthF = Math.min(1, words.length / (targetWords || 14));
+    var funcF = Math.min(1, funcRatio / 0.2);
+    var gate = words.length < 4 ? 0.4 : (funcRatio < 0.06 ? 0.6 : 1);
+    return { ratio: gate * lengthF * (0.35 + 0.65 * funcF) * (hasVerb ? 1 : 0.5), words: words.length };
+  }
+
+  /* ---- common-error correction engine: fixes the student's own sentence ---- */
+  var RULES = [
+    [/\bi am go\b/gi, "I go", "مع العادة اليومية نقول I go من غير am"],
+    [/\bi am agree\b/gi, "I agree", "agree فعل، لا يحتاج am"],
+    [/\bhe don't\b/gi, "he doesn't", "مع he/she/it نقول doesn't"],
+    [/\bshe don't\b/gi, "she doesn't", "مع he/she/it نقول doesn't"],
+    [/\bit don't\b/gi, "it doesn't", "مع he/she/it نقول doesn't"],
+    [/\bhe have\b/gi, "he has", "مع he/she/it نقول has"],
+    [/\bshe have\b/gi, "she has", "مع he/she/it نقول has"],
+    [/\bi has\b/gi, "I have", "مع I نقول have"],
+    [/\bthey was\b/gi, "they were", "مع they نقول were"],
+    [/\bwe was\b/gi, "we were", "مع we نقول were"],
+    [/\byou was\b/gi, "you were", "مع you نقول were"],
+    [/\bi have (\d+) years\b/gi, "I am $1 years old", "العمر بالإنجليزية بـ am … years old"],
+    [/\bmore better\b/gi, "better", "better وحدها تكفي، من غير more"],
+    [/\bmore easier\b/gi, "easier", "easier وحدها تكفي، من غير more"],
+    [/\binformations\b/gi, "information", "information لا تُجمع"],
+    [/\badvices\b/gi, "advice", "advice لا تُجمع"],
+    [/\bpeoples\b/gi, "people", "people جمع أصلًا"],
+    [/\bchilds\b/gi, "children", "جمع child هو children"],
+    [/\bi didn't went\b/gi, "I didn't go", "بعد didn't الفعل في المصدر"],
+    [/\bi didn't saw\b/gi, "I didn't see", "بعد didn't الفعل في المصدر"],
+    [/\bcan to\b/gi, "can", "بعد can الفعل من غير to"],
+    [/\bmust to\b/gi, "must", "بعد must الفعل من غير to"],
+    [/\bi want that\b/gi, "I want", "نقول I want + الشيء مباشرة"],
+    [/\bdepend of\b/gi, "depend on", "التركيب الصحيح depend on"],
+    [/\bmarried with\b/gi, "married to", "التركيب الصحيح married to"],
+    [/\bgood in english\b/gi, "good at English", "التركيب الصحيح good at"],
+    [/\binterested about\b/gi, "interested in", "التركيب الصحيح interested in"],
+    [/\bi am boring\b/gi, "I am bored", "bored للشعور، وboring للشيء الممل"],
+    [/\bi am interesting in\b/gi, "I am interested in", "interested للشخص المهتم"],
+    [/\byesterday i go\b/gi, "yesterday I went", "مع yesterday نستخدم الماضي"],
+    [/\byesterday i buy\b/gi, "yesterday I bought", "مع yesterday نستخدم الماضي"],
+    [/\byesterday i see\b/gi, "yesterday I saw", "مع yesterday نستخدم الماضي"],
+    [/\bi live here since\b/gi, "I have lived here since", "مع since نستخدم المضارع التام"],
+    [/\bhe go to\b/gi, "he goes to", "مع he الفعل يأخذ s"],
+    [/\bshe go to\b/gi, "she goes to", "مع she الفعل يأخذ s"],
+    [/\bhe work\b/gi, "he works", "مع he الفعل يأخذ s"],
+    [/\bshe work\b/gi, "she works", "مع she الفعل يأخذ s"],
+    [/\bi no understand\b/gi, "I don't understand", "النفي بـ don't"],
+    [/\bme and my friend\b/gi, "my friend and I", "نقول my friend and I في أول الجملة"],
+    [/\bvery much happy\b/gi, "very happy", "نقول very happy من غير much"],
+    [/\bhow much people\b/gi, "how many people", "people تُعدّ فنقول how many"],
+    [/\bhow many money\b/gi, "how much money", "money لا تُعدّ فنقول how much"]
+  ];
+  function correctSentence(text) {
+    var out = String(text || "").trim(), notes = [];
+    RULES.forEach(function (r) {
+      if (r[0].test(out)) { out = out.replace(r[0], r[1]); notes.push(r[2]); }
+      r[0].lastIndex = 0;
+    });
+    out = out.replace(/\bi\b/g, "I");
+    if (out) out = out.charAt(0).toUpperCase() + out.slice(1);
+    if (out && !/[.!?]$/.test(out)) out += ".";
+    return { corrected: out, notes: notes };
+  }
+
+  var CSS = ".ai-bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}.ai-bar i{display:block;height:100%;background:#0e7490}" +
+    ".ai-score{font-size:1.6em;font-weight:800}.ai-chat{max-height:420px;overflow:auto}.ai-bubble{padding:.6em .9em;border-radius:14px;margin:.4em 0;max-width:88%}" +
+    ".ai-them{background:#eef4f4}.ai-me{background:#fdf3d7;margin-inline-start:auto}.ai-fb{background:#f3fbf3;border:1px solid #cfe8cf;border-radius:12px;padding:.6em .9em;margin:.4em 0}" +
+    ".ai-dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#c0392b;margin-inline-end:.4em;animation:aip 1s infinite}@keyframes aip{50%{opacity:.3}}";
+  function injectCss() {
+    if (document.getElementById("ai-css")) return;
+    var st = document.createElement("style"); st.id = "ai-css"; st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function speak(text, onEnd) {
+    try {
+      var u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = 0.95;
+      var done = false;
+      u.onend = u.onerror = function () { if (!done) { done = true; if (onEnd) onEnd(); } };
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setTimeout(function () { if (!done) { done = true; if (onEnd) onEnd(); } }, Math.max(4000, text.length * 110));
+    } catch (e) { if (onEnd) onEnd(); }
+  }
+
+  function renderPage(el) {
+    injectCss();
+    if (window.App && App.stopAudio) App.stopAudio();
+    el.innerHTML = '<div class="card center"><p>… جاري تحميل محادثة الـAI</p></div>';
+    return load().then(function (d) {
+      var items = d.scenarios || [], idx = Math.floor(Math.random() * items.length);
+      function draw() {
+        var sc = items[idx], turn = 0, scores = [], started = false, autoMic = true, rec = null, silenceTimer = null;
+        el.innerHTML =
+          '<h2 class="section-title">🤖 دردشة مع شخصية AI · <span class="ltr">AI Chat</span></h2>' +
+          '<p class="en-sub ltr" dir="ltr">AI Chat — talk, get corrected, keep going</p>' +
+          '<div class="card"><p>الشخصية تسألك بصوتها في موقف حقيقي (<b>' + items.length + ' حوارًا</b>)، والمايك يفتح <b>تلقائيًا</b> لتجيب. بعد كل إجابة تصحّح لك الجملة وتقولك الأفضل تقول إيه، وتكمل الحوار، وفي النهاية تقييم شامل. تقدر تكتب بدل الكلام بنفس المعايير.</p>' +
+          '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span> · ' + sc.turns.length + ' أسئلة</p>' +
+          '<div><button type="button" class="btn btn-gold" id="ai-start">▶ إبدأ الحوار</button> ' +
+          '<button type="button" class="btn btn-ghost" id="ai-next">حوار آخر ↻</button> ' +
+          '<label class="small"><input type="checkbox" id="ai-auto" checked> المايك يفتح تلقائيًا</label></div>' +
+          '<div class="ai-chat" id="ai-chat"></div><p id="ai-hint" class="muted"></p>' +
+          '<p id="ai-status" aria-live="polite"></p>' +
+          '<textarea id="ai-text" class="ltr" dir="ltr" rows="2" style="width:100%" placeholder="…or type your answer here"></textarea>' +
+          '<div><button type="button" class="btn btn-gold" id="ai-send">أرسل إجابتي</button> ' +
+          '<button type="button" class="btn btn-ghost" id="ai-done" hidden>أنهيتُ الكلام</button> ' +
+          '<button type="button" class="btn btn-ghost" id="ai-replay" hidden>🔊 أعد السؤال</button></div>' +
+          '<div id="ai-final" aria-live="polite"></div></div>';
+        var chat = el.querySelector("#ai-chat"), status = el.querySelector("#ai-status");
+        function bubble(cls, who, text) {
+          var b = document.createElement("div"); b.className = "ai-bubble " + cls;
+          b.innerHTML = '<b class="ltr">' + esc(who) + ':</b> <span class="ltr" dir="ltr">' + esc(text) + "</span>";
+          chat.appendChild(b); chat.scrollTop = chat.scrollHeight; return b;
+        }
+        function stopRec() {
+          if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+          if (rec) { try { rec.stop(); } catch (e) {} rec = null; }
+          el.querySelector("#ai-done").hidden = true;
+        }
+        function openMic() {
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { status.innerHTML = "🎙️ هذا المتصفح لا يدعم التعرّف على الصوت — جرّب Chrome، أو اكتب إجابتك."; return; }
+          stopRec();
+          try { rec = new SR(); } catch (e) { return; }
+          rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true;
+          var finals = [], got = false;
+          el.querySelector("#ai-done").hidden = false;
+          status.innerHTML = '<span class="ai-dot"></span>المايك مفتوح — تحدث بالإنجليزية الآن…';
+          function armSilence() {
+            if (silenceTimer) clearTimeout(silenceTimer);
+            silenceTimer = setTimeout(function () {
+              var h = finals.join(" ").replace(/\s+/g, " ").trim();
+              stopRec(); status.innerHTML = "";
+              if (h) answer(h);
+            }, 4500);
+          }
+          rec.onresult = function (ev) {
+            var interim = "";
+            for (var k = ev.resultIndex; k < ev.results.length; k++) {
+              if (ev.results[k].isFinal) finals.push(ev.results[k][0].transcript);
+              else interim += ev.results[k][0].transcript;
+            }
+            got = true;
+            el.querySelector("#ai-text").value = (finals.join(" ") + " " + interim).trim();
+            status.innerHTML = '<span class="ai-dot"></span>يستمع إليك… <span class="ltr">' + esc(el.querySelector("#ai-text").value) + "</span>";
+            armSilence();
+          };
+          rec.onerror = function (ev) {
+            if (ev.error === "no-speech" || ev.error === "aborted") return;
+            stopRec();
+            status.textContent = "تعذّر سماعك — تأكد من السماح بالميكروفون، أو اكتب إجابتك واضغط «أرسل إجابتي».";
+          };
+          rec.onend = function () { if (rec && started && turn < sc.turns.length && !got) { try { rec.start(); } catch (e) {} } };
+          try { rec.start(); } catch (e) {}
+        }
+        function ask() {
+          var t = sc.turns[turn];
+          bubble("ai-them", sc.character, t.say);
+          el.querySelector("#ai-hint").innerHTML = "💡 دورك: " + esc(t.promptAr) + " <span class='muted small'>(سؤال " + (turn + 1) + " من " + sc.turns.length + ")</span>";
+          el.querySelector("#ai-replay").hidden = false;
+          speak(t.say, function () { if (autoMic && started) openMic(); });
+        }
+        function answer(text) {
+          text = String(text || "").trim();
+          if (!text || turn >= sc.turns.length) return;
+          stopRec(); status.innerHTML = "";
+          var t = sc.turns[turn];
+          bubble("ai-me", "You", text);
+          var g = scoreGroups(text, t.groups), f = fluencyOf(text, 14);
+          var corr = correctSentence(text);
+          var accuracy = corr.notes.length ? Math.max(0.4, 1 - 0.2 * corr.notes.length) : 1;
+          var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.55 + 0.45 * g.ratio));
+          scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
+          var fb = document.createElement("div"); fb.className = "ai-fb";
+          fb.innerHTML = "<p>" + (s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
+            ' <b class="ltr" dir="ltr">' + esc(t.model) + "</b></p>" +
+            (corr.notes.length ? "<p><b>جملتك بعد التصحيح:</b> <span class='ltr' dir='ltr'>" + esc(corr.corrected) + "</span><br><span class='muted'>" + esc(corr.notes.join(" · ")) + "</span></p>" : "") +
+            (g.missed.length ? "<p><b>كلمات كان يجب أن تستخدمها:</b> <span class='ltr'>" + esc(g.missed.map(function (x) { return x.slice(0, 3).join(" / "); }).join(" · ")) + "</span></p>" : "") +
+            "<p class='muted small'>درجة هذا الرد: <b>" + s + "%</b></p>";
+          chat.appendChild(fb); chat.scrollTop = chat.scrollHeight;
+          el.querySelector("#ai-text").value = "";
+          turn++;
+          var praise = s >= 80 ? "Great answer! " : s >= 55 ? "Good. A better way to say it is: " + t.model + " " : "Let me help you. You can say: " + t.model + " ";
+          if (turn < sc.turns.length) {
+            setTimeout(function () { speak(praise, function () { setTimeout(ask, 350); }); }, 400);
+          } else {
+            setTimeout(function () { speak(praise + "That was our last question. Well done!", finish); }, 400);
+          }
+        }
+        function bar(label, v) {
+          return "<p>" + label + ": <b>" + v + "%</b></p><div class='ai-bar'><i style='width:" + v + "%'></i></div>";
+        }
+        function finish() {
+          started = false; stopRec();
+          el.querySelector("#ai-hint").innerHTML = "";
+          var avg = function (k) { return Math.round(100 * scores.reduce(function (a, x) { return a + x[k]; }, 0) / scores.length); };
+          var total = Math.round(scores.reduce(function (a, x) { return a + x.s; }, 0) / scores.length);
+          var words = scores.reduce(function (a, x) { return a + x.words; }, 0);
+          var cefr = total >= 85 ? "B2+" : total >= 70 ? "B1–B2" : total >= 50 ? "A2–B1" : "A1–A2";
+          el.querySelector("#ai-final").innerHTML = "<hr><p class='ai-score'>تقييمك النهائي: " + total + "% · المستوى التقريبي " + cefr + "</p>" +
+            bar("إتمام المهمة والإجابة عن الأسئلة (55%)", avg("task")) +
+            bar("الطلاقة وطول الرد (25%)", avg("fluency")) +
+            bar("الدقة والقواعد (20%)", avg("accuracy")) +
+            "<p class='muted'>قلتَ " + words + " كلمة في " + scores.length + " ردود. " +
+            (total >= 75 ? "محادثة قوية — جرّب حوارًا بمستوى أعلى." : total >= 50 ? "محادثة جيدة — راجع الجمل المصححة وحاول حوارًا آخر." : "راجع الجمل النموذجية فوق وحاول نفس الحوار مرة أخرى.") + "</p>";
+          try {
+            var p = JSON.parse(localStorage.getItem("kalima-ai-chat") || "{}");
+            p[sc.id] = Math.max(p[sc.id] || 0, total);
+            localStorage.setItem("kalima-ai-chat", JSON.stringify(p));
+          } catch (e) {}
+          el.querySelector("#ai-start").hidden = false;
+          el.querySelector("#ai-start").textContent = "↻ العب الحوار من جديد";
+        }
+        el.querySelector("#ai-auto").addEventListener("change", function (e) { autoMic = e.target.checked; if (!autoMic) stopRec(); });
+        el.querySelector("#ai-start").addEventListener("click", function () {
+          started = true; turn = 0; scores = []; chat.innerHTML = "";
+          el.querySelector("#ai-final").innerHTML = "";
+          this.hidden = true;
+          bubble("ai-them", sc.character, "Hello! Let's practise together.");
+          speak("Hello! Let's practise together.", function () { setTimeout(ask, 300); });
+        });
+        el.querySelector("#ai-next").addEventListener("click", function () {
+          stopRec(); try { speechSynthesis.cancel(); } catch (e) {}
+          idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
+          draw(); window.scrollTo(0, 0);
+        });
+        el.querySelector("#ai-send").addEventListener("click", function () { answer(el.querySelector("#ai-text").value); });
+        el.querySelector("#ai-done").addEventListener("click", function () {
+          var h = el.querySelector("#ai-text").value; stopRec(); if (h.trim()) answer(h);
+        });
+        el.querySelector("#ai-replay").addEventListener("click", function () {
+          if (turn < sc.turns.length) speak(sc.turns[turn].say, function () { if (autoMic && started) openMic(); });
+        });
+      }
+      draw();
+    }).catch(function () {
+      el.innerHTML = '<div class="card center"><h2>🤖 دردشة مع شخصية AI</h2><p>تعذّر التحميل الآن — حاول مرة أخرى.</p></div>';
+    });
+  }
+  window.AiChat = { renderPage: renderPage, _test: { correctSentence: correctSentence, scoreGroups: scoreGroups } };
+})();

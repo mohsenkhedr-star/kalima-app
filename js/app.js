@@ -1109,6 +1109,7 @@
     [["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
      ["#/clips", "🎬", "تعلم من الأفلام", "Learn from Movies", "مقاطع قصيرة من أفلام ومسلسلات مع أسئلة فهم وتدريب ترديد"],
      ["#/silent-speaking", "🎙️", "صِف الموقف", "Describe the Situation", "250 فيديو صامتًا (10 ثوانٍ) من أفلام ومسلسلات — شاهده ثم صِف الموقف بصوتك واحصل على درجتك"],
+     ["#/ai-chat", "🤖", "دردشة مع شخصية AI", "AI Chat", "100 حوار: الشخصية تسألك والمايك يفتح تلقائيًا، تصحّح جملتك وتكمل معاك لحد التقييم النهائي"],
      ["#/conversation", "🗣️", "محادثة صوتية مع شخصية", "Voice Conversation", "50 موقفًا حقيقيًا: تحدث مع نادل أو مدير أو طبيب بصوتك واحصل على درجتك"],
      ["#/dictation", "🎧", "اسمع واكتب", "Listen & Write", "60 جملة بلهجات بريطانية وأمريكية وأسترالية وهندية — اكتب ما سمعته بالضبط"],
      ["#/correct-sentence", "✏️", "صحّح الجملة", "Correct the Sentence", "60 جملة في كل منها خطأ قواعد واحد — صحّحه وتعلّم القاعدة"],
@@ -2465,6 +2466,8 @@
       case "silent-speaking":
         if (window.SilentSpeaking) SilentSpeaking.renderPage(view, arg); else vHome();
         break;
+      case "ai-chat":
+        if (window.AiChat) AiChat.renderPage(view); else vHome(); break;
       case "conversation":
         if (window.Training6) Training6.renderConversation(view); else vHome(); break;
       case "dictation":
