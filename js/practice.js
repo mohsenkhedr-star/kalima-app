@@ -34,6 +34,42 @@
   function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
   function wordsOf(s) { return norm(s).split(" ").filter(Boolean); }
+  // Fair marking (Mohsen 2026-12-16): a correct answer is correct even
+  // when it is not the one stored answer ("book an appointment" =
+  // "make an appointment"). canonAnswer folds spelling/contraction/
+  // article variants; each exam item also carries an `accept` list of
+  // genuinely valid alternatives reviewed item by item.
+  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", spelt: "spelled", "i've": "i have", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will" };
+  function canonAnswer(s) {
+    var w = wordsOf(s).map(function (x) { return SPELL_FOLD[x] || x; }).join(" ").split(" ");
+    while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
+    return w.join(" ");
+  }
+  // item: {answer, accept:[...]} — true when the typed answer matches
+  // the stored answer or any reviewed valid alternative.
+  function answerAccepted(v, item) {
+    var cv = canonAnswer(v);
+    if (!cv) return false;
+    var all = [item.answer].concat(item.accept || []);
+    for (var i = 0; i < all.length; i++) if (cv === canonAnswer(all[i])) return true;
+    return false;
+  }
+  // Keyword credit with morphology + common synonyms, so writing/
+  // speaking content is not failed for saying "kids" for "children",
+  // "booked" for "book", "neighbours" for "neighbour", etc.
+  var KW_SYN = { children: ["kids", "child"], child: ["kid", "children"], neighbour: ["neighbor", "neighbours", "neighbors"], book: ["booked", "booking", "reserve", "reserved"], appointment: ["booking"], refund: ["money back", "reimbursement"], replacement: ["replace", "exchange", "new one"], faulty: ["broken", "damaged", "defective"], damaged: ["broken", "faulty"], repair: ["fix", "fixed", "repairs"], fix: ["repair", "fixed", "repaired"], job: ["work", "position", "role"], experience: ["experienced"], apply: ["applying", "application"], holiday: ["vacation", "trip", "break"], doctor: ["gp", "physician"], pain: ["ache", "hurt", "hurts", "hurting"], teacher: ["tutor", "instructor"], homework: ["assignment", "assignments"], meeting: ["appointment"], report: ["document"], moved: ["move", "moving", "relocated"], live: ["living", "lives"], gift: ["present"], bought: ["buy", "purchased"], birthday: ["birthdays"], landlord: ["owner"], kitchen: ["kitchens"], leaking: ["leak", "leaks", "leaked"], company: ["business", "firm"], home: ["house", "flat", "apartment"], office: ["workplace"], sorry: ["apologise", "apologize", "apology", "apologies"], deadline: ["due date"], idea: ["suggestion", "proposal"], increase: ["rise", "raise", "higher"], smaller: ["small", "reduced", "lower"], contract: ["agreement", "lease"], rent: ["rental"], request: ["ask", "asking"], travel: ["trip", "travelling", "traveling"], available: ["free"], music: ["songs", "song"], loud: ["noisy", "noise"], sleep: ["sleeping", "asleep"], weakness: ["weak point"], details: ["detail"], time: ["timing"], prioritise: ["prioritize", "priority", "priorities"], remind: ["reminder"], borrowed: ["borrow", "borrowing"], return: ["give back", "returned", "returning"], recognised: ["recognized", "realised", "realized"], originally: ["first", "initially"], thank: ["thanks", "grateful", "appreciate"], helped: ["help", "helping", "assisted"], friend: ["mate"], weekend: ["weekends"], went: ["go", "gone", "visited"], plan: ["planning", "planned", "plans"], city: ["town"], like: ["love", "enjoy"], best: ["favourite", "favorite"], meet: ["meeting", "met"], name: ["called"], tomorrow: ["tomorrow's"], class: ["lesson", "classes"], phone: ["mobile", "telephone"], work: ["job", "working"], shop: ["store"], tuesday: ["tue"], saturday: ["sat"], sunday: ["sun"], thursday: ["thu", "thurs"], summer: ["summers"], go: ["going", "went", "travel"] };
+  function keywordHit(textNorm, k) {
+    var t = " " + canonAnswer(textNorm) + " ";
+    var forms = [k].concat(KW_SYN[k] || []);
+    // morphology: plural / -ed / -ing / -es of the keyword itself
+    forms.push(k + "s", k + "es", k + "ed", k + "ing", k.replace(/e$/, "") + "ing", k.replace(/y$/, "ies"));
+    for (var i = 0; i < forms.length; i++) {
+      var f = canonAnswer(forms[i]);
+      if (f && t.indexOf(" " + f + " ") !== -1) return true;
+      if (f && t.indexOf(" " + f + "'s ") !== -1) return true;
+    }
+    return false;
+  }
   // Round 3.2 (bug 6): split a line into its sentences — a line can hold
   // two, e.g. "This part here. Do you need the original document?".
   // Grammar questions are built from ONE sentence only, so the prompt reads
@@ -562,7 +598,7 @@
       var fb = card.querySelector("#fb-fb");
       if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
       if (blanked) {
-        var ok = norm(v) === norm(blanked.word);
+        var ok = answerAccepted(v, { answer: blanked.word });
         fb.innerHTML = ok ? "✓ صحيح! الكلمة هي <b class='ltr'>" + esc(blanked.word) + "</b>" :
           "الجملة الكاملة: <span class='ltr'>“" + esc(blanked.line.en) + "”</span><br>" + esc(blanked.line.ar);
         fb.className = "quiz-feedback " + (ok ? "ok" : "no");
@@ -934,7 +970,7 @@
     if (!keywords || !keywords.length) return "";
     var heardN = " " + norm(heard || "") + " ";
     var chips = keywords.map(function (k) {
-      var hitK = heardN.indexOf(" " + k + " ") !== -1;
+      var hitK = keywordHit(heard || "", k);
       return "<span class='kw-chip " + (hitK ? "kw-hit" : "kw-miss") + " ltr'>" + (hitK ? "✓ " : "✗ ") + esc(k) + "</span>";
     }).join(" ");
     var tipAr = kind === "image"
@@ -1774,10 +1810,10 @@ var ADV_GRAMMAR_HARD = [
     explainAr: "عبارة «Were it not for» تعني «لولا» وتفيد شرطًا افتراضيًا في الحاضر، فتأتي النتيجة «would + الفعل الأساسي»: would still be. لماذا تخطئ بقية الخيارات؟ «would still have been» نتيجة في الماضي، بينما كلمة «still» تدل على الحاضر؛ و«will still be» مستقبل حقيقي لا افتراضي؛ و«am still» مضارع يذكر حقيقة ويناقض معنى «لولا».",
     explainEn: "“Were it not for” means “if it were not for” — an unreal present condition — so the result is “would + base verb”: would still be. Why the others fail: “would still have been” puts the result in the past, but “still” points to the present; “will still be” is a real future, not a hypothetical; “am still” states a fact and contradicts “if it were not for”.",
     level: "Superior" },
-  { shown: "The committee insisted that the report ________ in full, without any sections removed.",
+  { shown: "The committee insisted that the report ________ in full before the vote, without any sections removed.",
     opts: ["be published", "is published", "was published", "publishes"],
     target: "be published",
-    completed: "The committee insisted that the report be published in full, without any sections removed.",
+    completed: "The committee insisted that the report be published in full before the vote, without any sections removed.",
     meaningAr: "أصرّت اللجنة على أن يُنشر التقرير كاملًا دون حذف أي قسم منه.",
     explainAr: "بعد أفعال مثل «insist» بمعنى المطالبة يأتي الفعل في صيغة المصدر المجرد (Mandative Subjunctive): «that the report be published»، أي «be» لا «is» ولا «was»، مهما كان زمن الجملة الرئيسة. لماذا تخطئ بقية الخيارات؟ «is published» و«was published» صيغتا خبر عاديتان لا تفيدان المطالبة؛ و«publishes» مبني للمعلوم يجعل التقرير هو من ينشر، وهو عكس المعنى.",
     explainEn: "After verbs of demanding such as “insist”, the verb takes the base form (mandative subjunctive): “that the report be published” — “be”, not “is” or “was”, whatever the tense of the main clause. Why the others fail: “is published” and “was published” are ordinary statement forms and do not express a demand; “publishes” is active and makes the report the publisher — the opposite meaning.",
@@ -2013,9 +2049,7 @@ var WRITING_HARD = [
     // class" counts for "tomorrow") — the strict word-boundary check
     // docked 15 points for a correct answer. (Found by run 2: the teacher
     // prompt's mirror answer scored 85 instead of 100.)
-    var found = kws.filter(function (k) {
-      return (" " + t + " ").indexOf(" " + k + " ") !== -1 || (" " + t + " ").indexOf(" " + k + "'s ") !== -1;
-    });
+    var found = kws.filter(function (k) { return keywordHit(t, k); });
     var contentScore;
     if (kws.length) contentScore = Math.round(found.length / kws.length * 100);
     else {
@@ -3800,7 +3834,7 @@ var WRITING_HARD = [
               var sc, okSpeak;
               if (q.speakKeywords) {
                 var heardN = norm(res.heard);
-                var hit = q.speakKeywords.filter(function (k) { return (" " + heardN + " ").indexOf(" " + k + " ") !== -1; });
+                var hit = q.speakKeywords.filter(function (k) { return keywordHit(res.heard, k); });
                 sc = Math.round(hit.length / q.speakKeywords.length * 100);
                 okSpeak = sc >= 80;
               } else {
@@ -4587,9 +4621,11 @@ var WRITING_HARD = [
           var v = card.querySelector("#pte-in").value.trim();
           var fb = card.querySelector("#pte-fb");
           if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
-          var ok = norm(v) === norm(item.answer) || norm(item.answer || "").indexOf(norm(v)) !== -1 && norm(v).length > 1;
-          fb.innerHTML = ok ? "✓ صحيح! الإجابة: <b class='ltr'>" + esc(item.answer || "") + "</b>"
-            : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>";
+          var ok = answerAccepted(v, item);
+          var alsoTxt = (item.accept && item.accept.length)
+            ? " <span class='muted'>(وتُقبل أيضًا: <b class='ltr'>" + esc(item.accept.slice(0, 4).join(" / ")) + "</b>)</span>" : "";
+          fb.innerHTML = ok ? "✓ صحيح! إجابتك مقبولة: <b class='ltr'>" + esc(v) + "</b>" + alsoTxt
+            : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt;
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
           save(ok ? 100 : 0);
         });
@@ -4636,10 +4672,10 @@ var WRITING_HARD = [
           b.addEventListener("click", function () {
             if (done2) return;
             done2 = true;
-            var ok = oi === correct;
+            var ok = oi === correct || (item.alsoCorrect || []).indexOf(opt) !== -1;
             card.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
               x.disabled = true;
-              if (xj === correct) x.classList.add("opt-correct");
+              if (xj === correct || (item.alsoCorrect || []).indexOf(opts[xj]) !== -1) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
             fb2.textContent = ok ? "✓ صحيح!" : "✗ الإجابة الصحيحة مظللة بالأخضر";
