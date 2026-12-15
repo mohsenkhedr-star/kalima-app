@@ -152,9 +152,9 @@
       function draw() {
         var sc = items[idx], turn = 0, scores = [], started = false, autoMic = true, rec = null, silenceTimer = null;
         el.innerHTML =
-          '<h2 class="section-title">🤖 دردشة مع شخصية AI · <span class="ltr">AI Chat</span></h2>' +
-          '<p class="en-sub ltr" dir="ltr">AI Chat — talk, get corrected, keep going</p>' +
-          '<div class="card"><p>الشخصية تسألك بصوتها في موقف حقيقي (<b>' + items.length + ' حوارًا</b>)، والمايك يفتح <b>تلقائيًا</b> لتجيب. بعد كل إجابة تصحّح لك الجملة وتقولك الأفضل تقول إيه، وتكمل الحوار، وفي النهاية تقييم شامل. تقدر تكتب بدل الكلام بنفس المعايير.</p>' +
+          '<h2 class="section-title">🤖 دردشة وتصحيح مع مساعد ذكي · <span class="ltr">AI Chat &amp; Correction</span></h2>' +
+          '<p class="en-sub ltr" dir="ltr">AI Chat & Correction — talk, get corrected after every answer, keep going</p>' +
+          '<div class="card"><p>المساعد الذكي يسألك بصوته في موقف حقيقي (<b>' + items.length + ' حوارًا</b>)، والمايك يفتح <b>تلقائيًا</b> لتجيب. بعد كل إجابة يصحّح لك الجملة وتقولك الأفضل تقول إيه، وتكمل الحوار، وفي النهاية تقييم شامل. تقدر تكتب بدل الكلام بنفس المعايير.</p>' +
           '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span> · ' + sc.turns.length + ' أسئلة</p>' +
           '<div><button type="button" class="btn btn-gold" id="ai-start">▶ إبدأ الحوار</button> ' +
           '<button type="button" class="btn btn-ghost" id="ai-next">حوار آخر ↻</button> ' +
@@ -294,7 +294,7 @@
       }
       draw();
     }).catch(function () {
-      el.innerHTML = '<div class="card center"><h2>🤖 دردشة مع شخصية AI</h2><p>تعذّر التحميل الآن — حاول مرة أخرى.</p></div>';
+      el.innerHTML = '<div class="card center"><h2>🤖 دردشة وتصحيح مع مساعد ذكي</h2><p>تعذّر التحميل الآن — حاول مرة أخرى.</p></div>';
     });
   }
   window.AiChat = { renderPage: renderPage, _test: { correctSentence: correctSentence, scoreGroups: scoreGroups } };

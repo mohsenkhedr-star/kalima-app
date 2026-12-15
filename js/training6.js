@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=4.09").then(function (r) {
+    return fetch("data/training6.json?v=4.11").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -169,13 +169,13 @@
 
   /* ================= 1. Voice conversation ================= */
   function renderConversation(el) {
-    loading(el, "المحادثة");
+    loading(el, "المكالمة التليفونية");
     return load().then(function (d) {
       var items = d.scenarios || [], idx = randIdx(items);
       function draw() {
         var sc = items[idx], turn = 0, scores = [];
-        el.innerHTML = head("🗣️ محادثة صوتية مع شخصية", "Voice Conversation",
-          "تحدث مع شخصية في موقف حقيقي (<b>" + items.length + " موقفًا</b>: مطعم، مقابلة عمل، فندق…). الشخصية تتكلم بصوتها، وأنت ترد بصوتك أو بالكتابة. الدرجة على إتمام المهمة في كل رد (أي صياغة صحيحة تُحتسب) + الطلاقة.") +
+        el.innerHTML = head("📞 مكالمة تليفونية مع شخصية", "Phone Call Role-Play",
+          "مكالمة صوتية مع شخصية في موقف حقيقي (<b>" + items.length + " موقفًا</b>: مطعم، مقابلة عمل، فندق…). الشخصية تتكلم بصوتها، وأنت ترد بصوتك أو بالكتابة. الدرجة على إتمام المهمة في كل رد (أي صياغة صحيحة تُحتسب) + الطلاقة.") +
           '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span></p>' +
           '<div class="t6-chat" id="cv-chat"></div><p id="cv-hint" class="muted"></p>' +
           answerBox("cv") +
@@ -220,7 +220,7 @@
         ask();
       }
       draw();
-    }).catch(function () { failed(el, "🗣️ محادثة صوتية"); });
+    }).catch(function () { failed(el, "📞 مكالمة تليفونية مع شخصية"); });
   }
 
   /* ================= 2. Dictation ================= */
