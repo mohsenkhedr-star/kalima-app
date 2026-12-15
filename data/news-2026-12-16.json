@@ -1,0 +1,317 @@
+[
+ {
+  "id": "NEWS-2026-12-16-01",
+  "date": "2026-12-16",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Sainsbury's hit by data breach in latest cyber incident",
+  "headlineAr": "سلسلة Sainsbury's تتعرض لخرق بيانات في أحدث حادث إلكتروني",
+  "summaryEn": "The British supermarket chain Sainsbury's has been hit by a data breach linked to its Food to Order website. Names, phone numbers, email addresses and home addresses are thought to have been taken by criminals. The case is the latest in a series of cyber incidents affecting well-known companies.",
+  "summaryAr": "تعرضت سلسلة المتاجر البريطانية Sainsbury's لخرق بيانات مرتبط بموقعها Food to Order. ويُعتقد أن مجرمين حصلوا على أسماء وأرقام هواتف وعناوين بريد إلكتروني وعناوين منازل. وتأتي هذه القضية أحدث حلقة في سلسلة حوادث إلكترونية تطال شركات معروفة.",
+  "phrases": [
+   {
+    "en": "data breach",
+    "ar": "خرق بيانات",
+    "note": "When private information is taken or exposed without permission."
+   },
+   {
+    "en": "to be hit by",
+    "ar": "يتعرض لـ / يصاب بـ",
+    "note": "A common media phrase meaning to be badly affected by something."
+   },
+   {
+    "en": "a spate of",
+    "ar": "سلسلة من",
+    "note": "A large number of similar events happening close together."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-02",
+  "date": "2026-12-16",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Millions of drivers face possible delays to car finance payouts",
+  "headlineAr": "ملايين السائقين يواجهون تأخيرًا محتملًا في تعويضات تمويل السيارات",
+  "summaryEn": "Millions of drivers in Britain may wait longer for compensation after a car finance compensation scheme was axed. An estimated 19 million complaints are affected. The average payout is expected to be around £829 for each mis-sold agreement.",
+  "summaryAr": "قد ينتظر ملايين السائقين في بريطانيا مدة أطول للحصول على تعويض بعد إلغاء خطة لتعويضات تمويل السيارات. وتتأثر بذلك شكاوى يُقدَّر عددها بنحو 19 مليون شكوى. ويُتوقع أن يبلغ متوسط التعويض نحو 829 جنيهًا إسترلينيًا عن كل اتفاق بيع مضلِّل.",
+  "phrases": [
+   {
+    "en": "compensation scheme",
+    "ar": "خطة تعويضات",
+    "note": "An official plan to pay money to people who were harmed."
+   },
+   {
+    "en": "to be axed",
+    "ar": "يُلغى / يُوقف",
+    "note": "Informal media word meaning to be cancelled or ended."
+   },
+   {
+    "en": "mis-sold",
+    "ar": "بيع بطريقة مضللة",
+    "note": "Sold in a way that was not fair or not clearly explained."
+   },
+   {
+    "en": "payout",
+    "ar": "مبلغ تعويض يُدفع",
+    "note": "Money paid out, often as compensation."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-03",
+  "date": "2026-12-16",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Downing Street launches inquiry after leak of ambassador's Trump memo",
+  "headlineAr": "رئاسة الحكومة البريطانية تفتح تحقيقًا بعد تسريب مذكرة السفير بشأن ترامب",
+  "summaryEn": "Downing Street has launched an inquiry after details of a memo from Britain's ambassador in Washington were leaked. The memo was sent to Prime Minister Andy Burnham and concerned Donald Trump. The Times newspaper reported details of the document.",
+  "summaryAr": "فتحت رئاسة الحكومة البريطانية تحقيقًا بعد تسريب تفاصيل مذكرة من سفير بريطانيا في واشنطن. وكانت المذكرة موجهة إلى رئيس الوزراء آندي بورنهام وتتعلق بدونالد ترامب. وقد نشرت صحيفة The Times تفاصيل الوثيقة.",
+  "phrases": [
+   {
+    "en": "to launch an inquiry",
+    "ar": "يفتح تحقيقًا",
+    "note": "To officially start an investigation into something."
+   },
+   {
+    "en": "leak",
+    "ar": "تسريب",
+    "note": "Secret information given to the media without permission."
+   },
+   {
+    "en": "memo",
+    "ar": "مذكرة",
+    "note": "A short official written message inside an organisation."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-04",
+  "date": "2026-12-16",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Burnham says UK stance on Russia over Ukraine is unchanged",
+  "headlineAr": "بورنهام يقول إن موقف بريطانيا من روسيا بشأن أوكرانيا لم يتغير",
+  "summaryEn": "Prime Minister Andy Burnham insists Britain's position on Russia over Ukraine has not changed. The row followed his comment that Britain does not seek the strategic defeat of Russia. Former prime minister Boris Johnson criticised those words.",
+  "summaryAr": "يصر رئيس الوزراء آندي بورنهام على أن موقف بريطانيا من روسيا بشأن أوكرانيا لم يتغير. وجاء الجدل بعد تصريحه بأن بريطانيا لا تسعى إلى الهزيمة الاستراتيجية لروسيا. وقد انتقد رئيس الوزراء السابق بوريس جونسون تلك التصريحات.",
+  "phrases": [
+   {
+    "en": "stance",
+    "ar": "موقف",
+    "note": "A person's or government's official position on an issue."
+   },
+   {
+    "en": "unchanged",
+    "ar": "لم يتغير",
+    "note": "Still the same as before."
+   },
+   {
+    "en": "strategic defeat",
+    "ar": "هزيمة استراتيجية",
+    "note": "A defeat that destroys an enemy's wider plans and power."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-05",
+  "date": "2026-12-16",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Nurses and midwives warned not to snoop on patient records",
+  "headlineAr": "تحذير الممرضين والقابلات من التطفل على سجلات المرضى",
+  "summaryEn": "Nurses and midwives in Britain have been warned against looking at patient records without a proper reason. The UK regulator says inappropriate access will be a formal breach of the ethical code of conduct. The warning comes in a major update to the rules.",
+  "summaryAr": "حُذِّر الممرضون والقابلات في بريطانيا من الاطلاع على سجلات المرضى دون سبب وجيه. وتقول الجهة المنظمة في المملكة المتحدة إن الوصول غير المناسب سيُعد انتهاكًا رسميًا لمدونة السلوك الأخلاقي. ويأتي التحذير ضمن تحديث كبير للقواعد.",
+  "phrases": [
+   {
+    "en": "to snoop on",
+    "ar": "يتطفل على / يتلصص على",
+    "note": "To look at private information secretly, without permission."
+   },
+   {
+    "en": "patient records",
+    "ar": "سجلات المرضى",
+    "note": "Official medical information about a patient."
+   },
+   {
+    "en": "code of conduct",
+    "ar": "مدونة سلوك",
+    "note": "The official rules for how people in a job must behave."
+   },
+   {
+    "en": "breach",
+    "ar": "انتهاك / خرق",
+    "note": "Breaking a rule or agreement."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cmewve2p7xydo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-06",
+  "date": "2026-12-16",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "England's social care system needs radical reform, says Baroness Casey",
+  "headlineAr": "البارونة كيسي: نظام الرعاية الاجتماعية في إنجلترا يحتاج إلى إصلاح جذري",
+  "summaryEn": "Baroness Casey says England's social care system is, in her words, pretty brutal and needs radical reform. Her interim independent report urges the government to act. Social care supports older and disabled people who need help in daily life.",
+  "summaryAr": "تقول البارونة كيسي إن نظام الرعاية الاجتماعية في إنجلترا قاسٍ جدًا، على حد تعبيرها، ويحتاج إلى إصلاح جذري. ويحث تقريرها المستقل المؤقت الحكومة على التحرك. وتدعم الرعاية الاجتماعية كبار السن وذوي الإعاقة ممن يحتاجون إلى مساعدة في الحياة اليومية.",
+  "phrases": [
+   {
+    "en": "social care",
+    "ar": "الرعاية الاجتماعية",
+    "note": "Support for older or disabled people in daily life."
+   },
+   {
+    "en": "radical reform",
+    "ar": "إصلاح جذري",
+    "note": "Very big, fundamental change, not small fixes."
+   },
+   {
+    "en": "to urge",
+    "ar": "يحثّ",
+    "note": "To strongly advise someone to do something."
+   },
+   {
+    "en": "interim report",
+    "ar": "تقرير مؤقت",
+    "note": "A report published before the final one is ready."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-07",
+  "date": "2026-12-16",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Rooney says Fernandes and others should not still be at Man Utd",
+  "headlineAr": "روني يقول إن فرنانديز وآخرين لا ينبغي أن يبقوا في مانشستر يونايتد",
+  "summaryEn": "Former Manchester United forward Wayne Rooney says captain Bruno Fernandes should not still be at the club. He named Marcus Rashford, Luke Shaw and Harry Maguire as well. Rooney described Fernandes as a liability for the team.",
+  "summaryAr": "يقول مهاجم مانشستر يونايتد السابق واين روني إن القائد برونو فرنانديز لا ينبغي أن يبقى في النادي. وذكر أيضًا ماركوس راشفورد ولوك شو وهاري ماغواير. ووصف روني فرنانديز بأنه عبء على الفريق.",
+  "phrases": [
+   {
+    "en": "liability",
+    "ar": "عبء / نقطة ضعف",
+    "note": "In sport, a player who causes problems for the team."
+   },
+   {
+    "en": "captain",
+    "ar": "قائد الفريق",
+    "note": "The player who leads the team on the field."
+   },
+   {
+    "en": "former forward",
+    "ar": "المهاجم السابق",
+    "note": "A player who used to play in attack for a team."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cmn90r30nj5wo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-08",
+  "date": "2026-12-16",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "England captain Root grateful for his grandfather's influence",
+  "headlineAr": "قائد إنجلترا روت ممتن لتأثير جده في مسيرته",
+  "summaryEn": "England cricket captain Joe Root says he is incredibly grateful for the influence his grandfather Don had on his career. His grandfather died earlier this week. Root spoke warmly about the part his grandfather played in his life in sport.",
+  "summaryAr": "يقول قائد منتخب إنجلترا للكريكت جو روت إنه ممتن للغاية لتأثير جده دون في مسيرته. وقد توفي جده في وقت سابق من هذا الأسبوع. وتحدث روت بمودة عن الدور الذي أداه جده في حياته الرياضية.",
+  "phrases": [
+   {
+    "en": "grateful",
+    "ar": "ممتن",
+    "note": "Thankful for something good someone did."
+   },
+   {
+    "en": "influence",
+    "ar": "تأثير",
+    "note": "The effect a person has on another person's life or choices."
+   },
+   {
+    "en": "career",
+    "ar": "مسيرة مهنية",
+    "note": "The whole period of a person's working life."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/cricket/articles/cmd71qg7yj8vo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-09",
+  "date": "2026-12-16",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Trump agrees to answer questions under oath in BBC lawsuit",
+  "headlineAr": "ترامب يوافق على الإجابة عن الأسئلة تحت القسم في دعوى BBC",
+  "summaryEn": "US President Donald Trump has agreed to answer questions under oath in his defamation lawsuit against the BBC. He is expected to sit for his deposition from 19 January. Lawyers for the two sides reached the agreement on Tuesday.",
+  "summaryAr": "وافق الرئيس الأمريكي دونالد ترامب على الإجابة عن الأسئلة تحت القسم في دعوى التشهير التي رفعها ضد BBC. ويُتوقع أن يدلي بإفادته اعتبارًا من 19 يناير. وقد توصل محامو الطرفين إلى الاتفاق يوم الثلاثاء.",
+  "phrases": [
+   {
+    "en": "under oath",
+    "ar": "تحت القسم",
+    "note": "Legally promising to tell the truth, usually in court."
+   },
+   {
+    "en": "defamation lawsuit",
+    "ar": "دعوى تشهير",
+    "note": "A court case about false statements that harm a reputation."
+   },
+   {
+    "en": "deposition",
+    "ar": "إفادة تحت القسم",
+    "note": "Formal answers to questions, recorded for a court case."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqze74l94p3ko?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-16-10",
+  "date": "2026-12-16",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Ursid meteor shower to light up the night sky this week",
+  "headlineAr": "زخة شهب الدببيات تضيء سماء الليل هذا الأسبوع",
+  "summaryEn": "The Ursid meteor shower is set to light up the night sky this week. A meteor shower happens when many small pieces of rock burn brightly as they enter Earth's atmosphere. Skywatchers will be looking for the best time and place to see it.",
+  "summaryAr": "من المقرر أن تضيء زخة شهب الدببيات سماء الليل هذا الأسبوع. وتحدث زخة الشهب عندما تحترق قطع صغيرة كثيرة من الصخور بسطوع أثناء دخولها الغلاف الجوي للأرض. وسيبحث مراقبو السماء عن أفضل وقت ومكان لمشاهدتها.",
+  "phrases": [
+   {
+    "en": "meteor shower",
+    "ar": "زخة شهب",
+    "note": "Many meteors appearing in the sky at the same time."
+   },
+   {
+    "en": "to light up",
+    "ar": "يضيء",
+    "note": "To make something bright."
+   },
+   {
+    "en": "night sky",
+    "ar": "سماء الليل",
+    "note": "The sky as it looks at night."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/weather/articles/cq99ed887zpro?at_medium=RSS&at_campaign=rss"
+ }
+]
