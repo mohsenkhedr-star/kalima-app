@@ -879,11 +879,11 @@
   }
   function vBooks() {
     view.appendChild(el("h2", "section-title", bi("مجموعات الحوارات — " + arDigits((KALIMA.content || []).length) + " حوار", "Dialogue Collections")));
-    view.appendChild(el("p", "muted", "الحوارات الجديدة في مجلد مستقل تفتحه مباشرة، ومجلدات الكتب منفصلة تحتها. الموقع مجانًا للتدريب والتعليم، والكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
+    view.appendChild(el("p", "muted", "افتح الحوارات الجديدة المضافة مباشرة وتدرّب عليها، ومجلدات الكتب تحتها. الموقع مجانًا للتدريب والتعليم، والكتب نفسها (PDF/EPUB) متوفرة على Payhip."));
     var nd = newDialogues();
     var folder = el("div", "card book-card");
     folder.style.cssText = "border:3px solid #c9a227;margin-bottom:1.2rem;cursor:pointer";
-    folder.innerHTML = "<h3>🆕 الحوارات الجديدة — مجلد مستقل</h3>" +
+    folder.innerHTML = "<h3>🆕 حوارات جديدة مضافة</h3>" +
       '<p class="ltr small muted">New Dialogues</p>' +
       "<p>" + arDigits(nd.length) + " حوار جديد مضاف للموقع، يفتح مباشرة من غير ما تدخل على مجلدات الكتب — ابحث وصفِّ حسب الموضوع وتدرّب.</p>" +
       '<button class="btn btn-gold btn-block">افتح الحوارات الجديدة</button>';
