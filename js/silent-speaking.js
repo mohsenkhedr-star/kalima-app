@@ -28,7 +28,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/silent-videos.json?v=4.03").then(function (r) {
+    return fetch("data/silent-videos.json?v=4.06").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (d) { cache = d; return d; });
@@ -136,14 +136,14 @@
           '<h2 class="section-title">🎙️ صِف الموقف · <span class="ltr">Describe the Situation</span></h2>' +
           '<p class="en-sub">Speaking — watch the silent video, then describe what you saw.</p>' +
           '<div class="card">' +
-          '<p>شاهد الفيديو القصير (<b>10 ثوانٍ، بدون صوت</b>) من فيلم أو مسلسل حقيقي، ثم صِف الموقف بصوتك بالإنجليزية: ' +
+          '<p>شاهد الفيديو القصير (<b>10 ثوانٍ، بدون صوت</b>) من موقف حقيقي واضح وبسيط، ثم صِف الموقف بصوتك بالإنجليزية: ' +
           'من في المشهد؟ أين هم؟ ماذا يحدث؟ وكيف يشعرون؟ عندك <b>' + items.length + ' موقفًا</b> للتدريب.</p>' +
           '<p class="muted small">الدرجة بمعايير امتحان حقيقي: المحتوى 60% (أي صياغة صحيحة تُحتسب — لا توجد إجابة واحدة محفوظة)، ' +
           'الطلاقة والترابط 25%، وتنوّع اللغة 15%.</p>' +
           '<div class="sv-mode"><button type="button" class="btn ' + (mode === "speak" ? "btn-gold" : "btn-ghost") + '" data-m="speak">🎙️ تحدث (Speaking)</button>' +
           '<button type="button" class="btn ' + (mode === "write" ? "btn-gold" : "btn-ghost") + '" data-m="write">✍️ اكتب بدلًا من ذلك (Writing)</button></div>' +
           '<p class="muted small">الموقف ' + (idx + 1) + ' من ' + items.length + ' · المستوى ' + esc(item.level) + '</p>' +
-          '<video class="sv-video" preload="metadata" playsinline muted src="' + esc(item.url) + "#t=" + start + "," + end + '"></video>' +
+          '<video class="sv-video" preload="metadata" playsinline muted poster="' + esc(item.poster || "") + '"></video>' +
           '<div><button type="button" class="btn btn-gold sv-play">▶ تشغيل الفيديو الصامت (10 ثوانٍ)</button> ' +
           '<button type="button" class="btn btn-ghost sv-next">موقف آخر ↻</button></div>' +
           '<p class="sv-q ltr" dir="ltr">Describe the situation that you have seen in the video.</p>' +
@@ -161,6 +161,14 @@
         });
         var video = el.querySelector(".sv-video");
         video.muted = true; video.volume = 0;
+        var srcList = (item.urls && item.urls.length ? item.urls : [item.url]), srcIdx = 0;
+        function trySrc() {
+          if (srcIdx >= srcList.length) return;
+          video.src = srcList[srcIdx++] + "#t=" + start + "," + end;
+          video.load();
+        }
+        video.addEventListener("error", trySrc, true);
+        trySrc();
         video.addEventListener("timeupdate", function () { if (video.currentTime >= end) video.pause(); });
         el.querySelector(".sv-play").addEventListener("click", function () {
           try { video.currentTime = start; } catch (e) {}
