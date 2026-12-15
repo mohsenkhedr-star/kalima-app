@@ -1571,6 +1571,7 @@
       var p = mode === "in" ? Auth.signIn(email, pass) : Auth.signUp(email, pass, name);
       go.disabled = true;
       p.then(function (u) {
+        if (mode === "up" && window.fbq) { try { fbq("track", "CompleteRegistration"); } catch (e) {} }
         toast("أهلاً " + (u.name || "") + " 👋");
         navigate("home");
       }).catch(function (e) {

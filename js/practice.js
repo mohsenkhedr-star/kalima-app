@@ -3592,6 +3592,7 @@ var WRITING_HARD = [
     }
 
     start.querySelector("#pl-start").addEventListener("click", function () {
+      if (window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
       var qs = buildQuestions();
       if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
       var idx = 0, answers = [];
