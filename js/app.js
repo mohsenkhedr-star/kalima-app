@@ -707,7 +707,7 @@
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d" href="#/phrases">💬 ابدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><button class="btn btn-ghost" type="button" id="btn-browse-sections">🧭 تصفّح الأقسام</button></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
       '<div class="support-box"><div class="support-text"><h3>❤️ ادعم KALIMA</h3><p>الموقع مجاني للتدريب والتعليم، والدعم اختياري — دعمك يساعدنا نكمل ونضيف محتوى جديد كل يوم.</p></div><a class="support-square" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener" aria-label="ادعم KALIMA"><span class="support-heart">❤️</span><span>ادعم<br>KALIMA</span></a></div>' +
-      '<div class="cta-row"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
+      '<div class="cta-row hero-trio"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
     hero.querySelector("#btn-browse-sections").addEventListener("click", function () {
       var t = document.getElementById("learning-sections");
