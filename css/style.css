@@ -861,3 +861,26 @@ body.route-home .mode-card:hover{
 body.route-home .stat-card{
   border:2px solid #14635f;border-top:5px solid var(--gold-2,#e3b505);border-radius:18px;
 }
+
+/* v3.85 (Mohsen): stats as separate 3D tabs, no divider lines;
+   cards harmonised with deep-green/gold page background */
+body.route-home .stats-strip{background:transparent;border:none;outline:none;box-shadow:none;
+  gap:.9rem;overflow:visible;padding:.2rem}
+body.route-home .stats-cell,body.route-home .stats-cell+.stats-cell{
+  border:1.5px solid rgba(227,181,5,.65);border-inline-start:1.5px solid rgba(227,181,5,.65);
+  border-radius:16px;padding:1.1rem .7rem;
+  background:linear-gradient(150deg,#175f5a 0%,#0b3b3a 55%,#062826 100%);
+  box-shadow:0 14px 28px rgba(3,26,24,.5),inset 0 1px 0 rgba(255,248,214,.35),inset 0 -3px 0 rgba(0,0,0,.35);
+  transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+body.route-home .stats-cell:hover{transform:translateY(-8px) scale(1.03);
+  box-shadow:0 26px 44px rgba(3,26,24,.6),0 0 0 3px rgba(227,181,5,.35),inset 0 1px 0 rgba(255,248,214,.5),inset 0 -3px 0 rgba(0,0,0,.35)}
+body.route-home .card,body.route-home .stat-card{
+  background:linear-gradient(160deg,#fffdf6 0%,#f4f1df 55%,#e6efe7 100%)}
+body.route-home .daily-card{
+  background:linear-gradient(160deg,#fffdf6 0%,#f7efcf 60%,#e9f0e4 100%)}
+body.route-home .news-home-card,body.route-home .news-home-slot .card{
+  background:linear-gradient(155deg,#fdf6d8 0%,#eef3e2 45%,#dcebe2 100%);
+  border:2.5px solid #14635f}
+@media(prefers-reduced-motion:reduce){
+  body.route-home .stats-cell{transition:none}
+  body.route-home .stats-cell:hover{transform:none}}
