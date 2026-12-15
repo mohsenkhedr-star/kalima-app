@@ -1,0 +1,256 @@
+/* ============================================================================
+   صِف الموقف · Describe the Situation (Speaking — silent video)
+   ----------------------------------------------------------------------------
+   Mohsen (2026-12-16): a short SILENT video (~10 seconds), then one
+   question — "Describe the situation that you have seen in the video."
+   Speaking is the primary skill (describe aloud, scored from the
+   speech-recognition transcript); an optional writing variant uses the
+   exact same criteria for learners without a microphone.
+
+   Clips: 250 real situations from the site's vetted PUBLIC-DOMAIN
+   film/TV bank (data/clips.json, streamed muted from archive.org,
+   10-second window). Nothing copyrighted is added; every item carries
+   its PD note + source link, shown after answering.
+
+   Scoring criteria (real-exam style, not one "correct" answer):
+   - Content (60%): coverage of the situation's key points — who /
+     where / what is happening / feeling — each key point accepts a
+     whole synonym group, so any correct wording earns the point.
+   - Fluency & coherence (25%): enough connected English (length +
+     function words + verbs), so a bare keyword list cannot score high.
+   - Range (15%): sentence variety / linking words (because, then,
+     while, however…) and descriptive vocabulary.
+   Feedback explains the score, lists key points covered/missed, and
+   shows a model answer. Data: data/silent-videos.json.
+   ============================================================================ */
+(function () {
+  "use strict";
+  var cache = null;
+  function load() {
+    if (cache) return Promise.resolve(cache);
+    return fetch("data/silent-videos.json?v=4.03").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) { cache = d; return d; });
+  }
+  function esc(s) {
+    return window.App && App.esc ? App.esc(s)
+      : String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+  }
+  /* ---------- scoring ---------- */
+  var FUNC = {};
+  ("the a an is are was were be been being am to of in on for with and but or if this that it its they them their we our you your i my me he she his her him us as at by from not no can could should would will may might must have has had do does did than then so such more most other into about over after before between through when while who which what there here also very just because although however therefore despite whereas unless since though").split(" ").forEach(function (w) { FUNC[w] = true; });
+  var LINKERS = ["because", "then", "while", "however", "although", "but", "so", "after", "before", "when", "first", "finally", "meanwhile", "suddenly", "instead", "also"];
+  function norm(t) {
+    return " " + String(t || "").toLowerCase()
+      .replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/\bcan't\b/g, "can not").replace(/\bdon't\b/g, "do not")
+      .replace(/\bit's\b/g, "it is").replace(/\bthey're\b/g, "they are")
+      .replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is")
+      .replace(/\bi'm\b/g, "i am").replace(/\bthere's\b/g, "there is")
+      .replace(/\s+/g, " ").trim() + " ";
+  }
+  function variants(w) {
+    var out = [w];
+    if (!/^[a-z]+$/.test(w)) return out;
+    out.push(w + "s", w + "es", w + "ed", w + "ing", w + "ly"); if (/ly$/.test(w)) out.push(w.slice(0,-2));
+    if (/ing$/.test(w)) out.push(w.slice(0,-3), w.slice(0,-3)+"e", w.slice(0,-3)+"s", w.slice(0,-3)+"ed");
+    if (/ed$/.test(w)) out.push(w.slice(0,-2), w.slice(0,-1), w.slice(0,-2)+"ing", w.slice(0,-2)+"s");
+    if (/e$/.test(w)) out.push(w.slice(0, -1) + "ing", w.slice(0, -1) + "ed");
+    if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
+    // UK/US spelling folds
+    if (/our$/.test(w)) out.push(w.replace(/our$/, "or"));
+    if (/or$/.test(w)) out.push(w.replace(/or$/, "our"));
+    if (/ise$/.test(w)) out.push(w.replace(/ise$/, "ize"));
+    if (/ize$/.test(w)) out.push(w.replace(/ize$/, "ise"));
+    return out;
+  }
+  function groupHit(textNorm, group) {
+    return (group || []).some(function (form) {
+      var f = norm(form).trim();
+      if (!f) return false;
+      if (f.indexOf(" ") !== -1) {
+        if (textNorm.indexOf(" " + f + " ") !== -1) return true;
+        // Phrase credit when every content word of the phrase is said
+        // (any inflection/order): "man made of pins" ~ "a man made of
+        // sharp pins", "asking to enter" ~ "asks to enter".
+        var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        return toks.length > 1 && toks.every(function (w) {
+          return variants(w).some(function (v) { return textNorm.indexOf(" " + v + " ") !== -1; });
+        });
+      }
+      return variants(f).some(function (v) { return textNorm.indexOf(" " + v + " ") !== -1; });
+    });
+  }
+  // Returns {score, content, fluency, range, hit[], missed[], words}
+  function scoreDescription(text, item) {
+    var t = norm(text), words = t.trim() ? t.trim().split(" ") : [];
+    var groups = (item && item.keywords) || [];
+    var hit = [], missed = [];
+    groups.forEach(function (g) { (groupHit(t, g) ? hit : missed).push(g); });
+    var content = groups.length ? hit.length / groups.length : 0;
+    var funcRatio = words.length ? words.filter(function (w) { return FUNC[w]; }).length / words.length : 0;
+    var hasVerb = words.some(function (w) {
+      return /^(is|are|was|were|am|be|been|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w);
+    });
+    var lengthF = Math.min(1, words.length / 28);           // ~28+ words = full length credit
+    var funcF = Math.min(1, funcRatio / 0.22);
+    var fluency = lengthF * (0.35 + 0.65 * funcF) * (hasVerb ? 1 : 0.4);
+    var linkers = LINKERS.filter(function (l) { return t.indexOf(" " + l + " ") !== -1; }).length;
+    var distinct = {};
+    words.forEach(function (w) { if (w.length > 3 && !FUNC[w]) distinct[w] = true; });
+    var range = Math.min(1, 0.5 * Math.min(1, linkers / 3) + 0.5 * Math.min(1, Object.keys(distinct).length / 14));
+    // A keyword list (no sentence structure) can never pass: fluency gate.
+    var gate = words.length < 8 ? 0.35 : (funcRatio < 0.08 ? 0.55 : 1);
+    var score = Math.round(100 * gate * (0.55 + 0.45 * content) * (0.60 * content + 0.25 * fluency + 0.15 * range));
+    return { score: score, content: Math.round(content * 100), fluency: Math.round(fluency * 100),
+             range: Math.round(range * 100), hit: hit, missed: missed, words: words.length };
+  }
+
+  /* ---------- UI ---------- */
+  var CSS = ".sv-video{width:100%;max-height:420px;background:#000;border-radius:12px}" +
+    ".sv-q{font-size:1.15em;font-weight:700}.sv-mode button{margin-inline-end:.4em}" +
+    ".sv-score{font-size:1.6em;font-weight:800}.sv-bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}" +
+    ".sv-bar i{display:block;height:100%;background:#0e7490}.sv-dot{display:inline-block;width:.6em;height:.6em;" +
+    "border-radius:50%;background:#c0392b;margin-inline-end:.4em;animation:svp 1s infinite}" +
+    "@keyframes svp{50%{opacity:.3}}";
+  function injectCss() {
+    if (document.getElementById("sv-css")) return;
+    var st = document.createElement("style"); st.id = "sv-css"; st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function renderPage(el, arg) {
+    injectCss();
+    if (window.App && App.stopAudio) App.stopAudio();
+    el.innerHTML = '<div class="card center"><p>… جاري تحميل المقاطع</p></div>';
+    return load().then(function (items) {
+      var idx = Math.floor(Math.random() * items.length);
+      if (arg) { var f = items.findIndex(function (x) { return x.id === arg; }); if (f >= 0) idx = f; }
+      var mode = "speak"; // speaking primary; writing optional, same criteria
+      function draw() {
+        var item = items[idx];
+        var start = item.start, end = Math.min(item.end, start + 10);
+        el.innerHTML =
+          '<h2 class="section-title">🎙️ صِف الموقف · <span class="ltr">Describe the Situation</span></h2>' +
+          '<p class="en-sub">Speaking — watch the silent video, then describe what you saw.</p>' +
+          '<div class="card">' +
+          '<p>شاهد الفيديو القصير (<b>10 ثوانٍ، بدون صوت</b>) من فيلم أو مسلسل حقيقي، ثم صِف الموقف بصوتك بالإنجليزية: ' +
+          'من في المشهد؟ أين هم؟ ماذا يحدث؟ وكيف يشعرون؟ عندك <b>' + items.length + ' موقفًا</b> للتدريب.</p>' +
+          '<p class="muted small">الدرجة بمعايير امتحان حقيقي: المحتوى 60% (أي صياغة صحيحة تُحتسب — لا توجد إجابة واحدة محفوظة)، ' +
+          'الطلاقة والترابط 25%، وتنوّع اللغة 15%.</p>' +
+          '<div class="sv-mode"><button type="button" class="btn ' + (mode === "speak" ? "btn-gold" : "btn-ghost") + '" data-m="speak">🎙️ تحدث (Speaking)</button>' +
+          '<button type="button" class="btn ' + (mode === "write" ? "btn-gold" : "btn-ghost") + '" data-m="write">✍️ اكتب بدلًا من ذلك (Writing)</button></div>' +
+          '<p class="muted small">الموقف ' + (idx + 1) + ' من ' + items.length + ' · المستوى ' + esc(item.level) + '</p>' +
+          '<video class="sv-video" preload="metadata" playsinline muted src="' + esc(item.url) + "#t=" + start + "," + end + '"></video>' +
+          '<div><button type="button" class="btn btn-gold sv-play">▶ تشغيل الفيديو الصامت (10 ثوانٍ)</button> ' +
+          '<button type="button" class="btn btn-ghost sv-next">موقف آخر ↻</button></div>' +
+          '<p class="sv-q ltr" dir="ltr">Describe the situation that you have seen in the video.</p>' +
+          '<p class="muted">صِف الموقف الذي رأيته في الفيديو.</p>' +
+          (mode === "speak"
+            ? '<div><button type="button" class="btn btn-gold sv-rec">🎙️ إبدأ التسجيل</button> ' +
+              '<button type="button" class="btn btn-ghost sv-done" hidden>أنهيتُ التسجيل — احسب درجتي</button></div>' +
+              '<p class="sv-status" aria-live="polite"></p>'
+            : '<textarea class="sv-text ltr" dir="ltr" rows="5" style="width:100%" placeholder="Describe the situation you saw… (aim for 40–80 words)"></textarea>' +
+              '<div><button type="button" class="btn btn-gold sv-check">تحقّق واحسب درجتي</button></div>') +
+          '<div class="sv-feedback" aria-live="polite"></div>' +
+          '</div>';
+        el.querySelectorAll(".sv-mode button").forEach(function (b) {
+          b.addEventListener("click", function () { mode = b.getAttribute("data-m"); draw(); });
+        });
+        var video = el.querySelector(".sv-video");
+        video.muted = true; video.volume = 0;
+        video.addEventListener("timeupdate", function () { if (video.currentTime >= end) video.pause(); });
+        el.querySelector(".sv-play").addEventListener("click", function () {
+          try { video.currentTime = start; } catch (e) {}
+          video.muted = true; video.play();
+        });
+        el.querySelector(".sv-next").addEventListener("click", function () {
+          idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0);
+        });
+        function feedback(text) {
+          var r = scoreDescription(text, item);
+          var fb = el.querySelector(".sv-feedback");
+          function bar(label, v) {
+            return '<p>' + label + ': <b>' + v + '%</b></p><div class="sv-bar"><i style="width:' + v + '%"></i></div>';
+          }
+          fb.innerHTML =
+            '<hr><p class="sv-score">درجتك: ' + r.score + '%</p>' +
+            '<p class="muted small">قلتَ ' + r.words + ' كلمة. ' +
+            (r.score >= 75 ? "وصف قوي وواضح — أحسنت!" : r.score >= 50 ? "وصف جيد — أضف تفاصيل أكثر عن المكان والمشاعر لترفع درجتك."
+             : "حاول مرة أخرى: اذكر من في المشهد، وأين هم، وماذا يفعلون، وكيف يشعرون، في جمل مترابطة.") + '</p>' +
+            bar("المحتوى — النقاط الأساسية للموقف (60%)", r.content) +
+            bar("الطلاقة والترابط (25%)", r.fluency) +
+            bar("تنوّع اللغة (15%)", r.range) +
+            '<p><b>الكلمات التي استخدمتها فعلًا من نقاط الموقف:</b> <span class="ltr">' + esc(r.hit.map(function (g) { return g[0]; }).join(" · ") || "—") + '</span></p>' +
+            (r.missed.length ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> <span class="ltr">' +
+              esc(r.missed.map(function (g) { return g.slice(0, 3).join(" / "); }).join(" · ")) + '</span></p>'
+              : '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> غطّيتها كلها — أحسنت!</p>') +
+            '<p><b>الوصف الصحيح المقترح — إجابة نموذجية (Model answer):</b> <span class="ltr">' + esc(item.model) + '</span></p>' +
+            '<p class="muted">' + esc(item.modelAr) + '</p>' +
+            '<p class="muted small">المصدر: ' + esc(item.title) + ' (' + item.year + ') — ' + esc(item.pdNote) +
+            ' <a href="' + esc(item.pdSource) + '" target="_blank" rel="noopener">رابط المصدر</a></p>';
+          try {
+            var key = "kalima-silent-video", prev = JSON.parse(localStorage.getItem(key) || "{}");
+            prev[item.id] = Math.max(prev[item.id] || 0, r.score);
+            localStorage.setItem(key, JSON.stringify(prev));
+          } catch (e) {}
+        }
+        if (mode === "write") {
+          el.querySelector(".sv-check").addEventListener("click", function () {
+            feedback(el.querySelector(".sv-text").value);
+          });
+        } else {
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          var recBtn = el.querySelector(".sv-rec"), doneBtn = el.querySelector(".sv-done"),
+              status = el.querySelector(".sv-status");
+          if (!SR) {
+            recBtn.disabled = true;
+            status.innerHTML = "🎙️ هذا المتصفح لا يدعم التعرّف على الصوت — جرّب Chrome، أو استخدم وضع الكتابة أعلاه (نفس معايير الدرجة).";
+          } else {
+            recBtn.addEventListener("click", function () {
+              var rec; try { rec = new SR(); } catch (e) { status.textContent = "تعذّر بدء التسجيل في هذا المتصفح."; return; }
+              rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+              var finals = [], active = true, finished = false, restarts = 0;
+              recBtn.disabled = true; doneBtn.hidden = false;
+              function heard() { return finals.join(" ").replace(/\s+/g, " ").trim(); }
+              function finish() {
+                if (finished) return; finished = true; active = false;
+                try { rec.stop(); } catch (e) {}
+                recBtn.disabled = false; doneBtn.hidden = true;
+                var h = heard();
+                if (!h) { status.textContent = "لم يصلنا صوت — تأكد من السماح بالميكروفون ثم حاول مرة أخرى."; return; }
+                status.innerHTML = 'سمعناك تقول: <span class="ltr">“' + esc(h) + '”</span>';
+                feedback(h);
+              }
+              doneBtn.onclick = finish;
+              rec.onresult = function (ev) {
+                for (var k = ev.resultIndex; k < ev.results.length; k++) {
+                  if (ev.results[k].isFinal) finals.push(ev.results[k][0].transcript);
+                }
+                status.innerHTML = '<span class="sv-dot"></span>يستمع إليك الآن… <span class="ltr">' + esc(heard()) + "</span>";
+              };
+              rec.onerror = function (ev) {
+                if (ev.error === "no-speech" || ev.error === "aborted") return;
+                finished = true; active = false; recBtn.disabled = false; doneBtn.hidden = true;
+                status.textContent = "تعذّر سماعك — تأكد من أن الميكروفون مسموح به وحاول مرة أخرى، أو استخدم وضع الكتابة.";
+              };
+              rec.onend = function () {
+                if (!active || finished) return;
+                if (restarts < 10) { restarts++; try { rec.start(); } catch (e) { finish(); } }
+                else finish();
+              };
+              status.innerHTML = '<span class="sv-dot"></span>يستمع إليك الآن… صِف الموقف بالإنجليزية';
+              try { rec.start(); } catch (e) { finish(); }
+            });
+          }
+        }
+      }
+      draw();
+    }).catch(function () {
+      el.innerHTML = '<div class="card center"><h2>🎙️ صِف الموقف</h2><p>تعذّر تحميل المقاطع الآن — حاول مرة أخرى.</p></div>';
+    });
+  }
+  window.SilentSpeaking = { renderPage: renderPage, scoreDescription: scoreDescription, load: load };
+})();
