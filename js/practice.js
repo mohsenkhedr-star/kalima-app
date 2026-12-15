@@ -321,7 +321,8 @@
     return n / words.length;
   }
   function hasVerb(words) {
-    var aux = { is: 1, are: 1, was: 1, were: 1, am: 1, be: 1, been: 1, has: 1, have: 1, had: 1, can: 1, could: 1, would: 1, will: 1, do: 1, does: 1, did: 1, should: 1, must: 1, may: 1, might: 1 };
+    var aux = { is: 1, are: 1, was: 1, were: 1, am: 1, be: 1, been: 1, has: 1, have: 1, had: 1, can: 1, could: 1, would: 1, will: 1, do: 1, does: 1, did: 1, should: 1, must: 1, may: 1, might: 1,
+      see: 1, want: 1, like: 1, love: 1, enjoy: 1, need: 1, think: 1, feel: 1, hope: 1, plan: 1, work: 1, live: 1, play: 1, go: 1, come: 1, get: 1, make: 1, take: 1, give: 1, help: 1, buy: 1, sell: 1, eat: 1, drink: 1, read: 1, write: 1, speak: 1, learn: 1, teach: 1, study: 1, travel: 1, visit: 1, meet: 1, start: 1, finish: 1, open: 1, close: 1, call: 1, ask: 1, answer: 1, look: 1, listen: 1, watch: 1, walk: 1, run: 1, sit: 1, stand: 1, keep: 1, try: 1, use: 1, find: 1, know: 1, believe: 1, prefer: 1, choose: 1, spend: 1, save: 1, pay: 1, send: 1, bring: 1, show: 1, tell: 1, say: 1, talk: 1, wait: 1, move: 1, change: 1, grow: 1, build: 1, drive: 1, cook: 1, clean: 1, wash: 1, wear: 1, carry: 1, hold: 1, put: 1, set: 1, let: 1, begin: 1, happen: 1, seem: 1, become: 1, leave: 1, stay: 1, arrive: 1, return: 1, remember: 1, forget: 1, understand: 1, agree: 1, decide: 1, wish: 1, miss: 1, thank: 1 };
     return words.some(function (w) { return aux[w] || /ing$/.test(w) || /ed$/.test(w); });
   }
   // Open speaking (Describe Image / Respond to a Situation): keyword
