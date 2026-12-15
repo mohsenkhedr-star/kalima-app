@@ -110,7 +110,7 @@
   }
 
   /* ---------- UI ---------- */
-  var CSS = ".sv-video{width:100%;max-height:420px;background:#000;border-radius:12px}" +
+  var CSS = ".sv-video{width:100%;aspect-ratio:16/9;object-fit:contain;max-height:420px;background:#000;border-radius:12px}" +
     ".sv-q{font-size:1.15em;font-weight:700}.sv-mode button{margin-inline-end:.4em}" +
     ".sv-score{font-size:1.6em;font-weight:800}.sv-bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}" +
     ".sv-bar i{display:block;height:100%;background:#0e7490}.sv-dot{display:inline-block;width:.6em;height:.6em;" +
