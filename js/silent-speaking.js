@@ -28,7 +28,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/silent-videos.json?v=4.06").then(function (r) {
+    return fetch("data/silent-videos.json?v=4.07").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (d) { cache = d; return d; });
