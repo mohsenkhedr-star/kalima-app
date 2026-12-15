@@ -405,7 +405,7 @@
       '<label class="shdw-with"><input type="checkbox" class="shdw-with-audio"> ' +
       'تشغيل المقطع أثناء التسجيل (يُفضَّل استخدام سماعات)</label></div>' +
       '<div class="shdw-row">' +
-      '<button class="btn btn-gold shdw-record" type="button">🎙️ ابدأ التسجيل وكرّر العبارة</button>' +
+      '<button class="btn btn-gold shdw-record" type="button">🎙️ إبدأ التسجيل وكرّر العبارة</button>' +
       '<button class="btn btn-ghost shdw-done" type="button" hidden>⏹ أنهيتُ التسجيل — قارن نطقي</button>' +
       '</div><div class="shdw-status" aria-live="polite"></div></li>' +
       '<li><b>المقارنة:</b> ستظهر نتيجتك هنا كلمةً كلمة — الأخضر ما أصبتَه، والأحمر ما يحتاج إلى إصلاح.' +

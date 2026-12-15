@@ -714,7 +714,7 @@
       fb.className = "quiz-feedback " + (ok === n ? "ok" : "no");
       Store.markComplete(d.id, pct);
     }
-    var reset = mkEl("button", "btn btn-ghost", "↺ ابدأ من البداية");
+    var reset = mkEl("button", "btn btn-ghost", "↺ إبدأ من البداية");
     reset.addEventListener("click", function () { chosen = []; seqList.innerHTML = ""; fb.textContent = ""; renderBtns(); });
     el.appendChild(reset);
     renderBtns();
@@ -2105,7 +2105,7 @@ var WRITING_HARD = [
     var structTipAr, structTipEn;
     if (c.structure.score >= 70) { structTipAr = "جمل متنوعة وصحيحة."; structTipEn = "Varied, well-formed sentences."; }
     else if (c.structure.runOn) { structTipAr = "هذه الجملة طويلة جدًا — قسّمها إلى جمل أقصر بفواصل ونقط."; structTipEn = "This sentence is too long — break it into shorter sentences with commas and full stops."; }
-    else if (c.structure.startsLower) { structTipAr = "ابدأ كل جملة بحرف كبير (Capital)."; structTipEn = "Start every sentence with a capital letter."; }
+    else if (c.structure.startsLower) { structTipAr = "إبدأ كل جملة بحرف كبير (Capital)."; structTipEn = "Start every sentence with a capital letter."; }
     else if (c.structure.sentences < 2) { structTipAr = "اكتب جملتين على الأقل، ونوّع أطوالهما."; structTipEn = "Write at least two sentences, and vary their length."; }
     else { structTipAr = "نوّع طول الجمل — جملة قصيرة وجملة أطول."; structTipEn = "Vary sentence length — a short sentence and a longer one."; }
     return "<div class='rubric" + (en ? " rubric-en" : "") + "'>" +
@@ -2444,7 +2444,7 @@ var WRITING_HARD = [
     "<div><span>إجابات صحيحة · Correct</span><b>" + correct + "</b></div>" +
     "<div><span>تم تخطيها · Skipped</span><b>" + skippedN + "</b></div>" +
     "<div><span>المستوى · Level</span><b>" + level + " — " + levelAr(level) + "</b></div>" +
-    "<div><span>ابدأ من اليوم · Start from day</span><b>اليوم " + recDay + "</b></div>" +
+    "<div><span>إبدأ من اليوم · Start from day</span><b>اليوم " + recDay + "</b></div>" +
     "</div></div>";
   // Photo square wiring lives in App.wireProfilePhoto (app.js, shared
   // with the profile view): it fills the saved account photo and binds
@@ -2523,13 +2523,13 @@ var WRITING_HARD = [
       skipped: { ar: "أسئلة مهارة القراءة المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بأسئلة الفهم على الفقرات.", en: "Reading was skipped in this test — try it now with the passage comprehension questions." }
     },
     Speaking: {
-      weak: { ar: "سجّل كل سطر بصوتك وقارن نطقك بالنموذج، وكرر الأسطر التي حصلت فيها على درجة منخفضة، وابدأ بالحوار التالي.", en: "Record each line in your own voice and compare your pronunciation with the model, repeat the lines you scored low on, and start with the dialogue below." },
+      weak: { ar: "سجّل كل سطر بصوتك وقارن نطقك بالنموذج، وكرر الأسطر التي حصلت فيها على درجة منخفضة، وإبدأ بالحوار التالي.", en: "Record each line in your own voice and compare your pronunciation with the model, repeat the lines you scored low on, and start with the dialogue below." },
       medium: { ar: "سجّل الحوار التالي سطراً سطراً، وركز على نطق الكلمات التي صعُبت عليك.", en: "Record the dialogue below line by line, focusing on the words you found hard to pronounce." },
       strong: { ar: "أداء ممتاز في التحدث — تحدَّ نفسك بتقليد المشهد كاملاً وبالاختبار المختلط.", en: "Excellent speaking — challenge yourself by shadowing the whole scene and taking the mixed challenge test." },
       skipped: { ar: "أسئلة مهارة التحدث المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بتسجيل سطر ومقارنة نطقك.", en: "Speaking was skipped in this test — try it now by recording a line and comparing your pronunciation." }
     },
     Writing: {
-      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على «املأ الفراغ» لتحسين ترتيب الكلمات والقواعد، وابدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise fill-in-the-blank for word order and grammar, and start with the dialogue below." },
+      weak: { ar: "اكتب جملاً قصيرة كل يوم عن مواقف من حياتك، وقارنها بالنموذج، وتدرّب على «املأ الفراغ» لتحسين ترتيب الكلمات والقواعد، وإبدأ بالحوار التالي.", en: "Write short sentences every day about situations from your life, compare them with the model, practise fill-in-the-blank for word order and grammar, and start with the dialogue below." },
       medium: { ar: "اكتب جملتين عن الحوار التالي بكلماتك الخاصة، ثم راجع عدد الكلمات والكلمات المفتاحية، وأعد أسئلة «املأ الفراغ» التي أخطأت فيها.", en: "Write two sentences about the dialogue below in your own words, then check the word count and keywords, and redo the fill-in-the-blank questions you got wrong." },
       strong: { ar: "أداء ممتاز في الكتابة — تحدَّ نفسك بالاختبار المختلط وبأسئلة الكتابة في بنك الامتحانات.", en: "Excellent writing — challenge yourself with the mixed challenge test and the writing questions in the exam bank." },
       skipped: { ar: "أسئلة مهارة الكتابة المتخطاة تُحتسب خاطئة (0) في هذا الاختبار — جرّبها الآن بكتابة جملة من حياتك.", en: "Writing was skipped in this test — try it now by writing a sentence from your own life." }
@@ -2656,16 +2656,16 @@ var WRITING_HARD = [
     detailReportHtml() +
     equivHtml +
     testInfoHtml +
-    "<p>🎯 مستواك: <b>" + level + "</b> — ابدأ من هذه المرحلة</p>" +
+    "<p>🎯 مستواك: <b>" + level + "</b> — إبدأ من هذه المرحلة</p>" +
     "<p class='muted ltr'>Your level: <b>" + level + "</b> — start from this stage.</p>" +
-    "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>ابدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
+    "<p><a class='btn btn-gold' href='#/plan/day-" + recDay + "'>إبدأ مرحلتك <span class='en-gloss'>· <bdi>Start Your Stage</bdi></span> ←</a></p>" +
     "<p class='muted ltr no-print'>Start your stage</p>" +
-    "<p class='no-print'>🗓️ في خطة الثلاثين يومًا، ابدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
+    "<p class='no-print'>🗓️ في خطة الثلاثين يومًا، إبدأ من <a href='#/plan/day-" + recDay + "'>اليوم " + recDay + "</a>.</p>" +
     "<p class='muted ltr no-print'>In the 30-day plan, start from day " + recDay + ".</p>" +
     // Round 3.15 §2: personalised improvement plan — generated from
     // THIS result (weakest skills first, week by week). Opens inside
     // the site (#/improve); the plan page handles the no-result case.
-    "<p><a class='btn btn-gold' href='#/improve'>🚀 ابدأ رحلتك لتحسين مستواك من هنا <span class='en-gloss'>· <bdi>Start Your Improvement Journey</bdi></span> ←</a></p>" +
+    "<p><a class='btn btn-gold' href='#/improve'>🚀 إبدأ رحلتك لتحسين مستواك من هنا <span class='en-gloss'>· <bdi>Start Your Improvement Journey</bdi></span> ←</a></p>" +
     "<p class='muted ltr no-print'>Start your improvement journey here — a week-by-week plan with concrete material.</p></div>";
   var c = finishCard(container, "نتيجتك 🎉", html);
   wireReportPhoto(c);
@@ -3098,9 +3098,9 @@ var WRITING_HARD = [
       var head = mkEl("div", "card center");
       head.innerHTML = "<h3>" + headTitle + "</h3>" +
         "<p class='muted ltr'>" + headTitleEn + "</p>" +
-        "<p>ابدأ رحلتك لتحسين مستواك من هنا: خطة شاملة كل أقسام الموقع بمستواك وتصعد بك أسبوعًا بعد أسبوع — كل أسبوع مهارة واحدة (الأضعف أولاً) مع 50 جملة يومية، وحوارات بأسمائها، وأفعال مركبة وتراكيب ثابتة وتعابير اصطلاحية، ومقاطع أفلام وPodcast وأخبار اليوم، وتدريب مهارة وامتحانات بعدد محدد، وخطة يوم بيوم داخل الأسبوع.</p>" +
+        "<p>إبدأ رحلتك لتحسين مستواك من هنا: خطة شاملة كل أقسام الموقع بمستواك وتصعد بك أسبوعًا بعد أسبوع — كل أسبوع مهارة واحدة (الأضعف أولاً) مع 50 جملة يومية، وحوارات بأسمائها، وأفعال مركبة وتراكيب ثابتة وتعابير اصطلاحية، ومقاطع أفلام وPodcast وأخبار اليوم، وتدريب مهارة وامتحانات بعدد محدد، وخطة يوم بيوم داخل الأسبوع.</p>" +
         "<p class='muted ltr no-print'>A comprehensive plan covering every section of the site at your level, rising week by week: one skill per week (weakest first), 50 daily phrases, named dialogues, phrasal verbs, collocations, idioms, movie clips, podcast, live news, skill and exam training, and a day-by-day split.</p>" +
-        "<p class='improve-material-total'>مادة خطتك كاملة: <b>" + (plan.weeks * 50) + " جملة يومية</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.dialogues.length; }, 0) + " حوارًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.vocab.count; }, 0) + " فعلًا مركبًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.vocab.count; }, 0) + " تركيبًا ثابتًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.sections.idioms; }, 0) + " تعبيرًا</b> · أفلام وPodcast وأخبار وتدريب امتحانات كل أسبوع. ابدأ من <b>الأسبوع الأول</b> بالأسفل — مفتوح لك جاهزًا.</p>" +
+        "<p class='improve-material-total'>مادة خطتك كاملة: <b>" + (plan.weeks * 50) + " جملة يومية</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.dialogues.length; }, 0) + " حوارًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.vocab.count; }, 0) + " فعلًا مركبًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.vocab.count; }, 0) + " تركيبًا ثابتًا</b> · <b>" + plan.weeksArr.reduce(function (x, w) { return x + w.sections.idioms; }, 0) + " تعبيرًا</b> · أفلام وPodcast وأخبار وتدريب امتحانات كل أسبوع. إبدأ من <b>الأسبوع الأول</b> بالأسفل — مفتوح لك جاهزًا.</p>" +
         "<p class='improve-start-levels'>" + PLACEMENT_SKILLS.map(function (s) {
           var a = plan.avgs[s];
           var lvl = a == null ? "متخطَّى" : levelChip(siteLevelForCeFR(levelFor(a)));
@@ -3221,7 +3221,7 @@ var WRITING_HARD = [
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
     el.appendChild(mkEl("p", "muted", "25 سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي 7 دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
     var start = mkEl("div", "card center");
-    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>ابدأ الاختبار</button>";
+    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>إبدأ الاختبار</button>";
     el.appendChild(start);
 
     // Round 3.3 (bug 2): the last completed result survives navigation and
@@ -3988,7 +3988,7 @@ var WRITING_HARD = [
             fb.className = "quiz-feedback " + (okR ? "ok" : "no");
             goNext();
           }
-          var roReset = mkEl("button", "btn btn-ghost", "↺ ابدأ من البداية");
+          var roReset = mkEl("button", "btn btn-ghost", "↺ إبدأ من البداية");
           roReset.addEventListener("click", function () { roChosen = []; roList.innerHTML = ""; fb.textContent = ""; roRender(); });
           box.appendChild(mkEl("p", "muted", "اضغط على الجمل بالترتيب الصحيح."));
           box.appendChild(roWrap);
@@ -4384,7 +4384,7 @@ var WRITING_HARD = [
             sub.href = "#/membership";
             card.appendChild(sub);
           } else {
-            var b = mkEl("button", "btn btn-teal", "ابدأ السؤال <span class='en-gloss'>· <bdi>Start Question</bdi></span>");
+            var b = mkEl("button", "btn btn-teal", "إبدأ السؤال <span class='en-gloss'>· <bdi>Start Question</bdi></span>");
             b.addEventListener("click", function () { runPTEItem(el, it, list, li); });
             card.appendChild(b);
           }
@@ -4706,7 +4706,7 @@ var WRITING_HARD = [
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبار التحدي 🏆", "Challenge Test")));
     el.appendChild(mkEl("p", "muted", "14 سؤالًا مختلطًا من كل الكتب: 6 أسئلة فهم، 4 «املأ الفراغ» (أفعال مركبة)، 2 «رتّب الحوار» بعد الاستماع إليه، 2 «سجّل وقارن». تُحفَظ النتيجة في تقدّمك."));
     var start = mkEl("div", "card center");
-    start.innerHTML = "<p>جاهز؟ خذ نفسًا عميقًا وابدأ 😄</p><button class='btn btn-gold' id='ch-start'>ابدأ التحدي</button>";
+    start.innerHTML = "<p>جاهز؟ خذ نفسًا عميقًا وإبدأ 😄</p><button class='btn btn-gold' id='ch-start'>إبدأ التحدي</button>";
     el.appendChild(start);
 
     function build() {

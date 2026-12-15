@@ -706,7 +706,7 @@
       "<p class='hero-start'>تعلّم الإنجليزية كما تُقال في الحياة اليومية</p>" +
       '<div class="cta-row cta-hero"><a class="btn btn-gold btn-3d btn-daily-phrases" href="#/phrases">💬 إبدأ بالجمل اليومية <span class="en-gloss">· <bdi>Daily Phrases</bdi></span></a><button class="btn btn-ghost" type="button" id="btn-browse-sections">🧭 تصفّح الأقسام</button></div>' +
       "<p>الموقع مجانًا للتدريب والتعليم.</p>" +
-      '<div class="support-box"><div class="support-text"><h3>❤️ ادعم KALIMA</h3><p>الموقع مجاني للتدريب والتعليم، والدعم اختياري — دعمك يساعدنا نكمل ونضيف محتوى جديد كل يوم.</p></div><a class="support-square" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener" aria-label="ادعم KALIMA"><span class="support-heart">❤️</span><span>ادعم<br>KALIMA</span></a></div>' +
+      '<div class="support-box"><div class="support-text"><h3>❤️ إدعم KALIMA</h3><p>الموقع مجاني للتدريب والتعليم، والدعم اختياري — دعمك يساعدنا نكمل ونضيف محتوى جديد كل يوم.</p></div><a class="support-square" href="https://paypal.me/kalimaenglish" target="_blank" rel="noopener" aria-label="إدعم KALIMA"><span class="support-heart">❤️</span><span>إدعم<br>KALIMA</span></a></div>' +
       '<div class="cta-row hero-trio"><a class="btn btn-ghost" href="#/clips">🎬 تعلم من الأفلام</a><a class="btn btn-ghost" href="#/news">📰 أخبار اليوم</a><a class="btn btn-ghost" href="#/podcast">🎧 Podcast</a></div>';
     view.appendChild(hero);
     hero.querySelector("#btn-browse-sections").addEventListener("click", function () {
@@ -1278,7 +1278,7 @@
     var card = el("div", "card shdw-panel");
     card.innerHTML = "<h3>🎙️ تدريب الترديد · <bdi>Shadowing</bdi></h3>" +
       "<p class='muted'>استمع إلى كل سطر ببطء، ثم كرّره بصوت عالٍ مباشرة بعد الصوت، وقارن نطقك كلمة بكلمة.</p>" +
-      '<div class="line-actions"><button class="btn btn-gold" data-shdw-start>▶ ابدأ الترديد سطرًا سطرًا</button>' +
+      '<div class="line-actions"><button class="btn btn-gold" data-shdw-start>▶ إبدأ الترديد سطرًا سطرًا</button>' +
       '<button class="btn btn-ghost" data-shdw-stop>⏹ إيقاف</button></div>' +
       '<div class="shdw-stage"></div>';
     var stage = card.querySelector(".shdw-stage");
@@ -1334,7 +1334,7 @@
     card.id = "fullrec-card";
     card.innerHTML =
       "<h3>🗣️ دورك الآن — سجّل الحوار كامل</h3>" +
-      "<p class='muted'>اضغط «ابدأ التسجيل» وقُل أسطر الحوار واحدًا تلو الآخر بالترتيب نفسه. سنستمع إليك سطرًا سطرًا ونمنحك درجة على كل سطر ومتوسطًا للحوار كله.</p>";
+      "<p class='muted'>اضغط «إبدأ التسجيل» وقُل أسطر الحوار واحدًا تلو الآخر بالترتيب نفسه. سنستمع إليك سطرًا سطرًا ونمنحك درجة على كل سطر ومتوسطًا للحوار كله.</p>";
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       card.innerHTML += '<p class="quiz-feedback no">هذا المتصفح لا يدعم التعرّف على الصوت — جرّب Chrome على الكمبيوتر أو الهاتف.</p>';
@@ -1353,7 +1353,7 @@
     card.appendChild(list);
     var ctrl = el("div");
     ctrl.innerHTML =
-      '<p><button class="btn btn-gold" id="fullrec-start">🎙️ ابدأ التسجيل</button> ' +
+      '<p><button class="btn btn-gold" id="fullrec-start">🎙️ إبدأ التسجيل</button> ' +
       '<button class="btn btn-ghost" id="fullrec-stop" disabled>⏹ إيقاف</button></p>' +
       '<div class="rec-result" id="fullrec-out"></div>' +
       '<p class="quiz-feedback" id="fullrec-avg"></p>';
@@ -1606,10 +1606,10 @@
             return dd ? "<p>📖 <a href='#/dialogue/" + id + "'>" + esc(dd.titleAr) + "</a></p>" : "";
           }).join("") +
           "<p>" + (d.tasks || []).map(function (t) { return "<span class='chip'>" + esc(t) + "</span>"; }).join("") + "</p>" +
-          (d.kind === "diagnostic" ? '<a class="btn btn-teal" href="#/placement">ابدأ الاختبار</a> ' : "") +
+          (d.kind === "diagnostic" ? '<a class="btn btn-teal" href="#/placement">إبدأ الاختبار</a> ' : "") +
           (d.kind === "review" ? '<a class="btn btn-teal" href="#/vocab">راجع كلماتك</a> <a class="btn btn-ghost" href="#/challenge">اختبار قصير</a> ' : "") +
           (d.kind === "final" ? '<a class="btn btn-gold" href="#/challenge">الاختبار النهائي</a> ' : "") +
-          (isToday ? "" : '<button class="btn btn-ghost" data-setday="' + d.day + '">ابدأ من هذا اليوم</button>');
+          (isToday ? "" : '<button class="btn btn-ghost" data-setday="' + d.day + '">إبدأ من هذا اليوم</button>');
         var sd = card.querySelector("[data-setday]");
         if (sd) sd.addEventListener("click", function () { Store.set("planDay", d.day).then(function () { toast("أصبحت خطتك تبدأ من اليوم " + d.day); vPlan(); }); });
         view.appendChild(card);
