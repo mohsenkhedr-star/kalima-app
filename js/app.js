@@ -465,31 +465,287 @@
     "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would",
     "we'd": "we would", "they'd": "they would",
     "gonna": "going to", "wanna": "want to", "gotta": "got to",
-    "kinda": "kind of", "sorta": "sort of", "yeah": "yes", "yep": "yes",
+    "kinda": "kind of", "sorta": "sort of", "yeah": "yes", "yep": "yes", "nope": "no",
     "cuppa": "cup of", "brekkie": "breakfast",
-    "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
-    "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten",
-    "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen",
-    "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen",
-    "19": "nineteen", "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty",
-    "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety", "100": "hundred"
+    "cannot": "can not", "ain't": "is not", "shan't": "shall not",
+    "dunno": "do not know", "gimme": "give me", "lemme": "let me",
+    "okay": "ok", "mister": "mr", "missis": "mrs", "doctor": "dr"
   };
+  // UK/US spelling fold (audit gap 2): the recogniser may write either
+  // spelling for the same spoken word ("centre" heard, "center" written),
+  // so both sides fold to one canonical form before comparing. Irregular
+  // pairs are listed; the regular patterns (-our/-or, -re/-er, -ise/-ize,
+  // -isation/-ization, -yse/-yze, -ogue/-og, -ae-/-e-, doubled -l- in
+  // travelled/cancelled, -eable/-able) are generic rules in foldSpelling.
+  var SPELLING_FOLD = {
+    "licence": "license", "licences": "licenses", "defence": "defense",
+    "offence": "offense", "pretence": "pretense",
+    "practise": "practice", "practised": "practiced", "practising": "practicing",
+    "aluminium": "aluminum", "grey": "gray", "cheque": "check", "cheques": "checks",
+    "kerb": "curb", "tyre": "tire", "tyres": "tires", "pyjamas": "pajamas",
+    "storey": "story", "storeys": "stories", "sceptic": "skeptic", "sceptical": "skeptical",
+    "aeroplane": "airplane", "aeroplanes": "airplanes",
+    "programme": "program", "programmes": "programs",
+    "enrol": "enroll", "enrols": "enrolls", "enrolment": "enrollment", "enrolments": "enrollments",
+    "fulfil": "fulfill", "fulfilment": "fulfillment", "skilful": "skillful", "wilful": "willful",
+    "distil": "distill", "instil": "instill", "enthral": "enthrall", "appal": "appall",
+    "ageing": "aging", "judgement": "judgment", "judgements": "judgments",
+    "acknowledgement": "acknowledgment", "acknowledgements": "acknowledgments",
+    "mould": "mold", "moulds": "molds", "moult": "molt", "smoulder": "smolder",
+    "foetus": "fetus", "foetal": "fetal", "diarrhoea": "diarrhea", "amoeba": "ameba",
+    "coeliac": "celiac", "manoeuvre": "maneuver", "manoeuvres": "maneuvers",
+    "towards": "toward", "afterwards": "afterward", "amongst": "among", "whilst": "while",
+    "learnt": "learned", "spelt": "spelled", "burnt": "burned", "dreamt": "dreamed",
+    "leapt": "leaped", "spoilt": "spoiled", "gotten": "got", "maths": "math", "mum": "mom",
+    "moustache": "mustache", "plough": "plow", "draught": "draft"
+  };
+  // Words whose "our" is not the colour/neighbour pattern: folding them
+  // would merge distinct words (four/for), so they keep their spelling.
+  var OUR_KEEP = { "your": 1, "yours": 1, "four": 1, "tour": 1, "tours": 1, "pour": 1,
+    "pours": 1, "sour": 1, "flour": 1, "our": 1, "ours": 1, "contour": 1, "detour": 1 };
+  function foldSpelling(w) {
+    if (SPELLING_FOLD[w]) return SPELLING_FOLD[w];
+    if (w.length < 4) return w;
+    var x = w;
+    x = x.replace(/isations$/, "izations").replace(/isation$/, "ization")
+         .replace(/ising$/, "izing").replace(/ised$/, "ized")
+         .replace(/isers$/, "izers").replace(/iser$/, "izer").replace(/ise$/, "ize")
+         .replace(/ysing$/, "yzing").replace(/ysed$/, "yzed").replace(/yse$/, "yze");
+    if (!OUR_KEEP[x]) x = x.replace(/our/g, "or");
+    x = x.replace(/([^aeiou])tred$/, "$1tered").replace(/([^aeiou])res$/, "$1ers")
+         .replace(/([^aeiou])re$/, "$1er");
+    x = x.replace(/ogues$/, "ogs").replace(/ogue$/, "og");
+    x = x.replace(/ae/g, "e").replace(/^oe/, "e");
+    x = x.replace(/(travel|cancel|model|label|fuel|counsel|marvel|level|signal|total|equal|rival|quarrel|panel|channel)l(ed|ing|er|ers|est|ous|ously)$/, "$1$2");
+    x = x.replace(/eable$/, "able");
+    return SPELLING_FOLD[x] || x;
+  }
+  // Digits expand to number words ("21" -> "twenty one", "105" -> "one
+  // hundred five") so a digit transcript matches a written-out target and
+  // vice versa; "one hundred and five" loses its "and" below to match.
+  var NUM_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen"];
+  var NUM_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  function numberWords(n) {
+    if (n < 20) return NUM_ONES[n];
+    if (n < 100) return NUM_TENS[Math.floor(n / 10)] + (n % 10 ? " " + NUM_ONES[n % 10] : "");
+    if (n < 1000) return NUM_ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + numberWords(n % 100) : "");
+    var scales = [[1000000000000, "trillion"], [1000000000, "billion"], [1000000, "million"], [1000, "thousand"]];
+    for (var i = 0; i < scales.length; i++) {
+      if (n >= scales[i][0]) {
+        var q = Math.floor(n / scales[i][0]), r = n % scales[i][0];
+        return numberWords(q) + " " + scales[i][1] + (r ? " " + numberWords(r) : "");
+      }
+    }
+    return String(n);
+  }
+  var ORDINAL_WORDS = { "one": "first", "two": "second", "three": "third", "five": "fifth",
+    "eight": "eighth", "nine": "ninth", "twelve": "twelfth" };
+  function ordinalWords(n) {
+    var parts = numberWords(n).split(" "), last = parts[parts.length - 1];
+    if (ORDINAL_WORDS[last]) last = ORDINAL_WORDS[last];
+    else if (/y$/.test(last)) last = last.slice(0, -1) + "ieth";
+    else last = last + "th";
+    parts[parts.length - 1] = last;
+    return parts.join(" ");
+  }
   function expandForms(s) {
-    return String(s || "").toLowerCase().replace(/[a-z']+|\d+/g, function (w) {
-      return SPOKEN_FORMS[w] || w;
+    var out = String(s || "").toLowerCase()
+      // Curly/typographic apostrophes (don’t) are the same contraction.
+      .replace(/[‘’ʼ`´]/g, "'").replace(/[“”]/g, '"');
+    out = out.replace(/(\d),(\d)/g, "$1$2").replace(/(\d),(\d)/g, "$1$2");
+    out = out.replace(/\b(\d+)(?:st|nd|rd|th)\b/g, function (m, d) { return ordinalWords(parseInt(d, 10)); });
+    out = out.replace(/\b(\d+)\.(\d+)\b/g, function (m, a, b) {
+      return numberWords(parseInt(a, 10)) + " point " +
+        b.split("").map(function (d) { return NUM_ONES[+d]; }).join(" ");
     });
+    out = out.replace(/[a-z']+|\d+/g, function (w) {
+      if (/^\d+$/.test(w)) return numberWords(parseInt(w, 10));
+      w = w.replace(/^'+|'+$/g, "");
+      if (!w) return "";
+      if (SPOKEN_FORMS[w]) return SPOKEN_FORMS[w];
+      // Generic contractions the table does not list (mustn't, there're,
+      // it'll) and inaudible possessive 's (John's -> john).
+      if (/n't$/.test(w)) return foldSpelling(w.slice(0, -3)) + " not";
+      var m = w.match(/^(.+)'(m|re|ve|ll|d)$/);
+      if (m) return foldSpelling(m[1]) + " " +
+        ({ "m": "am", "re": "are", "ve": "have", "ll": "will", "d": "would" })[m[2]];
+      if (/'s$/.test(w)) w = w.slice(0, -2);
+      return foldSpelling(w);
+    });
+    out = out.replace(/\b(hundred|thousand|million|billion|trillion) and (?=(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b)/g, "$1 ");
+    out = out.replace(/\b(?:a|an) (hundred|thousand|million|billion|trillion)\b/g, "one $1");
+    return out;
   }
   function normWords(s) {
     return expandForms(s).replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
   }
+  // Ordered alignment scoring (audit gap 2): a longest-common-subsequence
+  // alignment between spoken and target words, so word ORDER matters,
+  // repeated target words need repeated spoken words (multiplicity), and
+  // extra spoken words are penalised. Score is the Dice coefficient over
+  // the alignment: 200*LCS/(target+spoken) — exact = 100, shuffled words
+  // or exact-plus-nonsense-extras score well below 100. `words[i].ok`
+  // marks target words matched in order, for pronGuideHtml.
   function scoreText(spoken, target) {
     var t = normWords(target), s = normWords(spoken);
-    var set = {};
-    s.forEach(function (w) { set[w] = true; });
-    var words = t.map(function (w) { return { w: w, ok: !!set[w] }; });
-    var hit = words.filter(function (x) { return x.ok; }).length;
-    var score = t.length ? Math.round((hit / t.length) * 100) : 0;
+    var words = t.map(function (w) { return { w: w, ok: false }; });
+    if (!t.length || !s.length) return { score: 0, words: words };
+    var dp = [], i, j;
+    for (i = 0; i <= t.length; i++) { dp.push([]); for (j = 0; j <= s.length; j++) dp[i].push(0); }
+    for (i = 1; i <= t.length; i++) {
+      for (j = 1; j <= s.length; j++) {
+        dp[i][j] = t[i - 1] === s[j - 1]
+          ? dp[i - 1][j - 1] + 1
+          : Math.max(dp[i - 1][j], dp[i][j - 1]);
+      }
+    }
+    i = t.length; j = s.length;
+    while (i > 0 && j > 0) {
+      if (t[i - 1] === s[j - 1]) { words[i - 1].ok = true; i--; j--; }
+      else if (dp[i - 1][j] >= dp[i][j - 1]) i--;
+      else j--;
+    }
+    var score = Math.round((200 * dp[t.length][s.length]) / (t.length + s.length));
     return { score: score, words: words };
+  }
+  // Fisher-Yates shuffle of a copy (audit gap 4): MCQ options must not
+  // sit in data order, where the correct answer is usually first.
+  function shuffledCopy(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), tmp = a[i];
+      a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  /* ---------- عبارة اليوم answer check (audit gap 7) ---------- */
+  // The stored meaning is formal Arabic; learners answer in Egyptian (or
+  // other dialect) Arabic. Normalise hamza/ة/ي, fold dialect synonyms and
+  // whole greeting phrases to the formal form, then require covering a
+  // proportion of the DISTINCT content words — repeating one stored word
+  // twice no longer passes, and a word salad is held back by precision.
+  var AR_SYNONYMS = {
+    "ازاي": "كيف", "ازي": "كيف", "ايه": "ما", "شو": "ما", "ايش": "ما", "شنو": "ما", "ماذا": "ما",
+    "فين": "اين", "امتي": "متي", "ليه": "لماذا", "ليش": "لماذا", "كام": "كم",
+    "عايز": "اريد", "عاوز": "اريد", "عايزه": "اريد", "عاوزه": "اريد", "عايزين": "اريد",
+    "ابغي": "اريد", "بدي": "اريد", "تريد": "اريد", "يريد": "اريد", "نريد": "اريد",
+    "دلوقتي": "الان", "الحين": "الان", "هلق": "الان", "النهارده": "اليوم",
+    "بكره": "غدا", "امبارح": "امس", "كده": "هكذا", "هيك": "هكذا",
+    "ده": "هذا", "دي": "هذه", "دول": "هولاء", "اللي": "الذي",
+    "علشان": "لان", "عشان": "لان", "اوي": "جدا", "كتير": "كثير", "وايد": "كثير",
+    "شويه": "قليلا", "شوي": "قليلا", "برضه": "ايضا", "كمان": "ايضا",
+    "مش": "ليس", "مو": "ليس", "اه": "نعم", "ايوه": "نعم", "ايوا": "نعم",
+    "ماشي": "حسنا", "طب": "حسنا", "طيب": "حسنا", "اوك": "حسنا", "اوكي": "حسنا",
+    "يلا": "هيا", "معلش": "اسف", "متشكر": "شكرا", "ممنون": "شكرا",
+    "عربيه": "سياره", "اوضه": "غرفه", "هدوم": "ملابس", "فلوس": "مال", "مصاري": "مال",
+    "نقود": "مال", "شغل": "عمل", "وظيفه": "عمل", "بيت": "منزل", "دار": "منزل",
+    "صاحب": "صديق", "صحاب": "اصدقاء", "راجل": "رجل", "عيل": "طفل",
+    "جعان": "جايع", "عطشان": "ظمان", "تعبان": "متعب", "مرهق": "متعب",
+    "زعلان": "حزين", "مبسوط": "سعيد", "فرحان": "سعيد", "مسرور": "سعيد",
+    "حلو": "جميل", "وحش": "سيء", "ميه": "ماء", "مايه": "ماء", "اكيد": "بالتاكيد",
+    "يمكن": "ربما", "لازم": "يجب", "ينفع": "ممكن",
+    "عارف": "اعرف", "عارفه": "اعرف", "يعرف": "اعرف", "تعرف": "اعرف",
+    "رايح": "اذهب", "رايحه": "اذهب", "يذهب": "اذهب", "تذهب": "اذهب",
+    "اروح": "اذهب", "يروح": "اذهب", "تروح": "اذهب", "ذهاب": "اذهب",
+    "جاي": "قادم", "جايه": "قادم", "بحب": "احب", "بتحب": "احب", "يحب": "احب", "تحب": "احب",
+    "حاسس": "اشعر", "حاسه": "اشعر", "فاكر": "اعتقد", "فاكره": "اعتقد", "اظن": "اعتقد",
+    "شايف": "اري", "سامع": "اسمع", "معاك": "معك", "معايا": "معي",
+    "خالص": "تماما", "بس": "فقط", "بسرعه": "سريعا", "براحه": "بهدوء",
+    "غلط": "خطا", "صح": "صحيح", "كويس": "جيد", "منيح": "جيد", "زين": "جيد", "بخير": "خير",
+    "اهلا": "مرحبا", "هلا": "مرحبا", "اشوفك": "اراك", "بعدين": "لاحقا",
+    "استني": "انتظر", "ثانيه": "لحظه", "لله": "الله", "شي": "شيء", "سيي": "سيء",
+    "سما": "سماء", "مسا": "مساء"
+  };
+  var AR_PHRASES = [
+    ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
+    ["مساء النور", "مساء الخير"], ["مساء الفل", "مساء الخير"],
+    ["عامل ايه", "كيف حالك"], ["عامله ايه", "كيف حالك"], ["عاملين ايه", "كيف حالكم"],
+    ["اخبارك ايه", "كيف حالك"], ["شو اخبارك", "كيف حالك"],
+    ["ازيك", "كيف حالك"], ["ازيكم", "كيف حالكم"], ["ايه الاخبار", "ما الاخبار"],
+    ["لو سمحت", "من فضلك"], ["بعد اذنك", "من فضلك"],
+    ["ما زال", "مازال"], ["لسه", "مازال"], ["علي مهلك", "بهدوء"],
+    ["خد بالك", "انتبه"], ["خلي بالك", "انتبه"],
+    ["انا تمام", "انا بخير"], ["انا كويس", "انا بخير"],
+    ["اهلا وسهلا", "مرحبا"], ["اهلا بيك", "مرحبا"], ["اهلا بك", "مرحبا"],
+    ["شكرا جزيلا", "شكرا"], ["شكرا كثيرا", "شكرا"], ["شكرا كتير", "شكرا"],
+    ["مع السلامه", "وداعا"], ["الي اللقاء", "وداعا"],
+    ["تصبح علي خير", "ليله سعيده"], ["بالتوفيق", "حظ سعيد"],
+    ["كل سنه وانت طيب", "عيد ميلاد سعيد"]
+  ];
+  var AR_STOP = { "في": 1, "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
+    "لن": 1, "هو": 1, "هي": 1, "انا": 1, "انت": 1, "انتي": 1, "نحن": 1, "هم": 1, "هن": 1,
+    "كان": 1, "كانت": 1, "يكون": 1, "مع": 1, "عند": 1, "بعد": 1, "قبل": 1, "بين": 1,
+    "عن": 1, "او": 1, "ام": 1, "ثم": 1, "قد": 1, "لقد": 1, "كل": 1, "اي": 1, "غير": 1,
+    "لدي": 1, "نحو": 1, "هل": 1, "يا": 1, "هذا": 1, "هذه": 1, "ذلك": 1, "تلك": 1,
+    "هولاء": 1, "الذي": 1, "التي": 1, "عليه": 1, "عليها": 1, "فيه": 1, "فيها": 1,
+    "منه": 1, "منها": 1, "به": 1, "بها": 1, "له": 1, "لها": 1, "لي": 1, "لك": 1,
+    "لنا": 1, "لكم": 1, "ذو": 1, "ذات": 1, "اذا": 1, "لو": 1, "حتي": 1, "منذ": 1,
+    "عندما": 1, "بينما": 1, "اما": 1, "بل": 1, "لكن": 1, "سوف": 1 };
+  function arCanonWord(w) {
+    if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
+    if (w.length >= 6 && w.indexOf("بال") === 0) w = w.slice(3);
+    else if (w.length >= 6 && w.indexOf("لل") === 0) w = w.slice(2);
+    else if (w.length > 5 && w.indexOf("وال") === 0) w = w.slice(3);
+    else if (w.length > 4 && w.indexOf("ال") === 0 && w !== "الله" && w !== "الذي" && w !== "التي") w = w.slice(2);
+    else if (w.length >= 5 && w.charAt(0) === "و") w = w.slice(1);
+    if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
+    // Pronoun/feminine suffixes: حالك/حاله/حالي -> حال, سعيده -> سعيد.
+    var suffixes = ["هما", "كما", "ها", "هم", "هن", "كم", "كن", "نا", "ك", "ه", "ي"];
+    for (var i = 0; i < suffixes.length; i++) {
+      var suf = suffixes[i];
+      if (w.length - suf.length >= 3 && w.slice(w.length - suf.length) === suf) {
+        w = w.slice(0, w.length - suf.length);
+        break;
+      }
+    }
+    if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
+    return w;
+  }
+  function arContentWords(text) {
+    var s = " " + String(text || "")
+      .replace(/[ً-ٰٟـ]/g, "")
+      .replace(/[إأآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+      .replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .replace(/[^ء-ي٠-٩۰-۹]+/g, " ")
+      .replace(/\s+/g, " ") + " ";
+    AR_PHRASES.forEach(function (p) { s = s.split(" " + p[0] + " ").join(" " + p[1] + " "); });
+    var all = s.split(/\s+/).filter(Boolean).map(arCanonWord).filter(function (w) { return w.length >= 2; });
+    var content = all.filter(function (w) { return !AR_STOP[w]; });
+    return content.length ? content : all;
+  }
+  // True when `guess` covers >=60% of the distinct content words of the
+  // stored meaning (or of any stored variant, if the data carries them:
+  // alt/alts/variants/synonyms/arAlt/accept) without mostly guessing
+  // unrelated words (precision >= 40%).
+  function checkDailyPhrase(guess, phrase) {
+    var answers = [];
+    if (typeof phrase === "string") answers.push(phrase);
+    else if (phrase) {
+      if (phrase.ar) answers.push(phrase.ar);
+      ["alt", "alts", "variants", "synonyms", "arAlt", "accept"].forEach(function (k) {
+        var v = phrase[k];
+        if (typeof v === "string") answers.push(v);
+        else if (Array.isArray(v)) v.forEach(function (x) {
+          if (typeof x === "string") answers.push(x);
+          else if (x && typeof x.ar === "string") answers.push(x.ar);
+        });
+      });
+    }
+    var gw = {}, gCount = 0;
+    arContentWords(guess).forEach(function (w) { if (!gw[w]) { gw[w] = true; gCount++; } });
+    if (!gCount) return false;
+    for (var a = 0; a < answers.length; a++) {
+      var seen = {}, total = 0, matched = 0;
+      arContentWords(answers[a]).forEach(function (w) {
+        if (seen[w]) return;
+        seen[w] = true; total++;
+        if (gw[w]) matched++;
+      });
+      if (total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+    }
+    return false;
   }
   // Score every recognition alternative and keep the best: the recogniser's
   // first guess is often wrong on accented speech while a later guess is
@@ -774,10 +1030,9 @@
         if(e.target.closest(".daily-say")){ if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(ph.en);u.lang="en-GB";speechSynthesis.speak(u);} return; }
         if(e.target.closest(".daily-check")){
           var g=(flip.querySelector(".daily-guess").value||"").trim();
-          var norm=function(t){return t.replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0600-\u06FF ]/g," ").split(/\s+/).filter(function(w){return w.length>2;});};
-          var gw=norm(g), aw=norm(ph.ar);
-          var hit=gw.filter(function(w){return aw.indexOf(w)>=0;}).length;
-          var ok=gw.length && hit>=Math.min(2,aw.length);
+          // Egyptian/dialect variants accepted; distinct content-word
+          // coverage required (see checkDailyPhrase, audit gap 7).
+          var ok=checkDailyPhrase(g, ph);
           var ar=flip.querySelector(".daily-ar"); ar.hidden=false;
           ar.innerHTML=(ok?"✅ صح! أحسنت.<br>":"❌ مش بالظبط.<br>")+"المعنى الصحيح: <b>"+esc(ph.ar)+"</b>";
           return;
@@ -785,8 +1040,11 @@
       });
       var q=pool[(seed*13+7)%pool.length];
       var opts=[q]; var i=1;
-      while(opts.length<4){ var c=pool[(seed*29+i*101)%pool.length]; if(opts.indexOf(c)<0) opts.push(c); i++; }
-      opts.sort(function(a,b){return ((seed+a.id.charCodeAt(3))%7)-((seed+b.id.charCodeAt(3))%7);});
+      while(opts.length<4){ var c=pool[(seed*29+i*101)%pool.length];
+        if(opts.indexOf(c)<0 && !opts.some(function(o){return o.ar===c.ar;})) opts.push(c); i++; }
+      // Real shuffle (audit gap 4): the old seed sort left the correct
+      // option in a predictable slot.
+      opts=shuffledCopy(opts);
       var body=wrap.querySelector("#minute-body");
       body.innerHTML="<p class='minute-q'>ما معنى هذه العبارة؟</p><div class='daily-en' dir='ltr'>"+esc(q.en)+"</div>"+
         opts.map(function(o){return "<button class='btn btn-ghost minute-opt' type='button' data-id='"+esc(o.id)+"'>"+esc(o.ar)+"</button>";}).join("")+
@@ -1079,13 +1337,18 @@
         var box = el("div");
         box.innerHTML = "<p><b>" + esc(q.promptAr || q.q || "اختر الإجابة الصحيحة") + "</b>" + (q.q && q.promptAr ? "<br><span class='ltr small'>" + esc(q.q) + "</span>" : "") + "</p>";
         var fb = el("div", "quiz-feedback");
-        q.opts.forEach(function (opt, oi) {
+        // Shuffle display order (audit gap 4) without mutating q.opts:
+        // data order puts the correct answer first far too often. `oi`
+        // stays the original index, so q.correct still identifies it.
+        var order = shuffledCopy(q.opts.map(function (opt, oi) { return oi; }));
+        order.forEach(function (oi) {
+          var opt = q.opts[oi];
           var b = el("button", "quiz-opt ltr", esc(opt));
           b.addEventListener("click", function () {
             var ok = oi === q.correct;
             box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
               x.disabled = true;
-              if (xj === q.correct) x.classList.add("opt-correct");
+              if (order[xj] === q.correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
             fb.textContent = ok ? "✓ صحيح! أحسنت" : "✗ حاول مرة أخرى — الإجابة الصحيحة مظللة بالأخضر";
@@ -2379,6 +2642,7 @@
     set AUDIO_SAFETY_MS(v) { AUDIO_SAFETY_MS = v; },
     showUpgrade: showUpgrade, playLine: playLine, playAll: playAll, playUrl: playUrl, speak: speak,
     scoreText: scoreText, bestScore: bestScore, pronGuideHtml: pronGuideHtml, arDigits: arDigits, isValidQuiz: isValidQuiz, stopAudio: stopAudio, setAccent: setAccent, recordLine: recordLine,
+    checkDailyPhrase: checkDailyPhrase, shuffledCopy: shuffledCopy,
     getPlayRate: getPlayRate, setPlayRate: setPlayRate, speedSelectorHtml: speedSelectorHtml,
     srErrorMessage: srErrorMessage, recordFullDialogue: recordFullDialogue,
     accent: function () { return accent; },

@@ -28,18 +28,217 @@
   }
 
   /* ---------- tolerant answer matching ---------- */
+  // Canonicalisation (scoring audit gaps 4/5, 2026-12-16): a correct
+  // answer must not fail for surface form alone, so attempt and target
+  // both fold to one plain form before comparing: curly apostrophes,
+  // contractions (can't = cannot = can not, don't = do not, …), UK/US
+  // spelling (colour = color, organise = organize, travelled =
+  // traveled), number words vs digits (forty-eight = 48, fifteen
+  // thousand = 15000, three point five = 3.5), and an optional leading
+  // article (the/a/an). Self-contained mirror of the app.js /
+  // practice.js approach. Exactness still needs the same words in the
+  // same order after folding — shuffled words are never exact.
+  var CONTRACTIONS = {
+    "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is",
+    "it's": "it is", "we're": "we are", "they're": "they are",
+    "that's": "that is", "there's": "there is", "here's": "here is",
+    "what's": "what is", "who's": "who is", "how's": "how is",
+    "where's": "where is", "when's": "when is", "why's": "why is",
+    "let's": "let us", "can't": "can not", "cannot": "can not",
+    "won't": "will not", "shan't": "shall not", "y'all": "you all",
+    "gonna": "going to", "wanna": "want to", "gotta": "got to",
+    "kinda": "kind of", "sorta": "sort of", "yeah": "yes", "yep": "yes",
+    "cuppa": "cup of", "oclock": "o'clock"
+  };
+  var NT_STEMS = {
+    don: "do", doesn: "does", didn: "did", isn: "is", aren: "are",
+    wasn: "was", weren: "were", haven: "have", hasn: "has", hadn: "had",
+    couldn: "could", wouldn: "would", shouldn: "should", mustn: "must",
+    needn: "need", daren: "dare", oughtn: "ought", mightn: "might"
+  };
+  // UK -> US spelling fold (plurals resolve via the singular lookup).
+  var SPELL_FOLD = {
+    colour: "color", favour: "favor", behaviour: "behavior",
+    neighbour: "neighbor", honour: "honor", labour: "labor",
+    humour: "humor", flavour: "flavor", rumour: "rumor", armour: "armor",
+    vapour: "vapor", savour: "savor", endeavour: "endeavor",
+    harbour: "harbor", rigour: "rigor", vigour: "vigor", clamour: "clamor",
+    splendour: "splendor", odour: "odor", mould: "mold", moult: "molt",
+    plough: "plow", draught: "draft", sceptic: "skeptic",
+    sceptical: "skeptical", centre: "center", theatre: "theater",
+    metre: "meter", litre: "liter", fibre: "fiber", sombre: "somber",
+    lustre: "luster", meagre: "meager", ochre: "ocher", calibre: "caliber",
+    sabre: "saber", defence: "defense", offence: "offense",
+    pretence: "pretense", licence: "license", practise: "practice",
+    cheque: "check", programme: "program", grey: "gray", tyre: "tire",
+    kerb: "curb", pyjamas: "pajamas", moustache: "mustache",
+    aeroplane: "airplane", aluminium: "aluminum", sulphur: "sulfur",
+    oestrogen: "estrogen", foetus: "fetus", anaemia: "anemia",
+    encyclopaedia: "encyclopedia", mediaeval: "medieval",
+    manoeuvre: "maneuver", paediatric: "pediatric", leukaemia: "leukemia",
+    diarrhoea: "diarrhea", haemoglobin: "hemoglobin", learnt: "learned",
+    spelt: "spelled", dreamt: "dreamed", travelled: "traveled",
+    travelling: "traveling", traveller: "traveler", cancelled: "canceled",
+    cancelling: "canceling", labelled: "labeled", labelling: "labeling",
+    modelled: "modeled", modelling: "modeling", fuelled: "fueled",
+    fuelling: "fueling", enrol: "enroll", enrolment: "enrollment",
+    fulfil: "fulfill", skilful: "skillful", wilful: "willful",
+    ageing: "aging", judgement: "judgment", acknowledgement: "acknowledgment"
+  };
+  // Words ending in -ise/-ogue that are NOT UK variants of -ize/-og.
+  var ISE_KEEP = {
+    promise: 1, exercise: 1, surprise: 1, comprise: 1, enterprise: 1,
+    advise: 1, devise: 1, revise: 1, supervise: 1, advertise: 1,
+    franchise: 1, merchandise: 1, premise: 1, expertise: 1, otherwise: 1,
+    likewise: 1, raise: 1, praise: 1, appraise: 1, malaise: 1,
+    treatise: 1, demise: 1, precise: 1, concise: 1, paradise: 1,
+    tortoise: 1, porpoise: 1, anise: 1, incise: 1, excise: 1,
+    circumcise: 1, noise: 1, poise: 1, turquoise: 1, wise: 1
+  };
+  var OGUE_KEEP = { vogue: 1, rogue: 1, brogue: 1 };
+  function foldSpelling(w) {
+    if (SPELL_FOLD[w]) return SPELL_FOLD[w];
+    if (w.length > 3 && w.slice(-1) === "s" && SPELL_FOLD[w.slice(0, -1)])
+      return SPELL_FOLD[w.slice(0, -1)] + "s";
+    var m = w.match(/^(.+)isations?$/);
+    if (m) return m[1] + "ization" + (w.slice(-1) === "s" ? "s" : "");
+    if (/yse$/.test(w)) return w.replace(/yse$/, "yze"); // analyse -> analyze
+    if (/ogue$/.test(w) && !OGUE_KEEP[w]) return w.replace(/ogue$/, "og");
+    m = w.match(/^(.+?)(ised|ising|ises|ise)$/);
+    if (m && !ISE_KEEP[w] && !ISE_KEEP[m[1] + "ise"])
+      return m[1] + { ised: "ized", ising: "izing", ises: "izes", ise: "ize" }[m[2]];
+    return w;
+  }
+  // One raw token -> one or more canonical tokens (contraction expansion).
+  function foldToken(w) {
+    if (CONTRACTIONS[w]) return CONTRACTIONS[w].split(" ");
+    var m = w.match(/^(.+)n't$/);
+    if (m) return [NT_STEMS[m[1]] || m[1], "not"];
+    if ((m = w.match(/^(.+)'re$/))) return [foldSpelling(m[1]), "are"];
+    if ((m = w.match(/^(.+)'ve$/))) return [foldSpelling(m[1]), "have"];
+    if ((m = w.match(/^(.+)'ll$/))) return [foldSpelling(m[1]), "will"];
+    if ((m = w.match(/^(.+)'m$/))) return [foldSpelling(m[1]), "am"];
+    if ((m = w.match(/^(.+)'d$/))) return [foldSpelling(m[1]), "would"];
+    if ((m = w.match(/^(.+)'s$/))) return [foldSpelling(m[1])]; // possessive
+    return [foldSpelling(w.replace(/^'+|'+$/g, ""))];
+  }
+  // Expanded, spelling-folded tokens; numbers not yet merged, leading
+  // article not yet stripped (shadowing needs the raw token stream).
+  function canonTokens(s) {
+    var out = [];
+    String(s == null ? "" : s).toLowerCase()
+      .replace(/[’‘`´]/g, "'")
+      .replace(/(\d),(?=\d)/g, "$1")
+      .replace(/(\d)\.(\d)/g, "$1 point $2")
+      .split(/[^a-z0-9']+/)
+      .forEach(function (raw) {
+        var w = raw.replace(/^'+|'+$/g, "");
+        if (w) foldToken(w).forEach(function (t) { if (t) out.push(t); });
+      });
+    return out;
+  }
+  var NUM_ONES = {
+    zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
+    seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+    thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+    eighteen: 18, nineteen: 19
+  };
+  var NUM_TENS = {
+    twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60,
+    seventy: 70, eighty: 80, ninety: 90
+  };
+  var NUM_SCALES = { thousand: 1000, million: 1000000, billion: 1000000000 };
+  var ORDINALS = {
+    first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6,
+    seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11,
+    twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15,
+    sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19,
+    twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50,
+    sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90,
+    hundredth: 100, thousandth: 1000
+  };
+  function ordinalText(n) {
+    var s = (n % 100 >= 11 && n % 100 <= 13) ? "th"
+      : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+    return n + s;
+  }
+  // Parse a number-word sequence at toks[i] ("fifteen thousand",
+  // "one hundred and five", "a thousand", "twenty-first", "2 hundred").
+  // Returns {text: "15000", next: indexAfter} or null. Malformed
+  // sequences ("two two") stop instead of merging into a wrong value.
+  function parseNumberAt(toks, i) {
+    var t = toks[i];
+    if (NUM_TENS[t] && ORDINALS[toks[i + 1]] && ORDINALS[toks[i + 1]] < 10)
+      return { text: ordinalText(NUM_TENS[t] + ORDINALS[toks[i + 1]]), next: i + 2 };
+    if (ORDINALS[t]) return { text: ordinalText(ORDINALS[t]), next: i + 1 };
+    var current = 0, total = 0, seen = false, last = null;
+    if ((t === "a" || t === "an") && NUM_SCALES[toks[i + 1]]) {
+      current = 1; seen = true; last = "ones"; i++;
+    } else if (/^\d+$/.test(t) && (toks[i + 1] === "hundred" || NUM_SCALES[toks[i + 1]])) {
+      current = parseInt(t, 10); seen = true; last = "ones"; i++;
+    }
+    while (i < toks.length) {
+      t = toks[i];
+      if (NUM_ONES[t] != null) {
+        if (!(last === null || last === "scale" || last === "hundred" ||
+              (last === "tens" && NUM_ONES[t] < 10))) break;
+        current += NUM_ONES[t]; last = "ones";
+      } else if (NUM_TENS[t]) {
+        if (!(last === null || last === "scale" || last === "hundred")) break;
+        current += NUM_TENS[t]; last = "tens";
+      } else if (t === "hundred") {
+        if (last === "hundred" || last === "scale") break;
+        current = (current || 1) * 100; last = "hundred";
+      } else if (NUM_SCALES[t]) {
+        if (last === "scale") break;
+        total += (current || 1) * NUM_SCALES[t]; current = 0; last = "scale";
+      } else if (t === "and" && (last === "hundred" || last === "scale") &&
+                 (NUM_ONES[toks[i + 1]] != null || NUM_TENS[toks[i + 1]])) {
+        i++; continue; // "one hundred and five": the "and" is not a word missed
+      } else break;
+      seen = true; i++;
+    }
+    return seen ? { text: String(total + current), next: i } : null;
+  }
+  function mergeNumbers(toks) {
+    var out = [], i = 0, p, m;
+    while (i < toks.length) {
+      p = parseNumberAt(toks, i);
+      if (p) { out.push(p.text); i = p.next; }
+      else if (/^\d+$/.test(toks[i])) { out.push(String(parseInt(toks[i], 10))); i++; }
+      else if ((m = toks[i].match(/^(\d+)(?:st|nd|rd|th)$/))) {
+        out.push(ordinalText(parseInt(m[1], 10))); i++;
+      } else { out.push(toks[i]); i++; }
+    }
+    return out;
+  }
   function normalize(s) {
-    return String(s == null ? "" : s)
-      .toLowerCase()
-      .replace(/[’‘]/g, "'")
-      .replace(/[^a-z0-9' ]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .replace(/^'|'$/g, "");
+    var toks = mergeNumbers(canonTokens(s));
+    while (toks.length > 1 &&
+           (toks[0] === "a" || toks[0] === "an" || toks[0] === "the"))
+      toks.shift(); // leading article is optional on either side
+    return toks.join(" ");
   }
   function words(s) { var n = normalize(s); return n ? n.split(" ") : []; }
 
-  // Compare attempt vs target word by word; report missing/extra words.
+  // Longest common subsequence length: words matched IN ORDER.
+  function lcsLen(a, t) {
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= t.length; j++) prev.push(0);
+    for (i = 1; i <= a.length; i++) {
+      cur = [0];
+      for (j = 1; j <= t.length; j++) {
+        cur.push(a[i - 1] === t[j - 1] ? prev[j - 1] + 1
+                                       : Math.max(prev[j], cur[j - 1]));
+      }
+      prev = cur;
+    }
+    return prev[t.length];
+  }
+  // Compare attempt vs target. missing/extra/matched are bag-of-words
+  // (teaching display: which words were missed/added); ordered/score
+  // are sequence-aware, so shuffled words or extra words can never
+  // reach 100, and exact requires the folded sequences to be identical.
   function diffWords(attempt, target) {
     var a = words(attempt), t = words(target);
     var aCount = {}, missing = [], extra = [];
@@ -52,51 +251,76 @@
     a.forEach(function (w) {
       if (tCount[w]) tCount[w]--; else extra.push(w);
     });
-    var matched = t.length - missing.length;
-    return { missing: missing, extra: extra, matched: matched, total: t.length,
-             exact: normalize(attempt) === normalize(target) };
+    var ordered = lcsLen(a, t);
+    var denom = Math.max(a.length, t.length);
+    return { missing: missing, extra: extra,
+             matched: t.length - missing.length, total: t.length,
+             ordered: ordered,
+             score: denom ? Math.round((ordered / denom) * 100) : 100,
+             exact: a.join(" ") === t.join(" ") };
+  }
+  // Fisher-Yates order of 0..n-1. MCQ options render in this order with
+  // data-o carrying the ORIGINAL index, so q.answer / whyWrongAr keep
+  // pointing at the right option while position stops cueing it
+  // (audit gap 4: stored order must not be the displayed order).
+  function shuffleIndices(n) {
+    var a = [], i, j, tmp;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
   }
 
   /* ---------- Shadowing (تدريب الترديد) ---------- */
-  // Contraction expansion mirrors App.scoreText in js/app.js, so a correct
-  // reading is not penalised when the recogniser writes "that is" for
-  // "that's" (or the reverse). clips.json carries no transliteration
+  // Canonicalisation above mirrors App.scoreText in js/app.js (plus
+  // spelling/number folding), so a correct reading is not penalised
+  // when the recogniser writes "that is" for "that's" (or the reverse).
+  // clips.json carries no transliteration
   // field (question = phrase/meaningAr/note only), so pronunciation
   // teaching reuses App.pronGuideHtml: missed words + a listen button per
   // word + Arabic tips for known traps (th, p, v, …), plus meaningAr/note.
-  var SHDW_FORMS = {
-    "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is",
-    "it's": "it is", "we're": "we are", "they're": "they are",
-    "that's": "that is", "there's": "there is", "here's": "here is",
-    "what's": "what is", "who's": "who is", "let's": "let us",
-    "don't": "do not", "doesn't": "does not", "didn't": "did not",
-    "can't": "can not", "won't": "will not",
-    "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not",
-    "haven't": "have not", "hasn't": "has not", "hadn't": "had not",
-    "couldn't": "could not", "wouldn't": "would not", "shouldn't": "should not",
-    "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have",
-    "i'll": "i will", "you'll": "you will", "he'll": "he will", "she'll": "she will",
-    "we'll": "we will", "they'll": "they will",
-    "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would",
-    "we'd": "we would", "they'd": "they would",
-    "gonna": "going to", "wanna": "want to", "gotta": "got to",
-    "kinda": "kind of", "sorta": "sort of", "yeah": "yes", "yep": "yes"
-  };
-  // Split into display tokens, each expanded to one or more comparable
-  // units: [{disp:"That's", norm:"that", tok:0}, {disp:"That's", norm:"is", tok:0}, …]
+  // Display tokens -> comparable units via the same canonicalisation as
+  // typed answers (contractions, UK/US spelling, curly apostrophes,
+  // number words/digits), so "cannot" matches "can't", "color" matches
+  // "colour" and "21" matches "twenty one". A number spanning several
+  // display tokens merges into one unit carrying every token it covers
+  // (toks), keeping the word-by-word display intact. No leading-article
+  // stripping here: shadowing repeats the phrase as spoken.
+  // [{disp:"That's", norm:"that", tok:0, toks:[0]}, {… norm:"is" …}, …]
   function shdwUnits(s) {
     var units = [], tok = 0;
-    String(s == null ? "" : s).replace(/[’‘]/g, "'").split(/\s+/).forEach(function (raw) {
+    String(s == null ? "" : s).replace(/[’‘`´]/g, "'").split(/\s+/).forEach(function (raw) {
       var disp = raw.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
       if (!disp) return;
-      var low = disp.toLowerCase();
-      var expanded = SHDW_FORMS[low] || low.replace(/[^a-z0-9']/g, " ");
-      expanded.split(/\s+/).filter(Boolean).forEach(function (n) {
-        units.push({ disp: disp, norm: n, tok: tok });
+      canonTokens(disp).forEach(function (n) {
+        units.push({ disp: disp, norm: n, tok: tok, toks: [tok] });
       });
       tok++;
     });
-    return units;
+    var norms = units.map(function (u) { return u.norm; });
+    var out = [], i = 0, parsed, m, k, toks, disps;
+    while (i < units.length) {
+      parsed = parseNumberAt(norms, i);
+      if (parsed) {
+        toks = []; disps = [];
+        for (k = i; k < parsed.next; k++)
+          if (toks.indexOf(units[k].tok) === -1) {
+            toks.push(units[k].tok); disps.push(units[k].disp);
+          }
+        out.push({ disp: units[i].disp, norm: parsed.text,
+                   tok: units[i].tok, toks: toks, disps: disps });
+        i = parsed.next;
+      } else {
+        if (/^\d+$/.test(units[i].norm))
+          units[i].norm = String(parseInt(units[i].norm, 10));
+        else if ((m = units[i].norm.match(/^(\d+)(?:st|nd|rd|th)$/)))
+          units[i].norm = ordinalText(parseInt(m[1], 10));
+        out.push(units[i]); i++;
+      }
+    }
+    return out;
   }
   // Ordered word-by-word alignment (LCS) of recognised speech vs target:
   // a word said in the wrong place, or a repeated target word said once,
@@ -122,8 +346,13 @@
     }
     var byTok = {}, order = [];
     t.forEach(function (u, k) {
-      if (!byTok[u.tok]) { byTok[u.tok] = { w: u.disp, hit: 0, all: 0 }; order.push(u.tok); }
-      byTok[u.tok].all++; if (tOk[k]) byTok[u.tok].hit++;
+      (u.toks || [u.tok]).forEach(function (tk, ti) {
+        if (!byTok[tk]) {
+          byTok[tk] = { w: (u.disps && u.disps[ti]) || u.disp, hit: 0, all: 0 };
+          order.push(tk);
+        }
+        byTok[tk].all++; if (tOk[k]) byTok[tk].hit++;
+      });
     });
     var dispWords = order.map(function (k) {
       var b = byTok[k];
@@ -141,8 +370,11 @@
       units: t.map(function (u, k) { return { w: u.norm, ok: !!tOk[k] }; }),
       missed: t.filter(function (u, k) { return !tOk[k]; }).map(function (u) { return u.norm; }),
       extra: extra, extraUnits: extraUnits,
-      matched: matched, total: t.length,
-      score: t.length ? Math.round((matched / t.length) * 100) : 0
+      matched: matched, total: t.length, heardTotal: h.length,
+      // Ordered LCS matches over the LONGER side: shuffled words match
+      // only an in-order subsequence and extra heard words enlarge the
+      // denominator, so neither can reach 100 (audit gap 2/4).
+      score: t.length ? Math.round((matched / Math.max(t.length, h.length)) * 100) : 0
     };
   }
   function shdwLev(a, b) {
@@ -182,6 +414,9 @@
     if (a.score === 100) {
       html += '<p class="shdw-ok">✅ ممتاز! كرّرت العبارة كاملة كما سمعتها. ' +
         'جرّب الآن بالسرعة الطبيعية 1x، أو مع الصوت في الوقت نفسه.</p>';
+    } else if (a.matched === a.total && a.extra.length) {
+      html += '<p class="shdw-near">👏 أصبت كل كلمات العبارة، لكن سمعنا كلمات زائدة ' +
+        'ليست فيها — كرّر العبارة وحدها دون إضافات لتصل إلى الدرجة الكاملة.</p>';
     } else if (a.score >= 70) {
       html += '<p class="shdw-near">👏 قريب جدًا! ركّز على الكلمات الحمراء أدناه، ' +
         'واستمع إلى كل كلمة منها ثم كرّرها وحدها، وبعدها كرّر العبارة كاملة.</p>';
@@ -349,7 +584,8 @@
       if (phraseLine < 0 && l.en.toLowerCase().indexOf((clip.question.phrase || "").toLowerCase()) !== -1) phraseLine = i;
     });
     var phraseSpeaker = phraseLine >= 0 ? clip.lines[phraseLine].speaker : "";
-    var phraseWords = words(clip.question.phrase).length;
+    // Words as written (canonical units would inflate the hint: "can't" -> 2).
+    var phraseWords = String(clip.question.phrase || "").trim().split(/\s+/).filter(Boolean).length;
 
     var h = '<div><span class="news-badge" style="background:#6d28d9">' + esc(clip.kindAr) + '</span> ' +
       '<span class="news-badge" style="background:#0e7490">' + esc(clip.level) + '</span></div>' +
@@ -686,7 +922,7 @@
         clip.lines.forEach(function (l, i) {
           if (used[i]) return;
           var d = diffWords(t, l.en);
-          var pct = d.total ? d.matched / d.total : 0;
+          var pct = d.total ? d.ordered / d.total : 0; // in-order words only
           // also credit catching a long phrase inside a line
           var tw = words(t), lw = words(l.en);
           var hit = tw.filter(function (w) { return lw.indexOf(w) !== -1; }).length;
@@ -721,15 +957,15 @@
         return;
       }
       var d = diffWords(attempt, clip.question.phrase);
-      var pct = d.total ? Math.round((d.matched / d.total) * 100) : 0;
+      var pct = d.score; // ordered + extras penalised; 100 only when exact
       var html = "";
       if (d.exact) {
         html += '<p class="clip-fb-ok">✅ أحسنت! كتبت العبارة صحيحة تمامًا.</p>';
       } else if (pct >= 70) {
-        html += '<p class="clip-fb-near">👏 قريب جدًا! أصبت ' + d.matched + ' من ' + d.total + ' كلمات.</p>';
+        html += '<p class="clip-fb-near">👏 قريب جدًا! أصبت ' + d.ordered + ' من ' + d.total + ' كلمات بالترتيب الصحيح.</p>';
       } else {
-        html += '<p class="clip-fb-bad">💪 محاولة جيدة — أصبت ' + d.matched + ' من ' + d.total +
-          ' كلمات. استمع مرة أخرى وقارن.</p>';
+        html += '<p class="clip-fb-bad">💪 محاولة جيدة — أصبت ' + d.ordered + ' من ' + d.total +
+          ' كلمات بالترتيب الصحيح. استمع مرة أخرى وقارن.</p>';
       }
       html += '<p>العبارة الصحيحة: <b class="ltr">' + esc(clip.question.phrase) + '</b></p>' +
         '<p>معناها: ' + esc(clip.question.meaningAr) + '</p>';
@@ -751,7 +987,11 @@
       comp.innerHTML = "<h4>🧠 أسئلة فهم من المقطع</h4>" + clip.comprehension.map(function (q, qi) {
         return '<div class="clip-mcq" data-q="' + qi + '"><p><b>' + (qi + 1) + ". " + esc(q.qAr) +
           '</b><br><span class="ltr muted">' + esc(q.qEn || "") + "</span></p>" +
-          q.options.map(function (o, oi) {
+          // Shuffled at render (audit gap 4); data-o carries the
+          // ORIGINAL option index, so q.answer and each option's
+          // whyWrongAr still resolve correctly in the click handler.
+          shuffleIndices(q.options.length).map(function (oi) {
+            var o = q.options[oi];
             return '<button class="btn btn-ghost clip-opt" type="button" data-q="' + qi +
               '" data-o="' + oi + '"><span class="ltr">' + esc(o.en) + "</span> — " + esc(o.ar) + "</button>";
           }).join(" ") + '<div class="clip-mcq-fb" aria-live="polite"></div></div>';
@@ -785,5 +1025,5 @@
 
   window.Clips = { loadClips: loadClips, renderPage: renderPage,
                    normalize: normalize, diffWords: diffWords,
-                   shadowingAlign: shdwAlign };
+                   shadowingAlign: shdwAlign, shuffleIndices: shuffleIndices };
 })();

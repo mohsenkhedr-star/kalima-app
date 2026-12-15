@@ -25,6 +25,20 @@
     }).then(function (items) { cache = items; return items; });
   }
 
+  // Fisher-Yates order of 0..n-1. MCQ options render in this order with
+  // data-o carrying the ORIGINAL index, so q.correctIndex keeps pointing
+  // at the right option while position stops cueing it (scoring audit
+  // gap 4: stored order must not be the displayed order).
+  function shuffleIndices(n) {
+    var a = [], i, j, tmp;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
   /* ---------- CSS (injected once; classes prefixed pod-) ---------- */
   function injectCss() {
     if (document.getElementById("pod-style")) return;
@@ -191,9 +205,9 @@
       (ep.questions || []).map(function (q, qi) {
         return '<div class="pod-mcq" data-q="' + qi + '"><p><b>' + (qi + 1) + ". " +
           esc(q.questionAr) + '</b><br><span class="ltr muted">' + esc(q.questionEn) + "</span></p>" +
-          q.options.map(function (o, oi) {
+          shuffleIndices(q.options.length).map(function (oi) {
             return '<button class="btn btn-ghost pod-opt" type="button" data-q="' + qi +
-              '" data-o="' + oi + '"><span class="ltr">' + esc(o) + "</span></button>";
+              '" data-o="' + oi + '"><span class="ltr">' + esc(q.options[oi]) + "</span></button>";
           }).join("") + '<div class="pod-mcq-fb" aria-live="polite"></div></div>';
       }).join("") + '</div>' +
       '<p class="pod-source">🎙️ المصدر: <b>' + esc(ep.source || "VOA Learning English") + '</b> — ' +
@@ -333,9 +347,10 @@
         var box = btn.parentElement;
         var fb = box.querySelector(".pod-mcq-fb");
         var right = oi === q.correctIndex;
-        box.querySelectorAll(".pod-opt").forEach(function (o, i) {
-          o.classList.toggle("pod-opt-right", i === q.correctIndex);
-          o.classList.toggle("pod-opt-wrong", i === oi && !right);
+        box.querySelectorAll(".pod-opt").forEach(function (o) {
+          var oIdx = +o.getAttribute("data-o"); // original index; DOM order is shuffled
+          o.classList.toggle("pod-opt-right", oIdx === q.correctIndex);
+          o.classList.toggle("pod-opt-wrong", oIdx === oi && !right);
         });
         var html = right
           ? '<p class="pod-fb-ok">✅ إجابة صحيحة! أحسنت.</p>'
@@ -350,5 +365,5 @@
     return card;
   }
 
-  window.Podcast = { loadPodcast: loadPodcast, renderPage: renderPage };
+  window.Podcast = { loadPodcast: loadPodcast, renderPage: renderPage, shuffleIndices: shuffleIndices };
 })();

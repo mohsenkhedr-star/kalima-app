@@ -32,43 +32,355 @@
   }
   function pickN(a, n) { return shuffle(a).slice(0, n); }
   function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
-  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
+  function norm(s) { return String(s || "").replace(/[\u2018\u2019\u02bc\u2032]/g, "'").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
   function wordsOf(s) { return norm(s).split(" ").filter(Boolean); }
   // Fair marking (Mohsen 2026-12-16): a correct answer is correct even
   // when it is not the one stored answer ("book an appointment" =
   // "make an appointment"). canonAnswer folds spelling/contraction/
   // article variants; each exam item also carries an `accept` list of
   // genuinely valid alternatives reviewed item by item.
-  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", spelt: "spelled", "i've": "i have", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will" };
+  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", spelt: "spelled", "i've": "i have", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will",
+    // Scoring-audit fix (2026-12-16): wider UK/US + contraction fold.
+    "wasn't": "was not", "weren't": "were not", "hadn't": "had not", "mustn't": "must not",
+    "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is",
+    "you've": "you have", "they've": "they have", "he'll": "he will", "she'll": "she will", "they'll": "they will",
+    oclock: "o'clock", "o clock": "o'clock", enrolment: "enrollment", fulfil: "fulfill", fulfilment: "fulfillment",
+    manoeuvre: "maneuver", neighbourhood: "neighborhood", behavioural: "behavioral", paediatric: "pediatric", encyclopaedia: "encyclopedia", aeroplane: "airplane",
+    whilst: "while", amongst: "among" };
+  var NUM_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000", million: "1000000",
+    first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12", twentieth: "20", thirtieth: "30" };
+  // Generic spelling fold for one token (ise/ize, our/or, re/er, ll/l,
+  // yse/yze, gue/g, contractions, number words <-> digits). Exclusion
+  // lists keep real words whose ending only looks like the pattern
+  // (wise, tour, acre...) from folding into a different word.
+  var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, supervise: 1, tour: 1, contour: 1, detour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, devour: 1, scour: 1, acre: 1, massacre: 1, mediocre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
+  function foldWord(x) {
+    if (SPELL_FOLD[x]) return SPELL_FOLD[x];
+    if (NUM_WORDS[x]) return NUM_WORDS[x];
+    var m = x.match(/^(\d+)(st|nd|rd|th)$/); if (m) return m[1];
+    if (/^\d+$/.test(x) || FOLD_KEEP[x]) return x;
+    // Generic contractions not in the table: "doesnt"-style is left
+    // alone (ambiguous), but n't / 're / 've / 'll / 'm expand safely.
+    if (/n't$/.test(x)) { var stem = x.slice(0, -3); return stem === "can" ? "cannot" : stem === "won" ? "will not" : stem + " not"; }
+    if (/'re$/.test(x)) return x.slice(0, -3) + " are";
+    if (/'ve$/.test(x)) return x.slice(0, -3) + " have";
+    if (/'ll$/.test(x)) return x.slice(0, -3) + " will";
+    if (/'m$/.test(x)) return x.slice(0, -2) + " am";
+    var w = x;
+    w = w.replace(/isation(s)?$/, "ization$1").replace(/ised$/, "ized").replace(/ising$/, "izing").replace(/ises$/, "izes");
+    if (w === x && /ise$/.test(w) && w.length >= 6) w = w.replace(/ise$/, "ize");
+    w = w.replace(/ysed$/, "yzed").replace(/ysing$/, "yzing").replace(/yse$/, "yze");
+    // our -> or (colour/behaviour/favourite/honour...), never tour/your.
+    w = w.replace(/([^aeiou])our(s|ed|ing|ite|ites|able|ably)?$/, "$1or$2");
+    // re -> er for the -tre/-bre/-cre family (centre/theatre/fibre...).
+    w = w.replace(/(cent|theat|lit|met|fib|spect|lust|calib|sombr|manoeuv)re(s)?$/, "$1er$2");
+    // ll -> l before verb suffixes (travelling/modelled/cancelled).
+    w = w.replace(/ll(ed|ing|er|ers|est)$/, "l$1");
+    w = w.replace(/ogue(s)?$/, "og$1"); // catalogue/dialogue
+    return w;
+  }
   function canonAnswer(s) {
-    var w = wordsOf(s).map(function (x) { return SPELL_FOLD[x] || x; }).join(" ").split(" ");
+    var w = wordsOf(s).map(foldWord).join(" ").split(" ").filter(Boolean);
+    // "can not" = "cannot" (and a stray split "can t" from dictation).
+    var joined = w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot");
+    w = joined.split(" ").filter(Boolean);
     while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
     return w.join(" ");
   }
-  // item: {answer, accept:[...]} — true when the typed answer matches
-  // the stored answer or any reviewed valid alternative.
+  // Singular/plural-insensitive form (last word only), for typed
+  // answers: "minute" for "minutes", "child" is NOT folded to
+  // "children" (irregulars stay distinct), "news" never becomes "new".
+  function pluralCanon(c) {
+    var w = c.split(" "); if (!w.length) return c;
+    var last = w[w.length - 1];
+    if (last === "news" || last === "series" || last === "species") return c;
+    if (/ies$/.test(last) && last.length > 3) last = last.replace(/ies$/, "y");
+    else if (/(sses|xes|ches|shes|zes)$/.test(last)) last = last.replace(/es$/, "");
+    else if (/s$/.test(last) && !/ss$/.test(last) && last.length > 2) last = last.replace(/s$/, "");
+    w[w.length - 1] = last;
+    return w.join(" ");
+  }
+  var CONTAINER_WORDS = { glass: 1, cup: 1, bottle: 1, box: 1, piece: 1, slice: 1, plate: 1, bowl: 1, can: 1, tin: 1, jar: 1, packet: 1, pack: 1, bag: 1, loaf: 1, bar: 1, sheet: 1, drop: 1, bit: 1, lot: 1, lots: 1, number: 1, amount: 1, pair: 1, bunch: 1, spoon: 1, spoonful: 1, of: 1, some: 1, any: 1, more: 1, much: 1, many: 1, a: 1, an: 1, the: 1 };
+  var TIME_UNITS = { second: 1, minute: 1, hour: 1, day: 1, week: 1, month: 1, year: 1, decade: 1, century: 1, moment: 1, "o'clock": 1 };
+  // item: {answer, accept:[...], promptEn?, type?} — true when the typed
+  // answer matches the stored answer or any reviewed valid alternative,
+  // after canon folding. Generic fairness rules (audit gap 3):
+  //  - container/quantifier prefix: "a glass of water" = "Water"
+  //    (either direction; the extra words must ALL be container words);
+  //  - singular/plural of the answer;
+  //  - a known synonym (KW_SYN, either direction) for a one-word
+  //    answer — except Listening fill-blanks, where the exact heard
+  //    word is the skill being tested;
+  //  - any time unit for a "ten ________" style blank (prompt carries
+  //    a blank and the stored answer is a time unit) — again never for
+  //    Listening, where "minutes" vs "hours" is what was heard.
   function answerAccepted(v, item) {
     var cv = canonAnswer(v);
-    if (!cv) return false;
+    if (!cv || !item) return false;
     var all = [item.answer].concat(item.accept || []);
-    for (var i = 0; i < all.length; i++) if (cv === canonAnswer(all[i])) return true;
+    var isListening = /listening/i.test(item.type || "");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i] == null) continue;
+      var ca = canonAnswer(all[i]);
+      if (!ca) continue;
+      if (cv === ca || pluralCanon(cv) === pluralCanon(ca)) return true;
+      var tw = cv.split(" "), aw = ca.split(" ");
+      var longer = tw.length > aw.length ? tw : aw, shorter = tw.length > aw.length ? aw : tw;
+      if (longer.length > shorter.length &&
+          longer.slice(longer.length - shorter.length).join(" ") === shorter.join(" ") &&
+          longer.slice(0, longer.length - shorter.length).every(function (x) { return CONTAINER_WORDS[x]; })) return true;
+      if (!isListening && aw.length === 1 && tw.length === 1) {
+        var syn = (typeof KW_SYN !== "undefined" && KW_SYN[ca]) || [];
+        var synR = (typeof KW_SYN !== "undefined" && KW_SYN[cv]) || [];
+        if (syn.some(function (x) { return canonAnswer(x) === cv; }) ||
+            synR.some(function (x) { return canonAnswer(x) === ca; })) return true;
+      }
+    }
+    if (!isListening) {
+      var prompt = String(item.promptEn || item.prompt || "");
+      var ansUnit = pluralCanon(canonAnswer(item.answer || ""));
+      if (/_{3,}/.test(prompt) && TIME_UNITS[ansUnit] && TIME_UNITS[pluralCanon(cv)]) return true;
+    }
     return false;
   }
   // Keyword credit with morphology + common synonyms, so writing/
   // speaking content is not failed for saying "kids" for "children",
   // "booked" for "book", "neighbours" for "neighbour", etc.
   var KW_SYN = { children: ["kids", "child"], child: ["kid", "children"], neighbour: ["neighbor", "neighbours", "neighbors"], book: ["booked", "booking", "reserve", "reserved"], appointment: ["booking"], refund: ["money back", "reimbursement"], replacement: ["replace", "exchange", "new one"], faulty: ["broken", "damaged", "defective"], damaged: ["broken", "faulty"], repair: ["fix", "fixed", "repairs"], fix: ["repair", "fixed", "repaired"], job: ["work", "position", "role"], experience: ["experienced"], apply: ["applying", "application"], holiday: ["vacation", "trip", "break"], doctor: ["gp", "physician"], pain: ["ache", "hurt", "hurts", "hurting"], teacher: ["tutor", "instructor"], homework: ["assignment", "assignments"], meeting: ["appointment"], report: ["document"], moved: ["move", "moving", "relocated"], live: ["living", "lives"], gift: ["present"], bought: ["buy", "purchased"], birthday: ["birthdays"], landlord: ["owner"], kitchen: ["kitchens"], leaking: ["leak", "leaks", "leaked"], company: ["business", "firm"], home: ["house", "flat", "apartment"], office: ["workplace"], sorry: ["apologise", "apologize", "apology", "apologies"], deadline: ["due date"], idea: ["suggestion", "proposal"], increase: ["rise", "raise", "higher"], smaller: ["small", "reduced", "lower"], contract: ["agreement", "lease"], rent: ["rental"], request: ["ask", "asking"], travel: ["trip", "travelling", "traveling"], available: ["free"], music: ["songs", "song"], loud: ["noisy", "noise"], sleep: ["sleeping", "asleep"], weakness: ["weak point"], details: ["detail"], time: ["timing"], prioritise: ["prioritize", "priority", "priorities"], remind: ["reminder"], borrowed: ["borrow", "borrowing"], return: ["give back", "returned", "returning"], recognised: ["recognized", "realised", "realized"], originally: ["first", "initially"], thank: ["thanks", "grateful", "appreciate"], helped: ["help", "helping", "assisted"], friend: ["mate"], weekend: ["weekends"], went: ["go", "gone", "visited"], plan: ["planning", "planned", "plans"], city: ["town"], like: ["love", "enjoy"], best: ["favourite", "favorite"], meet: ["meeting", "met"], name: ["called"], tomorrow: ["tomorrow's"], class: ["lesson", "classes"], phone: ["mobile", "telephone"], work: ["job", "working"], shop: ["store"], tuesday: ["tue"], saturday: ["sat"], sunday: ["sun"], thursday: ["thu", "thurs"], summer: ["summers"], go: ["going", "went", "travel"] };
+  // Scoring-audit fix (2026-12-16, gap 1): synonym groups for EVERY
+  // placement writing / Describe-Image / Respond-to-a-Situation keyword
+  // (the hard-writing keywords previously had none, so a coherent essay
+  // using "rules / false information / liberty / therefore / however /
+  // protect" scored as if it had said nothing). Merged into KW_SYN so
+  // keywordHit and the generated-distractor synonym check share them.
+  var KW_SYN_EXTRA = {
+    "10": ["ten"], accountability: ["accountable", "responsibility", "responsible", "answerable", "held responsible"],
+    adaptation: ["adapt", "adapting", "adjustment", "adjust", "cope", "change"],
+    admittedly: ["admitted", "concede", "granted", "to be fair", "of course", "acknowledge", "certainly"],
+    algorithm: ["algorithms", "computer", "software", "artificial intelligence", "automated system", "machine"],
+    although: ["though", "even though", "despite", "however", "nevertheless", "whereas", "while", "but"],
+    automation: ["automated", "machines", "machine", "robots", "robot", "mechanisation", "mechanization", "technology"],
+    because: ["since", "as", "due to", "owing to", "reason"],
+    bias: ["biased", "prejudice", "unfair", "discrimination", "partiality"],
+    cohesion: ["unity", "togetherness", "teamwork", "collaboration", "connection", "connected", "team spirit"],
+    compromise: ["balance", "middle ground", "agreement", "settle", "concession", "trade off", "tradeoff"],
+    compulsory: ["mandatory", "required", "obligatory", "forced", "requirement", "must"],
+    consequently: ["therefore", "thus", "hence", "as a result", "accordingly", "so"],
+    consumer: ["consumers", "customer", "customers", "buyer", "buyers", "shopper", "shoppers", "public", "people"],
+    conversely: ["on the other hand", "however", "whereas", "in contrast", "opposite", "alternatively"],
+    "cost-effective": ["cost effective", "economical", "affordable", "value for money", "efficient", "saves money", "savings", "cheap"],
+    counter: ["desk", "reception", "service desk", "checkout"],
+    democracy: ["democratic", "vote", "voting", "election", "elections", "citizens"],
+    desk: ["table", "counter", "workstation"],
+    despite: ["although", "though", "even though", "in spite of", "however", "nevertheless"],
+    deterrent: ["deter", "deterrence", "discourage", "prevent", "punishment", "penalty", "warning"],
+    development: ["develop", "developing", "growth", "building", "construction", "progress", "expansion"],
+    displacement: ["displaced", "job losses", "losing jobs", "lose their jobs", "unemployment", "replaced", "redundancy", "layoffs"],
+    diversity: ["diverse", "variety", "different cultures", "multicultural", "differences"],
+    down: ["turn down", "quieter", "lower", "lower the volume", "reduce"],
+    emissions: ["emission", "pollution", "carbon", "gases", "greenhouse", "pollutants", "exhaust"],
+    equity: ["fairness", "fair", "equality", "equal", "justice", "access"],
+    erosion: ["erode", "eroding", "loss", "decline", "weakening", "disappearance", "fading", "damage"],
+    evaluate: ["evaluation", "assess", "assessment", "judge", "judgement", "judgment", "consider", "weigh", "examine", "analysis"],
+    flexibility: ["flexible", "freedom", "choice", "balance", "adaptable"],
+    freedom: ["liberty", "free", "rights", "choice", "independence"],
+    girl: ["young girl", "child", "kid", "daughter", "student", "schoolgirl"],
+    globalisation: ["globalization", "global", "global culture", "worldwide", "international"],
+    helmet: ["helmets", "hard hat", "safety helmet", "safety hat"],
+    heritage: ["history", "historic", "historical", "tradition", "traditions", "culture", "cultural", "old buildings"],
+    housing: ["homes", "houses", "accommodation", "apartments", "flats", "shelter", "places to live"],
+    however: ["nevertheless", "but", "although", "though", "yet", "on the other hand", "despite"],
+    identity: ["identities", "culture", "cultural", "traditions", "heritage", "who we are", "character"],
+    innovation: ["innovative", "creativity", "creative", "new ideas", "invention", "progress", "technology"],
+    investment: ["invest", "investing", "funding", "fund", "spending", "long term benefit"],
+    liberty: ["freedom", "free", "rights", "choice", "independence"],
+    livelihood: ["livelihoods", "income", "jobs", "job", "work", "living", "earnings", "employment", "way of life"],
+    man: ["men", "guy", "gentleman", "father", "male"],
+    maturity: ["mature", "responsible", "responsibility", "readiness", "ready", "judgement", "judgment", "understanding"],
+    misinformation: ["false information", "fake news", "lies", "misleading", "disinformation", "rumours", "rumors", "false claims", "propaganda"],
+    move: ["moving", "moved", "relocate", "relocating", "shift"],
+    nevertheless: ["however", "nonetheless", "still", "yet", "although", "despite", "but"],
+    oversight: ["supervision", "monitoring", "control", "regulation", "checks", "accountability", "review"],
+    paper: ["document", "documents", "form", "sheet", "paperwork", "file", "folder"],
+    participation: ["participate", "participating", "involvement", "involved", "engagement", "turnout", "voting", "taking part"],
+    penalty: ["penalties", "fine", "fines", "punishment", "punish", "sanction", "charge"],
+    photo: ["photograph", "picture", "image", "framed", "portrait"],
+    preservation: ["preserve", "preserving", "protection", "protect", "conservation", "saving", "keeping"],
+    prevention: ["prevent", "preventing", "preventive", "avoid", "avoiding", "protection", "preventive care", "check ups", "screening"],
+    productivity: ["productive", "output", "efficiency", "efficient", "performance"],
+    public: ["people", "society", "community", "everyone", "population", "citizens"],
+    rain: ["raining", "rainy", "wet", "shower", "showers", "drizzle", "wet weather"],
+    regulation: ["regulations", "rules", "rule", "laws", "law", "control", "controls", "restrictions", "restrict", "restricting", "limiting", "legislation", "oversight"],
+    remote: ["from home", "working from home", "online", "virtual", "telework", "hybrid", "distance"],
+    representation: ["represent", "represented", "voice", "representatives", "parliament", "rights", "say"],
+    safeguard: ["protect", "protection", "safe", "safety", "defend", "preserve", "ensure"],
+    sofa: ["couch", "settee"],
+    sustainable: ["sustainability", "long term", "affordable", "maintainable", "viable", "lasting", "can continue"],
+    taxpayer: ["taxpayers", "tax payers", "people who pay tax", "public", "government", "citizens", "society"],
+    therefore: ["thus", "hence", "consequently", "as a result", "accordingly", "so"],
+    transition: ["change", "shift", "move", "switching", "adaptation", "transformation", "moving towards"],
+    transparency: ["transparent", "openness", "open", "clear", "clarity", "disclosure", "explainable", "explanation"],
+    tuition: ["fees", "university fees", "course fees", "cost", "costs", "charges"],
+    ultimately: ["finally", "in the end", "eventually", "overall", "in conclusion"],
+    voting: ["vote", "votes", "election", "elections", "ballot", "democracy", "democratic"],
+    water: ["sea", "lake", "river", "ocean", "shore", "waterfront", "waves"],
+    week: ["this week", "weekly"],
+    whereas: ["while", "although", "however", "on the other hand", "but", "in contrast"],
+    woman: ["women", "lady", "mother", "female"],
+    yet: ["however", "nevertheless", "but", "still", "although", "despite"],
+    // Enrichment for the easier writing / situation keywords.
+    name: ["called", "introduce", "myself"], moved: ["move", "moving", "relocated", "new"],
+    live: ["living", "lives", "home"], teacher: ["tutor", "instructor", "professor"],
+    class: ["lesson", "classes", "lecture"], homework: ["assignment", "assignments", "work"],
+    doctor: ["gp", "physician", "clinic"], appointment: ["booking", "booked", "visit"],
+    pain: ["ache", "hurt", "hurts", "hurting", "sore"], holiday: ["vacation", "trip", "break", "leave"],
+    go: ["going", "went", "travel", "visit", "visiting"], plan: ["planning", "planned", "plans", "blueprint", "drawing", "design", "diagram"],
+    phone: ["mobile", "telephone", "smartphone"], work: ["job", "working", "not working", "broken", "faulty"],
+    shop: ["store", "retailer"], thank: ["thanks", "grateful", "appreciate", "thankful"],
+    helped: ["help", "helping", "assisted", "support"], friend: ["mate", "friends"],
+    job: ["work", "position", "role", "career"], experience: ["experienced", "skills", "background"],
+    apply: ["applying", "application", "interested"], city: ["town", "cities"],
+    like: ["love", "enjoy", "likes"], best: ["favourite", "favorite", "greatest"],
+    gift: ["present", "gifts"], bought: ["buy", "purchased", "got"],
+    meet: ["meeting", "met", "see", "seeing"], landlord: ["owner", "landlady"],
+    leaking: ["leak", "leaks", "leaked", "dripping"], fix: ["repair", "fixed", "repaired", "mend"],
+    company: ["business", "firm", "companies"], faulty: ["broken", "damaged", "defective", "not working"],
+    replacement: ["replace", "exchange", "new one", "replaced"], home: ["house", "flat", "apartment"],
+    office: ["workplace", "offices"], meeting: ["appointment", "discussion", "meet"],
+    report: ["document", "reports", "file"], sorry: ["apologise", "apologize", "apology", "apologies"],
+    deadline: ["due date", "due"], idea: ["suggestion", "proposal", "ideas"],
+    originally: ["first", "initially", "my idea", "came from me"],
+    recognised: ["recognized", "realised", "realized", "credit", "acknowledged", "appreciated"],
+    increase: ["rise", "raise", "higher", "up", "increased"], smaller: ["small", "reduced", "lower", "less"],
+    contract: ["agreement", "lease"], rent: ["rental", "renting"],
+    request: ["ask", "asking", "asked"], available: ["free", "online", "reachable"],
+    travel: ["trip", "travelling", "traveling", "journey", "commute"],
+    music: ["songs", "song"], loud: ["noisy", "noise"],
+    sleep: ["sleeping", "asleep", "rest"], weakness: ["weak point", "area to improve"],
+    details: ["detail"], time: ["timing", "schedule"],
+    prioritise: ["prioritize", "priority", "priorities"], remind: ["reminder", "reminding"],
+    borrowed: ["borrow", "borrowing", "loan"], return: ["give back", "returned", "returning", "pay back"],
+    damaged: ["broken", "faulty", "damage"], refund: ["money back", "reimbursement", "refunded"],
+    neighbour: ["neighbor", "neighbours", "neighbors"], kitchen: ["kitchens"],
+    birthday: ["birthdays"], weekend: ["weekends"], summer: ["summers"]
+  };
+  Object.keys(KW_SYN_EXTRA).forEach(function (k) {
+    var cur = KW_SYN[k] || [];
+    KW_SYN_EXTRA[k].forEach(function (x) { if (cur.indexOf(x) === -1) cur.push(x); });
+    KW_SYN[k] = cur;
+  });
+  // Morphological variants of one form, so a synonym also counts in
+  // its inflected shapes ("protect" credits "protecting/protection",
+  // "regulate"-family forms credit each other).
+  function kwVariants(f) {
+    var out = [f];
+    if (!/^[a-z]+$/.test(f)) return out;
+    out.push(f + "s", f + "es", f + "ed", f + "ing", f + "ion", f + "ions");
+    if (/e$/.test(f)) out.push(f.replace(/e$/, "") + "ing", f.replace(/e$/, "") + "ion", f.replace(/e$/, "") + "ed");
+    if (/y$/.test(f)) out.push(f.replace(/y$/, "ies"), f.replace(/y$/, "ied"));
+    return out;
+  }
   function keywordHit(textNorm, k) {
     var t = " " + canonAnswer(textNorm) + " ";
     var forms = [k].concat(KW_SYN[k] || []);
-    // morphology: plural / -ed / -ing / -es of the keyword itself
-    forms.push(k + "s", k + "es", k + "ed", k + "ing", k.replace(/e$/, "") + "ing", k.replace(/y$/, "ies"));
     for (var i = 0; i < forms.length; i++) {
-      var f = canonAnswer(forms[i]);
-      if (f && t.indexOf(" " + f + " ") !== -1) return true;
-      if (f && t.indexOf(" " + f + "'s ") !== -1) return true;
+      var base = canonAnswer(forms[i]);
+      if (!base) continue;
+      var vars = base.indexOf(" ") === -1 ? kwVariants(base) : [base];
+      for (var j = 0; j < vars.length; j++) {
+        if (t.indexOf(" " + vars[j] + " ") !== -1) return true;
+        if (t.indexOf(" " + vars[j] + "'s ") !== -1) return true;
+      }
     }
     return false;
+  }
+  // True when `cand` could defensibly answer for `target` (same canon
+  // form, or a known synonym either way) — generated MCQ distractors
+  // must never be synonyms of the correct answer (audit gap 4).
+  function isSynonymWord(target, cand) {
+    var ct = canonAnswer(target), cc = canonAnswer(cand);
+    if (!ct || !cc) return false;
+    if (ct === cc || pluralCanon(ct) === pluralCanon(cc)) return true;
+    function listed(a, b) { return ((KW_SYN[a] || []).some(function (x) { return canonAnswer(x) === b; })); }
+    return listed(ct, cc) || listed(cc, ct);
+  }
+  // Shuffle MCQ options at render time, remapping the correct index
+  // (audit gap 4: stored options put the correct answer first in most
+  // bank/dialogue items — position must carry no information).
+  function shuffledOptions(opts, correct) {
+    var idx = shuffle((opts || []).map(function (_, i) { return i; }));
+    return { opts: idx.map(function (i) { return opts[i]; }), correct: idx.indexOf(correct) };
+  }
+  // Coherence signals shared by writing/speaking gates: real English
+  // sentences carry function words and verbs; a keyword list does not.
+  var FUNCTION_WORDS = {};
+  ("the a an is are was were be been being am to of in on for with and but or if this that it its they them their we our you your i my me he she his her him us as at by from not no can could should would will may might must have has had do does did than then so such more most other into about over after before between through when while who which what there here also very just because although however therefore nevertheless consequently despite whereas unless since though").split(" ").forEach(function (w) { FUNCTION_WORDS[w] = true; });
+  function functionRatio(words) {
+    if (!words.length) return 0;
+    var n = words.filter(function (w) { return FUNCTION_WORDS[w]; }).length;
+    return n / words.length;
+  }
+  function hasVerb(words) {
+    var aux = { is: 1, are: 1, was: 1, were: 1, am: 1, be: 1, been: 1, has: 1, have: 1, had: 1, can: 1, could: 1, would: 1, will: 1, do: 1, does: 1, did: 1, should: 1, must: 1, may: 1, might: 1 };
+    return words.some(function (w) { return aux[w] || /ing$/.test(w) || /ed$/.test(w); });
+  }
+  // Open speaking (Describe Image / Respond to a Situation): keyword
+  // coverage gated by length + sentence-like structure, so saying the
+  // four keywords alone can never score high (audit gap 1).
+  function scoreOpenSpeaking(heard, keywords) {
+    var words = wordsOf(heard);
+    var hit = (keywords || []).filter(function (k) { return keywordHit(heard, k); });
+    var coverage = keywords && keywords.length ? hit.length / keywords.length : 0;
+    var lengthFactor = Math.min(1, words.length / 12);
+    var funcFactor = Math.min(1, functionRatio(words) / 0.22);
+    var gate = lengthFactor * (0.3 + 0.7 * funcFactor) * (hasVerb(words) ? 1 : 0.4);
+    return { score: Math.round(coverage * 100 * gate), hit: hit, n: words.length, gate: gate };
+  }
+  // Topic vocabulary of a prompt/source text: distinct content words.
+  var TOPIC_STOP = {};
+  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person really think thinks thought many much more most other others also first second".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
+  function topicWordsOf(text) {
+    var seen = {}, out = [];
+    wordsOf(text).forEach(function (w) {
+      var c = foldWord(w);
+      if (c.length < 4 || TOPIC_STOP[c] || FUNCTION_WORDS[c] || seen[c]) return;
+      seen[c] = true; out.push(c);
+    });
+    return out;
+  }
+  function topicHitsOf(text, topicText) {
+    return topicWordsOf(topicText).filter(function (w) { return keywordHit(text, w); });
+  }
+  // Exam-bank Describe Image / Re-tell: any recording is no longer
+  // 100% (audit gap 6). Score = length + topic overlap, gated by
+  // sentence-like structure. `keywords` (when known for the item)
+  // replaces the generic topic-word overlap.
+  function scoreOpenRecording(heard, topicText, keywords) {
+    var words = wordsOf(heard);
+    var lengthFactor = Math.min(1, words.length / 30);
+    var topicScore, hits;
+    if (keywords && keywords.length) {
+      hits = keywords.filter(function (k) { return keywordHit(heard, k); });
+      topicScore = hits.length / keywords.length;
+    } else {
+      hits = topicHitsOf(heard, topicText);
+      topicScore = Math.min(1, hits.length / 4);
+    }
+    var funcFactor = Math.min(1, functionRatio(words) / 0.22);
+    var gate = (0.35 + 0.65 * funcFactor) * (hasVerb(words) ? 1 : 0.5);
+    var score = Math.round(100 * (0.45 * lengthFactor + 0.55 * topicScore) * gate);
+    return { score: score, n: words.length, hits: hits, topicScore: topicScore };
+  }
+  // Re-order partial credit, PTE-style (audit gap 8): one point per
+  // correct adjacent pair, not all-or-nothing / in-place counting.
+  function reorderScore(chosen, correct) {
+    var n = correct.length;
+    if (n < 2) return { score: chosen.length === n ? 100 : 0, pairs: 0, totalPairs: 0 };
+    var pos = {};
+    chosen.forEach(function (x, i) { pos[correct.indexOf(x)] = i; });
+    var pairs = 0;
+    for (var i = 0; i < n - 1; i++) if (pos[i] != null && pos[i + 1] === pos[i] + 1) pairs++;
+    return { score: Math.round(pairs / (n - 1) * 100), pairs: pairs, totalPairs: n - 1 };
   }
   // Round 3.2 (bug 6): split a line into its sentences — a line can hold
   // two, e.g. "This part here. Do you need the original document?".
@@ -160,6 +472,7 @@
       var c = cleanWord(w);
       if (c.length < 4) return;
       if (norm(c) === norm(target) || others.indexOf(c) !== -1) return;
+      if (isSynonymWord(target, c)) return; // never a second defensible answer
       if (GRAMMAR_STOP[c.toLowerCase()]) return;
       if (lowerTarget && c !== c.toLowerCase()) return;
       if (Math.abs(c.length - target.length) > 3) return;
@@ -342,15 +655,18 @@
       (q.q && q.promptAr ? "<br><span class='ltr small'>" + esc(q.q) + "</span>" : "") + "</p>";
     var fb = mkEl("div", "quiz-feedback");
     var answered = false;
-    q.opts.forEach(function (opt, oi) {
+    // Options shuffled at render (stored order puts the correct answer
+    // first in most dialogue items); correct index remapped.
+    var renderQ = shuffledOptions(q.opts, q.correct);
+    renderQ.opts.forEach(function (opt, oi) {
       var b = mkEl("button", "quiz-opt ltr", esc(opt));
       b.addEventListener("click", function () {
         if (answered) return;
         answered = true;
-        var ok = oi === q.correct;
+        var ok = oi === renderQ.correct;
         box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
           x.disabled = true;
-          if (xj === q.correct) x.classList.add("opt-correct");
+          if (xj === renderQ.correct) x.classList.add("opt-correct");
           else if (x === b) x.classList.add("opt-wrong");
         });
         fb.textContent = ok ? "✓ صحيح! أحسنت" : "✗ الإجابة الصحيحة مظللة بالأخضر";
@@ -603,8 +919,24 @@
           "الجملة الكاملة: <span class='ltr'>“" + esc(blanked.line.en) + "”</span><br>" + esc(blanked.line.ar);
         fb.className = "quiz-feedback " + (ok ? "ok" : "no");
       } else {
-        fb.textContent = "✓ تم تسجيلها! قارن جملتك بالنموذج في قسم الجمل أدناه.";
-        fb.className = "quiz-feedback ok";
+        // Audit gap 9: any text used to earn a ✓. Now: check against a
+        // stored target/keywords when the item carries one; otherwise
+        // say plainly that this is a self-check with no automatic score.
+        var q2 = d.q2 || {};
+        var targets = [].concat(q2.answer || q2.target || q2.word || [], q2.accept || [], q2.keywords || []);
+        if (targets.length) {
+          var okQ2 = targets.some(function (t) {
+            return answerAccepted(v, { answer: t }) ||
+              (" " + canonAnswer(v) + " ").indexOf(" " + canonAnswer(t) + " ") !== -1;
+          });
+          fb.innerHTML = okQ2
+            ? "✓ صحيح! استخدمتَ الكلمة المطلوبة: <b class='ltr'>" + esc(targets[0]) + "</b>"
+            : "لم تستخدم الكلمة المطلوبة بعد: <b class='ltr'>" + esc(targets[0]) + "</b> — قارن جملتك بالنموذج في قسم الجمل أدناه وحاول مرة أخرى.";
+          fb.className = "quiz-feedback " + (okQ2 ? "ok" : "no");
+        } else {
+          fb.textContent = "قارن جملتك بالنموذج في قسم الجمل أدناه وقيّمها بنفسك — هذا السؤال للتدريب الذاتي ولا تُحتسب له درجة آلية.";
+          fb.className = "quiz-feedback";
+        }
       }
       try { Store.recordActivity(); } catch (e) {}
     });
@@ -742,12 +1074,11 @@
       });
     }
     function check() {
-      var ok = 0;
-      chosen.forEach(function (si, pos) { if (shuffled[si] === correct[pos]) ok++; });
-      var pct = Math.round((ok / n) * 100);
-      fb.innerHTML = (ok === n ? "🎉 ممتاز! الترتيب كله صحيح!" : "وضعتَ " + ok + " من " + n + " في مكانها الصحيح.") +
+      var rs = reorderScore(chosen.map(function (si) { return shuffled[si]; }), correct);
+      var pct = rs.score;
+      fb.innerHTML = (pct === 100 ? "🎉 ممتاز! الترتيب كله صحيح!" : "الأزواج المتجاورة الصحيحة: " + rs.pairs + " من " + rs.totalPairs + ".") +
         "<br>الترتيب الصحيح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc(l.en); }).join("<br>");
-      fb.className = "quiz-feedback " + (ok === n ? "ok" : "no");
+      fb.className = "quiz-feedback " + (pct === 100 ? "ok" : "no");
       Store.markComplete(d.id, pct);
     }
     var reset = mkEl("button", "btn btn-ghost", "↺ إبدأ من البداية");
@@ -2050,11 +2381,38 @@ var WRITING_HARD = [
     // docked 15 points for a correct answer. (Found by run 2: the teacher
     // prompt's mirror answer scored 85 instead of 100.)
     var found = kws.filter(function (k) { return keywordHit(t, k); });
-    var contentScore;
-    if (kws.length) contentScore = Math.round(found.length / kws.length * 100);
+    // Coherence gate (audit gap 1): content is scaled by length vs
+    // minWords, substantive sentences (>=4 words) and function-word
+    // ratio, so a keyword list — however many keywords it contains —
+    // cannot score like an essay, while a coherent answer using
+    // synonyms passes on coverage alone.
+    var wordsArr = wordsOf(t);
+    var substantive = splitAnswerSentences(raw).filter(function (x) {
+      var sw = wordsOf(x);
+      return sw.length >= 4 && hasVerb(sw) && functionRatio(sw) >= 0.1;
+    }).length;
+    if (prompt.singleSentenceOk && n >= 8) substantive = Math.max(substantive, 2);
+    var lengthFactor = Math.min(1, n / (prompt.minWords || 12));
+    var sentenceFactor = substantive >= 2 ? 1 : substantive === 1 ? 0.85 : 0;
+    var funcFactor = Math.min(1, functionRatio(wordsArr) / 0.25);
+    var uniq = {}; wordsArr.forEach(function (w) { uniq[w] = true; });
+    var diversityFactor = n ? Math.min(1, (Object.keys(uniq).length / n) / 0.5) : 0;
+    var gate = lengthFactor * (substantive ? 0.5 + 0.5 * sentenceFactor : 0.25) *
+      (0.35 + 0.65 * funcFactor) * diversityFactor;
+    var contentScore, topicHits = null, topicFactor = null;
+    if (kws.length) contentScore = Math.round(found.length / kws.length * 100 * gate);
     else {
       var cMin = prompt.minWords || 10, cMax = prompt.maxWords || 60;
       contentScore = (n >= cMin && n <= cMax) ? 100 : (n >= Math.ceil(cMin * 0.6) ? 65 : 25);
+      // SWT/Essay (audit gap 6): content is not length alone — the
+      // answer must actually overlap the prompt/source topic words.
+      if (prompt.topicText) {
+        topicHits = topicHitsOf(raw, prompt.topicText);
+        var needed = prompt.topicHitsNeeded || 4;
+        topicFactor = Math.min(1, topicHits.length / needed);
+        contentScore = Math.round(contentScore * Math.max(0.1, topicFactor));
+      }
+      contentScore = Math.round(contentScore * gate);
     }
     // Advanced vocabulary — counted WITHOUT the prompt keywords (they
     // already count in content).
@@ -2101,9 +2459,15 @@ var WRITING_HARD = [
     if (startsLower) structScore = Math.min(structScore, 60);
     if (runOn) structScore = Math.min(structScore, 50);
     var score = Math.round(contentScore * 0.40 + vocabScore * 0.15 + punctScore * 0.15 + grammarScore * 0.15 + structScore * 0.15);
-    return { score: score, n: n, found: found, total: kws.length,
+    // A list-like answer also caps the overall score: punctuation /
+    // grammar / vocabulary points must not rescue it.
+    score = Math.min(score, Math.round(25 + 75 * gate));
+    // Off-topic SWT/Essay caps overall too: form points alone cannot
+    // carry an answer that does not address the prompt/source.
+    if (topicFactor != null) score = Math.min(score, Math.round(40 + 60 * topicFactor));
+    return { score: score, n: n, found: found, total: kws.length, gate: gate, topicHits: topicHits,
       criteria: {
-        content: { score: contentScore },
+        content: { score: contentScore, gate: gate, topicHits: topicHits },
         vocab: { score: vocabScore, found: vocabFound },
         punctuation: { score: punctScore, hasTerminal: hasTerminal, badSpacing: badSpacing, needsComma: needsComma, hasComma: hasComma },
         grammar: { score: grammarScore, errors: errors },
@@ -3370,7 +3734,7 @@ var WRITING_HARD = [
         var line = pick.l, li = pick.i;
         markDlg(d); usedLines[lineKey(line.en)] = true;
         var distract = pickN(allDlg.filter(function (x) { return x.id !== d.id && freeDlg(x); })
-          .map(function (x) { return pickOne(x.lines); }).filter(function (l) { return l && l.en && !usedLines[lineKey(l.en)] && norm(l.en) !== lineKey(line.en); })
+          .map(function (x) { return pickOne(x.lines); }).filter(function (l) { return l && l.en && !usedLines[lineKey(l.en)] && norm(l.en) !== lineKey(line.en) && canonAnswer(l.en).indexOf(canonAnswer(line.en)) === -1 && canonAnswer(line.en).indexOf(canonAnswer(l.en)) === -1; })
           .map(function (l) { return l.en; }), 3);
         var opts = shuffle([line.en].concat(distract));
         qs.push({ skill: "Listening", skillAr: "استماع", d: d, li: li, level: level,
@@ -3450,6 +3814,7 @@ var WRITING_HARD = [
         var distractPool = [];
         pvAll.forEach(function (x) {
           if (norm(x.p.verb) === norm(p.verb)) return;
+          if (isSynonymWord(p.verb, x.p.verb)) return; // synonym's meaning is defensible
           if (seenMeanings[x.p.meaningAr]) return;
           seenMeanings[x.p.meaningAr] = true;
           distractPool.push(x.p.meaningAr);
@@ -3833,9 +4198,9 @@ var WRITING_HARD = [
               doneSpeak = true;
               var sc, okSpeak;
               if (q.speakKeywords) {
-                var heardN = norm(res.heard);
-                var hit = q.speakKeywords.filter(function (k) { return keywordHit(res.heard, k); });
-                sc = Math.round(hit.length / q.speakKeywords.length * 100);
+                // Keyword coverage gated by length + sentence-like
+                // structure: the keywords alone score near zero.
+                sc = scoreOpenSpeaking(res.heard, q.speakKeywords).score;
                 okSpeak = sc >= 80;
               } else {
                 sc = res.result.score;
@@ -3965,8 +4330,10 @@ var WRITING_HARD = [
           hiwCheck.addEventListener("click", function () {
             var hits = q.changed.filter(function (ci) { return picked[ci]; }).length;
             var falsePos = Object.keys(picked).filter(function (k) { return q.changed.indexOf(+k) === -1; }).length;
+            // Proportional partial credit (PTE-style +1 hit / -1 false
+            // pick, floored at 0); half credit already counts.
             var sc = Math.max(0, Math.round((hits - falsePos) / q.changed.length * 100));
-            var okH = sc >= 80;
+            var okH = sc >= 50;
             answers.push({ skill: q.skill, level: q.level, ok: okH, score: sc,
               detail: { kind: "hiw", spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: Object.keys(picked).map(function (k) { return +k; }), score: sc } });
             hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip, ci) {
@@ -3975,8 +4342,8 @@ var WRITING_HARD = [
             });
             hiwCheck.disabled = true;
             fb.innerHTML = explainHtml(okH, q.spoken,
-              "درجتك: <b>" + sc + "%</b>. الكلمات المختلفة: " + q.changed.map(function (ci) { return "«" + esc(q.shown[ci]) + "»"; }).join("، ") + ".",
-              "Your score: <b>" + sc + "%</b>. The different words: " + q.changed.map(function (ci) { return "“" + esc(q.shown[ci]) + "”"; }).join(", ") + ".");
+              "درجتك: <b>" + sc + "%</b> (أصبتَ " + hits + " من " + q.changed.length + (falsePos ? "، واخترتَ " + falsePos + " كلمة غير مختلفة" : "") + "). الكلمات المختلفة: " + q.changed.map(function (ci) { return "«" + esc(q.shown[ci]) + "»"; }).join("، ") + ".",
+              "Your score: <b>" + sc + "%</b> (" + hits + " of " + q.changed.length + " found" + (falsePos ? ", " + falsePos + " wrong pick(s)" : "") + "). The different words: " + q.changed.map(function (ci) { return "“" + esc(q.shown[ci]) + "”"; }).join(", ") + ".");
             fb.className = "quiz-feedback " + (okH ? "ok" : "no");
             goNext();
           });
@@ -4011,15 +4378,14 @@ var WRITING_HARD = [
             });
           }
           function roCheck() {
-            var okN = 0;
-            roChosen.forEach(function (si, pos) { if (roShuffled[si] === q.answer[pos]) okN++; });
-            var okR = okN === q.answer.length;
-            var scR = Math.round(okN / q.answer.length * 100);
+            var rs = reorderScore(roChosen.map(function (si) { return roShuffled[si]; }), q.answer);
+            var scR = rs.score;
+            var okR = scR >= 67; // adjacent-pair partial credit counts
             answers.push({ skill: q.skill, level: q.level, ok: okR, score: scR,
-              detail: { kind: "reorder", answer: q.answer.slice(), chosen: roChosen.map(function (si) { return roShuffled[si]; }), inPlace: okN } });
+              detail: { kind: "reorder", answer: q.answer.slice(), chosen: roChosen.map(function (si) { return roShuffled[si]; }), pairs: rs.pairs, totalPairs: rs.totalPairs } });
             fb.innerHTML = explainHtml(okR, q.answer.join(" "),
-              "درجتك: <b>" + scR + "%</b>. وضعت " + okN + " من " + q.answer.length + " في موضعها الصحيح. الترتيب الصحيح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
-              "Your score: <b>" + scR + "%</b>. You placed " + okN + " of " + q.answer.length + " in the right position. Correct order:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"));
+              "درجتك: <b>" + scR + "%</b>. الأزواج المتجاورة الصحيحة: " + rs.pairs + " من " + rs.totalPairs + ". الترتيب الصحيح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
+              "Your score: <b>" + scR + "%</b>. Correct adjacent pairs: " + rs.pairs + " of " + rs.totalPairs + ". Correct order:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"));
             fb.className = "quiz-feedback " + (okR ? "ok" : "no");
             goNext();
           }
@@ -4061,7 +4427,8 @@ var WRITING_HARD = [
           box.appendChild(smwNote);
         }
         var answered = false;
-        q.opts.forEach(function (opt, oi) {
+        var renderOpts = shuffledOptions(q.opts, q.correct); // shuffle at render, remap correct
+        renderOpts.opts.forEach(function (opt, oi) {
           var b = mkEl("button", "quiz-opt ltr", esc(opt));
           b.addEventListener("click", function () {
             if (answered) return;
@@ -4072,10 +4439,10 @@ var WRITING_HARD = [
             App.stopAudio();
             if (pb) { pb.textContent = "🔊 استمع إلى الجملة"; pb.classList.remove("playing"); }
             if (listenNote) listenNote.textContent = "استمع إليها عدة مرات إن احتجت، ثم اختر.";
-            var ok = oi === q.correct;
+            var ok = oi === renderOpts.correct;
             box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
               x.disabled = true;
-              if (xj === q.correct) x.classList.add("opt-correct");
+              if (xj === renderOpts.correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
             // Round 3.11: feedback branches on the QUESTION KIND, not the
@@ -4097,15 +4464,15 @@ var WRITING_HARD = [
               detailEn = "";
               qDetail = { kind: "listen", line: heardLine.en, lineAr: heardLine.ar, chosen: opt, correct: heardLine.en };
             } else if (q.advVocab || (q.prompt && q.prompt.indexOf("معنى الفعل المركب") !== -1)) { // 3.12: prompt now starts "ما معنى…" — match anywhere, not just at 0
-              correctText = q.opts[q.correct];
+              correctText = renderOpts.opts[renderOpts.correct];
               detailAr = q.example ? "مثال على الاستخدام: «" + q.example + "»" : "";
               detailEn = q.example ? "Example: “" + q.example + "”" : "";
-              qDetail = { kind: "vocab", verb: q.verb || "", example: q.example || "", chosen: opt, correct: q.opts[q.correct] };
+              qDetail = { kind: "vocab", verb: q.verb || "", example: q.example || "", chosen: opt, correct: renderOpts.opts[renderOpts.correct] };
             } else if (q.passage) {
-              correctText = q.opts[q.correct];
+              correctText = renderOpts.opts[renderOpts.correct];
               detailAr = "السؤال: " + (q.promptEn || q.prompt);
               detailEn = "Question: " + (q.promptEn || q.prompt);
-              qDetail = { kind: "passage", passageTitle: q.passageTitle, passageLevel: q.passageLevel, passageLevelAr: q.passageLevelAr, question: q.promptEn, chosen: opt, correct: q.opts[q.correct] };
+              qDetail = { kind: "passage", passageTitle: q.passageTitle, passageLevel: q.passageLevel, passageLevelAr: q.passageLevelAr, question: q.promptEn, chosen: opt, correct: renderOpts.opts[renderOpts.correct] };
             } else { // grammar fill-in-blank (q.target / q.completed)
               correctText = q.completed;
               detailAr = "الكلمة الناقصة هي: «" + q.target + "»";
@@ -4552,15 +4919,27 @@ var WRITING_HARD = [
             if (res) save(res.result.score);
           });
         } else {
-          // No target text: session-based recording (pauses don't cut it off),
-          // show transcript on Done, self-assessed save.
+          // No target text (Describe Image / Re-tell Lecture): session-
+          // based recording, then a gated preliminary score — length +
+          // topic overlap + sentence-like structure. Any recording is
+          // no longer automatically 100% (audit gap 6).
           if (!SR) { o.innerHTML = srNote(); return; }
           recordOnce(null, o, function (res) {
             if (!res) return; // error / no-speech text already shown
-            var n = wordsOf(res.heard).length;
-            o.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>عدد الكلمات: <b>" + n + "</b>";
-            var ok = mkEl("button", "btn btn-teal", "✓ أنا راضٍ عن محاولتي — احفظها");
-            ok.addEventListener("click", function () { save(100, "تقييم ذاتي — محاولة مكتملة"); });
+            var dTopic = item.dialogueId && K().byId[item.dialogueId];
+            var topicText = [item.titleEn, item.promptEn,
+              dTopic ? (dTopic.titleEn + " " + (dTopic.situationEn || "") + " " + (dTopic.verbsTaught || []).join(" ")) : "",
+              dTopic && item.type === "Re-tell Lecture" ? dTopic.lines.map(function (l) { return l.en; }).join(" ") : ""
+            ].join(" ");
+            var kws = (typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? DI_KEYWORDS[item.id].keywords : null;
+            var r = scoreOpenRecording(res.heard, topicText, kws);
+            o.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>" +
+              "عدد الكلمات: <b>" + r.n + "</b> · كلمات من الموضوع: <b>" + r.hits.length + "</b>" +
+              (r.hits.length ? " (<span class='ltr'>" + esc(r.hits.join(", ")) + "</span>)" : "") +
+              "<br>التقييم الأولي: <b>" + r.score + "%</b> — يعتمد على طول الكلام وصلته بالموضوع وبناء الجمل، وليس على مجرد التسجيل." +
+              (r.n < 15 ? "<br>حاول أن تتحدث بجمل كاملة أطول، واذكر تفاصيل من الصورة أو الحوار." : "");
+            var ok = mkEl("button", "btn btn-teal", "حفظ درجتي الأولية (" + r.score + "%)");
+            ok.addEventListener("click", function () { save(r.score, "تقييم أولي"); });
             o.appendChild(ok);
           });
         }
@@ -4653,7 +5032,8 @@ var WRITING_HARD = [
           // placement writing — no keywords exist for PTE items, so
           // content falls back to length vs [min, max]; a summary is one
           // sentence by design (singleSentenceOk), an essay is not.
-          var r = scoreWriting(ta.value, { keywords: [], minWords: min, maxWords: max, singleSentenceOk: !isEssay });
+          var r = scoreWriting(ta.value, { keywords: [], minWords: min, maxWords: max, singleSentenceOk: !isEssay,
+            topicText: (item.titleEn || "") + " " + (item.promptEn || ""), topicHitsNeeded: isEssay ? 5 : 3 });
           fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> (" + n + " كلمة — المطلوب " + min + "–" + max + ")" + rubricHtml(r) +
             "<p class='explain-en ltr'>Preliminary score: <b>" + r.score + "%</b> (" + n + " words — required " + min + "–" + max + ")" + rubricHtml(r, "en") + "</p>";
           fb.className = "quiz-feedback";
@@ -4662,8 +5042,9 @@ var WRITING_HARD = [
         break;
       }
       case "Multiple Choice (Reading)": {
-        var opts = (item.options || []).slice();
-        var correct = opts.indexOf(item.answer);
+        var shuffledMc = shuffledOptions(item.options || [], (item.options || []).indexOf(item.answer));
+        var opts = shuffledMc.opts;
+        var correct = shuffledMc.correct;
         card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.1rem'>" + esc(item.promptEn) + "</p>";
         var fb2 = mkEl("div", "quiz-feedback");
         var done2 = false;
@@ -4715,12 +5096,11 @@ var WRITING_HARD = [
             b.disabled = true;
             seq.appendChild(mkEl("p", "ltr", chosen3.length + ". " + esc(line)));
             if (chosen3.length === shuffled3.length) {
-              var okN = 0;
-              chosen3.forEach(function (l, i) { if (l === correctOrder[i]) okN++; });
-              var pct = Math.round((okN / shuffled3.length) * 100);
-              fb3.innerHTML = (okN === shuffled3.length ? "🎉 الترتيب كله صحيح!" : "وضعتَ " + okN + " من " + shuffled3.length + " في مكانها الصحيح.") +
+              var rs3 = reorderScore(chosen3, correctOrder);
+              var pct = rs3.score;
+              fb3.innerHTML = (pct === 100 ? "🎉 الترتيب كله صحيح!" : "الأزواج المتجاورة الصحيحة: " + rs3.pairs + " من " + rs3.totalPairs + ".") +
                 "<br>الترتيب الصحيح:<br>" + correctOrder.map(function (l, i) { return (i + 1) + ". " + esc(l); }).join("<br>");
-              fb3.className = "quiz-feedback " + (okN === shuffled3.length ? "ok" : "no");
+              fb3.className = "quiz-feedback " + (pct === 100 ? "ok" : "no");
               save(pct);
             }
           });
@@ -4762,7 +5142,7 @@ var WRITING_HARD = [
         });
       });
       pickN(pvOk, 4).forEach(function (p) {
-        var others = pickN(pvOk.filter(function (x) { return x.verb !== p.verb; }).map(function (x) { return x.verb; }), 3);
+        var others = pickN(pvOk.filter(function (x) { return x.verb !== p.verb && x.meaningAr !== p.meaningAr && !isSynonymWord(p.verb, x.verb); }).map(function (x) { return x.verb; }), 3);
         var opts = shuffle([p.verb].concat(others));
         var shown = p.example.replace(new RegExp(p.verb.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "________");
         qs.push({ kind: "fib", skill: "Writing", shown: shown, verb: p.verb, opts: opts, correct: opts.indexOf(p.verb) });
@@ -4809,13 +5189,14 @@ var WRITING_HARD = [
         } else if (q.kind === "fib") {
           box.innerHTML = "<p><b>أكمل الجملة بالفعل المركب الصحيح:</b></p><p class='ltr' style='font-size:1.15rem'>" + esc(q.shown) + "</p>";
           var fb = mkEl("div", "quiz-feedback");
-          q.opts.forEach(function (opt, oi) {
+          var renderFib = shuffledOptions(q.opts, q.correct);
+          renderFib.opts.forEach(function (opt, oi) {
             var b = mkEl("button", "quiz-opt ltr", esc(opt));
             b.addEventListener("click", function () {
-              var ok = oi === q.correct;
+              var ok = oi === renderFib.correct;
               box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
                 x.disabled = true;
-                if (xj === q.correct) x.classList.add("opt-correct");
+                if (xj === renderFib.correct) x.classList.add("opt-correct");
                 else if (x === b) x.classList.add("opt-wrong");
               });
               fb.textContent = ok ? "✓ صحيح!" : "✗ الفعل الصحيح مظلل بالأخضر";
@@ -4846,9 +5227,8 @@ var WRITING_HARD = [
               b.disabled = true;
               seq.appendChild(mkEl("p", "ltr", chosen.length + ". " + esc(line.en)));
               if (chosen.length === n) {
-                var okN = 0;
-                chosen.forEach(function (l, i) { if (l === correct[i]) okN++; });
-                setTimeout(function () { next(Math.round((okN / n) * 100)); }, 600);
+                var rsCh = reorderScore(chosen, correct);
+                setTimeout(function () { next(rsCh.score); }, 600);
               }
             });
             box.appendChild(b);
@@ -4910,5 +5290,10 @@ var WRITING_HARD = [
     splitSentences: splitSentences,
     blankGrammar: blankGrammar, // round 3.3 (bug 7) — unit-testable blanker
     speakOpenGuideHtml: speakOpenGuideHtml, // round 3.18 — unit-testable open-speaking guide
+    // Scoring-audit helpers (2026-12-16) — unit-testable.
+    canonAnswer: canonAnswer, answerAccepted: answerAccepted, keywordHit: keywordHit,
+    scoreWriting: scoreWriting, scoreOpenSpeaking: scoreOpenSpeaking,
+    scoreOpenRecording: scoreOpenRecording, reorderScore: reorderScore,
+    shuffledOptions: shuffledOptions, isSynonymWord: isSynonymWord
   };
 })();
