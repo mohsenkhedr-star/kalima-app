@@ -23542,8 +23542,8 @@
   "time": "2 min",
   "options": [
    "Lecturers spoke for a long time and students were expected to discuss ideas in small classes.",
-   "Students were not allowed to take notes during lectures.",
-   "Tutorials were much longer than lectures."
+   "Students were not allowed to take any notes at all during lectures, so they had to remember everything.",
+   "Tutorials were much longer than lectures and often lasted for most of the day."
   ],
   "answer": "Lecturers spoke for a long time and students were expected to discuss ideas in small classes.",
   "cefr": "C2",
@@ -25495,7 +25495,7 @@
   "options": [
    "To check safety, effectiveness and rare side effects.",
    "To make the medicine cheaper to produce.",
-   "To train doctors to use the medicine."
+   "To train doctors to use the medicine safely when treating patients in hospital wards."
   ],
   "answer": "To check safety, effectiveness and rare side effects.",
   "cefr": "C1",
@@ -25517,7 +25517,7 @@
   "options": [
    "They are home to a quarter of all sea life.",
    "They cover most of the ocean floor.",
-   "They produce fresh drinking water."
+   "They produce fresh drinking water for people who live near the coast."
   ],
   "answer": "They are home to a quarter of all sea life.",
   "cefr": "C1",
@@ -25539,7 +25539,7 @@
   "options": [
    "It becomes stronger and pumps more blood with each beat.",
    "It beats faster all the time, even at rest.",
-   "It needs more oxygen than before."
+   "It needs more oxygen than before, even when the person is sitting still and resting."
   ],
   "answer": "It becomes stronger and pumps more blood with each beat.",
   "cefr": "C1",
@@ -25583,7 +25583,7 @@
   "options": [
    "Learning can happen without a reward or visible change.",
    "Rats only learn when they are given food.",
-   "Rats cannot remember a maze."
+   "Rats cannot remember the way through a maze after exploring it freely."
   ],
   "answer": "Learning can happen without a reward or visible change.",
   "cefr": "C1",
@@ -25605,7 +25605,7 @@
   "options": [
    "Ice is lighter than the same amount of liquid water.",
    "Ice is warmer than the water below it.",
-   "Water pushes the ice upwards."
+   "Water pushes the ice upwards with a strong force from the bottom of the lake."
   ],
   "answer": "Ice is lighter than the same amount of liquid water.",
   "cefr": "C1",
@@ -25627,7 +25627,7 @@
   "options": [
    "Patients who feel listened to recover faster and follow treatment.",
    "Communication is more important than medical knowledge.",
-   "Doctors need to talk to each other more."
+   "Doctors need to talk to each other more often about their patients and treatments."
   ],
   "answer": "Patients who feel listened to recover faster and follow treatment.",
   "cefr": "C2",
@@ -27348,7 +27348,7 @@
   "options": [
    "The battery was worn out after three years of use.",
    "The charging cable was broken.",
-   "The phone was too old to repair."
+   "The phone was too old to repair, and the shop refused to look at it."
   ],
   "answer": "The battery was worn out after three years of use.",
   "cefr": "C1",
@@ -27370,7 +27370,7 @@
   "options": [
    "Short walking breaks every half hour.",
    "Standing desks for every worker.",
-   "Longer lunch breaks."
+   "Longer lunch breaks in the middle of the day for all office workers."
   ],
   "answer": "Short walking breaks every half hour.",
   "cefr": "B2",
@@ -27392,7 +27392,7 @@
   "options": [
    "They send your voice to powerful computers that find an answer.",
    "They store all answers inside the device.",
-   "They are controlled by a person in another country."
+   "They are controlled by a person in another country who listens to every question."
   ],
   "answer": "They send your voice to powerful computers that find an answer.",
   "cefr": "C1",
@@ -27414,7 +27414,7 @@
   "options": [
    "Students and job seekers without a computer at home.",
    "Children who want to play games.",
-   "Business owners in the city."
+   "Business owners in the city who need extra computers for their office staff."
   ],
   "answer": "Students and job seekers without a computer at home.",
   "cefr": "C1",
@@ -27436,7 +27436,7 @@
   "options": [
    "Find how the attackers got in and close the gap.",
    "Delete all customer data immediately.",
-   "Wait a week before telling anyone."
+   "Wait a week before telling anyone, in the hope that the problem will disappear."
   ],
   "answer": "Find how the attackers got in and close the gap.",
   "cefr": "C1",
@@ -27458,7 +27458,7 @@
   "options": [
    "Look for detailed reviews that mention specific dishes, prices and service.",
    "Trust only the reviews with five stars.",
-   "Read only the shortest reviews."
+   "Read only the shortest reviews, because long ones are never worth your time."
   ],
   "answer": "Look for detailed reviews that mention specific dishes, prices and service.",
   "cefr": "C2",
@@ -27480,7 +27480,7 @@
   "options": [
    "Scooters left on footpaths are a danger for blind people and parents with prams.",
    "Scooters are too slow for city travel.",
-   "Scooters cost more than cars."
+   "Scooters cost more than cars, which is why very few people can afford to use them."
   ],
   "answer": "Scooters left on footpaths are a danger for blind people and parents with prams.",
   "cefr": "C2",
@@ -27502,7 +27502,7 @@
   "options": [
    "Charge little and often, and keep the phone cool.",
    "Charge it to one hundred per cent every night.",
-   "Let it fall to zero before charging."
+   "Let it fall to zero before charging it again, every single time you use it."
   ],
   "answer": "Charge little and often, and keep the phone cool.",
   "cefr": "C1",
@@ -27524,7 +27524,7 @@
   "options": [
    "It teaches children to break big problems into small steps.",
    "It replaces the need to learn mathematics.",
-   "It makes children better at playing games."
+   "It makes children better at playing games on computers and phones in their free time."
   ],
   "answer": "It teaches children to break big problems into small steps.",
   "cefr": "C2",
@@ -27546,7 +27546,7 @@
   "options": [
    "Special software can sometimes recover deleted photos.",
    "The phone will not work without erasing it.",
-   "The buyer needs an empty phone."
+   "The buyer needs an empty phone with no photographs or messages left on it."
   ],
   "answer": "Special software can sometimes recover deleted photos.",
   "cefr": "C1",
@@ -29240,7 +29240,7 @@
   "options": [
    "Weekly clean-ups, no plastic straws, and more bins.",
    "Closing the beach to visitors.",
-   "Charging tourists to use the beach."
+   "Charging tourists to use the beach every day during the busy holiday season each year."
   ],
   "answer": "Weekly clean-ups, no plastic straws, and more bins.",
   "cefr": "C1",
@@ -29262,7 +29262,7 @@
   "options": [
    "Because almost everyone rides a bicycle on safe cycle paths.",
    "Because cars are banned in the Netherlands.",
-   "Because the Netherlands has no factories."
+   "Because the Netherlands has no factories and therefore produces no air pollution at all."
   ],
   "answer": "Because almost everyone rides a bicycle on safe cycle paths.",
   "cefr": "C1",
@@ -29284,7 +29284,7 @@
   "options": [
    "Rivers feeding the sea were diverted to irrigate cotton fields.",
    "Too many fish were caught.",
-   "The sea was too deep to survive."
+   "The sea was too deep to survive once the water level began to fall."
   ],
   "answer": "Rivers feeding the sea were diverted to irrigate cotton fields.",
   "cefr": "C1",
@@ -29306,7 +29306,7 @@
   "options": [
    "The loss of milkweed, the only plant the caterpillars can eat.",
    "Cold winters in Mexico.",
-   "Too many butterflies are caught by collectors."
+   "Too many butterflies are caught by collectors who sell them to museums around the world."
   ],
   "answer": "The loss of milkweed, the only plant the caterpillars can eat.",
   "cefr": "C2",
@@ -29328,7 +29328,7 @@
   "options": [
    "Green space is an important part of a healthy city.",
    "Green space is only useful for children.",
-   "Green space makes no difference to health."
+   "Green space makes no difference to health, according to the researchers in the study."
   ],
   "answer": "Green space is an important part of a healthy city.",
   "cefr": "C1",
@@ -29350,7 +29350,7 @@
   "options": [
    "Rising sea temperatures.",
    "Too much rain.",
-   "Overfishing."
+   "Overfishing by large boats working in the waters around the reef."
   ],
   "answer": "Rising sea temperatures.",
   "cefr": "C1",
@@ -29372,7 +29372,7 @@
   "options": [
    "Trees protect crops and enrich the soil.",
    "Trees replace the need for rain.",
-   "Trees grow faster than crops."
+   "Trees grow faster than crops and can be harvested several times every year."
   ],
   "answer": "Trees protect crops and enrich the soil.",
   "cefr": "C1",
@@ -29394,7 +29394,7 @@
   "options": [
    "Built wind turbines, made cycling safe, and replaced coal heating.",
    "Banned all cars from the city.",
-   "Moved all factories outside the city."
+   "Moved all factories outside the city to industrial areas in the countryside."
   ],
   "answer": "Built wind turbines, made cycling safe, and replaced coal heating.",
   "cefr": "C1",
@@ -29416,7 +29416,7 @@
   "options": [
    "Controlled burning in cooler months to clear away fuel.",
    "Planting more trees close together.",
-   "Banning all campfires."
+   "Banning all campfires in national parks during the hottest months of the summer."
   ],
   "answer": "Controlled burning in cooler months to clear away fuel.",
   "cefr": "C2",
@@ -29438,7 +29438,7 @@
   "options": [
    "To reduce waste and help farmers earn from their whole harvest.",
    "Because wonky vegetables taste better.",
-   "Because perfect vegetables are too expensive to grow."
+   "Because perfect vegetables are far too expensive for ordinary farmers to grow and sell."
   ],
   "answer": "To reduce waste and help farmers earn from their whole harvest.",
   "cefr": "C1",
@@ -31125,7 +31125,7 @@
   "options": [
    "The extra electricity earns money for books and computers.",
    "The school no longer needs teachers.",
-   "The panels keep the school warm in winter."
+   "The panels keep the school warm in winter by heating every classroom during the day."
   ],
   "answer": "The extra electricity earns money for books and computers.",
   "cefr": "C1",
@@ -31147,7 +31147,7 @@
   "options": [
    "Scientists feared they might have brought back unknown germs.",
    "The astronauts were seriously ill.",
-   "The astronauts needed to rest after the journey."
+   "The astronauts needed several weeks of complete rest after the long and tiring journey."
   ],
   "answer": "Scientists feared they might have brought back unknown germs.",
   "cefr": "C2",
@@ -31169,7 +31169,7 @@
   "options": [
    "A series of small pools that salmon can jump up to pass the dam.",
    "A net that catches salmon below the dam.",
-   "A bridge for fishermen."
+   "A bridge for fishermen who want to cross the river above the dam safely."
   ],
   "answer": "A series of small pools that salmon can jump up to pass the dam.",
   "cefr": "C1",
@@ -31191,7 +31191,7 @@
   "options": [
    "Failure is part of the process and teaches something new.",
    "Failure means the idea was wrong.",
-   "Inventors should avoid failure."
+   "Inventors should avoid failure at all costs by never trying anything new or difficult."
   ],
   "answer": "Failure is part of the process and teaches something new.",
   "cefr": "C1",
@@ -31213,7 +31213,7 @@
   "options": [
    "So that blind people and children can hear the car coming.",
    "So that the driver stays awake.",
-   "So that other cars can find them."
+   "So that other cars can find them easily when they are driving in heavy traffic."
   ],
   "answer": "So that blind people and children can hear the car coming.",
   "cefr": "C1",
@@ -31235,7 +31235,7 @@
   "options": [
    "They follow the time in Houston, where mission control is based.",
    "They sleep whenever the sun sets.",
-   "They sleep for one hour after each orbit."
+   "They sleep for one hour after each orbit around the Earth, day and night."
   ],
   "answer": "They follow the time in Houston, where mission control is based.",
   "cefr": "C1",
@@ -31279,7 +31279,7 @@
   "options": [
    "Dead satellites and pieces of old rockets orbiting the Earth.",
    "Rocks from the Moon that fall to Earth.",
-   "Old telescopes left in space."
+   "Old telescopes left in space after astronomers have finished using them for research."
   ],
   "answer": "Dead satellites and pieces of old rockets orbiting the Earth.",
   "cefr": "C1",
@@ -31301,7 +31301,7 @@
   "options": [
    "Satellites guide ships safely, so keepers are no longer needed.",
    "There are no more dangerous rocks.",
-   "Ships no longer sail at night."
+   "Ships no longer sail at night, so they do not need any warning lights."
   ],
   "answer": "Satellites guide ships safely, so keepers are no longer needed.",
   "cefr": "C2",
@@ -31323,7 +31323,7 @@
   "options": [
    "Cheap petrol and long roads made petrol cars more practical.",
    "Electric cars were too fast.",
-   "Nobody knew how to drive them."
+   "Nobody knew how to drive them, because they were completely different from petrol cars."
   ],
   "answer": "Cheap petrol and long roads made petrol cars more practical.",
   "cefr": "C2",
@@ -36592,9 +36592,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "I am so excited about your party, see you there!",
+   "I am so excited about your birthday party on Saturday, and I will definitely see you there early in the evening!",
    "I am really sorry, I cannot make it on Saturday, I hope you have a wonderful time.",
-   "Thank you for the lovely party last week."
+   "Thank you for the lovely party last week, we all had a wonderful time together."
   ],
   "answer": "I am really sorry, I cannot make it on Saturday, I hope you have a wonderful time.",
   "cefr": "B2",
@@ -36616,7 +36616,7 @@
   "options": [
    "The train is delayed, so I will be about twenty minutes late. Sorry!",
    "I do not like trains, they are always slow.",
-   "The train was wonderful and very comfortable today."
+   "The train was wonderful and very comfortable today, and I enjoyed every minute of the journey."
   ],
   "answer": "The train is delayed, so I will be about twenty minutes late. Sorry!",
   "cefr": "B1",
@@ -36660,7 +36660,7 @@
   "options": [
    "You can swim at any time you like.",
    "You must not swim while the red flag is flying.",
-   "The beach is closed for the whole summer."
+   "The beach is closed for the whole summer season, from December until the end of February."
   ],
   "answer": "You must not swim while the red flag is flying.",
   "cefr": "B1",
@@ -36682,7 +36682,7 @@
   "options": [
    "Excuse me, could you tell me the way to the station, please?",
    "You are going the wrong way, turn around now.",
-   "The station is very far from here, good luck."
+   "The station is very far from here, good luck, because you will need a map to find it."
   ],
   "answer": "Excuse me, could you tell me the way to the station, please?",
   "cefr": "C1",
@@ -36747,7 +36747,7 @@
   "time": "2 min",
   "options": [
    "One tablet.",
-   "Two tablets.",
+   "Two tablets each day, one in the morning and one before you go to bed.",
    "Three tablets."
   ],
   "answer": "Three tablets.",
@@ -36770,7 +36770,7 @@
   "options": [
    "Put the cake in the oven straight away.",
    "Turn the oven on and wait until it is hot.",
-   "Take the cake out of the oven."
+   "Take the cake out of the oven and leave it to cool on the kitchen table."
   ],
   "answer": "Turn the oven on and wait until it is hot.",
   "cefr": "B2",
@@ -36792,7 +36792,7 @@
   "options": [
    "You can have breakfast only after 10 am.",
    "You can have breakfast between 7 and 10 in the morning.",
-   "Breakfast is served all day and all night."
+   "Breakfast is served all day and all night for guests staying at the hotel."
   ],
   "answer": "You can have breakfast between 7 and 10 in the morning.",
   "cefr": "B2",
@@ -36814,7 +36814,7 @@
   "options": [
    "How much is a ticket to the city centre, please?",
    "Where is the bus driver going today?",
-   "I would like to drive the bus myself."
+   "I would like to drive the bus myself, because I know the route very well indeed."
   ],
   "answer": "How much is a ticket to the city centre, please?",
   "cefr": "B1",
@@ -36857,8 +36857,8 @@
   "time": "2 min",
   "options": [
    "Would you mind turning the music down a little, please? It is quite late.",
-   "Your music is terrible, turn it off right now.",
-   "I am going to call the police immediately."
+   "Your music is terrible, so turn it off right now and go to bed immediately.",
+   "I am going to call the police immediately if you do not stop this noise."
   ],
   "answer": "Would you mind turning the music down a little, please? It is quite late.",
   "cefr": "B1",
@@ -36902,7 +36902,7 @@
   "options": [
    "Excuse me, where can I find the bread, please?",
    "The bread is too expensive in this shop.",
-   "I baked bread at home yesterday."
+   "I baked bread at home yesterday, and it turned out much better than I expected."
   ],
   "answer": "Excuse me, where can I find the bread, please?",
   "cefr": "B1",
@@ -36924,7 +36924,7 @@
   "options": [
    "New members pay double for the first lesson.",
    "New members can try one lesson without paying.",
-   "Only old members get a free lesson."
+   "Only old members who have belonged to the gym for years get a free lesson."
   ],
   "answer": "New members can try one lesson without paying.",
   "cefr": "B1",
@@ -36945,8 +36945,8 @@
   "time": "2 min",
   "options": [
    "I am afraid I need to cancel my booking for tonight. I am sorry for the trouble.",
-   "I am not coming, forget about it.",
-   "Your restaurant is too far away for me."
+   "I am not coming, forget about it, and do not expect me to explain why tonight.",
+   "Your restaurant is too far away for me, so I will eat somewhere closer to home instead."
   ],
   "answer": "I am afraid I need to cancel my booking for tonight. I am sorry for the trouble.",
   "cefr": "C1",
@@ -37012,7 +37012,7 @@
   "options": [
    "I am feeling much better today, thank you.",
    "I am going to the beach for a swim.",
-   "My job is very interesting this week."
+   "My job is very interesting this week, and I have a lot of work to do."
   ],
   "answer": "I am feeling much better today, thank you.",
   "cefr": "B1",
@@ -37034,7 +37034,7 @@
   "options": [
    "In a cold place, in the fridge.",
    "In a hot place, near the oven.",
-   "In the car, in the sun."
+   "In the car, in the sun, where it will get hotter and hotter during the afternoon."
   ],
   "answer": "In a cold place, in the fridge.",
   "cefr": "B2",
@@ -37078,7 +37078,7 @@
   "options": [
    "Because the floor is wet and people can slip and fall.",
    "Because swimming is not allowed in this pool.",
-   "Because the pool is closed on Sundays."
+   "Because the pool is closed on Sundays and on all public holidays as well."
   ],
   "answer": "Because the floor is wet and people can slip and fall.",
   "cefr": "B2",
@@ -37100,7 +37100,7 @@
   "options": [
    "Give your homework to the teacher before Friday.",
    "Do your homework on Saturday morning.",
-   "Keep your homework at home forever."
+   "Keep your homework at home forever, and never show it to the teacher at school."
   ],
   "answer": "Give your homework to the teacher before Friday.",
   "cefr": "B1",
@@ -37122,7 +37122,7 @@
   "options": [
    "Happy birthday in advance! I would love to come.",
    "I do not like parties at all.",
-   "Birthdays are boring, I think."
+   "Birthdays are boring, I think, especially when there are lots of people there."
   ],
   "answer": "Happy birthday in advance! I would love to come.",
   "cefr": "B1",
@@ -37144,7 +37144,7 @@
   "options": [
    "Eighteen dollars.",
    "Eighty dollars.",
-   "Eight dollars."
+   "Eight dollars, which is quite cheap for fish served with lemon and rice."
   ],
   "answer": "Eighteen dollars.",
   "cefr": "A2",
@@ -37166,7 +37166,7 @@
   "options": [
    "Drink a lot of water and stay in bed.",
    "Go for a long run in the park.",
-   "Eat only chocolate and sweets."
+   "Eat only chocolate and sweets until you start to feel better in a few days."
   ],
   "answer": "Drink a lot of water and stay in bed.",
   "cefr": "B1",
@@ -37188,7 +37188,7 @@
   "options": [
    "Would you like to join us for a picnic in the park on Saturday?",
    "I do not want to see my family this week.",
-   "The park is closed because of the rain."
+   "The park is closed because of the rain, so nobody can go there this weekend."
   ],
   "answer": "Would you like to join us for a picnic in the park on Saturday?",
   "cefr": "B2",
@@ -37210,7 +37210,7 @@
   "options": [
    "She is offering you a bag for your shopping.",
    "She is asking you to leave the shop.",
-   "She is telling you the shop is closed."
+   "She is telling you that the shop is closed and you cannot buy anything."
   ],
   "answer": "She is offering you a bag for your shopping.",
   "cefr": "B1",
@@ -37232,7 +37232,7 @@
   "options": [
    "What can I do now? Is there another flight today?",
    "Why are planes so big and noisy?",
-   "I would like to fly the plane myself."
+   "I would like to fly the plane myself, because I have always wanted to be a pilot."
   ],
   "answer": "What can I do now? Is there another flight today?",
   "cefr": "B2",
@@ -37276,7 +37276,7 @@
   "options": [
    "Congratulations! I am so happy for you.",
    "I am sorry to hear that bad news.",
-   "Good luck with your exams next week."
+   "Good luck with your exams next week, I hope you pass all of them easily."
   ],
   "answer": "Congratulations! I am so happy for you.",
   "cefr": "B2",
@@ -37320,7 +37320,7 @@
   "options": [
    "Hello, I would like to join the team. Can I come to training?",
    "Football is a silly game for children.",
-   "I do not want to run or play at all."
+   "I do not want to run or play at all, especially when the weather is cold and wet."
   ],
   "answer": "Hello, I would like to join the team. Can I come to training?",
   "cefr": "B1",
@@ -37364,7 +37364,7 @@
   "options": [
    "Get well soon, and let me know if you need anything.",
    "You look terrible today, go away.",
-   "Colds are not serious, stop complaining."
+   "Colds are not serious illnesses, so stop complaining and get on with your work."
   ],
   "answer": "Get well soon, and let me know if you need anything.",
   "cefr": "A2",
@@ -37408,7 +37408,7 @@
   "options": [
    "I am sorry I am late, the traffic was terrible.",
    "I am never late, this is your fault.",
-   "Meetings are a waste of time anyway."
+   "Meetings are a waste of time anyway, so it does not matter when I arrive here."
   ],
   "answer": "I am sorry I am late, the traffic was terrible.",
   "cefr": "B1",
@@ -37430,7 +37430,7 @@
   "options": [
    "Cleaning between your teeth with a special thread.",
    "Brushing your teeth with a big brush.",
-   "Washing your mouth with hot water."
+   "Washing your mouth out with hot water after every meal you eat at home."
   ],
   "answer": "Cleaning between your teeth with a special thread.",
   "cefr": "B1",
@@ -37452,7 +37452,7 @@
   "options": [
    "I would like to book a table for four on Friday evening, please.",
    "Four people are coming to my house on Friday.",
-   "I do not like eating in restaurants."
+   "I do not like eating in restaurants, because the food is usually too expensive for me."
   ],
   "answer": "I would like to book a table for four on Friday evening, please.",
   "cefr": "B1",
@@ -37473,8 +37473,8 @@
   "time": "2 min",
   "options": [
    "Leave their rooms by eleven in the morning.",
-   "Arrive at the hotel at eleven at night.",
-   "Stay in their rooms until the evening."
+   "Arrive at the hotel at eleven at night and collect your key from reception.",
+   "Stay in their rooms until the evening, when the next guests are due to arrive."
   ],
   "answer": "Leave their rooms by eleven in the morning.",
   "cefr": "B1",
@@ -37517,8 +37517,8 @@
   "time": "2 min",
   "options": [
    "To warm up your muscles and avoid injury.",
-   "To make you run much slower.",
-   "To win the race without training."
+   "To make you run much slower than you would if you started without stretching first.",
+   "To win the race without training, simply by stretching for a few minutes beforehand."
   ],
   "answer": "To warm up your muscles and avoid injury.",
   "cefr": "B1",
@@ -37539,8 +37539,8 @@
   "time": "2 min",
   "options": [
    "Walk around the old town instead of driving.",
-   "Do not visit the old town at all.",
-   "Take a bus through the old town quickly."
+   "Do not visit the old town at all, because there is nothing interesting to see there.",
+   "Take a bus through the old town quickly, without stopping to look at anything."
   ],
   "answer": "Walk around the old town instead of driving.",
   "cefr": "B1",
@@ -37583,8 +37583,8 @@
   "time": "2 min",
   "options": [
    "Excuse me, when is the next bus to the city centre?",
-   "Buses are always late in this town.",
-   "I do not like waiting for buses."
+   "Buses are always late in this town, especially during the busy morning rush hour.",
+   "I do not like waiting for buses, particularly when it is raining and very cold outside."
   ],
   "answer": "Excuse me, when is the next bus to the city centre?",
   "cefr": "A2",
@@ -37605,8 +37605,8 @@
   "time": "2 min",
   "options": [
    "People who buy something in the café.",
-   "Anyone walking past the café.",
-   "Only the staff of the café."
+   "Anyone walking past the café on the street outside, at any time of day.",
+   "Only the staff of the café who are working there during their shifts."
   ],
   "answer": "People who buy something in the café.",
   "cefr": "B1",
@@ -37627,8 +37627,8 @@
   "time": "2 min",
   "options": [
    "Put plates, glasses, and cutlery on the table.",
-   "Clear the table and wash the dishes.",
-   "Eat dinner standing in the kitchen."
+   "Clear the table and wash the dishes after everyone has finished eating their dinner.",
+   "Eat dinner standing in the kitchen, without using any plates, glasses or cutlery at all."
   ],
   "answer": "Put plates, glasses, and cutlery on the table.",
   "cefr": "B1",
@@ -37649,8 +37649,8 @@
   "time": "2 min",
   "options": [
    "A lifeguard is watching the swimmers and can help.",
-   "Nobody is allowed to swim today.",
-   "The beach is closed for cleaning."
+   "Nobody is allowed to swim in the sea today, whatever the weather is like.",
+   "The beach is closed for cleaning, and visitors must stay away until tomorrow morning."
   ],
   "answer": "A lifeguard is watching the swimmers and can help.",
   "cefr": "B1",
@@ -46129,8 +46129,8 @@
   "time": "2 min",
   "options": [
    "I would like to join the gardening group, please.",
-   "The garden is closed to new members forever.",
-   "I have never seen a garden in my life."
+   "The garden is closed to new members forever, so nobody else can ever join the group.",
+   "I have never seen a garden in my life, and I do not know how plants grow."
   ],
   "answer": "I would like to join the gardening group, please.",
   "cefr": "C1",
@@ -46150,9 +46150,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "Your food was terrible and always late.",
+   "Your food was terrible and always late whenever you brought it to our house.",
    "Thank you so much for looking after my grandmother.",
-   "I never want to see you again."
+   "I never want to see you again after the way you treated my grandmother."
   ],
   "answer": "Thank you so much for looking after my grandmother.",
   "cefr": "C1",
@@ -46173,8 +46173,8 @@
   "time": "2 min",
   "options": [
    "Could you tell me when the new bus stop will open?",
-   "I hate all buses and never use them.",
-   "The bus stop is the worst place in town."
+   "I hate all buses and never use them, even when I need to travel into the city.",
+   "The bus stop is the worst place in town, and nobody should ever wait there."
   ],
   "answer": "Could you tell me when the new bus stop will open?",
   "cefr": "B2",
@@ -46194,9 +46194,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "Stay away from our street forever.",
+   "Stay away from our street forever, because nobody here wants to talk to you.",
    "We are having a barbecue on Saturday, please come and join us.",
-   "I do not talk to new people."
+   "I do not talk to new people who have only just moved into our street."
   ],
   "answer": "We are having a barbecue on Saturday, please come and join us.",
   "cefr": "C1",
@@ -46217,8 +46217,8 @@
   "time": "2 min",
   "options": [
    "I would like to borrow this book for two weeks, please.",
-   "Books are boring and I hate reading.",
-   "The library should be closed on weekends."
+   "Books are boring and I hate reading, especially long novels with complicated stories and characters.",
+   "The library should be closed on weekends, when most people are free to visit it."
   ],
   "answer": "I would like to borrow this book for two weeks, please.",
   "cefr": "B2",
@@ -46238,9 +46238,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "The park is perfect and nothing needs changing.",
+   "The park is perfect in every way and nothing at all needs changing there.",
    "I am writing to ask if the park bins could be emptied more often.",
-   "I never visit the park and I never will."
+   "I never visit the park near my house, and I never will in the future."
   ],
   "answer": "I am writing to ask if the park bins could be emptied more often.",
   "cefr": "C1",
@@ -46283,8 +46283,8 @@
   "time": "2 min",
   "options": [
    "I am sorry, I cannot make it to choir practice tonight.",
-   "Choir practice is my favourite thing in the world.",
-   "I will be there an hour early as usual."
+   "Choir practice is my favourite thing in the world, and I look forward to it every week.",
+   "I will be there an hour early as usual, so please save me a seat near the front."
   ],
   "answer": "I am sorry, I cannot make it to choir practice tonight.",
   "cefr": "B2",
@@ -46305,8 +46305,8 @@
   "time": "2 min",
   "options": [
    "Could you tell me why my letter was not published?",
-   "Newspapers are always wrong about everything.",
-   "I never read the news and I never will."
+   "Newspapers are always wrong about everything they print, every single day of the week.",
+   "I never read the news in any newspaper, and I never will in the future."
   ],
   "answer": "Could you tell me why my letter was not published?",
   "cefr": "B2",
@@ -46327,8 +46327,8 @@
   "time": "2 min",
   "options": [
    "Congratulations on becoming an Australian citizen, I am so happy for you.",
-   "Becoming a citizen is a complete waste of time.",
-   "I do not care about your ceremony at all."
+   "Becoming a citizen is a complete waste of time, and I cannot understand why you bothered.",
+   "I do not care about your ceremony at all, so please do not tell me about it."
   ],
   "answer": "Congratulations on becoming an Australian citizen, I am so happy for you.",
   "cefr": "C1",
@@ -46349,8 +46349,8 @@
   "time": "2 min",
   "options": [
    "Could you please play a song for my mother's birthday?",
-   "Your station never plays good music.",
-   "I hate birthdays and I hate radio."
+   "Your radio station never plays good music for listeners of my mother's age group.",
+   "I hate birthday celebrations, and I hate listening to the radio at any time."
   ],
   "answer": "Could you please play a song for my mother's birthday?",
   "cefr": "B2",
@@ -46371,8 +46371,8 @@
   "time": "2 min",
   "options": [
    "I am afraid I have lost my library card, can I get a new one?",
-   "Libraries should not give cards to anyone.",
-   "I found a card on the street yesterday."
+   "Libraries should not give cards to anyone, because people always lose them or forget them.",
+   "I found a card on the street yesterday, but I have no idea who it belongs to."
   ],
   "answer": "I am afraid I have lost my library card, can I get a new one?",
   "cefr": "B2",
@@ -46393,8 +46393,8 @@
   "time": "2 min",
   "options": [
    "How can I join the volunteer lifesavers at the beach?",
-   "The beach is far too dangerous for anyone.",
-   "I never swim and I never will."
+   "The beach is far too dangerous for anyone to swim in, even on calm days.",
+   "I never swim in the sea at the beach, and I never will in the future."
   ],
   "answer": "How can I join the volunteer lifesavers at the beach?",
   "cefr": "B2",
@@ -46414,9 +46414,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "The wall should stay grey and empty forever.",
+   "The wall should stay grey and empty forever, because colour would only spoil the whole street.",
    "I would love to see a colourful mural on the wall near our school.",
-   "Painting walls is a terrible idea."
+   "Painting walls is a terrible idea, and nobody in the neighbourhood would enjoy looking at it."
   ],
   "answer": "I would love to see a colourful mural on the wall near our school.",
   "cefr": "B2",
@@ -46436,9 +46436,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "I have never acted and I never want to.",
+   "I have never acted in a play before, and I never want to try it either.",
    "Could I join your theatre group? I would love to act in the next play.",
-   "Theatre is only for professional actors."
+   "Theatre is only for professional actors who have trained for many years at drama school."
   ],
   "answer": "Could I join your theatre group? I would love to act in the next play.",
   "cefr": "B2",
@@ -46459,8 +46459,8 @@
   "time": "2 min",
   "options": [
    "I am writing to report a broken footpath near my house.",
-   "Footpaths are not important at all.",
-   "I always walk on the road instead."
+   "Footpaths are not important at all, so the council should spend its money on something else.",
+   "I always walk on the road instead, even when cars are coming towards me quickly."
   ],
   "answer": "I am writing to report a broken footpath near my house.",
   "cefr": "B2",
@@ -46481,8 +46481,8 @@
   "time": "2 min",
   "options": [
    "Could you give me some extra English practice, please?",
-   "I do not need any more English lessons.",
-   "English is too hard and I give up."
+   "I do not need any more English lessons, because my English is already perfect now.",
+   "English is far too hard for me to learn, and I give up trying completely."
   ],
   "answer": "Could you give me some extra English practice, please?",
   "cefr": "C1",
@@ -46502,9 +46502,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "Stories are boring and nobody should listen.",
+   "Stories are boring and nobody should listen to them, especially on a Friday night at the hall.",
    "We are holding a storytelling night on Friday, and you are all invited.",
-   "Please do not come to the hall on Friday."
+   "Please do not come to the hall on Friday, because we do not want any visitors there."
   ],
   "answer": "We are holding a storytelling night on Friday, and you are all invited.",
   "cefr": "C1",
@@ -46525,8 +46525,8 @@
   "time": "2 min",
   "options": [
    "Is this bread baked fresh this morning?",
-   "Your bread is always stale and old.",
-   "I never buy bread from markets."
+   "Your bread is always stale and old by the time anyone buys it from you.",
+   "I never buy bread from markets, because I prefer the bread from the supermarket."
   ],
   "answer": "Is this bread baked fresh this morning?",
   "cefr": "B2",
@@ -46547,8 +46547,8 @@
   "time": "2 min",
   "options": [
    "Thank you for helping my child, you were wonderful.",
-   "Lifesavers should not help children.",
-   "The beach is too crowded today."
+   "Lifesavers should not help children, even when they are in trouble in the water at the beach.",
+   "The beach is too crowded today, so I think we should go home and come back tomorrow."
   ],
   "answer": "Thank you for helping my child, you were wonderful.",
   "cefr": "C1",
@@ -46569,8 +46569,8 @@
   "time": "2 min",
   "options": [
    "When does the citizenship test preparation class start?",
-   "Tests are a waste of everyone's time.",
-   "I already know everything about Australia."
+   "Citizenship tests are a waste of everyone's time and money, in my opinion anyway.",
+   "I already know everything there is to know about Australia and its long history."
   ],
   "answer": "When does the citizenship test preparation class start?",
   "cefr": "C2",
@@ -46591,8 +46591,8 @@
   "time": "2 min",
   "options": [
    "The film festival starts next week, shall we go together?",
-   "I hate all films from other countries.",
-   "Festivals are far too expensive for me."
+   "I hate all films from other countries, because I can never understand what is happening in them.",
+   "Festivals are far too expensive for me, so I never go to any of them during the year."
   ],
   "answer": "The film festival starts next week, shall we go together?",
   "cefr": "B2",
@@ -46613,8 +46613,8 @@
   "time": "2 min",
   "options": [
    "Could you tell me more about the gold rush photographs?",
-   "Old photographs are very boring indeed.",
-   "Gold was never found in this country."
+   "Old photographs in museums are very boring indeed, and nobody ever looks at them.",
+   "Gold was never found in this country, whatever the history books may tell you."
   ],
   "answer": "Could you tell me more about the gold rush photographs?",
   "cefr": "C1",
@@ -46635,8 +46635,8 @@
   "time": "2 min",
   "options": [
    "I would like to help clean up the river park on Sunday.",
-   "Rubbish in the park is not my problem.",
-   "I am far too busy to help anyone."
+   "Rubbish in the park is not my problem, so somebody else can clean it up on Sunday.",
+   "I am far too busy to help anyone, even for an hour or two at the weekend."
   ],
   "answer": "I would like to help clean up the river park on Sunday.",
   "cefr": "B2",
@@ -46679,8 +46679,8 @@
   "time": "2 min",
   "options": [
    "My child will be late tomorrow because of a doctor's appointment.",
-   "School is not important for my family.",
-   "My child never goes to school on time."
+   "School is not important for my family, so it does not matter when he arrives.",
+   "My child never goes to school on time, whatever time we leave home in the morning."
   ],
   "answer": "My child will be late tomorrow because of a doctor's appointment.",
   "cefr": "B2",
@@ -46701,8 +46701,8 @@
   "time": "2 min",
   "options": [
    "Could the council please put a new bench in the park?",
-   "Benches are a waste of public money.",
-   "Nobody sits in the park any more."
+   "Benches are a waste of public money, because nobody ever sits down in the park anyway.",
+   "Nobody sits in the park any more, since everyone prefers to stay at home these days."
   ],
   "answer": "Could the council please put a new bench in the park?",
   "cefr": "B2",
@@ -46722,9 +46722,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "Please stay away from our garden.",
+   "Please stay away from our community garden and do not come near it again.",
    "You are invited to our community garden open day on Sunday.",
-   "Gardens are only for old people."
+   "Community gardens are only for old people who have nothing else to do all day."
   ],
   "answer": "You are invited to our community garden open day on Sunday.",
   "cefr": "C1",
@@ -46745,8 +46745,8 @@
   "time": "2 min",
   "options": [
    "Could I buy a print of your photograph from the exhibition?",
-   "Your photographs are not worth any money.",
-   "I take better photos with my phone."
+   "Your photographs are not worth any money, so I would not pay anything for a print.",
+   "I take better photos with my phone, so I do not need to buy any of yours."
   ],
   "answer": "Could I buy a print of your photograph from the exhibition?",
   "cefr": "B2",
@@ -46766,9 +46766,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "The music at the festival was too loud and terrible.",
+   "The music at the festival was far too loud and absolutely terrible to listen to.",
    "The music at the festival was wonderful, I really enjoyed it.",
-   "I did not hear any music at all."
+   "I did not hear any music at all during the whole festival last weekend."
   ],
   "answer": "The music at the festival was wonderful, I really enjoyed it.",
   "cefr": "C1",
@@ -46789,8 +46789,8 @@
   "time": "2 min",
   "options": [
    "Do you have any books in Arabic at the library?",
-   "Libraries should only have English books.",
-   "I never read books in any language."
+   "Libraries should only have English books, and no books in any other language at all.",
+   "I never read books in any language, because I find reading far too boring."
   ],
   "answer": "Do you have any books in Arabic at the library?",
   "cefr": "B2",
@@ -46811,8 +46811,8 @@
   "time": "2 min",
   "options": [
    "Thank you for mentoring my son, he has changed so much.",
-   "Mentors are a waste of school money.",
-   "My son does not need any help."
+   "Mentors are a complete waste of school money that could be spent on books.",
+   "My son does not need any help from anyone at school, thank you very much."
   ],
   "answer": "Thank you for mentoring my son, he has changed so much.",
   "cefr": "B2",
@@ -46833,8 +46833,8 @@
   "time": "2 min",
   "options": [
    "Does this bus go to the station, please?",
-   "Buses never go where I need them.",
-   "I do not like talking to drivers."
+   "Buses never go where I need them, so I always have to walk everywhere instead.",
+   "I do not like talking to drivers, especially when they are busy driving the bus."
   ],
   "answer": "Does this bus go to the station, please?",
   "cefr": "B2",
@@ -46854,9 +46854,9 @@
   "skill": "Reading",
   "time": "2 min",
   "options": [
-   "The play was terrible and I left early.",
+   "The play was absolutely terrible from start to finish, and I left early during the interval.",
    "The play at the community theatre was wonderful, you should see it.",
-   "I never go to the theatre."
+   "I never go to the theatre in our town, because I do not enjoy plays at all."
   ],
   "answer": "The play at the community theatre was wonderful, you should see it.",
   "cefr": "B2",
@@ -46877,8 +46877,8 @@
   "time": "2 min",
   "options": [
    "Could you tell me how to report a stolen bicycle?",
-   "Bicycles are always being stolen here.",
-   "The police never help anyone."
+   "Bicycles are always being stolen here, so there is no point owning one in this town.",
+   "The police never help anyone, so there is no reason to report anything to them."
   ],
   "answer": "Could you tell me how to report a stolen bicycle?",
   "cefr": "B2",
@@ -46899,8 +46899,8 @@
   "time": "2 min",
   "options": [
    "I would like to donate these books to your charity shop.",
-   "Old books belong in the rubbish bin.",
-   "Charity shops should not accept books."
+   "Old books belong in the rubbish bin, not on the shelves of a charity shop.",
+   "Charity shops should not accept donations of books from members of the public at all."
   ],
   "answer": "I would like to donate these books to your charity shop.",
   "cefr": "B2",
@@ -46921,8 +46921,8 @@
   "time": "2 min",
   "options": [
    "When will the new sports centre open, please?",
-   "Sports centres are a waste of money.",
-   "I never exercise and I never will."
+   "Sports centres are a waste of money, and the council should spend it on roads instead.",
+   "I never exercise and I never will, because I prefer sitting at home watching television."
   ],
   "answer": "When will the new sports centre open, please?",
   "cefr": "B2",
@@ -46943,8 +46943,8 @@
   "time": "2 min",
   "options": [
    "The multicultural festival is on Saturday, would you like to come with me?",
-   "Festivals are boring and crowded.",
-   "I do not like food from other countries."
+   "Festivals are always boring and far too crowded for me to enjoy them properly.",
+   "I do not like food from other countries, so I never go to multicultural festivals."
   ],
   "answer": "The multicultural festival is on Saturday, would you like to come with me?",
   "cefr": "C2",
@@ -46965,8 +46965,8 @@
   "time": "2 min",
   "options": [
    "I would like to tell you about the flooding in our street.",
-   "The newspaper never prints the truth.",
-   "Flooding is not news at all."
+   "The newspaper never prints the truth, so I do not read it or talk to its reporters.",
+   "Flooding is not news at all, and nobody in town is interested in reading about it."
   ],
   "answer": "I would like to tell you about the flooding in our street.",
   "cefr": "C1",
@@ -46987,8 +46987,8 @@
   "time": "2 min",
   "options": [
    "Could my child join your swimming class, please?",
-   "Swimming is far too dangerous for children.",
-   "My child is afraid of water."
+   "Swimming is far too dangerous an activity for young children to learn at any age.",
+   "My child is afraid of water and does not want to go near the swimming pool."
   ],
   "answer": "Could my child join your swimming class, please?",
   "cefr": "B2",
@@ -47009,8 +47009,8 @@
   "time": "2 min",
   "options": [
    "Thank you to all the volunteers who saved our street from the fire.",
-   "Volunteers should be paid for their work.",
-   "The fire was not very serious."
+   "Volunteers should be paid for their work, even when they offer to help for free.",
+   "The fire was not very serious, so there was no need for anyone to help us."
   ],
   "answer": "Thank you to all the volunteers who saved our street from the fire.",
   "cefr": "C1",
@@ -47053,8 +47053,8 @@
   "time": "2 min",
   "options": [
    "The night market was amazing, the food and music were wonderful.",
-   "Night markets are dirty and crowded.",
-   "I stayed at home all evening."
+   "Night markets are always dirty and far too crowded for me to enjoy visiting them.",
+   "I stayed at home all evening and did not go anywhere near the night market."
   ],
   "answer": "The night market was amazing, the food and music were wonderful.",
   "cefr": "B2",
@@ -47075,8 +47075,8 @@
   "time": "2 min",
   "options": [
    "Could my father join the seniors' club, please?",
-   "Old people should stay at home alone.",
-   "Clubs are only for young people."
+   "Old people should stay at home alone, rather than joining clubs with other people their age.",
+   "Clubs are only for young people, and older people should not be allowed to join them."
   ],
   "answer": "Could my father join the seniors' club, please?",
   "cefr": "B2",
@@ -47097,8 +47097,8 @@
   "time": "2 min",
   "options": [
    "I would love to volunteer to read to children at the hospital.",
-   "Hospitals are no place for volunteers.",
-   "Children in hospital do not like stories."
+   "Hospitals are no place for volunteers who want to read stories to young children.",
+   "Children in hospital do not like stories, and they would rather watch television all day."
   ],
   "answer": "I would love to volunteer to read to children at the hospital.",
   "cefr": "C1",
@@ -47119,8 +47119,8 @@
   "time": "2 min",
   "options": [
    "What time does the film start on Saturday?",
-   "Cinemas are far too expensive these days.",
-   "I watch all my films at home."
+   "Cinemas are far too expensive these days, so I never go to see a film there.",
+   "I watch all my films at home, where I can sit comfortably on my own sofa."
   ],
   "answer": "What time does the film start on Saturday?",
   "cefr": "B2",
@@ -47141,8 +47141,8 @@
   "time": "2 min",
   "options": [
    "I am writing to report a broken streetlight outside my house.",
-   "Streetlights are not important at night.",
-   "I like it when the street is dark."
+   "Streetlights are not important at night, even on dark streets where people walk home.",
+   "I like it when the street outside my house is completely dark at night time."
   ],
   "answer": "I am writing to report a broken streetlight outside my house.",
   "cefr": "C1",
@@ -47163,8 +47163,8 @@
   "time": "2 min",
   "options": [
    "The community centre open day is on Sunday, would you like to come?",
-   "Community centres are only for old people.",
-   "I never invite colleagues anywhere."
+   "Community centres are only for old people, so colleagues should never be invited to visit them.",
+   "I never invite colleagues anywhere, because I prefer to keep work and social life separate."
   ],
   "answer": "The community centre open day is on Sunday, would you like to come?",
   "cefr": "C1",
@@ -47185,8 +47185,8 @@
   "time": "2 min",
   "options": [
    "Could you tell me the price of this painting, please?",
-   "Paintings should all be free.",
-   "I do not understand modern art."
+   "Paintings in art galleries should all be free for anyone who wants to take one.",
+   "I do not understand modern art at all, and I never visit art galleries either."
   ],
   "answer": "Could you tell me the price of this painting, please?",
   "cefr": "B2",
@@ -47207,8 +47207,8 @@
   "time": "2 min",
   "options": [
    "I will be voting in the local election on Saturday.",
-   "Voting is a complete waste of time.",
-   "I never vote in any election."
+   "Voting is a complete waste of time, because nothing ever changes after an election anyway.",
+   "I never vote in any election, whether it is local, state or federal, at any time."
   ],
   "answer": "I will be voting in the local election on Saturday.",
   "cefr": "B2",
@@ -51654,8 +51654,8 @@
   "time": "2 min",
   "options": [
    "I would like to report a broken street light on my street.",
-   "The weather is lovely today, isn't it?",
-   "I need a new passport, please."
+   "The weather is lovely today, isn't it? It is perfect for a walk in the park.",
+   "I need a new passport, please, because my old one expires at the end of this month."
   ],
   "answer": "I would like to report a broken street light on my street.",
   "cefr": "B2",
@@ -51676,8 +51676,8 @@
   "time": "2 min",
   "options": [
    "In Australia, all adult citizens must vote in elections.",
-   "The train leaves at half past seven.",
-   "I love the food at that new restaurant."
+   "The train leaves at half past seven, so we need to hurry if we want to catch it.",
+   "I love the food at that new restaurant, especially the dishes they serve on weekends."
   ],
   "answer": "In Australia, all adult citizens must vote in elections.",
   "cefr": "C1",
@@ -51698,8 +51698,8 @@
   "time": "2 min",
   "options": [
    "It is in the school hall on Main Street.",
-   "It is closed on Sundays.",
-   "It costs five dollars to enter."
+   "It is closed on Sundays and on public holidays throughout the year, every year.",
+   "It costs five dollars to enter and vote in the election on Saturday morning."
   ],
   "answer": "It is in the school hall on Main Street.",
   "cefr": "B2",
@@ -51720,8 +51720,8 @@
   "time": "2 min",
   "options": [
    "Thank you for giving up your Saturday to help.",
-   "Please pass me the salt.",
-   "The meeting has been cancelled."
+   "Please pass me the salt, because this soup needs a little more flavour for my taste.",
+   "The meeting has been cancelled, so we can all go home early this afternoon instead."
   ],
   "answer": "Thank you for giving up your Saturday to help.",
   "cefr": "C1",
@@ -51742,8 +51742,8 @@
   "time": "2 min",
   "options": [
    "Write to the landlord and ask for the repair in writing.",
-   "Stop paying rent without telling anyone.",
-   "Move out in the middle of the night."
+   "Stop paying rent without telling anyone, and wait to see what the landlord does next.",
+   "Move out of the house in the middle of the night without telling the landlord anything."
   ],
   "answer": "Write to the landlord and ask for the repair in writing.",
   "cefr": "B1",
@@ -51764,8 +51764,8 @@
   "time": "2 min",
   "options": [
    "Check the facts from another reliable source.",
-   "Share it with all your friends at once.",
-   "Ignore it and never read the news again."
+   "Share it with all your friends at once, before anyone has a chance to check it.",
+   "Ignore it and never read the news again, whatever happens in the world around you."
   ],
   "answer": "Check the facts from another reliable source.",
   "cefr": "A2",
@@ -51786,8 +51786,8 @@
   "time": "2 min",
   "options": [
    "The union representative at your workplace.",
-   "The local police officer.",
-   "The librarian at the public library."
+   "The local police officer who works at the station near your place of work.",
+   "The librarian at the public library in the centre of the town where you live."
   ],
   "answer": "The union representative at your workplace.",
   "cefr": "A2",
@@ -51808,8 +51808,8 @@
   "time": "2 min",
   "options": [
    "Welcome to the street! Please let us know if you need anything.",
-   "You cannot park your car here.",
-   "The council will fine you for that."
+   "You cannot park your car here, because this space belongs to somebody else in the street.",
+   "The council will fine you for that, if you leave it there for much longer today."
   ],
   "answer": "Welcome to the street! Please let us know if you need anything.",
   "cefr": "B1",
@@ -51830,8 +51830,8 @@
   "time": "2 min",
   "options": [
    "Council meetings are open to all residents.",
-   "Only the mayor can attend meetings.",
-   "Meetings are held in secret every year."
+   "Only the mayor and councillors can attend council meetings and listen to the discussions there.",
+   "Council meetings are held in secret every year, and residents are never told about them."
   ],
   "answer": "Council meetings are open to all residents.",
   "cefr": "B2",
@@ -51852,8 +51852,8 @@
   "time": "2 min",
   "options": [
    "Contact the school office and ask about enrolment.",
-   "Wait until the school calls you.",
-   "Send your child to a school in another city."
+   "Wait until the school calls you, even if that takes several months or longer.",
+   "Send your child to a school in another city, far away from your own home."
   ],
   "answer": "Contact the school office and ask about enrolment.",
   "cefr": "B1",
@@ -53592,8 +53592,8 @@
   "time": "2 min",
   "options": [
    "Join a peaceful protest or write to your member of parliament.",
-   "Refuse to pay all your taxes forever.",
-   "Break the law in public."
+   "Refuse to pay all of your taxes forever, whatever the government decides to do about it.",
+   "Break the law in public, in front of as many people as possible, to make your point."
   ],
   "answer": "Join a peaceful protest or write to your member of parliament.",
   "cefr": "B2",
@@ -53614,8 +53614,8 @@
   "time": "2 min",
   "options": [
    "Apply for a postal vote or vote early.",
-   "You cannot vote at all this year.",
-   "Ask a friend to vote for you."
+   "You cannot vote at all this year, even if you apply well before election day.",
+   "Ask a friend to vote for you, and tell them exactly who to choose."
   ],
   "answer": "Apply for a postal vote or vote early.",
   "cefr": "B2",
@@ -53636,8 +53636,8 @@
   "time": "2 min",
   "options": [
    "I think the park will be wonderful for local families.",
-   "I never read the newspaper.",
-   "The park is closed to the public."
+   "I never read the local newspaper, so I do not know anything about the new park.",
+   "The new park is closed to the public and nobody is allowed to go inside it."
   ],
   "answer": "I think the park will be wonderful for local families.",
   "cefr": "B2",
@@ -53658,8 +53658,8 @@
   "time": "2 min",
   "options": [
    "Report the problem to your supervisor or the safety inspector.",
-   "Keep quiet and hope nothing happens.",
-   "Quit your job without telling anyone."
+   "Keep quiet and hope nothing happens, even if somebody gets hurt at work one day.",
+   "Quit your job without telling anyone, and never explain why you decided to leave."
   ],
   "answer": "Report the problem to your supervisor or the safety inspector.",
   "cefr": "C1",
@@ -53680,8 +53680,8 @@
   "time": "2 min",
   "options": [
    "The community college offers free English classes.",
-   "The police station teaches English.",
-   "The bank gives free English lessons."
+   "The local police station teaches free English classes to anyone who walks in off the street.",
+   "The bank on the corner gives free English lessons to all of its customers every week."
   ],
   "answer": "The community college offers free English classes.",
   "cefr": "B1",
@@ -53702,8 +53702,8 @@
   "time": "2 min",
   "options": [
    "The votes were counted carefully with scrutineers watching.",
-   "Elections are always a waste of time.",
-   "Only rich people are allowed to vote."
+   "Elections are always a waste of time, because the result never makes any difference to anyone.",
+   "Only rich people are allowed to vote, while everyone else must stay at home."
   ],
   "answer": "The votes were counted carefully with scrutineers watching.",
   "cefr": "B2",
@@ -53724,8 +53724,8 @@
   "time": "2 min",
   "options": [
    "Sort bottles, paper, and cans into the recycling bin.",
-   "Put all rubbish in one bag.",
-   "Burn your rubbish in the garden."
+   "Put all of your household rubbish together in one big bag for the collection truck.",
+   "Burn all of your rubbish in a fire at the bottom of your garden every week."
   ],
   "answer": "Sort bottles, paper, and cans into the recycling bin.",
   "cefr": "B2",
@@ -53746,8 +53746,8 @@
   "time": "2 min",
   "options": [
    "Attend the public meeting or fill in the survey online.",
-   "You cannot share your opinion with the council.",
-   "Wait for the council to guess what you think."
+   "You cannot share your opinion with the council, because they never listen to local residents.",
+   "Wait for the council to guess what you think, without telling them anything at all."
   ],
   "answer": "Attend the public meeting or fill in the survey online.",
   "cefr": "B1",
@@ -53768,8 +53768,8 @@
   "time": "2 min",
   "options": [
    "Check your lease and the rules about rent increases.",
-   "Pay the new rent without asking questions.",
-   "Move out the same day."
+   "Pay the new higher rent immediately, without asking any questions about why it has gone up.",
+   "Move out of the house on the very same day that you receive the letter."
   ],
   "answer": "Check your lease and the rules about rent increases.",
   "cefr": "A2",
@@ -53790,8 +53790,8 @@
   "time": "2 min",
   "options": [
    "You should look for other sources before deciding.",
-   "One side is always the whole truth.",
-   "News stories never need checking."
+   "One side is always the whole truth, so there is no need to look anywhere else.",
+   "News stories never need checking, because journalists always get every fact completely right."
   ],
   "answer": "You should look for other sources before deciding.",
   "cefr": "B1",
@@ -55528,8 +55528,8 @@
   "time": "2 min",
   "options": [
    "You make a promise, receive a certificate, and are welcomed.",
-   "You take a difficult exam in front of a judge.",
-   "You must pay a large fee to the mayor."
+   "You take a difficult written exam in front of a judge and a room full of people.",
+   "You must pay a large fee in cash to the mayor before the ceremony can begin."
   ],
   "answer": "You make a promise, receive a certificate, and are welcomed.",
   "cefr": "C1",
@@ -55550,8 +55550,8 @@
   "time": "2 min",
   "options": [
    "Volunteer at the library, the food bank, or a local club.",
-   "Stay at home and never talk to neighbours.",
-   "Complain about the community online."
+   "Stay at home and never talk to neighbours, even when they try to be friendly.",
+   "Complain about the community online, without ever trying to help with anything yourself."
   ],
   "answer": "Volunteer at the library, the food bank, or a local club.",
   "cefr": "B1",
@@ -55572,8 +55572,8 @@
   "time": "2 min",
   "options": [
    "It helps plan schools, hospitals, and roads where they are needed.",
-   "It is a test of your English level.",
-   "It decides who can vote next year."
+   "It is simply a test of your English level and how well you can read and write.",
+   "It decides which people will be allowed to vote in the election next year."
   ],
   "answer": "It helps plan schools, hospitals, and roads where they are needed.",
   "cefr": "C2",
@@ -55594,8 +55594,8 @@
   "time": "2 min",
   "options": [
    "Talk politely to your neighbour about the noise.",
-   "Call the police at once.",
-   "Play even louder music in return."
+   "Call the police at once, before you have even spoken to your neighbour about it.",
+   "Play even louder music in return, so that your neighbour cannot sleep at night either."
   ],
   "answer": "Talk politely to your neighbour about the noise.",
   "cefr": "B2",
@@ -55616,8 +55616,8 @@
   "time": "2 min",
   "options": [
    "The government budget is published and open to the public.",
-   "Tax spending is a secret that nobody can see.",
-   "Only politicians can read the budget."
+   "Tax spending is a complete secret that nobody outside the government is ever allowed to see.",
+   "Only politicians in parliament are allowed to read the budget papers and understand them properly."
   ],
   "answer": "The government budget is published and open to the public.",
   "cefr": "B2",
@@ -55638,8 +55638,8 @@
   "time": "2 min",
   "options": [
    "Voting lets people choose who makes the rules.",
-   "Voting is only for rich people.",
-   "Voting decides the weather."
+   "Voting is only for rich people who own houses and have plenty of money.",
+   "Voting decides the weather, including whether it will rain on election day itself."
   ],
   "answer": "Voting lets people choose who makes the rules.",
   "cefr": "B1",
@@ -55660,8 +55660,8 @@
   "time": "2 min",
   "options": [
    "Residents can write to the council and attend the meeting.",
-   "Nothing can be done about it.",
-   "The library belongs to one person only."
+   "Nothing at all can be done about it, so residents should simply accept the decision quietly.",
+   "The local library belongs to one person only, and that person can do whatever they like."
   ],
   "answer": "Residents can write to the council and attend the meeting.",
   "cefr": "B2",
@@ -55682,8 +55682,8 @@
   "time": "2 min",
   "options": [
    "The official government website explains the law in plain language.",
-   "A rumour on social media.",
-   "A joke told by a friend."
+   "A rumour on social media that nobody has checked or confirmed in any way.",
+   "A joke told by a friend at a party when everyone was laughing together."
   ],
   "answer": "The official government website explains the law in plain language.",
   "cefr": "B2",
@@ -55704,8 +55704,8 @@
   "time": "2 min",
   "options": [
    "You have the right to refuse unsafe work and report it.",
-   "You must do whatever your boss says.",
-   "You have no rights at work."
+   "You must do whatever your boss tells you to do, even if it is very dangerous.",
+   "You have no rights at all at work, whatever your employer asks you to do."
   ],
   "answer": "You have the right to refuse unsafe work and report it.",
   "cefr": "B1",
@@ -55726,8 +55726,8 @@
   "time": "2 min",
   "options": [
    "Check what help the government offers for families.",
-   "Spend more money on shopping.",
-   "Never talk about money."
+   "Spend more money on shopping, even if it makes your debts much worse than before.",
+   "Never talk about money, even when you are worried and need some helpful advice."
   ],
   "answer": "Check what help the government offers for families.",
   "cefr": "B1",
@@ -57454,8 +57454,8 @@
   "time": "2 min",
   "options": [
    "Ask the local council about planting on public land.",
-   "Plant it in the middle of the road.",
-   "Ask the police for permission."
+   "Plant it in the middle of the road outside your house, where everyone can see it.",
+   "Ask the local police for permission to plant a tree on the footpath."
   ],
   "answer": "Ask the local council about planting on public land.",
   "cefr": "A2",
@@ -57476,8 +57476,8 @@
   "time": "2 min",
   "options": [
    "It means more places for children in the growing suburb.",
-   "It means the old school will close tomorrow.",
-   "It means nobody needs to go to school."
+   "It means the old school will close tomorrow, and all its students must go elsewhere.",
+   "It means nobody needs to go to school, because children can learn everything at home."
   ],
   "answer": "It means more places for children in the growing suburb.",
   "cefr": "B1",
@@ -57498,8 +57498,8 @@
   "time": "2 min",
   "options": [
    "You must attend unless you have a good reason not to.",
-   "You can ignore the letter.",
-   "You must pay a fine to avoid it."
+   "You can simply ignore the letter completely and forget that it ever arrived in your mailbox.",
+   "You must pay a large fine to the court if you want to avoid jury service."
   ],
   "answer": "You must attend unless you have a good reason not to.",
   "cefr": "B1",
@@ -57520,8 +57520,8 @@
   "time": "2 min",
   "options": [
    "Read the council's plan and attend the public information night.",
-   "The plan is secret and cannot be seen.",
-   "Ask your neighbour to guess."
+   "The plan is secret and cannot be seen by anyone who lives near the new road.",
+   "Ask your neighbour to guess what the council is planning to do with the road."
   ],
   "answer": "Read the council's plan and attend the public information night.",
   "cefr": "B1",
@@ -57542,8 +57542,8 @@
   "time": "2 min",
   "options": [
    "Take shorter showers and fix leaking taps.",
-   "Water the garden all day.",
-   "Leave the tap running."
+   "Water your garden all day long with the hose, even during the hottest part of summer.",
+   "Leave the kitchen tap running all night while you are asleep in your bed."
   ],
   "answer": "Take shorter showers and fix leaking taps.",
   "cefr": "A2",
@@ -57564,8 +57564,8 @@
   "time": "2 min",
   "options": [
    "Some news is wrong, so check facts from several sources.",
-   "All news is always true.",
-   "Nobody should ever read the news."
+   "All news is always true, so there is never any reason to question a story.",
+   "Nobody should ever read the news, because it is impossible to trust any of it."
   ],
   "answer": "Some news is wrong, so check facts from several sources.",
   "cefr": "B1",
@@ -57586,8 +57586,8 @@
   "time": "2 min",
   "options": [
    "Children and families in the local area.",
-   "Only the mayor's family.",
-   "Nobody is allowed to use it."
+   "Only the mayor's own family will be allowed to use the new playground near their house.",
+   "Nobody at all is allowed to use the new playground once it has been built."
   ],
   "answer": "Children and families in the local area.",
   "cefr": "B2",
@@ -57608,8 +57608,8 @@
   "time": "2 min",
   "options": [
    "Ask the shop for a refund or a replacement first.",
-   "Go straight to the highest court.",
-   "Throw the product away and say nothing."
+   "Go straight to the highest court, without speaking to the shop about the problem first.",
+   "Throw the product away and say nothing, even though you paid good money for it."
   ],
   "answer": "Ask the shop for a refund or a replacement first.",
   "cefr": "B2",
@@ -57630,8 +57630,8 @@
   "time": "2 min",
   "options": [
    "Try their food and welcome them to the neighbourhood.",
-   "Tell them to close the restaurant.",
-   "Never speak to people from other countries."
+   "Tell them to close the restaurant immediately and leave the neighbourhood as soon as possible.",
+   "Never speak to people who come from other countries, even if they live next door."
   ],
   "answer": "Try their food and welcome them to the neighbourhood.",
   "cefr": "C1",
@@ -57652,8 +57652,8 @@
   "time": "2 min",
   "options": [
    "Ask how both promises can be paid for at the same time.",
-   "Promises are always easy to keep.",
-   "Taxes and services are not connected."
+   "Promises are always easy to keep, whatever they cost and however difficult they seem.",
+   "Taxes and services are not connected, so both can change without affecting each other at all."
   ],
   "answer": "Ask how both promises can be paid for at the same time.",
   "cefr": "C1",
@@ -59385,8 +59385,8 @@
   "time": "2 min",
   "options": [
    "Fund more doctors and nurses so patients are seen sooner.",
-   "Close the hospital.",
-   "Tell sick people to wait at home forever."
+   "Close the local hospital completely and send all of the patients to another town.",
+   "Tell sick people to stay at home and wait forever, without seeing a doctor at all."
   ],
   "answer": "Fund more doctors and nurses so patients are seen sooner.",
   "cefr": "C1",
@@ -59407,8 +59407,8 @@
   "time": "2 min",
   "options": [
    "The electoral commission announces the date publicly.",
-   "Elections are held in secret.",
-   "Nobody knows when elections happen."
+   "Elections are held in secret, and the date is never announced to the public beforehand.",
+   "Nobody knows when elections happen, because they are arranged without any warning at all."
   ],
   "answer": "The electoral commission announces the date publicly.",
   "cefr": "B1",
@@ -59429,8 +59429,8 @@
   "time": "2 min",
   "options": [
    "Trees clean the air, give shade, and make streets beautiful.",
-   "Trees are planted to block the road.",
-   "Trees are only for birds."
+   "Trees are planted along streets mainly to block the road and slow down the traffic.",
+   "Trees are only useful for birds, and they do nothing at all for people in towns."
   ],
   "answer": "Trees clean the air, give shade, and make streets beautiful.",
   "cefr": "B2",
@@ -59451,8 +59451,8 @@
   "time": "2 min",
   "options": [
    "Update your enrolment with your new address.",
-   "Vote in your old area.",
-   "You cannot vote this year."
+   "Vote in your old area, even though you no longer live at that address now.",
+   "You cannot vote this year, because moving house means you lose your right to vote."
   ],
   "answer": "Update your enrolment with your new address.",
   "cefr": "B1",
@@ -59473,8 +59473,8 @@
   "time": "2 min",
   "options": [
    "Check on them sometimes and offer a little help.",
-   "Ignore them completely.",
-   "Tell them to move away."
+   "Ignore them completely, even if you have not seen them outside for several days.",
+   "Tell them to move away from the street and find somewhere else to live instead."
   ],
   "answer": "Check on them sometimes and offer a little help.",
   "cefr": "B1",
@@ -59495,8 +59495,8 @@
   "time": "2 min",
   "options": [
    "More homes can make housing cheaper for young families.",
-   "More homes will make houses more expensive.",
-   "Nobody wants more homes."
+   "More homes will make houses more expensive for young families trying to buy their first home.",
+   "Nobody wants more homes, even in suburbs where many families are looking for somewhere to live."
   ],
   "answer": "More homes can make housing cheaper for young families.",
   "cefr": "B2",
@@ -59517,8 +59517,8 @@
   "time": "2 min",
   "options": [
    "The environmental authority can investigate and fine the factory.",
-   "Nobody can do anything about pollution.",
-   "Only the factory owner decides."
+   "Nobody in the country can do anything at all about pollution in rivers and lakes.",
+   "Only the owner of the factory decides what happens to the waste from his business."
   ],
   "answer": "The environmental authority can investigate and fine the factory.",
   "cefr": "B2",
@@ -59539,8 +59539,8 @@
   "time": "2 min",
   "options": [
    "Advice, permits, and information about local rules.",
-   "The council never helps small businesses.",
-   "A free shop in the town centre."
+   "The council never helps small businesses, whatever kind of help they ask for from it.",
+   "A free shop in the town centre, with no rent to pay for the first year."
   ],
   "answer": "Advice, permits, and information about local rules.",
   "cefr": "B2",
@@ -59561,8 +59561,8 @@
   "time": "2 min",
   "options": [
    "Listen to speakers from both sides and compare their reasons.",
-   "Listen to one side only.",
-   "Decide before you hear anything."
+   "Listen carefully to one side of the debate only, and ignore everything the other side says.",
+   "Decide what you think before you hear anything that either side has to say."
   ],
   "answer": "Listen to speakers from both sides and compare their reasons.",
   "cefr": "B1",
@@ -59583,8 +59583,8 @@
   "time": "2 min",
   "options": [
    "It brings families together and raises money for the school.",
-   "Parents should never help at school.",
-   "Fairs are a waste of time."
+   "Parents should never help at school, even when teachers ask them to volunteer at events.",
+   "Fairs are a waste of time, and families should stay away from them completely."
   ],
   "answer": "It brings families together and raises money for the school.",
   "cefr": "B1",

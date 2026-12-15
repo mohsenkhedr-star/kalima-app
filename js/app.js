@@ -1003,7 +1003,7 @@
       '<a class="stats-cell" href="#/podcast" aria-label="حلقة Podcast"><div class="stats-num" id="stats-podcast">…</div><div class="stats-label">حلقة Podcast</div><div class="en-sub">Podcast episodes</div></a>';
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
-    fetch("data/podcast.json?v=3.63").then(function (r) { return r.json(); }).then(function (eps) {
+    fetch("data/podcast.json?v=4.05").then(function (r) { return r.json(); }).then(function (eps) {
       var n = document.getElementById("stats-podcast");
       if (n && Array.isArray(eps)) n.textContent = eps.length.toLocaleString("en-US");
     }).catch(function () {});
@@ -2490,7 +2490,7 @@
       fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=1016").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=4.01").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=4.05").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
