@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=4.20").then(function (r) {
+    return fetch("data/training6.json?v=4.25").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -38,6 +38,8 @@
     if (NUM_WORDS[x]) return NUM_WORDS[x];
     var m = x.match(/^(\d+)(st|nd|rd|th)$/); if (m) return m[1];
     if (/^\d+$/.test(x) || FOLD_KEEP[x]) return x;
+    if (/'s$/.test(x) && x.length > 2) return x.slice(0, -2); // possessive: mother's -> mother (phase-2 audit)
+    if (/'$/.test(x)) return x.slice(0, -1); // minutes' -> minutes
     if (/n't$/.test(x)) { var stem = x.slice(0, -3); return stem === "can" ? "cannot" : stem === "won" ? "will not" : stem + " not"; }
     if (/'re$/.test(x)) return x.slice(0, -3) + " are";
     if (/'ve$/.test(x)) return x.slice(0, -3) + " have";
@@ -93,7 +95,7 @@
     var hasVerb = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w); });
     var lengthF = Math.min(1, words.length / (targetWords || 25));
     var funcF = Math.min(1, funcRatio / 0.2);
-    var gate = words.length < 5 ? 0.4 : (funcRatio < 0.06 ? 0.6 : 1);
+    var gate = words.length < 5 ? 0.7 : (funcRatio < 0.06 ? 0.6 : 1); // short replies ("Thank you, you too!") are correct English
     return { ratio: gate * lengthF * (0.35 + 0.65 * funcF) * (hasVerb ? 1 : 0.5), words: words.length };
   }
   function lcsScore(aText, bText) {
@@ -110,6 +112,9 @@
   // and the feedback explains the rule instead of praising the error.
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
+    // "How long does it take?" is CORRECT — an auxiliary before the pronoun
+    // means the base verb is right; blank those out before the s-rule check.
+    t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
     has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
@@ -308,6 +313,9 @@
           var want = norm(item.en).trim().split(" "), got = norm(text).trim().split(" ").filter(Boolean);
           var contentHit = want.some(function (w) { return !FUNC[w] && got.indexOf(w) !== -1; });
           var score = contentHit ? Math.round(100 * lcsScore(text, item.en)) : 0;
+          // Dictation is exact: a missing possessive 's (folded in norm)
+          // still costs marks.
+          if (score === 100 && /[a-z](?:'s|s')\b/i.test(item.en) && !/[a-z](?:'s|s')\b/i.test(text)) score = 90;
           var pool = got.slice(), missing = [];
           want.forEach(function (w) { var i = pool.indexOf(w); if (i === -1) missing.push(w); else pool.splice(i, 1); });
           var extra = pool;
@@ -344,7 +352,13 @@
         el.querySelector("#cs-check").addEventListener("click", function () {
           var text = el.querySelector("#cs-text").value;
           var best = Math.max.apply(null, item.answers.map(function (a) { return lcsScore(text, a); }));
-          var exact = item.answers.some(function (a) { return norm(text) === norm(a); });
+          // Possessive 's folds away in norm (for conversation scoring), so
+          // an answer that REQUIRES the possessive ("my sister's") must
+          // actually contain it — "my sister" is the error being tested.
+          var hasPoss = function (x) { return /[a-z](?:'s|s')\b/i.test(String(x || "")) && !/\b(it's|let's|that's|there's|what's|who's|here's|he's|she's)\b/i.test(String(x || "")); };
+          var exact = item.answers.some(function (a) {
+            return norm(text) === norm(a) && (!hasPoss(a) || hasPoss(text));
+          });
           var unchanged = norm(text) === norm(item.wrong);
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
           el.querySelector("#cs-fb").innerHTML = '<hr><p class="t6-score">' + (exact ? "✅ صحيحة تمامًا!" : unchanged ? "❌ لم تُصحّح الخطأ بعد — درجتك: " + pct(0) : "❌ ليست صحيحة تمامًا بعد — درجتك الجزئية: " + pct(score)) + "</p>" +

@@ -1280,6 +1280,7 @@
     return { A1: "Basic", A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient", C2: "Superior" }[l] || "Basic";
   }
   function levelChip(l) {
+    if (/^(A1|A2|B1|B2|C1|C2)$/.test(l || "")) return l; // already CEFR
     var s = SITE_LEVELS[l] || SITE_LEVELS.Intermediate;
     return s.cefr; // CEFR only — never a difficulty word (Mohsen rule)
   }
@@ -2545,7 +2546,7 @@ var WRITING_HARD = [
       "</div>";
   }
   function levelAr(l) {
-    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم", C2: "متفوق" }[l] || l;
+    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "مستقل", B2: "مستقل متقدم", C1: "متقدم", C2: "إتقان" }[l] || l; // CEFR descriptors only, never متوسط/صعب/سهل
   }
   function levelEn(l) {
     return { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced", C2: "Mastery" }[l] || l;

@@ -28,7 +28,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/silent-videos.json?v=4.07").then(function (r) {
+    return fetch("data/silent-videos.json?v=4.25").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (d) { cache = d; return d; });
@@ -95,7 +95,7 @@
     var hasVerb = words.some(function (w) {
       return /^(is|are|was|were|am|be|been|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w);
     });
-    var lengthF = Math.min(1, words.length / 40);           // prompt asks 40-80 words; below 40 cannot be 100% fluency
+    var lengthF = Math.min(1, words.length / 25);           // model answers are 14-19 words; 25 words = full fluency (phase-2 audit)
     var funcF = Math.min(1, funcRatio / 0.22);
     var fluency = lengthF * (0.35 + 0.65 * funcF) * (hasVerb ? 1 : 0.4);
     var linkers = LINKERS.filter(function (l) { return t.indexOf(" " + l + " ") !== -1; }).length;
@@ -152,7 +152,7 @@
             ? '<div><button type="button" class="btn btn-gold sv-rec">🎙️ إبدأ التسجيل</button> ' +
               '<button type="button" class="btn btn-ghost sv-done" hidden>أنهيتُ التسجيل — احسب درجتي</button></div>' +
               '<p class="sv-status" aria-live="polite"></p>'
-            : '<textarea class="sv-text ltr" dir="ltr" rows="5" style="width:100%" placeholder="Describe the situation you saw… (aim for 40–80 words)"></textarea>' +
+            : '<textarea class="sv-text ltr" dir="ltr" rows="5" style="width:100%" placeholder="Describe the situation you saw… (aim for 20–40 words)"></textarea>' +
               '<div><button type="button" class="btn btn-gold sv-check">تحقّق واحسب درجتي</button></div>') +
           '<div class="sv-feedback" aria-live="polite"></div>' +
           '</div>';

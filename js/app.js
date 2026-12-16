@@ -1118,8 +1118,8 @@
     [["#/phrases", "💬", "جمل يومية", "Daily Phrases", arDigits((KALIMA.phrases || []).length) + " جملة محادثة يومية في " + arDigits(Object.keys(KALIMA.phraseCats || {}).length) + " قسم — استمع وانطق وتعلّم"],
      ["#/clips", "🎬", "تعلم من الأفلام", "Learn from Movies", "مقاطع قصيرة من أفلام ومسلسلات مع أسئلة فهم وتدريب ترديد"],
      ["#/silent-speaking", "🎙️", "صِف الموقف", "Describe the Situation", "250 فيديو صامتًا (10 ثوانٍ) من أفلام ومسلسلات — شاهده ثم صِف الموقف بصوتك واحصل على درجتك"],
-     ["#/ai-chat", "🤖", "دردشة وتصحيح مع مساعد ذكي", "AI Chat & Correction", "100 حوار: المساعد الذكي يسألك والمايك يفتح تلقائيًا، يصحّح جملتك بعد كل إجابة ويقولك الأفضل تقول إيه، لحد التقييم النهائي"],
-     ["#/conversation", "📞", "مكالمة تليفونية مع شخصية", "Phone Call Role-Play", "50 موقفًا حقيقيًا: مكالمة صوتية مع نادل أو مدير أو طبيب، ترد بصوتك على كل سؤال وتحصل على درجتك في نهاية المكالمة"],
+     ["#/ai-chat", "🤖", "دردشة وتصحيح مع مساعد ذكي", "AI Chat & Correction", "300 حوار: المساعد الذكي يسألك والمايك يفتح تلقائيًا، يصحّح جملتك بعد كل إجابة ويقولك الأفضل تقول إيه، لحد التقييم النهائي"],
+     ["#/conversation", "📞", "مكالمة تليفونية مع شخصية", "Phone Call Role-Play", "200 موقف حقيقي: مكالمة صوتية مع نادل أو مدير أو طبيب، ترد بصوتك على كل سؤال وتحصل على درجتك في نهاية المكالمة"],
      ["#/dictation", "🎧", "اسمع واكتب", "Listen & Write", "500 جملة بلهجات بريطانية وأمريكية وأسترالية وهندية — اكتب ما سمعته بالضبط"],
      ["#/correct-sentence", "✏️", "صحّح الجملة", "Correct the Sentence", "500 جملة في كل منها خطأ قواعد واحد — صحّحه وتعلّم القاعدة"],
      ["#/order-dialogue", "🔀", "رتّب الحوار", "Order the Dialogue", "500 حوار ملخبط الجمل — رتّبه بالترتيب الصحيح"],
@@ -2539,7 +2539,7 @@
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=4.17").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=4.17").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=4.25").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
