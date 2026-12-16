@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-17-01",
+  "date": "2026-12-17",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Adelaide father says he lost years of savings in roofing dispute",
+  "headlineAr": "أب في أديليد يقول إنه خسر مدخرات سنوات في نزاع حول إصلاح سقف",
+  "summaryEn": "An injured single father in Adelaide says he paid more than $6,000 for a new roof that was never started. He says the contractor then stopped answering him. The money was savings he had built up over about ten years, and the claims are described as alleged.",
+  "summaryAr": "يقول أب مصاب يربي أطفاله وحده في أديليد إنه دفع أكثر من 6,000 دولار مقابل سقف جديد لم يبدأ العمل فيه أبدًا. ويقول إن المقاول توقف بعد ذلك عن الرد عليه. وكانت الأموال مدخرات جمعها على مدى نحو عشر سنوات، وتوصف الادعاءات بأنها مزاعم لم تُحسم بعد.",
+  "phrases": [
+   {
+    "en": "single father",
+    "ar": "أب يربي أطفاله وحده",
+    "note": "A father who raises his children without a partner."
+   },
+   {
+    "en": "to hand over",
+    "ar": "يسلّم / يدفع",
+    "note": "To give something, often money, to another person."
+   },
+   {
+    "en": "to stop responding",
+    "ar": "يتوقف عن الرد",
+    "note": "To no longer answer messages or calls."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/news/adelaide-single-dads-decade-of-savings-lost-in-alleged-roofing-tradie-nightmare-c-23308678"
+ },
+ {
+  "id": "NEWS-2026-12-17-02",
+  "date": "2026-12-17",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Google to pay $1 billion in settlement over AI in schools",
+  "headlineAr": "Google تدفع مليار دولار في تسوية بشأن الذكاء الاصطناعي في المدارس",
+  "summaryEn": "Reuters reports that Google has agreed to pay $1 billion and let schools choose not to use its AI search mode. The agreement is part of a settlement with the United States Federal Trade Commission. It gives schools more choice about how students search online.",
+  "summaryAr": "تفيد Reuters بأن Google وافقت على دفع مليار دولار والسماح للمدارس باختيار عدم استخدام وضع البحث بالذكاء الاصطناعي. ويأتي الاتفاق ضمن تسوية مع لجنة التجارة الفيدرالية الأمريكية. ويمنح ذلك المدارس خيارًا أوسع بشأن كيفية بحث الطلاب على الإنترنت.",
+  "phrases": [
+   {
+    "en": "settlement",
+    "ar": "تسوية",
+    "note": "An agreement that ends a legal dispute."
+   },
+   {
+    "en": "to opt out",
+    "ar": "يختار عدم المشاركة",
+    "note": "To choose not to take part in something."
+   },
+   {
+    "en": "artificial intelligence",
+    "ar": "الذكاء الاصطناعي",
+    "note": "Computer systems that can perform tasks linked to human intelligence."
+   }
+  ],
+  "sourceName": "Reuters",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMTFXUjJ6Rk5iaE5mZURmWVdrNnZDMm14XzB1UDVwak11YUM2cXFpd1RiQ2tVMGNsay1VdThYSks0RU1xeWx2TVVGakxrQmhaQVFiNklfa1kyV1pXUWhVQmhmNVh0R1VoeVVUSDRSU3Nmb2I4aXg0WFA0c19KenVlMmZnOUtFN1g1VURBdFVudkV3cWdoeHFjVzZPLTdLdDVXMHBxaUxDQ1QwZjZK?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-17-03",
+  "date": "2026-12-17",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Libya's prime minister blames confusion for summit delay",
+  "headlineAr": "رئيس وزراء ليبيا يعزو تأجيل قمة إلى ارتباك مؤسسي",
+  "summaryEn": "Libya's prime minister has blamed institutional confusion for the postponement of a Turkey-Africa summit. He used the word confusion to describe the problems inside official bodies behind the decision. The comments suggest the delay was caused by organisation, not only by a change of date.",
+  "summaryAr": "عزا رئيس وزراء ليبيا تأجيل قمة بين تركيا وأفريقيا إلى ارتباك مؤسسي. واستخدم كلمة ارتباك لوصف المشكلات داخل الجهات الرسمية التي تقف وراء القرار. وتشير تصريحاته إلى أن التأجيل ناتج عن مشكلات تنظيمية، لا عن تغيير الموعد فقط.",
+  "phrases": [
+   {
+    "en": "to blame",
+    "ar": "يعزو إلى / يلقي باللوم على",
+    "note": "To say that someone or something caused a problem."
+   },
+   {
+    "en": "postponement",
+    "ar": "تأجيل",
+    "note": "Moving an event to a later time."
+   },
+   {
+    "en": "institutional",
+    "ar": "مؤسسي",
+    "note": "Related to official organisations or systems."
+   }
+  ],
+  "sourceName": "Al Arabiya",
+  "sourceCountry": "السعودية",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWS1Mc2cwcDhhQTY0ZlRUeXQ4SXJXbzB2aHhsTHlJWW1rb0NIcVFlWWF6U2c4emVKRlBlQzhocnE4X29qYXNzQ3B4N01xTFpvc2U0Tm4tdW0xZnNFRUl4TWZiRzBxcm5sS0lYbnNncTl4cDJ5UVRrN3lES0U4dm5tcXlnbUFqTm8wdHVlMHYxT1VZNVFwQWdHNG16M2FOcWthTHdYZDh3NjlTd1A0aTNNbGZORkRsR3V2dkNPQldtMWRXSG02NmVN0gHMAUFVX3lxTFBTT3Q5YzVLYUxhUjJORjBuLUJOdzEtX2k1RXB6NE41VmlmR0RLYWZCMUZqTDNzX2RTWVJiTVNhUUh3TlAzd19tV2szU1V4QXhaV1N0NkE1R0x2REhWZ3BDM0FWNmtnbW5seE5XWktoMm0tZHhfVkpQWFlSeW1Wa2ZuNExmazdSb0YyR3RQY0xRQ1ByeF9kNDFfSGtSRFdVbEdZaDlUTHpFamhfbTg1NjNTSHh6WDZwYlFkeFRKbXlpRVBfZHZTdkZCWmw1cg?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-17-04",
+  "date": "2026-12-17",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "EU and India sign major free trade agreement",
+  "headlineAr": "الاتحاد الأوروبي والهند يوقعان اتفاقية تجارة حرة كبرى",
+  "summaryEn": "The European Union and India have signed a landmark trade agreement. It will regulate free trade involving about 2 billion people. Together, the two sides account for about 25% of global GDP, so the deal could affect trade on a very large scale.",
+  "summaryAr": "وقّع الاتحاد الأوروبي والهند اتفاقية تجارية بارزة. وستنظم الاتفاقية التجارة الحرة التي تشمل نحو ملياري شخص. ويمثل الطرفان معًا نحو 25% من الناتج المحلي الإجمالي العالمي، لذا قد تؤثر الاتفاقية في التجارة على نطاق واسع جدًا.",
+  "phrases": [
+   {
+    "en": "landmark",
+    "ar": "بارز / تاريخي",
+    "note": "Very important and likely to be remembered."
+   },
+   {
+    "en": "free trade",
+    "ar": "التجارة الحرة",
+    "note": "Trade with few taxes or restrictions between countries."
+   },
+   {
+    "en": "GDP",
+    "ar": "الناتج المحلي الإجمالي",
+    "note": "Gross domestic product: the total value of goods and services a country produces."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/european-union-and-india-sign-landmark-trade-deal/live-80235556?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-17-05",
+  "date": "2026-12-17",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Former NPR host speaks openly about assisted dying choice",
+  "headlineAr": "مذيعة سابقة في NPR تتحدث بصراحة عن اختيارها الموت بمساعدة طبية",
+  "summaryEn": "Diane Rehm, a former NPR talk-show host, is speaking openly about her plan to use medical aid in dying. She still does Pilates and goes to dinner parties. Her story has brought attention to personal choice, serious illness and end-of-life care.",
+  "summaryAr": "تتحدث ديان ريم، وهي مقدمة سابقة لبرنامج حواري في NPR، بصراحة عن خطتها لاستخدام المساعدة الطبية على الموت. وما تزال تمارس البيلاتس وتحضر حفلات عشاء. وقد سلطت قصتها الضوء على الاختيار الشخصي والمرض الخطير ورعاية نهاية الحياة.",
+  "phrases": [
+   {
+    "en": "talk-show host",
+    "ar": "مقدمة برنامج حواري",
+    "note": "A person who presents a programme of interviews and discussion."
+   },
+   {
+    "en": "medical aid in dying",
+    "ar": "المساعدة الطبية على الموت",
+    "note": "Medical help that allows a terminally ill person to end their life."
+   },
+   {
+    "en": "end-of-life care",
+    "ar": "رعاية نهاية الحياة",
+    "note": "Care and support for a person near the end of life."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/16/us/diane-rehm-npr-cancer-medically-assisted-death.html"
+ },
+ {
+  "id": "NEWS-2026-12-17-06",
+  "date": "2026-12-17",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Calls for inquiry into delayed maternity hospital project",
+  "headlineAr": "دعوات إلى تحقيق في تأخر مشروع مستشفى للولادة",
+  "summaryEn": "There are calls for a public inquiry into delays to a new maternity hospital. The project is now more than ten years overdue. It will also cost more than £100 million, raising questions about planning, spending and care for mothers and babies.",
+  "summaryAr": "هناك دعوات إلى إجراء تحقيق عام في تأخر مشروع مستشفى جديد للولادة. فقد تجاوز المشروع موعده بأكثر من عشر سنوات. وستبلغ تكلفته أيضًا أكثر من 100 مليون جنيه إسترليني، ما يثير أسئلة حول التخطيط والإنفاق ورعاية الأمهات والأطفال.",
+  "phrases": [
+   {
+    "en": "public inquiry",
+    "ar": "تحقيق عام",
+    "note": "An official investigation whose findings are made public."
+   },
+   {
+    "en": "overdue",
+    "ar": "متأخر عن موعده",
+    "note": "Late; not done or delivered by the expected time."
+   },
+   {
+    "en": "maternity hospital",
+    "ar": "مستشفى ولادة",
+    "note": "A hospital for women giving birth and their babies."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6808zzn4n7xo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-17-07",
+  "date": "2026-12-17",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Matildas defender calls for open talk about mental health",
+  "headlineAr": "مدافعة منتخب أستراليا للسيدات تدعو إلى حديث صريح عن الصحة النفسية",
+  "summaryEn": "Matildas defender Wini Heatley says she is ready to talk openly about mental health after losing her older stepbrother Josh a year ago. She hopes speaking about a difficult subject can help other people. Her message is that silence and stigma should not stop people seeking support.",
+  "summaryAr": "تقول ويني هيتلي، مدافعة منتخب أستراليا للسيدات، إنها مستعدة للحديث بصراحة عن الصحة النفسية بعد فقدان أخيها الأكبر غير الشقيق جوش قبل عام. وتأمل أن يساعد الحديث عن موضوع صعب أشخاصًا آخرين. ورسالتها هي ألا يمنع الصمت والوصمة الناس من طلب الدعم.",
+  "phrases": [
+   {
+    "en": "mental health",
+    "ar": "الصحة النفسية",
+    "note": "A person's emotional and psychological well-being."
+   },
+   {
+    "en": "taboo",
+    "ar": "موضوع محظور اجتماعيًا",
+    "note": "Something people avoid talking about because of social rules."
+   },
+   {
+    "en": "to seek support",
+    "ar": "يطلب الدعم",
+    "note": "To look for help from other people or services."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-17/matildas-defender-winonah-heatley-wants-to-discuss-mental-health/107501762"
+ },
+ {
+  "id": "NEWS-2026-12-17-08",
+  "date": "2026-12-17",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Newcastle United plan to build a new stadium",
+  "headlineAr": "نيوكاسل يونايتد يخطط لبناء ملعب جديد",
+  "summaryEn": "Newcastle United have announced a plan to build a new stadium. The club says building a new ground is its preferred direction for the future. Fans will now wait for more details about the site, the design and the timing of the project.",
+  "summaryAr": "أعلن نادي نيوكاسل يونايتد خطة لبناء ملعب جديد. ويقول النادي إن بناء ملعب جديد هو الاتجاه المفضل لديه للمستقبل. وسينتظر المشجعون الآن مزيدًا من التفاصيل حول الموقع والتصميم وتوقيت المشروع.",
+  "phrases": [
+   {
+    "en": "preferred direction",
+    "ar": "الاتجاه المفضل",
+    "note": "The choice that someone favours for the future."
+   },
+   {
+    "en": "to announce",
+    "ar": "يعلن",
+    "note": "To make something known publicly."
+   },
+   {
+    "en": "stadium",
+    "ar": "ملعب",
+    "note": "A large building or ground where sports are played."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cjqlqnxe06xlo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-17-09",
+  "date": "2026-12-17",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "US congressional committee on China seeks to continue its work",
+  "headlineAr": "لجنة في الكونغرس الأمريكي بشأن الصين تسعى إلى مواصلة عملها",
+  "summaryEn": "A temporary committee in the United States House of Representatives that has taken a tough line on China is arguing that it should continue. The House Select Committee on the Chinese Communist Party held a hearing as the current Congress nears its end. Figures from both political sides have supported its future.",
+  "summaryAr": "تدافع لجنة مؤقتة في مجلس النواب الأمريكي اتخذت موقفًا صارمًا تجاه الصين عن استمرار عملها. وقد عقدت اللجنة المختارة المعنية بالحزب الشيوعي الصيني جلسة استماع مع اقتراب الكونغرس الحالي من نهايته. وأيدت شخصيات من الجانبين السياسيين استمرارها.",
+  "phrases": [
+   {
+    "en": "to take a tough line",
+    "ar": "يتخذ موقفًا صارمًا",
+    "note": "To adopt a firm, strict position on an issue."
+   },
+   {
+    "en": "hearing",
+    "ar": "جلسة استماع",
+    "note": "A formal meeting where evidence and opinions are heard."
+   },
+   {
+    "en": "both sides of the aisle",
+    "ar": "طرفا الانقسام السياسي",
+    "note": "Both main political sides in a parliament or congress."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/us/diplomacy/article/3378381/china-committee-us-congress-seeks-cement-its-role-amid-uncertain-future"
+ },
+ {
+  "id": "NEWS-2026-12-17-10",
+  "date": "2026-12-17",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Researchers work to help rare Scottish bird recover",
+  "headlineAr": "باحثون يعملون على مساعدة طائر اسكتلندي نادر على التعافي",
+  "summaryEn": "Researchers are studying how to help the capercaillie, one of Scotland's rarest birds, make a comeback. They are using statistical modelling to find which conservation measures work best. The aim is to protect the threatened species and support its recovery.",
+  "summaryAr": "يدرس باحثون كيفية مساعدة طائر الكابركيلي، وهو من أندر طيور اسكتلندا، على التعافي والعودة. ويستخدمون النمذجة الإحصائية لمعرفة إجراءات الحفاظ على الطبيعة الأكثر فاعلية. والهدف هو حماية هذا النوع المهدد ودعم تعافيه.",
+  "phrases": [
+   {
+    "en": "comeback",
+    "ar": "عودة / تعافٍ",
+    "note": "A return to success or to a stronger position."
+   },
+   {
+    "en": "conservation",
+    "ar": "الحفاظ على الطبيعة",
+    "note": "Protecting animals, plants and natural places."
+   },
+   {
+    "en": "threatened species",
+    "ar": "نوع مهدد",
+    "note": "A type of animal or plant at risk of disappearing."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/videos/c6205r54e8lqo?at_medium=RSS&at_campaign=rss"
+ }
+]
