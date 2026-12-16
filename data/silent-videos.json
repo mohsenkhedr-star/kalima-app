@@ -1222,11 +1222,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1287,11 +1282,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1352,11 +1342,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1415,11 +1400,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1480,11 +1460,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1545,11 +1520,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1610,11 +1580,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1675,11 +1640,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1740,11 +1700,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1805,11 +1760,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -1870,11 +1820,6 @@
     "trolley",
     "cart",
     "basket"
-   ],
-   [
-    "careful",
-    "busy",
-    "happy"
    ]
   ],
   "model": "A woman is shopping in a supermarket. She is choosing food and putting items in her trolley.",
@@ -2525,11 +2470,6 @@
     "water"
    ],
    [
-    "exercising",
-    "exercise",
-    "sport"
-   ],
-   [
     "relaxed",
     "fit",
     "healthy",
@@ -2582,11 +2522,6 @@
    [
     "pool",
     "water"
-   ],
-   [
-    "exercising",
-    "exercise",
-    "sport"
    ],
    [
     "relaxed",
@@ -2643,11 +2578,6 @@
     "water"
    ],
    [
-    "exercising",
-    "exercise",
-    "sport"
-   ],
-   [
     "relaxed",
     "fit",
     "healthy",
@@ -2700,11 +2630,6 @@
    [
     "pool",
     "water"
-   ],
-   [
-    "exercising",
-    "exercise",
-    "sport"
    ],
    [
     "relaxed",
@@ -2761,11 +2686,6 @@
     "water"
    ],
    [
-    "exercising",
-    "exercise",
-    "sport"
-   ],
-   [
     "relaxed",
     "fit",
     "healthy",
@@ -2818,11 +2738,6 @@
    [
     "pool",
     "water"
-   ],
-   [
-    "exercising",
-    "exercise",
-    "sport"
    ],
    [
     "relaxed",
@@ -2879,11 +2794,6 @@
     "water"
    ],
    [
-    "exercising",
-    "exercise",
-    "sport"
-   ],
-   [
     "relaxed",
     "fit",
     "healthy",
@@ -2936,11 +2846,6 @@
    [
     "pool",
     "water"
-   ],
-   [
-    "exercising",
-    "exercise",
-    "sport"
    ],
    [
     "relaxed",
@@ -2997,11 +2902,6 @@
     "water"
    ],
    [
-    "exercising",
-    "exercise",
-    "sport"
-   ],
-   [
     "relaxed",
     "fit",
     "healthy",
@@ -3052,11 +2952,6 @@
    [
     "pool",
     "water"
-   ],
-   [
-    "exercising",
-    "exercise",
-    "sport"
    ],
    [
     "relaxed",
@@ -4263,11 +4158,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4322,11 +4212,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4381,11 +4266,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4438,11 +4318,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4497,11 +4372,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4556,11 +4426,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4615,11 +4480,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4672,11 +4532,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -4731,11 +4586,6 @@
     "neat",
     "tidy",
     "clean"
-   ],
-   [
-    "busy",
-    "careful",
-    "happy"
    ]
   ],
   "model": "A woman is cleaning her home. She is tidying the room and making it neat and comfortable.",
@@ -6921,11 +6771,6 @@
     "water"
    ],
    [
-    "exercising",
-    "exercise",
-    "sport"
-   ],
-   [
     "relaxed",
     "fit",
     "healthy",
@@ -7036,11 +6881,6 @@
    [
     "pool",
     "water"
-   ],
-   [
-    "exercising",
-    "exercise",
-    "sport"
    ],
    [
     "relaxed",
