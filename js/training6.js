@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=4.11").then(function (r) {
+    return fetch("data/training6.json?v=4.17").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -26,16 +26,38 @@
   var FUNC = {};
   ("the a an is are was were be been being am to of in on for with and but or if this that it its they them their we our you your i my me he she his her him us as at by from not no can could should would will may might must have has had do does did than then so such more most other into about over after before between through when while who which what there here also very just because although however therefore").split(" ").forEach(function (w) { FUNC[w] = true; });
   var LINKERS = ["because","then","while","however","although","but","so","after","before","when","first","finally","meanwhile","suddenly","instead","also","for example","in my opinion","on the other hand"];
+  // Fair-marking fold (2026-12-16, same criteria as practice.js):
+  // contractions, UK/US spelling and number words vs digits all fold
+  // to one form, so a genuinely correct answer is never marked wrong
+  // for its spelling variant (cannot = can't, two = 2, colour = color).
+  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", spelt: "spelled", "i've": "i have", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will", "wasn't": "was not", "weren't": "were not", "hadn't": "had not", "mustn't": "must not", "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is", "you've": "you have", "they've": "they have", "he'll": "he will", "she'll": "she will", "they'll": "they will", oclock: "o'clock", enrolment: "enrollment", fulfil: "fulfill", manoeuvre: "maneuver", neighbourhood: "neighborhood", aeroplane: "airplane", whilst: "while", amongst: "among" };
+  var NUM_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000", first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12", twentieth: "20", thirtieth: "30" };
+  var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, tour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, acre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
+  function foldWord(x) {
+    if (SPELL_FOLD[x]) return SPELL_FOLD[x];
+    if (NUM_WORDS[x]) return NUM_WORDS[x];
+    var m = x.match(/^(\d+)(st|nd|rd|th)$/); if (m) return m[1];
+    if (/^\d+$/.test(x) || FOLD_KEEP[x]) return x;
+    if (/n't$/.test(x)) { var stem = x.slice(0, -3); return stem === "can" ? "cannot" : stem === "won" ? "will not" : stem + " not"; }
+    if (/'re$/.test(x)) return x.slice(0, -3) + " are";
+    if (/'ve$/.test(x)) return x.slice(0, -3) + " have";
+    if (/'ll$/.test(x)) return x.slice(0, -3) + " will";
+    if (/'m$/.test(x)) return x.slice(0, -2) + " am";
+    var w = x;
+    w = w.replace(/isation(s)?$/, "ization$1").replace(/ised$/, "ized").replace(/ising$/, "izing").replace(/ises$/, "izes");
+    if (w === x && /ise$/.test(w) && w.length >= 6) w = w.replace(/ise$/, "ize");
+    w = w.replace(/ysed$/, "yzed").replace(/ysing$/, "yzing").replace(/yse$/, "yze");
+    w = w.replace(/([^aeiou])our(s|ed|ing|ite|ites|able|ably)?$/, "$1or$2");
+    w = w.replace(/(cent|theat|lit|met|fib|spect|lust|calib|sombr|manoeuv)re(s)?$/, "$1er$2");
+    w = w.replace(/ll(ed|ing|er|ers|est)$/, "l$1");
+    w = w.replace(/ogue(s)?$/, "og$1");
+    return w;
+  }
   function norm(t) {
-    return " " + String(t || "").toLowerCase().replace(/[’‘]/g, "'")
-      .replace(/[^a-z0-9' ]+/g, " ")
-      .replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not")
-      .replace(/\bdon't\b/g, "do not").replace(/\bdoesn't\b/g, "does not")
-      .replace(/\bdidn't\b/g, "did not").replace(/\bit's\b/g, "it is")
-      .replace(/\bi'm\b/g, "i am").replace(/\bthere's\b/g, "there is")
-      .replace(/\bcentre\b/g, "center").replace(/\bneighbour/g, "neighbor")
-      .replace(/\bfavourite\b/g, "favorite").replace(/\borganise/g, "organize")
-      .replace(/\s+/g, " ").trim() + " ";
+    var w = String(t || "").toLowerCase().replace(/[’‘]/g, "'")
+      .replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
+      .join(" ").split(" ").filter(Boolean);
+    return " " + w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot") + " ";
   }
   function variants(w) {
     var out = [w]; if (!/^[a-z]+$/.test(w)) return out;

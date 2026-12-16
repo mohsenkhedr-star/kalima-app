@@ -933,11 +933,20 @@
     // chip once there is one); empty until then, so nothing flashes.
     var onboard = el("div", "onboard-slot");
     view.appendChild(onboard);
-    var day = new Date().getDate();
-    // Daily pick must always be a FREE dialogue (every 2nd per book — 50%,
-    // Task P), so a visitor without a subscription can actually open it.
+    // Daily pick (fixed 2026-12-16, Mohsen: it looked frozen day after
+    // day): the old formula used only the day-of-month (1-31) with a
+    // step of 7, so consecutive days landed a few dialogues apart in
+    // the same book and the pick repeated every month. Now the pick
+    // is a deterministic function of the full local date: days since
+    // epoch x 137 (coprime with the pool size), so it is stable all
+    // day, different tomorrow, jumps across books, and does not
+    // repeat until the whole free pool has cycled.
+    // Daily pick must always be a FREE dialogue (75% free), so a
+    // visitor without a subscription can actually open it.
     var freePool = KALIMA.content.filter(function (d) { return isFree(d); });
-    var pick = freePool[(day * 7) % freePool.length];
+    var nowD = new Date();
+    var epochDay = Math.floor(Date.UTC(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()) / 86400000);
+    var pick = freePool[((epochDay * 137) % freePool.length + freePool.length) % freePool.length];
     // v3.64 (Mohsen approved preview): highlighted placement box FIRST.
     var placementBox = el("section", "placement-hero");
     placementBox.setAttribute("aria-label", "اختبار تحديد المستوى");
@@ -1111,10 +1120,10 @@
      ["#/silent-speaking", "🎙️", "صِف الموقف", "Describe the Situation", "250 فيديو صامتًا (10 ثوانٍ) من أفلام ومسلسلات — شاهده ثم صِف الموقف بصوتك واحصل على درجتك"],
      ["#/ai-chat", "🤖", "دردشة وتصحيح مع مساعد ذكي", "AI Chat & Correction", "100 حوار: المساعد الذكي يسألك والمايك يفتح تلقائيًا، يصحّح جملتك بعد كل إجابة ويقولك الأفضل تقول إيه، لحد التقييم النهائي"],
      ["#/conversation", "📞", "مكالمة تليفونية مع شخصية", "Phone Call Role-Play", "50 موقفًا حقيقيًا: مكالمة صوتية مع نادل أو مدير أو طبيب، ترد بصوتك على كل سؤال وتحصل على درجتك في نهاية المكالمة"],
-     ["#/dictation", "🎧", "اسمع واكتب", "Listen & Write", "60 جملة بلهجات بريطانية وأمريكية وأسترالية وهندية — اكتب ما سمعته بالضبط"],
-     ["#/correct-sentence", "✏️", "صحّح الجملة", "Correct the Sentence", "60 جملة في كل منها خطأ قواعد واحد — صحّحه وتعلّم القاعدة"],
-     ["#/order-dialogue", "🔀", "رتّب الحوار", "Order the Dialogue", "30 حوارًا ملخبط الجمل — رتّبه بالترتيب الصحيح"],
-     ["#/guess-word", "🔍", "خمّن الكلمة من السياق", "Guess from Context", "60 فقرة: خمّن معنى الكلمة من السياق كما في IELTS وTOEFL"],
+     ["#/dictation", "🎧", "اسمع واكتب", "Listen & Write", "500 جملة بلهجات بريطانية وأمريكية وأسترالية وهندية — اكتب ما سمعته بالضبط"],
+     ["#/correct-sentence", "✏️", "صحّح الجملة", "Correct the Sentence", "500 جملة في كل منها خطأ قواعد واحد — صحّحه وتعلّم القاعدة"],
+     ["#/order-dialogue", "🔀", "رتّب الحوار", "Order the Dialogue", "500 حوار ملخبط الجمل — رتّبه بالترتيب الصحيح"],
+     ["#/guess-word", "🔍", "خمّن الكلمة من السياق", "Guess from Context", "500 فقرة: خمّن معنى الكلمة من السياق كما في IELTS وTOEFL"],
      ["#/challenge60", "⏱️", "تحدي 60 ثانية", "60-Second Challenge", "60 موضوعًا مفاجئًا: تحدث دقيقة كاملة من غير توقف واحصل على درجتك"],
      ["#/news", "📰", "أخبار اليوم", "Live News", "أخبار اليوم بالإنجليزية المبسطة مع عبارات من الميديا"],
      ["#/podcast", "🎧", "Podcast", "Podcast", "حلقات إنجليزية مبسطة مع النص والكلمات المفتاحية وأسئلة فهم"],
@@ -2511,7 +2520,7 @@
       fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=1016").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
-      fetch("data/pte.json?v=4.12").then(function (r) { return r.json(); }),
+      fetch("data/pte.json?v=4.17").then(function (r) { return r.json(); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
