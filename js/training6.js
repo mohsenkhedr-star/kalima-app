@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=4.17").then(function (r) {
+    return fetch("data/training6.json?v=4.20").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -104,8 +104,9 @@
       dp[x][y] = a[x-1] === b[y-1] ? dp[x-1][y-1] + 1 : Math.max(dp[x-1][y], dp[x][y-1]);
     return dp[a.length][b.length] / Math.max(a.length, b.length);
   }
+  function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
   function bar(label, v) {
-    return '<p>' + label + ': <b>' + v + '%</b></p><div class="t6-bar"><i style="width:' + v + '%"></i></div>';
+    return '<p>' + label + ': <b>' + pct(v) + '</b></p><div class="t6-bar"><i style="width:' + v + '%"></i></div>';
   }
   function save(key, id, score) {
     try { var p = JSON.parse(localStorage.getItem(key) || "{}"); p[id] = Math.max(p[id] || 0, score); localStorage.setItem(key, JSON.stringify(p)); } catch (e) {}
@@ -121,7 +122,7 @@
     (document.head || document.documentElement).appendChild(st);
   }
   function head(titleAr, titleEn, introAr) {
-    return '<h2 class="section-title">' + titleAr + ' · <span class="ltr">' + titleEn + '</span></h2>' +
+    return '<h2 class="section-title">' + titleAr + ' · <bdi class="ltr" dir="ltr">' + titleEn + '</bdi></h2>' +
       '<p class="en-sub ltr" dir="ltr">' + titleEn + '</p><div class="card"><p>' + introAr + '</p>';
   }
   function speakText(text, lang, rate) {
@@ -224,7 +225,7 @@
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.55 + 0.45 * g.ratio));
           scores.push(s);
           var fb = el.querySelector("#cv-fb");
-          fb.innerHTML = '<p>درجة هذا الرد: <b>' + s + '%</b>' +
+          fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
             (g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
@@ -234,7 +235,7 @@
             var total = Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length);
             bubble("t6-them", sc.character, total >= 70 ? "Great talking to you. Goodbye!" : "Thank you. Goodbye!");
             el.querySelector("#cv-hint").innerHTML = "";
-            fb.innerHTML += '<hr><p class="t6-score">درجتك في المحادثة: ' + total + '%</p><p class="muted">' +
+            fb.innerHTML += '<hr><p class="t6-score">درجتك في المحادثة: ' + pct(total) + '</p><p class="muted">' +
               (total >= 75 ? "محادثة قوية — أنجزتَ الموقف بطلاقة." : total >= 50 ? "محادثة جيدة — راجع الردود النموذجية وحاول موقفًا آخر." : "حاول مرة أخرى مستخدمًا التلميحات والردود النموذجية.") + "</p>";
             save("kalima-conversation", sc.id, total);
           }
@@ -282,13 +283,18 @@
         el.querySelector("#dt-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
         el.querySelector("#dt-check").addEventListener("click", function () {
           var text = el.querySelector("#dt-text").value;
-          var score = Math.round(100 * lcsScore(text, item.en));
           var want = norm(item.en).trim().split(" "), got = norm(text).trim().split(" ").filter(Boolean);
-          var missing = want.filter(function (w) { return got.indexOf(w) === -1; });
-          el.querySelector("#dt-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + score + '%</p>' +
+          var contentHit = want.some(function (w) { return !FUNC[w] && got.indexOf(w) !== -1; });
+          var score = contentHit ? Math.round(100 * lcsScore(text, item.en)) : 0;
+          var pool = got.slice(), missing = [];
+          want.forEach(function (w) { var i = pool.indexOf(w); if (i === -1) missing.push(w); else pool.splice(i, 1); });
+          var extra = pool;
+          el.querySelector("#dt-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p><b>الجملة الصحيحة:</b> <span class="ltr" dir="ltr">' + esc(item.en) + "</span></p>" +
             '<p class="muted">' + esc(item.ar) + "</p>" +
-            (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr">' + esc(missing.join(" · ")) + "</span></p>" : "<p>كتبتَ كل الكلمات — أحسنت!</p>") +
+            (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr" dir="ltr">' + esc(missing.join(" · ")) + "</span></p>" : "<p>كتبتَ كل الكلمات — أحسنت!</p>") +
+            (extra.length ? '<p><b>كلمات زائدة لم تُقَل:</b> <span class="ltr" dir="ltr">' + esc(extra.join(" · ")) + "</span></p>" : "") +
+            '<p class="muted small">💡 في الإملاء اكتب ما سمعته بالضبط، وانتبه خصوصًا للكلمات الصغيرة مثل <span class="ltr" dir="ltr">a / the / in / at</span> لأنها تغيّر المعنى.</p>' +
             '<p class="muted small">سمعتَها ' + plays + " مرة.</p>";
           save("kalima-dictation", "d" + idx, score);
         });
@@ -317,8 +323,9 @@
           var text = el.querySelector("#cs-text").value;
           var best = Math.max.apply(null, item.answers.map(function (a) { return lcsScore(text, a); }));
           var exact = item.answers.some(function (a) { return norm(text) === norm(a); });
-          var score = exact ? 100 : Math.round(100 * best * best);
-          el.querySelector("#cs-fb").innerHTML = '<hr><p class="t6-score">' + (exact ? "✅ صحيحة تمامًا!" : "درجتك: " + score + "%") + "</p>" +
+          var unchanged = norm(text) === norm(item.wrong);
+          var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
+          el.querySelector("#cs-fb").innerHTML = '<hr><p class="t6-score">' + (exact ? "✅ صحيحة تمامًا!" : unchanged ? "❌ لم تُصحّح الخطأ بعد — درجتك: " + pct(0) : "❌ ليست صحيحة تمامًا بعد — درجتك الجزئية: " + pct(score)) + "</p>" +
             '<p><b>التصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.answers[0]) + "</span>" +
             (item.answers.length > 1 ? '<br><b>صياغة صحيحة أخرى:</b> <span class="ltr" dir="ltr">' + esc(item.answers[1]) + "</span>" : "") + "</p>" +
             '<p><b>القاعدة:</b> ' + esc(item.ruleAr) + "</p>";
@@ -375,7 +382,7 @@
           var pairs = 0;
           for (var i = 0; i + 1 < chosen.length; i++) if (chosen[i + 1] === chosen[i] + 1) pairs++;
           var score = Math.round(100 * pairs / (item.lines.length - 1));
-          el.querySelector("#od-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + score + '%</p>' +
+          el.querySelector("#od-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             "<p><b>الترتيب الصحيح:</b></p>" + item.lines.map(function (l, i) {
               return '<p class="ltr" dir="ltr">' + (i + 1) + ". " + esc(l) + "</p>";
             }).join("");
@@ -463,13 +470,13 @@
           var linkers = LINKERS.filter(function (l) { return norm(text).indexOf(" " + l + " ") !== -1; }).length;
           var distinct = {}; words.forEach(function (w) { if (w.length > 3 && !FUNC[w]) distinct[w] = true; });
           var range = Math.min(1, 0.5 * Math.min(1, linkers / 4) + 0.5 * Math.min(1, Object.keys(distinct).length / 45));
-          var score = Math.round(100 * (0.45 * f.ratio + 0.35 * g.ratio + 0.20 * range) * (0.6 + 0.4 * g.ratio));
-          el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + score + '%</p>' +
+          var score = Math.round(100 * (0.45 * f.ratio + 0.35 * g.ratio + 0.20 * range));
+          el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
             bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +
             bar("المحتوى — نقاط الموضوع (35%)", Math.round(g.ratio * 100)) +
             bar("تنوّع اللغة وكلمات الربط (20%)", Math.round(range * 100)) +
-            (g.missed.length ? '<p><b>كلمات كان يجب أن تستخدمها:</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
+            (g.missed.length ? '<p><b>أفكار إضافية يمكنك استخدامها (أي صياغة بنفس المعنى تُحتسب):</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
           save("kalima-challenge60", "t" + idx, score);
         });
       }

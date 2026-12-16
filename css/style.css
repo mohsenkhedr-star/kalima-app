@@ -42,7 +42,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); bord
    under a dir=ltr ancestor, which never matches on this dir=rtl page, so
    every .ltr English sentence — incl. the exam-bank card — rendered
    right-aligned.) */
-.ltr { direction: ltr; text-align: left; }
+.ltr { direction: ltr; text-align: left; unicode-bidi: isolate; }
 
 /* header / nav */
 header.topbar {
@@ -1007,3 +1007,5 @@ body.route-home .stats-strip{gap:.55rem}
   padding: 0;
   accent-color: var(--teal-3);
 }
+
+footer.site .muted { color: inherit; opacity: .88; }
