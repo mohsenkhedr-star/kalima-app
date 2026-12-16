@@ -3638,7 +3638,18 @@ var WRITING_HARD = [
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
     el.appendChild(mkEl("p", "muted", "25 سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي 7 دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
     var start = mkEl("div", "card center");
-    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p><button class='btn btn-gold' id='pl-start'>إبدأ الاختبار</button>";
+    // Optional email capture for automatic reminder/congratulations mail.
+    // Shown ONLY when the reminders worker is deployed (config endpoint
+    // set) — until then nothing is asked and nothing is collected.
+    var emailEndpoint = (window.KALIMA_CONFIG && KALIMA_CONFIG.EMAIL_REMINDERS_ENDPOINT) || "";
+    var signedInEmail = (window.Auth && Auth.user && Auth.user.email) || "";
+    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p>" +
+      (emailEndpoint
+        ? "<p class='small muted'>اترك بريدك الإلكتروني (اختياري) لنذكّرك إن لم تُكمل الاختبار ونرسل لك تهنئة ونتيجتك عند الإكمال. سنرسل رسالة تأكيد أولًا، ويمكنك إلغاء الاشتراك في أي وقت.</p>" +
+          "<p><input type='email' id='pl-email' dir='ltr' placeholder='you@example.com' value='" + esc(signedInEmail) + "' style='max-width:320px;width:100%'></p>" +
+          "<p class='small'><label><input type='checkbox' id='pl-email-consent'> أوافق على تلقّي رسائل KALIMA الخاصة باختبار المستوى</label></p>"
+        : "") +
+      "<button class='btn btn-gold' id='pl-start'>إبدأ الاختبار</button>";
     el.appendChild(start);
 
     // Round 3.3 (bug 2): the last completed result survives navigation and
@@ -4082,9 +4093,26 @@ var WRITING_HARD = [
       return shuffledQs;
     }
 
+    var placementAttemptId = null;
     start.querySelector("#pl-start").addEventListener("click", function () {
       if (window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
       if (window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
+      // Automatic emails: register the attempt only with explicit consent
+      // + a valid email. Fire-and-forget — never blocks the test.
+      try {
+        var emEl = start.querySelector("#pl-email");
+        var csEl = start.querySelector("#pl-email-consent");
+        var em = emEl ? emEl.value.trim().toLowerCase() : "";
+        if (emailEndpoint && csEl && csEl.checked && /.+@.+\..+/.test(em)) {
+          placementAttemptId = "att-" + Date.now().toString(36) + "-" +
+            Math.random().toString(36).slice(2, 10);
+          fetch(emailEndpoint + "/start", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: em, consent: true, attemptId: placementAttemptId }),
+            keepalive: true
+          }).catch(function () {});
+        }
+      } catch (e) {}
       var qs = buildQuestions();
       if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
       var idx = 0, answers = [];
@@ -4678,6 +4706,16 @@ var WRITING_HARD = [
           skippedN: skippedN, recDay: recDay, answers: answers, at: Date.now() };
         if (window.fbq) { try { fbq("trackCustom", "PlacementComplete", { level: level, pct: pct }); } catch (e) {} }
         if (window.gtag) { try { gtag("event", "placement_complete", { level: level, pct: pct, skipped: skippedN }); } catch (e) {} }
+        // Congratulations email + cancels the abandonment reminder.
+        try {
+          if (emailEndpoint && placementAttemptId) {
+            fetch(emailEndpoint + "/complete", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ attemptId: placementAttemptId, level: level, pct: pct }),
+              keepalive: true
+            }).catch(function () {});
+          }
+        } catch (e) {}
         Store.savePlacement(level, pct);
         // Round 3.3 (bug 2): save the FULL result so the results screen
         // (pie, equivalents, per-skill feedback + guidance) can be restored

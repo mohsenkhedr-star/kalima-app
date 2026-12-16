@@ -5,6 +5,11 @@
 // spread, Task P round 3.3); full access = $2.99 USD / MONTH subscription
 // (provider undecided, NOT Payhip). Payhip stays only for e-book sales.
 window.KALIMA_CONFIG = {
+  // Placement email reminders worker (Cloudflare). EMPTY = feature off:
+  // no email field is shown and nothing is collected. Set to the deployed
+  // worker origin (e.g. "https://kalima-email.xxx.workers.dev") only after
+  // the worker + Resend domain verification are live and test-sent.
+  EMAIL_REMINDERS_ENDPOINT: "https://kalima-email.mohsen-khedr.workers.dev",
   LIVE_BASE: "https://mohsenkhedr-star.github.io/real-english-in-pictures",
   PAYHIP_STORE: "https://payhip.com/kalimaenglish",
   FREE_EVERY: 2, // every 2nd dialogue per book is free (50%, deterministic spread)
