@@ -976,3 +976,24 @@ body.route-home .stats-strip{gap:.55rem}
 .cta-hero .btn-daily-phrases{font-size:clamp(1.28rem,2.4vw,1.5rem);font-weight:900;line-height:1.35;padding:.72em 1.25em;max-width:460px;white-space:normal;text-align:center}
 .cta-hero .btn-daily-phrases .en-gloss{font-size:.82em}
 @media(max-width:560px){.cta-hero .btn-daily-phrases{font-size:1.22rem;max-width:100%}}
+
+/* v4.16: keep the placement email-consent checkbox on the same centered
+   RTL line as its label (the global input width otherwise isolates it). */
+.pl-consent-row { text-align: center; }
+.pl-consent-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  max-width: 100%;
+  cursor: pointer;
+  text-align: center;
+}
+.pl-consent-label input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--teal-3);
+}

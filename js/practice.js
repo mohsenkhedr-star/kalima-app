@@ -704,7 +704,7 @@
     { id: "read-aloud", titleEn: "Read Aloud", titleAr: "اقرأ بصوت عالٍ", skill: "Speaking", desc: "اقرأ الجملة بصوت عالٍ واحصل على درجتك كلمة كلمة.", icon: "📖" },
     { id: "repeat-sentence", titleEn: "Repeat the Sentence", titleAr: "كرر الجملة", skill: "Listening", desc: "استمع إلى الجملة مرة واحدة، ثم كررها من ذاكرتك.", icon: "🔁" },
     { id: "vocab-review", titleEn: "Vocabulary Review", titleAr: "مراجعة المفردات", skill: "Vocabulary", desc: "بطاقات جميع الأفعال المركبة والتعابير — 20 في الصفحة.", icon: "🃏" },
-    { id: "challenge", titleEn: "Challenge Test", titleAr: "اختبار التحدي", skill: "Mixed", desc: "اختبار مختلط 14 سؤال من كل الكتب — قراءة وكتابة واستماع ونطق.", icon: "🏆" },
+    { id: "challenge", titleEn: "Challenge Test", titleAr: "اختبار التحدي", skill: "Mixed", desc: "اختبار مختلط من 14 سؤالًا، مبني على محتوى غني من كل الأقسام، ويقيس المهارات الأربع: الاستماع والتحدث والقراءة والكتابة.", icon: "🏆" },
   ];
   function modeById(id) {
     for (var i = 0; i < MODES.length; i++) if (MODES[i].id === id) return MODES[i];
@@ -3643,11 +3643,11 @@ var WRITING_HARD = [
     // set) — until then nothing is asked and nothing is collected.
     var emailEndpoint = (window.KALIMA_CONFIG && KALIMA_CONFIG.EMAIL_REMINDERS_ENDPOINT) || "";
     var signedInEmail = (window.Auth && Auth.user && Auth.user.email) || "";
-    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على حوارات من كل الكتب.</p>" +
+    start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على محتوى غني من كل الأقسام، وتقيس المهارات الأربع: الاستماع والتحدث والقراءة والكتابة.</p>" +
       (emailEndpoint
         ? "<p class='small muted'>اترك بريدك الإلكتروني (اختياري) لنذكّرك إن لم تُكمل الاختبار ونرسل لك تهنئة ونتيجتك عند الإكمال. سنرسل رسالة تأكيد أولًا، ويمكنك إلغاء الاشتراك في أي وقت.</p>" +
           "<p><input type='email' id='pl-email' dir='ltr' placeholder='you@example.com' value='" + esc(signedInEmail) + "' style='max-width:320px;width:100%'></p>" +
-          "<p class='small'><label><input type='checkbox' id='pl-email-consent'> أوافق على تلقّي رسائل KALIMA الخاصة باختبار المستوى</label></p>"
+          "<p class='small pl-consent-row'><label class='pl-consent-label'><input type='checkbox' id='pl-email-consent'> أوافق على تلقّي رسائل KALIMA الخاصة باختبار المستوى</label></p>"
         : "") +
       "<button class='btn btn-gold' id='pl-start'>إبدأ الاختبار</button>";
     el.appendChild(start);
@@ -5354,7 +5354,7 @@ var WRITING_HARD = [
     stopAudio();
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبار التحدي 🏆", "Challenge Test")));
-    el.appendChild(mkEl("p", "muted", "14 سؤالًا مختلطًا من كل الكتب: 6 أسئلة فهم، 4 «املأ الفراغ» (أفعال مركبة)، 2 «رتّب الحوار» بعد الاستماع إليه، 2 «سجّل وقارن». تُحفَظ النتيجة في تقدّمك."));
+    el.appendChild(mkEl("p", "muted", "14 سؤالًا مختلطًا مبنيًا على محتوى غني من كل الأقسام ويقيس المهارات الأربع (الاستماع والتحدث والقراءة والكتابة): 6 أسئلة فهم، 4 «املأ الفراغ» (أفعال مركبة)، 2 «رتّب الحوار» بعد الاستماع إليه، 2 «سجّل وقارن». تُحفَظ النتيجة في تقدّمك."));
     var start = mkEl("div", "card center");
     start.innerHTML = "<p>جاهز؟ خذ نفسًا عميقًا وإبدأ 😄</p><button class='btn btn-gold' id='ch-start'>إبدأ التحدي</button>";
     el.appendChild(start);
