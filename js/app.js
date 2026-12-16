@@ -1134,7 +1134,7 @@
      ["#/phrasals", "⚡", "أفعال مركبة", "Phrasal Verbs", arDigits(phrasalList().length) + " فعل مركب بالمعنى والمثال — ابحث واستمع وتعلّم"],
      ["#/collocations", "🧩", "تراكيب ثابتة", "Collocations", arDigits((KALIMA.collocations || []).length) + " تركيب شائع بالمعنى والمثال — تحدّث كما يتحدث أهل اللغة"],
      ["#/idioms", "💡", "تعابير اصطلاحية", "Idioms", arDigits(idiomList().length) + " تعبير اصطلاحي بالمعنى والمثال — تحدّث بطبيعية أهل اللغة"],
-     ["#/exam", "🎓", "تدريب الامتحانات", "Exam Practice", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi dir="ltr">IELTS / TOEFL / PTE</bdi>"]]
+     ["#/exam", "🎓", "تدريب الامتحانات", "Exam Practice", arDigits((KALIMA.pte || []).length) + " سؤال تدريب على اختبارات <bdi dir='ltr'>IELTS / TOEFL / PTE</bdi>"]]
       .forEach(function (c) {
         var card = el("div", "card mode-card");
         card.innerHTML = "<span class='card-icon'>" + (CARD_ICONS[c[0]] || c[1]) + "</span><h3>" + c[2] + "</h3><p class='en-sub'>" + c[3] + "</p><p class='muted'>" + c[4] + "</p>";
