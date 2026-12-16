@@ -585,7 +585,7 @@
     });
     var phraseSpeaker = phraseLine >= 0 ? clip.lines[phraseLine].speaker : "";
     // Words as written (canonical units would inflate the hint: "can't" -> 2).
-    var phraseWords = String(clip.question.phrase || "").trim().split(/\s+/).filter(Boolean).length;
+    var phraseWords = words(clip.question.phrase || "").length; // folded count = scoring count (That's = that is)
 
     var h = '<div><span class="news-badge" style="background:#6d28d9">' + esc(clip.kindAr) + '</span> ' +
       '<span class="news-badge" style="background:#0e7490">' + esc(clip.level) + '</span></div>' +

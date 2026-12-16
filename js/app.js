@@ -1006,7 +1006,7 @@
     }
     cells += statCell((KALIMA.pte || []).length, "سؤال تدريب", "Exam questions", "#/exam") +
       statCell(pvCount, "فعل مركب", "Phrasal verbs", "#/phrasals") +
-      statCell((KALIMA.collocations || []).length, "تركيب ثابت", "Collocations", "#/collocations") +
+      ((KALIMA.collocations || []).length ? statCell(KALIMA.collocations.length, "تركيب ثابت", "Collocations", "#/collocations") : "") +
       statCell(idCount, "تعبير", "Idioms", "#/idioms") +
       statCell((KALIMA.content || []).length, "حوار", "Dialogues", "#/books") +
       '<a class="stats-cell" href="#/podcast" aria-label="حلقة Podcast"><div class="stats-num" id="stats-podcast">…</div><div class="stats-label">حلقة Podcast</div><div class="en-sub">Podcast episodes</div></a>';
@@ -1062,8 +1062,8 @@
         b.addEventListener("click",function(){
           var ok=b.getAttribute("data-id")===q.id, fb=body.querySelector(".minute-fb");
           fb.hidden=false;
-          fb.innerHTML= ok? "✅ أحسنت! المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على المزيد ←</a>"
-                         : "❌ ليست هذه. المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على المزيد ←</a>";
+          fb.innerHTML= ok? "✅ أحسنت! المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على عبارات أكثر ←</a>"
+                         : "❌ ليست هذه — اختيارك كان معنى عبارة أخرى. المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على عبارات أكثر ←</a>";
           body.querySelectorAll(".minute-opt").forEach(function(x){x.disabled=true;});
         });
       });

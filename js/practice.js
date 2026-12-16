@@ -4142,7 +4142,7 @@ var WRITING_HARD = [
         // Round 3.14: show this question's level on every question screen
         // (small bilingual label). "المستوى" first, then the level name in
         // Arabic + English + its CEFR range.
-        stage.appendChild(mkEl("p", "muted q-level", "المستوى: " + (q.cefr ? q.cefr + " · " : "") + levelChip(q.level || "Intermediate")));
+        stage.appendChild(mkEl("p", "muted q-level", "المستوى: " + levelChip(q.cefr || q.level || "Intermediate")));
         var box = mkEl("div", "card placement-q");
         box.innerHTML = "<p class='quiz-q'><b>" + esc(q.prompt) + "</b></p>" +
           // Round 3.2 (bug 5): never render promptEn when it equals prompt.

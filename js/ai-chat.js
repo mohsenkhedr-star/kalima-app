@@ -110,7 +110,16 @@
     [/\bme and my friend\b/gi, "my friend and I", "نقول my friend and I في أول الجملة"],
     [/\bvery much happy\b/gi, "very happy", "نقول very happy من غير much"],
     [/\bhow much people\b/gi, "how many people", "people تُعدّ فنقول how many"],
-    [/\bhow many money\b/gi, "how much money", "money لا تُعدّ فنقول how much"]
+    [/\bhow many money\b/gi, "how much money", "money لا تُعدّ فنقول how much"],
+    [/\bi (has|does|is|are|was)\b/gi, function(m,v){return "I "+({has:"have",does:"do",is:"am",are:"am",was:"was"})[v.toLowerCase()];}, "مع I نقول have / do / am"],
+    [/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
+    [/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/y$/.test(b)?b.slice(0,-1)+"ies":/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع he/she/it الفعل يأخذ s"],
+    [/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=b==="has"?"have":/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد doesn't/don't/didn't الفعل في المصدر من غير s"],
+    [/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/gi, "$1 a $2 $3", "قبل المهنة/الوصف المفرد نحتاج a (a complete beginner)"],
+    [/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/gi, "$1 a $2", "قبل المهنة المفردة نحتاج a (I am a student)"],
+    [/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/gi, function(m,v){return "have never "+({drive:"driven",go:"gone",see:"seen",eat:"eaten",try:"tried",visit:"visited",fly:"flown",swim:"swum"})[v.toLowerCase()];}, "مع never للتجربة نستخدم المضارع التام: have never + التصريف الثالث (have never driven)"],
+    [/\b(you|we|they) is\b/gi, "$1 are", "مع you/we/they نقول are"],
+    [/\b(he|she|it) are\b/gi, "$1 is", "مع he/she/it نقول is"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -228,11 +237,12 @@
           bubble("ai-me", "You", text);
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 14);
           var corr = correctSentence(text);
-          var accuracy = corr.notes.length ? Math.max(0.4, 1 - 0.2 * corr.notes.length) : 1;
+          var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.55 + 0.45 * g.ratio));
+          if (corr.notes.length) s = Math.min(s, 79); // a grammar error can never read as "correct" (human test 2026-12-17)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";
-          fb.innerHTML = "<p>" + (s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
+          fb.innerHTML = "<p>" + (corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
             ' <b class="ltr" dir="ltr">' + esc(t.model) + "</b></p>" +
             (corr.notes.length ? "<p><b>جملتك بعد التصحيح:</b> <span class='ltr' dir='ltr'>" + esc(corr.corrected) + "</span><br><span class='muted'>" + esc(corr.notes.join(" · ")) + "</span></p>" : "") +
             (g.missed.length ? "<p><b>كلمات كان يجب أن تستخدمها:</b> <span class='ltr'>" + esc(g.missed.map(function (x) { return x.slice(0, 3).join(" / "); }).join(" · ")) + "</span></p>" : "") +

@@ -104,6 +104,26 @@
       dp[x][y] = a[x-1] === b[y-1] ? dp[x-1][y-1] + 1 : Math.max(dp[x-1][y], dp[x][y-1]);
     return dp[a.length][b.length] / Math.max(a.length, b.length);
   }
+
+  // Common grammar-error check (human test 2026-12-17: "I has … I loves"
+  // scored 100%). Returns Arabic notes; any note caps the reply below 80
+  // and the feedback explains the rule instead of praising the error.
+  function grammarNotes(text) {
+    var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
+    function has(re, note) { if (re.test(t)) notes.push(note); }
+    has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
+    has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
+    has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/, "مع he/she/it الفعل يأخذ s (he works)");
+    has(/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
+    has(/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/, "قبل الوصف المفرد نحتاج a (a complete beginner)");
+    has(/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/, "قبل المهنة المفردة نحتاج a (I am a student)");
+    has(/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/, "مع never للتجربة: have never + التصريف الثالث (have never driven)");
+    has(/\b(you|we|they) (is|was)\b/, "مع you/we/they نقول are / were");
+    has(/\b(he|she|it) are\b/, "مع he/she/it نقول is");
+    has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
+    has(/\b(informations|advices|peoples|childs)\b/, "information/advice لا تُجمع، وpeople/children جمع أصلًا");
+    return notes;
+  }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
   function bar(label, v) {
     return '<p>' + label + ': <b>' + pct(v) + '</b></p><div class="t6-bar"><i style="width:' + v + '%"></i></div>';
@@ -223,10 +243,12 @@
           bubble("t6-me", "You", text);
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.55 + 0.45 * g.ratio));
+          var gNotes = grammarNotes(text);
+          if (gNotes.length) s = Math.min(s, 79 - 5 * (gNotes.length - 1));
           scores.push(s);
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
+            (gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           turn++;
@@ -488,6 +510,6 @@
     renderConversation: renderConversation, renderDictation: renderDictation,
     renderCorrect: renderCorrect, renderOrder: renderOrder,
     renderGuess: renderGuess, renderChallenge60: renderChallenge60,
-    _test: { norm: norm, scoreGroups: scoreGroups, fluencyOf: fluencyOf, lcsScore: lcsScore }
+    _test: { norm: norm, scoreGroups: scoreGroups, fluencyOf: fluencyOf, lcsScore: lcsScore, grammarNotes: grammarNotes }
   };
 })();

@@ -95,7 +95,7 @@
     var hasVerb = words.some(function (w) {
       return /^(is|are|was|were|am|be|been|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w);
     });
-    var lengthF = Math.min(1, words.length / 28);           // ~28+ words = full length credit
+    var lengthF = Math.min(1, words.length / 40);           // prompt asks 40-80 words; below 40 cannot be 100% fluency
     var funcF = Math.min(1, funcRatio / 0.22);
     var fluency = lengthF * (0.35 + 0.65 * funcF) * (hasVerb ? 1 : 0.4);
     var linkers = LINKERS.filter(function (l) { return t.indexOf(" " + l + " ") !== -1; }).length;
@@ -191,7 +191,7 @@
             bar("المحتوى — النقاط الأساسية للموقف (60%)", r.content) +
             bar("الطلاقة والترابط (25%)", r.fluency) +
             bar("تنوّع اللغة (15%)", r.range) +
-            '<p><b>الكلمات التي استخدمتها فعلًا من نقاط الموقف:</b> <span class="ltr">' + esc(r.hit.map(function (g) { return g[0]; }).join(" · ") || "—") + '</span></p>' +
+            '<p><b>نقاط الموقف التي غطّيتها (بأي صياغة بنفس المعنى):</b> <span class="ltr">' + esc(r.hit.map(function (g) { return g[0]; }).join(" · ") || "—") + '</span></p>' +
             (r.missed.length ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> <span class="ltr">' +
               esc(r.missed.map(function (g) { return g.slice(0, 3).join(" / "); }).join(" · ")) + '</span></p>'
               : '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> غطّيتها كلها — أحسنت!</p>') +
