@@ -123,7 +123,17 @@
       if (all[i] == null) continue;
       var ca = canonAnswer(all[i]);
       if (!ca) continue;
-      if (cv === ca || pluralCanon(cv) === pluralCanon(ca)) return true;
+      if (cv === ca) return true;
+      // Plural folding only for one-word answers: in a full sentence the
+      // last word's -s is grammar (likes vs like), not a plural variant.
+      if (cv.indexOf(" ") === -1 && ca.indexOf(" ") === -1 && pluralCanon(cv) === pluralCanon(ca)) return true;
+      // Same-length sentence with a genuine synonym swapped in (very ->
+      // really) is a correct answer, not an 80% similarity score.
+      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad"], glad: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"] };
+      var vw = cv.split(" "), aw2 = ca.split(" ");
+      if (vw.length === aw2.length && vw.length > 1 && vw.every(function (w, i) {
+        return w === aw2[i] || (SYN_EQ[w] || []).indexOf(aw2[i]) !== -1 || (SYN_EQ[aw2[i]] || []).indexOf(w) !== -1;
+      })) return true;
       var tw = cv.split(" "), aw = ca.split(" ");
       var longer = tw.length > aw.length ? tw : aw, shorter = tw.length > aw.length ? aw : tw;
       if (longer.length > shorter.length &&
@@ -1271,7 +1281,7 @@
   }
   function levelChip(l) {
     var s = SITE_LEVELS[l] || SITE_LEVELS.Intermediate;
-    return s.ar + " · " + s.en + " (" + s.cefr + ")";
+    return s.cefr; // CEFR only — never a difficulty word (Mohsen rule)
   }
   // Level descriptions in formal Arabic (فصحى) + English — used on the
   // placement result screen. The rest of the site stays in Egyptian dialect.
@@ -4301,11 +4311,11 @@ var WRITING_HARD = [
           var tDone = false;
           function tFinish(sc, heard, skipped) {
             if (tDone) return; tDone = true;
-            var okT = sc >= 80;
+            var okT = q.category === "correct-sentence" ? sc >= 100 : sc >= 80;
             answers.push({ skill: q.skill, level: q.level, ok: okT, score: sc, skipped: !!skipped,
               detail: { kind: q.category, label: q.prompt, heard: heard || "", correct: item.answer, score: sc } });
             fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, item.answer,
-              "درجتك: <b>" + sc + "%</b>." + (item.explainAr ? " " + esc(item.explainAr) : "") + (item.meaningAr ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
+              (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr ? " " + esc(item.explainAr) : "") + (item.meaningAr ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
               "Your score: <b>" + sc + "%</b>.", false, "");
             fb.className = "quiz-feedback " + (okT ? "ok" : "no");
             tin.disabled = true; tBtn.disabled = true; tSkip.disabled = true;
@@ -5207,11 +5217,20 @@ var WRITING_HARD = [
           var ok = answerAccepted(v, item);
           var simScore = (item.type === "Dictation" || item.type === "Correct the Sentence")
             ? App.scoreText(v, item.answer).score : (ok ? 100 : 0);
-          if (simScore >= 80) ok = true;
+          // Dictation is transcription (similarity is the skill); a
+          // Correct-the-Sentence answer is correct only when it truly
+          // matches an accepted correction — 83% similar can still be
+          // grammatically wrong ("doesn't likes").
+          if (item.type === "Dictation" && simScore >= 80) ok = true;
+          if (ok) simScore = 100;
           var alsoTxt = (item.accept && item.accept.length)
             ? " <span class='muted'>(وتُقبل أيضًا: <b class='ltr'>" + esc(item.accept.slice(0, 4).join(" / ")) + "</b>)</span>" : "";
-          fb.innerHTML = ok ? "✓ صحيح! إجابتك مقبولة: <b class='ltr'>" + esc(v) + "</b>" + alsoTxt
-            : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt;
+          var teachTxt = (item.explainAr ? "<br>" + esc(item.explainAr) : "") +
+            (item.meaningAr ? "<br>المعنى: «" + esc(item.meaningAr) + "»" : "");
+          fb.innerHTML = (ok ? "✓ صحيح! إجابتك مقبولة: <b class='ltr'>" + esc(v) + "</b>" + alsoTxt
+            : (item.type === "Correct the Sentence" && simScore > 0
+                ? "✗ ليست صحيحة تمامًا بعد — درجة جزئية: <b>" + simScore + "%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt
+                : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)) + teachTxt;
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
           save(simScore);
         });
