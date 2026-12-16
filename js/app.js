@@ -1254,12 +1254,25 @@
       vw.innerHTML = "";
       if (vi >= vids.length) {
         // No video at all: animate the scene picture (slow Ken Burns pan)
-        // so the page never looks dead while the audio plays.
+        // so the page never looks dead while the audio plays. Dialogues
+        // without a scene picture (787 of 1016 have no media entry) get a
+        // branded fallback panel instead of a broken img on black.
+        if (!media.scene) { sceneFallback(); return; }
         var img = el("img", "scene kenburns");
-        img.src = media.scene || "";
         img.alt = d.titleEn;
+        img.addEventListener("error", sceneFallback);
+        img.src = media.scene;
         vw.appendChild(img);
         return;
+      }
+      function sceneFallback() {
+        vw.innerHTML = "";
+        var fb = el("div", "scene-fallback");
+        fb.innerHTML =
+          '<img class="scene-fallback-logo" src="assets/logo-k.png" alt="">' +
+          '<p class="scene-fallback-title">' + esc(d.titleAr || d.titleEn) + "</p>" +
+          '<p class="scene-fallback-en" dir="ltr">' + esc(d.titleEn || "") + "</p>";
+        vw.appendChild(fb);
       }
       var v = document.createElement("video");
       v.src = vids[vi];

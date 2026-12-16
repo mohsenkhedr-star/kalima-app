@@ -116,6 +116,16 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 1rem; text-alig
 /* Ken Burns fallback: when a dialogue has no video at all, the scene picture
    slowly pans/zooms so the page never looks dead while the audio plays. */
 .video-wrap img.scene.kenburns { animation: kenburns 26s ease-in-out infinite alternate; }
+/* Branded fallback for dialogues with no scene picture: teal/gold panel
+   with the K logo and the dialogue title — never a black rectangle. */
+.scene-fallback { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; text-align: center; padding: 2rem 1rem; background: radial-gradient(circle at 50% 30%, var(--teal-3) 0%, var(--teal-2) 55%, var(--teal) 100%); border: 2px solid var(--gold-2); border-radius: var(--radius); }
+.scene-fallback-logo { width: 84px; height: 84px; object-fit: contain; }
+.scene-fallback-title { color: #fff; font-size: 1.6rem; font-weight: 800; margin: 0; }
+.scene-fallback-en { color: var(--gold-soft); font-size: 1.1rem; font-weight: 700; margin: 0; }
+/* Revealed correct answer (guess-the-word): the generic disabled dimming
+   (.btn:disabled opacity .55) washed the gold box out — keep it full
+   strength with dark text so it is clearly readable. */
+.btn.t6-correct, .btn.t6-correct:disabled { opacity: 1; background: var(--gold-2); color: #062726; border: 2px solid var(--gold); box-shadow: 0 0 0 2px rgba(201,162,39,.35); cursor: default; }
 @keyframes kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
 .line-row { border: 1px solid var(--line); border-radius: 12px; padding: .85rem 1rem; margin-bottom: .6rem; background: #fff; }
 .line-row.active { border-color: var(--gold); background: #fffdf0; }

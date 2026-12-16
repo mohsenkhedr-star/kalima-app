@@ -413,7 +413,7 @@
             answered++; if (x.ok) { right++; streak++; } else streak = 0;
             el.querySelectorAll("#gw-opts button").forEach(function (bb, i) {
               bb.disabled = true;
-              if (opts[i].ok) bb.classList.add("btn-gold");
+              if (opts[i].ok) bb.classList.add("btn-gold", "t6-correct");
             });
             el.querySelector("#gw-fb").innerHTML = '<hr><p class="t6-score">' + (x.ok ? "✅ صحيحة!" : "❌ ليست هذه") + "</p>" +
               '<p><b>المعنى الصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.options[item.answer]) + "</span></p>" +
