@@ -325,11 +325,11 @@
     has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
     has(/\b(informations|advices|peoples|childs|childrens)\b/, "information/advice لا تُجمع، وpeople/children جمع أصلًا");
     // Modal + verb-s ("can't swims", "may works"): base form after a modal.
-    has(/\b(can't|cannot|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|focuses)\b/, "بعد can/can't/may/will الفعل في المصدر من غير s (can't swim)");
+    has(/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|focuses|borrows|washes|cleans|wears|becomes|trains|pays|buys|sells|meets|visits|arrives|leaves|returns|happens)\b/, "بعد can/can't/may/will الفعل في المصدر من غير s (can't swim)");
     // Plural subject + verb-s ("people goes", "children plays", "families brings").
     has(/\b(people|children|families|students|teachers|parents|friends|neighbours|neighbors|visitors|guests|workers|drivers) (goes|comes|plays|brings|likes|loves|wants|needs|works|lives|speaks|studies|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|swims|moves|plans)\b/, "مع الجمع (people/children/families) الفعل من غير s");
-    has(/\b(he|she|it) (paint|use|focus|draw|sing|dance|cook|clean|open|close|look|seem|stay|wait|speak|listen)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
-    has(/\b(woman|man|girl|boy|artist|teacher|student) (paint|use|draw|sing|dance|cook|look|seem|stay|wait|work|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|try|eat|drink|sleep|come|go|love|like|want|need)\b/, "مع الفاعل المفرد الفعل يأخذ s (a woman paints)");
+    has(/\b(he|she|it) (paint|use|focus|draw|sing|dance|cook|clean|open|close|look|seem|stay|wait|speak|listen|wash|wear|become|borrow|pay|buy|sell|meet|visit|arrive|leave|return|happen|train|swim|run|walk|talk|ask|answer|call|show|give|send|bring|keep|hold|stand|sit|smile|laugh|cry)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
+    has(/\b(woman|man|girl|boy|artist|teacher|student) (paint|use|draw|sing|dance|cook|look|seem|stay|wait|work|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|try|eat|drink|sleep|come|go|love|like|want|need|wash|clean|wear|become|borrow|pay|buy|sell|meet|visit|arrive|leave|return|happen|train|swim|run|walk|talk|ask|answer|call|show|give|send|bring|keep|hold|stand|sit|smile|laugh|cry|listen|open|close)\b/, "مع الفاعل المفرد الفعل يأخذ s (a woman paints)");
     has(/\b(am|is|are) (focus|concentrate|paint|draw|work|study|play|cook|clean|wait|look)\b/, "بعد is/are نحتاج -ing للفعل الجاري (she is focused / is focusing)");
     has(/\ba (easel|artist|umbrella|hour|apple|orange|egg|idea|office|engineer)\b/, "قبل صوت متحرك نقول an لا a (an easel)");
     has(/\bi (plans|paints|swims|moves|brings)\b/, "مع I الفعل من غير s (I plan)");
@@ -456,7 +456,7 @@
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
           var gNotes = grammarNotes(text);
-          if (gNotes.length) s = Math.min(s, 79 - 5 * (gNotes.length - 1));
+          if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 59 : gNotes.length === 2 ? 68 : 79);
           scores.push(s);
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
@@ -746,7 +746,7 @@
           // addressing the topic caps the mark however fluent it is.
           var score = Math.round(rawScore * (0.3 + 0.7 * g.ratio));
           var gNotes = grammarNotes(text);
-          if (gNotes.length) score = Math.min(score, 79 - 5 * (gNotes.length - 1));
+          if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 59 : gNotes.length === 2 ? 68 : 79);
           el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
             bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +
