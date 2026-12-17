@@ -112,7 +112,61 @@
     "family": ["parents", "children", "relatives"],
     "money": ["cash", "salary", "income", "budget"],
     "save": ["saving", "savings", "put aside"],
-    "help": ["support", "assist", "assistance"]
+    "help": ["support", "assist", "assistance"],
+    "documentary": ["factual programme", "factual program", "film", "programme", "program"],
+    "facts": ["information", "learned", "picked up", "knowledge"],
+    "real life": ["real", "actual", "true story", "wild animals", "nature"],
+    "recommend": ["suggest", "advise", "urge", "should watch", "worth watching"],
+    "eye-opening": ["moved me", "fascinating", "inspiring", "surprising"],
+    "thought-provoking": ["moved me", "interesting", "fascinating", "made me think"],
+    "discover": ["found out", "learned", "realised", "realized"],
+    "informative": ["educational", "learned a lot", "full of information"],
+    "film": ["movie", "programme", "program", "show"],
+    "watch": ["watched", "see", "saw", "view"],
+    "book": ["novel", "story", "read", "reading"],
+    "music": ["song", "songs", "listen", "listening"],
+    "interesting": ["fascinating", "engaging", "enjoyable"],
+    "beautiful": ["lovely", "pretty", "stunning"],
+    "children": ["kids", "young people"],
+    "school": ["class", "teacher", "students", "study"],
+    "teacher": ["instructor", "tutor"],
+    "city": ["town", "place", "area"],
+    "village": ["countryside", "small town"],
+    "weather": ["rain", "sunny", "cold", "hot", "climate"],
+    "sport": ["football", "exercise", "game", "team"],
+    "technology": ["phone", "computer", "internet", "online", "app"],
+    "internet": ["online", "website", "social media"],
+    "future": ["one day", "later", "dream", "hope", "plan"],
+    "dream": ["hope", "wish", "goal", "ambition"],
+    "hobby": ["free time", "enjoy", "interest", "spare time"],
+    "weekend": ["saturday", "sunday", "days off"],
+    "holiday": ["vacation", "trip", "travel", "break"],
+    "gift": ["present", "gave", "received"],
+    "birthday": ["celebrate", "party", "cake"],
+    "pet": ["dog", "cat", "animal"],
+    "environment": ["nature", "pollution", "recycle", "planet", "climate"],
+    "traffic": ["cars", "roads", "congestion", "busy streets"],
+    "shopping": ["buy", "shop", "market", "store"],
+    "cooking": ["cook", "food", "recipe", "kitchen", "meal"],
+    "restaurant": ["cafe", "food", "meal", "eat out"],
+    "neighbour": ["neighbor", "neighbours", "neighbors", "next door"],
+    "old": ["elderly", "aged"],
+    "young": ["youth", "teenager", "children"],
+    "famous": ["well-known", "popular", "celebrity"],
+    "success": ["successful", "achieve", "achievement", "proud"],
+    "mistake": ["error", "wrong", "failed", "failure"],
+    "advice": ["advise", "suggest", "recommend", "tip"],
+    "change": ["changed", "different", "transform"],
+    "problem": ["issue", "difficulty", "challenge"],
+    "solution": ["solve", "fix", "answer"],
+    "reason": ["because", "cause", "why"],
+    "result": ["consequence", "effect", "outcome"],
+    "opinion": ["think", "believe", "in my view"],
+    "agree": ["same opinion", "right"],
+    "disagree": ["different opinion", "against"],
+    "wildlife": ["wild animals", "animals", "nature", "natural world"],
+    "history": ["past", "ancient", "historical"],
+    "science": ["scientific", "nature", "experiments"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -533,7 +587,7 @@
             el.querySelectorAll("#gw-opts button").forEach(function (bb, i) {
               bb.disabled = true;
               if (opts[i].ok) { bb.classList.add("btn-gold", "t6-correct"); bb.textContent = "✓ " + bb.textContent; }
-              else if (bb === b) { bb.classList.add("t6-wrong"); bb.textContent = "✗ " + bb.textContent; }
+              else if (bb === b) { bb.classList.add("t6-wrong"); bb.textContent = "× " + bb.textContent; }
             });
             el.querySelector("#gw-fb").innerHTML = '<hr><p class="t6-score">' + (x.ok ? "✅ صحيحة!" : "❌ ليست هذه") + "</p>" +
               '<p><b>المعنى الصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.options[item.answer]) + "</span></p>" +
