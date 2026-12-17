@@ -659,7 +659,7 @@
     "سما": "سماء", "مسا": "مساء",
     "شكل": "يبدو", "هتمطر": "ستمطر", "حتمطر": "ستمطر", "تمطر": "ستمطر",
     "هيمطر": "ستمطر", "حيمطر": "ستمطر", "شمسيه": "مظلت", "مظله": "مظلت",
-    "اتغرقت": "ابتلل", "اتغرقنا": "ابتلل",
+    "اتغرقت": "ابتلل", "اتغرقنا": "ابتلل", "اتبلينا": "ابتلل", "اتبللنا": "ابتلل", "تبللنا": "ابتلل", "الاخر": "تماما",
     "ابتللنا": "ابتلل", "راجعين": "عايدون", "راجع": "عايد", "ماشيين": "مشي", "مشيا": "مشي",
     "واحنا": "نحن"
   };
@@ -1017,7 +1017,7 @@
       '<a class="stats-cell" href="#/podcast" aria-label="حلقة Podcast"><div class="stats-num" id="stats-podcast">…</div><div class="stats-label">حلقة Podcast</div><div class="en-sub">Podcast episodes</div></a>';
     siteStats.innerHTML = cells;
     view.appendChild(siteStats);
-    fetch("data/podcast.json?v=4.05").then(function (r) { return r.json(); }).then(function (eps) {
+    fetch("data/podcast.json?v=4.38").then(function (r) { return r.json(); }).then(function (eps) {
       var n = document.getElementById("stats-podcast");
       if (n && Array.isArray(eps)) n.textContent = eps.length.toLocaleString("en-US");
     }).catch(function () {});

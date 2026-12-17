@@ -74,7 +74,12 @@
     woman: ["lady", "artist"], man: ["guy", "artist"], colours: ["colors", "paint"],
     colors: ["colours", "paint"], happy: ["smiling", "joyful", "pleased"],
     sitting: ["seated"], standing: ["upright"], walking: ["strolling", "moving"],
-    talking: ["speaking", "chatting"], looking: ["watching", "gazing"] };
+    talking: ["speaking", "chatting"], looking: ["watching", "gazing"],
+    construction: ["building", "builder", "building site", "steel", "reinforcement"],
+    worker: ["builder", "construction", "workman"], building: ["construction", "site", "building site"],
+    site: ["building site", "workplace", "construction", "ground"],
+    safety: ["safe", "helmet", "protective", "vest", "gloves"],
+    hard: ["busy", "carefully", "concentrating", "focused"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
@@ -88,6 +93,12 @@
     has(/\ba (easel|artist|umbrella|hour|apple|orange|egg|idea|office|engineer)\b/, "قبل صوت متحرك نقول an لا a (an easel)");
     has(/\b(childrens|informations|advices|peoples|childs)\b/, "children/people جمع أصلًا، وinformation لا تُجمع");
     has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
+    // Human test run 8: "A construction worker are building… he don't
+    // wears…" scored 93%, the highest — none of these were detected.
+    has(/\b(he|she|it|nobody|somebody|everybody|everyone) don't\b/, "مع he/she/it نقول doesn't لا don't (he doesn't wear)");
+    has(/\b(doesn't|don't|didn't) (wears|likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has|paints|cleans|washes)\b/, "بعد doesn't/don't الفعل في المصدر من غير s (don't wear)");
+    has(/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, "الفاعل المفرد يأخذ is لا are (the worker is)");
+    has(/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/, "لا نجمع is مع فعل مضارع بـs — نقول he works أو he is working");
     return notes;
   }
   function groupHit(textNorm, group) {
@@ -135,7 +146,7 @@
     // and are explained in feedback; fluency display is content-gated so
     // fluent off-topic text no longer shows 96% fluency at 0% content.
     var gNotes = grammarNotes(text);
-    if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 59 : gNotes.length === 2 ? 64 : 74);
+    if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 74);
     return { score: score, content: Math.round(content * 100),
              fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
              range: Math.round(range * 100), hit: hit, missed: missed, words: words.length,

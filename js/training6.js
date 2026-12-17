@@ -208,7 +208,7 @@
     "nervous": ["anxious", "worried", "scared"],
     "balance": ["balanced", "steady", "equal"],
     "laugh": ["funny", "laughter", "smile", "joke"],
-    "proud": ["pride", "achievement", "thrilled"],
+    "proud": ["pride", "achievement", "thrilled", "ashamed", "weak", "weakness", "embarrassment"],
     "photos": ["pictures", "images", "camera"],
     "habit": ["routine", "every day", "regularly"],
     "memory": ["remember", "memories", "recall"],
@@ -250,7 +250,17 @@
     "quality": ["good", "standard", "excellent"],
     "suits": ["works", "fine", "okay", "ok", "good"],
     "suit": ["works", "fine", "okay", "ok", "good"],
-    "works": ["suits", "fine", "okay", "ok"]
+    "works": ["suits", "fine", "okay", "ok"],
+    "teamwork": ["working together", "work together", "together", "team", "cooperate", "cooperation", "collaboration", "collaborate", "share"],
+    "independent": ["on my own", "by myself", "alone", "self-reliant", "without help"],
+    "embarrassed": ["ashamed", "shy", "awkward", "embarrassment"],
+    "grateful": ["gratitude", "appreciate", "appreciation", "thankful", "thanks"],
+    "thankful": ["grateful", "gratitude", "appreciate", "thanks"],
+    "relieved": ["relief", "glad", "easier"],
+    "cope": ["manage", "handle", "deal with", "get through", "coping"],
+    "ask for help": ["asking", "ask others", "request help", "seek help", "turn to", "asking for help"],
+    "assistance": ["help", "support", "hand"],
+    "load": ["burden", "share", "together"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -333,6 +343,14 @@
     has(/\b(am|is|are) (focus|concentrate|paint|draw|work|study|play|cook|clean|wait|look)\b/, "بعد is/are نحتاج -ing للفعل الجاري (she is focused / is focusing)");
     has(/\ba (easel|artist|umbrella|hour|apple|orange|egg|idea|office|engineer)\b/, "قبل صوت متحرك نقول an لا a (an easel)");
     has(/\bi (plans|paints|swims|moves|brings)\b/, "مع I الفعل من غير s (I plan)");
+    // Human test run 8: "she don't know / nobody don't gave / worker are /
+    // it is weighs / two kilogram" all passed unflagged.
+    has(/\b(he|she|it|nobody|somebody|everybody|everyone) don't\b/, "مع he/she/it نقول doesn't لا don't، وnobody نفسها نافية (nobody gave)");
+    has(/\b(doesn't|don't|didn't) (wears|paints|borrows|washes|cleans|becomes|trains|pays|buys|sells|meets|visits|arrives|leaves|returns|happens)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
+    has(/\b(doesn't|don't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)");
+    has(/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (the worker is / teamwork is)");
+    has(/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/, "لا نجمع is مع فعل مضارع بـs — نقول it weighs أو it is weighing");
+    has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/, "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms / two years)");
     return notes;
   }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
@@ -456,7 +474,9 @@
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
           var gNotes = grammarNotes(text);
-          if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 59 : gNotes.length === 2 ? 68 : 79);
+          if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
+          else if (g.ratio === 1) s = Math.max(s, 95); // whole task done cleanly
+          if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
           scores.push(s);
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
@@ -753,7 +773,7 @@
           // addressing the topic caps the mark however fluent it is.
           var score = Math.round(rawScore * (0.3 + 0.7 * g.ratio));
           var gNotes = grammarNotes(text);
-          if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 59 : gNotes.length === 2 ? 68 : 79);
+          if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
             bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +

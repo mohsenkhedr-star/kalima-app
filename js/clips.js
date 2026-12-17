@@ -977,6 +977,9 @@
           html += '<p>كلمات زائدة في إجابتك: <b class="ltr">' + esc(d.extra.join(" · ")) + '</b></p>';
         }
       }
+      if (/\b(he|she|it) don't\b|\bdon't (has|wears|likes|loves|wants|needs|works|goes)\b/i.test(attempt)) {
+        html += '<p class="clip-fb-warn">⚠️ انتبه للقواعد: مع he/she/it نقول doesn\'t لا don\'t، وبعد don\'t الفعل في المصدر (she doesn\'t have).</p>';
+      }
       html += '<p class="muted">💡 ' + esc(clip.question.note) + '</p>';
       feedback.innerHTML = html;
       if (!answered) { answered = true; unlockScript(); }

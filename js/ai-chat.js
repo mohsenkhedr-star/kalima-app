@@ -144,7 +144,13 @@
     [/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|borrows|washes|cleans|wears|becomes|trains|pays|buys|meets|visits)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد can/can't/may/will الفعل في المصدر من غير s (may work)"],
     [/\b(seven|six|five|four|three|two|ten|\d+) year\b/gi, "$1 years", "بعد عدد أكبر من واحد نقول years بالجمع"],
     [/\bchildrens\b/gi, "children", "children جمع أصلًا، من غير s"],
-    [/\b(shoulders|hands|eyes|legs|arms|feet|students|people|children|families) (becomes|goes|comes|plays|brings|moves|trains)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (shoulders become)"]
+    [/\b(shoulders|hands|eyes|legs|arms|feet|students|people|children|families) (becomes|goes|comes|plays|brings|moves|trains)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (shoulders become)"],
+    [/\b(nobody|somebody|everybody|everyone) don'?t\b/gi, "$1", "nobody نفسها نافية، فلا نضيف don't بعدها (nobody gave)"],
+    [/\b(us|me|him|her|them) no (clear|useful|helpful|good|real|proper)\b/gi, "$1 any $2", "بعد النفي نقول any لا no (any clear information)"],
+    [/\b(don't|doesn't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/gi, function(m,a,v){return a+" "+({gave:"give",went:"go",saw:"see",bought:"buy",took:"take",met:"meet",ate:"eat",came:"come",wrote:"write",did:"do"})[v.toLowerCase()];}, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)"],
+    [/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (teamwork is)"],
+    [/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/gi, "$2", "لا نجمع is مع فعل مضارع بـs — نقول it weighs أو it is weighing"],
+    [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -271,7 +277,7 @@
           var corr = correctSentence(text);
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
-          if (corr.notes.length) s = Math.min(s, 79); // a grammar error can never read as "correct" (human test 2026-12-17)
+          if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";
           fb.innerHTML = "<p>" + (corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
