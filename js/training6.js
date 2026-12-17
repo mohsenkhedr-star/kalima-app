@@ -166,7 +166,88 @@
     "disagree": ["different opinion", "against"],
     "wildlife": ["wild animals", "animals", "nature", "natural world"],
     "history": ["past", "ancient", "historical"],
-    "science": ["scientific", "nature", "experiments"]
+    "science": ["scientific", "nature", "experiments"],
+    "vaccination": ["jab", "inoculated", "inoculation", "shot", "vaccine"],
+    "vaccines": ["jab", "shot", "inoculation", "vaccination"],
+    "immunity": ["immune", "shield", "protection", "protected"],
+    "herd immunity": ["collective shield", "enough people", "spread"],
+    "protect vulnerable": ["safeguard", "keep safe", "elderly", "babies", "at risk"],
+    "protect": ["safeguard", "keep safe", "shield", "defend"],
+    "vulnerable": ["elderly", "babies", "weak", "at risk"],
+    "disease": ["illness", "virus", "infection", "sick", "outbreak"],
+    "misinformation": ["misleading", "rumours", "rumors", "false information", "myths", "stories online"],
+    "fear": ["frighten", "scared", "afraid", "worry", "worried"],
+    "parents": ["mums and dads", "mothers", "fathers", "families", "mum", "dad"],
+    "mandatory": ["forcing", "forced", "compulsory", "required", "obligatory"],
+    "choice": ["decision", "choose", "personal", "individual", "freedom"],
+    "public health": ["wellbeing", "well-being", "health of everyone", "community health"],
+    "quiet": ["peaceful", "silent", "calm"],
+    "trust": ["believe", "reliable", "honest", "confidence"],
+    "privacy": ["private", "personal data", "alone"],
+    "culture": ["traditions", "customs", "heritage"],
+    "experience": ["experienced", "lived", "background"],
+    "identity": ["who i am", "roots", "belonging"],
+    "share": ["sharing", "give", "post", "tell"],
+    "freedom": ["free", "choice", "independent", "liberty"],
+    "relax": ["relaxing", "rest", "unwind", "calm"],
+    "chat": ["talk", "conversation", "speak", "discuss"],
+    "fresh": ["clean", "new", "pure"],
+    "responsibility": ["responsible", "duty", "in charge"],
+    "cost": ["price", "expensive", "cheap", "pay", "money"],
+    "water": ["drink", "river", "sea", "rain"],
+    "comfortable": ["cosy", "cozy", "relaxed", "easy"],
+    "stress": ["stressed", "pressure", "anxiety", "worry"],
+    "pressure": ["stress", "demands", "pushed"],
+    "clean": ["tidy", "fresh", "wash"],
+    "safety": ["safe", "secure", "security", "danger"],
+    "budget": ["money", "spending", "save", "cost"],
+    "tired": ["exhausted", "sleepy", "fatigue"],
+    "rest": ["relax", "sleep", "break"],
+    "energy": ["power", "electricity", "energetic"],
+    "risk": ["danger", "risky", "chance"],
+    "nervous": ["anxious", "worried", "scared"],
+    "balance": ["balanced", "steady", "equal"],
+    "laugh": ["funny", "laughter", "smile", "joke"],
+    "proud": ["pride", "achievement", "thrilled"],
+    "photos": ["pictures", "images", "camera"],
+    "habit": ["routine", "every day", "regularly"],
+    "memory": ["remember", "memories", "recall"],
+    "heritage": ["traditions", "roots", "culture", "ancestors"],
+    "guests": ["visitors", "friends", "invite"],
+    "walk": ["walking", "stroll", "on foot"],
+    "trees": ["forest", "green", "nature", "park"],
+    "fun": ["enjoy", "enjoyable", "happy", "laugh"],
+    "rules": ["laws", "regulations", "must", "allowed"],
+    "security": ["safe", "safety", "secure", "protect"],
+    "access": ["reach", "available", "use", "enter"],
+    "remember": ["memory", "recall", "forget"],
+    "creativity": ["creative", "imagination", "ideas", "art"],
+    "tasty": ["delicious", "flavour", "flavor", "yummy"],
+    "education": ["school", "learning", "study", "teaching"],
+    "honest": ["truth", "honesty", "trust"],
+    "safe": ["safety", "secure", "protected"],
+    "investment": ["invest", "money", "future", "shares"],
+    "skills": ["abilities", "talent", "learn", "practice"],
+    "routine": ["habit", "daily", "every day", "schedule"],
+    "win": ["won", "victory", "beat", "success"],
+    "crowded": ["busy", "packed", "full of people"],
+    "prepare": ["preparation", "ready", "plan"],
+    "celebration": ["celebrate", "party", "festival"],
+    "together": ["with", "family", "friends", "everyone"],
+    "evening": ["night", "sunset", "after dinner"],
+    "anxiety": ["anxious", "worry", "stress", "nervous"],
+    "emissions": ["pollution", "carbon", "smoke"],
+    "limits": ["limit", "boundaries", "rules", "control"],
+    "talent": ["gifted", "skills", "ability"],
+    "calm": ["peaceful", "relaxed", "quiet"],
+    "convenient": ["easy", "handy", "nearby", "quick"],
+    "busy": ["crowded", "hectic", "full"],
+    "delicious": ["tasty", "flavour", "flavor"],
+    "lesson": ["learned", "class", "taught"],
+    "community": ["neighbours", "neighbors", "people", "local"],
+    "sleep": ["sleeping", "bed", "rest", "tired"],
+    "visitors": ["guests", "tourists", "visiting"],
+    "quality": ["good", "standard", "excellent"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -183,7 +264,17 @@
           return variants(w).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
         });
       }
-      return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+      if (variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; })) return true;
+      // Derivational relatives count too (vaccination~vaccinated,
+      // immunity~immune, culture~cultural): long shared prefix.
+      if (f.length >= 6) {
+        return t.trim().split(" ").some(function (tok) {
+          if (tok.length < 6) return false;
+          var n = 0; while (n < f.length && n < tok.length && f[n] === tok[n]) n++;
+          return n >= 5 && n >= 0.75 * Math.min(f.length, tok.length);
+        });
+      }
+      return false;
     });
   }
   function scoreGroups(text, groups) {
