@@ -139,7 +139,11 @@
     [/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/gi, "$1 a $2", "قبل المهنة المفردة نحتاج a (I am a student)"],
     [/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/gi, function(m,v){return "have never "+({drive:"driven",go:"gone",see:"seen",eat:"eaten",try:"tried",visit:"visited",fly:"flown",swim:"swum"})[v.toLowerCase()];}, "مع never للتجربة نستخدم المضارع التام: have never + التصريف الثالث (have never driven)"],
     [/\b(you|we|they) is\b/gi, "$1 are", "مع you/we/they نقول are"],
-    [/\b(he|she|it) are\b/gi, "$1 is", "مع he/she/it نقول is"]
+    [/\b(he|she|it) are\b/gi, "$1 is", "مع he/she/it نقول is"],
+    [/\bi plans\b/gi, "I plan", "مع I الفعل من غير s (I plan)"],
+    [/\b(can't|cannot|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد can/can't/may/will الفعل في المصدر من غير s (may work)"],
+    [/\b(seven|six|five|four|three|two|ten|\d+) year\b/gi, "$1 years", "بعد عدد أكبر من واحد نقول years بالجمع"],
+    [/\bchildrens\b/gi, "children", "children جمع أصلًا، من غير s"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -265,7 +269,7 @@
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 14);
           var corr = correctSentence(text);
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
-          var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.55 + 0.45 * g.ratio));
+          var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
           if (corr.notes.length) s = Math.min(s, 79); // a grammar error can never read as "correct" (human test 2026-12-17)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";

@@ -247,7 +247,10 @@
     "community": ["neighbours", "neighbors", "people", "local"],
     "sleep": ["sleeping", "bed", "rest", "tired"],
     "visitors": ["guests", "tourists", "visiting"],
-    "quality": ["good", "standard", "excellent"]
+    "quality": ["good", "standard", "excellent"],
+    "suits": ["works", "fine", "okay", "ok", "good"],
+    "suit": ["works", "fine", "okay", "ok", "good"],
+    "works": ["suits", "fine", "okay", "ok"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -320,7 +323,16 @@
     has(/\b(you|we|they) (is|was)\b/, "مع you/we/they نقول are / were");
     has(/\b(he|she|it) are\b/, "مع he/she/it نقول is");
     has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
-    has(/\b(informations|advices|peoples|childs)\b/, "information/advice لا تُجمع، وpeople/children جمع أصلًا");
+    has(/\b(informations|advices|peoples|childs|childrens)\b/, "information/advice لا تُجمع، وpeople/children جمع أصلًا");
+    // Modal + verb-s ("can't swims", "may works"): base form after a modal.
+    has(/\b(can't|cannot|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|focuses)\b/, "بعد can/can't/may/will الفعل في المصدر من غير s (can't swim)");
+    // Plural subject + verb-s ("people goes", "children plays", "families brings").
+    has(/\b(people|children|families|students|teachers|parents|friends|neighbours|neighbors|visitors|guests|workers|drivers) (goes|comes|plays|brings|likes|loves|wants|needs|works|lives|speaks|studies|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|swims|moves|plans)\b/, "مع الجمع (people/children/families) الفعل من غير s");
+    has(/\b(he|she|it) (paint|use|focus|draw|sing|dance|cook|clean|open|close|look|seem|stay|wait|speak|listen)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
+    has(/\b(woman|man|girl|boy|artist|teacher|student) (paint|use|draw|sing|dance|cook|look|seem|stay|wait|work|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|try|eat|drink|sleep|come|go|love|like|want|need)\b/, "مع الفاعل المفرد الفعل يأخذ s (a woman paints)");
+    has(/\b(am|is|are) (focus|concentrate|paint|draw|work|study|play|cook|clean|wait|look)\b/, "بعد is/are نحتاج -ing للفعل الجاري (she is focused / is focusing)");
+    has(/\ba (easel|artist|umbrella|hour|apple|orange|egg|idea|office|engineer)\b/, "قبل صوت متحرك نقول an لا a (an easel)");
+    has(/\bi (plans|paints|swims|moves|brings)\b/, "مع I الفعل من غير s (I plan)");
     return notes;
   }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
@@ -442,7 +454,7 @@
           var t = sc.turns[turn];
           bubble("t6-me", "You", text);
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
-          var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.55 + 0.45 * g.ratio));
+          var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
           var gNotes = grammarNotes(text);
           if (gNotes.length) s = Math.min(s, 79 - 5 * (gNotes.length - 1));
           scores.push(s);

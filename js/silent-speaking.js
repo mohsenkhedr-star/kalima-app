@@ -67,8 +67,33 @@
     if (/ize$/.test(w)) out.push(w.replace(/ize$/, "ise"));
     return out;
   }
+  var SYN = { painting: ["working", "artwork", "paint"], drawing: ["sketching", "artwork"],
+    picture: ["artwork", "canvas", "painting"], art: ["artwork", "canvas"],
+    careful: ["concentrating", "concentrates", "concentrate", "attention", "carefully"],
+    focused: ["concentrating", "concentrates", "carefully", "attention"],
+    woman: ["lady", "artist"], man: ["guy", "artist"], colours: ["colors", "paint"],
+    colors: ["colours", "paint"], happy: ["smiling", "joyful", "pleased"],
+    sitting: ["seated"], standing: ["upright"], walking: ["strolling", "moving"],
+    talking: ["speaking", "chatting"], looking: ["watching", "gazing"] };
+  function grammarNotes(text) {
+    var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
+    t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
+    function has(re, note) { if (re.test(t)) notes.push(note); }
+    has(/\bi (has|does|is|are|loves|likes|wants|needs|works|goes|plans|paints|swims)\b/, "مع I الفعل من غير s ونقول have/am (I love)");
+    has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come|paint|focus|draw|sing|dance|cook|clean|look|seem|stay|wait)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
+    has(/\b(woman|man|girl|boy|artist|teacher|student) (paint|use|draw|sing|dance|cook|look|seem|stay|wait|work|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|try|eat|drink|sleep|come|go|love|like|want|need)\b/, "مع الفاعل المفرد الفعل يأخذ s (a woman paints)");
+    has(/\b(people|children|families|students|teachers|parents|friends) (goes|comes|plays|brings|likes|loves|wants|needs|works|lives|speaks|studies|watches|moves|swims)\b/, "مع الجمع الفعل من غير s");
+    has(/\b(can't|cannot|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|plans|paints)\b/, "بعد can/can't/may الفعل في المصدر من غير s");
+    has(/\b(am|is|are) (focus|concentrate|paint|draw|work|study|play|cook|clean|wait|look)\b/, "بعد is/are نحتاج -ing أو صفة (she is focused / is focusing)");
+    has(/\ba (easel|artist|umbrella|hour|apple|orange|egg|idea|office|engineer)\b/, "قبل صوت متحرك نقول an لا a (an easel)");
+    has(/\b(childrens|informations|advices|peoples|childs)\b/, "children/people جمع أصلًا، وinformation لا تُجمع");
+    has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
+    return notes;
+  }
   function groupHit(textNorm, group) {
-    return (group || []).some(function (form) {
+    var forms = (group || []).slice();
+    forms.slice().forEach(function (f) { var s = SYN[String(f).toLowerCase()]; if (s) forms = forms.concat(s); });
+    return forms.some(function (form) {
       var f = norm(form).trim();
       if (!f) return false;
       if (f.indexOf(" ") !== -1) {
@@ -105,8 +130,16 @@
     // A keyword list (no sentence structure) can never pass: fluency gate.
     var gate = words.length < 8 ? 0.35 : (funcRatio < 0.08 ? 0.55 : 1);
     var score = Math.round(100 * gate * (0.55 + 0.45 * content) * (0.60 * content + 0.25 * fluency + 0.15 * range));
-    return { score: score, content: Math.round(content * 100), fluency: Math.round(fluency * 100),
-             range: Math.round(range * 100), hit: hit, missed: missed, words: words.length };
+    // Grammar gate (human test run 6): a description full of agreement
+    // errors scored 88%, above a correct one (85%). Errors cap the mark
+    // and are explained in feedback; fluency display is content-gated so
+    // fluent off-topic text no longer shows 96% fluency at 0% content.
+    var gNotes = grammarNotes(text);
+    if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 59 : gNotes.length === 2 ? 69 : 74);
+    return { score: score, content: Math.round(content * 100),
+             fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
+             range: Math.round(range * 100), hit: hit, missed: missed, words: words.length,
+             grammar: gNotes };
   }
 
   /* ---------- UI ---------- */
@@ -191,6 +224,8 @@
             bar("المحتوى — النقاط الأساسية للموقف (60%)", r.content) +
             bar("الطلاقة والترابط (25%)", r.fluency) +
             bar("تنوّع اللغة (15%)", r.range) +
+            (r.grammar && r.grammar.length ? '<p>⚠️ <b>أخطاء قواعد خفّضت درجتك:</b> ' + esc(r.grammar.join(" · ")) + '</p>' : "") +
+            (r.content === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموقف:</b> الطلاقة وحدها لا تكفي — صِف ما رأيته فعلًا في الفيديو.</p>' : "") +
             '<p><b>نقاط الموقف التي غطّيتها (بأي صياغة بنفس المعنى):</b> <span class="ltr">' + esc(r.hit.map(function (g) { return g[0]; }).join(" · ") || "—") + '</span></p>' +
             (r.missed.length ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> <span class="ltr">' +
               esc(r.missed.map(function (g) { return g.slice(0, 3).join(" / "); }).join(" · ")) + '</span></p>'
