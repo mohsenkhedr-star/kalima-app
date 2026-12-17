@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-18-01",
+  "date": "2026-12-18",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "EU fines TikTok over addictive design",
+  "headlineAr": "الاتحاد الأوروبي يغرّم TikTok بسبب تصميم يسبب الإدمان",
+  "summaryEn": "The European Union has given TikTok a very large fine because of its addictive design. One official compared the app to a slot machine that even young people under 18 can use at any time. The decision is about protecting users, especially children, online.",
+  "summaryAr": "فرض الاتحاد الأوروبي غرامة كبيرة جدًا على TikTok بسبب تصميمه الذي يسبب الإدمان. وشبّه أحد المسؤولين التطبيق بماكينة قمار يستطيع حتى من هم دون الثامنة عشرة استخدامها في أي وقت. ويتعلق القرار بحماية المستخدمين، ولا سيما الأطفال، على الإنترنت.",
+  "phrases": [
+   {
+    "en": "addictive design",
+    "ar": "تصميم يسبب الإدمان",
+    "note": "A design that makes people want to keep using something."
+   },
+   {
+    "en": "a fine",
+    "ar": "غرامة",
+    "note": "Money paid as a punishment for breaking a rule."
+   },
+   {
+    "en": "minors",
+    "ar": "القاصرون",
+    "note": "People who are under 18 years old."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/technology/social-media/european-union-hits-tiktok-with-huge-fine-for-addictive-design-c-23314466"
+ },
+ {
+  "id": "NEWS-2026-12-18-02",
+  "date": "2026-12-18",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "UK interest rates held at 4% in close vote",
+  "headlineAr": "تثبيت أسعار الفائدة في بريطانيا عند 4% في تصويت متقارب",
+  "summaryEn": "Interest rates in the United Kingdom have been held at 4% after a very close vote. The decision was a surprise, because many analysts expected a rise to help control rising prices. A rise in February is still possible.",
+  "summaryAr": "ثُبّتت أسعار الفائدة في المملكة المتحدة عند 4% بعد تصويت متقارب جدًا. وكان القرار مفاجئًا، لأن كثيرًا من المحللين توقعوا رفعها للمساعدة في السيطرة على ارتفاع الأسعار. ولا يزال رفعها في فبراير ممكنًا.",
+  "phrases": [
+   {
+    "en": "interest rates",
+    "ar": "أسعار الفائدة",
+    "note": "The cost of borrowing money, shown as a percentage."
+   },
+   {
+    "en": "to hold rates",
+    "ar": "يثبّت أسعار الفائدة",
+    "note": "To keep interest rates at the same level."
+   },
+   {
+    "en": "rising prices",
+    "ar": "ارتفاع الأسعار",
+    "note": "Prices that are going up."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-18-03",
+  "date": "2026-12-18",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "US Congress overrides Trump veto on Epstein files bill",
+  "headlineAr": "الكونغرس الأمريكي يتجاوز نقض Trump لمشروع قانون ملفات Epstein",
+  "summaryEn": "The United States Congress has overridden President Donald Trump's veto of a bill about the Epstein files. The Senate vote came after the House had already overridden the veto, with support from both parties. DW says the votes show Trump's influence in Washington is getting weaker.",
+  "summaryAr": "تجاوز الكونغرس الأمريكي نقض الرئيس Donald Trump لمشروع قانون يتعلق بملفات Epstein. وجاء تصويت مجلس الشيوخ بعد أن كان مجلس النواب قد تجاوز النقض بالفعل، وبدعم من الحزبين. وتقول DW إن التصويت يُظهر أن نفوذ Trump في واشنطن يضعف.",
+  "phrases": [
+   {
+    "en": "to override a veto",
+    "ar": "يتجاوز النقض الرئاسي",
+    "note": "To vote to make a law even after the president rejected it."
+   },
+   {
+    "en": "bipartisan",
+    "ar": "من الحزبين",
+    "note": "Supported by members of both main political parties."
+   },
+   {
+    "en": "influence",
+    "ar": "نفوذ / تأثير",
+    "note": "The power to affect decisions or people."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/us-congress-overrides-trump-s-veto-of-epstein-files-bill/a-80257955?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-18-04",
+  "date": "2026-12-18",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Qatar grant aims to ease Gaza fuel crisis",
+  "headlineAr": "منحة قطرية تهدف إلى تخفيف أزمة الوقود في غزة",
+  "summaryEn": "Qatar will pay for 2.7 million litres of fuel for Gaza. Gaza faces severe energy shortages, and the lack of fuel is affecting medical care. The grant aims to ease the crisis and help essential services continue working.",
+  "summaryAr": "ستموّل قطر 2.7 مليون لتر من الوقود لغزة. وتواجه غزة نقصًا حادًا في الطاقة، ويؤثر نقص الوقود في الرعاية الطبية. وتهدف المنحة إلى تخفيف الأزمة ومساعدة الخدمات الأساسية على الاستمرار في العمل.",
+  "phrases": [
+   {
+    "en": "a grant",
+    "ar": "منحة",
+    "note": "Money given to help a person or place, not a loan."
+   },
+   {
+    "en": "fuel crisis",
+    "ar": "أزمة وقود",
+    "note": "A serious shortage of fuel."
+   },
+   {
+    "en": "medical care",
+    "ar": "الرعاية الطبية",
+    "note": "Treatment and help given by doctors and hospitals."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/17/qatar-grant-aims-to-ease-gazas-fuel-crisis?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-18-05",
+  "date": "2026-12-18",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "NHS warns blood stocks are critically low",
+  "headlineAr": "خدمة الصحة البريطانية تحذر من انخفاض حاد في مخزون الدم",
+  "summaryEn": "The NHS has warned that blood stocks are critically low and some operations could be cancelled. O negative, B negative and Ro blood types are in short supply. Officials are urging donors to book appointments and give blood soon.",
+  "summaryAr": "حذّرت خدمة الصحة الوطنية البريطانية من أن مخزون الدم منخفض انخفاضًا حادًا، وأن بعض العمليات قد تُلغى. وتعاني فصائل O السالبة وB السالبة وRo نقصًا في الإمدادات. ويحثّ المسؤولون المتبرعين على حجز مواعيد والتبرع بالدم قريبًا.",
+  "phrases": [
+   {
+    "en": "blood stocks",
+    "ar": "مخزون الدم",
+    "note": "The amount of donated blood kept for hospitals."
+   },
+   {
+    "en": "critically low",
+    "ar": "منخفض انخفاضًا حادًا",
+    "note": "So low that it is dangerous or urgent."
+   },
+   {
+    "en": "a donor",
+    "ar": "متبرع",
+    "note": "A person who gives something, such as blood, to help others."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/ck8688q10nv7o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-18-06",
+  "date": "2026-12-18",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Carey's keeping lifts Australia in Adelaide Test",
+  "headlineAr": "حراسة Carey للويكيت ترفع أستراليا في اختبار أديليد",
+  "summaryEn": "Alex Carey's wicketkeeping lifted Australia on a hard day for its bowlers in Adelaide. While the bowling unit worked hard against New Zealand, Carey showed that a wicketkeeper can also be a difference-maker in a Test match.",
+  "summaryAr": "رفعت حراسة Alex Carey للويكيت أداء أستراليا في يوم صعب على راميها في أديليد. وبينما عمل فريق الرمي بجد أمام نيوزيلندا، أظهر Carey أن حارس الويكيت يستطيع أيضًا أن يصنع الفارق في مباراة اختبار.",
+  "phrases": [
+   {
+    "en": "wicketkeeper",
+    "ar": "حارس الويكيت",
+    "note": "The cricket player who stands behind the stumps to catch the ball."
+   },
+   {
+    "en": "a difference-maker",
+    "ar": "صانع الفارق",
+    "note": "A player whose actions change the result."
+   },
+   {
+    "en": "hard graft",
+    "ar": "عمل شاق",
+    "note": "Hard, tiring work."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-17/australia-new-zealand-second-test-day-one-analysis/107514280"
+ },
+ {
+  "id": "NEWS-2026-12-18-07",
+  "date": "2026-12-18",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "World Surf League drops mid-season cut for 2027",
+  "headlineAr": "رابطة ركوب الأمواج العالمية تلغي الاستبعاد في منتصف الموسم لعام 2027",
+  "summaryEn": "At least 10 Australian surfers will compete at every stop on the World Surf League tour in 2027. The league is dropping its mid-season cut altogether, so surfers will not be removed halfway through the season. The change gives more athletes a full season of competition.",
+  "summaryAr": "سيتنافس ما لا يقل عن 10 من راكبي الأمواج الأستراليين في كل محطة من جولة رابطة ركوب الأمواج العالمية في عام 2027. وتلغي الرابطة الاستبعاد في منتصف الموسم تمامًا، فلن يُستبعد الرياضيون في منتصف الموسم. ويمنح التغيير مزيدًا من الرياضيين موسمًا كاملًا من المنافسة.",
+  "phrases": [
+   {
+    "en": "a tour stop",
+    "ar": "محطة في الجولة",
+    "note": "One event or place in a series of competitions."
+   },
+   {
+    "en": "mid-season cut",
+    "ar": "الاستبعاد في منتصف الموسم",
+    "note": "Removing players or athletes halfway through a season."
+   },
+   {
+    "en": "altogether",
+    "ar": "تمامًا",
+    "note": "Completely; in total."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/sport/surfing/new-breaks-with-less-cuts-on-world-surf-league-tour-c-23312662"
+ },
+ {
+  "id": "NEWS-2026-12-18-08",
+  "date": "2026-12-18",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "US House approves Chinese car ban until at least 2042",
+  "headlineAr": "مجلس النواب الأمريكي يوافق على حظر السيارات الصينية حتى عام 2042 على الأقل",
+  "summaryEn": "The United States House of Representatives has approved a law that would ban Chinese cars until at least 2042. Lawmakers voted 405 to 7, after the Senate approved it unanimously. Supporters point to national security and jobs, and the bill now goes to President Donald Trump.",
+  "summaryAr": "وافق مجلس النواب الأمريكي على قانون يحظر السيارات الصينية حتى عام 2042 على الأقل. وصوّت المشرّعون بأغلبية 405 أصوات مقابل 7، بعد أن وافق مجلس الشيوخ بالإجماع. ويشير المؤيدون إلى الأمن القومي والوظائف، وينتقل مشروع القانون الآن إلى الرئيس Donald Trump.",
+  "phrases": [
+   {
+    "en": "a ban",
+    "ar": "حظر",
+    "note": "An official rule that stops something."
+   },
+   {
+    "en": "national security",
+    "ar": "الأمن القومي",
+    "note": "Protecting a country from danger."
+   },
+   {
+    "en": "unanimously",
+    "ar": "بالإجماع",
+    "note": "With everyone voting the same way."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/china/diplomacy/article/3378532/us-house-votes-approve-chinese-car-ban-sends-trump"
+ },
+ {
+  "id": "NEWS-2026-12-18-09",
+  "date": "2026-12-18",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Philippine senators remove Vice President Sara Duterte",
+  "headlineAr": "أعضاء مجلس الشيوخ الفلبيني يعزلون نائبة الرئيس Sara Duterte",
+  "summaryEn": "Senators in the Philippines have removed Vice President Sara Duterte from office. The decision is linked to unexplained wealth, meaning money or property whose source was not explained. Associated Press reports that she is no longer in the job.",
+  "summaryAr": "عزل أعضاء مجلس الشيوخ في الفلبين نائبة الرئيس Sara Duterte من منصبها. ويرتبط القرار بثروة غير مفسّرة، أي أموال أو ممتلكات لم يُوضَّح مصدرها. وتفيد Associated Press بأنها لم تعد تشغل المنصب.",
+  "phrases": [
+   {
+    "en": "to remove from office",
+    "ar": "يعزل من المنصب",
+    "note": "To take away someone's official job."
+   },
+   {
+    "en": "unexplained wealth",
+    "ar": "ثروة غير مفسّرة",
+    "note": "Money or property with no clear source."
+   },
+   {
+    "en": "vice president",
+    "ar": "نائب الرئيس",
+    "note": "The second most important leader in a country."
+   }
+  ],
+  "sourceName": "Associated Press",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUlFpNzlZTDVJQk5OSlV1VTYzckxXQnhrdmdZV2VUV1RGb2RSRURtcWtuTHlnZTNZVWYta1htLWNkdHU1UVl1U2d5eGY3dFA3QTNIWVhOTW5RblhzeVBNdUU5UzJxaXZiQjlHMGEzSXJjaUF3YndpYmJ3X2gyOEd3ZEJhUmJnVFcwU0g0TDRmNUZ4VHFLNUZDT3VrRUllZFdxcGRNVjVZYmVkVmtMQklQbw?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-18-10",
+  "date": "2026-12-18",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Anthropic shares AI-generated biology hypotheses",
+  "headlineAr": "Anthropic تنشر فرضيات في علم الأحياء أعدّها الذكاء الاصطناعي",
+  "summaryEn": "Anthropic has released a large collection of biology hypotheses generated by its Claude artificial intelligence model. The company is inviting scientists to explore these conjectures and test them through research and experiments. The ideas still need to be proved by real science.",
+  "summaryAr": "نشرت Anthropic مجموعة كبيرة من الفرضيات في علم الأحياء أعدّها نموذج Claude للذكاء الاصطناعي. وتدعو الشركة العلماء إلى استكشاف هذه التخمينات واختبارها بالبحث والتجارب. ولا تزال الأفكار بحاجة إلى إثبات بالعلم الحقيقي.",
+  "phrases": [
+   {
+    "en": "a hypothesis",
+    "ar": "فرضية",
+    "note": "An idea that scientists test to see if it is true."
+   },
+   {
+    "en": "a conjecture",
+    "ar": "تخمين علمي",
+    "note": "An idea or guess that has not been proved."
+   },
+   {
+    "en": "an experiment",
+    "ar": "تجربة",
+    "note": "A scientific test."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/17/science/anthropic-conjectures-biology-ai.html"
+ }
+]
