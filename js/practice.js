@@ -4138,7 +4138,9 @@ var WRITING_HARD = [
     }
 
     var placementAttemptId = null;
+    var placementCompleteFired = false;
     start.querySelector("#pl-start").addEventListener("click", function () {
+      placementCompleteFired = false;
       if (window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
       if (window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
       // Automatic emails: register the attempt only with explicit consent
@@ -4748,8 +4750,13 @@ var WRITING_HARD = [
         var skippedN = answers.filter(function (a) { return a.skipped; }).length;
         var result = { level: level, pct: pct, correct: correct, total: total,
           skippedN: skippedN, recDay: recDay, answers: answers, at: Date.now() };
-        if (window.fbq) { try { fbq("trackCustom", "PlacementComplete", { level: level, pct: pct }); } catch (e) {} }
-        if (window.gtag) { try { gtag("event", "placement_complete", { level: level, pct: pct, skipped: skippedN }); } catch (e) {} }
+        // PlacementComplete: exactly once per completed run (all questions
+        // answered/skipped, results computed) — never on start/retry/restore.
+        if (!placementCompleteFired) {
+          placementCompleteFired = true;
+          if (window.fbq) { try { fbq("trackCustom", "PlacementComplete", { level: level, pct: pct }); } catch (e) {} }
+          if (window.gtag) { try { gtag("event", "placement_complete", { level: level, pct: pct, skipped: skippedN }); } catch (e) {} }
+        }
         // Congratulations email + cancels the abandonment reminder.
         try {
           if (emailEndpoint && placementAttemptId) {
