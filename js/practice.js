@@ -155,11 +155,23 @@
       if (cv.indexOf(" ") === -1 && ca.indexOf(" ") === -1 && pluralCanon(cv) === pluralCanon(ca)) return true;
       // Same-length sentence with a genuine synonym swapped in (very ->
       // really) is a correct answer, not an 80% similarity score.
-      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad"], glad: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"], bought: ["purchased"], purchased: ["bought"], laboratory: ["lab"], lab: ["laboratory"], bicycle: ["bike"], bike: ["bicycle"], movie: ["film"], film: ["movie"], children: ["kids"], kids: ["children"], photograph: ["photo", "picture"], photo: ["photograph"], picture: ["photograph"] };
+      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad"], glad: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"], bought: ["purchased"], purchased: ["bought"], laboratory: ["lab"], lab: ["laboratory"], bicycle: ["bike"], bike: ["bicycle"], movie: ["film"], film: ["movie"], children: ["kids"], kids: ["children"], photograph: ["photo", "picture"], photo: ["photograph"], picture: ["photograph"], students: ["pupils"], pupils: ["students"], student: ["pupil"], pupil: ["student"], teacher: ["instructor"], instructor: ["teacher"] };
       var vw = cv.split(" "), aw2 = ca.split(" ");
       if (vw.length === aw2.length && vw.length > 1 && vw.every(function (w, i) {
         return w === aw2[i] || (SYN_EQ[w] || []).indexOf(aw2[i]) !== -1 || (SYN_EQ[aw2[i]] || []).indexOf(w) !== -1;
       })) return true;
+      // Valid reordering / optional "of" (human test 2026-12-18: "The
+      // teacher is going on a trip with her pupils" for "...together
+      // with her students, is going..." = 67%; "Both my parents are
+      // teachers" for "Both of my parents..." < full). Same content
+      // words (synonym-folded, "together"/"of" after both/all dropped)
+      // in any order = same sentence meaning, full credit.
+      var foldSet = function (t) {
+        return t.replace(/\b(both|all) of\b/g, "$1").split(" ").filter(function (w) { return w && w !== "together"; })
+          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph" }; return C[w] || w; })
+          .sort().join(" ");
+      };
+      if (vw.length > 2 && foldSet(cv) === foldSet(ca)) return true;
       var tw = cv.split(" "), aw = ca.split(" ");
       var longer = tw.length > aw.length ? tw : aw, shorter = tw.length > aw.length ? aw : tw;
       if (longer.length > shorter.length &&
@@ -4366,6 +4378,7 @@ var WRITING_HARD = [
             var sc;
             if (q.category === "dictation") sc = App.scoreText(v, item.answer).score;
             else sc = answerAccepted(v, item) ? 100 : (q.category === "correct-sentence" ? App.scoreText(v, item.answer).score : 0);
+            if (q.category === "correct-sentence" && canonAnswer(v) === canonAnswer(item.promptEn || "")) sc = 0;
             if (q.category === "correct-sentence" && sc < 100 && answerAccepted(v, item)) sc = 100;
             tFinish(sc, v, false);
           });
@@ -5261,6 +5274,10 @@ var WRITING_HARD = [
           var ok = answerAccepted(v, item);
           var simScore = (item.type === "Dictation" || item.type === "Correct the Sentence")
             ? App.scoreText(v, item.answer).score : (ok ? 100 : 0);
+          // Unchanged wrong sentence = 0, never 91% similarity (human
+          // test 2026-12-18: resubmitting the prompt scored 91%).
+          var unchangedCS = item.type === "Correct the Sentence" && canonAnswer(v) === canonAnswer(item.promptEn || "");
+          if (unchangedCS) { ok = false; simScore = 0; }
           // Dictation is transcription (similarity is the skill); a
           // Correct-the-Sentence answer is correct only when it truly
           // matches an accepted correction — 83% similar can still be
@@ -5273,7 +5290,8 @@ var WRITING_HARD = [
             (item.meaningAr ? "<br>المعنى: «" + esc(item.meaningAr) + "»" : "");
           fb.innerHTML = (ok ? "✓ صحيح! إجابتك مقبولة: <b class='ltr'>" + esc(v) + "</b>" + alsoTxt
             : (item.type === "Correct the Sentence" && simScore > 0
-                ? "✗ ليست صحيحة تمامًا بعد — درجة جزئية: <b>" + simScore + "%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt
+                ? (unchangedCS ? "✗ لم تُصحّح الخطأ بعد — درجتك: <b>0%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt
+                  : "✗ ليست صحيحة تمامًا بعد — درجة جزئية: <b>" + simScore + "%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)
                 : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)) + teachTxt;
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
           save(simScore);

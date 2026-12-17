@@ -597,10 +597,17 @@
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
           var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly" };
           var canonSyn = function (t) {
-            return norm(t).replace(/\bwell known\b/g, "famous").trim().split(" ").filter(Boolean).map(function (w) { return CANON_SYN[w] || w; }).join(" ");
+            return norm(t).replace(/\bwell known\b/g, "famous")
+              .replace(/\b(mother and father|father and mother|mum and dad|mom and dad)\b/g, "parents")
+              .replace(/\b(both|all) of\b/g, "$1").trim().split(" ").filter(Boolean)
+              .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
+          // Same content words reordered = valid paraphrase (human test
+          // 2026-12-18: "My mother and father are both teachers" = 18%,
+          // "Both my parents are teachers" = 69% = broken grammar).
+          var tokenSet = function (t) { return canonSyn(t).split(" ").filter(Boolean).sort().join(" "); };
           var exact = item.answers.some(function (a) {
-            return canonSyn(text) === canonSyn(a) && (!hasPoss(a) || hasPoss(text));
+            return (canonSyn(text) === canonSyn(a) || tokenSet(text) === tokenSet(a)) && (!hasPoss(a) || hasPoss(text));
           });
           var unchanged = norm(text) === norm(item.wrong);
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
