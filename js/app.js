@@ -17,7 +17,7 @@
     nav.classList.toggle("open", !!open);
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     navToggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
-    navToggle.textContent = open ? "✕" : "☰";
+    // Icon is inline SVG in index.html (glyph fonts rendered ☰ as a box).
   }
   if (navToggle && nav) {
     navToggle.addEventListener("click", function () {
@@ -2533,7 +2533,7 @@
   function loadData() {
     return Promise.all([
       fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=4.20").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content2.json?v=4.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
