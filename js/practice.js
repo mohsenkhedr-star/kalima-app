@@ -114,7 +114,33 @@
   //  - any time unit for a "ten ________" style blank (prompt carries
   //    a blank and the stored answer is a time unit) — again never for
   //    Listening, where "minutes" vs "hours" is what was heard.
+  // Ambiguous contractions: she'd = she had OR she would, she's = she
+  // is OR she has. Expand both sides to every reading and accept if any
+  // pair matches (human test 2026-12-17: "she'd finished" and "she'd
+  // have passed" were both marked wrong). Explicit wrong forms ("she
+  // has happy") still fail: only the contraction gets both readings.
+  function contractionVariants(text) {
+    var out = [String(text || "")];
+    var rules = [
+      [/\b(i|you|he|she|it|we|they)'d\b/gi, ["$1 had", "$1 would"]],
+      [/\b(he|she|it)'s\b/gi, ["$1 is", "$1 has"]]
+    ];
+    rules.forEach(function (r) {
+      var next = [];
+      out.forEach(function (t) {
+        if (r[0].test(t)) r[1].forEach(function (rep) { next.push(t.replace(r[0], rep)); });
+        else next.push(t);
+        r[0].lastIndex = 0;
+      });
+      out = next;
+    });
+    return out;
+  }
   function answerAccepted(v, item) {
+    var vVars = contractionVariants(v).map(canonAnswer);
+    var aVars = [item && item.answer].concat((item && item.accept) || [])
+      .reduce(function (acc, a) { return acc.concat(contractionVariants(a).map(canonAnswer)); }, []);
+    if (vVars.some(function (x) { return x && aVars.indexOf(x) !== -1; })) return true;
     var cv = canonAnswer(v);
     if (!cv || !item) return false;
     var all = [item.answer].concat(item.accept || []);
@@ -2384,6 +2410,9 @@ var WRITING_HARD = [
     { re: /\bmost best\b/, ar: "«most best» خطأ — الصح «best»", en: "“most best” is wrong — say “best”" },
     { re: /\bdidn't (went|saw|did|bought|took|gave|met|ate|drank|came|wrote)\b/, ar: "بعد «didn't» يأتي الفعل في صورته الأساسية (didn't go وليس didn't went)", en: "After “didn't” use the base verb (didn't go, not didn't went)" },
     { re: /\bgo to home\b/, ar: "«go to home» خطأ — الصح «go home»", en: "“go to home” is wrong — say “go home”" },
+    { re: /\b(should|would|could|can|must|will|may|might) (works|likes|loves|wants|needs|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|saves|lives|gives|uses|tries|eats|drinks|sleeps|reads|has)\b/, ar: "بعد should/would/can يأتي الفعل في المصدر من غير s (should work وليس should works)", en: "After should/would/can use the base verb (should work, not should works)" },
+    { re: /\b(doesn't|does not|didn't|did not|don't|do not) (works|likes|loves|wants|needs|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|saves|lives|gives|uses|tries|eats|drinks|sleeps|reads|has)\b/, ar: "بعد doesn't/don't/didn't يأتي الفعل في المصدر من غير s (doesn't like وليس doesn't likes)", en: "After doesn't/don't/didn't use the base verb (doesn't like, not doesn't likes)" },
+    { re: /\b(they|we|you) (works|likes|loves|wants|needs|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|saves|lives|gives|uses|tries|eats|drinks|sleeps|reads)\b/, ar: "مع they/we/you الفعل من غير s (they save وليس they saves)", en: "With they/we/you the verb has no -s (they save, not they saves)" },
     { re: /\bi have \d+ years\b/, ar: "العمر يُقال بـ «I am» وليس «I have» — «I am 20 years old»", en: "Age uses “I am” — “I am 20 years old”" }
   ];
   // Split raw text into sentences, keeping a trailing fragment without
@@ -2495,6 +2524,10 @@ var WRITING_HARD = [
     // Off-topic SWT/Essay caps overall too: form points alone cannot
     // carry an answer that does not address the prompt/source.
     if (topicFactor != null) score = Math.min(score, Math.round(40 + 60 * topicFactor));
+    // Repeated basic grammar errors cap the mark (human test
+    // 2026-12-17: 4 errors in 2 sentences still scored 76%/B1).
+    if (errors.length >= 3) score = Math.min(score, 55);
+    else if (errors.length === 2) score = Math.min(score, 65);
     return { score: score, n: n, found: found, total: kws.length, gate: gate, topicHits: topicHits,
       criteria: {
         content: { score: contentScore, gate: gate, topicHits: topicHits },

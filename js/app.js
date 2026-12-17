@@ -656,7 +656,8 @@
     "غلط": "خطا", "صح": "صحيح", "كويس": "جيد", "منيح": "جيد", "زين": "جيد", "بخير": "خير",
     "اهلا": "مرحبا", "هلا": "مرحبا", "اشوفك": "اراك", "بعدين": "لاحقا",
     "استني": "انتظر", "ثانيه": "لحظه", "لله": "الله", "شي": "شيء", "سيي": "سيء",
-    "سما": "سماء", "مسا": "مساء"
+    "سما": "سماء", "مسا": "مساء",
+    "شكل": "يبدو", "هتمطر": "ستمطر", "حتمطر": "ستمطر", "تمطر": "ستمطر"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1373,17 +1374,27 @@
         // data order puts the correct answer first far too often. `oi`
         // stays the original index, so q.correct still identifies it.
         var order = shuffledCopy(q.opts.map(function (opt, oi) { return oi; }));
+        var attempts = 0;
         order.forEach(function (oi) {
           var opt = q.opts[oi];
           var b = el("button", "quiz-opt ltr", esc(opt));
           b.addEventListener("click", function () {
             var ok = oi === q.correct;
+            attempts++;
+            if (!ok && attempts === 1) {
+              // Real retry (human test 2026-12-17): first wrong answer
+              // disables only that option and does not reveal the key.
+              b.disabled = true; b.classList.add("opt-wrong");
+              fb.textContent = "✗ ليست هذه الإجابة — حاول مرة أخرى";
+              fb.className = "quiz-feedback no";
+              return;
+            }
             box.querySelectorAll(".quiz-opt").forEach(function (x, xj) {
               x.disabled = true;
               if (order[xj] === q.correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
-            fb.textContent = ok ? "✓ صحيح! أحسنت" : "✗ حاول مرة أخرى — الإجابة الصحيحة مظللة بالأخضر";
+            fb.textContent = ok ? "✓ صحيح! أحسنت" : "✗ الإجابة الصحيحة مظللة بالأخضر";
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             if (ok) Store.recordActivity();
           });
