@@ -1436,13 +1436,13 @@
       var vc = el("div", "card");
       var h = "<h3>📖 مفردات الحوار</h3>";
       if (d.phrasals && d.phrasals.length) {
-        h += "<h4>الأفعال المركبة</h4>" + d.phrasals.map(function (p) {
+        h += "<h4>" + (d.phrasals.every(function (p) { return String(p.verb || "").trim().indexOf(" ") === -1; }) ? "أفعال مهمة من الحوار" : "الأفعال المركبة") + "</h4>" + d.phrasals.map(function (p) {
           return "<p><b class='ltr'>" + esc(p.verb) + "</b> — " + esc(p.meaningAr) +
             (p.example ? "<br><span class='ltr small muted'>“" + esc(p.example) + "”</span>" : "") + "</p>";
         }).join("");
       }
       if (d.idioms && d.idioms.length) {
-        h += "<h4>التعابير (Idioms)</h4>" + d.idioms.map(function (x) {
+        h += "<h4>تعابير مفيدة (Expressions)</h4>" + d.idioms.map(function (x) {
           return "<p><b class='ltr'>" + esc(x.idiom) + "</b> — " + esc(x.meaningAr) +
             (x.meaningEn ? " <span class='small muted ltr'>(" + esc(x.meaningEn) + ")</span>" : "") +
             (x.example ? "<br><span class='ltr small muted'>“" + esc(x.example) + "”</span>" : "") + "</p>";
@@ -2553,7 +2553,7 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=4.17").then(function (r) { return r.json(); }),
+        fetch("data/pte.json?v=4.35").then(function (r) { return r.json(); }),
         fetch("data/pte2.json?v=4.25").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),

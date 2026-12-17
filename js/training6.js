@@ -572,16 +572,23 @@
           // an answer that REQUIRES the possessive ("my sister's") must
           // actually contain it — "my sister" is the error being tested.
           var hasPoss = function (x) { return /[a-z](?:'s|s')\b/i.test(String(x || "")) && !/\b(it's|let's|that's|there's|what's|who's|here's|he's|she's)\b/i.test(String(x || "")); };
+          // Genuine synonym rewrites are correct, not partial (human test
+          // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
+          // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone" };
+          var canonSyn = function (t) {
+            return norm(t).trim().split(" ").filter(Boolean).map(function (w) { return CANON_SYN[w] || w; }).join(" ");
+          };
           var exact = item.answers.some(function (a) {
-            return norm(text) === norm(a) && (!hasPoss(a) || hasPoss(text));
+            return canonSyn(text) === canonSyn(a) && (!hasPoss(a) || hasPoss(text));
           });
           var unchanged = norm(text) === norm(item.wrong);
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
           // Name the learner's REMAINING error, not only the original one
           // (human test 2026-12-17: "a dictionaries" was never flagged).
           var bestAns = item.answers.reduce(function (a, b) { return lcsScore(text, b) > lcsScore(text, a) ? b : a; }, item.answers[0]);
-          var ansToks = norm(bestAns).trim().split(" ").filter(Boolean);
-          var gotToks = norm(text).trim().split(" ").filter(Boolean);
+          var ansToks = canonSyn(bestAns).split(" ").filter(Boolean);
+          var gotToks = canonSyn(text).split(" ").filter(Boolean);
           var poolA = ansToks.slice(), extraToks = [];
           gotToks.forEach(function (w) { var i = poolA.indexOf(w); if (i === -1) extraToks.push(w); else poolA.splice(i, 1); });
           var diffHtml = "";
