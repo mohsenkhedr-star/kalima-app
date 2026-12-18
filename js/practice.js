@@ -1369,6 +1369,26 @@
       // الجملة) appended inside the feedback block, right or wrong.
       (extraHtml || "") + "</div>";
   }
+  // Mohsen 2026-12-18 22:04: dictation/repeat feedback must ALWAYS
+  // show the exact sentence that was said, the learner's answer, and
+  // which words differ/are missing — even at 84% (previously a passing
+  // score hid the correct sentence, so he could not see his error:
+  // "sceintests ... had developed" vs "scientist ... had been
+  // developed"). Flagged questions still hide this until the final
+  // report via goNext().
+  function audioDiffHtml(correct, heard, meaningAr) {
+    var r = App.scoreText(heard || "", correct || "");
+    var missed = r.words.filter(function (w) { return !w.ok; }).map(function (w) { return w.w; });
+    var h = "<p><b>الجملة الصحيحة:</b> <span class='ltr'>\u201c" + esc(correct || "") + "\u201d</span></p>" +
+      "<p><b>إجابتك:</b> " + (heard ? "<span class='ltr'>\u201c" + esc(heard) + "\u201d</span>" : "لم تُجب") + "</p>";
+    h += missed.length
+      ? "<p><b>الكلمات المختلفة أو الناقصة في إجابتك:</b> <span class='ltr'>" +
+        missed.map(function (w) { return "<span class='word-bad'>" + esc(w) + "</span>"; }).join(" ") +
+        "</span> — راجع إملاءها وموضعها في الجملة الصحيحة بالأعلى.</p>"
+      : "<p><b>كل الكلمات مطابقة للجملة الصحيحة.</b></p>";
+    if (meaningAr) h += "<p><b>المعنى:</b> \u00ab" + esc(meaningAr) + "\u00bb</p>";
+    return h;
+  }
   // Round 3.18 (Mohsen): open speaking feedback must explain the
   // recommendation — which required keywords were covered/missed, and
   // the structure pattern the model answer follows, so the learner can
@@ -2817,6 +2837,7 @@ var WRITING_HARD = [
       h += L("الجملة الصحيحة:", "Correct sentence:", d.sentence || "", true);
       if (d.meaningAr) h += "<p><b>الترجمة:</b> «" + esc(d.meaningAr) + "»</p>";
       h += L(d.via === "typed" ? "ما كتبته:" : "ما قلته:", d.via === "typed" ? "What you typed:" : "What you said:", d.heard || "", true);
+      h += audioDiffHtml(d.sentence, d.heard, "");
       h += "<p><b>درجتك:</b> " + (d.score == null ? 0 : d.score) + "%</p><p class='detail-en'><b>Your score:</b> " + (d.score == null ? 0 : d.score) + "%</p>";
     } else if (d.kind === "speak-line") {
       h += L("الجملة المطلوبة:", "Line to say:", d.line || "", true);
@@ -2848,6 +2869,10 @@ var WRITING_HARD = [
         ? "<p><b>التصحيح — الكلمات المطلوبة:</b> <span class='ltr'>" + esc(d.keywords.join(", ")) + "</span></p>"
         : "<p><b>التصحيح:</b> لا توجد كلمات مطلوبة محددة لهذا السؤال — تُحتسب الدرجة على تغطية الموضوع وبنية الجمل والمفردات.</p>";
       h += "<p><b>الكلمات التي استخدمتها:</b> " + ((d.found || []).length ? "<span class='ltr'>" + esc(d.found.join(", ")) + "</span>" : "لم تستخدم أي كلمة مطلوبة") + " (" + (d.found || []).length + " من " + d.total + ")</p>";
+    } else if (d.kind === "dictation" || d.kind === "fib-listening") {
+      h += "<p><b>السؤال:</b> استمع واكتب الجملة التي تسمعها.</p>";
+      h += audioDiffHtml(d.correct, d.heard, d.meaningAr || "");
+      h += "<p><b>درجتك:</b> " + (d.score == null ? 0 : d.score) + "%</p>";
     } else {
       h += "<p><b>إجابتك:</b> " + esc(d.chosen || d.heard || d.text || "—") + "</p>";
       h += "<p><b>التصحيح:</b> " + esc(d.correct || d.model || "—") + "</p>";
@@ -4277,12 +4302,13 @@ var WRITING_HARD = [
         }
         stage.appendChild(tools);
         var box = mkEl("div", "card placement-q");
+        // Mohsen 2026-12-18 22:05: the question wording is ALWAYS
+        // bilingual and adjacent at the top — Arabic then English —
+        // before any passage/audio/options. Previously a passage
+        // question showed Arabic alone above the passage and English
+        // separated below it.
         box.innerHTML = "<p class='quiz-q'><b>" + esc(q.prompt) + "</b></p>" +
-          // Round 3.2 (bug 5): never render promptEn when it equals prompt.
-          // Round 3.10 (fix 7): for a passage question the English question
-          // goes AFTER the passage (passage first, then the question —
-          // APEUni order), so it is appended below instead of here.
-          (!q.passage && q.promptEn && q.promptEn !== q.prompt ? "<p class='ltr'>" + esc(q.promptEn) + "</p>" : "");
+          (q.promptEn && q.promptEn !== q.prompt ? "<p class='ltr quiz-q-en'><b>" + esc(q.promptEn) + "</b></p>" : "");
         if (q.passage) {
           // The passage itself: English, LTR, in its own visually distinct
           // block (gold edge, larger line-height), with a difficulty label
@@ -4292,7 +4318,6 @@ var WRITING_HARD = [
           // no difficulty word (سهل/متوسط/صعب/صعب جدًا).
           passEl.innerHTML = "<p class='reading-passage-label'>📖 " + esc(q.passageTitle) + " · " + esc(q.passageLevel) + "</p><p>" + esc(q.passage) + "</p>";
           box.appendChild(passEl);
-          box.appendChild(mkEl("p", "ltr", esc(q.promptEn)));
         }
         var pb = null, listenNote = null; // listening controls (bug 2 reset needs them below)
         if (q.audio) {
@@ -4362,7 +4387,7 @@ var WRITING_HARD = [
           // answering. Play (TTS) -> repeat by mic (scored similarity)
           // or type it (fallback, always available). Score feeds
           // Listening; ok = score >= 70, like speaking.
-          var repPlayed = false, repDone = false;
+          var repPlayed = false, repDone = false, repAttempts = 0;
           var repBtn = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
           var repNote = mkEl("p", "small muted listen-note", "استمع أولًا، ثم كرر الجملة بصوتك أو اكتبها.");
           repBtn.addEventListener("click", function () {
@@ -4389,9 +4414,10 @@ var WRITING_HARD = [
             var okRep = sc >= 80;
             recordAnswer({ skill: q.skill, level: q.level, ok: okRep, score: sc,
               detail: { kind: "repeat-sentence", sentence: q.sentence, meaningAr: q.meaningAr || "", heard: heard || "", via: via, score: sc } });
-            fb.innerHTML = explainHtml(okRep, q.sentence,
-              "درجتك في الاستماع والتكرار: <b>" + sc + "%</b>." + (q.meaningAr ? " الترجمة: «" + esc(q.meaningAr) + "»" : ""),
-              "Your listen-and-repeat score: <b>" + sc + "%</b>.", false, "");
+            fb.innerHTML = explainHtml(okRep, null,
+              "درجتك في الاستماع والتكرار: <b>" + sc + "%</b>.",
+              "Your listen-and-repeat score: <b>" + sc + "%</b>.", false,
+              audioDiffHtml(q.sentence, heard, q.meaningAr));
             fb.className = "quiz-feedback " + (okRep ? "ok" : "no");
             repBtn.disabled = true; repRec.disabled = true; repType.disabled = true; repSkip.disabled = true; repTa.disabled = true;
             goNext();
@@ -4401,16 +4427,49 @@ var WRITING_HARD = [
             if (repDone) return;
             if (!repPlayed) { repNote.textContent = "استمع إلى الجملة أولًا 🎧"; return; }
             App.stopAudio();
+            repAttempts++;
+            repRec.disabled = true;
+            repRec.textContent = "🎙️ يستمع إليك الآن...";
+            fb.innerHTML = "";
             recordOnce(q.sentence, repOut, function (res) {
+              repRec.disabled = false;
               if (!res) {
-                fb.innerHTML = "<div class='explain-block'><p>لم يتم تسجيل إجابة. يمكنك المحاولة مرة أخرى، أو كتابة الجملة، أو التخطي.</p>" +
-                  "<p class='explain-en'>No answer was recorded. Try again, type the sentence, or skip.</p></div>";
+                // Mohsen 2026-12-18 22:02: after 2-3 failed attempts the
+                // old message named options (retry / type / skip) but
+                // the buttons looked pale/disabled and he could not
+                // tell how to retry or type. Make every option an
+                // explicit, enabled, clearly-labelled action, state
+                // the likely reason, and never consume the question:
+                // unlimited re-listen + re-record, typing always
+                // available, skip/next/flag untouched. Only an
+                // explicit skip (or finishing unanswered) scores 0.
+                var reason = (repOut.textContent || "").trim();
+                repRec.textContent = "🎙️ حاول التسجيل مرة أخرى";
+                repBtn.disabled = false;
+                repBtn.textContent = "🔊 استمع مرة أخرى";
+                repSkip.disabled = false;
+                repTa.disabled = false;
+                repTa.style.border = "2px solid var(--gold)";
+                fb.innerHTML = "<div class='explain-block'><p><b>لم يصلنا صوت واضح في المحاولة " + repAttempts + "</b>" +
+                  (reason ? " (" + esc(reason) + ")" : "") +
+                  " — قد يكون الميكروفون غير مسموح به أو الصوت منخفضًا. <b>لم تُحسب إجابة ولم تخسر السؤال.</b> اختر ما يناسبك:</p>" +
+                  "<p>1) اضغط <b>«🔊 استمع مرة أخرى»</b> بالأعلى لسماع الجملة من جديد.<br>" +
+                  "2) اضغط <b>«🎙️ حاول التسجيل مرة أخرى»</b> لتكرارها بصوتك (محاولات غير محدودة).<br>" +
+                  "3) أو اكتب الجملة في المربع بالأسفل، وسيتفعّل زر <b>«✓ قيّم ما كتبته»</b> فور الكتابة.<br>" +
+                  "4) أو علّم السؤال للمراجعة واضغط <b>«السؤال التالي»</b>، أو تخطَّه صراحةً فيُحسب صفرًا.</p>" +
+                  "<p class='explain-en'>No clear audio was recorded — nothing was scored. Listen again, re-record (unlimited tries), type the sentence below, flag it and move on, or skip.</p></div>";
+                fb.className = "quiz-feedback no";
                 return;
               }
               repFinish(res.heard, res.result.score, "mic");
             });
           });
-          var repType = mkEl("button", "btn btn-ghost", "✓ قيّم ما كتبته");
+          var repType = mkEl("button", "btn btn-gold", "✓ قيّم ما كتبته");
+          repType.disabled = true;
+          repType.title = "اكتب الجملة أولًا في المربع بالأعلى";
+          repTa.addEventListener("input", function () {
+            repType.disabled = !repTa.value.trim();
+          });
           repType.addEventListener("click", function () {
             if (repDone) return;
             if (!repPlayed) { repNote.textContent = "استمع إلى الجملة أولًا 🎧"; return; }
@@ -4464,10 +4523,12 @@ var WRITING_HARD = [
             if (tDone) return; tDone = true;
             var okT = q.category === "correct-sentence" ? sc >= 100 : sc >= 80;
             recordAnswer({ skill: q.skill, level: q.level, ok: okT, score: sc, skipped: !!skipped,
-              detail: { kind: q.category, label: q.prompt, heard: heard || "", correct: item.answer, score: sc } });
-            fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, item.answer,
-              (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr ? " " + esc(item.explainAr) : "") + (item.meaningAr ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
-              "Your score: <b>" + sc + "%</b>.", false, "");
+              detail: { kind: q.category, label: q.prompt, heard: heard || "", correct: item.answer, meaningAr: item.meaningAr || "", score: sc } });
+            var isAudioTyped = q.category === "dictation" || q.category === "fib-listening";
+            fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, isAudioTyped ? null : item.answer,
+              (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr && !isAudioTyped ? " " + esc(item.explainAr) : "") + (item.meaningAr && !isAudioTyped ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
+              "Your score: <b>" + sc + "%</b>.", false,
+              isAudioTyped ? audioDiffHtml(item.answer, heard, item.meaningAr) : "");
             fb.className = "quiz-feedback " + (okT ? "ok" : "no");
             tin.disabled = true; tBtn.disabled = true; tSkip.disabled = true;
             goNext();
