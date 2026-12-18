@@ -2592,7 +2592,22 @@ var WRITING_HARD = [
     // 2026-12-17: 4 errors in 2 sentences still scored 76%/B1).
     if (errors.length >= 3) score = Math.min(score, 55);
     else if (errors.length === 2) score = Math.min(score, 65);
-    return { score: score, n: n, found: found, total: kws.length, gate: gate, topicHits: topicHits,
+    // Mohsen 2026-12-18 22:25: copying the prompt itself scored 62%.
+    // Copy detection: most answer words lifted from the prompt text
+    // (promptEn/topicText) = no original content, whatever the form.
+    var promptText = prompt.promptEn || prompt.topicText || "";
+    var copiedPrompt = false;
+    if (promptText && n >= 10) {
+      var promptWords = {};
+      wordsOf(norm(promptText)).forEach(function (w) { promptWords[w] = true; });
+      var lifted = wordsArr.filter(function (w) { return promptWords[w]; }).length;
+      if (lifted / n >= 0.7) { copiedPrompt = true; score = Math.min(score, 10); contentScore = 0; }
+    }
+    // Well under the required length cannot score like a full essay.
+    if ((prompt.minWords || 0) >= 40 && n < prompt.minWords) {
+      score = Math.min(score, Math.round(10 + 45 * lengthFactor));
+    }
+    return { score: score, copiedPrompt: copiedPrompt, n: n, found: found, total: kws.length, gate: gate, topicHits: topicHits,
       criteria: {
         content: { score: contentScore, gate: gate, topicHits: topicHits },
         vocab: { score: vocabScore, found: vocabFound },
@@ -4783,7 +4798,7 @@ var WRITING_HARD = [
             // feedback class — a preliminary score is never "Correct" or
             // "Incorrect", and never gets the red/green right/wrong styling.
             fb.innerHTML = explainHtml(okWrite, null,
-              "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة" + (r.total ? "، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc((q.keywords || []).join(", ")) + "</span>." : "، ودرجتك على تغطية موضوع النص وبنية الجمل والمفردات.") + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل" + (r.total ? " والكلمات المطلوبة." : " عن الموضوع.")) + rubricHtml(r),
+              (r.copiedPrompt ? "نسختَ منطوق السؤال نفسه، فلا محتوى أصليًا يُقيَّم. " : "") + "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة" + (r.total ? "، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc((q.keywords || []).join(", ")) + "</span>." : "، ودرجتك على تغطية موضوع النص وبنية الجمل والمفردات.") + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل" + (r.total ? " والكلمات المطلوبة." : " عن الموضوع.")) + rubricHtml(r),
               "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words" + (r.total ? " and used " + r.found.length + " of " + r.total + " keywords. Expected keywords: " + esc((q.keywords || []).join(", ")) + "." : ", scored on covering the source topic, sentence structure and vocabulary.") + (okWrite ? "" : " Try adding more detail" + (r.total ? " and the required keywords." : " about the topic.")) + rubricHtml(r, "en"),
               true);
             fb.className = "quiz-feedback";
