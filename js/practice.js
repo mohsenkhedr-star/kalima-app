@@ -391,7 +391,16 @@
     var lengthFactor = Math.min(1, words.length / 12);
     var funcFactor = Math.min(1, functionRatio(words) / 0.22);
     var gate = lengthFactor * (0.3 + 0.7 * funcFactor) * (hasVerb(words) ? 1 : 0.4);
-    return { score: Math.round(coverage * 100 * gate), hit: hit, n: words.length, gate: gate };
+    var kwScore = Math.round(coverage * 100 * gate);
+    // Mohsen 2026-12-18 22:09: a coherent, on-topic spoken answer
+    // must never score 0 merely for missing hidden keywords (his
+    // self-introduction to "tell me about yourself" scored 0%).
+    // A full sentence with a verb earns a realistic floor; keyword
+    // coverage then raises it toward 100.
+    if (words.length >= 8 && hasVerb(words) && funcFactor > 0.5) {
+      kwScore = Math.max(kwScore, Math.round((40 + 55 * coverage) * gate));
+    }
+    return { score: kwScore, hit: hit, n: words.length, gate: gate };
   }
   // Topic vocabulary of a prompt/source text: distinct content words.
   var TOPIC_STOP = {};
@@ -4172,7 +4181,11 @@ var WRITING_HARD = [
           q.model = item.model || null;
           if (item.video) { q.video = item.video; q.poster = item.poster || ""; }
           if (bc.cat === "silent-video") q.prompt = "شاهد الفيديو الصامت (10 ثوانٍ)، ثم صِف الموقف بصوتك:";
-          if (bc.cat === "phone-call") q.prompt = "مكالمة تليفونية: استمع إلى الشخصية وردّ عليها بصوتك:";
+          if (bc.cat === "phone-call") {
+            q.callerLine = item.promptEn;
+            q.prompt = "مكالمة تليفونية: استمع إلى كلام المتصل بالأسفل، ثم ردّ عليه بجملة كاملة مناسبة للموقف — بصوتك أو بالكتابة:";
+            q.promptEn = "Phone call: listen to the caller below, then reply with a complete sentence that fits the situation — by voice or typing:";
+          }
           if (bc.cat === "ai-chat") q.prompt = "دردشة مع مساعد ذكي: أجب عن سؤاله بصوتك وسيصحّح جملتك:";
           if (bc.cat === "challenge60") q.prompt = "تحدي 60 ثانية: تحدث عن الموضوع التالي من دون توقف:";
         }
@@ -4612,6 +4625,15 @@ var WRITING_HARD = [
           if (q.speakKind === "situation" && q.situationAr) {
             box.appendChild(mkEl("p", "", "الموقف: " + esc(q.situationAr)));
           }
+          if (q.category === "phone-call" && q.callerLine) {
+            var callerCard = mkEl("div", "explain-block");
+            callerCard.innerHTML = "<p><b>📞 المتصل يقول:</b> <span class='ltr'>\u201c" + esc(q.callerLine) + "\u201d</span></p>" +
+              "<p class='explain-en ltr'><b>The caller says:</b> \u201c" + esc(q.callerLine) + "\u201d — reply to this, in your own words.</p>";
+            box.appendChild(callerCard);
+            var callerBtn = mkEl("button", "btn btn-teal", "🔊 استمع إلى كلام المتصل");
+            callerBtn.addEventListener("click", function () { App.speak(q.callerLine, {}); });
+            box.appendChild(callerBtn);
+          }
           if (!srSupported()) box.appendChild(mkEl("div", "", srNote()));
           var recBtn = mkEl("button", "btn btn-gold", "🎙️ سجّل الجملة");
           var skipBtn = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
@@ -4650,7 +4672,7 @@ var WRITING_HARD = [
                   : { kind: "speak-line", line: q.promptEn, lineAr: (q.d && q.d.lines[q.li]) ? q.d.lines[q.li].ar : "", heard: res.heard || "", score: sc } });
               var speakGuide = q.speakKeywords ? speakOpenGuideHtml(q.speakKind, q.speakKeywords, res.heard) : "";
               fb.innerHTML = explainHtml(okSpeak, null,
-                "درجتك في التحدث: <b>" + sc + "%</b>." + (q.model ? " إجابة مقترحة: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " حاول مرة أخرى بكلام أوضح."),
+                "درجتك في التحدث: <b>" + sc + "%</b>." + (q.model ? " إجابة مقترحة: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " راجع الكلمات المطلوبة في الشرح بالأسفل."),
                 "Your speaking score: <b>" + sc + "%</b>." + (q.model ? " Model answer: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " Try again, speaking more clearly."), false, speakGuide);
               fb.className = "quiz-feedback " + (okSpeak ? "ok" : "no");
               recBtn.disabled = true; skipBtn.disabled = true;
@@ -4672,6 +4694,36 @@ var WRITING_HARD = [
           rowS.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
           rowS.appendChild(recBtn); rowS.appendChild(skipBtn);
           box.appendChild(rowS);
+          // Typing fallback for speaking/phone-call (mic may fail):
+          var speakTa = mkEl("textarea", "ltr");
+          speakTa.setAttribute("dir", "ltr"); speakTa.setAttribute("lang", "en"); speakTa.rows = 2;
+          speakTa.placeholder = "أو اكتب ردّك بالإنجليزية هنا...";
+          var speakTypeBtn = mkEl("button", "btn btn-gold", "✓ قيّم ما كتبته");
+          speakTypeBtn.disabled = true;
+          speakTa.addEventListener("input", function () { speakTypeBtn.disabled = !speakTa.value.trim(); });
+          speakTypeBtn.addEventListener("click", function () {
+            if (doneSpeak || !speakTa.value.trim()) return;
+            doneSpeak = true;
+            var heardT = speakTa.value.trim();
+            var scT = q.speakKeywords ? scoreOpenSpeaking(heardT, q.speakKeywords).score
+              : App.scoreText(heardT, q.promptEn).score;
+            var okT = scT >= 80;
+            recordAnswer({ skill: q.skill, level: q.level, ok: okT, score: scT,
+              detail: q.speakKeywords
+                ? { kind: "speak-open", situation: q.callerLine || q.promptEn, heard: heardT, keywords: q.speakKeywords.slice(), model: q.model || null, score: scT }
+                : { kind: "speak-line", line: q.promptEn, heard: heardT, score: scT } });
+            fb.innerHTML = explainHtml(okT, null,
+              "درجتك: <b>" + scT + "%</b>." + (q.model ? " نموذج مناسب: <span class='ltr'>\u201c" + esc(q.model) + "\u201d</span>" : ""),
+              "Your score: <b>" + scT + "%</b>.", false, q.speakKeywords ? speakOpenGuideHtml(q.speakKind, q.speakKeywords, heardT) : "");
+            fb.className = "quiz-feedback " + (okT ? "ok" : "no");
+            recBtn.disabled = true; skipBtn.disabled = true; speakTa.disabled = true; speakTypeBtn.disabled = true;
+            goNext();
+          });
+          box.appendChild(speakTa);
+          var rowS2 = mkEl("div");
+          rowS2.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+          rowS2.appendChild(speakTypeBtn);
+          box.appendChild(rowS2);
           box.appendChild(out);
           box.appendChild(fb);
           stage.appendChild(box);
