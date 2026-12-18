@@ -66,7 +66,8 @@
     walk: ["stroll", "wander"], plant: ["grow"], new: ["fresh"],
     full: ["everywhere", "lots", "many", "covered"], like: ["love", "enjoy", "favorite", "favourite"],
     favourite: ["favorite", "like most"], favorite: ["favourite", "like most"],
-    mild: ["pleasant", "gentle", "not too hot"], happy: ["glad", "pleased"] };
+    mild: ["pleasant", "gentle", "not too hot"], happy: ["glad", "pleased"],
+    want: ["would like", "like", "need", "looking for"], need: ["want", "would like", "looking for"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
@@ -75,6 +76,16 @@
       if (f.indexOf(" ") !== -1) {
         if (t.indexOf(" " + f + " ") !== -1) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        // Run 14: "I want" group missed "I'd like" — a phrase with one
+        // content word must still credit that word's synonyms.
+        if (toks.length === 1) {
+          var one = [toks[0]].concat(SYN[toks[0]] || []);
+          return one.some(function (f2) {
+            var nf = norm(f2).trim();
+            return nf.indexOf(" ") !== -1 ? t.indexOf(" " + nf + " ") !== -1
+              : variants(nf).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+          });
+        }
         return toks.length > 1 && toks.every(function (w) {
           var forms = [w].concat(SYN[w] || []);
           return forms.some(function (f) { return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; }); });

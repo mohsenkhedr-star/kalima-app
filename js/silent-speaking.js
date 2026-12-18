@@ -101,6 +101,13 @@
     has(/\b(doesn't|don't|didn't) (wears|likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has|paints|cleans|washes)\b/, "بعد doesn't/don't الفعل في المصدر من غير s (don't wear)");
     has(/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, "الفاعل المفرد يأخذ is لا are (the worker is)");
     has(/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/, "لا نجمع is مع فعل مضارع بـs — نقول he works أو he is working");
+    // Run 14 re-test: "Children is read… they looks happy… they is
+    // focused" scored 93% with no correction — plural agreement missed.
+    has(/\b(children|people|students|families|they|we|you) is\b/, "مع الجمع نقول are لا is (children are / they are)");
+    has(/\b(they|we|you) (looks|sits|stands|reads|plays|works|lives|goes|comes|likes|wants|needs|speaks|watches|teaches|knows|thinks|feels|gets|makes|takes|helps|uses|eats|drinks|sleeps|smiles|laughs)\b/, "مع they/we/you الفعل من غير s (they look / they sit)");
+    has(/\b(children|people|students) (looks|sits|stands|reads|plays|works|goes|comes|likes|wants|needs|speaks|watches|smiles|laughs)\b/, "مع الجمع الفعل من غير s (children read / children sit)");
+    has(/\b(is|are) (read|sit|stand|look|play|work|cook|clean|wait|smile|laugh|eat|drink|sleep|write|draw|paint)\b/, "بعد is/are نحتاج -ing للفعل الجاري (they are reading / is sitting)");
+    has(/\b(boy and girl|man and woman|mother and father|he and she) (sits|stands|looks|reads|plays|works|goes|comes|smiles|laughs)\b/, "فاعلان معًا جمع — الفعل من غير s (the boy and girl sit)");
     return notes;
   }
   function groupHit(textNorm, group) {
