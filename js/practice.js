@@ -2742,10 +2742,12 @@ var WRITING_HARD = [
   function mistakeHtml(a) {
     var d = a.detail || {};
     function L(ar, en, val, ltr) {
-      var v = ltr ? "<span class='ltr'>“" + esc(val) + "”</span>" : "«" + esc(val) + "»";
+      var v = !String(val == null ? "" : val).trim() ? "— لم تُجب / No answer —"
+        : ltr ? "<span class='ltr'>“" + esc(val) + "”</span>" : "«" + esc(val) + "»";
       return "<p><b>" + ar + "</b> " + v + "</p><p class='detail-en'><b>" + en + "</b> " + v + "</p>";
     }
     var h = "<div class='detail-mistake'>";
+    if (d.skipped) h += "<p><b>تم تخطي هذا السؤال — درجته 0%.</b></p><p class='detail-en'><b>This question was skipped — score 0%.</b></p>";
     // Round 3.14: the question's level rides at the top of each mistake
     // entry, so the user sees WHICH level they missed.
     if (a.level) h += "<p class='detail-level'>المستوى: " + levelChip(a.level) + "</p>";
@@ -2807,31 +2809,36 @@ var WRITING_HARD = [
       h += L("الجملة الصحيحة:", "Correct sentence:", d.sentence || "", true);
       if (d.meaningAr) h += "<p><b>الترجمة:</b> «" + esc(d.meaningAr) + "»</p>";
       h += L(d.via === "typed" ? "ما كتبته:" : "ما قلته:", d.via === "typed" ? "What you typed:" : "What you said:", d.heard || "", true);
-      h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
+      h += "<p><b>درجتك:</b> " + (d.score == null ? 0 : d.score) + "%</p><p class='detail-en'><b>Your score:</b> " + (d.score == null ? 0 : d.score) + "%</p>";
     } else if (d.kind === "speak-line") {
       h += L("الجملة المطلوبة:", "Line to say:", d.line || "", true);
       h += "<p><b>ما قلته:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "لم يُسمع كلام واضح") + "</p>";
       h += "<p class='detail-en'><b>What you said:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "No clear speech was heard") + "</p>";
-      h += "<p><b>درجتك:</b> " + d.score + "% — التصحيح هو الجملة المطلوبة نفسها، تدرّب على نطقها.</p>";
-      h += "<p class='detail-en'><b>Your score:</b> " + d.score + "% — the correction is the line itself; practise pronouncing it.</p>";
+      h += "<p><b>درجتك:</b> " + (d.score == null ? 0 : d.score) + "% — التصحيح هو الجملة المطلوبة نفسها، تدرّب على نطقها.</p>";
+      h += "<p class='detail-en'><b>Your score:</b> " + (d.score == null ? 0 : d.score) + "% — the correction is the line itself; practise pronouncing it.</p>";
     } else if (d.kind === "speak-open") {
       if (d.situation) {
         h += L("الموقف:", "Situation:", d.situation, true);
         if (d.situationAr) h += "<p><b>الموقف:</b> " + esc(d.situationAr) + "</p>";
-      } else {
+      } else if (d.dialogueId || !d.label) {
         h += "<p><b>السؤال:</b> صِف هذه الصورة بصوتك.</p><p class='detail-en'><b>Question:</b> Describe this image aloud.</p>";
+      } else {
+        h += "<p><b>السؤال:</b> " + esc(d.label) + "</p>";
       }
       h += "<p><b>ما قلته:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "لم يُسمع كلام واضح") + "</p>";
       h += "<p class='detail-en'><b>What you said:</b> " + (d.heard ? "<span class='ltr'>“" + esc(d.heard) + "”</span>" : "No clear speech was heard") + "</p>";
       if (d.model) h += L("التصحيح — إجابة مقترحة:", "Correction — model answer:", d.model, true);
-      else h += "<p><b>التصحيح:</b> لا توجد إجابة نموذجية واحدة — راجع الكلمات المطلوبة: <span class='ltr'>" + esc((d.keywords || []).join(", ")) + "</span>.</p>";
+      else if ((d.keywords || []).length) h += "<p><b>التصحيح:</b> لا توجد إجابة نموذجية واحدة — راجع الكلمات المطلوبة: <span class='ltr'>" + esc(d.keywords.join(", ")) + "</span>.</p>";
+      else h += "<p><b>التصحيح:</b> لا توجد إجابة نموذجية واحدة ولا كلمات مطلوبة محددة لهذا السؤال — صِف ما تراه بجمل كاملة واضحة.</p>";
       h += speakOpenGuideHtml(d.situation ? "situation" : "image", d.keywords, d.heard);
-      h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
+      h += "<p><b>درجتك:</b> " + (d.score == null ? 0 : d.score) + "%</p><p class='detail-en'><b>Your score:</b> " + (d.score == null ? 0 : d.score) + "%</p>";
     } else if (d.kind === "write") {
       h += "<p><b>الموضوع:</b> " + esc(d.promptAr || "") + "</p><p class='detail-en'><b>Prompt:</b> " + esc(d.promptEn || "") + "</p>";
       h += "<p><b>إجابتك:</b> <span class='ltr'>“" + esc(d.text || "") + "”</span></p><p class='detail-en'><b>Your answer:</b> <span class='ltr'>“" + esc(d.text || "") + "”</span></p>";
-      h += "<p><b>درجتك:</b> " + d.score + "%</p><p class='detail-en'><b>Your score:</b> " + d.score + "%</p>";
-      h += "<p><b>التصحيح — الكلمات المطلوبة:</b> <span class='ltr'>" + esc((d.keywords || []).join(", ")) + "</span></p>";
+      h += "<p><b>درجتك:</b> " + (d.score == null ? 0 : d.score) + "%</p><p class='detail-en'><b>Your score:</b> " + (d.score == null ? 0 : d.score) + "%</p>";
+      h += (d.keywords || []).length
+        ? "<p><b>التصحيح — الكلمات المطلوبة:</b> <span class='ltr'>" + esc(d.keywords.join(", ")) + "</span></p>"
+        : "<p><b>التصحيح:</b> لا توجد كلمات مطلوبة محددة لهذا السؤال — تُحتسب الدرجة على تغطية الموضوع وبنية الجمل والمفردات.</p>";
       h += "<p><b>الكلمات التي استخدمتها:</b> " + ((d.found || []).length ? "<span class='ltr'>" + esc(d.found.join(", ")) + "</span>" : "لم تستخدم أي كلمة مطلوبة") + " (" + (d.found || []).length + " من " + d.total + ")</p>";
     } else {
       h += "<p><b>إجابتك:</b> " + esc(d.chosen || d.heard || d.text || "—") + "</p>";
@@ -3930,8 +3937,8 @@ var WRITING_HARD = [
         drawnKeys.push("advvocab:" + av.word);
         var avOpts = shuffle(av.opts.slice());
         qs.push({ skill: "Reading", skillAr: "قراءة", level: av.level, advVocab: true,
-          prompt: "ما معنى كلمة «" + av.word + "» في هذه الجملة؟ — “" + av.sentence + "”",
-          promptEn: "What does “" + av.word + "” mean in this sentence? “" + av.sentence + "”",
+          prompt: "ما معنى كلمة «" + av.word + "» في هذه الجملة؟ — “" + av.sentence.replace("___", av.word) + "”",
+          promptEn: "What does “" + av.word + "” mean in this sentence? “" + av.sentence.replace("___", av.word) + "”",
           verb: av.word, opts: avOpts, correct: avOpts.indexOf(av.opts[av.correct]), example: av.sentence, meaningAr: av.meaningAr || "" });
       });
       // 4 grammar (fill-in-blank): blank a word in a line, 4 word options.
@@ -4107,6 +4114,13 @@ var WRITING_HARD = [
         if (bc.cat === "dictation" || bc.cat === "fib-listening" || bc.cat === "correct-sentence") {
           q.typed = true;
         } else if (bc.cat === "guess-word" || bc.cat === "idiom" || bc.cat === "collocation") {
+          // Collocation fairness: bare "I need to ________ today" has
+          // several grammatical completions, so give the Arabic meaning
+          // as the clue — the test is then the fixed combination, not
+          // guessing which completion the item writer had in mind.
+          if (bc.cat === "collocation" && item.meaningAr) {
+            q.prompt = "اختر التركيب الثابت الصحيح بمعنى «" + item.meaningAr + "» لإكمال الجملة:";
+          }
           q.opts = item.options.slice();
           q.correct = q.opts.indexOf(item.answer);
           q.genericMcq = true;
@@ -4191,6 +4205,7 @@ var WRITING_HARD = [
       el.appendChild(stage);
       function show() {
         stopAudio();
+        window.scrollTo(0, 0);
         stage.innerHTML = "";
         if (idx >= qs.length) { finish(); return; }
         var q = qs[idx];
@@ -4331,7 +4346,7 @@ var WRITING_HARD = [
             if (repDone) return;
             repDone = true;
             answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
-              detail: { kind: "repeat-sentence", skipped: true, label: qShortLabel(q) } });
+              detail: { kind: "repeat-sentence", skipped: true, label: qShortLabel(q), sentence: q.sentence, meaningAr: q.meaningAr || "", heard: "", via: "skipped", score: 0 } });
             fb.innerHTML = skipExplainHtml();
             repBtn.disabled = true; repRec.disabled = true; repType.disabled = true; repSkip.disabled = true; repTa.disabled = true;
             goNext();
@@ -4481,7 +4496,9 @@ var WRITING_HARD = [
             if (doneSpeak) return;
             doneSpeak = true;
             answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
-              detail: { kind: qKind(q), skipped: true, label: qShortLabel(q) } });
+              detail: q.speakKeywords
+                ? { kind: "speak-open", skipped: true, label: qShortLabel(q), situation: q.speakKind === "situation" ? q.promptEn : null, situationAr: q.situationAr || null, dialogueId: q.dialogueId || null, heard: "", keywords: (q.speakKeywords || []).slice(), model: q.model || null, score: 0 }
+                : { kind: "speak-line", skipped: true, label: qShortLabel(q), line: q.promptEn, heard: "", score: 0 } });
             fb.innerHTML = skipExplainHtml();
             recBtn.disabled = true; skipBtn.disabled = true;
             goNext();
@@ -4538,7 +4555,7 @@ var WRITING_HARD = [
             if (doneWrite) return;
             doneWrite = true;
             answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
-              detail: { kind: "write", skipped: true, label: q.prompt } });
+              detail: { kind: "write", skipped: true, label: q.prompt, promptAr: q.prompt, promptEn: q.promptEn, text: "", score: 0, found: [], total: (q.keywords || []).length, keywords: (q.keywords || []).slice() } });
             fb.innerHTML = skipExplainHtml();
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
             goNext();
@@ -4764,6 +4781,7 @@ var WRITING_HARD = [
         stage.appendChild(box);
       }
       function finish() {
+        window.scrollTo(0, 0);
         // Skipped questions count as WRONG (0): denominator is ALL
         // questions in the test (25), never only answered ones.
         var correct = answers.filter(function (a) { return a.ok; }).length;
