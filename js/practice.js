@@ -4252,6 +4252,24 @@ var WRITING_HARD = [
           flagBtn.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
         });
         tools.appendChild(flagBtn);
+        // URGENT fix (Mohsen 2026-12-18 21:54): flagging a question
+        // BEFORE answering must still let the learner move on. The
+        // next/review button is always visible next to Flag; it does
+        // NOT record an answer and does NOT mark the question skipped
+        // — it stays «مُعلَّم ولم يُجب بعد» (or simply unanswered) for
+        // the review screen. Skip remains a separate explicit choice.
+        // goNext() removes this button once answered/skipped so there
+        // is never a duplicate next button.
+        var navNext = null;
+        if (!inReview) {
+          navNext = mkEl("button", "btn btn-gold placement-next",
+            idx + 1 === qs.length ? "مراجعة قبل تقديم النتيجة 🚩" : "السؤال التالي →");
+          navNext.addEventListener("click", function () {
+            App.stopAudio();
+            idx++; show();
+          });
+          tools.appendChild(navNext);
+        }
         if (inReview) {
           var backBtn = mkEl("button", "btn btn-ghost", "عودة إلى المراجعة دون تغيير ←");
           backBtn.addEventListener("click", function () { App.stopAudio(); showReview(); });
@@ -4317,6 +4335,9 @@ var WRITING_HARD = [
         }
         var fb = mkEl("div", "quiz-feedback");
         function goNext() {
+          // Answered/skipped now: the always-visible toolbar next is
+          // replaced by the post-answer next below (no duplicates).
+          if (navNext) { navNext.remove(); navNext = null; }
           // A flagged question keeps its feedback hidden until the
           // result (like a real exam), so returning to it in review is
           // a genuine second attempt, not copying a revealed answer.
@@ -4891,19 +4912,29 @@ var WRITING_HARD = [
         prog.innerHTML = '<div style="width:100%"></div>';
         stage.appendChild(prog);
         var flaggedIdx = Object.keys(flags).map(Number).sort(function (a, b) { return a - b; });
+        // Deferred = moved on with «السؤال التالي» without answering
+        // (flagged or not). They are NOT skipped yet — they only count
+        // 0 if the learner finishes without answering them, and they
+        // are listed here so they can still be answered.
+        var deferredIdx = qs.map(function (_, i) { return i; })
+          .filter(function (i) { return !answers[i]; });
+        var reviewIdx = flaggedIdx.concat(deferredIdx)
+          .filter(function (v, i, arr) { return arr.indexOf(v) === i; })
+          .sort(function (a, b) { return a - b; });
         var skippedN = answers.filter(function (a) { return a && a.skipped; }).length;
         var card = mkEl("div", "card placement-q flag-review");
         card.appendChild(mkEl("h3", "", "مراجعة قبل تقديم النتيجة 🚩"));
         card.appendChild(mkEl("p", "muted",
           "أنهيتَ الأسئلة الـ" + qs.length + ". الأسئلة المُعلَّمة: " + flaggedIdx.length +
-          " · المتخطاة (تُحتسب 0): " + skippedN +
-          ". يمكنك الرجوع لأي سؤال مُعلَّم للإجابة أو تعديل إجابتك، أو إنهاء الاختبار الآن حتى لو بقيت أسئلة دون إجابة."));
-        if (!flaggedIdx.length) {
-          card.appendChild(mkEl("p", "", "لم تُعلّم أي سؤال للمراجعة. اضغط «إنهاء الاختبار» لعرض نتيجتك."));
+          " · لم تُجب بعد: " + deferredIdx.length +
+          " · المتخطاة صراحة (تُحتسب 0): " + skippedN +
+          ". يمكنك الرجوع لأي سؤال مُعلَّم أو غير مُجاب للإجابة أو تعديل إجابتك، أو إنهاء الاختبار الآن حتى لو بقيت أسئلة دون إجابة (تُحتسب 0 عند الإنهاء فقط)."));
+        if (!reviewIdx.length) {
+          card.appendChild(mkEl("p", "", "لم تُعلّم أي سؤال للمراجعة، وأجبتَ عن كل الأسئلة. اضغط «إنهاء الاختبار» لعرض نتيجتك."));
         }
-        flaggedIdx.forEach(function (qi) {
+        reviewIdx.forEach(function (qi) {
           var qq = qs[qi], a = answers[qi];
-          var status = !a || a.skipped ? "لم تُجب بعد" : "أجبتَ عنه — يمكنك تعديل الإجابة";
+          var status = !a ? "لم تُجب بعد" : a.skipped ? "تخطيتَه — يمكنك الإجابة الآن" : "أجبتَ عنه — يمكنك تعديل الإجابة";
           var snippet = String(qq.prompt || "").slice(0, 90);
           var b = mkEl("button", "btn btn-ghost flag-review-item",
             "🚩 سؤال " + (qi + 1) + " · " + (qq.skillAr || "") + " · " +
