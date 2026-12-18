@@ -79,7 +79,9 @@
     worker: ["builder", "construction", "workman"], building: ["construction", "site", "building site"],
     site: ["building site", "workplace", "construction", "ground"],
     safety: ["safe", "helmet", "protective", "vest", "gloves"],
-    hard: ["busy", "carefully", "concentrating", "focused"] };
+    hard: ["busy", "carefully", "concentrating", "focused"],
+    vegetables: ["produce", "greens", "veg"], fresh: ["freshly picked"],
+    market: ["stall", "outdoor market"], shopping: ["buying", "choosing"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");

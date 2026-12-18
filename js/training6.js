@@ -280,7 +280,12 @@
     "curation": ["choosing", "choose", "editing", "selecting", "selection", "direction"],
     "taste": ["choosing", "editing", "judgement", "judgment", "selecting"],
     "authorship": ["author", "artist", "artists", "creative people", "human work"],
-    "expenses": ["bills", "costs", "spending", "payments"]
+    "expenses": ["bills", "costs", "spending", "payments"],
+    "fear": ["scared", "frightened", "terrified", "afraid"],
+    "afraid": ["scared", "frightened", "terrified"],
+    "heights": ["height", "high places", "up high", "balcony", "balconies", "tall building"],
+    "panic": ["nervous", "anxious", "pulse races", "heart beats", "heart races", "tremble", "dizzy"],
+    "overcome": ["get over", "face it", "deal with it", "conquer"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -293,8 +298,15 @@
       if (f.indexOf(" ") !== -1) {
         if (t.indexOf(" " + f + " ") !== -1) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
-        return toks.length > 1 && toks.every(function (w) {
+        if (toks.length > 1 && toks.every(function (w) {
           return variants(w).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+        })) return true;
+        // Phrase with a word inserted ("we'll both come" for "we will
+        // come", run 12): all phrase words present in order, small gaps.
+        var tw = t.trim().split(" "), pos = 0;
+        return f.split(" ").every(function (w) {
+          while (pos < tw.length && variants(w).indexOf(tw[pos]) === -1) pos++;
+          if (pos >= tw.length) return false; pos++; return true;
         });
       }
       if (variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; })) return true;
@@ -387,6 +399,19 @@
     has(/\b(creativity|originality|productivity|stress|meaning|value) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (creativity is)");
     has(/\b(will|would|can|could|should|must) (still|always|never|really) (creates|works|goes|comes|makes|takes|helps|uses|changes|produces)\b/, "بعد will/can الفعل في المصدر من غير s (will still create)");
     return notes;
+  }
+  // Keyword salad / verbless fragment (run 12: phone keyword string
+  // scored 95%, challenge60 salad beat a correct paraphrase). A real
+  // sentence has function words and a subject/auxiliary; a bare list
+  // of content words is not English however many keywords it hits.
+  function fragmentNote(text) {
+    var words = norm(text).trim().split(" ").filter(Boolean);
+    if (words.length < 7) return "";
+    var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
+    var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
+    if (funcRatio < 0.08 || (funcRatio < 0.12 && !hasSubject))
+      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I need care on Monday…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
+    return "";
   }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
   function bar(label, v) {
@@ -508,14 +533,15 @@
           bubble("t6-me", "You", text);
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
-          var gNotes = grammarNotes(text);
-          if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
+          var gNotes = grammarNotes(text), frag = fragmentNote(text);
+          if (frag) s = Math.min(s, 35);
+          else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           else if (g.ratio === 1) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
           scores.push(s);
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
+            (frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           turn++;
@@ -816,15 +842,16 @@
           // off-topic answer scored 49%. In a real speaking exam, not
           // addressing the topic caps the mark however fluent it is.
           var score = Math.round(rawScore * (0.3 + 0.7 * g.ratio));
-          var gNotes = grammarNotes(text);
-          if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
+          var gNotes = grammarNotes(text), frag = fragmentNote(text);
+          if (frag) score = Math.min(score, 25);
+          else if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
             bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +
             bar("المحتوى — نقاط الموضوع (35%)", Math.round(g.ratio * 100)) +
             bar("تنوّع اللغة وكلمات الربط (20%)", Math.round(range * 100)) +
             (g.ratio === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموضوع:</b> الطلاقة وحدها لا تكفي — في الامتحان الحقيقي لازم تتكلم عن نقاط الموضوع نفسه، عشان كده درجتك محدودة مهما كانت لغتك سليمة.</p>' : g.ratio < 0.5 ? '<p><b>غطّيتَ جزءًا صغيرًا بس من الموضوع</b> — الدرجة بتزيد كل ما تغطي نقاط أكتر منه.</p>' : "") +
-            (gNotes.length ? '<p>⚠️ فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) + "</p>" : "") +
+            (frag ? '<p>⚠️ ' + esc(frag) + "</p>" : gNotes.length ? '<p>⚠️ فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) + "</p>" : "") +
             (g.missed.length ? '<p><b>أفكار إضافية يمكنك استخدامها (أي صياغة بنفس المعنى تُحتسب):</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
           save("kalima-challenge60", "t" + idx, score);
         });
@@ -837,6 +864,6 @@
     renderConversation: renderConversation, renderDictation: renderDictation,
     renderCorrect: renderCorrect, renderOrder: renderOrder,
     renderGuess: renderGuess, renderChallenge60: renderChallenge60,
-    _test: { norm: norm, scoreGroups: scoreGroups, fluencyOf: fluencyOf, lcsScore: lcsScore, grammarNotes: grammarNotes }
+    _test: { norm: norm, scoreGroups: scoreGroups, fluencyOf: fluencyOf, lcsScore: lcsScore, grammarNotes: grammarNotes, fragmentNote: fragmentNote }
   };
 })();

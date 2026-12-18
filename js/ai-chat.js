@@ -285,12 +285,18 @@
           bubble("ai-me", "You", text);
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 14);
           var corr = correctSentence(text);
+          var fragWords = norm(text).trim().split(" ").filter(Boolean);
+          var frag = fragWords.length >= 7 &&
+            (fragWords.filter(function (w) { return FUNC[w]; }).length / fragWords.length < 0.08 ||
+            (fragWords.filter(function (w) { return FUNC[w]; }).length / fragWords.length < 0.12 &&
+            !fragWords.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); })));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
-          if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
+          if (frag) s = Math.min(s, 35); // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
+          else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";
-          fb.innerHTML = "<p>" + (corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
+          fb.innerHTML = "<p>" + (frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
             ' <b class="ltr" dir="ltr">' + esc(t.model) + "</b></p>" +
             (corr.notes.length ? "<p><b>جملتك بعد التصحيح:</b> <span class='ltr' dir='ltr'>" + esc(corr.corrected) + "</span><br><span class='muted'>" + esc(corr.notes.join(" · ")) + "</span></p>" : "") +
             (g.missed.length ? "<p><b>كلمات كان يجب أن تستخدمها:</b> <span class='ltr'>" + esc(g.missed.map(function (x) { return x.slice(0, 3).join(" / "); }).join(" · ")) + "</span></p>" : "") +
