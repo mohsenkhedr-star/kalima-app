@@ -167,7 +167,13 @@
       // words (synonym-folded, "together"/"of" after both/all dropped)
       // in any order = same sentence meaning, full credit.
       var foldSet = function (t) {
-        return t.replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").split(" ").filter(function (w) { return w && w !== "together"; })
+        // Subjunctive "should" + optional "that" after suggest/
+        // recommend/... and optional "that" after reporting verbs are
+        // the same sentence (human test 2026-12-18: "He suggested that
+        // we should leave early" = 55%).
+        return t.replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
+          .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
+          .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went" }; return C[w] || w; })
           .sort().join(" ");
       };

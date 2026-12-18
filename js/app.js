@@ -2551,7 +2551,7 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=705").then(function (r) { return r.json(); }),
+      fetch("data/content.json?v=706").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=4.42").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json

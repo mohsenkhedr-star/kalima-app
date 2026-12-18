@@ -658,7 +658,13 @@
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
           var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went" };
           var canonSyn = function (t) {
-            return norm(t).replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
+            // Optional "that" after reporting verbs and subjunctive
+            // "should" after suggest/recommend/... are the same sentence
+            // (human test 2026-12-18: "She told me she'd been living…"
+            // for "…that she had been living…" = 40%).
+            return norm(t).replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
+              .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
+              .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
               .replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to")
               .replace(/\bwell known\b/g, "famous")
               .replace(/\b(mother and father|father and mother|mum and dad|mom and dad)\b/g, "parents")
@@ -669,8 +675,28 @@
           // 2026-12-18: "My mother and father are both teachers" = 18%,
           // "Both my parents are teachers" = 69% = broken grammar).
           var tokenSet = function (t) { return canonSyn(t).split(" ").filter(Boolean).sort().join(" "); };
+          // Ambiguous contractions: she'd = she had OR she would, she's
+          // = she is OR she has — try every reading on both sides.
+          var contractVars = function (t) {
+            var out = [String(t || "")];
+            [[/\b(i|you|he|she|it|we|they)'d\b/gi, ["$1 had", "$1 would"]],
+             [/\b(he|she|it)'s\b/gi, ["$1 is", "$1 has"]]].forEach(function (r) {
+              var next = [];
+              out.forEach(function (x) {
+                if (r[0].test(x)) r[1].forEach(function (rep) { next.push(x.replace(r[0], rep)); });
+                else next.push(x);
+                r[0].lastIndex = 0;
+              });
+              out = next;
+            });
+            return out;
+          };
           var exact = item.answers.some(function (a) {
-            return (canonSyn(text) === canonSyn(a) || tokenSet(text) === tokenSet(a)) && (!hasPoss(a) || hasPoss(text));
+            return contractVars(text).some(function (tv) {
+              return contractVars(a).some(function (av) {
+                return canonSyn(tv) === canonSyn(av) || tokenSet(tv) === tokenSet(av);
+              });
+            }) && (!hasPoss(a) || hasPoss(text));
           });
           var unchanged = norm(text) === norm(item.wrong);
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
@@ -690,7 +716,7 @@
                   ? 'كلمات زائدة: <span class="ltr" dir="ltr">' + esc(extraToks.join(" / ")) + "</span>."
                   : 'كلمات ناقصة: <span class="ltr" dir="ltr">' + esc(poolA.join(" / ")) + "</span>.") + "</p>";
           }
-          el.querySelector("#cs-fb").innerHTML = '<hr><p class="t6-score">' + (exact ? "✅ صحيحة تمامًا!" : unchanged ? "❌ لم تُصحّح الخطأ بعد — درجتك: " + pct(0) : "❌ ليست صحيحة تمامًا بعد — درجتك الجزئية: " + pct(score)) + "</p>" +
+          el.querySelector("#cs-fb").innerHTML = '<hr><p class="t6-score">' + (exact ? "✅ صحيحة تمامًا! درجتك: " + pct(100) : unchanged ? "❌ لم تُصحّح الخطأ بعد — درجتك: " + pct(0) : "❌ ليست صحيحة تمامًا بعد — درجتك الجزئية: " + pct(score)) + "</p>" +
             '<p><b>التصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.answers[0]) + "</span>" +
             (item.answers.length > 1 ? '<br><b>صياغة صحيحة أخرى:</b> <span class="ltr" dir="ltr">' + esc(item.answers[1]) + "</span>" : "") + "</p>" +
             diffHtml +
