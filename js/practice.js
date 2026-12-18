@@ -4179,8 +4179,13 @@ var WRITING_HARD = [
 
     var placementAttemptId = null;
     var placementCompleteFired = false;
+    // Silent drop-off counters (Mohsen 2026-12-18): reached question
+    // 5/10/15/20, once per attempt, reset on every new start. Invisible
+    // to the learner; no question/order/result change.
+    var placementProgressFired = {};
     start.querySelector("#pl-start").addEventListener("click", function () {
       placementCompleteFired = false;
+      placementProgressFired = {};
       if (window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
       if (window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
       // Automatic emails: register the attempt only with explicit consent
@@ -4211,6 +4216,12 @@ var WRITING_HARD = [
         window.scrollTo(0, 0);
         stage.innerHTML = "";
         if (idx >= qs.length) { finish(); return; }
+        var qNum = idx + 1;
+        if ([5, 10, 15, 20].indexOf(qNum) !== -1 && !placementProgressFired[qNum]) {
+          placementProgressFired[qNum] = true;
+          if (window.fbq) { try { fbq("trackCustom", "PlacementProgress" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
+          if (window.gtag) { try { gtag("event", "placement_progress_" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
+        }
         var q = qs[idx];
         var prog = mkEl("div", "progress-bar");
         prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
