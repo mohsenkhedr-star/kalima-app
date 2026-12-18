@@ -3098,12 +3098,19 @@ var WRITING_HARD = [
   // equivalents, the Test Information grid, and the stage CTA.
   var html =     (localStorage.getItem("kalimaFollowUnlocked") ? "" :
       "<div class='card center' id='report-gate'><h3>🔑 نتيجتك جاهزة</h3>" +
-      "<p>عشان نطبع لك التقرير وتشوف نتيجتك ومستواك، فضلًا تابع أولًا صفحة KALIMA على فيسبوك ومتجرنا على Payhip إذا لم تكن متابعًا من قبل 🌹 هتلاقي كود المتابعين على الصفحة، اكتبه هنا ونتيجتك تظهر على طول.</p>" +
-      "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 اعمل لايك لصفحتنا على فيسبوك</a> " +
+      "<p>نتيجتك جاهزة 🌹 تابع صفحة KALIMA English على فيسبوك عشان تفتح <b>التقرير الكامل وخطة أول 7 أيام</b> بكود المتابعين الموجود على الصفحة، واكتبه هنا ونتيجتك تظهر على طول. الموقع مجانًا للتدريب والتعليم.</p>" +
+      "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 تابع صفحة KALIMA English على فيسبوك</a> " +
       "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a></p>" +
       "<p><input id='report-code' type='text' placeholder='اكتب الكود هنا' style='padding:9px;border-radius:10px;text-align:center'> " +
       "<button class='btn btn-gold' id='report-unlock' type='button'>اعرض نتيجتي</button></p><p class='muted' id='report-msg'></p></div>") +
     "<div id='report-detail'" + (localStorage.getItem("kalimaFollowUnlocked") ? "" : " hidden") + ">" +
+    "<div class='card center no-print' id='save-result-cta'><h3>💾 إحفظ نتيجتك وخطتك</h3>" +
+    ((window.Auth && Auth.user)
+      ? "<p>أنت مسجّل دخولك — نتيجتك وخطتك محفوظة في حسابك، وتقدر تكمل من مكان ما وقفت في أي وقت.</p>"
+      : "<p>سجّل عشان تحفظ نتيجتك وخطتك وتكمل من مكان ما وقفت، بدل ما تبدأ من الأول كل مرة.</p>" +
+        "<p><a class='btn btn-gold' href='#/auth'>سجّل / إدخل لحفظ نتيجتي</a></p>") +
+    "<p>وتابع صفحة KALIMA English على فيسبوك عشان يوصلك حوار كل يوم وكود المتابعين اللي يفتح التقرير الكامل وخطة أول 7 أيام.</p>" +
+    "<p><a class='btn btn-ghost' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 تابع صفحة KALIMA English</a></p></div>" +
     headerHtml + identityHtml +
     "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
     "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
@@ -3537,7 +3544,8 @@ var WRITING_HARD = [
     if (!localStorage.getItem("kalimaFollowUnlocked")) {
       var gate = mkEl("div", "card center");
       gate.innerHTML = "<h3>🔑 خطتك جاهزة — افتحها بكود المتابعين</h3>" +
-        "<p>كل حاجة عندنا مجانية، وخطتك جاهزة. فضلًا وليس أمرًا: تابع صفحة KALIMA على فيسبوك ومتجرنا على Payhip، وهتلاقي كود المتابعين هناك — اكتبه هنا وخطتك تتفتح على طول. متابعتك هي اللي بتخلينا نكمل ونطوّر الموقع ليك.</p>" +
+        "<p>خطتك جاهزة. تابع صفحة KALIMA English على فيسبوك عشان تفتح <b>التقرير الكامل وخطة أول 7 أيام</b> بكود المتابعين الموجود على الصفحة — اكتبه هنا وخطتك تتفتح على طول. الموقع مجانًا للتدريب والتعليم، وسجّل حسابك عشان تحفظ نتيجتك وخطتك وتكمل من مكان ما وقفت.</p>" +
+        ((window.Auth && Auth.user) ? "" : "<p><a class='btn btn-ghost' href='#/auth'>سجّل / إدخل لحفظ خطتي</a></p>") +
         "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>تابعنا على فيسبوك</a> " +
         "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a> <a class='btn btn-ghost' href='https://www.tiktok.com/@theknight484' target='_blank' rel='noopener'>تابعنا على تيك توك</a></p>" +
         "<p><input id='follow-code' type='text' placeholder='اكتب الكود هنا' style='padding:10px;border-radius:10px;text-align:center'> " +
