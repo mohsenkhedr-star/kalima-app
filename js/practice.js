@@ -2809,8 +2809,9 @@ var WRITING_HARD = [
       h += "<p><b>السؤال:</b> رتّب هذه الجمل بالترتيب الصحيح.</p><p class='detail-en'><b>Question:</b> Put the sentences in the correct order.</p>";
       h += "<p><b>ترتيبك:</b></p><ol class='ltr'>" + (d.chosen || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
       h += "<p><b>التصحيح — الترتيب الصحيح:</b></p><ol class='ltr'>" + (d.answer || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
-      h += "<p>وضعت " + d.inPlace + " من " + (d.answer || []).length + " في موضعها الصحيح.</p>";
-      h += "<p class='detail-en'>You placed " + d.inPlace + " of " + (d.answer || []).length + " in the right position.</p>";
+      var inPlace = (d.chosen || []).filter(function (x, xi) { return (d.answer || [])[xi] === x; }).length;
+      h += "<p>وضعت " + inPlace + " من " + (d.answer || []).length + " في موضعها الصحيح.</p>";
+      h += "<p class='detail-en'>You placed " + inPlace + " of " + (d.answer || []).length + " in the right position.</p>";
     } else if (d.kind === "repeat-sentence") {
       h += L("السؤال:", "Question:", "استمع إلى الجملة ثم كررها بالضبط.", false);
       h += L("الجملة الصحيحة:", "Correct sentence:", d.sentence || "", true);
@@ -4208,7 +4209,11 @@ var WRITING_HARD = [
       } catch (e) {}
       var qs = buildQuestions();
       if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
-      var idx = 0, answers = [];
+      // Real-exam flow (Mohsen 2026-12-18): answers are indexed by
+      // question position so a flagged question can be revisited and
+      // re-answered before submitting; flags never affect the score.
+      var idx = 0, answers = new Array(qs.length), flags = {}, inReview = false;
+      function recordAnswer(a) { a.qIndex = idx; answers[idx] = a; }
       var stage = mkEl("div");
       el.innerHTML = "";
       el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
@@ -4217,7 +4222,7 @@ var WRITING_HARD = [
         stopAudio();
         window.scrollTo(0, 0);
         stage.innerHTML = "";
-        if (idx >= qs.length) { finish(); return; }
+        if (idx >= qs.length) { showReview(); return; }
         var qNum = idx + 1;
         if ([5, 10, 15, 20].indexOf(qNum) !== -1 && !placementProgressFired[qNum]) {
           placementProgressFired[qNum] = true;
@@ -4233,6 +4238,26 @@ var WRITING_HARD = [
         // (small bilingual label). "المستوى" first, then the level name in
         // Arabic + English + its CEFR range.
         stage.appendChild(mkEl("p", "muted q-level", "المستوى: " + levelChip(q.cefr || q.level || "Intermediate")));
+        // Flag-for-review toolbar on EVERY question (real-exam style):
+        // toggle on/off, visually obvious, no score effect. In review
+        // mode a back button keeps the previous answer untouched.
+        var tools = mkEl("div", "placement-tools");
+        var flagBtn = mkEl("button", "btn btn-ghost flag-btn" + (flags[idx] ? " flagged" : ""),
+          flags[idx] ? "🚩 مُعلَّم للمراجعة — اضغط للإلغاء" : "🚩 علّم السؤال للمراجعة · Flag");
+        flagBtn.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
+        flagBtn.addEventListener("click", function () {
+          if (flags[idx]) delete flags[idx]; else flags[idx] = true;
+          flagBtn.className = "btn btn-ghost flag-btn" + (flags[idx] ? " flagged" : "");
+          flagBtn.textContent = flags[idx] ? "🚩 مُعلَّم للمراجعة — اضغط للإلغاء" : "🚩 علّم السؤال للمراجعة · Flag";
+          flagBtn.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
+        });
+        tools.appendChild(flagBtn);
+        if (inReview) {
+          var backBtn = mkEl("button", "btn btn-ghost", "عودة إلى المراجعة دون تغيير ←");
+          backBtn.addEventListener("click", function () { App.stopAudio(); showReview(); });
+          tools.appendChild(backBtn);
+        }
+        stage.appendChild(tools);
         var box = mkEl("div", "card placement-q");
         box.innerHTML = "<p class='quiz-q'><b>" + esc(q.prompt) + "</b></p>" +
           // Round 3.2 (bug 5): never render promptEn when it equals prompt.
@@ -4292,8 +4317,23 @@ var WRITING_HARD = [
         }
         var fb = mkEl("div", "quiz-feedback");
         function goNext() {
-          var next = mkEl("button", "btn btn-gold", idx + 1 === qs.length ? "اعرض النتيجة 🏁" : "السؤال التالي →");
-          next.addEventListener("click", function () { App.stopAudio(); idx++; show(); });
+          // A flagged question keeps its feedback hidden until the
+          // result (like a real exam), so returning to it in review is
+          // a genuine second attempt, not copying a revealed answer.
+          if (flags[idx]) {
+            fb.innerHTML = "<div class='explain-block'><p>🚩 تم تسجيل إجابتك، والسؤال مُعلَّم للمراجعة — ستظهر نتيجته وشرحه في التقرير النهائي، ويمكنك الرجوع إليه قبل تقديم النتيجة.</p></div>";
+            fb.className = "quiz-feedback";
+            box.querySelectorAll(".opt-correct, .opt-wrong, .hiw-changed").forEach(function (x) {
+              x.classList.remove("opt-correct"); x.classList.remove("opt-wrong"); x.classList.remove("hiw-changed");
+            });
+          }
+          var next = mkEl("button", "btn btn-gold",
+            inReview ? "عودة إلى مراجعة الأسئلة المُعلَّمة 🚩"
+            : idx + 1 === qs.length ? "مراجعة الأسئلة المُعلَّمة 🚩" : "السؤال التالي →");
+          next.addEventListener("click", function () {
+            App.stopAudio();
+            if (inReview) { showReview(); } else { idx++; show(); }
+          });
           box.appendChild(next);
         }
         if (q.repeat) {
@@ -4326,7 +4366,7 @@ var WRITING_HARD = [
             if (repDone) return;
             repDone = true;
             var okRep = sc >= 80;
-            answers.push({ skill: q.skill, level: q.level, ok: okRep, score: sc,
+            recordAnswer({ skill: q.skill, level: q.level, ok: okRep, score: sc,
               detail: { kind: "repeat-sentence", sentence: q.sentence, meaningAr: q.meaningAr || "", heard: heard || "", via: via, score: sc } });
             fb.innerHTML = explainHtml(okRep, q.sentence,
               "درجتك في الاستماع والتكرار: <b>" + sc + "%</b>." + (q.meaningAr ? " الترجمة: «" + esc(q.meaningAr) + "»" : ""),
@@ -4361,7 +4401,7 @@ var WRITING_HARD = [
           repSkip.addEventListener("click", function () {
             if (repDone) return;
             repDone = true;
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+            recordAnswer({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: "repeat-sentence", skipped: true, label: qShortLabel(q), sentence: q.sentence, meaningAr: q.meaningAr || "", heard: "", via: "skipped", score: 0 } });
             fb.innerHTML = skipExplainHtml();
             repBtn.disabled = true; repRec.disabled = true; repType.disabled = true; repSkip.disabled = true; repTa.disabled = true;
@@ -4402,7 +4442,7 @@ var WRITING_HARD = [
           function tFinish(sc, heard, skipped) {
             if (tDone) return; tDone = true;
             var okT = q.category === "correct-sentence" ? sc >= 100 : sc >= 80;
-            answers.push({ skill: q.skill, level: q.level, ok: okT, score: sc, skipped: !!skipped,
+            recordAnswer({ skill: q.skill, level: q.level, ok: okT, score: sc, skipped: !!skipped,
               detail: { kind: q.category, label: q.prompt, heard: heard || "", correct: item.answer, score: sc } });
             fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, item.answer,
               (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr ? " " + esc(item.explainAr) : "") + (item.meaningAr ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
@@ -4495,7 +4535,7 @@ var WRITING_HARD = [
               // mistakes report — transcript vs expected line/model.
               // Never invent a correction: the correction IS the line (or
               // the model answer for open responses).
-              answers.push({ skill: q.skill, level: q.level, ok: okSpeak, score: sc,
+              recordAnswer({ skill: q.skill, level: q.level, ok: okSpeak, score: sc,
                 detail: q.speakKeywords
                   ? { kind: "speak-open", situation: q.speakKind === "situation" ? q.promptEn : null, situationAr: q.situationAr || null, dialogueId: q.dialogueId || null, heard: res.heard || "", keywords: q.speakKeywords.slice(), model: q.model || null, score: sc }
                   : { kind: "speak-line", line: q.promptEn, lineAr: (q.d && q.d.lines[q.li]) ? q.d.lines[q.li].ar : "", heard: res.heard || "", score: sc } });
@@ -4511,7 +4551,7 @@ var WRITING_HARD = [
           skipBtn.addEventListener("click", function () {
             if (doneSpeak) return;
             doneSpeak = true;
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+            recordAnswer({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: q.speakKeywords
                 ? { kind: "speak-open", skipped: true, label: qShortLabel(q), situation: q.speakKind === "situation" ? q.promptEn : null, situationAr: q.situationAr || null, dialogueId: q.dialogueId || null, heard: "", keywords: (q.speakKeywords || []).slice(), model: q.model || null, score: 0 }
                 : { kind: "speak-line", skipped: true, label: qShortLabel(q), line: q.promptEn, heard: "", score: 0 } });
@@ -4550,7 +4590,7 @@ var WRITING_HARD = [
             doneWrite = true;
             var r = scoreWriting(text, q);
             var okWrite = r.score >= 70;
-            answers.push({ skill: q.skill, level: q.level, ok: okWrite, score: r.score,
+            recordAnswer({ skill: q.skill, level: q.level, ok: okWrite, score: r.score,
               detail: { kind: "write", promptAr: q.prompt, promptEn: q.promptEn, text: text, score: r.score, found: (r.found || []).slice(), total: r.total, keywords: (q.keywords || []).slice() } });
             // Round 3.5 (fix 2): list the EXPECTED keywords, so the user can
             // see what was missing — the old parenthetical showed only the
@@ -4570,7 +4610,7 @@ var WRITING_HARD = [
           skipW.addEventListener("click", function () {
             if (doneWrite) return;
             doneWrite = true;
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+            recordAnswer({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: "write", skipped: true, label: q.prompt, promptAr: q.prompt, promptEn: q.promptEn, text: "", score: 0, found: [], total: (q.keywords || []).length, keywords: (q.keywords || []).slice() } });
             fb.innerHTML = skipExplainHtml();
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
@@ -4621,7 +4661,7 @@ var WRITING_HARD = [
             // pick, floored at 0); half credit already counts.
             var sc = Math.max(0, Math.round((hits - falsePos) / q.changed.length * 100));
             var okH = sc >= 50;
-            answers.push({ skill: q.skill, level: q.level, ok: okH, score: sc,
+            recordAnswer({ skill: q.skill, level: q.level, ok: okH, score: sc,
               detail: { kind: "hiw", spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: Object.keys(picked).map(function (k) { return +k; }), score: sc } });
             hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip, ci) {
               chip.disabled = true;
@@ -4640,7 +4680,7 @@ var WRITING_HARD = [
             if (hiwCheck.disabled) return;
             hiwCheck.disabled = true; hiwSkip.disabled = true;
             hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip) { chip.disabled = true; });
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+            recordAnswer({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: "hiw", skipped: true, spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: [], score: 0 } });
             fb.innerHTML = skipExplainHtml();
             fb.className = "quiz-feedback no";
@@ -4681,7 +4721,7 @@ var WRITING_HARD = [
             var rs = reorderScore(roChosen.map(function (si) { return roShuffled[si]; }), q.answer);
             var scR = rs.score;
             var okR = scR >= 67; // adjacent-pair partial credit counts
-            answers.push({ skill: q.skill, level: q.level, ok: okR, score: scR,
+            recordAnswer({ skill: q.skill, level: q.level, ok: okR, score: scR,
               detail: { kind: "reorder", answer: q.answer.slice(), chosen: roChosen.map(function (si) { return roShuffled[si]; }), pairs: rs.pairs, totalPairs: rs.totalPairs } });
             fb.innerHTML = explainHtml(okR, q.answer.join(" "),
               "درجتك: <b>" + scR + "%</b>. الأزواج المتجاورة الصحيحة: " + rs.pairs + " من " + rs.totalPairs + ". الترتيب الصحيح:<br>" + q.answer.map(function (s, i) { return (i + 1) + ". " + esc(s); }).join("<br>"),
@@ -4696,7 +4736,7 @@ var WRITING_HARD = [
             if (roSkip.disabled) return;
             roSkip.disabled = true; roReset.disabled = true;
             roWrap.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+            recordAnswer({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
               detail: { kind: "reorder", skipped: true, answer: q.answer.slice(), chosen: [], pairs: 0, totalPairs: Math.max(0, q.answer.length - 1), score: 0 } });
             fb.innerHTML = skipExplainHtml();
             fb.className = "quiz-feedback no";
@@ -4811,7 +4851,7 @@ var WRITING_HARD = [
             }
             // Round 3.13: record the answer detail for the detailed
             // mistakes report (question + chosen answer + correct answer).
-            answers.push({ skill: q.skill, level: q.level, ok: ok, score: ok ? 100 : 0, detail: qDetail });
+            recordAnswer({ skill: q.skill, level: q.level, ok: ok, score: ok ? 100 : 0, detail: qDetail });
             fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn, false, extraHtml);
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             mcqSkip.disabled = true;
@@ -4828,7 +4868,7 @@ var WRITING_HARD = [
           App.stopAudio();
           box.querySelectorAll(".quiz-opt").forEach(function (x) { x.disabled = true; });
           mcqSkip.disabled = true;
-          answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+          recordAnswer({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
             detail: { kind: q.category || "mcq", skipped: true, label: q.prompt, chosen: "", correct: renderOpts.opts[renderOpts.correct] || "", score: 0 } });
           fb.innerHTML = skipExplainHtml();
           fb.className = "quiz-feedback no";
@@ -4838,12 +4878,56 @@ var WRITING_HARD = [
         box.appendChild(fb);
         stage.appendChild(box);
       }
+      function showReview() {
+        // Review screen after Q25, before submitting (real-exam style):
+        // flagged questions can be revisited/edited; finishing is always
+        // possible with flagged/skipped questions left unanswered (= 0).
+        // With no flags this is a short confirmation screen.
+        inReview = false;
+        App.stopAudio();
+        window.scrollTo(0, 0);
+        stage.innerHTML = "";
+        var prog = mkEl("div", "progress-bar");
+        prog.innerHTML = '<div style="width:100%"></div>';
+        stage.appendChild(prog);
+        var flaggedIdx = Object.keys(flags).map(Number).sort(function (a, b) { return a - b; });
+        var skippedN = answers.filter(function (a) { return a && a.skipped; }).length;
+        var card = mkEl("div", "card placement-q flag-review");
+        card.appendChild(mkEl("h3", "", "مراجعة قبل تقديم النتيجة 🚩"));
+        card.appendChild(mkEl("p", "muted",
+          "أنهيتَ الأسئلة الـ" + qs.length + ". الأسئلة المُعلَّمة: " + flaggedIdx.length +
+          " · المتخطاة (تُحتسب 0): " + skippedN +
+          ". يمكنك الرجوع لأي سؤال مُعلَّم للإجابة أو تعديل إجابتك، أو إنهاء الاختبار الآن حتى لو بقيت أسئلة دون إجابة."));
+        if (!flaggedIdx.length) {
+          card.appendChild(mkEl("p", "", "لم تُعلّم أي سؤال للمراجعة. اضغط «إنهاء الاختبار» لعرض نتيجتك."));
+        }
+        flaggedIdx.forEach(function (qi) {
+          var qq = qs[qi], a = answers[qi];
+          var status = !a || a.skipped ? "لم تُجب بعد" : "أجبتَ عنه — يمكنك تعديل الإجابة";
+          var snippet = String(qq.prompt || "").slice(0, 90);
+          var b = mkEl("button", "btn btn-ghost flag-review-item",
+            "🚩 سؤال " + (qi + 1) + " · " + (qq.skillAr || "") + " · " +
+            (CATEGORY_AR[qq.category] || qq.category || "") + " — " + status +
+            (snippet ? "<br><span class='small muted'>" + esc(snippet) + (String(qq.prompt).length > 90 ? "…" : "") + "</span>" : ""));
+          b.addEventListener("click", function () { idx = qi; inReview = true; show(); });
+          card.appendChild(b);
+        });
+        var fin = mkEl("button", "btn btn-gold btn-block", "إنهاء الاختبار وتقديم النتيجة 🏁");
+        fin.addEventListener("click", function () { finish(); });
+        card.appendChild(fin);
+        stage.appendChild(card);
+      }
       function finish() {
         window.scrollTo(0, 0);
         // Skipped questions count as WRONG (0): denominator is ALL
         // questions in the test (25), never only answered ones.
+        // Any unanswered slot (should not happen) counts as skipped = 0.
+        for (var fi = 0; fi < qs.length; fi++) {
+          if (!answers[fi]) answers[fi] = { skill: qs[fi].skill, level: qs[fi].level, ok: false, score: 0, skipped: true, qIndex: fi,
+            detail: { kind: qs[fi].category || "mcq", skipped: true, label: qs[fi].prompt, heard: "", score: 0 } };
+        }
         var correct = answers.filter(function (a) { return a.ok; }).length;
-        var total = answers.length;
+        var total = qs.length;
         var pct = total ? Math.round((correct / total) * 100) : 0;
         var level = levelFor(pct);
         var recDay = stageDayFor(level);

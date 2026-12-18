@@ -1009,3 +1009,10 @@ body.route-home .stats-strip{gap:.55rem}
 }
 
 footer.site .muted { color: inherit; opacity: .88; }
+
+/* Placement flag-for-review (Mohsen 2026-12-18): toolbar on every
+   question + review screen before submitting. */
+.placement-tools { display: flex; gap: .5rem; flex-wrap: wrap; margin: .4rem 0 .8rem; }
+.flag-btn.flagged { background: var(--gold-soft); border: 2px solid var(--gold-2); color: var(--teal); }
+.flag-review-item { display: block; width: 100%; text-align: right; margin: .5rem 0; line-height: 1.7; }
+.flag-review .btn-block { margin-top: 1rem; }
