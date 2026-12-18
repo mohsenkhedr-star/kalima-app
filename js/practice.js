@@ -4222,7 +4222,13 @@ var WRITING_HARD = [
             q.prompt = "مكالمة تليفونية: استمع إلى كلام المتصل بالأسفل، ثم ردّ عليه بجملة كاملة مناسبة للموقف — بصوتك أو بالكتابة:";
             q.promptEn = "Phone call: listen to the caller below, then reply with a complete sentence that fits the situation — by voice or typing:";
           }
-          if (bc.cat === "ai-chat") q.prompt = "دردشة مع مساعد ذكي: أجب عن سؤاله بصوتك وسيصحّح جملتك:";
+          if (bc.cat === "ai-chat") {
+            // Mohsen 2026-12-18 22:26: no real AI assistant/chat
+            // exists here — rename honestly to a discussion question.
+            q.prompt = "سؤال مناقشة: أجب عن السؤال التالي بصوتك أو بالكتابة، وطوّر فكرتك بمثال:";
+            q.promptEn = "Discussion question: answer the question below by voice or typing, and develop your idea with an example:";
+            q.discussionQuestion = item.promptEn;
+          }
           if (bc.cat === "challenge60") q.prompt = "تحدي 60 ثانية: تحدث عن الموضوع التالي من دون توقف:";
         }
         qs.push(q);
@@ -4661,6 +4667,14 @@ var WRITING_HARD = [
           }
           if (q.speakKind === "situation" && q.situationAr) {
             box.appendChild(mkEl("p", "", "الموقف: " + esc(q.situationAr)));
+          }
+          if (q.category === "ai-chat" && q.discussionQuestion) {
+            var dqCard = mkEl("div", "explain-block");
+            dqCard.innerHTML = "<p><b>💬 سؤال المناقشة:</b> <span class='ltr'>\u201c" + esc(q.discussionQuestion) + "\u201d</span></p>";
+            box.appendChild(dqCard);
+            var dqBtn = mkEl("button", "btn btn-teal", "🔊 استمع إلى السؤال");
+            dqBtn.addEventListener("click", function () { App.speak(q.discussionQuestion, {}); });
+            box.appendChild(dqBtn);
           }
           if (q.category === "phone-call" && q.callerLine) {
             var callerCard = mkEl("div", "explain-block");
