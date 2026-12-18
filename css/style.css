@@ -389,7 +389,7 @@ a .en-gloss, .btn .en-gloss { color: inherit; opacity: .75; }
 .hiw-word.hiw-changed { background: #fdecea; border-color: var(--bad); }
 .hiw-word:disabled { cursor: default; }
 /* Describe Image in the placement test: the scene picture fills the card. */
-.di-scene { width: 100%; display: block; max-height: 380px; object-fit: cover; border-radius: .8rem; margin: .5rem 0; }
+.di-scene { width: 100%; height: auto; display: block; max-height: 520px; object-fit: contain; background: #f4f1e8; border-radius: .8rem; margin: .5rem 0; }
 .rubric-crit { font-weight: 800; min-width: 7.5rem; }
 .rubric-mark { font-weight: 800; white-space: nowrap; }
 .rubric-mark.good { color: var(--ok); }
