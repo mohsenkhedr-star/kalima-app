@@ -42,7 +42,7 @@
         if (fu) {
           fb.db.collection("users").doc(fu.uid).get().then(function (doc) {
             var data = doc.exists ? doc.data() : {};
-            currentUser = { uid: fu.uid, email: fu.email, name: data.name || (fu.email || "").split("@")[0], subscribed: !!data.subscribed, provider: "firebase" };
+            currentUser = { uid: fu.uid, email: fu.email, name: data.name || (fu.email || "").split("@")[0], country: data.country || "", subscribed: !!data.subscribed, provider: "firebase" };
             emit(); checkStripeSub(fu.email);
           }).catch(function () {
             currentUser = { uid: fu.uid, email: fu.email, name: (fu.email || "").split("@")[0], subscribed: false, provider: "firebase" };
@@ -123,16 +123,19 @@
     get isDemo() { return !window.FIREBASE_CONFIGURED; },
     get isFirebase() { return window.FIREBASE_CONFIGURED; },
     onChange: function (cb) { listeners.push(cb); if (currentUser !== undefined) { try { cb(currentUser); } catch (e) {} } },
-    signUp: function (email, pass, name) {
+    signUp: function (email, pass, name, country) {
       email = (email || "").trim().toLowerCase();
       name = (name || "").trim() || email.split("@")[0];
+      country = (country || "").trim().slice(0, 80);
       if (!/.+@.+\..+/.test(email)) return Promise.reject(new Error("اكتب بريدًا إلكترونيًا صحيحًا"));
       var problems = passwordProblems(pass);
       if (problems.length) return Promise.reject(new Error("كلمة المرور ضعيفة — لازم تحتوي على: " + problems.join("، ") + "."));
       if (window.FIREBASE_CONFIGURED && fb.auth) {
         return fb.auth.createUserWithEmailAndPassword(email, pass).catch(function (e) { throw friendlyError(e); }).then(function (cred) {
-          return fb.db.collection("users").doc(cred.user.uid).set({ name: name, email: email, subscribed: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function () {
-            currentUser = { uid: cred.user.uid, email: email, name: name, subscribed: false, provider: "firebase" };
+          var profile = { name: name, email: email, subscribed: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() };
+          if (country) profile.country = country;
+          return fb.db.collection("users").doc(cred.user.uid).set(profile).then(function () {
+            currentUser = { uid: cred.user.uid, email: email, name: name, country: country, subscribed: false, provider: "firebase" };
             emit();
             return currentUser;
           });
@@ -140,8 +143,8 @@
       }
       var users = loadUsers();
       if (users[email]) return Promise.reject(new Error("هذا البريد الإلكتروني مسجَّل من قبل — سجّل الدخول"));
-      var u = { uid: "demo-" + demoHash(email), email: email, name: name, subscribed: false, provider: "demo" };
-      users[email] = { name: name, pass: demoHash(pass + "|" + email) };
+      var u = { uid: "demo-" + demoHash(email), email: email, name: name, country: country, subscribed: false, provider: "demo" };
+      users[email] = { name: name, country: country, pass: demoHash(pass + "|" + email) };
       saveUsers(users);
       setDemoUser(u);
       return Promise.resolve(u);
@@ -152,7 +155,7 @@
         return fb.auth.signInWithEmailAndPassword(email, pass).catch(function (e) { throw friendlyError(e); }).then(function (cred) {
           return fb.db.collection("users").doc(cred.user.uid).get().then(function (doc) {
             var data = doc.exists ? doc.data() : {};
-            currentUser = { uid: cred.user.uid, email: cred.user.email, name: data.name || cred.user.email.split("@")[0], subscribed: !!data.subscribed, provider: "firebase" };
+            currentUser = { uid: cred.user.uid, email: cred.user.email, name: data.name || cred.user.email.split("@")[0], country: data.country || "", subscribed: !!data.subscribed, provider: "firebase" };
             emit();
             return currentUser;
           });
@@ -161,7 +164,7 @@
       var users = loadUsers();
       var rec = users[email];
       if (!rec || rec.pass !== demoHash(pass + "|" + email)) return Promise.reject(new Error("البريد الإلكتروني أو كلمة المرور غير صحيحة"));
-      var u = { uid: "demo-" + demoHash(email), email: email, name: rec.name, subscribed: false, provider: "demo" };
+      var u = { uid: "demo-" + demoHash(email), email: email, name: rec.name, country: rec.country || "", subscribed: false, provider: "demo" };
       setDemoUser(u);
       return Promise.resolve(u);
     },

@@ -1815,6 +1815,7 @@
       (window.Auth && Auth.isDemo ? "<p class='small muted center'>وضع تجريبي: إعدادات Firebase لم تُستكمَل بعد — سيُحفَظ حسابك في هذا المتصفح فقط.</p>" : "") +
       '<div class="tabs"><button class="btn btn-ghost tab-active" id="tab-in" type="button">دخول</button> <button class="btn btn-ghost" id="tab-up" type="button">حساب جديد</button></div>' +
       '<label>الاسم (للحساب الجديد)</label><input id="f-name" placeholder="اسمك" autocomplete="name">' +
+      '<div id="f-country-wrap" hidden><label for="f-country">من أي بلد؟ (اختياري)</label><input id="f-country" placeholder="مثال: مصر" autocomplete="country-name"></div>' +
       '<label>الإيميل</label><input id="f-email" type="email" placeholder="name@email.com" dir="ltr" style="text-align:left" autocomplete="email">' +
       '<label id="f-pass-label">كلمة المرور</label><input id="f-pass" type="password" placeholder="••••••••" dir="ltr" style="text-align:left" autocomplete="current-password">' +
       // Round 3.35 (friend feedback): signup accepted any weak password.
@@ -1860,6 +1861,7 @@
       wrap.querySelector("#tab-in").classList.toggle("tab-active", m === "in");
       wrap.querySelector("#tab-up").classList.toggle("tab-active", m === "up");
       go.textContent = m === "in" ? "دخول" : "أنشئ حسابي";
+      wrap.querySelector("#f-country-wrap").hidden = m !== "up";
       rulesBox.hidden = m !== "up";
       passInput.setAttribute("autocomplete", m === "up" ? "new-password" : "current-password");
       wrap.querySelector("#f-err").textContent = "";
@@ -1877,12 +1879,13 @@
       var email = wrap.querySelector("#f-email").value;
       var pass = passInput.value;
       var name = wrap.querySelector("#f-name").value;
+      var country = wrap.querySelector("#f-country").value;
       if (mode === "up" && !passValid(pass)) {
         err.textContent = "كلمة المرور ضعيفة — لازم 8 أحرف على الأقل وفيها حرف ورقم.";
         refreshPassRules();
         return;
       }
-      var p = mode === "in" ? Auth.signIn(email, pass) : Auth.signUp(email, pass, name);
+      var p = mode === "in" ? Auth.signIn(email, pass) : Auth.signUp(email, pass, name, country);
       go.disabled = true;
       p.then(function (u) {
         if (mode === "up" && window.fbq) { try { fbq("track", "CompleteRegistration"); } catch (e) {} }
