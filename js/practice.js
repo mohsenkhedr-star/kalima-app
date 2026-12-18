@@ -4285,7 +4285,7 @@ var WRITING_HARD = [
         // the review screen. Skip remains a separate explicit choice.
         // goNext() removes this button once answered/skipped so there
         // is never a duplicate next button.
-        var navNext = null;
+        var navNext = null, bottomBar = null;
         if (!inReview) {
           navNext = mkEl("button", "btn btn-gold placement-next",
             idx + 1 === qs.length ? "مراجعة قبل تقديم النتيجة 🚩" : "السؤال التالي →");
@@ -4294,6 +4294,32 @@ var WRITING_HARD = [
             idx++; show();
           });
           tools.appendChild(navNext);
+          // Mohsen 2026-12-18 22:05: on a long reading question the
+          // top Next scrolls off-screen and only Skip is visible at
+          // the bottom, so Flag+Next still felt broken. Add a sticky
+          // bottom navigation bar (Next + Skip together) that stays
+          // reachable however long the passage is. Bottom Skip simply
+          // triggers the question's own explicit skip button.
+          bottomBar = mkEl("div", "placement-bottom-nav");
+          bottomBar.style.cssText = "position:sticky;bottom:0;z-index:50;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;padding:.6rem;background:var(--card,#fff);border-top:2px solid var(--gold);border-radius:12px 12px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.12)";
+          var bottomNext = mkEl("button", "btn btn-gold placement-next-bottom",
+            idx + 1 === qs.length ? "مراجعة قبل تقديم النتيجة 🚩" : "السؤال التالي →");
+          bottomNext.addEventListener("click", function () {
+            App.stopAudio();
+            idx++; show();
+          });
+          var bottomSkip = mkEl("button", "btn btn-ghost placement-skip-bottom", "تخطَّ هذا السؤال");
+          bottomSkip.addEventListener("click", function () {
+            var skips = stage.querySelectorAll(".placement-q button");
+            for (var si = 0; si < skips.length; si++) {
+              if (skips[si].textContent.indexOf("تخطَّ هذا السؤال") !== -1 && !skips[si].disabled) { skips[si].click(); return; }
+            }
+          });
+          bottomBar.appendChild(bottomSkip);
+          bottomBar.appendChild(bottomNext);
+          // Appended after the question box is built (see below via
+          // stage append order): insert now, sticky keeps it visible.
+          setTimeout(function () { if (bottomBar && stage.contains(bottomBar) === false) stage.appendChild(bottomBar); }, 0);
         }
         if (inReview) {
           var backBtn = mkEl("button", "btn btn-ghost", "عودة إلى المراجعة دون تغيير ←");
@@ -4363,6 +4389,7 @@ var WRITING_HARD = [
           // Answered/skipped now: the always-visible toolbar next is
           // replaced by the post-answer next below (no duplicates).
           if (navNext) { navNext.remove(); navNext = null; }
+          if (bottomBar) { bottomBar.remove(); bottomBar = null; }
           // A flagged question keeps its feedback hidden until the
           // result (like a real exam), so returning to it in review is
           // a genuine second attempt, not copying a revealed answer.
