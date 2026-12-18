@@ -1120,10 +1120,12 @@
       btnWrap.innerHTML = "";
       shuffled.forEach(function (line, si) {
         if (chosen.indexOf(si) !== -1) return;
-        var b = mkEl("button", "quiz-opt ltr", esc(line.en));
+        // Speaker label shown (run 14: bare lines made the order ambiguous).
+        var label = (line.speaker ? line.speaker + ": " : "") + line.en;
+        var b = mkEl("button", "quiz-opt ltr", esc(label));
         b.addEventListener("click", function () {
           chosen.push(si);
-          seqList.appendChild(mkEl("p", "ltr", (chosen.length) + ". " + esc(line.en)));
+          seqList.appendChild(mkEl("p", "ltr", (chosen.length) + ". " + esc(label)));
           renderBtns();
           if (chosen.length === n) check();
         });
@@ -1134,7 +1136,7 @@
       var rs = reorderScore(chosen.map(function (si) { return shuffled[si]; }), correct);
       var pct = rs.score;
       fb.innerHTML = (pct === 100 ? "🎉 ممتاز! الترتيب كله صحيح!" : "الأزواج المتجاورة الصحيحة: " + rs.pairs + " من " + rs.totalPairs + ".") +
-        "<br>الترتيب الصحيح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc(l.en); }).join("<br>");
+        "<br>الترتيب الصحيح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc((l.speaker ? l.speaker + ": " : "") + l.en); }).join("<br>");
       fb.className = "quiz-feedback " + (pct === 100 ? "ok" : "no");
       Store.markComplete(d.id, pct);
     }
@@ -4630,9 +4632,22 @@ var WRITING_HARD = [
               "درجتك: <b>" + sc + "%</b> (أصبتَ " + hits + " من " + q.changed.length + (falsePos ? "، واخترتَ " + falsePos + " كلمة غير مختلفة" : "") + "). الكلمات المختلفة: " + q.changed.map(function (ci) { return "«" + esc(q.shown[ci]) + "»"; }).join("، ") + ".",
               "Your score: <b>" + sc + "%</b> (" + hits + " of " + q.changed.length + " found" + (falsePos ? ", " + falsePos + " wrong pick(s)" : "") + "). The different words: " + q.changed.map(function (ci) { return "“" + esc(q.shown[ci]) + "”"; }).join(", ") + ".");
             fb.className = "quiz-feedback " + (okH ? "ok" : "no");
+            hiwSkip.disabled = true;
+            goNext();
+          });
+          var hiwSkip = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
+          hiwSkip.addEventListener("click", function () {
+            if (hiwCheck.disabled) return;
+            hiwCheck.disabled = true; hiwSkip.disabled = true;
+            hiwWrap.querySelectorAll(".hiw-word").forEach(function (chip) { chip.disabled = true; });
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+              detail: { kind: "hiw", skipped: true, spoken: q.spoken, shown: q.shown.slice(), changed: q.changed.slice(), picked: [], score: 0 } });
+            fb.innerHTML = skipExplainHtml();
+            fb.className = "quiz-feedback no";
             goNext();
           });
           box.appendChild(hiwCheck);
+          box.appendChild(hiwSkip);
           box.appendChild(fb);
           stage.appendChild(box);
           return;
@@ -4676,10 +4691,22 @@ var WRITING_HARD = [
           }
           var roReset = mkEl("button", "btn btn-ghost", "↺ إبدأ من البداية");
           roReset.addEventListener("click", function () { roChosen = []; roList.innerHTML = ""; fb.textContent = ""; roRender(); });
+          var roSkip = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
+          roSkip.addEventListener("click", function () {
+            if (roSkip.disabled) return;
+            roSkip.disabled = true; roReset.disabled = true;
+            roWrap.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+            answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+              detail: { kind: "reorder", skipped: true, answer: q.answer.slice(), chosen: [], pairs: 0, totalPairs: Math.max(0, q.answer.length - 1), score: 0 } });
+            fb.innerHTML = skipExplainHtml();
+            fb.className = "quiz-feedback no";
+            goNext();
+          });
           box.appendChild(mkEl("p", "muted", "اضغط على الجمل بالترتيب الصحيح."));
           box.appendChild(roWrap);
           box.appendChild(roSeq);
           box.appendChild(roReset);
+          box.appendChild(roSkip);
           box.appendChild(fb);
           stage.appendChild(box);
           roRender();
@@ -4787,10 +4814,27 @@ var WRITING_HARD = [
             answers.push({ skill: q.skill, level: q.level, ok: ok, score: ok ? 100 : 0, detail: qDetail });
             fb.innerHTML = explainHtml(ok, correctText, detailAr, detailEn, false, extraHtml);
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
+            mcqSkip.disabled = true;
             goNext();
           });
           box.appendChild(b);
         });
+        // Run 14: MCQ (incl. listening) had NO skip — a learner whose
+        // audio failed was forced to guess. Skip = wrong (0), explicit.
+        var mcqSkip = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
+        mcqSkip.addEventListener("click", function () {
+          if (answered) return;
+          answered = true;
+          App.stopAudio();
+          box.querySelectorAll(".quiz-opt").forEach(function (x) { x.disabled = true; });
+          mcqSkip.disabled = true;
+          answers.push({ skill: q.skill, level: q.level, ok: false, score: 0, skipped: true,
+            detail: { kind: q.category || "mcq", skipped: true, label: q.prompt, chosen: "", correct: renderOpts.opts[renderOpts.correct] || "", score: 0 } });
+          fb.innerHTML = skipExplainHtml();
+          fb.className = "quiz-feedback no";
+          goNext();
+        });
+        box.appendChild(mcqSkip);
         box.appendChild(fb);
         stage.appendChild(box);
       }

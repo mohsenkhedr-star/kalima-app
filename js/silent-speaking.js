@@ -148,8 +148,9 @@
     // and are explained in feedback; fluency display is content-gated so
     // fluent off-topic text no longer shows 96% fluency at 0% content.
     var gNotes = grammarNotes(text);
-    if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 74);
-    return { score: score, content: Math.round(content * 100),
+    var grammarCap = gNotes.length ? (gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 74) : null;
+    if (grammarCap !== null) score = Math.min(score, grammarCap);
+    return { score: score, grammarCap: grammarCap, content: Math.round(content * 100),
              fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
              range: Math.round(range * 100), hit: hit, hitLabels: hitLabels, missed: missed, words: words.length,
              grammar: gNotes };
@@ -237,7 +238,8 @@
             bar("المحتوى — النقاط الأساسية للموقف (60%)", r.content) +
             bar("الطلاقة والترابط (25%)", r.fluency) +
             bar("تنوّع اللغة (15%)", r.range) +
-            (r.grammar && r.grammar.length ? '<p>⚠️ <b>أخطاء قواعد خفّضت درجتك:</b> ' + esc(r.grammar.join(" · ")) + '</p>' : "") +
+            (r.grammar && r.grammar.length ? '<p>⚠️ <b>أخطاء قواعد خفّضت درجتك:</b> ' + esc(r.grammar.join(" · ")) +
+              (r.grammarCap ? '<br><span class="muted small">لهذا السبب درجتك النهائية لا تتجاوز ' + r.grammarCap + '% مهما كان المحتوى والطلاقة — أخطاء القواعد الأساسية تُخصم من الدرجة الكلية كما في الامتحان الحقيقي.</span>' : "") + '</p>' : "") +
             (r.content === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموقف:</b> الطلاقة وحدها لا تكفي — صِف ما رأيته فعلًا في الفيديو.</p>' : "") +
             '<p><b>نقاط الموقف التي غطّيتها (بأي صياغة بنفس المعنى):</b> <span class="ltr">' + esc((r.hitLabels || []).join(" · ") || "—") + '</span></p>' +
             (r.missed.length ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> <span class="ltr">' +

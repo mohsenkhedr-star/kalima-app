@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=4.25").then(function (r) {
+    return fetch("data/ai-chat.json?v=4.51").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -59,8 +59,14 @@
     return out;
   }
   var SYN = { produce: ["products", "vegetables", "fruit", "goods"], products: ["produce", "goods"],
-    fresh: ["newly picked"], crowded: ["busy", "packed"], colourful: ["colorful", "bright"],
-    morning: ["early"], cheaper: ["less expensive", "lower prices"], prices: ["cost", "costs"] };
+    fresh: ["newly picked", "new"], crowded: ["busy", "packed"], colourful: ["colorful", "bright"],
+    morning: ["early"], cheaper: ["less expensive", "lower prices"], prices: ["cost", "costs"],
+    // Run 14: valid paraphrases scored 63%/32% below broken grammar —
+    // "strolls / grow fresh plants / flowers everywhere" must count.
+    walk: ["stroll", "wander"], plant: ["grow"], new: ["fresh"],
+    full: ["everywhere", "lots", "many", "covered"], like: ["love", "enjoy", "favorite", "favourite"],
+    favourite: ["favorite", "like most"], favorite: ["favourite", "like most"],
+    mild: ["pleasant", "gentle", "not too hot"], happy: ["glad", "pleased"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
@@ -207,7 +213,7 @@
     return load().then(function (d) {
       var items = d.scenarios || [], idx = Math.floor(Math.random() * items.length);
       function draw() {
-        var sc = items[idx], turn = 0, scores = [], started = false, autoMic = true, rec = null, silenceTimer = null;
+        var sc = items[idx], turn = 0, scores = [], started = false, autoMic = true, rec = null, silenceTimer = null, awaiting = false;
         el.innerHTML =
           '<h2 class="section-title">🤖 دردشة وتصحيح مع مساعد ذكي · <span class="ltr">AI Chat &amp; Correction</span></h2>' +
           '<p class="en-sub ltr" dir="ltr">AI Chat & Correction — talk, get corrected after every answer, keep going</p>' +
@@ -271,6 +277,8 @@
           try { rec.start(); } catch (e) {}
         }
         function ask() {
+          awaiting = false;
+          el.querySelector("#ai-send").disabled = false;
           var t = sc.turns[turn];
           bubble("ai-them", sc.character, t.say);
           el.querySelector("#ai-hint").innerHTML = "💡 دورك: " + esc(t.promptAr) + " <span class='muted small'>(سؤال " + (turn + 1) + " من " + sc.turns.length + ")</span>";
@@ -279,7 +287,13 @@
         }
         function answer(text) {
           text = String(text || "").trim();
-          if (!text || turn >= sc.turns.length) return;
+          // Run 14: the hint lagged behind turn++ while the praise was
+          // spoken, so a learner following the hint answered the NEXT
+          // question and scored ~11%. Lock input until ask() runs.
+          if (!text || awaiting || turn >= sc.turns.length) return;
+          awaiting = true;
+          el.querySelector("#ai-send").disabled = true;
+          el.querySelector("#ai-hint").innerHTML = "⏳ اسمع التصحيح… السؤال التالي بعد لحظات.";
           stopRec(); status.innerHTML = "";
           var t = sc.turns[turn];
           bubble("ai-me", "You", text);
@@ -315,7 +329,8 @@
           return "<p>" + label + ": <b>" + v + "%</b></p><div class='ai-bar'><i style='width:" + v + "%'></i></div>";
         }
         function finish() {
-          started = false; stopRec();
+          started = false; awaiting = false; stopRec();
+          el.querySelector("#ai-send").disabled = false;
           el.querySelector("#ai-hint").innerHTML = "";
           var avg = function (k) { return Math.round(100 * scores.reduce(function (a, x) { return a + x[k]; }, 0) / scores.length); };
           var total = Math.round(scores.reduce(function (a, x) { return a + x.s; }, 0) / scores.length);

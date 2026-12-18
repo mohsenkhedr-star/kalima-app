@@ -665,7 +665,10 @@
     "انتهي": "توقف", "انتهت": "توقف", "خلص": "توقف", "وقف": "توقف",
     "دعنا": "لنخرج", "نخرج": "لنخرج", "نطلع": "لنخرج", "نمشي": "لنخرج",
     "طقس": "جو", "حراره": "حار", "حرار": "حار", "ساخن": "حار", "حر": "حار",
-    "شديد": "جدا", "شديده": "جدا", "بارد": "بارد"
+    "شديد": "جدا", "شديده": "جدا", "بارد": "بارد",
+    // Run 14: «الشمس حارقة جداً فوق رؤوسنا» rejected for "The sun is
+    // beating down on us" (stored «الشمس تسطع علينا بقوة»).
+    "حارق": "بقو", "حارقه": "بقو", "ملتهب": "بقو", "تضرب": "تسطع", "تلهب": "تسطع"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1090,7 +1093,7 @@
     Store.getStats().then(function (s) {
       var unlocked = !!localStorage.getItem("kalimaFollowUnlocked");
       stats.innerHTML =
-        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة</div><div class="en-sub">Dialogues completed</div></div>' +
+        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + arDigits(s.totalDialogues) + '</div><div>حوارات منجزة</div><div class="en-sub">Dialogues completed</div></div>' +
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div><div class="en-sub">Day streak</div></div>' +
         '<div class="stat-card"><div class="num">' + (s.placement && unlocked ? s.placement.level : "—") + '</div><div>مستواك' + (s.placement && unlocked ? " (" + s.placement.score + "%)" : (s.placement ? " — نتيجتك جاهزة، افتحها بكود المتابعين" : "")) + '</div><div class="en-sub">Your level</div></div>';
       // Task M: onboarding banner / level chip.
@@ -1763,7 +1766,7 @@
       var pct = s.totalDialogues ? Math.round((s.completedCount / s.totalDialogues) * 100) : 0;
       var c = el("div", "grid grid-3");
       c.innerHTML =
-        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + s.totalDialogues + '</div><div>حوارات منجزة (' + pct + '%)</div><div class="progress-bar"><div style="width:' + pct + '%"></div></div></div>' +
+        '<div class="stat-card"><div class="num">' + s.completedCount + "/" + arDigits(s.totalDialogues) + '</div><div>حوارات منجزة (' + pct + '%)</div><div class="progress-bar"><div style="width:' + pct + '%"></div></div></div>' +
         '<div class="stat-card"><div class="num">' + s.avgScore + '%</div><div>متوسط درجاتك</div></div>' +
         '<div class="stat-card"><div class="num">' + s.streakDays + ' 🔥</div><div>أيام متتالية</div></div>' +
         '<div class="stat-card"><div class="num">' + s.vocabKnown + '</div><div>كلمات تعرفها (' + s.vocabTotal + ' مُتعلَّمة)</div></div>' +
@@ -2554,7 +2557,7 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=706").then(function (r) { return r.json(); }),
+      fetch("data/content.json?v=707").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=4.42").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json

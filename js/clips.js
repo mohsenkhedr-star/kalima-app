@@ -584,8 +584,14 @@
       if (phraseLine < 0 && l.en.toLowerCase().indexOf((clip.question.phrase || "").toLowerCase()) !== -1) phraseLine = i;
     });
     var phraseSpeaker = phraseLine >= 0 ? clip.lines[phraseLine].speaker : "";
-    // Words as written (canonical units would inflate the hint: "can't" -> 2).
-    var phraseWords = words(clip.question.phrase || "").length; // folded count = scoring count (That's = that is)
+    // Run 14: hint said "8 words" for "That's a funny name for a town"
+    // (7 written words; That's folds to that+is for scoring). Show the
+    // written count and explain the contraction when they differ.
+    var phraseFolded = words(clip.question.phrase || "").length;
+    var phraseWritten = String(clip.question.phrase || "").trim().split(/\s+/).filter(Boolean).length;
+    var phraseWords = phraseWritten + (phraseFolded !== phraseWritten
+      ? " كلمات مكتوبة — الاختصار مثل <span class='ltr'>That's</span> يُحسب كلمتين (<span class='ltr'>that + is</span>) في الدرجة"
+      : "");
 
     var h = '<div><span class="news-badge" style="background:#6d28d9">' + esc(clip.kindAr) + '</span> ' +
       '<span class="news-badge" style="background:#0e7490">' + esc(clip.level) + '</span></div>' +
@@ -615,7 +621,7 @@
       '<div class="clip-q"><h4>🎯 عبارة مستهدفة من المقطع</h4>' +
       '<p class="muted small">ركّز الآن على عبارة واحدة محددة' +
       (phraseSpeaker ? ' قالها <b class="ltr">' + esc(phraseSpeaker) + '</b>' : '') +
-      ' ومعناها: «' + esc(clip.question.meaningAr) + '» (' + phraseWords + ' كلمات). اكتبها كما سمعتها بالضبط.</p>' +
+      ' ومعناها: «' + esc(clip.question.meaningAr) + '» (' + phraseWords + (phraseFolded !== phraseWritten ? "" : " كلمات") + '). اكتبها كما سمعتها بالضبط.</p>' +
       '<input class="clip-input ltr" type="text" dir="ltr" autocomplete="off" ' +
       'placeholder="Type the target phrase…" aria-label="اكتب العبارة المستهدفة">' +
       '<div class="clip-row">' +
