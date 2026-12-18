@@ -663,7 +663,9 @@
     "ابتللنا": "ابتلل", "راجعين": "عايدون", "راجع": "عايد", "ماشيين": "مشي", "مشيا": "مشي",
     "واحنا": "نحن",
     "انتهي": "توقف", "انتهت": "توقف", "خلص": "توقف", "وقف": "توقف",
-    "دعنا": "لنخرج", "نخرج": "لنخرج", "نطلع": "لنخرج", "نمشي": "لنخرج"
+    "دعنا": "لنخرج", "نخرج": "لنخرج", "نطلع": "لنخرج", "نمشي": "لنخرج",
+    "طقس": "جو", "حراره": "حار", "حرار": "حار", "ساخن": "حار", "حر": "حار",
+    "شديد": "جدا", "شديده": "جدا", "بارد": "بارد"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -2549,8 +2551,8 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=704").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=4.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content.json?v=705").then(function (r) { return r.json(); }),
+      fetch("data/content2.json?v=4.42").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
