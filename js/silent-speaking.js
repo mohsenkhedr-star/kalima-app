@@ -106,7 +106,7 @@
     has(/\b(children|people|students|families|they|we|you) is\b/, "مع الجمع نقول are لا is (children are / they are)");
     has(/\b(they|we|you) (looks|sits|stands|reads|plays|works|lives|goes|comes|likes|wants|needs|speaks|watches|teaches|knows|thinks|feels|gets|makes|takes|helps|uses|eats|drinks|sleeps|smiles|laughs)\b/, "مع they/we/you الفعل من غير s (they look / they sit)");
     has(/\b(children|people|students) (looks|sits|stands|reads|plays|works|goes|comes|likes|wants|needs|speaks|watches|smiles|laughs)\b/, "مع الجمع الفعل من غير s (children read / children sit)");
-    has(/\b(is|are) (read|sit|stand|look|play|work|cook|clean|wait|smile|laugh|eat|drink|sleep|write|draw|paint)\b/, "بعد is/are نحتاج -ing للفعل الجاري (they are reading / is sitting)");
+    has(/\b(is|are) (read|sit|stand|look|play|work|cook|clean|wait|smile|laugh|eat|drink|sleep|write|draw|paint|wash|wear|study|teach|learn|speak|listen|walk|run|swim|drive|help|make|take|give|bring|hold|carry)\b/, "بعد is/are نحتاج -ing للفعل الجاري (they are reading / is sitting / is washing)");
     has(/\b(boy and girl|man and woman|mother and father|he and she) (sits|stands|looks|reads|plays|works|goes|comes|smiles|laughs)\b/, "فاعلان معًا جمع — الفعل من غير s (the boy and girl sit)");
     return notes;
   }

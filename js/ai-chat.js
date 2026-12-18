@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=4.51").then(function (r) {
+    return fetch("data/ai-chat.json?v=4.53").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
