@@ -167,8 +167,8 @@
       // words (synonym-folded, "together"/"of" after both/all dropped)
       // in any order = same sentence meaning, full credit.
       var foldSet = function (t) {
-        return t.replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").split(" ").filter(function (w) { return w && w !== "together"; })
-          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father" }; return C[w] || w; })
+        return t.replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").split(" ").filter(function (w) { return w && w !== "together"; })
+          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went" }; return C[w] || w; })
           .sort().join(" ");
       };
       if (vw.length > 2 && foldSet(cv) === foldSet(ca)) return true;
