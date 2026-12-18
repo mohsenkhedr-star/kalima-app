@@ -1363,11 +1363,23 @@
   // Round 3.5 (fix 3): `neutral` is for scored free-text answers (writing):
   // a preliminary assessment is not a right/wrong answer, so it must never
   // be labelled "Correct"/"Incorrect" (or صح/غلط).
-  function explainHtml(ok, correctText, detailAr, detailEn, neutral, extraHtml) {
+  function explainHtml(ok, correctText, detailAr, detailEn, neutral, extraHtml, score) {
+    // Mohsen 2026-12-18 22:23: a partial/understandable answer is
+    // never "incorrect" — fair descriptive bands by score.
+    var bandAr = null, bandEn = null;
+    if (typeof score === "number" && !neutral) {
+      if (score >= 85) { bandAr = "ممتاز. أحسنت."; bandEn = "Excellent. Well done."; }
+      else if (score >= 70) { bandAr = "إجابة جيدة."; bandEn = "Good answer."; }
+      else if (score >= 50) { bandAr = "محاولة جيدة، لكنها ناقصة بعض التفاصيل."; bandEn = "Good attempt, but some details are missing."; }
+      else if (score >= 25) { bandAr = "تحتاج إلى تحسين — راجع الشرح بالأسفل."; bandEn = "Needs improvement — see the explanation below."; }
+      else if (score > 0) { bandAr = "لم تصل الإجابة إلى المطلوب بعد — راجع النموذج بالأسفل."; bandEn = "Not there yet — see the model below."; }
+    }
     var verdictAr = neutral ? "تقييم أولي لإجابتك."
+      : bandAr ? bandAr + (!ok && correctText ? " الإجابة الصحيحة هي: «" + esc(correctText) + "»" : "")
       : ok ? "إجابة صحيحة. أحسنت."
       : "إجابة غير صحيحة." + (correctText ? " الإجابة الصحيحة هي: «" + esc(correctText) + "»" : "");
     var verdictEn = neutral ? "Preliminary assessment of your answer."
+      : bandEn ? bandEn + (!ok && correctText ? " The correct answer is: “" + esc(correctText) + "”" : "")
       : ok ? "Correct answer. Well done."
       : "Incorrect." + (correctText ? " The correct answer is: “" + esc(correctText) + "”" : "");
     return "<div class='explain-block'><p class='explain-verdict " + (ok ? "ok" : "no") + "'>" + verdictAr + "</p>" +
@@ -4578,7 +4590,7 @@ var WRITING_HARD = [
             fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, isAudioTyped ? null : item.answer,
               (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr && !isAudioTyped ? " " + esc(item.explainAr) : "") + (item.meaningAr && !isAudioTyped ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
               "Your score: <b>" + sc + "%</b>.", false,
-              isAudioTyped ? audioDiffHtml(q.category === "fib-listening" ? String(item.promptEn || "").replace(/_{2,}/g, item.answer) : item.answer, heard, item.meaningAr || (q.category === "fib-listening" ? item.promptAr : "")) : "");
+              isAudioTyped ? audioDiffHtml(q.category === "fib-listening" ? String(item.promptEn || "").replace(/_{2,}/g, item.answer) : item.answer, heard, item.meaningAr || (q.category === "fib-listening" ? item.promptAr : "")) : "", sc);
             fb.className = "quiz-feedback " + (okT ? "ok" : "no");
             tin.disabled = true; tBtn.disabled = true; tSkip.disabled = true;
             goNext();
@@ -4683,7 +4695,7 @@ var WRITING_HARD = [
               var speakGuide = q.speakKeywords ? speakOpenGuideHtml(q.speakKind, q.speakKeywords, res.heard) : "";
               fb.innerHTML = explainHtml(okSpeak, null,
                 "درجتك في التحدث: <b>" + sc + "%</b>." + (q.model ? " إجابة مقترحة: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " راجع الكلمات المطلوبة في الشرح بالأسفل."),
-                "Your speaking score: <b>" + sc + "%</b>." + (q.model ? " Model answer: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " Try again, speaking more clearly."), false, speakGuide);
+                "Your speaking score: <b>" + sc + "%</b>." + (q.model ? " Model answer: <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + (okSpeak ? "" : " See the key points below."), false, speakGuide, sc);
               fb.className = "quiz-feedback " + (okSpeak ? "ok" : "no");
               recBtn.disabled = true; skipBtn.disabled = true;
               goNext();
@@ -4724,7 +4736,7 @@ var WRITING_HARD = [
                 : { kind: "speak-line", line: q.promptEn, heard: heardT, score: scT } });
             fb.innerHTML = explainHtml(okT, null,
               "درجتك: <b>" + scT + "%</b>." + (q.model ? " نموذج مناسب: <span class='ltr'>\u201c" + esc(q.model) + "\u201d</span>" : ""),
-              "Your score: <b>" + scT + "%</b>.", false, q.speakKeywords ? speakOpenGuideHtml(q.speakKind, q.speakKeywords, heardT) : "");
+              "Your score: <b>" + scT + "%</b>.", false, q.speakKeywords ? speakOpenGuideHtml(q.speakKind, q.speakKeywords, heardT) : "", scT);
             fb.className = "quiz-feedback " + (okT ? "ok" : "no");
             recBtn.disabled = true; skipBtn.disabled = true; speakTa.disabled = true; speakTypeBtn.disabled = true;
             goNext();
