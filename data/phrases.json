@@ -777,7 +777,7 @@
     "note": "Playful, for a friend you haven't seen in ages."
   },
   {
-    "ar": "صباح الخير يا مشرق!",
+    "ar": "صباح الخير يا شمس!",
     "category": "greetings",
     "en": "Good morning, sunshine!",
     "id": "DP-112",
@@ -814,12 +814,12 @@
   {
     "ar": "مرحبًا، صباح جميل، أليس كذلك؟",
     "category": "greetings",
-    "en": "Hi, gorgeous morning, isn't it?",
+    "en": "Hi! Gorgeous morning, isn't it?",
     "id": "DP-117",
     "note": "A bright morning greeting."
   },
   {
-    "ar": "أهلًا بك في سيدني!",
+    "ar": "أهلًا بعودتك إلى البيت يا أبي!",
     "category": "greetings",
     "en": "Welcome to Sydney!",
     "id": "DP-118",
@@ -1204,7 +1204,7 @@
     "note": "Greeting a parent arriving home."
   },
   {
-    "ar": "صباح الخير يا مشرق، حان وقت الاستيقاظ!",
+    "ar": "صباح الخير يا شمس، حان وقت الاستيقاظ!",
     "category": "greetings",
     "en": "Good morning, sunshine — time to get up!",
     "id": "DP-173",

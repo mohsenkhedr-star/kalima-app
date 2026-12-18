@@ -2534,6 +2534,8 @@ var WRITING_HARD = [
     { re: /\b(nobody|somebody|everybody|everyone) don't\b/, ar: "«nobody don't» خطأ — nobody نفسها نافية (nobody gave)", en: "“nobody don't” is wrong — nobody is already negative (nobody gave)" },
     { re: /\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, ar: "الفاعل المفرد يأخذ «is» لا «are» (the worker is)", en: "A singular subject takes “is”, not “are” (the worker is)" },
     { re: /\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/, ar: "لا نجمع «is» مع فعل مضارع بـs — نقول «it weighs» أو «it is weighing»", en: "Do not combine “is” with an -s verb — say “it weighs” or “it is weighing”" },
+    { re: /\b(he|she|it|i|we|they|you) not (finish|go|come|like|want|need|know|have|do|work|study|play|read|write|speak|eat|drink|sleep|live|help|start|make|take|give|see|buy|meet)\b/, ar: "لا نقول «he not finish» — النفي يحتاج فعلًا مساعدًا: «he hasn't finished» أو «he doesn't finish»", en: "Do not say \u201che not finish\u201d — negation needs an auxiliary: \u201che hasn't finished\u201d" },
+    { re: /\byet yesterday\b|\byesterday yet\b/, ar: "«yet» تُستخدم مع المضارع التام للحاضر، ولا تجتمع مع «yesterday»", en: "\u201cYet\u201d goes with the present perfect, not with \u201cyesterday\u201d" },
     { re: /\bi have \d+ years\b/, ar: "العمر يُقال بـ «I am» وليس «I have» — «I am 20 years old»", en: "Age uses “I am” — “I am 20 years old”" }
   ];
   // Split raw text into sentences, keeping a trailing fragment without
@@ -5650,7 +5652,7 @@ var WRITING_HARD = [
     var out = mkEl("div");
     el.appendChild(out);
     function save(score, note) {
-      Store.savePTE(item.id, score).then(function () {
+      Store.savePTE(item.id, score).then(function (best) {
         // "Next question" opens the NEXT item in the same bank-list order;
         // for a guest it SKIPS locked items (they may not open them); on
         // the last openable item it goes back to the bank instead.
@@ -5666,7 +5668,9 @@ var WRITING_HARD = [
         var nextHtml = hasNext
           ? "<p><button class='btn btn-gold' id='pte-next'>السؤال التالي →</button> <button class='btn btn-ghost' id='pte-back'>العودة إلى البنك ←</button></p>"
           : "<p><button class='btn btn-gold' id='pte-back'>العودة إلى البنك ←</button></p>";
-        out.innerHTML = "<p class='quiz-feedback ok'>✓ تم حفظ درجتك: <b>" + score + "%</b>" + (note ? " — " + esc(note) : "") + "</p>" + nextHtml;
+        out.innerHTML = "<p class='quiz-feedback ok'>✓ تم حفظ درجتك: <b>" + score + "%</b>" +
+          (typeof best === "number" && best > score ? " — وأفضل درجة محفوظة لك في هذا السؤال تبقى <b>" + best + "%</b>" : "") +
+          (note ? " — " + esc(note) : "") + "</p>" + nextHtml;
         var nb = out.querySelector("#pte-next");
         if (nb) nb.addEventListener("click", function () { runPTEItem(el, list[nextIdx], list, nextIdx); });
         var bb = out.querySelector("#pte-back");
@@ -5793,6 +5797,16 @@ var WRITING_HARD = [
           // grammatically wrong ("doesn't likes").
           if (item.type === "Dictation" && simScore >= 80) ok = true;
           if (ok) simScore = 100;
+          // Broken grammar must not earn high partial credit from word
+          // overlap alone (human test 2026-12-18: "He not finish
+          // homework yet yesterday." scored 62%).
+          var csGrammar = [];
+          if (!ok && item.type === "Correct the Sentence") {
+            var csT = norm(v);
+            GRAMMAR_ERRORS.forEach(function (e) { if (e.re.test(csT)) csGrammar.push(e); });
+            if (csGrammar.length >= 2) simScore = Math.min(simScore, 25);
+            else if (csGrammar.length === 1) simScore = Math.min(simScore, 40);
+          }
           var alsoTxt = (item.accept && item.accept.length)
             ? " <span class='muted'>(وتُقبل أيضًا: <b class='ltr'>" + esc(item.accept.slice(0, 4).join(" / ")) + "</b>)</span>" : "";
           var teachTxt = (item.explainAr ? "<br>" + esc(item.explainAr) : "") +
@@ -5801,7 +5815,8 @@ var WRITING_HARD = [
             : (item.type === "Correct the Sentence" && simScore > 0
                 ? (unchangedCS ? "✗ لم تُصحّح الخطأ بعد — درجتك: <b>0%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt
                   : "✗ ليست صحيحة تمامًا بعد — درجة جزئية: <b>" + simScore + "%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)
-                : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)) + teachTxt;
+                : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)) +
+            (csGrammar.length ? "<br>⚠️ " + csGrammar.map(function (e) { return esc(e.ar); }).join("<br>⚠️ ") : "") + teachTxt;
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
           save(simScore);
         });

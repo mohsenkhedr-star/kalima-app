@@ -102,8 +102,11 @@
     savePTE: function (itemId, score) {
       return ensureCache().then(function (c) {
         c.pte = c.pte || {};
-        c.pte[itemId] = score;
-        return persist();
+        // Keep the learner's BEST score: retrying and doing worse must
+        // not erase a previous 100% (human test 2026-12-18).
+        c.pte[itemId] = Math.max(c.pte[itemId] || 0, score);
+        var best = c.pte[itemId];
+        return persist().then(function () { return best; });
       });
     },
     getStats: function () {
