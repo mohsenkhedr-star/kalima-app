@@ -31,6 +31,7 @@
     return a;
   }
   function pickN(a, n) { return shuffle(a).slice(0, n); }
+  function shuffleDeranged(a) { var r, tries = 0; do { r = shuffle(a); tries++; } while (tries < 20 && a.length > 2 && (r[0] === a[0] && r[1] === a[1])); return r; }
   function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
   function norm(s) { return String(s || "").replace(/[\u2018\u2019\u02bc\u2032]/g, "'").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
   function wordsOf(s) { return norm(s).split(" ").filter(Boolean); }
@@ -441,7 +442,13 @@
     // punished for missing mind-reading emotion keywords alone.
     var base = coverage === 0 ? 20 : 40 + 60 * coverage;
     var kwScore = Math.round(base * gate);
-    if (coverage === 1 && words.length >= 8 && hasVerb(words)) kwScore = Math.max(kwScore, 92);
+    // Salad guard (2026-12-19 audit): full keyword coverage in a
+    // function-word frame ("I am X and the Y is here") is not meaning.
+    var kwWords = {}; (keywords || []).forEach(function (k) { (Array.isArray(k) ? k : [k]).forEach(function (a) { wordsOf(a).forEach(function (w) { kwWords[w] = true; }); }); });
+    var nonKwContent = words.filter(function (w) { return !kwWords[w] && !FUNCTION_WORDS[w]; }).length;
+    var salad = coverage >= 0.75 && words.length >= 8 && nonKwContent / Math.max(1, words.length) < 0.22;
+    if (salad) kwScore = Math.min(kwScore, 45);
+    else if (coverage === 1 && words.length >= 8 && hasVerb(words) && gate >= 0.8) kwScore = Math.max(kwScore, 92);
     // Copying the prompt/caller line is not an answer.
     if (promptText && words.length >= 8) {
       var pw = {}; wordsOf(norm(promptText)).forEach(function (w) { pw[w] = true; });
@@ -673,7 +680,7 @@
         return;
       }
       var r = target ? App.scoreText(heard, target) : null;
-      if (outEl) {
+      if (outEl && !(opts && opts.hideResult)) {
         if (r) {
           outEl.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(heard) + "”</span><br>درجتك: <b>" + r.score + "%</b> — " +
             r.words.map(function (w) { return '<span class="' + (w.ok ? "word-ok" : "word-bad") + '">' + esc(w.w) + "</span>"; }).join(" ") +
@@ -2608,7 +2615,8 @@ var WRITING_HARD = [
     ADVANCED_PHRASES.forEach(function (ph) {
       if ((" " + t + " ").indexOf(" " + ph + " ") !== -1) vocabFound.push(ph);
     });
-    var vocabScore = vocabFound.length === 0 ? 25 : vocabFound.length === 1 ? 60 : 100;
+    var vocabScore = prompt.singleSentenceOk ? (vocabFound.length === 0 ? 60 : vocabFound.length === 1 ? 85 : 100)
+      : (vocabFound.length === 0 ? 25 : vocabFound.length === 1 ? 60 : 100);
     // Punctuation — checked on the RAW text (norm() strips punctuation).
     var trimmed = raw.trim();
     var hasTerminal = /[.!?]["')\]]*\s*$/.test(trimmed);
@@ -2671,12 +2679,13 @@ var WRITING_HARD = [
         while (ri + run < wordsArr.length && pStr.indexOf(" " + wordsArr.slice(ri, ri + run + 1).join(" ") + " ") !== -1) run++;
         if (run > longestRun) longestRun = run;
       }
-      if (lifted / n >= 0.7 || longestRun >= 12) { copiedPrompt = true; score = Math.min(score, 10); contentScore = 0; }
+      if ((prompt.singleSentenceOk ? longestRun >= 8 : (lifted / n >= 0.7 || longestRun >= 12))) { copiedPrompt = true; score = Math.min(score, 10); contentScore = 0; }
     }
     // Well under the required length cannot score like a full essay.
     if ((prompt.minWords || 0) >= 40 && n < prompt.minWords) {
       score = Math.min(score, Math.round(15 + 65 * lengthFactor)); // smooth, no cliff at minWords
     }
+    if (prompt.singleSentenceOk && /\b(not|never|no|n't|does not|do not|did not|cannot)\b/.test(t) && topicFactor != null && topicFactor >= 0.75) score = Math.min(score, 45);
     if (prompt.maxWords && n > prompt.maxWords * 1.5) {
       score = Math.min(score, Math.round(score * Math.max(0.55, prompt.maxWords * 1.5 / n)));
     }
@@ -4198,7 +4207,7 @@ var WRITING_HARD = [
         qs.push({ skill: "Reading", skillAr: "قراءة", reorder: true, level: "Proficient",
           prompt: "رتّب هذه الجمل بالترتيب الصحيح:",
           promptEn: "Put the sentences in the correct order.",
-          sentences: shuffle(ro.answer.slice()), answer: ro.answer.slice(), title: ro.topic });
+          sentences: shuffleDeranged(ro.answer.slice()), answer: ro.answer.slice(), title: ro.topic });
       }
       // (c) Respond to a Situation (Speaking): open spoken response,
       // scored by keyword coverage of a model answer.
@@ -4283,7 +4292,7 @@ var WRITING_HARD = [
           q.genericMcq = true;
         } else if (bc.cat === "order-dialogue") {
           q.reorder = true;
-          q.sentences = shuffle(item.answer.slice());
+          q.sentences = shuffleDeranged(item.answer.slice());
           q.answer = item.answer.slice();
         } else if (bc.cat === "summarize") {
           q.write = true;
@@ -4349,7 +4358,6 @@ var WRITING_HARD = [
       });
       var shuffledQs = shuffle(qs);
       window.__placementCategories = shuffledQs.map(function (q) { return q.category; });
-      window.__placementQuestions = shuffledQs;
       return shuffledQs;
     }
 
@@ -4787,7 +4795,7 @@ var WRITING_HARD = [
           var tDone = false;
           function tFinish(sc, heard, skipped) {
             if (tDone) return; tDone = true;
-            var okT = q.category === "correct-sentence" ? sc >= 100 : sc >= 80;
+            var okT = sc >= 80;
             recordAnswer({ skill: q.skill, level: q.level, ok: okT, score: sc, skipped: !!skipped,
               detail: { kind: q.category, label: q.prompt, heard: heard || "", correct: item.answer, meaningAr: item.meaningAr || "", score: sc } });
             var isAudioTyped = q.category === "dictation" || q.category === "fib-listening";
@@ -4806,7 +4814,7 @@ var WRITING_HARD = [
             if (!v) { fb.textContent = "اكتب إجابتك أولًا"; fb.className = "quiz-feedback no"; return; }
             var sc;
             if (q.category === "dictation") sc = App.scoreText(v, item.answer).score;
-            else sc = answerAccepted(v, item) ? 100 : (q.category === "correct-sentence" ? App.scoreText(v, item.answer).score : 0);
+            else sc = answerAccepted(v, item) ? 100 : App.scoreText(v, item.answer).score;
             if (q.category === "correct-sentence" && canonAnswer(v) === canonAnswer(item.promptEn || "")) sc = 0;
             if (q.category === "correct-sentence" && sc < 100 && answerAccepted(v, item)) sc = 100;
             tFinish(sc, v, false);
@@ -4878,12 +4886,16 @@ var WRITING_HARD = [
           var skipBtn = mkEl("button", "btn btn-ghost", "تخطَّ هذا السؤال");
           var out = mkEl("div", "rec-result");
           var doneSpeak = false;
+          var recordingSpeak = false;
           recBtn.addEventListener("click", function () {
-            if (doneSpeak) return;
+            if (doneSpeak || recordingSpeak) return;
+            recordingSpeak = true; recBtn.disabled = true;
             // Open response (keywords) -> free speech, no target line;
             // fixed line -> scored against the line itself.
             recordOnce(q.speakKeywords ? null : q.promptEn, out, function (res) {
-              if (!res) {
+              recordingSpeak = false;
+              if (doneSpeak) return;
+              if (!res) { recBtn.disabled = false;
                 // No score (error / nothing heard): the message is already in
                 // `out`; remind him the skip button still moves him forward.
                 fb.innerHTML = "<div class='explain-block'><p><b>لم يصلنا صوت واضح — لم تُحسب إجابة ولم تخسر السؤال.</b> قد يكون الميكروفون غير مسموح به أو الصوت منخفضًا. اختر ما يناسبك:</p>" +
@@ -4919,7 +4931,7 @@ var WRITING_HARD = [
               fb.className = "quiz-feedback " + (okSpeak ? "ok" : "no");
               recBtn.disabled = true; skipBtn.disabled = true;
               goNext();
-            }, { line: (q.d && q.li != null && q.d.lines[q.li]) || null });
+            }, { line: (q.d && q.li != null && q.d.lines[q.li]) || null, hideResult: !!flags[idx] });
           });
           skipBtn.addEventListener("click", function () {
             if (doneSpeak) return;
@@ -5382,7 +5394,6 @@ var WRITING_HARD = [
         // means retaking the whole test.
         if (Store.savePlacementResult) Store.savePlacementResult(result);
         renderPlacementResults(stage, result, function () { renderPlacement(el); });
-        try { Store.recordActivity(); } catch (e) {}
         try { Store.recordActivity(); } catch (e) {}
       }
       show();
