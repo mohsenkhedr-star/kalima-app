@@ -4359,18 +4359,66 @@ var WRITING_HARD = [
     // 5/10/15/20, once per attempt, reset on every new start. Invisible
     // to the learner; no question/order/result change.
     var placementProgressFired = {};
+    // Encouragement + resume (Mohsen 2026-12-18 23:07): Pixel/GA
+    // counters are anonymous, so nobody can be messaged from a counter
+    // alone. Instead: short in-test encouragement at 5/10/15/20 and a
+    // locally-saved draft so a learner who leaves can resume exactly
+    // where they stopped. Draft stays on this device only.
+    var PL_DRAFT_KEY = "kalima_placement_draft";
+    var PL_ENCOURAGE = {
+      5: "🌟 بداية قوية! وصلت للسؤال 5 من 25 — كمّل، نتيجتك وخطة أول 7 أيام بتقرب.<br><bdi>You're on your way!</bdi>",
+      10: "🔥 أحسنت! السؤال 10 من 25 — قطعت شوطًا كبيرًا، والباقي أقل مما فات.<br><bdi>Keep going!</bdi>",
+      15: "💪 تجاوزت النصف! السؤال 15 من 25 — مستواك الحقيقي بيبان، كمّل للنهاية.<br><bdi>More than halfway!</bdi>",
+      20: "🏁 قربت جدًا! السؤال 20 من 25 — باقي 5 أسئلة بس وتشوف نتيجتك وخطتك.<br><bdi>Almost there!</bdi>"
+    };
+    var placementEncouraged = {};
+    function plLoadDraft() {
+      try {
+        var d = JSON.parse(localStorage.getItem(PL_DRAFT_KEY) || "null");
+        if (!d || !Array.isArray(d.qs) || d.qs.length < 8) return null;
+        if (Date.now() - (d.savedAt || 0) > 7 * 24 * 3600 * 1000) return null;
+        var answered = (d.answers || []).filter(function (a) { return a; }).length;
+        if ((d.idx || 0) < 1 && answered < 1) return null;
+        return d;
+      } catch (e) { return null; }
+    }
+    function plClearDraft() { try { localStorage.removeItem(PL_DRAFT_KEY); } catch (e) {} }
+    // Resume card: shown above the start card when a draft exists.
+    (function () {
+      var draft = plLoadDraft();
+      if (!draft) return;
+      var resumeCard = mkEl("div", "card center placement-resume");
+      resumeCard.innerHTML = "<h3>كمّل اختبارك من حيث وقفت 💪</h3>" +
+        "<p>تقدّمك محفوظ على هذا الجهاز — وقفت عند <b>السؤال " + Math.min((draft.idx || 0) + 1, draft.qs.length) +
+        " من " + draft.qs.length + "</b>. كمّل دلوقتي واعرف مستواك وخطة أول 7 أيام.<br><bdi>Pick up where you left off!</bdi></p>" +
+        "<p><button class='btn btn-gold' id='pl-resume'>▶️ استكمال الاختبار</button> " +
+        "<button class='btn btn-ghost' id='pl-resume-new'>بدء اختبار جديد</button></p>";
+      el.insertBefore(resumeCard, start);
+      resumeCard.querySelector("#pl-resume").addEventListener("click", function () {
+        window.__plResumeDraft = draft;
+        start.querySelector("#pl-start").click();
+      });
+      resumeCard.querySelector("#pl-resume-new").addEventListener("click", function () {
+        plClearDraft();
+        resumeCard.remove();
+      });
+    })();
     start.querySelector("#pl-start").addEventListener("click", function () {
+      var resumeDraft = window.__plResumeDraft || null;
+      window.__plResumeDraft = null;
       placementCompleteFired = false;
-      placementProgressFired = {};
-      if (window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
-      if (window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
+      placementProgressFired = resumeDraft ? (resumeDraft.progressFired || {}) : {};
+      placementEncouraged = {};
+      if (resumeDraft) placementAttemptId = resumeDraft.attemptId || null;
+      if (!resumeDraft && window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
+      if (!resumeDraft && window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
       // Automatic emails: register the attempt only with explicit consent
       // + a valid email. Fire-and-forget — never blocks the test.
       try {
         var emEl = start.querySelector("#pl-email");
         var csEl = start.querySelector("#pl-email-consent");
         var em = emEl ? emEl.value.trim().toLowerCase() : "";
-        if (emailEndpoint && csEl && csEl.checked && /.+@.+\..+/.test(em)) {
+        if (!resumeDraft && emailEndpoint && csEl && csEl.checked && /.+@.+\..+/.test(em)) {
           placementAttemptId = "att-" + Date.now().toString(36) + "-" +
             Math.random().toString(36).slice(2, 10);
           fetch(emailEndpoint + "/start", {
@@ -4380,13 +4428,36 @@ var WRITING_HARD = [
           }).catch(function () {});
         }
       } catch (e) {}
-      var qs = buildQuestions();
+      var qs = resumeDraft ? resumeDraft.qs : buildQuestions();
       if (qs.length < 8) { el.appendChild(mkEl("p", "card center", "لا توجد أسئلة كافية متاحة — جرّب بعد الاشتراك.")); return; }
       // Real-exam flow (Mohsen 2026-12-18): answers are indexed by
       // question position so a flagged question can be revisited and
       // re-answered before submitting; flags never affect the score.
-      var idx = 0, answers = new Array(qs.length), flags = {}, inReview = false;
-      function recordAnswer(a) { a.qIndex = idx; answers[idx] = a; }
+      var idx = resumeDraft ? Math.min(resumeDraft.idx || 0, qs.length - 1) : 0,
+        answers = resumeDraft ? (resumeDraft.answers || new Array(qs.length)) : new Array(qs.length),
+        flags = resumeDraft ? (resumeDraft.flags || {}) : {}, inReview = false;
+      if (!resumeDraft) plClearDraft();
+      function saveDraft() {
+        try {
+          localStorage.setItem(PL_DRAFT_KEY, JSON.stringify({
+            qs: qs, answers: answers, flags: flags,
+            idx: inReview ? qs.length - 1 : idx,
+            progressFired: placementProgressFired,
+            attemptId: placementAttemptId, savedAt: Date.now()
+          }));
+        } catch (e) {}
+      }
+      // Gentle leave warning (native prompt; progress is saved either
+      // way, so leaving never loses the attempt). Only on the
+      // placement route and only after real progress.
+      function plBeforeUnload(e) {
+        if (location.hash.indexOf("placement") === -1) return;
+        if (idx < 1 && !answers.filter(function (a) { return a; }).length) return;
+        e.preventDefault();
+        e.returnValue = "";
+      }
+      window.addEventListener("beforeunload", plBeforeUnload);
+      function recordAnswer(a) { a.qIndex = idx; answers[idx] = a; saveDraft(); }
       var stage = mkEl("div");
       el.innerHTML = "";
       el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
@@ -4403,6 +4474,13 @@ var WRITING_HARD = [
           if (window.gtag) { try { gtag("event", "placement_progress_" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
         }
         var q = qs[idx];
+        saveDraft();
+        if (!inReview && PL_ENCOURAGE[qNum] && !placementEncouraged[qNum]) {
+          placementEncouraged[qNum] = true;
+          var enc = mkEl("div", "placement-encourage", PL_ENCOURAGE[qNum]);
+          enc.setAttribute("role", "status");
+          stage.appendChild(enc);
+        }
         var prog = mkEl("div", "progress-bar");
         prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
         stage.appendChild(prog);
@@ -4423,6 +4501,7 @@ var WRITING_HARD = [
           flagBtn.className = "btn btn-ghost flag-btn" + (flags[idx] ? " flagged" : "");
           flagBtn.textContent = flags[idx] ? "🚩 مُعلَّم للمراجعة — اضغط للإلغاء" : "🚩 علّم السؤال للمراجعة · Flag";
           flagBtn.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
+          saveDraft();
         });
         tools.appendChild(flagBtn);
         // URGENT fix (Mohsen 2026-12-18 21:54): flagging a question
@@ -5261,6 +5340,8 @@ var WRITING_HARD = [
         stage.appendChild(card);
       }
       function finish() {
+        plClearDraft();
+        window.removeEventListener("beforeunload", plBeforeUnload);
         window.scrollTo(0, 0);
         // Skipped questions count as WRONG (0): denominator is ALL
         // questions in the test (25), never only answered ones.

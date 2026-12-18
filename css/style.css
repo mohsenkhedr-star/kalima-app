@@ -1016,3 +1016,7 @@ footer.site .muted { color: inherit; opacity: .88; }
 .flag-btn.flagged { background: var(--gold-soft); border: 2px solid var(--gold-2); color: var(--teal); }
 .flag-review-item { display: block; width: 100%; text-align: right; margin: .5rem 0; line-height: 1.7; }
 .flag-review .btn-block { margin-top: 1rem; }
+
+/* Placement encouragement + resume (Mohsen 2026-12-18 23:07) */
+.placement-encourage { background: var(--gold-soft); border: 2px solid var(--gold-2); color: var(--teal); border-radius: 12px; padding: .7rem 1rem; margin: 0 0 .8rem; font-weight: 700; text-align: center; line-height: 1.7; }
+.placement-resume { border: 2px solid var(--gold-2); }
