@@ -4153,6 +4153,15 @@ var WRITING_HARD = [
           prompt: item.promptAr || item.titleAr, promptEn: item.promptEn };
         if (bc.cat === "dictation" || bc.cat === "fib-listening" || bc.cat === "correct-sentence") {
           q.typed = true;
+          if (bc.cat === "fib-listening") {
+            // Mohsen 2026-12-18 22:17: instruction bilingual; the
+            // Arabic sentence translation revealed the missing word
+            // and the English sentence was duplicated. Show the
+            // gapped sentence once; translation only in feedback.
+            q.prompt = "استمع واكتب الكلمة الناقصة:";
+            q.promptEn = "Listen and write the missing word:";
+            q.gappedSentence = item.promptEn;
+          }
         } else if (bc.cat === "guess-word" || bc.cat === "idiom" || bc.cat === "collocation") {
           // Collocation fairness: bare "I need to ________ today" has
           // several grammatical completions, so give the Arabic meaning
@@ -4545,13 +4554,14 @@ var WRITING_HARD = [
         if (q.typed) {
           var item = q.bankItem;
           if (q.category === "dictation" || q.category === "fib-listening") {
-            var playB = mkEl("button", "btn btn-teal", "🔊 استمع إلى الجملة");
+            var playB = mkEl("button", "btn btn-teal", q.category === "fib-listening" ? "🔊 استمع إلى الجملة كاملة" : "🔊 استمع إلى الجملة");
             playB.addEventListener("click", function (ev) {
               if (item.audio) App.playUrl(item.audio, ev.currentTarget);
+              else if (q.category === "fib-listening") App.speak(String(item.promptEn || "").replace(/_{2,}/g, item.answer), {});
               else App.speak(item.audioText || item.answer, {});
             });
             box.appendChild(playB);
-            if (q.category === "fib-listening") box.appendChild(mkEl("p", "ltr", esc(item.promptEn)));
+            if (q.category === "fib-listening") box.appendChild(mkEl("p", "ltr", esc(q.gappedSentence || item.promptEn)));
           }
           var tin = mkEl("textarea", "ltr");
           tin.setAttribute("dir", "ltr"); tin.setAttribute("lang", "en"); tin.rows = 2;
@@ -4568,7 +4578,7 @@ var WRITING_HARD = [
             fb.innerHTML = skipped ? skipExplainHtml() : explainHtml(okT, isAudioTyped ? null : item.answer,
               (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr && !isAudioTyped ? " " + esc(item.explainAr) : "") + (item.meaningAr && !isAudioTyped ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
               "Your score: <b>" + sc + "%</b>.", false,
-              isAudioTyped ? audioDiffHtml(item.answer, heard, item.meaningAr) : "");
+              isAudioTyped ? audioDiffHtml(q.category === "fib-listening" ? String(item.promptEn || "").replace(/_{2,}/g, item.answer) : item.answer, heard, item.meaningAr || (q.category === "fib-listening" ? item.promptAr : "")) : "");
             fb.className = "quiz-feedback " + (okT ? "ok" : "no");
             tin.disabled = true; tBtn.disabled = true; tSkip.disabled = true;
             goNext();
