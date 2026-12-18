@@ -81,7 +81,12 @@
     safety: ["safe", "helmet", "protective", "vest", "gloves"],
     hard: ["busy", "carefully", "concentrating", "focused"],
     vegetables: ["produce", "greens", "veg"], fresh: ["freshly picked"],
-    market: ["stall", "outdoor market"], shopping: ["buying", "choosing"] };
+    market: ["stall", "outdoor market"], shopping: ["buying", "choosing"],
+    // Run 16: "enjoying a game of soccer" missed the "playing" point.
+    playing: ["game of soccer", "game of football", "enjoying a game", "having a game"],
+    football: ["soccer"], soccer: ["football"], children: ["kids"], kids: ["children"],
+    outside: ["outdoors"], outdoors: ["outside"], running: ["chasing"],
+    happy: ["enjoying", "fun"], fun: ["enjoying", "happy", "having fun"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
@@ -111,7 +116,12 @@
     return notes;
   }
   function groupHit(textNorm, group) {
-    var forms = (group || []).slice();
+    // Run 16: who-groups list bare pronouns (he/she/they), so a fluent
+    // off-topic answer earned a content point just for saying "he".
+    // A pronoun alone never proves who is in the scene.
+    var forms = (group || []).filter(function (f) {
+      return !/^(he|she|they|it|him|her|them|his|hers|their)$/i.test(String(f).trim());
+    });
     forms.slice().forEach(function (f) { var s = SYN[String(f).toLowerCase()]; if (s) forms = forms.concat(s); });
     return forms.find(function (form) {
       var f = norm(form).trim();
@@ -149,7 +159,12 @@
     var range = Math.min(1, 0.5 * Math.min(1, linkers / 3) + 0.5 * Math.min(1, Object.keys(distinct).length / 14));
     // A keyword list (no sentence structure) can never pass: fluency gate.
     var gate = words.length < 8 ? 0.35 : (funcRatio < 0.08 ? 0.55 : 1);
-    var score = Math.round(100 * gate * (0.55 + 0.45 * content) * (0.60 * content + 0.25 * fluency + 0.15 * range));
+    // Run 16: a bare keyword list displayed المحتوى 100%, above a correct
+    // paraphrase. Points mentioned without sentences are only partly
+    // credited as content, exactly as the total already treated them.
+    var fragment = words.length >= 8 && funcRatio < 0.08;
+    var effContent = fragment ? Math.min(content, 0.4) : content;
+    var score = Math.round(100 * gate * (0.55 + 0.45 * effContent) * (0.60 * effContent + 0.25 * fluency + 0.15 * range));
     // Grammar gate (human test run 6): a description full of agreement
     // errors scored 88%, above a correct one (85%). Errors cap the mark
     // and are explained in feedback; fluency display is content-gated so
@@ -157,7 +172,7 @@
     var gNotes = grammarNotes(text);
     var grammarCap = gNotes.length ? (gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 74) : null;
     if (grammarCap !== null) score = Math.min(score, grammarCap);
-    return { score: score, grammarCap: grammarCap, content: Math.round(content * 100),
+    return { score: score, grammarCap: grammarCap, fragment: fragment, content: Math.round(effContent * 100),
              fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
              range: Math.round(range * 100), hit: hit, hitLabels: hitLabels, missed: missed, words: words.length,
              grammar: gNotes };
@@ -247,6 +262,7 @@
             bar("تنوّع اللغة (15%)", r.range) +
             (r.grammar && r.grammar.length ? '<p>⚠️ <b>أخطاء قواعد خفّضت درجتك:</b> ' + esc(r.grammar.join(" · ")) +
               (r.grammarCap ? '<br><span class="muted small">لهذا السبب درجتك النهائية لا تتجاوز ' + r.grammarCap + '% مهما كان المحتوى والطلاقة — أخطاء القواعد الأساسية تُخصم من الدرجة الكلية كما في الامتحان الحقيقي.</span>' : "") + '</p>' : "") +
+            (r.fragment ? '<p>⚠️ <b>إجابتك قائمة كلمات لا جُمل</b> — النقاط المذكورة من غير جمل كاملة بفاعل وفعل لا تُحتسب محتوى كاملًا، مهما كانت الكلمات صحيحة.</p>' : "") +
             (r.content === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموقف:</b> الطلاقة وحدها لا تكفي — صِف ما رأيته فعلًا في الفيديو.</p>' : "") +
             '<p><b>نقاط الموقف التي غطّيتها (بأي صياغة بنفس المعنى):</b> <span class="ltr">' + esc((r.hitLabels || []).join(" · ") || "—") + '</span></p>' +
             (r.missed.length ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> <span class="ltr">' +

@@ -871,10 +871,15 @@
           var gNotes = grammarNotes(text), frag = fragmentNote(text);
           if (frag) score = Math.min(score, 25);
           else if (gNotes.length) score = Math.min(score, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
+          // Run 16: keyword salad displayed المحتوى 100% (correct answer
+          // 75%) and the total did not match the three bars. Cap the
+          // content bar for a word list and say why the final differs.
+          var contentBar = frag ? Math.min(Math.round(g.ratio * 100), 40) : Math.round(g.ratio * 100);
           el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
             bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +
-            bar("المحتوى — نقاط الموضوع (35%)", Math.round(g.ratio * 100)) +
+            bar("المحتوى — نقاط الموضوع (35%)", contentBar) +
+            (score !== Math.round(rawScore) ? '<p class="muted small">الدرجة النهائية ليست متوسط النسب الثلاث فقط: تُخفَّض عندما تغطي جزءًا من الموضوع فقط، أو تكون الإجابة قائمة كلمات لا جُمل، أو فيها أخطاء قواعد أساسية — كما في الامتحان الحقيقي.</p>' : "") +
             bar("تنوّع اللغة وكلمات الربط (20%)", Math.round(range * 100)) +
             (g.ratio === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموضوع:</b> الطلاقة وحدها لا تكفي — في الامتحان الحقيقي لازم تتكلم عن نقاط الموضوع نفسه، عشان كده درجتك محدودة مهما كانت لغتك سليمة.</p>' : g.ratio < 0.5 ? '<p><b>غطّيتَ جزءًا صغيرًا بس من الموضوع</b> — الدرجة بتزيد كل ما تغطي نقاط أكتر منه.</p>' : "") +
             (frag ? '<p>⚠️ ' + esc(frag) + "</p>" : gNotes.length ? '<p>⚠️ فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) + "</p>" : "") +

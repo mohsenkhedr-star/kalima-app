@@ -67,7 +67,12 @@
     full: ["everywhere", "lots", "many", "covered"], like: ["love", "enjoy", "favorite", "favourite"],
     favourite: ["favorite", "like most"], favorite: ["favourite", "like most"],
     mild: ["pleasant", "gentle", "not too hot"], happy: ["glad", "pleased"],
-    want: ["would like", "like", "need", "looking for"], need: ["want", "would like", "looking for"] };
+    want: ["would like", "like", "need", "looking for"], need: ["want", "would like", "looking for"],
+    // Run 16: correct "called my new boss by my old boss's name" scored
+    // 47% because the model says "manager" — boss IS a manager here.
+    manager: ["boss", "supervisor"], boss: ["manager", "supervisor"],
+    team: ["colleagues", "staff", "everyone", "coworkers", "co-workers"],
+    whole: ["entire", "all"], front: ["before"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
