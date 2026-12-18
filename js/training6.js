@@ -267,7 +267,20 @@
     "lonely": ["isolated", "isolation", "alone", "loneliness"],
     "commute": ["commuting", "travel to work", "journey to work"],
     "office": ["workplace", "at work"],
-    "productive": ["productivity", "efficient", "get more done"]
+    "productive": ["productivity", "efficient", "get more done"],
+    "emergency": ["urgent", "sudden bills", "unexpected", "rainy day"],
+    "repairs": ["repair", "breaks down", "broke down", "stops working", "broken", "fix"],
+    "savings fund": ["savings", "rainy day", "money aside", "emergency fund"],
+    "set aside": ["aside", "keep aside", "put aside", "savings"],
+    "prepared": ["planning ahead", "plan ahead", "planning", "ready", "prepare"],
+    "creativity": ["creative", "art", "pictures", "stories", "songs", "originality"],
+    "ai": ["software", "machine", "machines", "tools", "computer", "artificial intelligence"],
+    "emotion": ["emotions", "feelings", "loved", "suffered", "pain", "memory"],
+    "originality": ["original", "personal", "unique", "meaning"],
+    "curation": ["choosing", "choose", "editing", "selecting", "selection", "direction"],
+    "taste": ["choosing", "editing", "judgement", "judgment", "selecting"],
+    "authorship": ["author", "artist", "artists", "creative people", "human work"],
+    "expenses": ["bills", "costs", "spending", "payments"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -331,7 +344,7 @@
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
-    has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
+    has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
     has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/, "مع he/she/it الفعل يأخذ s (he works)");
     has(/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
     has(/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/, "قبل الوصف المفرد نحتاج a (a complete beginner)");
@@ -365,6 +378,14 @@
     has(/\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
     has(/\b(people|workers|students|children|families|colleagues|employees) is\b/, "مع الجمع نقول are لا is (people are)");
     has(/\b(working|studying|talking|learning|teaching|reading|writing) [^.]{0,30}\bare\b/, "الفاعل بصيغة -ing مفرد يأخذ is (working from home is)");
+    // Run 10 re-test: keyword-rich broken answers still beat paraphrases
+    // (60% > 43%, 64% > 61%) — plural agreement errors were undetected.
+    has(/\b(expenses|problems|repairs|machines|people|workers|students|children|families|colleagues|employees|artists|ideas|details|emotions|stories|results|goals|companies|bills|prices|products|goods) (is|was)\b/, "مع الجمع نقول are لا is (expenses are)");
+    has(/\b(expenses|problems|repairs|machines|people|workers|students|children|families|colleagues|employees|artists|ideas|details|emotions|stories|results|goals|companies|bills) (costs|produces|happens|comes|makes|selects|feels|has|goes|works|lives|speaks|watches|teaches|knows|thinks|gets|takes|helps|starts|uses|tries|creates|changes)\b/, "مع الجمع الفعل من غير s (machines produce / problems come)");
+    has(/\b(you|we|they) doesn't\b/, "مع you/we/they نقول don't لا doesn't");
+    has(/\b(doesn't|don't|didn't) has\b/, "بعد doesn't/don't نقول have لا has");
+    has(/\b(creativity|originality|productivity|stress|meaning|value) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (creativity is)");
+    has(/\b(will|would|can|could|should|must) (still|always|never|really) (creates|works|goes|comes|makes|takes|helps|uses|changes|produces)\b/, "بعد will/can الفعل في المصدر من غير s (will still create)");
     return notes;
   }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
