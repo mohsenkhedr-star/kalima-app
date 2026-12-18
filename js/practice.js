@@ -2594,7 +2594,7 @@ var WRITING_HARD = [
       "</div>";
   }
   function levelAr(l) {
-    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "مستقل", B2: "مستقل متقدم", C1: "متقدم", C2: "إتقان" }[l] || l; // CEFR descriptors only, never متوسط/صعب/سهل
+    return { A1: "مبتدئ", A2: "مبتدئ متقدم", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم", C2: "إتقان" }[l] || l; // level names in report only, never difficulty labels on questions
   }
   function levelEn(l) {
     return { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced", C2: "Mastery" }[l] || l;
@@ -2702,7 +2702,7 @@ var WRITING_HARD = [
   // lives only in the Overall Score shield in the identity row (the
   // hero display), so the line carries the label + level badge only.
   var overallSiteLevel = siteLevelForCeFR(level);
-  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score <span class='overall-level-badge'>" + SITE_LEVELS[overallSiteLevel].ar + " · " + SITE_LEVELS[overallSiteLevel].en + "</span></p>" +
+  var overallHtml = "<p class='results-overall'>النتيجة الإجمالية · Overall Score <span class='overall-level-badge'>" + SITE_LEVELS[overallSiteLevel].ar + " · " + SITE_LEVELS[overallSiteLevel].en + " (" + SITE_LEVELS[overallSiteLevel].cefr + ")" + "</span></p>" +
     "<p class='score-ref muted'>درجتك نسبة مئوية (من 0 إلى 100%) من اختبار تحديد المستوى الخاص بـ KALIMA، بصيغة أسئلة PTE — والمكافئات التقريبية في IELTS و TOEFL و PTE موضحة في جدول المستويات أدناه. هذه ليست درجة رسمية من PTE أو IELTS أو TOEFL.</p>" +
     "<p class='score-ref muted ltr'>Your score is a percentage (0–100%) from KALIMA's own placement test, in PTE format — approximate IELTS, TOEFL and PTE equivalents are in the levels table below. This is not an official PTE, IELTS or TOEFL score.</p>" +
     "<div class='levels-legend'><p><b>المستويات · Levels:</b> " + ["Basic", "Intermediate", "Proficient", "Superior"].map(function (l) { var s = SITE_LEVELS[l]; var t = s.ar + " · " + s.en + " (" + s.cefr + ")"; return l === siteLevelForCeFR(level) ? "<b class='gold'>" + t + "</b>" : t; }).join(" · ") + "</p></div>";
@@ -2726,7 +2726,6 @@ var WRITING_HARD = [
     var labRight = Math.min(92, Math.max(8, pct));
     return "<div class='breakdown'>" +
       "<h3>تفصيل المهارات · Skills Breakdown</h3>" +
-      "<p class='muted ltr'>Skills Breakdown</p>" +
       "<div class='breakdown-chart'>" +
       "<div class='breakdown-marker-label' style='right:" + labRight + "%'>" + pct + "% · الإجمالي · Overall</div>" +
       rows +
@@ -2909,9 +2908,9 @@ var WRITING_HARD = [
   var identityHtml = "<div class='report-identity'>" +
     "<div class='report-photo' id='report-photo'>" + App.profilePhotoSquareHtml(null) + "</div>" +
     "<div class='report-idinfo'>" +
-    "<p class='report-level'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + "</b></p>" +
-    "<p class='muted ltr'>Your level: <b>" + level + " — " + levelEn(level) + "</b></p>" +
-    "<p class='muted'>اختبار تحديد المستوى · 25 سؤالًا — استماع، قراءة، تحدث، كتابة</p>" +
+    "<p class='report-level'>مستواك: <b class='gold'>" + level + " — " + levelAr(level) + " · " + levelEn(level) + "</b></p>" +
+    "<p class='muted ltr'>Your level: <b>" + level + " — " + levelAr(level) + " · " + levelEn(level) + "</b></p>" +
+    "<p class='muted'>اختبار تحديد المستوى · " + total + " سؤالًا — استماع، قراءة، تحدث، كتابة</p>" +
     (when ? "<p class='muted'>تاريخ الاختبار: " + esc(when) + "</p>" : "") +
     "</div>" +
     "<div class='overall-badge'>" +
@@ -2920,13 +2919,12 @@ var WRITING_HARD = [
     "</div></div>";
   // Test Information grid — only real KALIMA data from this run.
   var testInfoHtml = "<div class='test-info'><h3>معلومات الاختبار · Test Information</h3>" +
-    "<p class='muted ltr'>Test Information</p>" +
     "<div class='test-info-grid'>" +
     "<div><span>تاريخ الاختبار · Test date</span><b>" + esc(when || "—") + "</b></div>" +
     "<div><span>عدد الأسئلة · Questions</span><b>" + total + "</b></div>" +
     "<div><span>إجابات صحيحة · Correct</span><b>" + correct + "</b></div>" +
     "<div><span>تم تخطيها · Skipped</span><b>" + skippedN + "</b></div>" +
-    "<div><span>المستوى · Level</span><b>" + level + " — " + levelAr(level) + "</b></div>" +
+    "<div><span>المستوى · Level</span><b>" + level + " — " + levelAr(level) + " · " + levelEn(level) + "</b></div>" +
     "<div><span>إبدأ من اليوم · Start from day</span><b>اليوم " + recDay + "</b></div>" +
     "</div></div>";
   // Photo square wiring lives in App.wireProfilePhoto (app.js, shared
@@ -3105,7 +3103,7 @@ var WRITING_HARD = [
   // equivalents, the Test Information grid, and the stage CTA.
   var html =     (localStorage.getItem("kalimaFollowUnlocked") ? "" :
       "<div class='card center' id='report-gate'><h3>🔑 نتيجتك جاهزة</h3>" +
-      "<p>نتيجتك جاهزة 🌹 تابع صفحة KALIMA English على فيسبوك عشان تفتح <b>التقرير الكامل وخطة أول 7 أيام</b> بكود المتابعين الموجود على الصفحة، واكتبه هنا ونتيجتك تظهر على طول. الموقع مجانًا للتدريب والتعليم.</p>" +
+      "<p>نتيجتك جاهزة 🌹 فضلًا تابع صفحة KALIMA English على فيسبوك عشان تفتح <b>التقرير الكامل وخطة أول 7 أيام</b> بكود المتابعين الموجود على الصفحة، واكتبه هنا ونتيجتك تظهر على طول. الموقع مجانًا للتدريب والتعليم.</p>" +
       "<p><a class='btn btn-gold' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 تابع صفحة KALIMA English على فيسبوك</a> " +
       "<a class='btn btn-ghost' href='https://payhip.com/kalimaenglish' target='_blank' rel='noopener'>تابع متجرنا على Payhip</a></p>" +
       "<p><input id='report-code' type='text' placeholder='اكتب الكود هنا' style='padding:9px;border-radius:10px;text-align:center'> " +
@@ -3122,7 +3120,6 @@ var WRITING_HARD = [
     "<p class='muted'>" + esc(LEVEL_DESC[level]) + "</p>" +
     "<p class='muted ltr'>" + LEVEL_DESC_EN[level] + "</p>" +
     "<h3>المهارات التواصلية · Communicative Skills</h3>" +
-    "<p class='muted ltr'>Communicative Skills</p>" +
     piesHtml +
     overallHtml +
     "<p>أجبت إجابة صحيحة عن <b>" + correct + " من أصل " + total + "</b> سؤال (" + pct + "%)" + (skippedN ? " · تم تخطي " + skippedN + " سؤال" : "") + "</p>" +
@@ -3581,8 +3578,8 @@ var WRITING_HARD = [
       var plan = buildImprovePlan(saved);
       var sFrom = SITE_LEVELS[plan.siteLevel], sTo = SITE_LEVELS[plan.goalLevel];
       var headTitle = plan.siteLevel === "Superior"
-        ? "خطة تثبيت وتقدم للمستوى المتفوق · " + weeksAr(plan.weeks)
-        : "من " + sFrom.ar + " إلى " + sTo.ar + " · " + weeksAr(plan.weeks);
+        ? "خطة تثبيت وتقدم للمستوى المتفوق · Superior (C2) · " + weeksAr(plan.weeks)
+        : "من " + sFrom.ar + " · " + sFrom.en + " (" + sFrom.cefr + ") إلى " + sTo.ar + " · " + sTo.en + " (" + sTo.cefr + ") · " + weeksAr(plan.weeks);
       var headTitleEn = plan.siteLevel === "Superior"
         ? "Advanced maintenance plan · " + plan.weeks + " weeks"
         : "From " + sFrom.en + " to " + sTo.en + " · " + plan.weeks + " weeks";
@@ -3621,7 +3618,7 @@ var WRITING_HARD = [
           var lvl = SITE_LEVELS[IMPROVE_BOOK_LEVEL[d.book] || "Basic"];
           return "<li class='improve-dialogue'>📖 <a href='#/dialogue/" + d.id + "'>" + esc(d.titleAr) + "</a> " +
             "<span class='ltr muted'>" + esc(d.titleEn) + "</span> " +
-            "<span class='improve-level-chip'>" + lvl.ar + " · " + lvl.en + "</span> " +
+            "<span class='improve-level-chip'>" + lvl.ar + " · " + lvl.en + " (" + lvl.cefr + ")" + "</span> " +
             "<span class='improve-media-note'>" + (hasVideo ? "🎬 فيديو + صوت" : "🎧 صوت") + "</span>" +
             (locked ? " <span class='badge-lock'>🔒 للمشتركين</span> <a href='#/membership'>اشترك لتفتحه</a>" : "") +
             "</li>";
@@ -3756,7 +3753,7 @@ var WRITING_HARD = [
           var cardL = mkEl("div", "card center");
           cardL.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
             (localStorage.getItem("kalimaFollowUnlocked")
-              ? "<p>مستواك: <b class='gold'>" + esc(legacy.level) + " — " + esc(levelAr(legacy.level)) + "</b>" + (pctL ? " · " + pctL : "") + (whenL ? " · " + esc(whenL) : "") + "</p>"
+              ? "<p>مستواك: <b class='gold'>" + esc(legacy.level) + " — " + esc(levelAr(legacy.level)) + " · " + esc(levelEn(legacy.level)) + "</b>" + (pctL ? " · " + pctL : "") + (whenL ? " · " + esc(whenL) : "") + "</p>"
               : "<p>🔑 نتيجتك جاهزة — افتحها بكود المتابعين من صفحة فيسبوك.</p>") +
             "<p class='muted'>هذه النتيجة من اختبار قديم، والنتيجة الكاملة غير محفوظة — أعد الاختبار لترى التفاصيل.</p>" +
             "<p><button class='btn btn-gold' id='pl-retake-legacy'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
@@ -3770,7 +3767,7 @@ var WRITING_HARD = [
       var card = mkEl("div", "card center");
       card.innerHTML = "<h3>نتيجتك الأخيرة 🏅</h3>" +
         (localStorage.getItem("kalimaFollowUnlocked")
-          ? "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>"
+          ? "<p>مستواك: <b class='gold'>" + esc(saved.level) + " — " + esc(levelAr(saved.level)) + " · " + esc(levelEn(saved.level)) + "</b> · " + saved.pct + "%" + (when ? " · " + esc(when) : "") + "</p>"
           : "<p>🔑 نتيجتك جاهزة — افتحها بكود المتابعين من صفحة فيسبوك.</p>") +
         "<p><button class='btn btn-gold' id='pl-show-last'>اعرض النتيجة</button> " +
         "<button class='btn btn-ghost' id='pl-retake'>أعد الاختبار <span class='en-gloss'>· <bdi>Retake Test</bdi></span> ↺</button></p>";
