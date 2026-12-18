@@ -260,7 +260,14 @@
     "cope": ["manage", "handle", "deal with", "get through", "coping"],
     "ask for help": ["asking", "ask others", "request help", "seek help", "turn to", "asking for help"],
     "assistance": ["help", "support", "hand"],
-    "load": ["burden", "share", "together"]
+    "load": ["burden", "share", "together"],
+    "colleague": ["colleagues", "co-worker", "coworker", "teammate", "teamwork", "people at work"],
+    "flexible": ["flexibility", "freedom", "free", "balance", "hybrid", "adjustable"],
+    "concentrate": ["concentration", "focus", "focused", "distract", "distracted", "attention"],
+    "lonely": ["isolated", "isolation", "alone", "loneliness"],
+    "commute": ["commuting", "travel to work", "journey to work"],
+    "office": ["workplace", "at work"],
+    "productive": ["productivity", "efficient", "get more done"]
   };
   function groupHit(t, group) {
     var forms = (group || []).slice();
@@ -324,7 +331,7 @@
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
-    has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
+    has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
     has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/, "مع he/she/it الفعل يأخذ s (he works)");
     has(/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
     has(/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/, "قبل الوصف المفرد نحتاج a (a complete beginner)");
@@ -335,7 +342,7 @@
     has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
     has(/\b(informations|advices|peoples|childs|childrens)\b/, "information/advice لا تُجمع، وpeople/children جمع أصلًا");
     // Modal + verb-s ("can't swims", "may works"): base form after a modal.
-    has(/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|focuses|borrows|washes|cleans|wears|becomes|trains|pays|buys|sells|meets|visits|arrives|leaves|returns|happens)\b/, "بعد can/can't/may/will الفعل في المصدر من غير s (can't swim)");
+    has(/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|focuses|borrows|washes|cleans|wears|becomes|trains|pays|buys|sells|meets|visits|arrives|leaves|returns|happens|trusts|sets|checks|watches|sees|feels|misses|saves)\b/, "بعد can/can't/may/will الفعل في المصدر من غير s (can't swim)");
     // Plural subject + verb-s ("people goes", "children plays", "families brings").
     has(/\b(people|children|families|students|teachers|parents|friends|neighbours|neighbors|visitors|guests|workers|drivers) (goes|comes|plays|brings|likes|loves|wants|needs|works|lives|speaks|studies|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|swims|moves|plans)\b/, "مع الجمع (people/children/families) الفعل من غير s");
     has(/\b(he|she|it) (paint|use|focus|draw|sing|dance|cook|clean|open|close|look|seem|stay|wait|speak|listen|wash|wear|become|borrow|pay|buy|sell|meet|visit|arrive|leave|return|happen|train|swim|run|walk|talk|ask|answer|call|show|give|send|bring|keep|hold|stand|sit|smile|laugh|cry)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
@@ -351,6 +358,13 @@
     has(/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (the worker is / teamwork is)");
     has(/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/, "لا نجمع is مع فعل مضارع بـs — نقول it weighs أو it is weighing");
     has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/, "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms / two years)");
+    // Human test run 10: "Working from home are… I doesn't travel… it
+    // save… people is… workers is" — only 2 notes, cap 64 > paraphrase 40.
+    has(/\bi doesn't\b/, "مع I نقول I don't لا I doesn't");
+    has(/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/, "مع it الفعل يأخذ s (it saves)");
+    has(/\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
+    has(/\b(people|workers|students|children|families|colleagues|employees) is\b/, "مع الجمع نقول are لا is (people are)");
+    has(/\b(working|studying|talking|learning|teaching|reading|writing) [^.]{0,30}\bare\b/, "الفاعل بصيغة -ing مفرد يأخذ is (working from home is)");
     return notes;
   }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }

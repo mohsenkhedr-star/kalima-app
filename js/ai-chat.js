@@ -58,14 +58,20 @@
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
     return out;
   }
+  var SYN = { produce: ["products", "vegetables", "fruit", "goods"], products: ["produce", "goods"],
+    fresh: ["newly picked"], crowded: ["busy", "packed"], colourful: ["colorful", "bright"],
+    morning: ["early"], cheaper: ["less expensive", "lower prices"], prices: ["cost", "costs"] };
   function groupHit(t, group) {
-    return (group || []).some(function (form) {
+    var forms = (group || []).slice();
+    forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
+    return forms.some(function (form) {
       var f = norm(form).trim(); if (!f) return false;
       if (f.indexOf(" ") !== -1) {
         if (t.indexOf(" " + f + " ") !== -1) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
         return toks.length > 1 && toks.every(function (w) {
-          return variants(w).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+          var forms = [w].concat(SYN[w] || []);
+          return forms.some(function (f) { return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; }); });
         });
       }
       return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
@@ -150,7 +156,11 @@
     [/\b(don't|doesn't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/gi, function(m,a,v){return a+" "+({gave:"give",went:"go",saw:"see",bought:"buy",took:"take",met:"meet",ate:"eat",came:"come",wrote:"write",did:"do"})[v.toLowerCase()];}, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)"],
     [/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (teamwork is)"],
     [/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/gi, "$2", "لا نجمع is مع فعل مضارع بـs — نقول it weighs أو it is weighing"],
-    [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms)"]
+    [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms)"],
+    [/\b(morning|weather|crowd|work|noise|productivity|concentration|traffic|life|time) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (the weather is / the crowd is)"],
+    [/\b(products|vegetables|prices|people|workers|students|children|families|goods) is\b/gi, "$1 are", "مع الجمع نقول are لا is (the products are)"],
+    [/\bi doesn't\b/gi, "I don't", "مع I نقول I don't لا I doesn't"],
+    [/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/gi, function(m,v){return "it "+v.toLowerCase()+"s";}, "مع it الفعل يأخذ s (it saves)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
