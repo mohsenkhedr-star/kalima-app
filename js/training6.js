@@ -318,7 +318,19 @@
     "home": ["flat", "apartment", "house"],
     "stronger": ["strength", "build up my strength", "build strength", "more strength"],
     "fit": ["in shape", "in better shape", "get in shape", "fitness"],
-    "fitter": ["in shape", "in better shape", "get in shape", "fitness"]
+    "fitter": ["in shape", "in better shape", "get in shape", "fitness"],
+    // Run 23: fluent paraphrases under-credited — phone "bring you up
+    // to date on how your project is progressing" 68%, interview
+    // "your firm has an excellent reputation… build my abilities and
+    // advance in my career" 47%.
+    "company": ["firm", "organisation", "organization", "business"],
+    "known": ["reputation", "well known", "famous for", "recognised for", "recognized for"],
+    "skills": ["abilities", "ability", "capabilities", "build my abilities", "develop my skills"],
+    "grow": ["advance", "progress", "develop", "build", "move forward", "further my career"],
+    "update": ["bring you up to date", "up to date", "progressing", "how it is going"],
+    "progress": ["progressing", "going well", "on track", "moving forward"],
+    "finished": ["completed", "done", "wrapped up"], "phase": ["stage", "part", "step"],
+    "schedule": ["on track", "on time", "as planned"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -480,6 +492,18 @@
     // Run 20: an 88-word keyword-stuffed family answer (content 100%)
     // scored 60, 3 points under a fluent paraphrase — its function-word
     // ratio sat above the old 0.12 line. Real sentences run ~0.3+.
+    // Run 23: scrambled salad "schedule on is work the and phase first
+    // the finished team the" scored 59% on the phone — function-word
+    // ratio is high because the model's own function words are all
+    // there, just in broken order. Broken-order markers: sentence
+    // ending in an article/preposition/conjunction, article+conjunction
+    // or article+be-verb bigrams, noun+preposition+be opening.
+    var joined = " " + words.join(" ") + " ";
+    if (/( the| a| an| to| of| in| on| and| is| are) $/.test(joined) ||
+        /\b(the|a|an) (and|is|are|was|were)\b/.test(joined) ||
+        /^ [a-z]+ (on|in|at) (is|are|was|were) /.test(joined) ||
+        /\b(is|are) (work|go|come|play|study) the\b/.test(joined))
+      return "ترتيب الكلمات مكسور — الجملة الإنجليزية تبدأ بفاعل ثم فعل (The team has finished the first phase)، والكلمات الصحيحة بترتيب خاطئ لا تُحتسب إجابة صحيحة.";
     if (funcRatio < 0.15 || (funcRatio < 0.2 && !hasSubject))
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I think this is important because…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     return "";
