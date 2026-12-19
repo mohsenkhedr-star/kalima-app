@@ -28,6 +28,6 @@ window.KALIMA_CONFIG = {
     { id: "vol2-4", num: 5, titleEn: "Volume 2 · Part 04 — Feelings & Relationships", titleAr: "المجلد الثاني · الجزء الرابع", payhipPrice: 6.99, blurbEn: "Feelings, friendships, family and relationships.", blurbAr: "مشاعر وصداقة وعائلة وعلاقات." },
     { id: "vol2-5", num: 6, titleEn: "Volume 2 · Part 05 — Health & Services", titleAr: "المجلد الثاني · الجزء الخامس", payhipPrice: 6.99, blurbEn: "Doctors, appointments, services and asking for help.", blurbAr: "دكاترة ومواعيد وخدمات وطلب المساعدة." },
     { id: "vol2-6", num: 7, titleEn: "Volume 2 · Part 06 — Business & Advanced", titleAr: "المجلد الثاني · الجزء السادس", payhipPrice: 6.99, blurbEn: "Business English, negotiations and advanced situations.", blurbAr: "إنجليزية الأعمال والتفاوض ومواقف متقدمة." },
-    { id: "vol3", num: 8, titleEn: "Volume 3 — Phrasal Verbs in Real Life", titleAr: "المجلد الثالث — الأفعال المركبة في الحياة اليومية", payhipPrice: 6.99, blurbEn: "31 dialogues, 120 phrasal verbs the way native speakers really use them.", blurbAr: "31 حوار و120 فعل مركب زي ما المتحدثين الأصليين بيستخدموهم فعلاً." },
+    { id: "vol3", num: 8, titleEn: "Volume 3 — Phrasal Verbs in Real Life", titleAr: "المجلد الثالث — الأفعال المركبة في الحياة اليومية", payhipPrice: 6.99, blurbEn: "Phrasal verbs the way native speakers really use them.", blurbAr: "الأفعال المركبة زي ما المتحدثين الأصليين بيستخدموها فعلاً." },
   ],
 };

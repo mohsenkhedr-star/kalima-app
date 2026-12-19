@@ -137,7 +137,7 @@
     "technology": ["phone", "computer", "internet", "online", "app"],
     "internet": ["online", "website", "social media"],
     "future": ["one day", "later", "dream", "hope", "plan"],
-    "dream": ["hope", "wish", "goal", "ambition"],
+    "dream": ["hope", "wish", "goal", "ambition", "dreamed", "imagined"],
     "hobby": ["free time", "enjoy", "interest", "spare time"],
     "weekend": ["saturday", "sunday", "days off"],
     "holiday": ["vacation", "trip", "travel", "break"],
@@ -178,6 +178,18 @@
     "misinformation": ["misleading", "rumours", "rumors", "false information", "myths", "stories online"],
     "fear": ["frighten", "scared", "afraid", "worry", "worried"],
     "parents": ["mums and dads", "mothers", "fathers", "families", "mum", "dad"],
+    // Run 18: story-topic paraphrase (tale/captivated/timid fox) scored
+    // content 50% below a broken answer's 75%.
+    "story": ["tale", "book", "fable"], "tale": ["story", "fable"],
+    "hero": ["character", "protagonist", "fox", "rabbit", "animal"],
+    "character": ["hero", "protagonist", "person in the story"],
+    "ending": ["ended", "in the end", "finally", "outwitted", "escaped", "won"],
+    "read": ["reading", "told", "telling", "bedtime"], "listen": ["listening", "heard"],
+    "tell": ["told", "telling", "narrated"], "imagine": ["imagined", "pictured", "in my mind"],
+    "magic": ["magical", "enchanted", "talking animals"],
+    "child": ["childhood", "growing up", "young", "little"], "loved": ["captivated", "adored", "enjoyed"],
+    "brave": ["courageous", "fearless", "clever", "outwitted"], "favourite": ["favorite", "best-loved"],
+    "worker": ["labourer", "laborer", "builder", "workman"], "workers": ["labourers", "laborers", "builders"],
     "mandatory": ["forcing", "forced", "compulsory", "required", "obligatory"],
     "choice": ["decision", "choose", "personal", "individual", "freedom"],
     "public health": ["wellbeing", "well-being", "health of everyone", "community health"],
@@ -323,7 +335,9 @@
     });
   }
   function scoreGroups(text, groups) {
-    var t = norm(text), hit = [], missed = [];
+    // Run 18: "five five two zero" (= 5 5 2 0) must match tag "5520" —
+    // join runs of single digits before matching.
+    var t = norm(text).replace(/\b(\d) (?=\d\b)/g, "$1").replace(/\b(\d) (?=\d\b)/g, "$1"), hit = [], missed = [];
     (groups || []).forEach(function (g) { (groupHit(t, g) ? hit : missed).push(g); });
     return { hit: hit, missed: missed, ratio: groups && groups.length ? hit.length / groups.length : 0 };
   }
@@ -398,6 +412,23 @@
     has(/\b(doesn't|don't|didn't) has\b/, "بعد doesn't/don't نقول have لا has");
     has(/\b(creativity|originality|productivity|stress|meaning|value) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (creativity is)");
     has(/\b(will|would|can|could|should|must) (still|always|never|really) (creates|works|goes|comes|makes|takes|helps|uses|changes|produces)\b/, "بعد will/can الفعل في المصدر من غير s (will still create)");
+    // Run 18: broken answers equalled/beat correct ones — missing-be,
+    // double subjects, possessive-after-noun, noun stacks undetected.
+    has(/\bi (available|ready|happy|sorry|busy|free|tired|hungry|sure|afraid|glad|proud)\b/, "بعد I نحتاج am قبل الصفة (I am available)");
+    has(/\bi (child|student|teacher|boy|girl|doctor|driver|engineer)\b/, "نقول I was a child / I am a student — لا نحذف الفعل وa");
+    has(/\b(weekends|days|mornings|evenings|nights) every\b/, "الترتيب الصحيح every weekend لا weekends every");
+    has(/\bevery (is|are)\b/, "every تأتي قبل اسم مفرد (every weekend)، لا نقول every is");
+    has(/\bfor me (work|go|come|do|study)\b/, "نقول for me to work أو I work — لا نقول for me work");
+    has(/\b(grandmother|grandfather|mother|father|teacher|sister|brother) (she|he) (read|reads|told|tells|said|says|gave|gives|worked|works)\b/, "فاعل واحد يكفي: my grandmother read — لا نضيف she بعدها");
+    has(/\b(i|he|she|they|we|you) no (tired|give|go|like|want|know|have|feel|get|understand)\b/, "النفي بـ don't/doesn't أو never — لا نقول I no tired / he no give up");
+    has(/\bfor (find|get|see|buy|make|take) (my|his|her|the|a|him|them)\b/, "بعد for نحتاج -ing: for finding — أو to find للغرض");
+    has(/\b(mother|father|character|story|book|friend|house|name) (my|his|her|your|their) (because|and|but|is|was)\b/, "الملكية قبل الاسم: my mother / my favourite character — لا بعده");
+    has(/\b(he|she) (scared|tired|afraid) (alone|very|and|because)\b/, "نحتاج was قبل الصفة: he was scared");
+    has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (worker|man|woman|child|student|teacher|boy|girl|person)\b/, "بعد عدد أكبر من واحد الاسم بالجمع (two workers)");
+    has(/\b(man|woman|boy|girl) (front|back) is\b/, "نقول the man in front — لا نقول man front is");
+    has(/\b(background|foreground) in (see|look)\b/, "نقول in the background you can see — رتّب الجملة بفاعل وفعل");
+    has(/\b(see|look) can you\b/, "الترتيب الصحيح you can see — لا نقول see can you");
+    has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -656,7 +687,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built" };
           var canonSyn = function (t) {
             // Optional "that" after reporting verbs and subjunctive
             // "should" after suggest/recommend/... are the same sentence
@@ -667,6 +698,7 @@
               .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
               .replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to")
               .replace(/\bwell known\b/g, "famous")
+              .replace(/\bconstruction of\b/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time")
               .replace(/\b(mother and father|father and mother|mum and dad|mom and dad)\b/g, "parents")
               .replace(/\b(both|all) of\b/g, "$1").trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
@@ -700,6 +732,18 @@
           });
           var unchanged = norm(text) === norm(item.wrong);
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
+          // Broken grammar must not outscore a correct paraphrase on word
+          // overlap (human test 2026-12-19: "Him looked for his keys..."
+          // = 79% while a correct paraphrase scored 14%). Cap + warn.
+          var gramWarn = [];
+          if (!exact && !unchanged) {
+            var nt = norm(text);
+            if (/^(him|me|us|them) [a-z]+/.test(nt)) gramWarn.push("ضمير المفعول (him/me/us/them) لا يكون فاعلًا في أول الجملة — الفاعل he/I/we/they.");
+            if (/\b(he|she|it) do not\b/.test(nt)) gramWarn.push("مع he/she/it نقول does not لا do not.");
+            if (/\b(i|you|we|they) does not\b/.test(nt)) gramWarn.push("مع I/you/we/they نقول do not لا does not.");
+            if (/\b(i|you|he|she|it|we|they) not [a-z]+/.test(nt)) gramWarn.push("النفي يحتاج فعلًا مساعدًا: do/does/did not + الفعل.");
+            if (gramWarn.length) score = Math.min(score, gramWarn.length > 1 ? 25 : 40);
+          }
           // Name the learner's REMAINING error, not only the original one
           // (human test 2026-12-17: "a dictionaries" was never flagged).
           var bestAns = item.answers.reduce(function (a, b) { return lcsScore(text, b) > lcsScore(text, a) ? b : a; }, item.answers[0]);
@@ -720,6 +764,7 @@
             '<p><b>التصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.answers[0]) + "</span>" +
             (item.answers.length > 1 ? '<br><b>صياغة صحيحة أخرى:</b> <span class="ltr" dir="ltr">' + esc(item.answers[1]) + "</span>" : "") + "</p>" +
             diffHtml +
+            (gramWarn.length ? '<p><b>تنبيه قواعد في إجابتك:</b> ' + gramWarn.map(esc).join(" ") + "</p>" : "") +
             '<p><b>القاعدة:</b> ' + esc(item.ruleAr) + "</p>";
           save("kalima-correct", "c" + idx, score);
         });
@@ -736,7 +781,18 @@
       function draw() {
         var item = items[idx], chosen = [];
         var shuffled = shuffle(item.lines.map(function (l, i) { return { l: l, i: i }; }));
-        if (shuffled.every(function (x, i) { return x.i === i; })) shuffled.reverse();
+        // Run 18: reset could present lines grouped A-then-B / near the
+        // answer. Re-shuffle until neither correct order nor speaker-
+        // grouped, and different from the previous layout.
+        var prevOrder = draw._prev || "";
+        for (var _t = 0; _t < 30; _t++) {
+          var key = shuffled.map(function (x) { return x.i; }).join(",");
+          var speakers = shuffled.map(function (x) { return String(x.l).slice(0, 2); }).join("");
+          var grouped = /^(A:)+(B:)+$/.test(speakers) || /^(B:)+(A:)+$/.test(speakers);
+          if (!shuffled.every(function (x, i) { return x.i === i; }) && !grouped && key !== prevOrder) break;
+          shuffled = shuffle(shuffled);
+        }
+        draw._prev = shuffled.map(function (x) { return x.i; }).join(",");
         el.innerHTML = head("🔀 رتّب الحوار", "Order the Dialogue",
           "جمل الحوار ملخبطة (<b>" + items.length + " حوارًا</b>). اضغط الجمل بالترتيب الصحيح من الأولى إلى الأخيرة. الدرجة على الأزواج المتجاورة الصحيحة كما في الامتحانات الحقيقية.") +
           '<p class="muted small">' + esc(item.titleAr) + ' · <span class="ltr">' + esc(item.titleEn) + "</span> · المستوى " + esc(item.level) + '</p>' +
@@ -883,7 +939,7 @@
             bar("تنوّع اللغة وكلمات الربط (20%)", Math.round(range * 100)) +
             (g.ratio === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموضوع:</b> الطلاقة وحدها لا تكفي — في الامتحان الحقيقي لازم تتكلم عن نقاط الموضوع نفسه، عشان كده درجتك محدودة مهما كانت لغتك سليمة.</p>' : g.ratio < 0.5 ? '<p><b>غطّيتَ جزءًا صغيرًا بس من الموضوع</b> — الدرجة بتزيد كل ما تغطي نقاط أكتر منه.</p>' : "") +
             (frag ? '<p>⚠️ ' + esc(frag) + "</p>" : gNotes.length ? '<p>⚠️ فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) + "</p>" : "") +
-            (g.missed.length ? '<p><b>أفكار إضافية يمكنك استخدامها (أي صياغة بنفس المعنى تُحتسب):</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
+            (frag ? "<p>الكلمات موجودة، لكنها قائمة لا جُمل — غطِّ النقاط داخل جمل كاملة لتُحتسب كاملة.</p>" : g.missed.length ? '<p><b>أفكار إضافية يمكنك استخدامها (أي صياغة بنفس المعنى تُحتسب):</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
           save("kalima-challenge60", "t" + idx, score);
         });
       }
