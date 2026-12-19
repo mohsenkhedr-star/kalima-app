@@ -377,8 +377,27 @@
     });
     return out;
   }
-  function keywordHit(textNorm, k) {
-    var t = " " + canonAnswer(textNorm) + " ";
+  // Word-boundary / token matching ONLY (2026-12-20 live bug report:
+  // "A man is walking outside" must never credit keyword "woman" via
+  // the substring man-in-woman, nor "category" credit "cat"). A form
+  // counts only as a whole token (or a consecutive token phrase, or
+  // a possessive token) in the learner's answer — never as a
+  // substring of a longer word. Morphological variants (kwVariants)
+  // are whole tokens too.
+  function tokenSeqHit(tokens, seq) {
+    if (!seq.length || seq.length > tokens.length) return false;
+    for (var i = 0; i + seq.length <= tokens.length; i++) {
+      var ok = true;
+      for (var j = 0; j < seq.length; j++) {
+        var tok = tokens[i + j];
+        if (tok !== seq[j] && tok !== seq[j] + "'s") { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+  function keywordMatchedForm(textNorm, k) {
+    var tokens = canonAnswer(textNorm).split(" ").filter(Boolean);
     var forms = [k].concat(KW_SYN[k] || []);
     for (var i = 0; i < forms.length; i++) {
       var base = canonAnswer(forms[i]);
@@ -389,12 +408,12 @@
         kwVariants(pw[0]).forEach(function (v) { vars.push([v].concat(pw.slice(1)).join(" ")); });
       }
       for (var j = 0; j < vars.length; j++) {
-        if (t.indexOf(" " + vars[j] + " ") !== -1) return true;
-        if (t.indexOf(" " + vars[j] + "'s ") !== -1) return true;
+        if (tokenSeqHit(tokens, vars[j].split(" ").filter(Boolean))) return forms[i];
       }
     }
-    return false;
+    return null;
   }
+  function keywordHit(textNorm, k) { return keywordMatchedForm(textNorm, k) !== null; }
   // True when `cand` could defensibly answer for `target` (same canon
   // form, or a known synonym either way) — generated MCQ distractors
   // must never be synonyms of the correct answer (audit gap 4).
@@ -1521,8 +1540,12 @@
     if (!keywords || !keywords.length) return "";
     var heardN = " " + norm(heard || "") + " ";
     var chips = keywords.map(function (k) {
-      var hitK = Array.isArray(k) ? k.some(function (a) { return keywordHit(heard || "", a); }) : keywordHit(heard || "", k);
-      return "<span class='kw-chip " + (hitK ? "kw-hit" : "kw-miss") + " ltr'>" + (hitK ? "✓ " : "✗ ") + esc(Array.isArray(k) ? k[0] : k) + "</span>";
+      var matched = null;
+      if (Array.isArray(k)) {
+        for (var ai = 0; ai < k.length && !matched; ai++) matched = keywordMatchedForm(heard || "", k[ai]);
+      } else matched = keywordMatchedForm(heard || "", k);
+      var label = matched || (Array.isArray(k) ? k[0] : k);
+      return "<span class='kw-chip " + (matched ? "kw-hit" : "kw-miss") + " ltr'>" + (matched ? "✓ " : "✗ ") + esc(label) + "</span>";
     }).join(" ");
     var tipAr = kind === "image"
       ? "ابنِ وصفك بترتيب ثابت كما في النموذج: أين المكان ومن فيه، ثم ماذا يحدث، ثم تفصيلة أخيرة. واحرص على ذكر الكلمات المفتاحية أعلاه — هي ما تُحتسب درجتك عليه."
@@ -4440,7 +4463,7 @@ var WRITING_HARD = [
       var CEFR_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
       function gentleScore(q) {
         var sc = (CEFR_RANK[q.cefr] || 4) * 10;
-        if (q.opts && q.opts.length) sc -= 12;               // quick MCQ win
+        if (q.opts && q.opts.length) sc -= 4;                // quick MCQ win (small: a B1 MCQ must not jump ahead of A1/A2 items in stage 1 — Q1 stays A1/A2, 2026-12-20)
         if (q.passage || q.reorder) sc += 16;                // long reading/order
         if (q.write || q.speak) sc += 20;                    // production tasks
         if (q.repeat || q.hiw || q.smw) sc += 12;            // memory/listening load
