@@ -1483,7 +1483,7 @@
     }
     if (d.sentences && d.sentences.length) {
       var sc = el("div", "card");
-      sc.innerHTML = "<h3>💬 جمل مهمة من الحوار</h3>" + d.sentences.map(function (s) {
+      sc.innerHTML = "<h3>💬 جمل مهمة للتدرّب على الموضوع</h3>" + d.sentences.map(function (s) {
         return "<p><span class='ltr'><b>" + esc(s.en) + "</b></span><br>" + esc(s.ar) +
           (s.gloss && s.gloss.length ? "<br><span class='small muted'>" + s.gloss.map(function (g) { return esc(g.en) + " = " + esc(g.ar); }).join(" · ") + "</span>" : "") + "</p>";
       }).join("");
@@ -1700,7 +1700,7 @@
     var card = el("div", "card");
     card.id = "fullrec-card";
     card.innerHTML =
-      "<h3>🗣️ دورك الآن — سجّل الحوار كامل</h3>" +
+      "<h3>🗣️ دورك الآن — سجّل الحوار كاملًا</h3>" +
       "<p class='muted'>اضغط «إبدأ التسجيل» وقُل أسطر الحوار واحدًا تلو الآخر بالترتيب نفسه. سنستمع إليك سطرًا سطرًا ونمنحك درجة على كل سطر ومتوسطًا للحوار كله.</p>";
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
@@ -2622,8 +2622,8 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=4.75").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=4.75").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content.json?v=4.83").then(function (r) { return r.json(); }),
+      fetch("data/content2.json?v=4.83").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
@@ -2632,7 +2632,7 @@
         fetch("data/pte2.json?v=4.58").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=4.75").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=4.83").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
