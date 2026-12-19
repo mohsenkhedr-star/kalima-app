@@ -96,6 +96,10 @@
     worried: ["anxious", "concerned", "nervous", "uneasy"],
     anxious: ["worried", "concerned", "nervous"],
     lost: ["could not find his way", "could not find her way", "did not know the way"] };
+  // Token/word-boundary matching only: a keyword counts as a whole
+  // token (or consecutive phrase), never as a substring of a longer
+  // word — "man" does not credit "woman", "cat" does not credit
+  // "category" (2026-12-20).
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
