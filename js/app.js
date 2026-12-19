@@ -2631,8 +2631,8 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=4.93").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=4.93").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content.json?v=4.94").then(function (r) { return r.json(); }),
+      fetch("data/content2.json?v=4.94").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
@@ -2641,7 +2641,7 @@
         fetch("data/pte2.json?v=4.58").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=4.93").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=4.94").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
