@@ -3303,10 +3303,10 @@ var WRITING_HARD = [
       "<p><input id='report-code' type='text' placeholder='اكتب الكود هنا' style='padding:9px;border-radius:10px;text-align:center'> " +
       "<button class='btn btn-gold' id='report-unlock' type='button'>اعرض نتيجتي</button></p><p class='muted' id='report-msg'></p></div>") +
     "<div id='report-detail'" + (localStorage.getItem("kalimaFollowUnlocked") ? "" : " hidden") + ">" +
-    "<div class='card center no-print' id='save-result-cta'><h3>💾 إحفظ نتيجتك وخطتك</h3>" +
+    "<div class='card center no-print' id='save-result-cta'><h3>💾 احفظ نتيجتك وخطتك وكمل من حيث وقفت</h3>" +
     ((window.Auth && Auth.user)
       ? "<p>أنت مسجّل دخولك — نتيجتك وخطتك محفوظة في حسابك، وتقدر تكمل من مكان ما وقفت في أي وقت.</p>"
-      : "<p>سجّل عشان تحفظ نتيجتك وخطتك وتكمل من مكان ما وقفت، بدل ما تبدأ من الأول كل مرة.</p>" +
+      : "<p>التسجيل بعد النتيجة، مش قبلها: سجّل عشان تحفظ نتيجتك وخطتك وكمل من حيث وقفت، بدل ما تبدأ من الأول كل مرة.</p>" +
         "<p><a class='btn btn-gold' href='#/auth'>سجّل / إدخل لحفظ نتيجتي</a></p>") +
     "<p>وتابع صفحة KALIMA English على فيسبوك عشان يوصلك حوار كل يوم وكود المتابعين اللي يفتح التقرير الكامل وخطة أول 7 أيام.</p>" +
     "<p><a class='btn btn-ghost' href='https://www.facebook.com/profile.php?id=61597349909370' target='_blank' rel='noopener'>👍 تابع صفحة KALIMA English</a></p></div>" +
@@ -3901,7 +3901,7 @@ var WRITING_HARD = [
     });
     el.innerHTML = "";
     el.appendChild(mkEl("h2", "section-title", App.bi("اختبر مستواك 🎯", "Placement Test")));
-    el.appendChild(mkEl("p", "muted", "25 سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي 7 دقائق. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
+    el.appendChild(mkEl("p", "muted", "25 سؤالًا — استماع، قراءة، تحدث، كتابة. حوالي 7 دقائق، من غير تسجيل. في النهاية ستعرف مستواك CEFR من A1 إلى C2 وسنرشّح لك من أين تبدأ."));
     var start = mkEl("div", "card center");
     // Optional email capture for automatic reminder/congratulations mail.
     // Shown ONLY when the reminders worker is deployed (config endpoint
@@ -3915,7 +3915,7 @@ var WRITING_HARD = [
           "<p><input type='email' id='pl-email' dir='ltr' placeholder='you@example.com' value='" + esc(signedInEmail) + "' style='max-width:320px;width:100%'></p>" +
           "<p class='small pl-consent-row'><label class='pl-consent-label'><input type='checkbox' id='pl-email-consent'> أوافق على تلقّي رسائل KALIMA الخاصة باختبار المستوى</label></p>"
         : "") +
-      "<button class='btn btn-gold' id='pl-start'>إبدأ الاختبار</button>";
+      "<button class='btn btn-gold' id='pl-start'>🎯 اختبر مستواك في حوالي 7 دقائق</button>";
     el.appendChild(start);
 
     // Round 3.3 (bug 2): the last completed result survives navigation and
@@ -4411,15 +4411,47 @@ var WRITING_HARD = [
         q.difficulty = (q.cefr === "A2" || q.cefr === "B1") ? "easy"
           : (q.cefr === "B2" ? "medium" : "hard");
       });
-      var shuffledQs = shuffle(qs);
-      window.__placementCategories = shuffledQs.map(function (q) { return q.category; });
-      return shuffledQs;
+      // Conversion plan (Mohsen 2026-12-20): same 25 questions, same
+      // categories/skills/scoring — only ORDER changes. First 5 are the
+      // lightest quick wins available in the draw (lower CEFR first,
+      // short multiple-choice before passage/writing/speaking), with
+      // skill variety preferred, so a new visitor succeeds early
+      // instead of meeting C1/C2 production tasks first. The rest run
+      // broadly easier-to-harder with jitter, so final level accuracy
+      // is unchanged (identical item set, identical scoring).
+      var CEFR_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+      function gentleScore(q) {
+        var sc = (CEFR_RANK[q.cefr] || 4) * 10;
+        if (q.opts && q.opts.length) sc -= 12;               // quick MCQ win
+        if (q.passage || q.reorder) sc += 16;                // long reading/order
+        if (q.write || q.speak) sc += 20;                    // production tasks
+        if (q.repeat || q.hiw || q.smw) sc += 12;            // memory/listening load
+        sc += Math.min(6, String(q.promptEn || q.prompt || "").length / 60);
+        return sc;
+      }
+      var byGentle = qs.slice().sort(function (a, b) { return gentleScore(a) - gentleScore(b); });
+      // Pure lightest-five (no forced skill spread): forcing a Speaking
+      // slot put a silent-video/mic task at Q1 in mock testing — the
+      // exact early friction this ordering exists to remove. All four
+      // skills still appear across the full 25.
+      var firstFive = byGentle.slice(0, 5);
+      var restQs = qs.filter(function (q) { return firstFive.indexOf(q) === -1; })
+        .map(function (q) { return { q: q, k: gentleScore(q) + Math.random() * 18 }; })
+        .sort(function (a, b) { return a.k - b.k; })
+        .map(function (o) { return o.q; });
+      var orderedQs = firstFive.concat(restQs);
+      window.__placementCategories = orderedQs.map(function (q) { return q.category; });
+      window.__placementOrder = orderedQs.map(function (q) {
+        return { category: q.category, skill: q.skill, cefr: q.cefr, gentle: Math.round(gentleScore(q)) };
+      });
+      return orderedQs;
     }
 
     var placementAttemptId = null;
     var placementCompleteFired = false;
     // Silent drop-off counters (Mohsen 2026-12-18): reached question
-    // 5/10/15/20, once per attempt, reset on every new start. Invisible
+    // 1/2/3/4/5/10/15/20, once per attempt (1-4 added 2026-12-20
+    // to locate the pre-Q5 drop-off exactly), reset on every new start. Invisible
     // to the learner; no question/order/result change.
     var placementProgressFired = {};
     // Encouragement + resume (Mohsen 2026-12-18 23:07): Pixel/GA
@@ -4435,6 +4467,8 @@ var WRITING_HARD = [
       20: "🏁 قربت جدًا! السؤال 20 من 25 — إنت ماشي كويس، باقي 5 أسئلة بس وتشوف نتيجتك وخطتك.<br><bdi>You are doing great — almost there!</bdi>"
     };
     var placementEncouraged = {};
+    var placementPreviewShown = false;
+      placementPreviewShown = false;
     function plLoadDraft() {
       try {
         var d = JSON.parse(localStorage.getItem(PL_DRAFT_KEY) || "null");
@@ -4531,7 +4565,7 @@ var WRITING_HARD = [
         stage.innerHTML = "";
         if (idx >= qs.length) { showReview(); return; }
         var qNum = idx + 1;
-        if ([5, 10, 15, 20].indexOf(qNum) !== -1 && !placementProgressFired[qNum]) {
+        if ([1, 2, 3, 4, 5, 10, 15, 20].indexOf(qNum) !== -1 && !placementProgressFired[qNum]) {
           placementProgressFired[qNum] = true;
           if (window.fbq) { try { fbq("trackCustom", "PlacementProgress" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
           if (window.gtag) { try { gtag("event", "placement_progress_" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
@@ -4544,10 +4578,31 @@ var WRITING_HARD = [
           enc.setAttribute("role", "status");
           stage.appendChild(enc);
         }
+        // Value preview after Q5 (conversion plan 2026-12-20): shown
+        // once on reaching Q6. Encouraging glimpse that the report is
+        // forming — deliberately NO interim level/score claim, so it
+        // cannot mislead or reveal the final level early.
+        if (!inReview && qNum === 6 && !placementPreviewShown) {
+          placementPreviewShown = true;
+          var answered5 = answers.slice(0, 5).filter(function (a) { return a && !a.skipped; }).length;
+          var prev = mkEl("div", "placement-encourage placement-preview",
+            "👀 لمحة سريعة: " + (answered5 ? "أجبت عن " + answered5 + " من أول 5 أسئلة، و" : "وصلت للسؤال 6، و") +
+            "تقريرك في المهارات الأربع بدأ يتكوّن. " +
+            "إنت ماشي كويس — كمّل عشان التقرير الكامل وخطة أول 7 أيام.<br><bdi>Your four-skill report is taking shape — keep going!</bdi>");
+          prev.setAttribute("role", "status");
+          stage.appendChild(prev);
+        }
         var prog = mkEl("div", "progress-bar");
-        prog.innerHTML = '<div style="width:' + Math.round((idx / qs.length) * 100) + '%"></div>';
+        prog.setAttribute("role", "progressbar");
+        prog.setAttribute("aria-valuenow", String(qNum));
+        prog.setAttribute("aria-valuemax", String(qs.length));
+        prog.innerHTML = '<div style="width:' + Math.round((qNum / qs.length) * 100) + '%"></div>';
         stage.appendChild(prog);
-        stage.appendChild(mkEl("p", "muted", "سؤال " + (idx + 1) + " من " + qs.length + " · " + q.skillAr + " · " + (CATEGORY_AR[q.category] || q.category || "")));
+        var minsLeft = Math.max(1, Math.ceil(((qs.length - idx) * 7) / qs.length));
+        stage.appendChild(mkEl("p", "muted placement-progress-text",
+          "سؤال " + qNum + " من " + qs.length + " · باقي حوالي " + minsLeft +
+          (minsLeft === 1 ? " دقيقة" : " دقائق") + " · " + q.skillAr + " · " +
+          (CATEGORY_AR[q.category] || q.category || "")));
         // Round 3.14: show this question's level on every question screen
         // (small bilingual label). "المستوى" first, then the level name in
         // Arabic + English + its CEFR range.
