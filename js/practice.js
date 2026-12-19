@@ -414,14 +414,22 @@
     function negatedHit(k) {
       // A keyword inside a negation is not coverage: "I never
       // borrowed anything and I will not return it" must not score.
+      // Run 20: the 30-char window crossed a semicolon and negated the
+      // NEXT clause — "not empty at all; it is full of hidden life"
+      // lost both "not empty at all" (the negation IS the meaning)
+      // and "hidden life", so a complete answer scored 70 with all
+      // chips ticked. Only a negation in the few words immediately
+      // before the keyword, in the same clause, counts.
       var forms = Array.isArray(k) ? k : [k];
+      var raw = " " + String(heard || "").toLowerCase().replace(/[’‘]/g, "'") + " ";
       return forms.some(function (a) {
         var base = canonAnswer(a);
-        if (!base) return false;
+        if (!base || /^(not|no|never)\b/.test(base)) return false;
         var idx = normText.indexOf(" " + base + " ");
         if (idx === -1) return false;
-        var before = normText.slice(Math.max(0, idx - 30), idx);
-        return /\b(not|never|no|n't|dont|doesnt|didnt|wont|cannot|cant)\b[^.]*$/.test(before);
+        var before = normText.slice(0, idx).split(/[.;:!?]/).pop().trim().split(" ").filter(Boolean).slice(-4).join(" ");
+        if (/\b(but|however|although|though)\b[^ ]*$/.test(before)) return false;
+        return /\b(not|never|no|n't|dont|doesnt|didnt|wont|cannot|cant)\b( \w+){0,2}$/.test(before);
       });
     }
     var hit = (keywords || []).filter(function (k) {
@@ -446,7 +454,11 @@
     // function-word frame ("I am X and the Y is here") is not meaning.
     var kwWords = {}; (keywords || []).forEach(function (k) { (Array.isArray(k) ? k : [k]).forEach(function (a) { wordsOf(a).forEach(function (w) { kwWords[w] = true; }); }); });
     var nonKwContent = words.filter(function (w) { return !kwWords[w] && !FUNCTION_WORDS[w]; }).length;
-    var salad = coverage >= 0.75 && words.length >= 8 && nonKwContent / Math.max(1, words.length) < 0.22;
+    // Run 20: a complete model-like sentence ("the desert is not empty
+    // at all; it is full of hidden life…") has few non-keyword content
+    // words (desert/full) and was capped as salad at 45. A real frame
+    // salad adds at most one content word of its own.
+    var salad = coverage >= 0.75 && words.length >= 8 && nonKwContent <= 1 && nonKwContent / Math.max(1, words.length) < 0.22;
     if (salad) kwScore = Math.min(kwScore, 45);
     else if (coverage === 1 && words.length >= 8 && hasVerb(words) && gate >= 0.8) kwScore = Math.max(kwScore, 92);
     // Copying the prompt/caller line is not an answer.
