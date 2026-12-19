@@ -137,6 +137,32 @@
     });
     return out;
   }
+
+  // Word-order gate (human test run 21, 2026-12-19): scrambled keywords
+  // ("school bus day every goes she to by") scored 100% via fold-set
+  // equality and the bogus score was saved, while a valid paraphrase
+  // scored 38%. A reordering only counts when it still reads as a
+  // sentence (see training6 orderOk for the same rules).
+  function orderOk(learner, answer) {
+    var lt = String(learner || "").split(" ").filter(Boolean);
+    var at = String(answer || "").split(" ").filter(Boolean);
+    if (lt.length < 3) return true;
+    var PREP = { in:1, on:1, at:1, to:1, from:1, by:1, of:1, for:1, with:1, about:1, into:1, over:1, under:1, after:1, before:1, between:1, through:1, during:1, without:1, against:1 };
+    var last = lt[lt.length - 1];
+    if (PREP[last] || /^(a|an|the|is|are|was|were|has|have|had|will|would|can|could|do|does|did|and|or|but|that|every)$/.test(last)) return false;
+    for (var i = 0; i + 1 < lt.length; i++) {
+      if (PREP[lt[i]] && PREP[lt[i + 1]]) return false;
+      if (PREP[lt[i]] && /^(i|he|she|we|they)$/.test(lt[i + 1])) return false;
+      if (/^(a|an|the)$/.test(lt[i]) && (PREP[lt[i + 1]] || /^(is|are|was|were|has|have|does|did)$/.test(lt[i + 1]))) return false;
+      if (/(ed|s)$/.test(lt[i]) && /^(i|he|she|it|we|they|you)$/.test(lt[i + 1]) && !/^(this|is|was|has|does|suggested|said|told|thought|knew|believed|hoped|felt|heard|asked|recommended|proposed|insisted|demanded|requested)$/.test(lt[i])) return false;
+      if (lt[i] === "every" && /^(is|are|was|were|goes|comes|he|she|it|they)$/.test(lt[i + 1])) return false;
+    }
+    var pairs = {};
+    for (var j = 0; j + 1 < at.length; j++) pairs[at[j] + " " + at[j + 1]] = 1;
+    var hit = 0;
+    for (var k = 0; k + 1 < lt.length; k++) if (pairs[lt[k] + " " + lt[k + 1]]) hit++;
+    return hit / (lt.length - 1) >= 0.3;
+  }
   function answerAccepted(v, item) {
     var vVars = contractionVariants(v).map(canonAnswer);
     var aVars = [item && item.answer].concat((item && item.accept) || [])
@@ -167,18 +193,19 @@
       // teachers" for "Both of my parents..." < full). Same content
       // words (synonym-folded, "together"/"of" after both/all dropped)
       // in any order = same sentence meaning, full credit.
-      var foldSet = function (t) {
+      var foldSeq = function (t) {
         // Subjunctive "should" + optional "that" after suggest/
         // recommend/... and optional "that" after reporting verbs are
         // the same sentence (human test 2026-12-18: "He suggested that
         // we should leave early" = 55%).
         return t.replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
           .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
-          .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").replace(/\bconstruction of (the )?/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time").replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken").replace(/\b([a-z]+) (is|are) (my|your|her|our|their) \1\b/g, function (m, n, be, p) { return n + " " + be + " " + ({ my: "mine", your: "yours", her: "hers", our: "ours", their: "theirs" })[p]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+ed) by (them|him|her|us|me)( themselves| himself| herself| ourselves| myself)?\b/g, function (m, n, be, v, p, r) { return ({ them: "they", him: "he", her: "she", us: "we", me: "i" })[p] + " " + v + " the " + n + (r || ""); }).replace(/\b(i|he|she|we|they|you) (was|were) ([a-z]+) the ([a-z]+) by (her|him|them|us|me)\b/g, function (m, rec, be, v, n, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + ({ i: "me", he: "him", she: "her", we: "us", they: "them", you: "you" })[rec]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+) to (me|him|her|us|them|you) by (her|him|them|us|me)\b/g, function (m, n, be, v, rec, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + rec; }).replace(/\b(is|are) unable to\b/g, "cannot").replace(/\bwas unable to\b/g, "could not").replace(/\bwere unable to\b/g, "could not").replace(/\b(i|we|they|you|he|she) (have|has) been ([a-z]+) ((?:his|her|my|your|their|the|a|an)(?: [a-z]+){1,2}) by (him|her|them|us|me)\b/g, function (m, rec, hv, v, obj, ag) { var subj = ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[ag]; return subj + " " + (subj === "he" || subj === "she" ? "has" : "have") + " " + v + " " + ({ i: "me", we: "us", they: "them", you: "you", he: "him", she: "her" })[rec] + " " + obj; }).split(" ").filter(function (w) { return w && w !== "together"; })
+          .replace(/\bbetween (\d+) and (\d+)\b/g, "from $1 to $2").replace(/\b(takes|take|took|catches|catch|caught) the (bus|train|tram)\b/g, function (m, v, t) { return ({ takes: "goes", take: "go", took: "went", catches: "goes", catch: "go", caught: "went" })[v] + " by " + t; }).replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").replace(/\bconstruction of (the )?/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time").replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken").replace(/\b([a-z]+) (is|are) (my|your|her|our|their) \1\b/g, function (m, n, be, p) { return n + " " + be + " " + ({ my: "mine", your: "yours", her: "hers", our: "ours", their: "theirs" })[p]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+ed) by (them|him|her|us|me)( themselves| himself| herself| ourselves| myself)?\b/g, function (m, n, be, v, p, r) { return ({ them: "they", him: "he", her: "she", us: "we", me: "i" })[p] + " " + v + " the " + n + (r || ""); }).replace(/\b(i|he|she|we|they|you) (was|were) ([a-z]+) the ([a-z]+) by (her|him|them|us|me)\b/g, function (m, rec, be, v, n, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + ({ i: "me", he: "him", she: "her", we: "us", they: "them", you: "you" })[rec]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+) to (me|him|her|us|them|you) by (her|him|them|us|me)\b/g, function (m, n, be, v, rec, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + rec; }).replace(/\b(is|are) unable to\b/g, "cannot").replace(/\bwas unable to\b/g, "could not").replace(/\bwere unable to\b/g, "could not").replace(/\b(i|we|they|you|he|she) (have|has) been ([a-z]+) ((?:his|her|my|your|their|the|a|an)(?: [a-z]+){1,2}) by (him|her|them|us|me)\b/g, function (m, rec, hv, v, obj, ag) { var subj = ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[ag]; return subj + " " + (subj === "he" || subj === "she" ? "has" : "have") + " " + v + " " + ({ i: "me", we: "us", they: "them", you: "you", he: "him", she: "her" })[rec] + " " + obj; }).split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built" }; return C[w] || w; })
-          .sort().join(" ");
+          .join(" ");
       };
-      if (vw.length > 2 && (foldSet(cv) === foldSet(ca) || vVars.some(function (x) { return foldSet(x) === foldSet(ca); }))) return true;
+      var foldSet = function (t) { return foldSeq(t).split(" ").filter(Boolean).sort().join(" "); };
+      if (vw.length > 2 && ((foldSet(cv) === foldSet(ca) && orderOk(foldSeq(cv), foldSeq(ca))) || vVars.some(function (x) { return foldSet(x) === foldSet(ca) && orderOk(foldSeq(x), foldSeq(ca)); }))) return true;
       var tw = cv.split(" "), aw = ca.split(" ");
       var longer = tw.length > aw.length ? tw : aw, shorter = tw.length > aw.length ? aw : tw;
       if (!isListening && longer.length > shorter.length &&
@@ -4111,7 +4138,7 @@ var WRITING_HARD = [
         var distract = pickN(distractPool, 3);
         var opts = shuffle([p.meaningAr].concat(distract));
         qs.push({ skill: "Reading", skillAr: "قراءة", level: "Intermediate",
-          prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?",
+          prompt: "ما معنى الفعل المركب «" + p.verb + "»؟" + (p.example ? " — مثال: “" + p.example + "”" : ""), promptEn: "What does the phrasal verb “" + p.verb + "” mean?" + (p.example ? " — Example: “" + p.example + "”" : ""),
           verb: p.verb, opts: opts, correct: opts.indexOf(p.meaningAr), example: p.example || "" });
       });
       // Round 3.73: 2 advanced uncommon-vocab-in-context items (1 C1 + 1 C2).
