@@ -82,7 +82,14 @@
     // Run 22: "I look after the books for a small firm" scored 71% —
     // looking after the books IS bookkeeping/accountancy work.
     accountant: ["look after the books", "looking after the books", "keep the books", "do the books", "bookkeeper"],
-    bookkeeper: ["look after the books", "keep the books", "accountant"] };
+    bookkeeper: ["look after the books", "keep the books", "accountant"],
+    // Run 23: "Your firm has an excellent reputation for quality, and I
+    // would like to build my abilities and advance in my career" = 47%.
+    company: ["firm", "organisation", "organization", "business"],
+    known: ["reputation", "well known", "famous for", "recognised for", "recognized for"],
+    skills: ["abilities", "ability", "capabilities", "build my abilities", "develop my skills"],
+    grow: ["advance", "progress", "develop", "build", "move forward", "further my career"],
+    interested: ["would like", "keen", "eager", "want to work", "like to work"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
