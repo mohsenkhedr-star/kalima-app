@@ -328,6 +328,9 @@
     stopAll = true;
     audioGen++; // invalidate every in-flight playLine/speak callback
     pauseVideo();
+    // Run 20: a film clip kept playing after navigating to Podcast —
+    // pauseVideo only knew .video-wrap. Pause EVERY media element.
+    try { document.querySelectorAll("video, audio").forEach(function (m) { try { m.pause(); } catch (e) {} }); } catch (e) {}
     try {
       if (audioEl) {
         // Detach FIRST: setting src="" fires onerror, whose old handler
@@ -759,6 +762,31 @@
     var gw = {}, gCount = 0;
     arContentWords(guess).forEach(function (w) { if (!gw[w]) { gw[w] = true; gCount++; } });
     if (!gCount) return false;
+    // Run 20: «الحرارة نزلت لصفر درجة امبارح» passed for «وصلت درجة
+    // الحرارة إلى أربعين درجة أمس» — shared حرارة/درجة/أمس reached 60%
+    // while the number and direction were opposite. A stated number is
+    // part of the meaning: if the stored meaning names one, the guess
+    // must name the same one (word or digit, either script).
+    var AR_NUM = { "صفر":0,"واحد":1,"واحده":1,"اثنين":2,"اثنان":2,"اتنين":2,"ثلاثه":3,"تلاته":3,"اربعه":4,"خمسه":5,"سته":6,"سبعه":7,"ثمانيه":8,"تسعه":9,"عشره":10,"عشرين":20,"ثلاثين":30,"تلاتين":30,"اربعين":40,"خمسين":50,"ستين":60,"سبعين":70,"ثمانين":80,"تسعين":90,"ميه":100,"مائه":100,"الف":1000 };
+    function arNumbers(text) {
+      var out = {};
+      String(text || "").replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+        .replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
+        .replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+        .split(/[^ء-ي0-9]+/).forEach(function (w) {
+          var c = arCanonWord(w.replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"));
+          var bare = w.replace(/^[لبو]/, "");
+          if (/^\d+$/.test(w)) out[Number(w)] = true;
+          else if (AR_NUM[w] !== undefined) out[AR_NUM[w]] = true;
+          else if (AR_NUM[bare] !== undefined) out[AR_NUM[bare]] = true;
+          else if (AR_NUM[c] !== undefined) out[AR_NUM[c]] = true;
+        });
+      return out;
+    }
+    var guessNums = arNumbers(guess);
+    // Opposite-direction verbs/adjectives also flip the meaning.
+    var AR_OPPOSITES = [["نزل","وصل"],["انخفض","ارتفع"],["نزلت","وصلت"],["انخفضت","ارتفعت"],["بارد","حار"],["تلج","حار"],["ثلج","حار"],["زاد","قل"],["زادت","قلت"],["فتح","قفل"],["فتح","اغلق"]];
+    function arHas(text, word) { return arContentWords(text).indexOf(arCanonWord(word)) !== -1; }
     for (var a = 0; a < answers.length; a++) {
       var seen = {}, total = 0, matched = 0;
       arContentWords(answers[a]).forEach(function (w) {
@@ -766,7 +794,13 @@
         seen[w] = true; total++;
         if (gw[w]) matched++;
       });
-      if (total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      var storedNums = arNumbers(answers[a]);
+      var numsOk = Object.keys(storedNums).every(function (n) { return guessNums[n]; });
+      var opposite = AR_OPPOSITES.some(function (pair) {
+        return (arHas(answers[a], pair[1]) && arHas(guess, pair[0]) && !arHas(guess, pair[1])) ||
+               (arHas(answers[a], pair[0]) && arHas(guess, pair[1]) && !arHas(guess, pair[0]));
+      });
+      if (numsOk && !opposite && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }
@@ -1058,6 +1092,11 @@
         "<div class='daily-card' id='minute-card'><div class='daily-tag'>⏱️ تحدي الدقيقة</div><div id='minute-body'></div></div>";
       view.appendChild(wrap);
       var flip=wrap.querySelector("#daily-flip");
+      // Editing the guess clears the old verdict — a stale ✅ must never
+      // sit under a changed (possibly opposite) answer (run 20).
+      flip.querySelector(".daily-guess").addEventListener("input",function(){
+        var ar=flip.querySelector(".daily-ar"); ar.hidden=true; ar.innerHTML="";
+      });
       flip.addEventListener("click",function(e){
         if(e.target.closest(".daily-say")){ if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(ph.en);u.lang="en-GB";speechSynthesis.speak(u);} return; }
         if(e.target.closest(".daily-check")){
