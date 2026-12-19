@@ -146,6 +146,10 @@
     has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
     return notes;
   }
+  // Token/word-boundary matching only: a keyword counts as a whole
+  // token (or consecutive phrase), never as a substring of a longer
+  // word — "man" does not credit "woman", "cat" does not credit
+  // "category" (2026-12-20).
   function groupHit(textNorm, group) {
     // Run 16: who-groups list bare pronouns (he/she/they), so a fluent
     // off-topic answer earned a content point just for saying "he".
