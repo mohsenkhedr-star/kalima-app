@@ -100,7 +100,7 @@
     });
   }
   function scoreGroups(text, groups) {
-    var t = norm(text), hit = [], missed = [];
+    var t = norm(text).replace(/\b(\d) (?=\d\b)/g, "$1").replace(/\b(\d) (?=\d\b)/g, "$1"), hit = [], missed = [];
     (groups || []).forEach(function (g) { (groupHit(t, g) ? hit : missed).push(g); });
     return { hit: hit, missed: missed, ratio: groups && groups.length ? hit.length / groups.length : 0 };
   }
@@ -182,7 +182,16 @@
     [/\b(morning|weather|crowd|work|noise|productivity|concentration|traffic|life|time) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (the weather is / the crowd is)"],
     [/\b(products|vegetables|prices|people|workers|students|children|families|goods) is\b/gi, "$1 are", "مع الجمع نقول are لا is (the products are)"],
     [/\bi doesn't\b/gi, "I don't", "مع I نقول I don't لا I doesn't"],
-    [/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/gi, function(m,v){return "it "+v.toLowerCase()+"s";}, "مع it الفعل يأخذ s (it saves)"]
+    [/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/gi, function(m,v){return "it "+v.toLowerCase()+"s";}, "مع it الفعل يأخذ s (it saves)"],
+    // Run 18: "Yes I available weekends every is no problem for me work"
+    // scored 95% — missing am, every-weekend order, for-me-work.
+    [/\bi (available|ready|happy|sorry|busy|free|tired|hungry|sure|afraid|glad|proud)\b/gi, "I am $1", "بعد I نحتاج am قبل الصفة (I am available)"],
+    [/\b(weekends|days|mornings|evenings|nights) every\b/gi, function(m,v){return "every "+v.toLowerCase().replace(/s$/,"");}, "الترتيب الصحيح every weekend"],
+    [/\bevery is\b/gi, "every", "every تأتي قبل اسم مفرد (every weekend)"],
+    [/\bfor me (work|go|come|do|study)\b/gi, "for me to $1", "نقول for me to work — لا نقول for me work"],
+    [/\bi (child|student|teacher|boy|girl)\b/gi, "I was a $1", "نقول I was a child — لا نحذف الفعل وa"],
+    [/\b(i|he|she|they|we|you) no (tired|give|go|like|want|know|have|feel|get)\b/gi, "$1 do not $2", "النفي بـ don't/doesn't — لا نقول I no tired"],
+    [/\b(two|three|four|five|\d+) (worker|man|woman|child|student|teacher|boy|girl)\b/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two workers)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

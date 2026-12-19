@@ -76,9 +76,9 @@
     sitting: ["seated"], standing: ["upright"], walking: ["strolling", "moving"],
     talking: ["speaking", "chatting"], looking: ["watching", "gazing"],
     construction: ["building", "builder", "building site", "steel", "reinforcement"],
-    worker: ["builder", "construction", "workman"], building: ["construction", "site", "building site"],
+    worker: ["builder", "construction", "workman", "labourer", "laborer"], building: ["construction", "site", "building site"],
     site: ["building site", "workplace", "construction", "ground"],
-    safety: ["safe", "helmet", "protective", "vest", "gloves"],
+    safety: ["safe", "helmet", "protective", "vest", "gloves", "high-visibility", "headgear"],
     hard: ["busy", "carefully", "concentrating", "focused"],
     vegetables: ["produce", "greens", "veg"], fresh: ["freshly picked"],
     market: ["stall", "outdoor market"], shopping: ["buying", "choosing"],
@@ -86,6 +86,12 @@
     playing: ["game of soccer", "game of football", "enjoying a game", "having a game"],
     football: ["soccer"], soccer: ["football"], children: ["kids"], kids: ["children"],
     outside: ["outdoors"], outdoors: ["outside"], running: ["chasing"],
+    // Run 18: "labourers in protective headgear / high-visibility
+    // clothing / structure being erected" paraphrase under-credited.
+    labourer: ["worker"], labourers: ["workers"], helmet: ["headgear", "hard hat"],
+    vest: ["high-visibility", "hi-vis", "bright clothing"],
+    erected: ["building", "construction"], structure: ["building"], busy: ["working", "hard"],
+    camera: ["foreground"], closer: ["foreground", "front"],
     happy: ["enjoying", "fun"], fun: ["enjoying", "happy", "having fun"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
@@ -113,6 +119,23 @@
     has(/\b(children|people|students) (looks|sits|stands|reads|plays|works|goes|comes|likes|wants|needs|speaks|watches|smiles|laughs)\b/, "مع الجمع الفعل من غير s (children read / children sit)");
     has(/\b(is|are) (read|sit|stand|look|play|work|cook|clean|wait|smile|laugh|eat|drink|sleep|write|draw|paint|wash|wear|study|teach|learn|speak|listen|walk|run|swim|drive|help|make|take|give|bring|hold|carry)\b/, "بعد is/are نحتاج -ing للفعل الجاري (they are reading / is sitting / is washing)");
     has(/\b(boy and girl|man and woman|mother and father|he and she) (sits|stands|looks|reads|plays|works|goes|comes|smiles|laughs)\b/, "فاعلان معًا جمع — الفعل من غير s (the boy and girl sit)");
+    // Run 18: broken answers equalled/beat correct ones — missing-be,
+    // double subjects, possessive-after-noun, noun stacks undetected.
+    has(/\bi (available|ready|happy|sorry|busy|free|tired|hungry|sure|afraid|glad|proud)\b/, "بعد I نحتاج am قبل الصفة (I am available)");
+    has(/\bi (child|student|teacher|boy|girl|doctor|driver|engineer)\b/, "نقول I was a child / I am a student — لا نحذف الفعل وa");
+    has(/\b(weekends|days|mornings|evenings|nights) every\b/, "الترتيب الصحيح every weekend لا weekends every");
+    has(/\bevery (is|are)\b/, "every تأتي قبل اسم مفرد (every weekend)، لا نقول every is");
+    has(/\bfor me (work|go|come|do|study)\b/, "نقول for me to work أو I work — لا نقول for me work");
+    has(/\b(grandmother|grandfather|mother|father|teacher|sister|brother) (she|he) (read|reads|told|tells|said|says|gave|gives|worked|works)\b/, "فاعل واحد يكفي: my grandmother read — لا نضيف she بعدها");
+    has(/\b(i|he|she|they|we|you) no (tired|give|go|like|want|know|have|feel|get|understand)\b/, "النفي بـ don't/doesn't أو never — لا نقول I no tired / he no give up");
+    has(/\bfor (find|get|see|buy|make|take) (my|his|her|the|a|him|them)\b/, "بعد for نحتاج -ing: for finding — أو to find للغرض");
+    has(/\b(mother|father|character|story|book|friend|house|name) (my|his|her|your|their) (because|and|but|is|was)\b/, "الملكية قبل الاسم: my mother / my favourite character — لا بعده");
+    has(/\b(he|she) (scared|tired|afraid) (alone|very|and|because)\b/, "نحتاج was قبل الصفة: he was scared");
+    has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (worker|man|woman|child|student|teacher|boy|girl|person)\b/, "بعد عدد أكبر من واحد الاسم بالجمع (two workers)");
+    has(/\b(man|woman|boy|girl) (front|back) is\b/, "نقول the man in front — لا نقول man front is");
+    has(/\b(background|foreground) in (see|look)\b/, "نقول in the background you can see — رتّب الجملة بفاعل وفعل");
+    has(/\b(see|look) can you\b/, "الترتيب الصحيح you can see — لا نقول see can you");
+    has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
     return notes;
   }
   function groupHit(textNorm, group) {
