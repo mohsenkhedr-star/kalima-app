@@ -78,7 +78,11 @@
     stronger: ["strength", "build up my strength", "build strength", "more strength"],
     fit: ["in shape", "in better shape", "get in shape", "fitness"],
     fitter: ["in shape", "in better shape", "get in shape", "fitness"],
-    first: ["never been here before", "first time", "new here"] };
+    first: ["never been here before", "first time", "new here"],
+    // Run 22: "I look after the books for a small firm" scored 71% —
+    // looking after the books IS bookkeeping/accountancy work.
+    accountant: ["look after the books", "looking after the books", "keep the books", "do the books", "bookkeeper"],
+    bookkeeper: ["look after the books", "keep the books", "accountant"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
@@ -210,7 +214,14 @@
     [/^me (plan|want|need|like|go|come|think)\b/gi, "I $1", "في أول الجملة نقول I لا me (I plan to come)"],
     [/\bplan (come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to come — لا نحذف to"],
     [/\bafter work gym\b/gi, "after work", "نقول after work وحدها، أو at the gym بعدها بترتيب كامل"],
-    [/\b(every week|every day|every month) (two|three|four|five|\d+)\.?\s*$/gi, "", "لا نكرر عدد المرات في آخر الجملة — three times a week تكفي"]
+    [/\b(every week|every day|every month) (two|three|four|five|\d+)\.?\s*$/gi, "", "لا نكرر عدد المرات في آخر الجملة — three times a week تكفي"],
+    // Run 22: "Me check invoices every day and sending email to clients
+    // and talk manager my" scored 100% — me-as-subject, broken parallel
+    // -ing, and possessive-after-noun were all undetected.
+    [/^me (check|send|talk|work|answer|write|help|call|meet|prepare|handle)\b/gi, "I $1", "في أول الجملة نقول I لا me (I check invoices)"],
+    [/\band (sending|checking|writing|answering|helping|preparing|handling) (email|emails|invoices|clients|customers|people|reports|letters)\b/gi, function(m,v,o){return "and "+({sending:"send",checking:"check",writing:"write",answering:"answer",helping:"help",preparing:"prepare",handling:"handle"})[v.toLowerCase()]+" "+o;}, "بعد and نكمل بنفس صيغة الفعل الأول: I check … and send … — لا نخلط check مع sending"],
+    [/\btalk (manager|boss|teacher|doctor) my\b/gi, "talk to my $1", "نقول talk to my manager — الملكية قبل الاسم ومعها to"],
+    [/\b(manager|boss|teacher|mother|father|friend|house|name|job) my\b/gi, "my $1", "الملكية قبل الاسم: my manager — لا بعده"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
