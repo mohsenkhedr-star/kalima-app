@@ -367,12 +367,16 @@
       }
       if (variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; })) return true;
       // Derivational relatives count too (vaccination~vaccinated,
-      // immunity~immune, culture~cultural): long shared prefix.
-      if (f.length >= 6) {
+      // immunity~immune, culture~cultural) — but token-boundary
+      // first (2026-12-20): a short keyword inside a longer word is
+      // NOT a hit ("cat" in "category", "man" in "woman"/"manager"
+      // never count). Only a long shared stem (>=6 chars, >=80% of
+      // the shorter token) counts as the same word family.
+      if (f.length >= 7) {
         return t.trim().split(" ").some(function (tok) {
-          if (tok.length < 6) return false;
+          if (tok.length < 7) return false;
           var n = 0; while (n < f.length && n < tok.length && f[n] === tok[n]) n++;
-          return n >= 5 && n >= 0.75 * Math.min(f.length, tok.length);
+          return n >= 6 && n >= 0.8 * Math.min(f.length, tok.length);
         });
       }
       return false;
