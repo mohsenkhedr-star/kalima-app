@@ -932,6 +932,8 @@
           for (var i = 0; i + 1 < chosen.length; i++) if (chosen[i + 1] === chosen[i] + 1) pairs++;
           var score = Math.round(100 * pairs / (item.lines.length - 1));
           el.querySelector("#od-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
+            '<p class="muted">الدرجة على الأزواج المتجاورة الصحيحة: أصبتَ ' + pairs + ' من ' + (item.lines.length - 1) +
+            '. لماذا هذا الترتيب؟ كل ردّ يجيب عن الجملة التي قبله مباشرة: السؤال يتبعه جوابه، والطلب يتبعه الردّ عليه، والمتحدثان يتناوبان — فابحث عن الجملة التي لا تصلح إلا ردًّا على ما قبلها.</p>' +
             "<p><b>الترتيب الصحيح:</b></p>" + item.lines.map(function (l, i) {
               return '<p class="ltr" dir="ltr">' + (i + 1) + ". " + esc(l) + "</p>";
             }).join("");

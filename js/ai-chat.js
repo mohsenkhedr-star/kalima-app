@@ -89,7 +89,13 @@
     known: ["reputation", "well known", "famous for", "recognised for", "recognized for"],
     skills: ["abilities", "ability", "capabilities", "build my abilities", "develop my skills"],
     grow: ["advance", "progress", "develop", "build", "move forward", "further my career"],
-    interested: ["would like", "keen", "eager", "want to work", "like to work"] };
+    interested: ["would like", "keen", "eager", "want to work", "like to work"],
+    // Run 24: "help an older man who looked lost and anxious" = 47%
+    // (elderly/worried not credited) below broken grammar at 64%.
+    elderly: ["older", "old", "senior"], older: ["elderly", "old"],
+    worried: ["anxious", "concerned", "nervous", "uneasy"],
+    anxious: ["worried", "concerned", "nervous"],
+    lost: ["could not find his way", "could not find her way", "did not know the way"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
@@ -134,6 +140,9 @@
 
   /* ---- common-error correction engine: fixes the student's own sentence ---- */
   var RULES = [
+    // Run 24: "He doesn't could reads…" correction stayed ungrammatical.
+    [/\b(doesn't|does not|don't|do not|didn't|did not) could\b/gi, "could not", "النفي من could هو could not — لا نقول doesn't could"],
+    [/\b(doesn't|does not|don't|do not|didn't|did not) (can|will|would|should|must|may|might)\b/gi, function(m,a,v){return ({can:"cannot",will:"will not",would:"would not",should:"should not",must:"must not",may:"may not",might:"might not"})[v.toLowerCase()];}, "النفي يلحق الفعل المساعد نفسه: cannot / will not — لا نقول doesn't can"],
     [/\bi am go\b/gi, "I go", "مع العادة اليومية نقول I go من غير am"],
     [/\bi am agree\b/gi, "I agree", "agree فعل، لا يحتاج am"],
     [/\bhe don'?t\b/gi, "he doesn't", "مع he/she/it نقول doesn't"],

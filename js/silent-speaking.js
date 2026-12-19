@@ -298,7 +298,9 @@
             '<p><b>نقاط الموقف التي غطّيتها (بأي صياغة بنفس المعنى):</b> <span class="ltr">' + esc((r.hitLabels || []).join(" · ") || "—") + '</span></p>' +
             (r.missed.length ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> <span class="ltr">' +
               esc(r.missed.map(function (g) { return g.slice(0, 3).join(" / "); }).join(" · ")) + '</span></p>'
-              : '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> غطّيتها كلها — أحسنت!</p>') +
+              : r.fragment
+                ? '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> ذكرتَ الكلمات، لكن في قائمة لا في جُمل — ضعها في جمل كاملة بفاعل وفعل لتُحتسب وصفًا.</p>'
+                : '<p><b>الكلمات التي كان يجب أن تستخدمها (Words you should have used):</b> غطّيتها كلها — أحسنت!</p>') +
             '<p><b>الوصف الصحيح المقترح — إجابة نموذجية (Model answer):</b> <span class="ltr">' + esc(item.model) + '</span></p>' +
             '<p class="muted">' + esc(item.modelAr) + '</p>' +
             '<p class="muted small">المصدر: ' + esc(item.title) + ' (' + item.year + ') — ' + esc(item.pdNote) +

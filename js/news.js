@@ -56,7 +56,7 @@
     dates.forEach(function (iso) {
       chain = chain.catch(function () {
         if (cache[iso]) return cache[iso];
-        return fetchJson(NEWS_DIR + "news-" + iso + ".json?v=4.86").then(function (items) {
+        return fetchJson(NEWS_DIR + "news-" + iso + ".json?v=4.87").then(function (items) {
           var day = { date: iso, items: items, dates: dates };
           cache[iso] = day;
           return day;
@@ -68,7 +68,7 @@
     });
   }
   function loadNews() {
-    return fetchJson(NEWS_DIR + "news-index.json?v=4.86")
+    return fetchJson(NEWS_DIR + "news-index.json?v=4.87")
       .then(function (idx) { return loadByDates(idx.dates || []); })
       .catch(function () {
         // No index (very first day, or index failed): try the last 7 days.
@@ -82,7 +82,7 @@
   }
   function loadDay(iso) {
     if (cache[iso]) return Promise.resolve(cache[iso]);
-    return fetchJson(NEWS_DIR + "news-" + iso + ".json?v=4.86").then(function (items) {
+    return fetchJson(NEWS_DIR + "news-" + iso + ".json?v=4.87").then(function (items) {
       var day = { date: iso, items: items, dates: Object.keys(cache).sort().reverse() };
       cache[iso] = day;
       return day;
