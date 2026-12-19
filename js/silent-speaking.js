@@ -92,7 +92,15 @@
     vest: ["high-visibility", "hi-vis", "bright clothing"],
     erected: ["building", "construction"], structure: ["building"], busy: ["working", "hard"],
     camera: ["foreground"], closer: ["foreground", "front"],
-    happy: ["enjoying", "fun"], fun: ["enjoying", "happy", "having fun"] };
+    happy: ["enjoying", "fun"], fun: ["enjoying", "happy", "having fun"],
+    // Run 22: gym paraphrase ("working out indoors, pushing herself,
+    // refusing to give up") scored 41% vs correct 76%.
+    gym: ["fitness centre", "fitness center", "working out indoors", "exercise indoors", "workout indoors"],
+    equipment: ["machine", "machines"], weights: ["machine", "machines"],
+    fitness: ["working out", "workout", "session", "exercising"],
+    determined: ["refusing to give up", "not giving up", "keeps going", "pushing herself", "pushing himself", "persistent", "will not give up"],
+    strong: ["pushing herself", "pushing himself", "tough session", "powerful"],
+    exercising: ["working out", "workout", "training", "pushing herself", "pushing himself"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
