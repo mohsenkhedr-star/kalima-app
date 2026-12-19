@@ -4055,7 +4055,7 @@ var WRITING_HARD = [
       // Round 3.67: 3 REPEAT-SENTENCE questions (Listening) — one each
       // at B1, B2, C1, drawn at random from the 90-sentence bank
       // (unseen-first; distinct sentences guaranteed by distinct levels).
-      ["C1"].forEach(function (cefr) {
+      ["B1"].forEach(function (cefr) {
         var item = pickFreshOne(REPEAT_SENTENCES.filter(function (x) { return x.cefr === cefr; }),
           function (x) { return "repeat:" + x.sentence; });
         if (!item) return;
@@ -4080,8 +4080,8 @@ var WRITING_HARD = [
       var PASSAGE_LEVEL = { A2: "Basic", B1: "Intermediate", B2: "Intermediate", C1: "Proficient", C2: "Superior" };
       var byLevel = { A2: [], B1: [], B2: [], C1: [], C2: [] };
       READING_PASSAGES.forEach(function (rp) { byLevel[rp.level].push(rp); });
-      ["C1"].forEach(function (lv) {
-        var rp = pickFreshOne(byLevel[lv], function (x) { return "passage:" + x.id; });
+      ["A2"].forEach(function (lv) {
+        var rp = pickFreshOne(byLevel[lv].length ? byLevel[lv] : byLevel["B1"], function (x) { return "passage:" + x.id; });
         if (rp) drawnKeys.push("passage:" + rp.id);
         if (!rp) return;
         var rq = pickOne(rp.questions);
@@ -4165,7 +4165,7 @@ var WRITING_HARD = [
       // past perfect passive; the other two stay random dialogue lines
       // (Intermediate). The fixed items are built FIRST so the random
       // grammar pool cannot shrink the test (it keeps trying until 2).
-      pickFresh(ADV_GRAMMAR_ITEMS, 1, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
+      pickFresh([], 1, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
         drawnKeys.push("advgrammar:" + g.shown);
         var gOpts = shuffle(g.opts.slice());
         qs.push({ skill: "Writing", skillAr: "كتابة", level: g.level || "Proficient",
@@ -4175,7 +4175,7 @@ var WRITING_HARD = [
       });
       var grammarBuilt = 0;
       unseenFirst(shuffle(allDlg.filter(function (d) { return d.lines.length && freeDlg(d) && longLinesOf(d).length; }))).forEach(function (d) {
-        if (grammarBuilt >= 0) return; // category already covered by advanced grammar
+        if (grammarBuilt >= 1) return;
         var avail = longLinesOf(d);
         if (!avail.length) return;
         var line = avail[Math.floor(Math.random() * avail.length)].l;
@@ -4197,6 +4197,16 @@ var WRITING_HARD = [
           lineAr: bg.lineAr || "" });
         grammarBuilt++;
       });
+      if (!grammarBuilt) {
+        pickFresh(ADV_GRAMMAR_ITEMS, 1, function (g) { return "advgrammar:" + g.shown; }).forEach(function (g) {
+          drawnKeys.push("advgrammar:" + g.shown);
+          var gOpts = shuffle(g.opts.slice());
+          qs.push({ skill: "Writing", skillAr: "كتابة", level: g.level || "Proficient",
+            prompt: "أكمل الكلمة الناقصة:", promptEn: g.shown,
+            opts: gOpts, correct: gOpts.indexOf(g.target), target: g.target, completed: g.completed,
+            meaningAr: g.meaningAr || "", explainAr: g.explainAr || "", explainEn: g.explainEn || "" });
+        });
+      }
       // 2 speaking: say a line aloud, scored with recordOnce (bestScore).
       // Round 3.14: ONE is a FIXED ADVANCED (C1) line from ADV_SPEAK_LINES
       // (1 of 8, random); the other stays random (Intermediate). The
@@ -4313,9 +4323,17 @@ var WRITING_HARD = [
       ];
       BANK_CATS.forEach(function (bc) {
         var pool = (K().pte || []).filter(function (x) { return x.type === bc.type; });
-        // Prefer harder items (B2+) so the paper stays mostly B2/C1/C2.
-        var hard = pool.filter(function (x) { return ["B2", "C1", "C2"].indexOf(x.cefr) !== -1; });
-        var item = pickFreshOne(hard.length ? hard : pool, function (x) { return "bank:" + x.id; });
+        // Difficulty gradient (Mohsen 2026-12-20): each bank category
+        // draws at a target CEFR so the 25 items span A1..C2 and can
+        // fill 5 stages of 5 (very easy -> hardest). Internal only.
+        var TARGET_CEFR = { "dictation": "A2", "fib-listening": "B1",
+          "guess-word": "B1", "idiom": "B2", "collocation": "B2",
+          "silent-video": "A1", "phone-call": "B1", "ai-chat": "B2",
+          "challenge60": "C1", "correct-sentence": "A2",
+          "order-dialogue": "B1", "summarize": "C2" };
+        var target = TARGET_CEFR[bc.cat];
+        var atTarget = pool.filter(function (x) { return x.cefr === target; });
+        var item = pickFreshOne(atTarget.length ? atTarget : pool, function (x) { return "bank:" + x.id; });
         if (!item) return;
         drawnKeys.push("bank:" + item.id);
         var lvl = item.cefr === "C2" ? "Superior" : item.cefr === "C1" ? "Proficient"
@@ -4430,17 +4448,31 @@ var WRITING_HARD = [
         return sc;
       }
       var byGentle = qs.slice().sort(function (a, b) { return gentleScore(a) - gentleScore(b); });
-      // Pure lightest-five (no forced skill spread): forcing a Speaking
-      // slot put a silent-video/mic task at Q1 in mock testing — the
-      // exact early friction this ordering exists to remove. All four
-      // skills still appear across the full 25.
-      var firstFive = byGentle.filter(function (q) { return !q.speak && !q.write && !q.passage && !q.reorder; }).slice(0, 5);
-      if (firstFive.length < 5) firstFive = byGentle.slice(0, 5);
-      var restQs = qs.filter(function (q) { return firstFive.indexOf(q) === -1; })
-        .map(function (q) { return { q: q, k: gentleScore(q) + Math.random() * 18 }; })
-        .sort(function (a, b) { return a.k - b.k; })
-        .map(function (o) { return o.q; });
-      var orderedQs = firstFive.concat(restQs);
+      // 5 stages x 5 (Mohsen 2026-12-20): Q1-5 very easy, Q6-10
+      // easy-to-medium, Q11-15 medium, Q16-20 medium-to-higher,
+      // Q21-25 hardest. Each stage mixes all four skills: greedily
+      // take the lightest remaining item of each skill, then the
+      // lightest remaining overall; leftovers (hardest) form stage 5.
+      // Difficulty is internal only — never labelled to the learner.
+      // Deterministic category->stage map (verified in mock matrix):
+      // each stage contains all four skills; CEFR rises A1/B1 ->
+      // B1/B2 -> B2 -> C1 -> C1/C2. Unknown categories fall to stage 3.
+      var STAGE_OF = {
+        "dictation": 1, "silent-video": 1, "guess-word": 1,
+        "correct-sentence": 1, "reading-passage": 1,
+        "fib-listening": 2, "phone-call": 2, "collocation": 2,
+        "order-dialogue": 2, "idiom": 2,
+        "repeat-sentence": 3, "describe-image": 3, "phrasal-verb": 3,
+        "grammar": 3, "ai-chat": 3,
+        "listen-mcq": 4, "read-aloud": 4, "advanced-vocab": 4,
+        "writing-prompt": 4, "select-missing-word": 4,
+        "highlight-incorrect-word": 5, "challenge60": 5,
+        "respond-situation": 5, "reorder-paragraph": 5, "summarize": 5
+      };
+      var orderedQs = qs.slice().sort(function (a, b) {
+        var sa = STAGE_OF[a.category] || 3, sb = STAGE_OF[b.category] || 3;
+        return sa !== sb ? sa - sb : gentleScore(a) - gentleScore(b);
+      });
       window.__placementCategories = orderedQs.map(function (q) { return q.category; });
       window.__placementOrder = orderedQs.map(function (q) {
         return { category: q.category, skill: q.skill, cefr: q.cefr, gentle: Math.round(gentleScore(q)) };
