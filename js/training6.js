@@ -667,6 +667,10 @@
           // Dictation is exact: a missing possessive 's (folded in norm)
           // still costs marks.
           if (score === 100 && /[a-z](?:'s|s')\b/i.test(item.en) && !/[a-z](?:'s|s')\b/i.test(text)) score = 90;
+          // All the right words in the wrong order is not dictation
+          // (run 21: scrambled hotel sentence scored 60%). Cap at 40.
+          if (score < 100 && got.length === want.length &&
+              got.slice().sort().join(" ") === want.slice().sort().join(" ")) score = Math.min(score, 40);
           var pool = got.slice(), missing = [];
           // Show the words as actually said/typed ("two", not folded "2")
           // when token counts line up with the folded forms.
@@ -727,7 +731,7 @@
             // for "…that she had been living…" = 40%).
             return norm(t).replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
               .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
-              .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
+              .replace(/\bbetween (\d+) and (\d+)\b/g, "from $1 to $2").replace(/\b(takes|take|took|catches|catch|caught) the (bus|train|tram)\b/g, function (m, v, t) { return ({ takes: "goes", take: "go", took: "went", catches: "goes", catch: "go", caught: "went" })[v] + " by " + t; }).replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
               .replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to")
               .replace(/\bwell known\b/g, "famous")
               .replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken")
@@ -743,6 +747,35 @@
           // 2026-12-18: "My mother and father are both teachers" = 18%,
           // "Both my parents are teachers" = 69% = broken grammar).
           var tokenSet = function (t) { return canonSyn(t).split(" ").filter(Boolean).sort().join(" "); };
+          // Word-order gate (human test run 21, 2026-12-19): scrambled
+          // keywords ("Cairo 2010 2020 lived he from to in") scored 100%
+          // via token-set equality while a valid paraphrase scored 56%.
+          // A reordering only counts when it still reads as a sentence:
+          // no dangling preposition/article, no adjacent prepositions,
+          // no preposition + subject pronoun, no verb + subject pronoun
+          // inversion, and at least 30% of its word pairs must appear in
+          // the model answer (genuine fronting keeps most pairs).
+          var orderOk = function (learner, answer) {
+            var lt = canonSyn(learner).split(" ").filter(Boolean);
+            var at = canonSyn(answer).split(" ").filter(Boolean);
+            if (lt.length < 3) return true;
+            var PREP = { in:1, on:1, at:1, to:1, from:1, by:1, of:1, for:1, with:1, about:1, into:1, over:1, under:1, after:1, before:1, between:1, through:1, during:1, without:1, against:1 };
+            var last = lt[lt.length - 1];
+            if (PREP[last] || /^(a|an|the|is|are|was|were|has|have|had|will|would|can|could|do|does|did|and|or|but|that|every)$/.test(last)) return false;
+            for (var i = 0; i + 1 < lt.length; i++) {
+              if (PREP[lt[i]] && PREP[lt[i + 1]]) return false;
+              if (PREP[lt[i]] && /^(i|he|she|we|they)$/.test(lt[i + 1])) return false;
+              if (/^(a|an|the)$/.test(lt[i]) && (PREP[lt[i + 1]] || /^(is|are|was|were|has|have|does|did)$/.test(lt[i + 1]))) return false;
+              if (/(ed|s)$/.test(lt[i]) && /^(i|he|she|it|we|they|you)$/.test(lt[i + 1]) && !/^(this|is|was|has|does|suggested|said|told|thought|knew|believed|hoped|felt|heard|asked|recommended|proposed|insisted|demanded|requested)$/.test(lt[i])) return false;
+              if (lt[i] === "every" && /^(is|are|was|were|goes|comes|he|she|it|they)$/.test(lt[i + 1])) return false;
+            }
+            var pairs = {};
+            for (var j = 0; j + 1 < at.length; j++) pairs[at[j] + " " + at[j + 1]] = 1;
+            var hit = 0;
+            for (var k = 0; k + 1 < lt.length; k++) if (pairs[lt[k] + " " + lt[k + 1]]) hit++;
+            return hit / (lt.length - 1) >= 0.3;
+          };
+
           // Ambiguous contractions: she'd = she had OR she would, she's
           // = she is OR she has — try every reading on both sides.
           var contractVars = function (t) {
@@ -762,7 +795,7 @@
           var exact = item.answers.some(function (a) {
             return contractVars(text).some(function (tv) {
               return contractVars(a).some(function (av) {
-                return canonSyn(tv) === canonSyn(av) || tokenSet(tv) === tokenSet(av);
+                return canonSyn(tv) === canonSyn(av) || (tokenSet(tv) === tokenSet(av) && orderOk(tv, av));
               });
             }) && (!hasPoss(a) || hasPoss(text));
           });
