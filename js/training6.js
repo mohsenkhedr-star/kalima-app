@@ -428,6 +428,9 @@
     has(/\b(man|woman|boy|girl) (front|back) is\b/, "نقول the man in front — لا نقول man front is");
     has(/\b(background|foreground) in (see|look)\b/, "نقول in the background you can see — رتّب الجملة بفاعل وفعل");
     has(/\b(see|look) can you\b/, "الترتيب الصحيح you can see — لا نقول see can you");
+    has(/\b(go|goes|went|going) gym\b/, "نقول go to the gym — لا نقول go gym");
+    has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) time\b/, "بعد عدد أكبر من واحد نقول times لا time (three times)");
+    has(/\btimes (week|month|year|day)\b/, "نقول three times a week — لا نحذف a");
     has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
     return notes;
   }
@@ -441,7 +444,7 @@
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
     var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
     if (funcRatio < 0.08 || (funcRatio < 0.12 && !hasSubject))
-      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I need care on Monday…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
+      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I think this is important because…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     return "";
   }
   function pct(v) { return '<span dir="ltr">' + v + '%</span>'; }
@@ -698,6 +701,7 @@
               .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
               .replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to")
               .replace(/\bwell known\b/g, "famous")
+              .replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken")
               .replace(/\bconstruction of\b/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time")
               .replace(/\b(mother and father|father and mother|mum and dad|mom and dad)\b/g, "parents")
               .replace(/\b(both|all) of\b/g, "$1").trim().split(" ").filter(Boolean)

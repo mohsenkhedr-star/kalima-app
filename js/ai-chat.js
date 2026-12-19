@@ -187,8 +187,15 @@
     // scored 95% — missing am, every-weekend order, for-me-work.
     [/\bi (available|ready|happy|sorry|busy|free|tired|hungry|sure|afraid|glad|proud)\b/gi, "I am $1", "بعد I نحتاج am قبل الصفة (I am available)"],
     [/\b(weekends|days|mornings|evenings|nights) every\b/gi, function(m,v){return "every "+v.toLowerCase().replace(/s$/,"");}, "الترتيب الصحيح every weekend"],
+    [/\bevery is no problem\b/gi, "it is no problem", "نقول it is no problem — لا نقول every is no problem"],
+    [/\bfor me (morning|evening|afternoon)\b/gi, "in the $1", "نقول in the morning — لا نقول for me morning"],
     [/\bevery is\b/gi, "every", "every تأتي قبل اسم مفرد (every weekend)"],
+    [/\b(available|ready|free|busy) every (weekend|day|morning|evening|night) is\b/gi, "$1 every $2; it is", "جملتان منفصلتان: I am available every weekend; it is no problem"],
     [/\bfor me (work|go|come|do|study)\b/gi, "for me to $1", "نقول for me to work — لا نقول for me work"],
+    [/\b(go|goes|went|going) gym\b/gi, "$1 to the gym", "نقول go to the gym — لا نقول go gym"],
+    [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) time\b/gi, "$1 times", "بعد عدد أكبر من واحد نقول times لا time (three times)"],
+    [/\btimes (week|month|year|day)\b/gi, "times a $1", "نقول three times a week — لا نحذف a"],
+    [/\b(a week|a month|a year) it is\b/gi, "$1; it is", "جملتان منفصلتان بفاصلة منقوطة: three times a week; it is no problem"],
     [/\bi (child|student|teacher|boy|girl)\b/gi, "I was a $1", "نقول I was a child — لا نحذف الفعل وa"],
     [/\b(i|he|she|they|we|you) no (tired|give|go|like|want|know|have|feel|get)\b/gi, "$1 do not $2", "النفي بـ don't/doesn't — لا نقول I no tired"],
     [/\b(two|three|four|five|\d+) (worker|man|woman|child|student|teacher|boy|girl)\b/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two workers)"]

@@ -174,7 +174,7 @@
         // we should leave early" = 55%).
         return t.replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
           .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
-          .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").replace(/\bconstruction of (the )?/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time").split(" ").filter(function (w) { return w && w !== "together"; })
+          .replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(both|all) of\b/g, "$1").replace(/\bconstruction of (the )?/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time").replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken").split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built" }; return C[w] || w; })
           .sort().join(" ");
       };
@@ -4070,6 +4070,18 @@ var WRITING_HARD = [
         // clicking the duplicate copy would score wrong although its text
         // is identical to the correct answer).
         var normAr = function (t) { return String(t || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim(); };
+        // Bank audit 2026-12-19 (phrasal batch 1): a distractor whose Arabic
+        // meaning shares a content word with the correct meaning can be
+        // defensible (add up يتراكم vs build up يتراكم أو يبني; book an
+        // appointment يحجز موعدا vs book يحجز; catch up vs catch up (with)
+        // يتبادل الأخبار...). Exclude any meaning sharing a content token.
+        var AR_STOP = { "او": 1, "في": 1, "من": 1, "الي": 1, "علي": 1, "شيئا": 1, "شخصا": 1, "شخص": 1, "شيء": 1, "مع": 1, "عن": 1, "بعد": 1, "قبل": 1, "عند": 1, "نفسه": 1, "نفسها": 1, "لدي": 1 };
+        var arTokens = function (t) {
+          var out = {};
+          normAr(t).split(/[\s\/()،]+/).forEach(function (w) { if (w.length >= 3 && !AR_STOP[w]) out[w] = true; });
+          return out;
+        };
+        var correctTokens = arTokens(p.meaningAr);
         var seenMeanings = {};
         seenMeanings[normAr(p.meaningAr)] = true;
         var distractPool = [];
@@ -4077,6 +4089,9 @@ var WRITING_HARD = [
           if (norm(x.p.verb) === norm(p.verb)) return;
           if (isSynonymWord(p.verb, x.p.verb)) return; // synonym's meaning is defensible
           if (seenMeanings[normAr(x.p.meaningAr)]) return;
+          var xt = arTokens(x.p.meaningAr), shares = false;
+          Object.keys(xt).forEach(function (w) { if (correctTokens[w]) shares = true; });
+          if (shares) return; // near-synonym Arabic meaning: defensible
           seenMeanings[normAr(x.p.meaningAr)] = true;
           distractPool.push(x.p.meaningAr);
         });
