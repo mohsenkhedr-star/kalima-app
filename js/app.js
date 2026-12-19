@@ -1023,7 +1023,7 @@
       '<p class="placement-lead">اختبار تحديد مستوى مجاني، وبعده تقرير مفصّل في المهارات الأربع وخطة تحسين أسبوعية شاملة تناسب مستواك — تعرف تبدأ منين بالظبط.</p>' +
       '<div class="placement-steps"><span>1 · اختبار المستوى</span><span>2 · تقرير المهارات الأربع</span><span>3 · خطة تحسين أسبوعية</span></div>' +
       '</div><div class="placement-cta">' +
-      '<a class="btn-placement" href="#/placement">🎯 حدّد مستواك الآن</a>' +
+      '<a class="btn-placement" href="#/placement">🎯 اختبر مستواك في حوالي 7 دقائق</a>' +
       '<small>مجاني — من غير تسجيل مسبق</small>' +
       '</div></div>';
     view.appendChild(placementBox);
