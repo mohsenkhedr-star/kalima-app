@@ -504,8 +504,31 @@
     // at all; it is full of hidden life…") has few non-keyword content
     // words (desert/full) and was capped as salad at 45. A real frame
     // salad adds at most one content word of its own.
-    var salad = coverage >= 0.75 && words.length >= 8 && nonKwContent <= 1 && nonKwContent / Math.max(1, words.length) < 0.22;
-    if (salad) kwScore = Math.min(kwScore, 45);
+    // Rounds audit 2026-12-20 (30 mock attempts): the salad cap also
+    // hit genuine model sentences (\"A man is working on a laptop in
+    // an office. He is typing…\" capped at 45) because keywords cover
+    // nearly every content word, while a bare keyword list scored
+    // 63-75 — an inversion. A frame salad has only generic frame
+    // verbs (am/is/are…); a real sentence carries its own lexical
+    // verbs. A bare list has almost no function words.
+    var FRAME_VERBS = { am: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1, here: 1, there: 1 };
+    var lexicalVerb = words.some(function (w, i) {
+      if (FRAME_VERBS[w] || FUNCTION_WORDS[w] || !hasVerb([w])) return false;
+      // A dangling keyword participle ("…office typing concentrating")
+      // is salad; the same word after an auxiliary ("He is typing")
+      // or a non-keyword verb is a real sentence.
+      if (kwWords[w] && !/^(am|is|are|was|were|be|been|has|have|had|will|would|can|could|should|must)$/.test(words[i - 1] || "")) return false;
+      return true;
+    });
+    var bareList = coverage >= 0.75 && words.length >= 4 &&
+      (functionRatio(words) < 0.12 || (words.length <= 8 && functionRatio(words) < 0.2 && nonKwContent <= 1));
+    var modalFrame = words.some(function (w) { return /^(should|would|could|must|might|may|shall)$/.test(w); });
+    var multiSentence = (String(heard || "").match(/[.!?]/g) || []).length >= 2;
+    var salad = coverage >= 0.75 && words.length >= 8 && nonKwContent <= 1 &&
+      nonKwContent / Math.max(1, words.length) < 0.22 && !lexicalVerb &&
+      !modalFrame && !multiSentence;
+    if (bareList) kwScore = Math.min(kwScore, 35);
+    else if (salad) kwScore = Math.min(kwScore, 45);
     else if (coverage === 1 && words.length >= 8 && hasVerb(words) && gate >= 0.8) kwScore = Math.max(kwScore, 92);
     // Copying the prompt/caller line is not an answer.
     if (promptText && words.length >= 8) {
