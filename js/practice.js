@@ -4434,7 +4434,8 @@ var WRITING_HARD = [
       // slot put a silent-video/mic task at Q1 in mock testing — the
       // exact early friction this ordering exists to remove. All four
       // skills still appear across the full 25.
-      var firstFive = byGentle.slice(0, 5);
+      var firstFive = byGentle.filter(function (q) { return !q.speak && !q.write && !q.passage && !q.reorder; }).slice(0, 5);
+      if (firstFive.length < 5) firstFive = byGentle.slice(0, 5);
       var restQs = qs.filter(function (q) { return firstFive.indexOf(q) === -1; })
         .map(function (q) { return { q: q, k: gentleScore(q) + Math.random() * 18 }; })
         .sort(function (a, b) { return a.k - b.k; })
@@ -4600,8 +4601,8 @@ var WRITING_HARD = [
         stage.appendChild(prog);
         var minsLeft = Math.max(1, Math.ceil(((qs.length - idx) * 7) / qs.length));
         stage.appendChild(mkEl("p", "muted placement-progress-text",
-          "سؤال " + qNum + " من " + qs.length + " · باقي حوالي " + minsLeft +
-          (minsLeft === 1 ? " دقيقة" : " دقائق") + " · " + q.skillAr + " · " +
+          "سؤال " + qNum + " من " + qs.length + " · باقي حوالي " +
+          (minsLeft === 1 ? "دقيقة واحدة" : minsLeft + " دقائق") + " · " + q.skillAr + " · " +
           (CATEGORY_AR[q.category] || q.category || "")));
         // Round 3.14: show this question's level on every question screen
         // (small bilingual label). "المستوى" first, then the level name in
