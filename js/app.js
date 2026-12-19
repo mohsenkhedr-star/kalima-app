@@ -1822,6 +1822,14 @@
     });
   }
 
+  // All world countries/territories in English (embedded, works for everyone, no fetch).
+  var COUNTRIES_EN = ["Afghanistan", "Aland Islands", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Bouvet Island", "Brazil", "British Indian Ocean Territory", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada", "Cape Verde", "Caribbean Netherlands", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo (Democratic Republic)", "Congo (Republic)", "Cook Islands", "Costa Rica", "Cote d'Ivoire", "Croatia", "Cuba", "Curacao", "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Falkland Islands", "Faroe Islands", "Fiji", "Finland", "France", "French Guiana", "French Polynesia", "French Southern Territories", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Heard Island and McDonald Islands", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Isle of Man", "Israel", "Italy", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macau", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "North Macedonia", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn", "Poland", "Portugal", "Puerto Rico", "Qatar", "Reunion", "Romania", "Russia", "Rwanda", "Saint Barthelemy", "Saint Helena", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin", "Saint Pierre and Miquelon", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Sint Maarten", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and the South Sandwich Islands", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Svalbard and Jan Mayen", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "United States Minor Outlying Islands", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Virgin Islands (British)", "Virgin Islands (U.S.)", "Wallis and Futuna", "Western Sahara", "Yemen", "Zambia", "Zimbabwe"];
+  function countryOptionsHtml() {
+    return '<option value="">اختر بلدك (اختياري) / Select your country (optional)</option>' +
+      COUNTRIES_EN.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + "</option>"; }).join("") +
+      '<option value="__other__">أخرى / Other</option>';
+  }
+
   function vAuth() {
     var wrap = el("div", "card form-card");
     wrap.innerHTML =
@@ -1829,7 +1837,8 @@
       (window.Auth && Auth.isDemo ? "<p class='small muted center'>وضع تجريبي: إعدادات Firebase لم تُستكمَل بعد — سيُحفَظ حسابك في هذا المتصفح فقط.</p>" : "") +
       '<div class="tabs"><button class="btn btn-ghost tab-active" id="tab-in" type="button">دخول</button> <button class="btn btn-ghost" id="tab-up" type="button">حساب جديد</button></div>' +
       '<label>الاسم (للحساب الجديد)</label><input id="f-name" placeholder="اسمك" autocomplete="name">' +
-      '<div id="f-country-wrap" hidden><label for="f-country">من أي بلد؟ (اختياري)</label><input id="f-country" placeholder="مثال: مصر" autocomplete="country-name"></div>' +
+      '<div id="f-country-wrap" hidden><label for="f-country">من أي بلد؟ (اختياري)</label><select id="f-country" dir="ltr" style="text-align:left" autocomplete="country-name">' + countryOptionsHtml() + '</select>' +
+      '<div id="f-country-other-wrap" hidden><label for="f-country-other">اكتب بلدك</label><input id="f-country-other" placeholder="اكتب اسم بلدك / Write your country" autocomplete="country-name"></div></div>' +
       '<label>الإيميل</label><input id="f-email" type="email" placeholder="name@email.com" dir="ltr" style="text-align:left" autocomplete="email">' +
       '<label id="f-pass-label">كلمة المرور</label><input id="f-pass" type="password" placeholder="••••••••" dir="ltr" style="text-align:left" autocomplete="current-password">' +
       // Round 3.35 (friend feedback): signup accepted any weak password.
@@ -1881,6 +1890,11 @@
       wrap.querySelector("#f-err").textContent = "";
       refreshPassRules();
     }
+    wrap.querySelector("#f-country").addEventListener("change", function () {
+      var isOther = this.value === "__other__";
+      wrap.querySelector("#f-country-other-wrap").hidden = !isOther;
+      if (isOther) wrap.querySelector("#f-country-other").focus();
+    });
     wrap.querySelector("#tab-in").addEventListener("click", function () { setMode("in"); });
     wrap.querySelector("#tab-up").addEventListener("click", function () { setMode("up"); });
     passInput.addEventListener("input", refreshPassRules);
@@ -1894,6 +1908,7 @@
       var pass = passInput.value;
       var name = wrap.querySelector("#f-name").value;
       var country = wrap.querySelector("#f-country").value;
+      if (country === "__other__") country = wrap.querySelector("#f-country-other").value.trim();
       if (mode === "up" && !passValid(pass)) {
         err.textContent = "كلمة المرور ضعيفة — لازم 8 أحرف على الأقل وفيها حرف ورقم.";
         refreshPassRules();
@@ -2568,8 +2583,8 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=707").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=4.42").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content.json?v=4.75").then(function (r) { return r.json(); }),
+      fetch("data/content2.json?v=4.75").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
@@ -2578,7 +2593,7 @@
         fetch("data/pte2.json?v=4.58").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=4.75").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
