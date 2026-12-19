@@ -3871,7 +3871,8 @@ var WRITING_HARD = [
     var signedInEmail = (window.Auth && Auth.user && Auth.user.email) || "";
     start.innerHTML = "<p>جاهز؟ الأسئلة مبنية على محتوى غني من كل الأقسام، وتقيس المهارات الأربع: الاستماع والتحدث والقراءة والكتابة.</p>" +
       (emailEndpoint
-        ? "<p class='small muted'>اترك بريدك الإلكتروني (اختياري) لنذكّرك إن لم تُكمل الاختبار ونرسل لك تهنئة ونتيجتك عند الإكمال. سنرسل رسالة تأكيد أولًا، ويمكنك إلغاء الاشتراك في أي وقت.</p>" +
+        ? "<p><b>📩 سيب إيميلك عشان نتيجتك وخطة أول 7 أيام توصلك</b></p>" +
+          "<p class='small muted'>اختياري تمامًا — الاختبار بيبدأ من غيره. لو سيبته ووافقت، هنبعت لك تأكيدًا، وتهنئة ونتيجتك عند الإكمال، وتذكيرًا واحدًا بس لو وقفت في النص عشان تكمّل. تقدر تلغي الاشتراك في أي وقت.<br><bdi>Leave your email so your result and first-7-days plan reach you.</bdi></p>" +
           "<p><input type='email' id='pl-email' dir='ltr' placeholder='you@example.com' value='" + esc(signedInEmail) + "' style='max-width:320px;width:100%'></p>" +
           "<p class='small pl-consent-row'><label class='pl-consent-label'><input type='checkbox' id='pl-email-consent'> أوافق على تلقّي رسائل KALIMA الخاصة باختبار المستوى</label></p>"
         : "") +
@@ -4389,10 +4390,10 @@ var WRITING_HARD = [
     // where they stopped. Draft stays on this device only.
     var PL_DRAFT_KEY = "kalima_placement_draft";
     var PL_ENCOURAGE = {
-      5: "🌟 بداية قوية! وصلت للسؤال 5 من 25 — كمّل، نتيجتك وخطة أول 7 أيام بتقرب.<br><bdi>You're on your way!</bdi>",
-      10: "🔥 أحسنت! السؤال 10 من 25 — قطعت شوطًا كبيرًا، والباقي أقل مما فات.<br><bdi>Keep going!</bdi>",
-      15: "💪 تجاوزت النصف! السؤال 15 من 25 — مستواك الحقيقي بيبان، كمّل للنهاية.<br><bdi>More than halfway!</bdi>",
-      20: "🏁 قربت جدًا! السؤال 20 من 25 — باقي 5 أسئلة بس وتشوف نتيجتك وخطتك.<br><bdi>Almost there!</bdi>"
+      5: "🌟 بداية قوية! وصلت للسؤال 5 من 25 — إنت ماشي كويس، كمّل ونتيجتك وخطة أول 7 أيام بتقرب.<br><bdi>You are doing great — keep going!</bdi>",
+      10: "🔥 أحسنت! السؤال 10 من 25 — إنت ماشي كويس جدًا وقطعت شوطًا كبيرًا، والباقي أقل مما فات.<br><bdi>You are doing great — keep going!</bdi>",
+      15: "💪 تجاوزت النصف! السؤال 15 من 25 — إنت ماشي كويس ومستواك الحقيقي بيبان، كمّل للنهاية.<br><bdi>You are doing great — more than halfway!</bdi>",
+      20: "🏁 قربت جدًا! السؤال 20 من 25 — إنت ماشي كويس، باقي 5 أسئلة بس وتشوف نتيجتك وخطتك.<br><bdi>You are doing great — almost there!</bdi>"
     };
     var placementEncouraged = {};
     function plLoadDraft() {
