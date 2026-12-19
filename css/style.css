@@ -1020,3 +1020,37 @@ footer.site .muted { color: inherit; opacity: .88; }
 /* Placement encouragement + resume (Mohsen 2026-12-18 23:07) */
 .placement-encourage { background: var(--gold-soft); border: 2px solid var(--gold-2); color: var(--teal); border-radius: 12px; padding: .7rem 1rem; margin: 0 0 .8rem; font-weight: 700; text-align: center; line-height: 1.7; }
 .placement-resume { border: 2px solid var(--gold-2); }
+
+/* Homepage placement box layout fix (2026-12-20): the old two-column
+   grid gave the nowrap CTA an `auto` column (~700px on wide screens),
+   squeezing the Arabic text into a narrow column beside a mostly
+   empty gold box (and clipping it on mobile). Text now flows full
+   width with the CTA on its own row underneath; the big golden K
+   stays clearly visible at the far side, clear of the text and CTA. */
+.placement-hero{padding:clamp(1.4rem,3.5vw,2.4rem);
+  padding-inline-end:clamp(11rem,22vw,16rem)}
+.placement-hero::after{width:clamp(150px,17vw,230px);
+  height:clamp(176px,20vw,270px);inset-inline-end:1.4rem;opacity:1}
+.placement-inner{display:block;max-width:46rem}
+.placement-badge{white-space:nowrap}
+.placement-hero h2{font-size:clamp(2.1rem,4.5vw,3.2rem)}
+.placement-lead{max-width:none;line-height:1.75;text-wrap:balance}
+.placement-steps span{white-space:nowrap}
+.placement-cta{margin-top:1.25rem;text-align:start}
+.btn-placement{width:min(620px,100%);justify-content:center;
+  white-space:normal;text-align:center;line-height:1.45;
+  font-size:clamp(1.3rem,2.2vw,1.5rem);padding:.75em 1.2em}
+.placement-cta small{width:min(620px,100%);text-align:center}
+@media(max-width:820px){
+  .placement-hero{padding:1.35rem 1.15rem 1.5rem}
+  .placement-hero::after{width:104px;height:122px;
+    inset-inline-end:10px;opacity:.3}
+  .placement-inner{max-width:none}
+  .placement-hero h2{font-size:clamp(1.85rem,8.5vw,2.1rem)}
+  .placement-lead{font-size:1.08rem}
+  .placement-steps{gap:.45rem}
+  .placement-steps span{font-size:.95rem;padding:.3em .8em}
+  .placement-cta{margin-top:1.1rem}
+  .btn-placement{width:100%;font-size:1.2rem;padding:.8em .9em}
+  .placement-cta small{width:100%}
+}
