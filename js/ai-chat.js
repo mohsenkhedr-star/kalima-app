@@ -72,7 +72,13 @@
     // 47% because the model says "manager" — boss IS a manager here.
     manager: ["boss", "supervisor"], boss: ["manager", "supervisor"],
     team: ["colleagues", "staff", "everyone", "coworkers", "co-workers"],
-    whole: ["entire", "all"], front: ["before"] };
+    whole: ["entire", "all"], front: ["before"],
+    // Run 20: "build up my strength and get in better shape" scored
+    // 63% — stronger/fit groups did not credit strength/shape.
+    stronger: ["strength", "build up my strength", "build strength", "more strength"],
+    fit: ["in shape", "in better shape", "get in shape", "fitness"],
+    fitter: ["in shape", "in better shape", "get in shape", "fitness"],
+    first: ["never been here before", "first time", "new here"] };
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
@@ -198,7 +204,13 @@
     [/\b(a week|a month|a year) it is\b/gi, "$1; it is", "جملتان منفصلتان بفاصلة منقوطة: three times a week; it is no problem"],
     [/\bi (child|student|teacher|boy|girl)\b/gi, "I was a $1", "نقول I was a child — لا نحذف الفعل وa"],
     [/\b(i|he|she|they|we|you) no (tired|give|go|like|want|know|have|feel|get)\b/gi, "$1 do not $2", "النفي بـ don't/doesn't — لا نقول I no tired"],
-    [/\b(two|three|four|five|\d+) (worker|man|woman|child|student|teacher|boy|girl)\b/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two workers)"]
+    [/\b(two|three|four|five|\d+) (worker|man|woman|child|student|teacher|boy|girl)\b/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two workers)"],
+    // Run 20: correction itself was ungrammatical — "Me plan come three
+    // times a week after work gym every week three."
+    [/^me (plan|want|need|like|go|come|think)\b/gi, "I $1", "في أول الجملة نقول I لا me (I plan to come)"],
+    [/\bplan (come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to come — لا نحذف to"],
+    [/\bafter work gym\b/gi, "after work", "نقول after work وحدها، أو at the gym بعدها بترتيب كامل"],
+    [/\b(every week|every day|every month) (two|three|four|five|\d+)\.?\s*$/gi, "", "لا نكرر عدد المرات في آخر الجملة — three times a week تكفي"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -213,6 +225,7 @@
       r[0].lastIndex = 0;
     });
     out = out.replace(/\u0001(\d+)\u0002/g, function (m, i) { return protectedSpans[Number(i)]; });
+    out = out.replace(/\s+([.!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
     out = out.replace(/\bi\b/g, "I");
     if (out) out = out.charAt(0).toUpperCase() + out.slice(1);
     if (out && !/[.!?]$/.test(out)) out += ".";
