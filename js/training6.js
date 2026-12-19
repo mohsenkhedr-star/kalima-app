@@ -702,6 +702,7 @@
               .replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to")
               .replace(/\bwell known\b/g, "famous")
               .replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken")
+              .replace(/\b([a-z]+) (is|are) (my|your|her|our|their) \1\b/g, function (m, n, be, p) { return n + " " + be + " " + ({ my: "mine", your: "yours", her: "hers", our: "ours", their: "theirs" })[p]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+ed) by (them|him|her|us|me)( themselves| himself| herself| ourselves| myself)?\b/g, function (m, n, be, v, p, r) { return ({ them: "they", him: "he", her: "she", us: "we", me: "i" })[p] + " " + v + " the " + n + (r || ""); })
               .replace(/\bconstruction of\b/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time")
               .replace(/\b(mother and father|father and mother|mum and dad|mom and dad)\b/g, "parents")
               .replace(/\b(both|all) of\b/g, "$1").trim().split(" ").filter(Boolean)
