@@ -297,9 +297,33 @@
     "afraid": ["scared", "frightened", "terrified"],
     "heights": ["height", "high places", "up high", "balcony", "balconies", "tall building"],
     "panic": ["nervous", "anxious", "pulse races", "heart beats", "heart races", "tremble", "dizzy"],
-    "overcome": ["get over", "face it", "deal with it", "conquer"]
+    "overcome": ["get over", "face it", "deal with it", "conquer"],
+    // Run 20: phone "having trouble getting into the online meeting —
+    // it keeps rejecting my link" scored 42% (group: trouble joining);
+    // challenge60 family paraphrase missed live-together (share a flat).
+    "problem joining": ["trouble getting in", "trouble getting into", "cannot get in", "cannot get into", "keeps rejecting", "rejecting my link", "link does not work", "link is not working"],
+    "trouble joining": ["trouble getting in", "trouble getting into", "problem joining", "cannot get in", "cannot get into", "keeps rejecting", "rejecting my link"],
+    "difficulty joining": ["trouble getting in", "trouble getting into", "problem joining", "cannot get into"],
+    "joining": ["getting in", "getting into", "connecting"],
+    "live together": ["share a flat", "share an apartment", "share a house", "live in the same flat", "live in the same apartment", "under one roof"],
+    "at home": ["in our flat", "in our apartment", "in our house", "share a flat", "share an apartment"],
+    "home": ["flat", "apartment", "house"],
+    "stronger": ["strength", "build up my strength", "build strength", "more strength"],
+    "fit": ["in shape", "in better shape", "get in shape", "fitness"],
+    "fitter": ["in shape", "in better shape", "get in shape", "fitness"]
   };
   function groupHit(t, group) {
+    // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
+    // (this is Fatima / Fatima speaking / my name is Fatima).
+    var intro = (group || []).some(function (f) {
+      var m = String(f).toLowerCase().match(/^(?:this is|my name is) ([a-z]+)$/) ||
+              String(f).toLowerCase().match(/^([a-z]+) speaking$/);
+      if (!m) return false;
+      var name = m[1];
+      return ["it is " + name, name + " here", "i am " + name, name + " speaking", "this is " + name, "my name is " + name]
+        .some(function (v) { return t.indexOf(" " + norm(v).trim() + " ") !== -1; });
+    });
+    if (intro) return true;
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) {
       var syn = SYN[String(f).toLowerCase()];
@@ -432,6 +456,8 @@
     has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) time\b/, "بعد عدد أكبر من واحد نقول times لا time (three times)");
     has(/\btimes (week|month|year|day)\b/, "نقول three times a week — لا نحذف a");
     has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
+    has(/^\s*me (plan|want|need|like|go|come|think)\b/, "في أول الجملة نقول I لا me (I plan to come)");
+    has(/\bplan (come|go|visit|join|start)\b/, "نقول plan to come — لا نحذف to");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -443,7 +469,10 @@
     if (words.length < 7) return "";
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
     var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
-    if (funcRatio < 0.08 || (funcRatio < 0.12 && !hasSubject))
+    // Run 20: an 88-word keyword-stuffed family answer (content 100%)
+    // scored 60, 3 points under a fluent paraphrase — its function-word
+    // ratio sat above the old 0.12 line. Real sentences run ~0.3+.
+    if (funcRatio < 0.15 || (funcRatio < 0.2 && !hasSubject))
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I think this is important because…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     return "";
   }
