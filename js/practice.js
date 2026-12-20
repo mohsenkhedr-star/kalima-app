@@ -1562,14 +1562,18 @@
   function speakOpenGuideHtml(kind, keywords, heard) {
     if (!keywords || !keywords.length) return "";
     var heardN = " " + norm(heard || "") + " ";
+    var seenChip = {};
     var chips = keywords.map(function (k) {
       var matched = null;
       if (Array.isArray(k)) {
         for (var ai = 0; ai < k.length && !matched; ai++) matched = keywordMatchedForm(heard || "", k[ai]);
       } else matched = keywordMatchedForm(heard || "", k);
       var label = matched || (Array.isArray(k) ? k[0] : k);
+      var chipKey = String(label).toLowerCase();
+      if (seenChip[chipKey]) return "";
+      seenChip[chipKey] = true;
       return "<span class='kw-chip " + (matched ? "kw-hit" : "kw-miss") + " ltr'>" + (matched ? "✓ " : "✗ ") + esc(label) + "</span>";
-    }).join(" ");
+    }).filter(Boolean).join(" ");
     var tipAr = kind === "image"
       ? "ابنِ وصفك بترتيب ثابت كما في النموذج: أين المكان ومن فيه، ثم ماذا يحدث، ثم تفصيلة أخيرة. واحرص على ذكر الكلمات المفتاحية أعلاه — هي ما تُحتسب درجتك عليه."
       : "ابنِ إجابتك على ثلاث خطوات كما في النموذج: افتتح بالموقف أو الاعتذار، ثم اذكر التفاصيل الأساسية، ثم اختم باقتراح أو خطوة تالية واضحة. واحرص على ذكر الكلمات المفتاحية أعلاه — هي ما تُحتسب درجتك عليه.";
@@ -4432,7 +4436,7 @@ var WRITING_HARD = [
             q.video = vids.filter(function (u) { return /640_360|960_540|1280_720|1920_1080/.test(u); })[0] || item.video;
             q.poster = item.poster || "";
           }
-          if (bc.cat === "silent-video") q.prompt = "شاهد الفيديو الصامت (10 ثوانٍ)، ثم صِف الموقف بصوتك:";
+          if (bc.cat === "silent-video") q.prompt = "شاهد الفيديو الصامت (فيديو قصير)، ثم صِف الموقف بصوتك:";
           if (bc.cat === "phone-call") {
             q.callerLine = item.promptEn;
             q.prompt = "مكالمة تليفونية: استمع إلى كلام المتصل بالأسفل، ثم ردّ عليه بجملة كاملة مناسبة للموقف — بصوتك أو بالكتابة:";
@@ -5058,7 +5062,7 @@ var WRITING_HARD = [
             vid.controls = true;
             vid.style.cssText = "width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px";
             box.appendChild(vid);
-            var vidBtn = mkEl("button", "btn btn-teal", "▶ تشغيل الفيديو الصامت (10 ثوانٍ)");
+            var vidBtn = mkEl("button", "btn btn-teal", "▶ تشغيل الفيديو الصامت (فيديو قصير)");
             vidBtn.addEventListener("click", function () {
               vid.currentTime = 0; vid.play();
               setTimeout(function () { vid.pause(); }, 10000);
@@ -6242,7 +6246,7 @@ var WRITING_HARD = [
           if (item.poster) ev2.poster = item.poster;
           ev2.style.cssText = "width:100%;aspect-ratio:16/9;background:#000;border-radius:12px";
           card.appendChild(ev2);
-          var evb = mkEl("button", "btn btn-teal", "▶ تشغيل الفيديو الصامت (10 ثوانٍ)");
+          var evb = mkEl("button", "btn btn-teal", "▶ تشغيل الفيديو الصامت (فيديو قصير)");
           evb.addEventListener("click", function () {
             ev2.currentTime = 0; ev2.play();
             setTimeout(function () { ev2.pause(); }, 10000);
