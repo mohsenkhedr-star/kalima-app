@@ -104,7 +104,10 @@
     // Run 26: shades/grins paraphrase under-credited (41%).
     sunglasses: ["shades", "dark glasses"], smiling: ["grinning", "grins", "grin", "beaming"],
     dancing: ["moving her body", "moving his body", "swaying", "grooving"],
-    music: ["song", "tune", "beat"], hat: ["cap", "headwear"] };
+    music: ["song", "tune", "beat"], hat: ["cap", "headwear"],
+    // Run 30: "calm and focused" missed enjoying/relaxed point.
+    relaxed: ["calm", "peaceful", "at ease"], enjoying: ["calm", "content", "happy"],
+    happy: ["calm", "content", "enjoying"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
@@ -183,7 +186,7 @@
     var t = norm(text), words = t.trim() ? t.trim().split(" ") : [];
     var groups = (item && item.keywords) || [];
     var hit = [], missed = [], hitLabels = [];
-    groups.forEach(function (g) { var m = groupHit(t, g); if (m) { hit.push(g); hitLabels.push(m); } else missed.push(g); });
+    groups.forEach(function (g) { var m = groupHit(t, g); if (m) { hit.push(g); if (hitLabels.indexOf(m) === -1) hitLabels.push(m); } else missed.push(g); });
     var content = groups.length ? hit.length / groups.length : 0;
     var funcRatio = words.length ? words.filter(function (w) { return FUNC[w]; }).length / words.length : 0;
     var hasVerb = words.some(function (w) {
@@ -201,7 +204,10 @@
     // Run 16: a bare keyword list displayed المحتوى 100%, above a correct
     // paraphrase. Points mentioned without sentences are only partly
     // credited as content, exactly as the total already treated them.
-    var fragment = words.length >= 8 && funcRatio < 0.08;
+    // Run 30: repeated keyword list + "I likes she don't" scored 64%
+    // content 100% — repetition pushed funcRatio over the old gate.
+    var distinctRatio = words.length ? Object.keys(words.reduce(function (o, w) { o[w] = 1; return o; }, {})).length / words.length : 1;
+    var fragment = words.length >= 8 && (funcRatio < 0.08 || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22));
     var effContent = fragment ? Math.min(content, 0.4) : content;
     var score = Math.round(100 * gate * (0.55 + 0.45 * effContent) * (0.60 * effContent + 0.25 * fluency + 0.15 * range));
     // Grammar gate (human test run 6): a description full of agreement
@@ -244,7 +250,7 @@
           '<h2 class="section-title">🎙️ صِف الموقف · <span class="ltr">Describe the Situation</span></h2>' +
           '<p class="en-sub">Speaking — watch the silent video, then describe what you saw.</p>' +
           '<div class="card">' +
-          '<p>شاهد الفيديو القصير (<b>10 ثوانٍ، بدون صوت</b>) من موقف حقيقي واضح وبسيط، ثم صِف الموقف بصوتك بالإنجليزية: ' +
+          '<p>شاهد الفيديو القصير (<b>بدون صوت</b>) من موقف حقيقي واضح وبسيط، ثم صِف الموقف بصوتك بالإنجليزية: ' +
           'من في المشهد؟ أين هم؟ ماذا يحدث؟ وكيف يشعرون؟ عندك <b>' + items.length + ' موقفًا</b> للتدريب.</p>' +
           '<p class="muted small">الدرجة بمعايير امتحان حقيقي: المحتوى 60% (أي صياغة صحيحة تُحتسب — لا توجد إجابة واحدة محفوظة)، ' +
           'الطلاقة والترابط 25%، وتنوّع اللغة 15%.</p>' +
@@ -252,7 +258,7 @@
           '<button type="button" class="btn ' + (mode === "write" ? "btn-gold" : "btn-ghost") + '" data-m="write">✍️ اكتب بدلًا من ذلك (Writing)</button></div>' +
           '<p class="muted small">الموقف ' + (idx + 1) + ' من ' + items.length + ' · المستوى ' + esc(item.level) + '</p>' +
           '<video class="sv-video" preload="metadata" playsinline muted poster="' + esc(item.poster || "") + '"></video>' +
-          '<div><button type="button" class="btn btn-gold sv-play">▶ تشغيل الفيديو الصامت (10 ثوانٍ)</button> ' +
+          '<div><button type="button" class="btn btn-gold sv-play">▶ تشغيل الفيديو الصامت القصير</button> ' +
           '<button type="button" class="btn btn-ghost sv-next">موقف آخر ↻</button></div>' +
           '<p class="sv-q ltr" dir="ltr">Describe the situation that you have seen in the video.</p>' +
           '<p class="muted">صِف الموقف الذي رأيته في الفيديو.</p>' +
