@@ -590,7 +590,7 @@
     var phraseFolded = words(clip.question.phrase || "").length;
     var phraseWritten = String(clip.question.phrase || "").trim().split(/\s+/).filter(Boolean).length;
     var phraseWords = phraseWritten + (phraseFolded !== phraseWritten
-      ? " كلمات مكتوبة — الاختصار (كلمتان مدمجتان في كلمة واحدة) يُحسب كلمتين في الدرجة"
+      ? " كلمات مكتوبة، وتُحسب " + phraseFolded + " في الدرجة لأن الاختصار كلمتان مدمجتان في كلمة واحدة"
       : "");
 
     var h = '<div><span class="news-badge" style="background:#6d28d9">' + esc(clip.kindAr) + '</span> ' +
