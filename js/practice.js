@@ -549,7 +549,7 @@
   }
   // Topic vocabulary of a prompt/source text: distinct content words.
   var TOPIC_STOP = {};
-  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person really think thinks thought many much more most other others also first second".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
+  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
   function topicWordsOf(text) {
     var seen = {}, out = [];
     wordsOf(text).forEach(function (w) {
@@ -2665,7 +2665,7 @@ var WRITING_HARD = [
       var sw = wordsOf(x);
       return sw.length >= 4 && hasVerb(sw) && functionRatio(sw) >= 0.1;
     }).length;
-    if (prompt.singleSentenceOk && n >= 8) substantive = Math.max(substantive, 2);
+    if (prompt.singleSentenceOk && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.1) substantive = Math.max(substantive, 2); // run29: verbless salad must not count substantive
     var lengthFactor = Math.min(1, n / (prompt.minWords || 12));
     var sentenceFactor = substantive >= 2 ? 1 : substantive === 1 ? 0.85 : 0;
     var funcFactor = Math.min(1, functionRatio(wordsArr) / 0.25);
@@ -2717,6 +2717,7 @@ var WRITING_HARD = [
     if (repeatM && ["very", "ha", "no"].indexOf(repeatM[1]) === -1) {
       errors.push({ ar: "كلمة مكررة: «" + repeatM[0] + "»", en: "Repeated word: “" + repeatM[0] + "”" });
     }
+    if (n >= 6 && (!hasVerb(wordsArr) || functionRatio(wordsArr) < 0.05)) errors.push({ ar: "لا يوجد فعل في إجابتك — اكتب جملة كاملة فيها فعل، لا قائمة كلمات.", en: "No verb in your answer — write a complete sentence with a verb, not a word list." });
     var grammarScore = errors.length === 0 ? 100 : errors.length === 1 ? 60 : 25;
     // Sentence structure — count + length variety + capitalisation.
     var sentLens = sentences.map(function (s) { return wordsOf(s).length; });
@@ -2724,7 +2725,7 @@ var WRITING_HARD = [
     var runOn = sentences.some(function (s) { return wordsOf(s).length > 35 && s.indexOf(",") === -1; });
     var structScore;
     if (!sentences.length) structScore = 0;
-    else if (prompt.singleSentenceOk) structScore = (sentences.length === 1 && n >= 8) ? 100 : (sentences.length === 1 ? 50 : 45);
+    else if (prompt.singleSentenceOk) structScore = (sentences.length === 1 && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.1) ? 100 : (sentences.length === 1 && hasVerb(wordsArr) ? 50 : 25);
     else if (sentences.length === 1) structScore = n >= 12 ? 65 : 35;
     else {
       structScore = 100;
@@ -2739,7 +2740,7 @@ var WRITING_HARD = [
     score = Math.min(score, Math.round(25 + 75 * gate));
     // Off-topic SWT/Essay caps overall too: form points alone cannot
     // carry an answer that does not address the prompt/source.
-    if (topicFactor != null) score = Math.min(score, Math.round(40 + 60 * topicFactor));
+    if (topicFactor != null) score = Math.min(score, Math.round(20 + 80 * topicFactor)); // run29: off-topic pizza scored 60 via 1 generic hit
     // Keyword prompt with (near-)zero content: form points alone
     // must not carry an off-topic answer (audit: off-topic 49-60).
     if (kws.length) score = Math.min(score, Math.round(35 + 65 * (contentScore / 100)));
@@ -6150,7 +6151,7 @@ var WRITING_HARD = [
           // content falls back to length vs [min, max]; a summary is one
           // sentence by design (singleSentenceOk), an essay is not.
           var r = scoreWriting(ta.value, { keywords: [], minWords: min, maxWords: max, singleSentenceOk: !isEssay,
-            topicText: (item.titleEn || "") + " " + (item.promptEn || ""), topicHitsNeeded: isEssay ? 5 : 3 });
+            topicText: (item.titleEn || "") + " " + (item.promptEn || ""), topicHitsNeeded: isEssay ? 5 : 4 });
           fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> (" + n + " كلمة — المطلوب " + min + "–" + max + ")" + rubricHtml(r) +
             "<p class='explain-en ltr'>Preliminary score: <b>" + r.score + "%</b> (" + n + " words — required " + min + "–" + max + ")" + rubricHtml(r, "en") + "</p>";
           fb.className = "quiz-feedback";
