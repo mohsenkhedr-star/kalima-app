@@ -247,6 +247,9 @@
     // Run 28: "I records every purchase in app because small amounts
     // adds up" scored 85% labelled correct — none of the 3 errors hit a rule.
     [/\b(amounts|costs|expenses|bills|items|things|prices|products|goods|savings|payments|charges) (adds|goes|comes|makes|takes|gets|seems|looks|feels|works|matters|costs|helps)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (small amounts add up)"],
+    // Run 30: "in half hour, I likes you hurry" correction stayed unnatural.
+    [/\bin half hour\b/gi, "in half an hour", "نقول in half an hour — لا نحذف an"],
+    [/\b(i|we) like (you|him|her|them) (hurry|go|come|wait|drive|take|leave)\b/gi, "$1 would like $2 to $3", "نقول I would like you to hurry — لا نقول I like you hurry"],
     [/\b(in|on) (app|notebook)\b/gi, function(m,a,n){return a+" "+(n.toLowerCase()==="app"?"an app":"a notebook");}, "قبل الاسم المفرد نحتاج a/an (in an app / in a notebook)"]
   ];
   function correctSentence(text) {
