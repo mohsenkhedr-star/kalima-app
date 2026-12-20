@@ -4693,11 +4693,22 @@ var WRITING_HARD = [
         var flagBtn = mkEl("button", "btn btn-ghost flag-btn" + (flags[idx] ? " flagged" : ""),
           flags[idx] ? "🚩 مُعلَّم للمراجعة — اضغط للإلغاء" : "🚩 علّم السؤال للمراجعة · Flag");
         flagBtn.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
-        flagBtn.addEventListener("click", function () {
-          if (flags[idx]) delete flags[idx]; else flags[idx] = true;
+        // Run 28: top and bottom flag copies desynced (pressed state on
+        // one only). One sync function updates both copies.
+        var bottomFlagRef = null;
+        function syncFlagUI() {
           flagBtn.className = "btn btn-ghost flag-btn" + (flags[idx] ? " flagged" : "");
           flagBtn.textContent = flags[idx] ? "🚩 مُعلَّم للمراجعة — اضغط للإلغاء" : "🚩 علّم السؤال للمراجعة · Flag";
           flagBtn.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
+          if (bottomFlagRef) {
+            bottomFlagRef.className = "btn btn-ghost bottom-flag-btn" + (flags[idx] ? " flagged" : "");
+            bottomFlagRef.textContent = flags[idx] ? "🚩 مُعلَّم" : "🚩 علّم · Flag";
+            bottomFlagRef.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
+          }
+        }
+        flagBtn.addEventListener("click", function () {
+          if (flags[idx]) delete flags[idx]; else flags[idx] = true;
+          syncFlagUI();
           saveDraft();
         });
         tools.appendChild(flagBtn);
@@ -4739,8 +4750,10 @@ var WRITING_HARD = [
               if (skips[si].textContent.indexOf("تخطَّ هذا السؤال") !== -1 && !skips[si].disabled) { skips[si].click(); return; }
             }
           });
-          var bottomFlag = mkEl("button", "btn btn-ghost bottom-flag-btn", flags[idx] ? "🚩 مُعلَّم" : "🚩 علّم · Flag");
-          bottomFlag.addEventListener("click", function () { flagBtn.click(); bottomFlag.textContent = flags[idx] ? "🚩 مُعلَّم" : "🚩 علّم · Flag"; });
+          var bottomFlag = mkEl("button", "btn btn-ghost bottom-flag-btn" + (flags[idx] ? " flagged" : ""), flags[idx] ? "🚩 مُعلَّم" : "🚩 علّم · Flag");
+          bottomFlag.setAttribute("aria-pressed", flags[idx] ? "true" : "false");
+          bottomFlagRef = bottomFlag;
+          bottomFlag.addEventListener("click", function () { flagBtn.click(); });
           bottomBar.appendChild(bottomFlag);
           bottomBar.appendChild(bottomSkip);
           bottomBar.appendChild(bottomNext);
