@@ -813,7 +813,24 @@
         return (arHas(answers[a], pair[1]) && arHas(guess, pair[0]) && !arHas(guess, pair[1])) ||
                (arHas(answers[a], pair[0]) && arHas(guess, pair[1]) && !arHas(guess, pair[0]));
       });
-      if (numsOk && !opposite && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      // Run 27: scrambled keywords «الطقس عرق في أتصبب هذا جامد حر»
+      // passed like a correct sentence. Arabic allows fronting
+      // («في هذا الطقس أتصبب عرقًا»), so require only that at least
+      // half the matched words keep their stored relative order
+      // (longest increasing subsequence) when 3+ words matched.
+      var orderOkAr = true;
+      if (matched >= 3) {
+        var pos = {}, seq = [], seenG = {};
+        arContentWords(answers[a]).forEach(function (w, i) { if (pos[w] === undefined) pos[w] = i; });
+        arContentWords(guess).forEach(function (w) {
+          if (pos[w] !== undefined && !seenG[w]) { seenG[w] = true; seq.push(pos[w]); }
+        });
+        var lis = seq.map(function () { return 1; }), bestLis = seq.length ? 1 : 0;
+        for (var x = 0; x < seq.length; x++) for (var y = 0; y < x; y++)
+          if (seq[y] < seq[x] && lis[y] + 1 > lis[x]) { lis[x] = lis[y] + 1; if (lis[x] > bestLis) bestLis = lis[x]; }
+        orderOkAr = bestLis / seq.length >= 0.5;
+      }
+      if (numsOk && !opposite && orderOkAr && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }
@@ -2661,13 +2678,13 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=4.96").then(function (r) { return r.json(); }),
+      fetch("data/content.json?v=4.99").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=4.35").then(function (r) { return r.json(); }),
+        fetch("data/pte.json?v=4.99").then(function (r) { return r.json(); }),
         fetch("data/pte2.json?v=4.58").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
