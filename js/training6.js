@@ -355,7 +355,14 @@
     "sale": ["reduced", "discount", "discounted", "on offer", "special offer"],
     "in stock": ["available", "left", "in store"],
     "blue coat in the sale": ["reduced blue coat", "blue coat reduced", "blue coat that is reduced"],
-    "blue coat on sale": ["reduced blue coat", "blue coat reduced"]
+    "blue coat on sale": ["reduced blue coat", "blue coat reduced"],
+    // Run 30 final re-test: preventive-healthcare paraphrase content
+    // 75% (check-ups / stopping problems / hospital care uncredited).
+    "preventive healthcare": ["prevention", "stopping problems before they start", "check-ups", "check ups", "vaccinations", "preventive care"],
+    "screening": ["check-ups", "check ups", "regular checks", "tests"],
+    "early detection": ["catch risks early", "catch early", "detect early", "found early"],
+    "treatment": ["hospital care", "care", "treating", "proper care"],
+    "hospitals": ["hospital"], "reactive system": ["only reacts", "reacts to emergencies", "waiting until"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
