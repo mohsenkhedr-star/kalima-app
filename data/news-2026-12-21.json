@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-21-01",
+  "date": "2026-12-21",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Australian property prices forecast to fall further",
+  "headlineAr": "توقّع تراجع أسعار العقارات في أستراليا بوتيرة أكبر",
+  "summaryEn": "A leading economist has warned that Australia's property market downturn will become deeper, with price falls of 11 per cent forecast. The warning compares the size of the downturn with earlier periods, saying people must go back to the 1950s to find a similarly large fall.",
+  "summaryAr": "حذّر اقتصادي بارز من أن تراجع سوق العقارات في أستراليا سيزداد عمقًا، مع توقّع انخفاض الأسعار بنسبة 11 في المئة. وقارن التحذير حجم هذا التراجع بفترات سابقة، مشيرًا إلى أنه يتعيّن الرجوع إلى خمسينيات القرن الماضي للعثور على انخفاض مماثل في الحجم.",
+  "phrases": [
+   {
+    "en": "downturn",
+    "ar": "تراجع / انكماش",
+    "note": "A period when business or prices become weaker."
+   },
+   {
+    "en": "forecast",
+    "ar": "توقّع",
+    "note": "A statement about what is likely to happen in the future."
+   },
+   {
+    "en": "price fall",
+    "ar": "انخفاض الأسعار",
+    "note": "A decrease in the price of something."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/lifestyle/property-market-downturn-to-deepen-with-11-per-cent-price-falls-forecast-c-23324295"
+ },
+ {
+  "id": "NEWS-2026-12-21-02",
+  "date": "2026-12-21",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "US Senate passes tighter chip export controls",
+  "headlineAr": "مجلس الشيوخ الأمريكي يقرّ قيودًا أشدّ على تصدير الرقائق",
+  "summaryEn": "United States senators have passed three bills to tighten controls on chip exports after the Nvidia scandal. The move could lead to retaliation from China and a new rise in trade tensions between the two powers, according to the report.",
+  "summaryAr": "أقرّ أعضاء مجلس الشيوخ الأمريكي ثلاثة مشروعات قوانين لتشديد القيود على تصدير الرقائق بعد فضيحة Nvidia. وقد تؤدي هذه الخطوة إلى ردّ من الصين وتصاعد جديد في التوترات التجارية بين القوتين، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "export controls",
+    "ar": "قيود على التصدير",
+    "note": "Rules that limit what can be sold to other countries."
+   },
+   {
+    "en": "to tighten",
+    "ar": "يشدّد",
+    "note": "To make rules stricter."
+   },
+   {
+    "en": "trade tensions",
+    "ar": "توترات تجارية",
+    "note": "Disagreements between countries about trade."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal"
+ },
+ {
+  "id": "NEWS-2026-12-21-03",
+  "date": "2026-12-21",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "More than 60 Palestinians arrested in West Bank raids",
+  "headlineAr": "اعتقال أكثر من 60 فلسطينيًا في مداهمات بالضفة الغربية",
+  "summaryEn": "More than 60 Palestinians were arrested during Israeli raids in the occupied West Bank. The arrests happened at the same time as a series of settler attacks across the territory, while France condemned what it called acts of terror.",
+  "summaryAr": "اعتُقل أكثر من 60 فلسطينيًا خلال مداهمات إسرائيلية في الضفة الغربية المحتلة. ووقعت الاعتقالات بالتزامن مع سلسلة من هجمات المستوطنين في أنحاء المنطقة، بينما أدانت فرنسا ما وصفته بأعمال إرهابية.",
+  "phrases": [
+   {
+    "en": "raid",
+    "ar": "مداهمة",
+    "note": "A sudden attack or police operation."
+   },
+   {
+    "en": "occupied",
+    "ar": "محتلّ",
+    "note": "Controlled by a foreign army."
+   },
+   {
+    "en": "to condemn",
+    "ar": "يدين",
+    "note": "To say strongly that something is wrong."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/more-than-60-palestinians-arrested-in-israeli-raids-on-occupied-west-bank?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-21-04",
+  "date": "2026-12-21",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Hundreds arrested in French cost-of-living protests",
+  "headlineAr": "اعتقال المئات في احتجاجات فرنسا على غلاء المعيشة",
+  "summaryEn": "French police arrested 662 people across the country after protesters ignored bans and took part in demonstrations about the cost of living. The protests show continuing public anger about everyday prices and household expenses in France.",
+  "summaryAr": "اعتقلت الشرطة الفرنسية 662 شخصًا في أنحاء البلاد بعد أن تجاهل محتجون قرارات الحظر وشاركوا في مظاهرات بشأن غلاء المعيشة. وتُظهر الاحتجاجات استمرار الغضب الشعبي من أسعار الاحتياجات اليومية ونفقات الأسر في فرنسا.",
+  "phrases": [
+   {
+    "en": "cost of living",
+    "ar": "كلفة المعيشة",
+    "note": "The money needed for basic daily life."
+   },
+   {
+    "en": "to defy a ban",
+    "ar": "يتحدّى حظرًا",
+    "note": "To refuse to obey an official prohibition."
+   },
+   {
+    "en": "demonstration",
+    "ar": "مظاهرة",
+    "note": "A public protest by a group of people."
+   }
+  ],
+  "sourceName": "Sky News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889"
+ },
+ {
+  "id": "NEWS-2026-12-21-05",
+  "date": "2026-12-21",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "England's healthier-food plan may be dropped",
+  "headlineAr": "خطة إنجلترا للغذاء الصحي قد تُلغى",
+  "summaryEn": "A government plan in England to make retailers sell healthier food may be dropped after opposition from industry lobbyists. Ministers had promised targets for supermarkets and food outlets to increase sales of nutritious products and reveal how much unhealthy food they sell.",
+  "summaryAr": "قد تُلغى خطة حكومية في إنجلترا لإلزام متاجر التجزئة ببيع غذاء صحي أكثر، بعد معارضة جماعات ضغط في القطاع. وكان الوزراء قد وعدوا بوضع أهداف للمتاجر الكبرى ومنافذ الطعام لزيادة مبيعات المنتجات المغذية والإفصاح عن كمية الطعام غير الصحي التي تبيعها.",
+  "phrases": [
+   {
+    "en": "retailer",
+    "ar": "متجر تجزئة / بائع بالتجزئة",
+    "note": "A business that sells goods to the public."
+   },
+   {
+    "en": "nutritious",
+    "ar": "مغذٍّ",
+    "note": "Containing substances that help the body stay healthy."
+   },
+   {
+    "en": "lobbyist",
+    "ar": "عضو جماعة ضغط",
+    "note": "A person who tries to influence government decisions."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/society/2026/dec/20/fears-plan-force-retailers-sell-healthier-food-england-faces-axe"
+ },
+ {
+  "id": "NEWS-2026-12-21-06",
+  "date": "2026-12-21",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Men say 'male menopause' symptoms are ignored",
+  "headlineAr": "رجال يقولون إن أعراض «سن اليأس عند الرجال» تُهمَل",
+  "summaryEn": "Men affected by symptoms sometimes called male menopause say their problems are ignored and dismissed. The symptoms can be caused by a slow fall in testosterone, but campaigners say many people still do not know enough about the condition.",
+  "summaryAr": "يقول رجال يعانون أعراضًا تُسمّى أحيانًا سن اليأس عند الرجال إن مشكلاتهم تُهمَل ولا تؤخذ بجدية. وقد تنتج الأعراض عن انخفاض بطيء في هرمون التستوستيرون، لكن ناشطين يقولون إن كثيرين ما زالوا لا يعرفون ما يكفي عن هذه الحالة.",
+  "phrases": [
+   {
+    "en": "symptom",
+    "ar": "عرَض",
+    "note": "A sign of an illness or health problem."
+   },
+   {
+    "en": "to dismiss",
+    "ar": "يستخفّ بـ / يرفض الاهتمام بـ",
+    "note": "To treat something as not important."
+   },
+   {
+    "en": "awareness",
+    "ar": "وعي",
+    "note": "Knowledge or understanding of something."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cq1j633rpwn0o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-21-07",
+  "date": "2026-12-21",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Ellyse Perry becomes Australia's greatest run-scorer",
+  "headlineAr": "إليس بيري تصبح الأعلى تسجيلًا للنقاط في تاريخ أستراليا",
+  "summaryEn": "Ellyse Perry scored an unbeaten century and entered the record books twice during Australia's one-day international win over Sri Lanka. Her innings made her the greatest Australian run-scorer, adding another major achievement to her long cricket career.",
+  "summaryAr": "سجّلت إليس بيري مئة نقطة دون أن تخرج، ودخلت سجلات الأرقام القياسية مرتين خلال فوز أستراليا على سريلانكا في مباراة دولية ليوم واحد. وجعلها أداؤها الأعلى تسجيلًا للنقاط في تاريخ أستراليا، مضيفة إنجازًا كبيرًا آخر إلى مسيرتها الطويلة في الكريكيت.",
+  "phrases": [
+   {
+    "en": "unbeaten century",
+    "ar": "مئة نقطة دون خروج",
+    "note": "One hundred runs scored without being dismissed."
+   },
+   {
+    "en": "record books",
+    "ar": "سجلات الأرقام القياسية",
+    "note": "Official lists of the best achievements."
+   },
+   {
+    "en": "run-scorer",
+    "ar": "مسجّل النقاط",
+    "note": "A player who scores runs in cricket."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-21/ellyse-perry-australia-greatest-run-scorer-sri-lanka-odi/107522130"
+ },
+ {
+  "id": "NEWS-2026-12-21-08",
+  "date": "2026-12-21",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Arsenal beat Manchester United to stay top",
+  "headlineAr": "أرسنال يهزم مانشستر يونايتد ويبقى في الصدارة",
+  "summaryEn": "Arsenal beat Manchester United 3-2 to keep a six-point lead at the top of the Premier League. The defeat left Manchester United at the bottom of the table, while Arsenal strengthened their position as league leaders.",
+  "summaryAr": "هزم أرسنال مانشستر يونايتد بنتيجة 3-2 ليحافظ على تقدّمه بست نقاط في صدارة الدوري الإنجليزي الممتاز. وتركت الهزيمة مانشستر يونايتد في قاع الترتيب، بينما عزّز أرسنال موقعه متصدرًا للدوري.",
+  "phrases": [
+   {
+    "en": "league leaders",
+    "ar": "متصدّرو الدوري",
+    "note": "The team in first place in a league."
+   },
+   {
+    "en": "bottom of the table",
+    "ar": "قاع الترتيب",
+    "note": "The lowest position in a league ranking."
+   },
+   {
+    "en": "six-point lead",
+    "ar": "تقدّم بست نقاط",
+    "note": "An advantage of six points over another team."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/sports/2026/12/20/manchester-united-go-bottom-of-premier-league-table-after-defeat-to-arsenal?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-21-09",
+  "date": "2026-12-21",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Traffic cones used to help restore fish habitat",
+  "headlineAr": "أقماع المرور تُستخدم للمساعدة في استعادة موطن الأسماك",
+  "summaryEn": "Volunteers in Australia are using traffic cones in a new project to restore important razorfish reefs. A marine biologist warned that an algal bloom had badly reduced the species, so the group hopes the cones will help the habitat recover.",
+  "summaryAr": "يستخدم متطوعون في أستراليا أقماع المرور في مشروع جديد لاستعادة شعاب مهمة لأسماك موس الحلاقة. وحذّر عالم أحياء بحرية من أن ازدهار الطحالب قلّل أعداد هذا النوع بشدة، ولذلك تأمل المجموعة أن تساعد الأقماع الموطن على التعافي.",
+  "phrases": [
+   {
+    "en": "habitat",
+    "ar": "موطن طبيعي",
+    "note": "The natural home of a plant or animal."
+   },
+   {
+    "en": "to restore",
+    "ar": "يستعيد / يرمّم",
+    "note": "To bring something back to its earlier condition."
+   },
+   {
+    "en": "volunteer",
+    "ar": "متطوّع",
+    "note": "A person who works without being paid."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-21/ozfish-reef-revival-project-uses-road-cones-for-razorfish-shell/107497322"
+ },
+ {
+  "id": "NEWS-2026-12-21-10",
+  "date": "2026-12-21",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Satellite survived collision with space rock, study says",
+  "headlineAr": "دراسة: قمر صناعي نجا من اصطدام بصخرة فضائية",
+  "summaryEn": "A suspected Chinese military satellite survived a collision with a space rock, according to a new study, despite earlier reports that it had broken apart. Researchers from Xian Jiaotong University studied the satellite and reached this conclusion.",
+  "summaryAr": "نجا قمر صناعي عسكري صيني مشتبه به من اصطدام بصخرة فضائية، وفقًا لدراسة جديدة، رغم تقارير سابقة أفادت بأنه تحطّم. ودرس باحثون من جامعة شيان جياوتونغ القمر الصناعي وتوصّلوا إلى هذه النتيجة.",
+  "phrases": [
+   {
+    "en": "satellite",
+    "ar": "قمر صناعي",
+    "note": "An object sent into space to orbit Earth."
+   },
+   {
+    "en": "collision",
+    "ar": "اصطدام",
+    "note": "A crash between two moving objects."
+   },
+   {
+    "en": "to break apart",
+    "ar": "يتحطّم / يتفكك",
+    "note": "To separate into pieces."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/china/science/article/3378748/suspected-chinese-spy-satellite-survived-collision-space-rock-study-says"
+ }
+]
