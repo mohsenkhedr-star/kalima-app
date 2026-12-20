@@ -346,7 +346,16 @@
     "design": ["visual", "visuals", "layout", "slides"],
     "successful": ["went well", "confidence", "confident", "worked well"],
     "do not recognise": ["unfamiliar", "do not recognize", "not recognise", "not recognize", "unknown charge", "do not know this charge"],
-    "do not recognize": ["unfamiliar", "do not recognise", "unknown charge"]
+    "do not recognize": ["unfamiliar", "do not recognise", "unknown charge"],
+    // Run 30 re-test: tea/coffee paraphrase "hot dark brew in a large
+    // mug" content 75%; phone "blue coat that's reduced still
+    // available" 68% (reduced/available not credited for sale/in stock).
+    "tea": ["brew", "herbal", "mint tea"], "coffee": ["brew", "espresso", "cappuccino", "latte"],
+    "cup": ["mug", "glass"],
+    "sale": ["reduced", "discount", "discounted", "on offer", "special offer"],
+    "in stock": ["available", "left", "in store"],
+    "blue coat in the sale": ["reduced blue coat", "blue coat reduced", "blue coat that is reduced"],
+    "blue coat on sale": ["reduced blue coat", "blue coat reduced"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
