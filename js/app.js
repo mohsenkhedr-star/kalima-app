@@ -693,6 +693,8 @@
     // Run 26: «أنا بعرق جامد أوي في الجو الحر ده» rejected for
     // "I'm sweating buckets" (stored «أتصبب عرقًا في هذا الطقس»).
     "بعرق": "عرقا", "عرق": "عرقا", "عرقان": "عرقا", "بتصبب": "اتصبب", "جامد": "جدا",
+    // «أنا بصب عرق من الحر ده» — pouring sweat, same meaning.
+    "بصب": "اتصبب", "يصب": "اتصبب", "بصبب": "اتصبب", "متصبب": "اتصبب",
     "الجو": "جو", "الحر": "حار", "البرد": "بارد", "الشمس": "شمس", "المطر": "مطر"
   };
   var AR_PHRASES = [
@@ -815,22 +817,62 @@
       });
       // Run 27: scrambled keywords «الطقس عرق في أتصبب هذا جامد حر»
       // passed like a correct sentence. Arabic allows fronting
-      // («في هذا الطقس أتصبب عرقًا»), so require only that at least
-      // half the matched words keep their stored relative order
-      // (longest increasing subsequence) when 3+ words matched.
+      // («في هذا الطقس أتصبب عرقًا»), so require that more than half
+      // the matched words keep their stored relative order (longest
+      // increasing subsequence). Run 27 follow-up: the gate must also
+      // apply at matched == 2 — reversed «ده الجو في أوي كتير بعرق أنا»
+      // and salad «كتير الجو أنا في عرق ده بعرق أوي الطقس» matched only
+      // جو+عرقًا (2 of 3 stored) and slipped past a 3+ gate, while the
+      // correct «أنا بعرق جامد أوي من الجو ده» keeps stored order.
+      // Sole exception: a fronted prepositional phrase («في الجو ده
+      // بعرق جامد») — first matched word is the last stored word, the
+      // rest keep order, and a preposition directly precedes it.
       var orderOkAr = true;
-      if (matched >= 3) {
-        var pos = {}, seq = [], seenG = {};
+      if (matched >= 2) {
+        var pos = {}, seq = [], seqWords = [], seenG = {};
         arContentWords(answers[a]).forEach(function (w, i) { if (pos[w] === undefined) pos[w] = i; });
         arContentWords(guess).forEach(function (w) {
-          if (pos[w] !== undefined && !seenG[w]) { seenG[w] = true; seq.push(pos[w]); }
+          if (pos[w] !== undefined && !seenG[w]) { seenG[w] = true; seq.push(pos[w]); seqWords.push(w); }
         });
         var lis = seq.map(function () { return 1; }), bestLis = seq.length ? 1 : 0;
         for (var x = 0; x < seq.length; x++) for (var y = 0; y < x; y++)
           if (seq[y] < seq[x] && lis[y] + 1 > lis[x]) { lis[x] = lis[y] + 1; if (lis[x] > bestLis) bestLis = lis[x]; }
-        orderOkAr = bestLis / seq.length >= 0.5;
+        // >= 3/4 in order: one moved word in 4 is natural Arabic, but
+        // 2-of-3 («عرق جو أتصبب») is a shuffled keyword list.
+        orderOkAr = bestLis / seq.length >= 0.75;
+        if (!orderOkAr && seq.length >= 2 && seq[0] === Math.max.apply(null, seq)) {
+          var restOrdered = true;
+          for (var r = 2; r < seq.length; r++) if (seq[r] <= seq[r - 1]) restOrdered = false;
+          var rawToks = String(guess || "")
+            .replace(/[ً-ٰٟـ]/g, "")
+            .replace(/[إأآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+            .replace(/ة/g, "ه").replace(/ى/g, "ي")
+            .split(/[^ء-ي0-9]+/).filter(Boolean);
+          var firstIdx = -1;
+          for (var t = 0; t < rawToks.length; t++)
+            if (arCanonWord(rawToks[t]) === seqWords[0]) { firstIdx = t; break; }
+          var PREPS = { "في": 1, "من": 1, "على": 1, "علي": 1, "الى": 1, "لدى": 1, "عند": 1, "بين": 1, "امام": 1, "وراء": 1, "تحت": 1, "فوق": 1 };
+          // «في هذا الطقس…» — demonstrative sits between prep and noun.
+          var pIdx = firstIdx - 1;
+          while (pIdx >= 0 && ["هذا", "هذه", "ده", "دي", "ذلك", "تلك"].indexOf(rawToks[pIdx]) !== -1) pIdx--;
+          if (restOrdered && pIdx >= 0 && PREPS[rawToks[pIdx]]) orderOkAr = true;
+        }
       }
-      if (numsOk && !opposite && orderOkAr && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      // Negation flips meaning: «أنا مش بعرق خالص والجو بارد» matched
+      // عرقًا+جو and passed. Reject when the guess negates but the
+      // stored meaning does not (and vice versa).
+      var NEG = { "مش": 1, "مو": 1, "ليس": 1, "ليست": 1, "لا": 1, "لم": 1, "لن": 1, "مفيش": 1, "مافيش": 1, "غير": 1, "بدون": 1, "منغير": 1 };
+      function hasNeg(text) {
+        return String(text || "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+          .split(/[^ء-ي]+/).some(function (w) { return NEG[w] || NEG[arCanonWord(w)]; });
+      }
+      var negOk = hasNeg(guess) === hasNeg(answers[a]);
+      // Repetition salad: «عرق عرق عرق جو جو» — distinct words are
+      // under 60% of content tokens. Natural emphasis («جدا جدا»)
+      // stays above that.
+      var gTokens = arContentWords(guess);
+      var dupOk = gTokens.length < 4 || gCount / gTokens.length >= 0.6;
+      if (numsOk && !opposite && negOk && dupOk && orderOkAr && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }
