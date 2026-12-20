@@ -334,7 +334,19 @@
     "update": ["bring you up to date", "up to date", "progressing", "how it is going"],
     "progress": ["progressing", "going well", "on track", "moving forward"],
     "finished": ["completed", "done", "wrapped up"], "phase": ["stage", "part", "step"],
-    "schedule": ["on track", "on time", "as planned"]
+    "schedule": ["on track", "on time", "as planned"],
+    // Run 30: presentation paraphrase (explain/visual/colleagues/asked/
+    // anxiety/confidence) content 50%; phone "unfamiliar toll charge" 68%.
+    "presentation": ["explain", "explained", "explaining", "talk", "speaking to", "presenting"],
+    "slides": ["visual", "visuals", "pictures", "images", "screen"],
+    "audience": ["colleagues", "listeners", "room full", "people listening", "classmates"],
+    "questions": ["asked", "asking", "thoughtful things"],
+    "feedback": ["asked", "comments", "reactions", "responded"],
+    "research": ["looked into", "read about", "checked"],
+    "design": ["visual", "visuals", "layout", "slides"],
+    "successful": ["went well", "confidence", "confident", "worked well"],
+    "do not recognise": ["unfamiliar", "do not recognize", "not recognise", "not recognize", "unknown charge", "do not know this charge"],
+    "do not recognize": ["unfamiliar", "do not recognise", "unknown charge"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -446,7 +458,7 @@
     has(/\b(in|on) (app|notebook)\b/, "قبل الاسم المفرد نحتاج a/an (in an app / in a notebook)");
     // Human test run 8: "she don't know / nobody don't gave / worker are /
     // it is weighs / two kilogram" all passed unflagged.
-    has(/\b(he|she|it|nobody|somebody|everybody|everyone) don't\b/, "مع he/she/it نقول doesn't لا don't، وnobody نفسها نافية (nobody gave)");
+    has(/\b(he|she|it|nobody|somebody|everybody|everyone) don't\b/, "مع he/she/it نقول doesn't لا don't (she doesn't know)");
     has(/\b(doesn't|don't|didn't) (wears|paints|borrows|washes|cleans|becomes|trains|pays|buys|sells|meets|visits|arrives|leaves|returns|happens)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
     has(/\b(doesn't|don't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)");
     has(/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (the worker is / teamwork is)");
