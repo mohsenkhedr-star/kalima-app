@@ -441,6 +441,9 @@
     has(/\b(am|is|are) (focus|concentrate|paint|draw|work|study|play|cook|clean|wait|look)\b/, "بعد is/are نحتاج -ing للفعل الجاري (she is focused / is focusing)");
     has(/\ba (easel|artist|umbrella|hour|apple|orange|egg|idea|office|engineer)\b/, "قبل صوت متحرك نقول an لا a (an easel)");
     has(/\bi (plans|paints|swims|moves|brings)\b/, "مع I الفعل من غير s (I plan)");
+    has(/\bi (records|tracks|counts|reviews|notes|follows|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|washes|cleans|wears|becomes|trains|sells|focuses)\b/, "مع I الفعل من غير s (I record / I track)");
+    has(/\b(amounts|costs|expenses|bills|items|things|prices|products|goods|savings|payments|charges) (adds|goes|comes|makes|takes|gets|seems|looks|feels|works|matters|costs|helps)\b/, "مع الجمع الفعل من غير s (small amounts add up)");
+    has(/\b(in|on) (app|notebook)\b/, "قبل الاسم المفرد نحتاج a/an (in an app / in a notebook)");
     // Human test run 8: "she don't know / nobody don't gave / worker are /
     // it is weighs / two kilogram" all passed unflagged.
     has(/\b(he|she|it|nobody|somebody|everybody|everyone) don't\b/, "مع he/she/it نقول doesn't لا don't، وnobody نفسها نافية (nobody gave)");
@@ -494,6 +497,14 @@
   // of content words is not English however many keywords it hits.
   function fragmentNote(text) {
     var words = norm(text).trim().split(" ").filter(Boolean);
+    // Run 28: short phone keyword list "tetanus five years ago only
+    // vaccination" (6 words, no function word, no verb) scored 95%.
+    // A natural elliptical reply ("Kenya, in three weeks, for a month")
+    // still carries function words, so zero-function-word lists of 4+
+    // are fragments; shorter replies ("Thank you") stay untouched.
+    if (words.length >= 4 && words.length < 7 &&
+        !words.some(function (w) { return FUNC[w]; }))
+      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I had a tetanus vaccination five years ago)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     if (words.length < 7) return "";
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
     var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
