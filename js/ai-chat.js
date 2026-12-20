@@ -192,7 +192,7 @@
     [/\bhow much people\b/gi, "how many people", "people تُعدّ فنقول how many"],
     [/\bhow many money\b/gi, "how much money", "money لا تُعدّ فنقول how much"],
     [/\bi (has|does|is|are|was)\b/gi, function(m,v){return "I "+({has:"have",does:"do",is:"am",are:"am",was:"was"})[v.toLowerCase()];}, "مع I نقول have / do / am"],
-    [/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
+    [/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|records|tracks|counts|reviews|notes|follows|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|washes|cleans|wears|becomes|trains|sells|focuses)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
     [/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/y$/.test(b)?b.slice(0,-1)+"ies":/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع he/she/it الفعل يأخذ s"],
     [/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=b==="has"?"have":/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد doesn't/don't/didn't الفعل في المصدر من غير s"],
     [/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/gi, "$1 a $2 $3", "قبل المهنة/الوصف المفرد نحتاج a (a complete beginner)"],
@@ -243,7 +243,11 @@
     [/^me (check|send|talk|work|answer|write|help|call|meet|prepare|handle)\b/gi, "I $1", "في أول الجملة نقول I لا me (I check invoices)"],
     [/\band (sending|checking|writing|answering|helping|preparing|handling) (email|emails|invoices|clients|customers|people|reports|letters)\b/gi, function(m,v,o){return "and "+({sending:"send",checking:"check",writing:"write",answering:"answer",helping:"help",preparing:"prepare",handling:"handle"})[v.toLowerCase()]+" "+o;}, "بعد and نكمل بنفس صيغة الفعل الأول: I check … and send … — لا نخلط check مع sending"],
     [/\btalk (manager|boss|teacher|doctor) my\b/gi, "talk to my $1", "نقول talk to my manager — الملكية قبل الاسم ومعها to"],
-    [/\b(manager|boss|teacher|mother|father|friend|house|name|job) my\b/gi, "my $1", "الملكية قبل الاسم: my manager — لا بعده"]
+    [/\b(manager|boss|teacher|mother|father|friend|house|name|job) my\b/gi, "my $1", "الملكية قبل الاسم: my manager — لا بعده"],
+    // Run 28: "I records every purchase in app because small amounts
+    // adds up" scored 85% labelled correct — none of the 3 errors hit a rule.
+    [/\b(amounts|costs|expenses|bills|items|things|prices|products|goods|savings|payments|charges) (adds|goes|comes|makes|takes|gets|seems|looks|feels|works|matters|costs|helps)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (small amounts add up)"],
+    [/\b(in|on) (app|notebook)\b/gi, function(m,a,n){return a+" "+(n.toLowerCase()==="app"?"an app":"a notebook");}, "قبل الاسم المفرد نحتاج a/an (in an app / in a notebook)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
