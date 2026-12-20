@@ -1501,18 +1501,44 @@
     if ((d.phrasals && d.phrasals.length) || (d.idioms && d.idioms.length)) {
       var vc = el("div", "card");
       var h = "<h3>📖 مفردات الحوار</h3>";
-      if (d.phrasals && d.phrasals.length) {
-        h += "<h4>" + (d.phrasals.every(function (p) { return String(p.verb || "").trim().indexOf(" ") === -1; }) ? "أفعال مهمة من الحوار" : "الأفعال المركبة") + "</h4>" + d.phrasals.map(function (p) {
+      // Honesty (human test run 25): expressions not in the dialogue
+      // lines were presented as dialogue vocabulary. Split in-lines
+      // vs extra topic practice and label the extra ones plainly.
+      var linesText = " " + (d.lines || []).map(function (l) { return String(l.en || "").toLowerCase(); }).join(" ") + " ";
+      var inLines = function (phrase) {
+        var w = String(phrase || "").toLowerCase().replace(/[^a-z' ]/g, " ").split(" ").filter(Boolean);
+        if (!w.length) return false;
+        if (linesText.indexOf(" " + w.join(" ") + " ") !== -1 || linesText.indexOf(" " + w.join(" ") + ".") !== -1) return true;
+        if (w.length > 1) {
+          var stem = w[0].replace(/(ing|ed|es|s)$/, "");
+          return linesText.indexOf(stem) !== -1 && linesText.indexOf(" " + w.slice(1).join(" ")) !== -1;
+        }
+        return linesText.indexOf(" " + w[0] + " ") !== -1;
+      };
+      var phrHtml = function (list) {
+        return list.map(function (p) {
           return "<p><b class='ltr'>" + esc(p.verb) + "</b> — " + esc(p.meaningAr) +
-            (p.example ? "<br><span class='ltr small muted'>“" + esc(p.example) + "”</span>" : "") + "</p>";
+            (p.example ? "<br><span class='ltr small muted'>\u201c" + esc(p.example) + "\u201d</span>" : "") + "</p>";
         }).join("");
-      }
-      if (d.idioms && d.idioms.length) {
-        h += "<h4>تعابير مفيدة (Expressions)</h4>" + d.idioms.map(function (x) {
+      };
+      var idiHtml = function (list) {
+        return list.map(function (x) {
           return "<p><b class='ltr'>" + esc(x.idiom) + "</b> — " + esc(x.meaningAr) +
             (x.meaningEn ? " <span class='small muted ltr'>(" + esc(x.meaningEn) + ")</span>" : "") +
-            (x.example ? "<br><span class='ltr small muted'>“" + esc(x.example) + "”</span>" : "") + "</p>";
+            (x.example ? "<br><span class='ltr small muted'>\u201c" + esc(x.example) + "\u201d</span>" : "") + "</p>";
         }).join("");
+      };
+      if (d.phrasals && d.phrasals.length) {
+        var phrIn = d.phrasals.filter(function (p) { return inLines(p.verb); });
+        var phrOut = d.phrasals.filter(function (p) { return !inLines(p.verb); });
+        if (phrIn.length) h += "<h4>" + (phrIn.every(function (p) { return String(p.verb || "").trim().indexOf(" ") === -1; }) ? "أفعال مهمة من الحوار" : "الأفعال المركبة من الحوار") + "</h4>" + phrHtml(phrIn);
+        if (phrOut.length) h += "<h4>أفعال إضافية للتدرّب على الموضوع (ليست في نص الحوار)</h4>" + phrHtml(phrOut);
+      }
+      if (d.idioms && d.idioms.length) {
+        var idiIn = d.idioms.filter(function (x) { return inLines(x.idiom); });
+        var idiOut = d.idioms.filter(function (x) { return !inLines(x.idiom); });
+        if (idiIn.length) h += "<h4>تعابير من الحوار (Expressions)</h4>" + idiHtml(idiIn);
+        if (idiOut.length) h += "<h4>تعابير إضافية للتدرّب على الموضوع (ليست في نص الحوار)</h4>" + idiHtml(idiOut);
       }
       vc.innerHTML = h;
       view.appendChild(vc);
@@ -2631,8 +2657,8 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=4.94").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=4.94").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content.json?v=4.96").then(function (r) { return r.json(); }),
+      fetch("data/content2.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
@@ -2641,7 +2667,7 @@
         fetch("data/pte2.json?v=4.58").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
-      fetch("data/phrasals-extra.json?v=4.94").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
