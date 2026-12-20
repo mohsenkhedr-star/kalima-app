@@ -100,7 +100,11 @@
     fitness: ["working out", "workout", "session", "exercising"],
     determined: ["refusing to give up", "not giving up", "keeps going", "pushing herself", "pushing himself", "persistent", "will not give up"],
     strong: ["pushing herself", "pushing himself", "tough session", "powerful"],
-    exercising: ["working out", "workout", "training", "pushing herself", "pushing himself"] };
+    exercising: ["working out", "workout", "training", "pushing herself", "pushing himself"],
+    // Run 26: shades/grins paraphrase under-credited (41%).
+    sunglasses: ["shades", "dark glasses"], smiling: ["grinning", "grins", "grin", "beaming"],
+    dancing: ["moving her body", "moving his body", "swaying", "grooving"],
+    music: ["song", "tune", "beat"], hat: ["cap", "headwear"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
