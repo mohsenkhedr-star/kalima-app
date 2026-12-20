@@ -33,6 +33,23 @@
   }
   window.addEventListener("hashchange", function () { setNavOpen(false); });
 
+  // Sticky mobile placement CTA (2026-12-21): hide while typing (mobile
+  // keyboard) or when a modal/dialog is open, so it never covers controls.
+  document.addEventListener("focusin", function (ev) {
+    var t = ev.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
+      document.body.classList.add("sticky-cta-hidden");
+    }
+  });
+  document.addEventListener("focusout", function () {
+    setTimeout(function () {
+      var t = document.activeElement;
+      if (!t || !(t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
+        document.body.classList.remove("sticky-cta-hidden");
+      }
+    }, 80);
+  });
+
   window.KALIMA = window.KALIMA || {};
   KALIMA.config = CFG;
   KALIMA.subscription = CFG.SUBSCRIPTION;
@@ -2635,6 +2652,8 @@
     var arg = parts[1] ? decodeURIComponent(parts.slice(1).join("/")) : null;
     view.innerHTML = "";
     document.body.classList.toggle("route-home", route === "home");
+    document.body.classList.toggle("route-placement", route === "placement");
+    document.body.classList.toggle("route-auth", route === "auth");
     setActiveNav(route);
     if (!KALIMA.content) { view.innerHTML = '<div class="card center"><p>… جاري تحميل المحتوى</p></div>'; return; }
     switch (route) {
