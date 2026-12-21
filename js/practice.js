@@ -4554,21 +4554,39 @@ var WRITING_HARD = [
       // Deterministic category->stage map (verified in mock matrix):
       // each stage contains all four skills; CEFR rises A1/B1 ->
       // B1/B2 -> B2 -> C1 -> C1/C2. Unknown categories fall to stage 3.
+      // Effort ramp (Mohsen refinement 2026-12-21 22:39): writing,
+      // ordering and heavy thinking/production go LAST. Early stages
+      // are light tap/listen/read MCQ and one-word/short typing;
+      // speaking production builds through stages 2-4; Q21-25 hold
+      // the heaviest: silent-video description, 60-second challenge,
+      // paragraph ordering, writing prompt and summarize. Same 25
+      // categories/skills/scoring; only order changes.
       var STAGE_OF = {
-        "dictation": 1, "silent-video": 1, "guess-word": 1,
-        "correct-sentence": 1, "reading-passage": 1,
-        "fib-listening": 2, "phone-call": 2, "collocation": 2,
-        "order-dialogue": 2, "idiom": 2,
-        "repeat-sentence": 3, "describe-image": 3, "phrasal-verb": 3,
-        "grammar": 3, "ai-chat": 3,
-        "listen-mcq": 4, "read-aloud": 4, "advanced-vocab": 4,
-        "writing-prompt": 4, "select-missing-word": 4,
-        "highlight-incorrect-word": 5, "challenge60": 5,
-        "respond-situation": 5, "reorder-paragraph": 5, "summarize": 5
+        "guess-word": 1, "reading-passage": 1, "fib-listening": 1,
+        "correct-sentence": 1, "dictation": 1,
+        "collocation": 2, "idiom": 2, "phrasal-verb": 2,
+        "select-missing-word": 2, "repeat-sentence": 2,
+        "grammar": 3, "advanced-vocab": 3, "listen-mcq": 3,
+        "highlight-incorrect-word": 3, "phone-call": 3,
+        "read-aloud": 4, "describe-image": 4, "ai-chat": 4,
+        "respond-situation": 4, "order-dialogue": 4,
+        "silent-video": 5, "challenge60": 5, "reorder-paragraph": 5,
+        "writing-prompt": 5, "summarize": 5
       };
+      // Quick-win opening (Mohsen approved 2026-12-21): within the
+      // unchanged stage-1 set, Q1 is the one-tap MCQ (guess-word),
+      // then reading, one-word listening, short correction, dictation. Stage
+      // membership, skills, CEFR gradient and scoring are unchanged;
+      // only the order inside stage 1 changes, so a mobile visitor
+      // succeeds with one tap before any typing/mic task.
+      var STAGE1_ORDER = { "guess-word": 0, "reading-passage": 1,
+        "fib-listening": 2, "correct-sentence": 3, "dictation": 4 };
       var orderedQs = qs.slice().sort(function (a, b) {
         var sa = STAGE_OF[a.category] || 3, sb = STAGE_OF[b.category] || 3;
-        return sa !== sb ? sa - sb : gentleScore(a) - gentleScore(b);
+        if (sa !== sb) return sa - sb;
+        if (sa === 1) return (STAGE1_ORDER[a.category] != null ? STAGE1_ORDER[a.category] : 9) -
+          (STAGE1_ORDER[b.category] != null ? STAGE1_ORDER[b.category] : 9);
+        return gentleScore(a) - gentleScore(b);
       });
       window.__placementCategories = orderedQs.map(function (q) { return q.category; });
       window.__placementOrder = orderedQs.map(function (q) {
@@ -4591,6 +4609,7 @@ var WRITING_HARD = [
     // where they stopped. Draft stays on this device only.
     var PL_DRAFT_KEY = "kalima_placement_draft";
     var PL_ENCOURAGE = {
+      3: "🌟 أحسنت! وصلت للسؤال 3 من 25 — إنت ماشي كويس، كمّل ونتيجتك وخطة أول 7 أيام بتقرب.<br><bdi>You are doing great — keep going!</bdi>",
       5: "🌟 بداية قوية! وصلت للسؤال 5 من 25 — إنت ماشي كويس، كمّل ونتيجتك وخطة أول 7 أيام بتقرب.<br><bdi>You are doing great — keep going!</bdi>",
       10: "🔥 أحسنت! السؤال 10 من 25 — إنت ماشي كويس جدًا وقطعت شوطًا كبيرًا، والباقي أقل مما فات.<br><bdi>You are doing great — keep going!</bdi>",
       15: "💪 تجاوزت النصف! السؤال 15 من 25 — إنت ماشي كويس ومستواك الحقيقي بيبان، كمّل للنهاية.<br><bdi>You are doing great — more than halfway!</bdi>",
