@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.12").then(function (r) {
+    return fetch("data/training6.json?v=5.14").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -756,9 +756,34 @@
         el.querySelector("#dt-next").addEventListener("click", function () { idx = (idx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length; draw(); window.scrollTo(0, 0); });
         el.querySelector("#dt-check").addEventListener("click", function () {
           var text = el.querySelector("#dt-text").value;
-          var want = norm(item.en).trim().split(" "), got = norm(text).trim().split(" ").filter(Boolean);
+          // Ambiguous contractions (run 33): she's/he's = is OR has,
+          // she'd = had OR would — "she's been working" was docked to
+          // 89% because she's only expanded to "she is". Try every
+          // reading on both sides and keep the best-scoring pair.
+          var dtVars = function (t) {
+            var out = [String(t || "")];
+            [[/\b(he|she|it)'s\b/gi, ["$1 is", "$1 has"]],
+             [/\b(i|you|he|she|it|we|they)'d\b/gi, ["$1 had", "$1 would"]]].forEach(function (r) {
+              var next = [];
+              out.forEach(function (x) {
+                if (r[0].test(x)) r[1].forEach(function (rep) { next.push(x.replace(r[0], rep)); });
+                else next.push(x);
+                r[0].lastIndex = 0;
+              });
+              out = next;
+            });
+            return out;
+          };
+          var bestPair = null;
+          dtVars(text).forEach(function (tv) {
+            dtVars(item.en).forEach(function (av) {
+              var sc = lcsScore(tv, av);
+              if (!bestPair || sc > bestPair.sc) bestPair = { sc: sc, tv: tv, av: av };
+            });
+          });
+          var want = norm(bestPair.av).trim().split(" "), got = norm(bestPair.tv).trim().split(" ").filter(Boolean);
           var contentHit = want.some(function (w) { return !FUNC[w] && got.indexOf(w) !== -1; });
-          var score = contentHit ? Math.round(100 * lcsScore(text, item.en)) : 0;
+          var score = contentHit ? Math.round(100 * bestPair.sc) : 0;
           // Dictation is exact: a missing possessive 's (folded in norm)
           // still costs marks.
           if (score === 100 && /[a-z](?:'s|s')\b/i.test(item.en) && !/[a-z](?:'s|s')\b/i.test(text)) score = 90;
@@ -838,7 +863,19 @@
               .replace(/^ ?had (i|you|he|she|it|we|they) /, "if $1 had ").replace(/^ ?were (i|he|she|it) /, "if $1 were ").replace(/^ ?should (i|you|he|she|it|we|they) /, "if $1 should ").replace(/\bhad been aware of\b/g, "had known about").replace(/\bbeen aware of\b/g, "known about").replace(/\bis aware of\b/g, "knows about").replace(/\bare aware of\b/g, "know about").replace(/\bwas aware of\b/g, "knew about").replace(/\bhave gone to\b/g, "have attended").replace(/\bhas gone to\b/g, "has attended").replace(/\bwent to (the|a|an|it|that|this)\b/g, "attended $1").replace(/\bwent to (school|work|university|college|hospital|church)\b/g, "attended $1").replace(/\b(someone|somebody) (is|are|was|were) ([a-z]+ing) (the|a|an) ([a-z]+)\b/g, function (m, s, be, v, art, n) { var PP = { writing: "written", making: "made", taking: "taken", building: "built", selling: "sold", buying: "bought", teaching: "taught", sending: "sent", reading: "read", speaking: "spoken", breaking: "broken", choosing: "chosen", driving: "driven", eating: "eaten", giving: "given", seeing: "seen", doing: "done", showing: "shown", paying: "paid", meeting: "met", keeping: "kept", leaving: "left", finding: "found", bringing: "brought", thinking: "thought", catching: "caught", winning: "won", losing: "lost", telling: "told", growing: "grown", knowing: "known", drawing: "drawn", wearing: "worn", forgetting: "forgotten", beginning: "begun", singing: "sung", stealing: "stolen", throwing: "thrown", holding: "held", running: "run", coming: "come", becoming: "become" }; var pp = PP[v] || (/ying$/.test(v) ? v.replace(/ying$/, "ied") : v.replace(/ing$/, "ed")); return "the " + n + " " + be + " being " + pp; }).replace(/\b(someone|somebody) ([a-z]+) (the|a|an) ([a-z]+)\b/g, function (m, s, v, art, n) { return /^(is|are|was|were|has|have|had|will|would|can|could|likes|wants|needs|knows)$/.test(v) ? m : "the " + n + " was " + v; }).replace(/\b(i|we|they|you|he|she) (have|has) been ([a-z]+) ((?:his|her|my|your|their|the|a|an)(?: [a-z]+){1,2}) by (him|her|them|us|me)\b/g, function (m, rec, hv, v, obj, ag) { var subj = ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[ag]; return subj + " " + (subj === "he" || subj === "she" ? "has" : "have") + " " + v + " " + ({ i: "me", we: "us", they: "them", you: "you", he: "him", she: "her" })[rec] + " " + obj; })
               .replace(/\b(these|those) ([a-z]+) (are|were) of (very |really |extremely )?([a-z]+) quality\b/g, function(m,d,n,v,adv,adj){return "the quality of "+d+" "+n+" "+(v==="were"?"was":"is")+" "+(adv||"")+adj;}).replace(/\b(this|that) ([a-z]+) (is|was) of (very |really |extremely )?([a-z]+) quality\b/g, "the quality of $1 $2 $3 $4$5").replace(/\bconstruction of\b/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time")
               .replace(/\b(mother and father|father and mother|mum and dad|mom and dad)\b/g, "parents")
-              .replace(/\b(both|all) of\b/g, "$1").trim().split(" ").filter(Boolean)
+              .replace(/\b(both|all) of\b/g, "$1")
+              // Run 33 paraphrases penalised below broken grammar:
+              // "This book belongs to me" (= is mine) vs "This is my
+              // book" 16%; "Yesterday, you arrived late" 25%;
+              // "I got to the airport at 6" vs "...arrived at...six
+              // o'clock" 39%.
+              .replace(/\b(this|that) ([a-z]+) (is|was) (mine|yours|his|hers|ours|theirs)\b/g, function (m, d, n, be, p) { return d + " " + be + " " + ({ mine: "my", yours: "your", his: "his", hers: "her", ours: "our", theirs: "their" })[p] + " " + n; })
+              .replace(/\b(i|he|she|it) (arrived|came|got in) late\b/g, "$1 was late")
+              .replace(/\b(you|we|they) (arrived|came|got in) late\b/g, "$1 were late")
+              .replace(/\b(got|gets|get) to\b/g, function (m, v) { return ({ got: "come", gets: "comes", get: "come" })[v] + " at"; })
+              .replace(/\breached (the|a|an)\b/g, "come at $1")
+              .replace(/\b(\d+) o'clock\b/g, "$1")
+              .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
           // Same content words reordered = valid paraphrase (human test
@@ -909,6 +946,12 @@
             if (/\b(he|she|it) do not\b/.test(nt)) gramWarn.push("مع he/she/it نقول does not لا do not.");
             if (/\b(i|you|we|they) does not\b/.test(nt)) gramWarn.push("مع I/you/we/they نقول do not لا does not.");
             if (/\b(i|you|he|she|it|we|they) not [a-z]+/.test(nt)) gramWarn.push("النفي يحتاج فعلًا مساعدًا: do/does/did not + الفعل.");
+            // Run 33: "This are my book" 56% and "...is go" 44-53%
+            // outscored valid paraphrases — agreement/double-verb caps.
+            if (/\b(this|that|he|she|it) are\b/.test(nt)) gramWarn.push("مع this/that/he/she/it نقول is لا are.");
+            if (/\b(these|those|you|we|they) is\b/.test(nt)) gramWarn.push("مع these/those/you/we/they نقول are لا is.");
+            if (/\b(you|we|they) was\b/.test(nt)) gramWarn.push("مع you/we/they نقول were لا was.");
+            if (/\b(is|are|was|were) (go|come|do|make|take|get|see|know|want|like)\b/.test(nt)) gramWarn.push("لا يجتمع فعلان هكذا (is go) — فعل واحد يكفي، أو is going.");
             if (gramWarn.length) score = Math.min(score, gramWarn.length > 1 ? 25 : 40);
           }
           // Name the learner's REMAINING error, not only the original one
@@ -918,6 +961,11 @@
           var gotToks = canonSyn(text).split(" ").filter(Boolean);
           var poolA = ansToks.slice(), extraToks = [];
           gotToks.forEach(function (w) { var i = poolA.indexOf(w); if (i === -1) extraToks.push(w); else poolA.splice(i, 1); });
+          // Only blame words the learner literally typed — canon folds
+          // (belongs to me -> mine, arrived -> come) must not be
+          // reported as "كتبتَ mine/come" (run 33).
+          var litToks = norm(text).trim().split(" ").filter(Boolean);
+          extraToks = extraToks.filter(function (w) { return litToks.indexOf(w) !== -1; });
           var diffHtml = "";
           if (!exact && (extraToks.length || poolA.length)) {
             diffHtml = (extraToks.length > 2 || poolA.length > 2)
