@@ -2756,6 +2756,14 @@ var WRITING_HARD = [
      /\b(and|or|but|the|a|an|to|of|in|on|for|with|about)\s*$/].forEach(function (re) { if (re.test(t)) brokenOrder++; });
     if (brokenOrder >= 1) errors.push({ ar: "ترتيب الكلمات مكسور — رتّب الجملة: فاعل ثم فعل ثم تكملة.", en: "Broken word order — arrange the sentence as subject, then verb, then complement." });
     if (n >= 6 && (!hasVerb(wordsArr) || functionRatio(wordsArr) < 0.15)) errors.push({ ar: "إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة فيها فاعل وفعل وكلمات ربط.", en: "Your answer is a word list, not a complete sentence — write a sentence with a subject, a verb and linking words." }); // run31
+    // Run 33: keyword salad ("Ethan Liv Friday stood up again sorry
+    // happy talk need really not last me we") scored 45% with Grammar
+    // and Structure "Good" — function ratio 0.20 slipped the gate.
+    // A long answer with no article and no auxiliary is a word list.
+    var wordList = n >= 10 && functionRatio(wordsArr) < 0.25 && !/\b(the|a|an)\b/.test(t) &&
+      !/\b(is|are|was|were|am|be|been|has|have|had|do|does|did|will|would|can|could|should|must)\b/.test(t);
+    if (wordList && !errors.some(function (e) { return /قائمة كلمات/.test(e.ar); }))
+      errors.push({ ar: "إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة فيها فاعل وفعل وكلمات ربط.", en: "Your answer is a word list, not a complete sentence — write a sentence with a subject, a verb and linking words." });
     var grammarScore = errors.length === 0 ? 100 : errors.length === 1 ? 60 : 25;
     // Sentence structure — count + length variety + capitalisation.
     var sentLens = sentences.map(function (s) { return wordsOf(s).length; });
@@ -2770,6 +2778,7 @@ var WRITING_HARD = [
       var mx = Math.max.apply(null, sentLens), mn = Math.min.apply(null, sentLens);
       if (mx - mn < 3) structScore = 80; // all sentences the same length: correct but flat
     }
+    if (typeof wordList !== "undefined" && wordList) structScore = Math.min(structScore, 25);
     if (startsLower) structScore = Math.min(structScore, 60);
     if (runOn) structScore = Math.min(structScore, 50);
     var score = Math.round(contentScore * 0.40 + vocabScore * 0.15 + punctScore * 0.15 + grammarScore * 0.15 + structScore * 0.15);
@@ -2778,7 +2787,8 @@ var WRITING_HARD = [
     score = Math.min(score, Math.round(25 + 75 * gate));
     // Off-topic SWT/Essay caps overall too: form points alone cannot
     // carry an answer that does not address the prompt/source.
-    if (topicFactor != null) score = Math.min(score, Math.round(20 + 80 * topicFactor)); // run29: off-topic pizza scored 60 via 1 generic hit
+    if (topicFactor != null) score = Math.min(score, Math.round(10 + 80 * topicFactor)); // run29/33: 1 generic hit must not floor at 40
+    if (typeof wordList !== "undefined" && wordList) score = Math.min(score, 35);
     // Keyword prompt with (near-)zero content: form points alone
     // must not carry an off-topic answer (audit: off-topic 49-60).
     if (kws.length) score = Math.min(score, Math.round(35 + 65 * (contentScore / 100)));
