@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-22-01",
+  "date": "2026-12-22",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Cleanaway faces criminal charges after worker deaths",
+  "headlineAr": "شركة Cleanaway تواجه اتهامات جنائية بعد وفاة عمال",
+  "summaryEn": "The Australian waste company Cleanaway is facing criminal charges, while the Transport Workers' Union has raised the alarm over eight deaths. The report says five workers have died in two years and that the company now faces another serious allegation.",
+  "summaryAr": "تواجه شركة Cleanaway الأسترالية لإدارة النفايات اتهامات جنائية، بينما أطلقت نقابة عمال النقل ناقوس الخطر بشأن وفاة ثمانية أشخاص. ويقول التقرير إن خمسة عمال توفوا خلال عامين، وإن الشركة تواجه الآن ادعاءً خطيرًا آخر.",
+  "phrases": [
+   {
+    "en": "criminal charges",
+    "ar": "اتهامات جنائية",
+    "note": "Formal accusations that a person or company has broken the law."
+   },
+   {
+    "en": "to raise the alarm",
+    "ar": "يُطلق ناقوس الخطر",
+    "note": "To warn people about a serious problem."
+   },
+   {
+    "en": "allegation",
+    "ar": "ادعاء",
+    "note": "A claim that someone has done something wrong, not yet proved."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/business/workplace-matters/cleanaway-faces-criminal-charges-as-twu-raises-alarm-over-eight-deaths-c-23311317"
+ },
+ {
+  "id": "NEWS-2026-12-22-02",
+  "date": "2026-12-22",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Artificial intelligence is slowing hiring of young workers",
+  "headlineAr": "الذكاء الاصطناعي يُبطئ توظيف العمال الشباب",
+  "summaryEn": "Economists once doubted that artificial intelligence was behind the difficult job market for new graduates. Now, the report says, even sceptics are becoming convinced that the technology is slowing the hiring of young workers.",
+  "summaryAr": "شكّك اقتصاديون في السابق في أن يكون الذكاء الاصطناعي وراء صعوبة سوق العمل للخريجين الجدد. ويقول التقرير الآن إن حتى المتشككين أصبحوا مقتنعين بأن هذه التقنية تُبطئ توظيف العمال الشباب.",
+  "phrases": [
+   {
+    "en": "hiring",
+    "ar": "التوظيف",
+    "note": "The process of giving people jobs."
+   },
+   {
+    "en": "new graduates",
+    "ar": "الخريجون الجدد",
+    "note": "People who have recently finished their studies."
+   },
+   {
+    "en": "sceptic",
+    "ar": "متشكك",
+    "note": "A person who doubts that something is true."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/21/business/economy/ai-job-market-young-workers.html"
+ },
+ {
+  "id": "NEWS-2026-12-22-03",
+  "date": "2026-12-22",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Greenland prepared for possible capture of its leader",
+  "headlineAr": "غرينلاند استعدت لاحتمال اختطاف رئيس حكومتها",
+  "summaryEn": "Greenland's Prime Minister Jens-Frederik Nielsen said the territory had prepared for a possible United States operation to capture him. The preparations came during tensions over President Donald Trump's threats to take over Greenland, according to the report.",
+  "summaryAr": "قال رئيس حكومة غرينلاند ينس فريدريك نيلسن إن الإقليم استعد لعملية أمريكية محتملة لاختطافه. وجاءت هذه الاستعدادات خلال التوترات الناجمة عن تهديدات الرئيس دونالد ترامب بالسيطرة على غرينلاند، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "to take over",
+    "ar": "يسيطر على",
+    "note": "To gain control of a place or organisation."
+   },
+   {
+    "en": "territory",
+    "ar": "إقليم",
+    "note": "An area of land controlled by a country."
+   },
+   {
+    "en": "tensions",
+    "ar": "توترات",
+    "note": "Feelings of hostility or pressure between groups or countries."
+   }
+  ],
+  "sourceName": "Channel NewsAsia",
+  "sourceCountry": "سنغافورة",
+  "sourceUrl": "https://www.channelnewsasia.com/world/greenland-nielsen-us-trump-capture-operation-6730461"
+ },
+ {
+  "id": "NEWS-2026-12-22-04",
+  "date": "2026-12-22",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "EU investigators visit Serbia after factory blasts",
+  "headlineAr": "محققون أوروبيون يزورون صربيا بعد انفجارات في مصنع",
+  "summaryEn": "European Union investigators have visited Serbia to review blasts at an explosives factory. Acting President Aleksandar Cupic said he had asked for international help to determine how the plant was destroyed, while Moscow denied involvement.",
+  "summaryAr": "زار محققون من الاتحاد الأوروبي صربيا لمراجعة الانفجارات التي وقعت في مصنع للمتفجرات. وقال الرئيس بالإنابة ألكسندر تشوبيتش إنه طلب مساعدة دولية لتحديد كيفية تدمير المصنع، بينما نفت موسكو أي تورط.",
+  "phrases": [
+   {
+    "en": "investigator",
+    "ar": "محقق",
+    "note": "A person who examines facts to find the truth."
+   },
+   {
+    "en": "blast",
+    "ar": "انفجار",
+    "note": "A sudden, violent explosion."
+   },
+   {
+    "en": "to deny involvement",
+    "ar": "ينفي التورط",
+    "note": "To say you were not part of something."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/eu-investigators-visit-serbia-to-review-blasts-at-explosives-factory/a-80270452?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-22-05",
+  "date": "2026-12-22",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Early Alzheimer's injection trial shows promise",
+  "headlineAr": "تجربة مبكرة لحقنة ضد ألزهايمر تُظهر نتائج واعدة",
+  "summaryEn": "A very early trial of an Alzheimer's injection is showing promise after the drug reduced levels of tau, a protein linked to the disease, in healthy volunteers. Experts say it is too soon to know if it could help dementia patients.",
+  "summaryAr": "تُظهر تجربة مبكرة جدًا لحقنة ضد مرض ألزهايمر نتائج واعدة، بعد أن خفّض الدواء مستويات بروتين تاو المرتبط بالمرض لدى متطوعين أصحاء. ويقول الخبراء إنه من المبكر معرفة ما إذا كان يمكن أن يساعد مرضى الخرف.",
+  "phrases": [
+   {
+    "en": "trial",
+    "ar": "تجربة سريرية",
+    "note": "A test of a new medicine or treatment."
+   },
+   {
+    "en": "volunteer",
+    "ar": "متطوع",
+    "note": "A person who offers to take part in something."
+   },
+   {
+    "en": "dementia",
+    "ar": "الخرف",
+    "note": "An illness that affects memory and thinking."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/crjww3pj4pzyo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-22-06",
+  "date": "2026-12-22",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Warning over reduced Christmas pharmacy cover",
+  "headlineAr": "تحذير من تراجع خدمات الصيدليات في عيد الميلاد",
+  "summaryEn": "There is no confirmed out-of-hours pharmacy cover for Christmas Day, Boxing Day or New Year's Day in Northern Ireland, Community Pharmacy Northern Ireland has said. The warning raises concern about access to medicines during the holidays.",
+  "summaryAr": "قالت هيئة صيدليات المجتمع في أيرلندا الشمالية إنه لا توجد خدمات صيدلية مؤكدة خارج ساعات العمل في يوم عيد الميلاد أو اليوم التالي له أو يوم رأس السنة. ويثير هذا التحذير القلق بشأن الحصول على الأدوية خلال العطلات.",
+  "phrases": [
+   {
+    "en": "out of hours",
+    "ar": "خارج ساعات العمل",
+    "note": "Outside normal opening or working times."
+   },
+   {
+    "en": "cover",
+    "ar": "تغطية / خدمة متاحة",
+    "note": "A service that is available when it is needed."
+   },
+   {
+    "en": "access to medicines",
+    "ar": "الحصول على الأدوية",
+    "note": "The ability to get the medicines you need."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/crx22xvjz79qo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-22-07",
+  "date": "2026-12-22",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Watkins rules out January move to Manchester United",
+  "headlineAr": "واتكينز يستبعد الانتقال إلى مانشستر يونايتد في يناير",
+  "summaryEn": "Ollie Watkins has ruled out a January move to Manchester United, saying he is happy at Saudi Pro League side Al-Hilal. United had seen the 30-year-old striker as an option while trying to escape trouble near the bottom of the Premier League.",
+  "summaryAr": "استبعد أولي واتكينز الانتقال إلى مانشستر يونايتد في يناير، قائلًا إنه سعيد في نادي الهلال السعودي. وكان يونايتد يرى في المهاجم البالغ من العمر 30 عامًا خيارًا لتعزيز الفريق أثناء محاولته الابتعاد عن منطقة الخطر قرب قاع الدوري الإنجليزي الممتاز.",
+  "phrases": [
+   {
+    "en": "to rule out",
+    "ar": "يستبعد",
+    "note": "To say that something will not happen."
+   },
+   {
+    "en": "transfer window",
+    "ar": "فترة الانتقالات",
+    "note": "The period when football clubs can buy and sell players."
+   },
+   {
+    "en": "striker",
+    "ar": "مهاجم",
+    "note": "A player whose main job is to score goals."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/football/2026/dec/21/ollie-watkins-manchester-united-target-al-hilal-january-transfer-window"
+ },
+ {
+  "id": "NEWS-2026-12-22-08",
+  "date": "2026-12-22",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Catastrophic fire danger declared in South Australia",
+  "headlineAr": "إعلان خطر حرائق كارثي في جنوب أستراليا",
+  "summaryEn": "Catastrophic fire danger warnings and total fire bans have been declared for South Australia, with temperatures in the forties, gusty winds and storms forecast across the state. Authorities warned of very dangerous conditions for communities.",
+  "summaryAr": "أُعلنت تحذيرات من خطر حرائق كارثي وحظر شامل لإشعال النار في جنوب أستراليا، مع توقّع درجات حرارة في الأربعينيات ورياح قوية وعواصف في أنحاء الولاية. وحذّرت السلطات من ظروف خطيرة جدًا على المجتمعات المحلية.",
+  "phrases": [
+   {
+    "en": "catastrophic",
+    "ar": "كارثي",
+    "note": "Extremely dangerous or damaging."
+   },
+   {
+    "en": "total fire ban",
+    "ar": "حظر شامل لإشعال النار",
+    "note": "A rule that no fires may be lit at all."
+   },
+   {
+    "en": "gusty winds",
+    "ar": "رياح عاصفة متقطعة",
+    "note": "Winds that suddenly become stronger for short periods."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-22/sa-alert-ahead-of-worst-conditions-since-cudlee-creek-bushfire/107524274"
+ },
+ {
+  "id": "NEWS-2026-12-22-09",
+  "date": "2026-12-22",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Sudan gold mine collapse kills at least 30 people",
+  "headlineAr": "انهيار منجم ذهب في السودان يقتل 30 شخصًا على الأقل",
+  "summaryEn": "At least 30 people were killed when a gold mine collapsed in Sudan. The Sudanese Mineral Resources Company said the deadly incident happened after a ladder inside the shaft broke, according to the report.",
+  "summaryAr": "قُتل 30 شخصًا على الأقل عندما انهار منجم للذهب في السودان. وقالت الشركة السودانية للموارد المعدنية إن الحادث المميت وقع بعد انكسار سلم داخل بئر المنجم، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "collapse",
+    "ar": "انهيار",
+    "note": "A sudden fall down of a structure."
+   },
+   {
+    "en": "shaft",
+    "ar": "بئر المنجم",
+    "note": "A deep, narrow hole leading into a mine."
+   },
+   {
+    "en": "at least",
+    "ar": "على الأقل",
+    "note": "Not less than a stated number."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/21/sudan-gold-mine-collapse-kills-at-least-30-people?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-22-10",
+  "date": "2026-12-22",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Google researcher quits over danger of AI race",
+  "headlineAr": "باحث في Google يستقيل بسبب مخاطر سباق الذكاء الاصطناعي",
+  "summaryEn": "Google researcher Neel Nanda has quit, citing the danger of the artificial intelligence race. His expertise is interpretability, the science of understanding AI behaviour, and he fears the technology is advancing too fast for the field to keep up.",
+  "summaryAr": "استقال باحث Google نيل ناندا، مشيرًا إلى مخاطر سباق الذكاء الاصطناعي. ويتخصص ناندا في قابلية التفسير، وهي علم فهم سلوك الذكاء الاصطناعي، ويخشى أن تتقدم التقنية بسرعة أكبر من قدرة هذا المجال على مواكبتها.",
+  "phrases": [
+   {
+    "en": "to quit",
+    "ar": "يستقيل / يترك العمل",
+    "note": "To leave a job."
+   },
+   {
+    "en": "expertise",
+    "ar": "خبرة متخصصة",
+    "note": "Special skill or knowledge in a subject."
+   },
+   {
+    "en": "to keep up",
+    "ar": "يواكب",
+    "note": "To move or develop at the same speed as something else."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/21/science/artificial-intelligence-researcher-google-departure.html"
+ }
+]
