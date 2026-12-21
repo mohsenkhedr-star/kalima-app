@@ -322,7 +322,7 @@
       document.querySelectorAll(".pod-player").forEach(function (a) {
         if (a !== audio && !a.paused) a.pause();
       });
-      if (window.App) App.stopAudio();
+      if (window.App) App.stopAudio(audio); // except self: stopAudio pauses every media element (run 34)
     });
     syncUi();
 

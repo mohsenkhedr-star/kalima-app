@@ -341,13 +341,13 @@
       });
     });
   }
-  function stopAudio() {
+  function stopAudio(except) {
     stopAll = true;
     audioGen++; // invalidate every in-flight playLine/speak callback
     pauseVideo();
     // Run 20: a film clip kept playing after navigating to Podcast —
     // pauseVideo only knew .video-wrap. Pause EVERY media element.
-    try { document.querySelectorAll("video, audio").forEach(function (m) { try { m.pause(); } catch (e) {} }); } catch (e) {}
+    try { document.querySelectorAll("video, audio").forEach(function (m) { if (m === except) return; try { m.pause(); } catch (e) {} }); } catch (e) {}
     try {
       if (audioEl) {
         // Detach FIRST: setting src="" fires onerror, whose old handler
@@ -758,7 +758,14 @@
     "الهوا": "هواء", "هوا": "هواء", "طالع": "يخرج",
     // Run 32: «البرد متغلغل في جسمي كله حتى وصل إلى العظم» rejected
     // for "I'm chilled to the bone" (stored «أشعر بالبرد حتى العظام»).
-    "عظم": "عظام", "متغلغل": "اشعر", "بردان": "برد", "سقعان": "برد", "بالحر": "حار", "بالحار": "حار"
+    "عظم": "عظام", "متغلغل": "اشعر", "بردان": "برد", "سقعان": "برد", "بالحر": "حار", "بالحار": "حار",
+    // Run 33: «أنا متجمّد من البرد لدرجة العضم» rejected for "I'm
+    // chilled to the bone" (stored «أشعر بالبرد حتى العظام»).
+    "متجمد": "برد", "متجمده": "برد", "متجمدين": "برد", "سقيع": "برد", "قارس": "برد", "عضم": "عظام", "عضمي": "عظام",
+    // Run 34: «الجو برد قوي لدرجة إني مش حاسس بصوابعي» rejected for
+    // "It's so cold my fingers are numb" (stored «الجو بارد لدرجة أن
+    // أصابعي مخدرة») — صوابع = أصابع, مش حاسس = مخدرة (numb).
+    "صوابع": "اصابع", "بصوابع": "اصابع", "صباعي": "اصابع", "قوي": "جدا"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -776,7 +783,8 @@
     ["تصبح علي خير", "ليله سعيده"], ["بالتوفيق", "حظ سعيد"],
     ["كل سنه وانت طيب", "عيد ميلاد سعيد"],
     ["كريم شمس", "واقي الشمس"], ["كريم الشمس", "واقي الشمس"],
-    ["لازم البس", "احتاج ان البس"], ["لازم احط", "احتاج ان اضع"]
+    ["لازم البس", "احتاج ان البس"], ["لازم احط", "احتاج ان اضع"],
+    ["مش حاسس", "مخدر"], ["مش حاسه", "مخدر"], ["لا اشعر", "مخدر"], ["مش حاسس بصوابعي", "اصابع مخدر"]
   ];
   var AR_STOP = { "في": 1, "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
     "لن": 1, "هو": 1, "هي": 1, "انا": 1, "انت": 1, "انتي": 1, "نحن": 1, "هم": 1, "هن": 1,
@@ -934,7 +942,11 @@
       // stored meaning does not (and vice versa).
       var NEG = { "مش": 1, "مو": 1, "ليس": 1, "ليست": 1, "لا": 1, "لم": 1, "لن": 1, "مفيش": 1, "مافيش": 1, "غير": 1, "بدون": 1, "منغير": 1 };
       function hasNeg(text) {
-        return String(text || "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+        // Run 34: «مش حاسس» (numb) is a lexicalised negative phrase for
+        // a positive stored word (مخدرة) — not a meaning-flipping negation.
+        var t = " " + String(text || "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي") + " ";
+        ["مش حاسس", "مش حاسه", "لا اشعر"].forEach(function (ph) { t = t.split(" " + ph + " ").join(" مخدر "); });
+        return t
           .split(/[^ء-ي]+/).some(function (w) { return NEG[w] || NEG[arCanonWord(w)]; });
       }
       var negOk = hasNeg(guess) === hasNeg(answers[a]);
@@ -2803,8 +2815,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.11").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.11").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.15").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.15").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.14").then(function (r) {
+    return fetch("data/training6.json?v=5.15").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -135,7 +135,9 @@
     "school": ["class", "teacher", "students", "study"],
     "teacher": ["instructor", "tutor"],
     "city": ["town", "place", "area"],
-    "village": ["countryside", "small town"],
+    "village": ["countryside", "small town", "small community", "rural"],
+    "peaceful": ["quiet", "calm", "unhurried", "slower"], "quiet": ["peaceful", "calm", "little noise", "no noise"],
+    "hard shoulder": ["shoulder", "side of the road", "pulled over"], "shoulder": ["hard shoulder", "side of the road"],
     "weather": ["rain", "sunny", "cold", "hot", "climate"],
     "sport": ["football", "exercise", "game", "team"],
     "technology": ["phone", "computer", "internet", "online", "app"],

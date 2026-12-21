@@ -95,7 +95,10 @@
     elderly: ["older", "old", "senior"], older: ["elderly", "old"],
     worried: ["anxious", "concerned", "nervous", "uneasy"],
     anxious: ["worried", "concerned", "nervous"],
-    lost: ["could not find his way", "could not find her way", "did not know the way"] };
+    lost: ["could not find his way", "could not find her way", "did not know the way"],
+    // Run 34: "bright and pleasantly warm" scored 54% missing sunny.
+    sunny: ["bright", "sunshine", "sun is out"], sun: ["sunny", "bright", "sunshine"],
+    warm: ["pleasantly warm", "mild"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -192,19 +195,19 @@
     [/\bhow much people\b/gi, "how many people", "people تُعدّ فنقول how many"],
     [/\bhow many money\b/gi, "how much money", "money لا تُعدّ فنقول how much"],
     [/\bi (has|does|is|are|was)\b/gi, function(m,v){return "I "+({has:"have",does:"do",is:"am",are:"am",was:"was"})[v.toLowerCase()];}, "مع I نقول have / do / am"],
-    [/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|records|tracks|counts|reviews|notes|follows|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|washes|cleans|wears|becomes|trains|sells|focuses)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
+    [/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|records|tracks|counts|reviews|notes|follows|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|washes|cleans|wears|becomes|trains|sells|focuses)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
     [/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/y$/.test(b)?b.slice(0,-1)+"ies":/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع he/she/it الفعل يأخذ s"],
-    [/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=b==="has"?"have":/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد doesn't/don't/didn't الفعل في المصدر من غير s"],
+    [/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=b==="has"?"have":/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد doesn't/don't/didn't الفعل في المصدر من غير s"],
     [/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/gi, "$1 a $2 $3", "قبل المهنة/الوصف المفرد نحتاج a (a complete beginner)"],
     [/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/gi, "$1 a $2", "قبل المهنة المفردة نحتاج a (I am a student)"],
     [/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/gi, function(m,v){return "have never "+({drive:"driven",go:"gone",see:"seen",eat:"eaten",try:"tried",visit:"visited",fly:"flown",swim:"swum"})[v.toLowerCase()];}, "مع never للتجربة نستخدم المضارع التام: have never + التصريف الثالث (have never driven)"],
     [/\b(you|we|they) is\b/gi, "$1 are", "مع you/we/they نقول are"],
     [/\b(he|she|it) are\b/gi, "$1 is", "مع he/she/it نقول is"],
     [/\bi plans\b/gi, "I plan", "مع I الفعل من غير s (I plan)"],
-    [/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|borrows|washes|cleans|wears|becomes|trains|pays|buys|meets|visits)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد can/can't/may/will الفعل في المصدر من غير s (may work)"],
+    [/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|borrows|washes|cleans|wears|becomes|trains|pays|buys|meets|visits)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد can/can't/may/will الفعل في المصدر من غير s (may work)"],
     [/\b(seven|six|five|four|three|two|ten|\d+) year\b/gi, "$1 years", "بعد عدد أكبر من واحد نقول years بالجمع"],
     [/\bchildrens\b/gi, "children", "children جمع أصلًا، من غير s"],
-    [/\b(shoulders|hands|eyes|legs|arms|feet|students|people|children|families) (becomes|goes|comes|plays|brings|moves|trains)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (shoulders become)"],
+    [/\b(shoulders|hands|eyes|legs|arms|feet|students|people|children|families) (becomes|goes|comes|plays|brings|moves|trains)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (shoulders become)"],
     [/\b(nobody|somebody|everybody|everyone) don'?t\b/gi, "$1", "nobody نفسها نافية، فلا نضيف don't بعدها (nobody gave)"],
     [/\b(us|me|him|her|them) no (clear|useful|helpful|good|real|proper)\b/gi, "$1 any $2", "بعد النفي نقول any لا no (any clear information)"],
     [/\b(don't|doesn't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/gi, function(m,a,v){return a+" "+({gave:"give",went:"go",saw:"see",bought:"buy",took:"take",met:"meet",ate:"eat",came:"come",wrote:"write",did:"do"})[v.toLowerCase()];}, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)"],
@@ -225,6 +228,7 @@
     [/\b(available|ready|free|busy) every (weekend|day|morning|evening|night) is\b/gi, "$1 every $2; it is", "جملتان منفصلتان: I am available every weekend; it is no problem"],
     [/\bfor me (work|go|come|do|study)\b/gi, "for me to $1", "نقول for me to work — لا نقول for me work"],
     [/\b(go|goes|went|going) gym\b/gi, "$1 to the gym", "نقول go to the gym — لا نقول go gym"],
+    [/\b(she|he|it) is (busy|tired|sick|happy|sad|late|free) yesterday\b/gi, "$1 was $2 yesterday", "مع yesterday نستخدم was لا is"],
     [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) time\b/gi, "$1 times", "بعد عدد أكبر من واحد نقول times لا time (three times)"],
     [/\btimes (week|month|year|day)\b/gi, "times a $1", "نقول three times a week — لا نحذف a"],
     [/\b(a week|a month|a year) it is\b/gi, "$1; it is", "جملتان منفصلتان بفاصلة منقوطة: three times a week; it is no problem"],
@@ -246,7 +250,7 @@
     [/\b(manager|boss|teacher|mother|father|friend|house|name|job) my\b/gi, "my $1", "الملكية قبل الاسم: my manager — لا بعده"],
     // Run 28: "I records every purchase in app because small amounts
     // adds up" scored 85% labelled correct — none of the 3 errors hit a rule.
-    [/\b(amounts|costs|expenses|bills|items|things|prices|products|goods|savings|payments|charges) (adds|goes|comes|makes|takes|gets|seems|looks|feels|works|matters|costs|helps)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (small amounts add up)"],
+    [/\b(amounts|costs|expenses|bills|items|things|prices|products|goods|savings|payments|charges) (adds|goes|comes|makes|takes|gets|seems|looks|feels|works|matters|costs|helps)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "مع الجمع الفعل من غير s (small amounts add up)"],
     // Run 30: "in half hour, I likes you hurry" correction stayed unnatural.
     [/\bin half hour\b/gi, "in half an hour", "نقول in half an hour — لا نحذف an"],
     [/\b(i|we) like (you|him|her|them) (hurry|go|come|wait|drive|take|leave)\b/gi, "$1 would like $2 to $3", "نقول I would like you to hurry — لا نقول I like you hurry"],
@@ -255,7 +259,11 @@
     // scored 78% and the correction stayed broken.
     [/\bwant (return|single) ticket\b/gi, "want a $1 ticket", "قبل ticket المفردة نحتاج a (a return ticket)"],
     [/\bplease ticket return me\b/gi, "please", "لا تكرر الكلمات بترتيب مكسور — a return ticket, please تكفي"],
-    [/\bme (letter|ticket|case|phone|bag|key|keys|passport|wallet) (lost|gone|missing)\b/gi, "I lost the $1", "نقول I lost the letter — فاعل وفعل، لا me letter lost"]
+    [/\bme (letter|ticket|case|phone|bag|key|keys|passport|wallet) (lost|gone|missing)\b/gi, "I lost the $1", "نقول I lost the letter — فاعل وفعل، لا me letter lost"],
+    // Run 34: correction itself read "I goe to park…" — goes stems to
+    // go (oes rule above) and go park needs to the park; this rule sits
+    // last so it also catches the already-corrected "I go park".
+    [/\b(go|goes|went|going) (?:to )?park\b/gi, "$1 to the park", "نقول go to the park — لا نقول go park"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
