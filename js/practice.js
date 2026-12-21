@@ -2849,10 +2849,11 @@ var WRITING_HARD = [
         "<span class='rubric-mark " + m.cls + "'>" + (en ? m.en : m.ar) + "</span>" +
         "<span class='rubric-tip'>" + (en ? tipEn : tipAr) + "</span></div>";
     }
-    var contentTipAr = c.content.score >= 70 ? "غطيتَ النقاط المطلوبة." : (c.content.score >= 40 ? "أضف مزيدًا من التفاصيل عن الموضوع." : "إجابتك بعيدة عن الموضوع — اقرأ السؤال مرة أخرى وغطِّ النقاط المطلوبة.");
-    var contentTipEn = c.content.score >= 70 ? "You covered the required points." : (c.content.score >= 40 ? "Add more detail about the topic." : "Your answer misses the topic — read the question again and cover the required points.");
-    var vocabTipAr = c.vocab.score >= 70 ? "استخدمت كلمات قوية." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "جرّب كلمات ربط ومفردات أقوى مثل however / although / therefore / consequently.";
-    var vocabTipEn = c.vocab.score >= 70 ? "You used strong words." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "Try stronger linking and academic words like however / although / therefore / consequently.";
+    var wordListFb = c.grammar.errors.some(function(e){return /قائمة كلمات|word list/.test(e.ar+" "+e.en);});
+    var contentTipAr = wordListFb ? "كلماتك من الموضوع، لكنها قائمة لا جملة — اكتب جملة كاملة بفاعل وفعل تربط هذه الكلمات." : c.content.score >= 70 ? "غطيتَ النقاط المطلوبة." : (c.content.score >= 40 ? "أضف مزيدًا من التفاصيل عن الموضوع." : "إجابتك بعيدة عن الموضوع — اقرأ السؤال مرة أخرى وغطِّ النقاط المطلوبة.");
+    var contentTipEn = wordListFb ? "Your words are on topic, but they are a list, not a sentence — write a full sentence with a subject and verb linking them." : c.content.score >= 70 ? "You covered the required points." : (c.content.score >= 40 ? "Add more detail about the topic." : "Your answer misses the topic — read the question again and cover the required points.");
+    var vocabTipAr = wordListFb ? "المفردات لا تُحتسب داخل قائمة كلمات — ضعها داخل جملة كاملة أولًا." : c.vocab.score >= 70 ? "استخدمت كلمات قوية." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "جرّب كلمات ربط ومفردات أقوى مثل however / although / therefore / consequently.";
+    var vocabTipEn = wordListFb ? "Vocabulary does not count inside a word list — put it in a full sentence first." : c.vocab.score >= 70 ? "You used strong words." + (c.vocab.found.length ? " (" + esc(c.vocab.found.slice(0, 3).join(", ")) + ")" : "") : "Try stronger linking and academic words like however / although / therefore / consequently.";
     var punctTipAr, punctTipEn;
     if (c.punctuation.score >= 70) { punctTipAr = "النقط والفواصل صحيحة."; punctTipEn = "Full stops and commas are correct."; }
     else if (!c.punctuation.hasTerminal) { punctTipAr = "ضع نقطة (.) في آخر كل جملة."; punctTipEn = "Put a full stop (.) at the end of every sentence."; }
@@ -5925,7 +5926,7 @@ var WRITING_HARD = [
           card.innerHTML = "<h3>" + esc(it.titleEn) + "</h3>" +
             '<p class="muted">' + esc(it.titleAr || "") + " · " + esc(it.section) + " · " + esc(it.type) +
             (it.time ? " · " + esc(it.time) : "") + "</p>" +
-            (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — " + done[it.id] + "%</span></p>" : "") +
+            (done[it.id] != null ? "<p><span class='badge-free'>✓ محلول — أفضل درجة محفوظة: " + done[it.id] + "%</span></p>" : "") +
             (locked ? "<p><span class='badge-lock'>🔒 للمشتركين</span></p>" : "");
           if (locked) {
             var sub = mkEl("a", "btn btn-gold", "اشترك لتفتح هذا السؤال — $2.99/شهر");
@@ -6249,7 +6250,9 @@ var WRITING_HARD = [
               if (xj === correct || (item.alsoCorrect || []).indexOf(opts[xj]) !== -1) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
-            fb2.textContent = ok ? "✓ صحيح!" : "✗ الإجابة الصحيحة مظللة بالأخضر";
+            fb2.innerHTML = (ok ? "✓ صحيح!" : "✗ ليست الإجابة الصحيحة. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || opts[correct] || "") + "</b>") +
+              (item.explainAr ? "<br>" + esc(item.explainAr) : "") +
+              (item.meaningAr ? "<br>المعنى: «" + esc(item.meaningAr) + "»" : (item.promptAr && item.type !== "Multiple Choice (Reading)" ? "<br>المعنى: «" + esc(item.promptAr) + "»" : ""));
             fb2.className = "quiz-feedback " + (ok ? "ok" : "no");
             save(ok ? 100 : 0);
           });
