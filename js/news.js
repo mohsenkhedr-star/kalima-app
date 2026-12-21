@@ -265,11 +265,20 @@
         listening = true;
         listen.textContent = "⏸ إيقاف الاستماع";
         listen.classList.add("playing");
-        var done = function () {
+        var done = function (ok) {
           if (!listening) return;
           listening = false;
-          listen.textContent = "🔊 استمع إلى الملخص";
           listen.classList.remove("playing");
+          if (ok === false) {
+            // TTS failed/no voice in this browser: say so instead of
+            // silently reverting (run 36 re-test could not tell).
+            listen.textContent = "⚠️ تعذّر تشغيل الصوت في هذا المتصفح";
+            setTimeout(function () {
+              if (!listening) listen.textContent = "🔊 استمع إلى الملخص";
+            }, 3000);
+          } else {
+            listen.textContent = "🔊 استمع إلى الملخص";
+          }
         };
         var p = App.speak(it.summaryEn, {});
         if (p && p.then) p.then(done, done); else setTimeout(done, 4000);
