@@ -559,8 +559,35 @@
     });
     return out;
   }
+  // Run31: genuine paraphrase scored 40 (client/queries/unrecognised/
+  // clarify for customer/ask/recognise/explain) while keyword salad
+  // scored 74. Topic credit must follow meaning, not literal overlap.
+  var TOPIC_SYN_GROUPS = [
+    ["customer","client","buyer","shopper"],["charge","transaction","payment","bill","cost","fee"],
+    ["ask","query","queries","question","enquire","inquire"],["recognise","recognize","recognised","recognized","unrecognised","unrecognized","unfamiliar","unknown"],
+    ["explain","clarify","explanation","describe"],["adviser","advisor","staff","employee","agent","representative"],
+    ["statement","account","bill"],["date","when","occurred","happened"],["description","details","detail"],
+    ["promise","offer","offers","offered"],["check","verify","look","investigate"],["referring","about","regarding"],
+    ["library","libraries","books","reading"],["school","education","students","pupils","teachers"],
+    ["work","job","jobs","employment","workers","employees"],["money","cost","price","expensive","cheap","afford"],
+    ["health","healthy","illness","disease","doctor","medical"],["environment","climate","pollution","nature","planet"],
+    ["technology","internet","online","digital","computer","phones"],["children","kids","young","child"],
+    ["city","urban","town","traffic"],["travel","journey","trip","tourism","tourists"],
+    ["food","diet","eating","meals","nutrition"],["exercise","sport","fitness","active"],
+    ["important","essential","crucial","vital","significant"],["problem","issue","challenge","difficulty"],
+    ["increase","rise","grow","growth","higher"],["decrease","fall","drop","reduce","lower"],
+    ["advantage","benefit","positive"],["disadvantage","drawback","negative","harm"],
+    ["people","person","individuals","public","society"],["government","authorities","policy","law"],
+    ["future","later","coming"],["past","history","historical","previously"]
+  ];
+  var TOPIC_SYN = {};
+  TOPIC_SYN_GROUPS.forEach(function (g) { g.forEach(function (w) { TOPIC_SYN[w] = g; }); });
   function topicHitsOf(text, topicText) {
-    return topicWordsOf(topicText).filter(function (w) { return keywordHit(text, w); });
+    return topicWordsOf(topicText).filter(function (w) {
+      if (keywordHit(text, w)) return true;
+      var g = TOPIC_SYN[w] || TOPIC_SYN[foldWord(w)];
+      return !!(g && g.some(function (syn) { return keywordHit(text, syn); }));
+    });
   }
   // Exam-bank Describe Image / Re-tell: any recording is no longer
   // 100% (audit gap 6). Score = length + topic overlap, gated by
@@ -2667,9 +2694,9 @@ var WRITING_HARD = [
     var wordsArr = wordsOf(t);
     var substantive = splitAnswerSentences(raw).filter(function (x) {
       var sw = wordsOf(x);
-      return sw.length >= 4 && hasVerb(sw) && functionRatio(sw) >= 0.1;
+      return sw.length >= 4 && hasVerb(sw) && functionRatio(sw) >= 0.18; // run31: salad with however/therefore hit 0.118
     }).length;
-    if (prompt.singleSentenceOk && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.1) substantive = Math.max(substantive, 2); // run29: verbless salad must not count substantive
+    if (prompt.singleSentenceOk && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.18) substantive = Math.max(substantive, 2); // run29/31: salad must not count substantive
     var lengthFactor = Math.min(1, n / (prompt.minWords || 12));
     var sentenceFactor = substantive >= 2 ? 1 : substantive === 1 ? 0.85 : 0;
     var funcFactor = Math.min(1, functionRatio(wordsArr) / 0.25);
@@ -2721,7 +2748,14 @@ var WRITING_HARD = [
     if (repeatM && ["very", "ha", "no"].indexOf(repeatM[1]) === -1) {
       errors.push({ ar: "كلمة مكررة: «" + repeatM[0] + "»", en: "Repeated word: “" + repeatM[0] + "”" });
     }
-    if (n >= 6 && (!hasVerb(wordsArr) || functionRatio(wordsArr) < 0.05)) errors.push({ ar: "لا يوجد فعل في إجابتك — اكتب جملة كاملة فيها فعل، لا قائمة كلمات.", en: "No verb in your answer — write a complete sentence with a verb, not a word list." });
+    // Run31: reversed/scrambled summary scored 94 (function words all
+    // present, order broken). Impossible bigrams = broken word order.
+    var brokenOrder = 0;
+    [/\b(the|a|an) (and|or|but)\b/, /\b(a|an) (about|in|on|for|with|from)\b/,
+     /\bto (offers|asks|explains|goes|comes|makes|takes|gives|wants|needs|likes|works|lives|plays|helps|shows|tells|says|seems|becomes|arrives|leaves|stays|begins|happens)\b/,
+     /\b(and|or|but|the|a|an|to|of|in|on|for|with|about)\s*$/].forEach(function (re) { if (re.test(t)) brokenOrder++; });
+    if (brokenOrder >= 1) errors.push({ ar: "ترتيب الكلمات مكسور — رتّب الجملة: فاعل ثم فعل ثم تكملة.", en: "Broken word order — arrange the sentence as subject, then verb, then complement." });
+    if (n >= 6 && (!hasVerb(wordsArr) || functionRatio(wordsArr) < 0.15)) errors.push({ ar: "إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة فيها فاعل وفعل وكلمات ربط.", en: "Your answer is a word list, not a complete sentence — write a sentence with a subject, a verb and linking words." }); // run31
     var grammarScore = errors.length === 0 ? 100 : errors.length === 1 ? 60 : 25;
     // Sentence structure — count + length variety + capitalisation.
     var sentLens = sentences.map(function (s) { return wordsOf(s).length; });
@@ -2729,7 +2763,7 @@ var WRITING_HARD = [
     var runOn = sentences.some(function (s) { return wordsOf(s).length > 35 && s.indexOf(",") === -1; });
     var structScore;
     if (!sentences.length) structScore = 0;
-    else if (prompt.singleSentenceOk) structScore = (sentences.length === 1 && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.1) ? 100 : (sentences.length === 1 && hasVerb(wordsArr) ? 50 : 25);
+    else if (prompt.singleSentenceOk) structScore = (sentences.length === 1 && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.18) ? 100 : (sentences.length === 1 && hasVerb(wordsArr) ? 50 : 25);
     else if (sentences.length === 1) structScore = n >= 12 ? 65 : 35;
     else {
       structScore = 100;
@@ -2752,6 +2786,8 @@ var WRITING_HARD = [
     // 2026-12-17: 4 errors in 2 sentences still scored 76%/B1).
     if (errors.length >= 3) score = Math.min(score, 55);
     else if (errors.length === 2) score = Math.min(score, 65);
+    if (typeof brokenOrder !== "undefined" && brokenOrder >= 2) score = Math.min(score, 35);
+    else if (typeof brokenOrder !== "undefined" && brokenOrder === 1) score = Math.min(score, 65);
     // Mohsen 2026-12-18 22:25: copying the prompt itself scored 62%.
     // Copy detection: most answer words lifted from the prompt text
     // (promptEn/topicText) = no original content, whatever the form.
