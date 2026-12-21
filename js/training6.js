@@ -373,7 +373,9 @@
     "screening": ["check-ups", "check ups", "regular checks", "tests"],
     "early detection": ["catch risks early", "catch early", "detect early", "found early"],
     "treatment": ["hospital care", "care", "treating", "proper care"],
-    "hospitals": ["hospital"], "reactive system": ["only reacts", "reacts to emergencies", "waiting until"]
+    "hospitals": ["hospital"], "reactive system": ["only reacts", "reacts to emergencies", "waiting until"],
+    // Run 36: pay = salary = wages in payroll contexts.
+    "salary": ["pay", "wages", "wage"], "pay": ["salary", "wages", "wage"], "wages": ["pay", "salary"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -383,8 +385,15 @@
               String(f).toLowerCase().match(/^([a-z]+) speaking$/);
       if (!m) return false;
       var name = m[1];
-      return ["it is " + name, name + " here", "i am " + name, name + " speaking", "this is " + name, "my name is " + name]
-        .some(function (v) { return t.indexOf(" " + norm(v).trim() + " ") !== -1; });
+      // Run 36: "my name's Khaled" scored 68% against group "my name
+      // is Khalid" — name's folds to "name" (possessive strip) and
+      // Khaled/Khalid are the same name in two transliterations.
+      var NAME_VAR = { khalid: ["khaled"], khaled: ["khalid"], mohamed: ["mohammed", "muhammad"], mohammed: ["mohamed", "muhammad"], muhammad: ["mohamed", "mohammed"], ahmed: ["ahmad"], ahmad: ["ahmed"], fatima: ["fatema"], fatema: ["fatima"], sara: ["sarah"], sarah: ["sara"], omar: ["umar"], umar: ["omar"], yusuf: ["youssef", "yousef"], youssef: ["yusuf"], hassan: ["hasan"], hasan: ["hassan"], ali: ["aly"], aly: ["ali"], layla: ["leila", "laila"], leila: ["layla"], nour: ["nur", "noor"], mariam: ["maryam"], maryam: ["mariam"], ibrahim: ["ebrahim"], mustafa: ["mostafa"], mostafa: ["mustafa"], karim: ["kareem"], kareem: ["karim"], samir: ["sameer"], hana: ["hanna"], dina: ["deena"], rami: ["ramy"], tarek: ["tariq"], tariq: ["tarek"], walid: ["waleed"] };
+      var names = [name].concat(NAME_VAR[name] || []);
+      return names.some(function (n) {
+        return ["it is " + n, n + " here", "i am " + n, n + " speaking", "this is " + n, "my name is " + n, "my name " + n]
+          .some(function (v) { return t.indexOf(" " + norm(v).trim() + " ") !== -1; });
+      });
     });
     if (intro) return true;
     var forms = (group || []).slice();
@@ -569,6 +578,22 @@
         /^ [a-z]+ (on|in|at) (is|are|was|were) /.test(joined) ||
         /\b(is|are) (work|go|come|play|study) the\b/.test(joined))
       return "ترتيب الكلمات مكسور — الجملة الإنجليزية تبدأ بفاعل ثم فعل (The team has finished the first phase)، والكلمات الصحيحة بترتيب خاطئ لا تُحتسب إجابة صحيحة.";
+    // Run 36: "salary less hundred pounds no payslip me not receive"
+    // (phone, 44%) and "children me no sleep sound go bedroom them
+    // loud very" (AI chat, 84% called correct) slipped past the
+    // function-word ratio because me/them/no/not ARE function words.
+    // A 6+ word string with no nominative subject, no auxiliary and
+    // an object pronoun (me/him/them/us) doing subject duty is a
+    // keyword list, not a sentence. Imperatives ("Give me the book
+    // on the table please") and elliptical replies with no object
+    // pronoun ("Mondays and Wednesdays, from eight until five")
+    // stay untouched.
+    var hasAux = words.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
+    var hasNom = words.some(function (w) { return /^(i|we|you|he|she|they|it)$/.test(w); });
+    var imperative = /^(give|tell|show|send|bring|help|call|let|please|thank|thanks|sorry|excuse)$/.test(words[0]);
+    if (words.length >= 6 && !hasNom && !hasAux && !imperative &&
+        words.some(function (w) { return /^(me|him|them|us)$/.test(w); }))
+      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (My children could not sleep because the sound reached their bedroom)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     if (funcRatio < 0.22 || (funcRatio < 0.26 && !hasSubject)) // run 26: phone keyword list (could/not only, ratio .154) scored 96% above natural 28%
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I think this is important because…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     return "";
@@ -1153,12 +1178,15 @@
           // 75%) and the total did not match the three bars. Cap the
           // content bar for a word list and say why the final differs.
           var contentBar = frag ? Math.min(Math.round(g.ratio * 100), 40) : Math.round(g.ratio * 100);
+          // Run 36: keyword salad showed تنوّع اللغة 79% — linkers
+          // stuffed into a word list are not language variety.
+          var rangeBar = frag ? Math.min(Math.round(range * 100), 25) : Math.round(range * 100);
           el.querySelector("#ch-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
             '<p class="muted small">قلتَ ' + words.length + " كلمة" + (words.length >= 110 ? " — إيقاع ممتاز لدقيقة كاملة!" : words.length >= 70 ? " — جيد، حاول الوصول إلى 110+ كلمة." : " — حاول ألا تتوقف: استخدم الأفكار وكلمات الربط.") + "</p>" +
             bar("الطلاقة وعدم التوقف (45%)", Math.round(f.ratio * 100)) +
             bar("المحتوى — نقاط الموضوع (35%)", contentBar) +
             (score !== Math.round(rawScore) ? '<p class="muted small">الدرجة النهائية ليست متوسط النسب الثلاث فقط: تُخفَّض عندما تغطي جزءًا من الموضوع فقط، أو تكون الإجابة قائمة كلمات لا جُمل، أو فيها أخطاء قواعد أساسية — كما في الامتحان الحقيقي.</p>' : "") +
-            bar("تنوّع اللغة وكلمات الربط (20%)", Math.round(range * 100)) +
+            bar("تنوّع اللغة وكلمات الربط (20%)", rangeBar) +
             (g.ratio === 0 ? '<p><b>⚠️ إجابتك بعيدة عن الموضوع:</b> الطلاقة وحدها لا تكفي — في الامتحان الحقيقي لازم تتكلم عن نقاط الموضوع نفسه، عشان كده درجتك محدودة مهما كانت لغتك سليمة.</p>' : g.ratio < 0.5 ? '<p><b>غطّيتَ جزءًا صغيرًا بس من الموضوع</b> — الدرجة بتزيد كل ما تغطي نقاط أكتر منه.</p>' : "") +
             (frag ? '<p>⚠️ ' + esc(frag) + "</p>" : gNotes.length ? '<p>⚠️ فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) + "</p>" : "") +
             (frag ? "<p>الكلمات موجودة، لكنها قائمة لا جُمل — غطِّ النقاط داخل جمل كاملة لتُحتسب كاملة.</p>" : g.missed.length ? '<p><b>أفكار إضافية يمكنك استخدامها (أي صياغة بنفس المعنى تُحتسب):</b> <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span></p>" : "<p>غطّيتَ نقاط الموضوع كلها — أحسنت!</p>");
