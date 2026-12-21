@@ -249,8 +249,30 @@
       row.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
       var listen = document.createElement("button");
       listen.className = "btn btn-gold"; listen.textContent = "🔊 استمع إلى الملخص";
+      // Run 36: clicking listen gave no visible playing state, so a
+      // learner could not tell whether audio started. Toggle to a
+      // stop state while speaking; second click stops.
+      var listening = false;
       listen.addEventListener("click", function () {
-        if (window.App) App.speak(it.summaryEn, {});
+        if (!window.App) return;
+        if (listening) {
+          listening = false;
+          if (App.stopAudio) App.stopAudio();
+          listen.textContent = "🔊 استمع إلى الملخص";
+          listen.classList.remove("playing");
+          return;
+        }
+        listening = true;
+        listen.textContent = "⏸ إيقاف الاستماع";
+        listen.classList.add("playing");
+        var done = function () {
+          if (!listening) return;
+          listening = false;
+          listen.textContent = "🔊 استمع إلى الملخص";
+          listen.classList.remove("playing");
+        };
+        var p = App.speak(it.summaryEn, {});
+        if (p && p.then) p.then(done, done); else setTimeout(done, 4000);
       });
       var tr = document.createElement("button");
       tr.className = "btn btn-ghost"; tr.textContent = "الترجمة";
