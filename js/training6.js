@@ -810,6 +810,7 @@
             '<p class="muted">' + esc(item.ar) + "</p>" +
             (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr" dir="ltr">' + esc(missing.join(" · ")) + "</span></p>" : score >= 100 ? "<p>كتبتَ كل الكلمات بترتيبها الصحيح — أحسنت!</p>" : extra.length ? "<p>كتبتَ كل كلمات الجملة بترتيبها، لكن أضفتَ كلمات لم تُقَل — في الإملاء اكتب ما سمعته بالضبط.</p>" : "<p>كتبتَ كل الكلمات، لكن <b>ترتيبها</b> لم يكن صحيحًا — في الإملاء الترتيب مهم مثل الكلمات نفسها.</p>") +
             (extra.length ? '<p><b>كلمات زائدة لم تُقَل:</b> <span class="ltr" dir="ltr">' + esc(extra.join(" · ")) + "</span></p>" : "") +
+            (!contentHit ? '<p class="muted">لم تلتقط أي كلمة أساسية من الجملة، فالدرجة 0% حتى لو تطابقت كلمة صغيرة مثل <span class="ltr" dir="ltr">the / this</span> — ركّز على الكلمات الأساسية أولًا.</p>' : "") +
             '<p class="muted small">💡 في الإملاء اكتب ما سمعته بالضبط، وانتبه خصوصًا للكلمات الصغيرة مثل <span class="ltr" dir="ltr">a / the / in / at</span> لأنها تغيّر المعنى.</p>' +
             '<p class="muted small">سمعتَها ' + plays + " مرة.</p>";
           save("kalima-dictation", "d" + idx, score);
