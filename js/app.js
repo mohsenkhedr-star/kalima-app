@@ -606,6 +606,19 @@
     // writes one word (or the symbol) where the target may write two
     // (bank audit 2026-12-21: correct "sixty percent" scored 87).
     out = out.replace(/%/g, " percent ").replace(/\bper cent\b/g, "percent");
+    // Emergency/phone digits are spoken digit by digit: "triple zero",
+    // "000" and "zero zero zero" are the same spoken form; canonicalise
+    // all three to the repeated digit words (bank audit 2026-12-22:
+    // correct "zero zero zero" scored 57 vs a "triple zero" target).
+    out = out.replace(/\b(double|triple) (zero|one|two|three|four|five|six|seven|eight|nine)\b/g,
+      function (m, k, d) { return k === "double" ? d + " " + d : d + " " + d + " " + d; });
+    out = out.replace(/\b(double|triple) (\d)\b/g, function (m, k, d) {
+      var w = NUM_ONES[+d];
+      return k === "double" ? w + " " + w : w + " " + w + " " + w;
+    });
+    out = out.replace(/\b0\d+\b/g, function (m) {
+      return m.split("").map(function (d) { return NUM_ONES[+d]; }).join(" ");
+    });
     out = out.replace(/\b(\d+)(?:st|nd|rd|th)\b/g, function (m, d) { return ordinalWords(parseInt(d, 10)); });
     out = out.replace(/\b(\d+)\.(\d+)\b/g, function (m, a, b) {
       return numberWords(parseInt(a, 10)) + " point " +
@@ -769,7 +782,13 @@
     // Run 34: «الجو برد قوي لدرجة إني مش حاسس بصوابعي» rejected for
     // "It's so cold my fingers are numb" (stored «الجو بارد لدرجة أن
     // أصابعي مخدرة») — صوابع = أصابع, مش حاسس = مخدرة (numb).
-    "صوابع": "اصابع", "بصوابع": "اصابع", "صباعي": "اصابع", "قوي": "جدا"
+    "صوابع": "اصابع", "بصوابع": "اصابع", "صباعي": "اصابع", "قوي": "جدا",
+    // Run 36: three correct paraphrases rejected for "There's frost
+    // on the grass this morning" (stored «هناك صقيع على العشب هذا
+    // الصباح»): «النهارده الصبح في صقيع على النجيلة», «يوجد صقيع على
+    // الحشائش صباح اليوم», «فيه صقيع على العشب الصبح ده».
+    "صبح": "صباح", "الصبح": "صباح", "نجيل": "عشب", "نجيله": "عشب",
+    "حشايش": "عشب", "حشيش": "عشب", "يوجد": "هناك"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -939,6 +958,11 @@
           var pIdx = firstIdx - 1;
           while (pIdx >= 0 && ["هذا", "هذه", "ده", "دي", "ذلك", "تلك"].indexOf(rawToks[pIdx]) !== -1) pIdx--;
           if (restOrdered && pIdx >= 0 && PREPS[rawToks[pIdx]]) orderOkAr = true;
+          // Run 36: fronted time adverbial is natural Arabic too —
+          // «النهارده الصبح في صقيع على النجيلة» for stored «هناك صقيع
+          // على العشب هذا الصباح» (time word first, rest in order).
+          var TIME_WORDS = { "صباح": 1, "مساء": 1, "ليل": 1, "ليله": 1, "يوم": 1, "غدا": 1, "امس": 1, "الان": 1 };
+          if (restOrdered && TIME_WORDS[seqWords[0]]) orderOkAr = true;
         }
       }
       // Negation flips meaning: «أنا مش بعرق خالص والجو بارد» matched
@@ -2819,8 +2843,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.17").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.17").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.23").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.23").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
