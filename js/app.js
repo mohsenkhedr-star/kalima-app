@@ -560,6 +560,33 @@
     }
     return String(n);
   }
+  // Years are spoken in pairs ("1928" = "nineteen twenty eight", "1940s" =
+  // "nineteen forties"), not as quantities ("one thousand nine hundred
+  // twenty eight"); expandForms canonicalises both digit and spelled-out
+  // forms to the pair form so a correctly read year scores full marks
+  // (bank audit 2026-12-21: natural year reading scored 53-71 in probes).
+  function yearWords(n) {
+    if (n === 2000) return "two thousand";
+    var hi = Math.floor(n / 100), lo = n % 100;
+    if (!lo) return numberWords(hi) + " hundred";
+    if (hi === 20 && lo < 10) return "two thousand " + NUM_ONES[lo];
+    if (lo < 10) return numberWords(hi) + " oh " + NUM_ONES[lo];
+    return numberWords(hi) + " " + numberWords(lo);
+  }
+  function decadeWords(n) {
+    var hi = Math.floor(n / 100), lo = n % 100;
+    if (!lo) return numberWords(hi) + " hundreds";
+    var tens = NUM_TENS[Math.floor(lo / 10)];
+    return numberWords(hi) + " " + tens.replace(/y$/, "ies");
+  }
+  function smallWordValue(s) {
+    var parts = s.split(" "), v = 0;
+    for (var i = 0; i < parts.length; i++) {
+      var a = NUM_ONES.indexOf(parts[i]), b = NUM_TENS.indexOf(parts[i]);
+      v += a >= 0 ? a : (b > 0 ? b * 10 : 0);
+    }
+    return v;
+  }
   var ORDINAL_WORDS = { "one": "first", "two": "second", "three": "third", "five": "fifth",
     "eight": "eighth", "nine": "ninth", "twelve": "twelfth" };
   function ordinalWords(n) {
@@ -580,6 +607,8 @@
       return numberWords(parseInt(a, 10)) + " point " +
         b.split("").map(function (d) { return NUM_ONES[+d]; }).join(" ");
     });
+    out = out.replace(/\b(1\d{3}|20\d{2})s\b/g, function (m, d) { return decadeWords(parseInt(d, 10)); });
+    out = out.replace(/\b(1\d{3}|20\d{2})\b/g, function (m, d) { return yearWords(parseInt(d, 10)); });
     out = out.replace(/[a-z']+|\d+/g, function (w) {
       if (/^\d+$/.test(w)) return numberWords(parseInt(w, 10));
       w = w.replace(/^'+|'+$/g, "");
@@ -596,6 +625,16 @@
     });
     out = out.replace(/\b(hundred|thousand|million|billion|trillion) and (?=(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b)/g, "$1 ");
     out = out.replace(/\b(?:a|an) (hundred|thousand|million|billion|trillion)\b/g, "one $1");
+    // Spelled-out quantity forms of a year canonicalise to the pair form:
+    // "one thousand nine hundred twenty eight" -> "nineteen twenty eight",
+    // "two thousand twenty five" -> "twenty twenty five",
+    // "twenty oh five" -> "two thousand five" (the 2005 form above).
+    out = out.replace(/\btwo thousands\b/g, "twenty hundreds");
+    out = out.replace(/\btwenty oh (one|two|three|four|five|six|seven|eight|nine)\b/g, "two thousand $1");
+    out = out.replace(/\bone thousand (one|two|three|four|five|six|seven|eight|nine) hundred(?: ((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?: (?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|one|two|three|four|five|six|seven|eight|nine))?\b/g,
+      function (m, h, r) { return yearWords(1000 + NUM_ONES.indexOf(h) * 100 + (r ? smallWordValue(r) : 0)); });
+    out = out.replace(/\btwo thousand ((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?: (?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\b/g,
+      "twenty $1");
     return out;
   }
   function normWords(s) {
@@ -1217,6 +1256,10 @@
         b.addEventListener("click",function(){
           var ok=b.getAttribute("data-id")===q.id, fb=body.querySelector(".minute-fb");
           fb.hidden=false;
+          if(!ok && !b.dataset.tried){ // run31: first wrong = retry, no reveal/lock
+            b.dataset.tried="1"; b.disabled=true; b.classList.add("opt-wrong");
+            fb.innerHTML="❌ ليست هذه — جرّب مرة أخرى."; return;
+          }
           fb.innerHTML= ok? "✅ أحسنت! المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على عبارات أكثر ←</a>"
                          : "❌ ليست هذه — اختيارك كان معنى عبارة أخرى. المعنى الصحيح: <b>"+esc(q.ar)+"</b><br><a href='#/phrases'>تدرّب على عبارات أكثر ←</a>";
           body.querySelectorAll(".minute-opt").forEach(function(x){x.disabled=true;});
@@ -2749,8 +2792,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.05").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=4.58").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.11").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.11").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
