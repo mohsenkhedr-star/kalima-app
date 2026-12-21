@@ -348,6 +348,7 @@
         var fb = box.querySelector(".pod-mcq-fb");
         var right = oi === q.correctIndex;
         box.querySelectorAll(".pod-opt").forEach(function (o) {
+          o.disabled = true; // run 32: feedback reveals the key, so the first answer stands
           var oIdx = +o.getAttribute("data-o"); // original index; DOM order is shuffled
           o.classList.toggle("pod-opt-right", oIdx === q.correctIndex);
           o.classList.toggle("pod-opt-wrong", oIdx === oi && !right);

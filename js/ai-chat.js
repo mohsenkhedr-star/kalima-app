@@ -250,7 +250,12 @@
     // Run 30: "in half hour, I likes you hurry" correction stayed unnatural.
     [/\bin half hour\b/gi, "in half an hour", "نقول in half an hour — لا نحذف an"],
     [/\b(i|we) like (you|him|her|them) (hurry|go|come|wait|drive|take|leave)\b/gi, "$1 would like $2 to $3", "نقول I would like you to hurry — لا نقول I like you hurry"],
-    [/\b(in|on) (app|notebook)\b/gi, function(m,a,n){return a+" "+(n.toLowerCase()==="app"?"an app":"a notebook");}, "قبل الاسم المفرد نحتاج a/an (in an app / in a notebook)"]
+    [/\b(in|on) (app|notebook)\b/gi, function(m,a,n){return a+" "+(n.toLowerCase()==="app"?"an app":"a notebook");}, "قبل الاسم المفرد نحتاج a/an (in an app / in a notebook)"],
+    // Run 32: "Me want return ticket today please ticket return me"
+    // scored 78% and the correction stayed broken.
+    [/\bwant (return|single) ticket\b/gi, "want a $1 ticket", "قبل ticket المفردة نحتاج a (a return ticket)"],
+    [/\bplease ticket return me\b/gi, "please", "لا تكرر الكلمات بترتيب مكسور — a return ticket, please تكفي"],
+    [/\bme (letter|ticket|case|phone|bag|key|keys|passport|wallet) (lost|gone|missing)\b/gi, "I lost the $1", "نقول I lost the letter — فاعل وفعل، لا me letter lost"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

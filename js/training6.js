@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.11").then(function (r) {
+    return fetch("data/training6.json?v=5.12").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -239,6 +239,15 @@
     "heritage": ["traditions", "roots", "culture", "ancestors"],
     "guests": ["visitors", "friends", "invite"],
     "walk": ["walking", "stroll", "on foot"],
+    // Run 32: ten-thousand-steps paraphrase (paces/stroll/daily target/
+    // fitter) missed the steps group — form is "walking", not "walk".
+    "walking": ["walk", "stroll", "paces", "on foot"],
+    "steps": ["paces", "pace", "walking", "stroll"],
+    "daily goal": ["daily target", "target", "goal"],
+    "count": ["monitor", "track", "tracking"],
+    "healthy": ["fitter", "fitness", "fit", "healthier"],
+    "case": ["matter", "hearing"],
+    "look it up": ["search for it", "search", "look up"],
     "trees": ["forest", "green", "nature", "park"],
     "fun": ["enjoy", "enjoyable", "happy", "laugh"],
     "rules": ["laws", "regulations", "must", "allowed"],
@@ -517,6 +526,13 @@
     has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
     has(/^\s*me (plan|want|need|like|go|come|think)\b/, "في أول الجملة نقول I لا me (I plan to come)");
     has(/\bplan (come|go|visit|join|start)\b/, "نقول plan to come — لا نحذف to");
+    // Run 32: "Case number is 4821 me letter lost you search please
+    // case for me" scored 59% = a natural correct reply, unflagged.
+    has(/\bme (letter|ticket|case|phone|bag|key|keys|passport|wallet) (lost|gone|missing)\b/, "نقول I lost the letter — فاعل وفعل، لا me letter lost");
+    has(/\byou (search|find|check) please\b/, "للطلب المهذب: Could you search for it, please? — لا نقول you search please");
+    has(/^\s*me (want|need|like|plan|go|come|think)\b/, "في أول الجملة نقول I لا me (I want)");
+    has(/\b(want|need) (return|single) ticket\b/, "قبل ticket المفردة نحتاج a (a return ticket)");
+    has(/\bticket return me\b/, "لا تكرر الكلمات بترتيب مكسور — a return ticket, please تكفي");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string

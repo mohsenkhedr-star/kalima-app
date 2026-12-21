@@ -724,7 +724,7 @@
     "انتهي": "توقف", "انتهت": "توقف", "خلص": "توقف", "وقف": "توقف",
     "دعنا": "لنخرج", "نخرج": "لنخرج", "نطلع": "لنخرج", "نمشي": "لنخرج",
     "طقس": "جو", "حراره": "حار", "حرار": "حار", "ساخن": "حار", "حر": "حار",
-    "شديد": "جدا", "شديده": "جدا", "بارد": "بارد",
+    "شديد": "جدا", "شديده": "جدا", "بارد": "برد",
     // Run 14: «الشمس حارقة جداً فوق رؤوسنا» rejected for "The sun is
     // beating down on us" (stored «الشمس تسطع علينا بقوة»).
     "حارق": "بقو", "حارقه": "بقو", "ملتهب": "بقو", "تضرب": "تسطع", "تلهب": "تسطع",
@@ -751,11 +751,14 @@
     "بعرق": "عرقا", "عرق": "عرقا", "عرقان": "عرقا", "بتصبب": "اتصبب", "جامد": "جدا",
     // «أنا بصب عرق من الحر ده» — pouring sweat, same meaning.
     "بصب": "اتصبب", "يصب": "اتصبب", "بصبب": "اتصبب", "متصبب": "اتصبب",
-    "الجو": "جو", "الحر": "حار", "البرد": "بارد", "الشمس": "شمس", "المطر": "مطر",
+    "الجو": "جو", "الحر": "حار", "البرد": "برد", "الشمس": "شمس", "المطر": "مطر",
     // Run 30: «شايف بخار نفسي طالع في الهوا» rejected for "I can see
     // my breath in the air" (stored «أستطيع رؤية أنفاسي في الهواء»).
     "اري": "رويه", "اشوف": "رويه", "بخار": "انفاس", "نفس": "انفاس",
-    "الهوا": "هواء", "هوا": "هواء", "طالع": "يخرج"
+    "الهوا": "هواء", "هوا": "هواء", "طالع": "يخرج",
+    // Run 32: «البرد متغلغل في جسمي كله حتى وصل إلى العظم» rejected
+    // for "I'm chilled to the bone" (stored «أشعر بالبرد حتى العظام»).
+    "عظم": "عظام", "متغلغل": "اشعر", "بردان": "برد", "سقعان": "برد", "بالحر": "حار", "بالحار": "حار"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -900,6 +903,14 @@
         // >= 3/4 in order: one moved word in 4 is natural Arabic, but
         // 2-of-3 («عرق جو أتصبب») is a shuffled keyword list.
         orderOkAr = bestLis / seq.length >= 0.75;
+        // Run 32: natural topicalisation «البرد متغلغل… أشعر» swaps only
+        // the first two matched words; a shuffled list does not become
+        // ordered by that one swap, so it stays rejected.
+        if (!orderOkAr && seq.length >= 3) {
+          var swapped = [seq[1], seq[0]].concat(seq.slice(2)), swapOrdered = true;
+          for (var sw = 1; sw < swapped.length; sw++) if (swapped[sw] <= swapped[sw - 1]) swapOrdered = false;
+          if (swapOrdered) orderOkAr = true;
+        }
         if (!orderOkAr && seq.length >= 2 && seq[0] === Math.max.apply(null, seq)) {
           var restOrdered = true;
           for (var r = 2; r < seq.length; r++) if (seq[r] <= seq[r - 1]) restOrdered = false;
