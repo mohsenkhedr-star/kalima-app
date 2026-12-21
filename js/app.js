@@ -602,6 +602,10 @@
       // Curly/typographic apostrophes (don’t) are the same contraction.
       .replace(/[‘’ʼ`´]/g, "'").replace(/[“”]/g, '"');
     out = out.replace(/(\d),(\d)/g, "$1$2").replace(/(\d),(\d)/g, "$1$2");
+    // "per cent" / "%" / "percent" are the same spoken word; the recogniser
+    // writes one word (or the symbol) where the target may write two
+    // (bank audit 2026-12-21: correct "sixty percent" scored 87).
+    out = out.replace(/%/g, " percent ").replace(/\bper cent\b/g, "percent");
     out = out.replace(/\b(\d+)(?:st|nd|rd|th)\b/g, function (m, d) { return ordinalWords(parseInt(d, 10)); });
     out = out.replace(/\b(\d+)\.(\d+)\b/g, function (m, a, b) {
       return numberWords(parseInt(a, 10)) + " point " +
@@ -2815,8 +2819,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.15").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.15").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.17").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.17").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
