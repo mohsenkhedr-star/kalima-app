@@ -398,10 +398,21 @@
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 14);
           var corr = correctSentence(text);
           var fragWords = norm(text).trim().split(" ").filter(Boolean);
+          var fragRatio = fragWords.length ? fragWords.filter(function (w) { return FUNC[w]; }).length / fragWords.length : 0;
+          // Run 36: "children me no sleep sound go bedroom them loud
+          // very" scored 84% and was called correct — me/them/no/very
+          // are function words, so the ratio gate missed it. Same
+          // marker as training6 fragmentNote: 6+ words, no nominative
+          // subject, no auxiliary, object pronoun as subject.
           var frag = fragWords.length >= 7 &&
-            (fragWords.filter(function (w) { return FUNC[w]; }).length / fragWords.length < 0.08 ||
-            (fragWords.filter(function (w) { return FUNC[w]; }).length / fragWords.length < 0.12 &&
-            !fragWords.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); })));
+            (fragRatio < 0.08 ||
+            (fragRatio < 0.12 &&
+            !fragWords.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); }))) ||
+            (fragWords.length >= 6 &&
+            !fragWords.some(function (w) { return /^(i|we|you|he|she|they|it)$/.test(w); }) &&
+            !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); }) &&
+            !/^(give|tell|show|send|bring|help|call|let|please|thank|thanks|sorry|excuse)$/.test(fragWords[0] || "") &&
+            fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); }));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
           if (frag) s = Math.min(s, 35); // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
