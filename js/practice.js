@@ -2779,6 +2779,7 @@ var WRITING_HARD = [
       if (mx - mn < 3) structScore = 80; // all sentences the same length: correct but flat
     }
     if (typeof wordList !== "undefined" && wordList) structScore = Math.min(structScore, 25);
+    if (typeof wordList !== "undefined" && wordList) vocabScore = Math.min(vocabScore, 25); // run35: heading said Good above word-list tip
     if (startsLower) structScore = Math.min(structScore, 60);
     if (runOn) structScore = Math.min(structScore, 50);
     var score = Math.round(contentScore * 0.40 + vocabScore * 0.15 + punctScore * 0.15 + grammarScore * 0.15 + structScore * 0.15);
