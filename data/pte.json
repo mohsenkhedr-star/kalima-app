@@ -1112,24 +1112,24 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The Barbecue",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order.",
-  "promptAr": "رتّب الأسطر بالترتيب الصحيح",
+  "promptEn": "Click the lines in the correct order.",
+  "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "options": [
    "Great. Can you chuck in some ice for the esky too, the drinks need to stay cold.",
    "Tom, can you lend a hand with the barbie? I need help with the snags and the salad.",
-   "I will knock off at four today, so we can start the barbie on time.",
+   "No worries. I will grab the ice from the freezer now.",
    "Of course. Let's crack on now, the guests will rock up soon and I want everything ready."
   ],
   "answer": [
    "Tom, can you lend a hand with the barbie? I need help with the snags and the salad.",
    "Of course. Let's crack on now, the guests will rock up soon and I want everything ready.",
    "Great. Can you chuck in some ice for the esky too, the drinks need to stay cold.",
-   "I will knock off at four today, so we can start the barbie on time."
+   "No worries. I will grab the ice from the freezer now."
   ],
   "dialogueId": "V3-22",
   "skill": "Reading",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-067",
@@ -1137,8 +1137,8 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Digital life technology and troubleshooting",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order.",
-  "promptAr": "رتّب الأسطر بالترتيب الصحيح",
+  "promptEn": "Click the lines in the correct order.",
+  "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "options": [
    "Could you describe the error message without sharing your password?",
    "What happens when you try?",
@@ -1153,8 +1153,8 @@
   ],
   "dialogueId": "V01-25-01",
   "skill": "Reading",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-068",
@@ -1162,8 +1162,8 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Translating a museum display",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order.",
-  "promptAr": "رتّب الأسطر بالترتيب الصحيح",
+  "promptEn": "Click the lines in the correct order.",
+  "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "options": [
    "That cultural context might get lost in translation if we just list the materials.",
    "Could we describe one family’s custom and say where that account comes from?",
@@ -1178,7 +1178,7 @@
   ],
   "dialogueId": "06-14",
   "skill": "Reading",
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -1187,8 +1187,8 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A charge after cancellation",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order.",
-  "promptAr": "رتّب الأسطر بالترتيب الصحيح",
+  "promptEn": "Click the lines in the correct order.",
+  "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "options": [
    "Yes. I have it here, and the charge is on yesterday’s statement.",
    "Do you have the cancellation email handy?",
@@ -1203,8 +1203,8 @@
   ],
   "dialogueId": "05-14",
   "skill": "Reading",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-070",
@@ -1212,8 +1212,8 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Arvo at the Beach",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order.",
-  "promptAr": "رتّب الأسطر بالترتيب الصحيح",
+  "promptEn": "Click the lines in the correct order.",
+  "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "options": [
    "Good idea. I brought sunscreen and water, but no tent, so we will have to rough it a little.",
    "What a perfect arvo for the beach, Jack, the sun is out and the water looks lovely.",
@@ -1228,8 +1228,8 @@
   ],
   "dialogueId": "V3-21",
   "skill": "Reading",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-071",
@@ -2859,7 +2859,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the pharmacy",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the pharmacy.",
+  "promptEn": "Click the lines in the correct order: At the pharmacy.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -2878,8 +2878,8 @@
    "Here you are. Take one tablet every six hours.",
    "Thank you. How much is that?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-162",
@@ -2887,7 +2887,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Booking a taxi",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Booking a taxi.",
+  "promptEn": "Click the lines in the correct order: Booking a taxi.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -2906,8 +2906,8 @@
    "To the airport, please. Terminal 2.",
    "No problem. Your driver will be there at six."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-163",
@@ -2915,7 +2915,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the post office",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the post office.",
+  "promptEn": "Click the lines in the correct order: At the post office.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -2934,8 +2934,8 @@
    "Express, please. How long will it take?",
    "It should arrive in two working days."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-164",
@@ -2943,7 +2943,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A job interview",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A job interview.",
+  "promptEn": "Click the lines in the correct order: A job interview.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -2962,8 +2962,8 @@
    "So, tell me a little about your previous job.",
    "I worked as a receptionist for three years."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-165",
@@ -2971,7 +2971,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Cooking dinner",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Cooking dinner.",
+  "promptEn": "Click the lines in the correct order: Cooking dinner.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -2990,7 +2990,7 @@
    "Great idea. I'll chop the onions.",
    "And I'll boil the water for the pasta."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -4899,7 +4899,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the airport check-in",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the airport check-in.",
+  "promptEn": "Click the lines in the correct order: At the airport check-in.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -4910,16 +4910,16 @@
    "Good morning. Can I see your passport and ticket, please?",
    "Here you are. I would like a window seat, please.",
    "Of course. Your flight leaves from gate twelve at ten thirty.",
-   "Thank you very much. Have a nice flight!"
+   "Thank you very much. I will go to the gate now."
   ],
   "answer": [
    "Good morning. Can I see your passport and ticket, please?",
    "Here you are. I would like a window seat, please.",
    "Of course. Your flight leaves from gate twelve at ten thirty.",
-   "Thank you very much. Have a nice flight!"
+   "Thank you very much. I will go to the gate now."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-272",
@@ -4927,7 +4927,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Ordering coffee",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Ordering coffee.",
+  "promptEn": "Click the lines in the correct order: Ordering coffee.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -4946,8 +4946,8 @@
    "That will be nine dollars fifty. Cash or card?",
    "Card, please. Thank you."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-273",
@@ -4955,7 +4955,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the doctor's",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the doctor's.",
+  "promptEn": "Click the lines in the correct order: At the doctor's.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -4974,8 +4974,8 @@
    "Let me take your temperature. Yes, you have a slight fever.",
    "Rest at home, drink lots of water, and come back if it gets worse."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-274",
@@ -4983,7 +4983,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Buying a train ticket",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Buying a train ticket.",
+  "promptEn": "Click the lines in the correct order: Buying a train ticket.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -5002,8 +5002,8 @@
    "Return, please. What time is the next train?",
    "The next train leaves in ten minutes from platform two."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-275",
@@ -5011,7 +5011,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the hotel reception",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the hotel reception.",
+  "promptEn": "Click the lines in the correct order: At the hotel reception.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -5030,8 +5030,8 @@
    "That is right. Can I have the key, please?",
    "Of course. Your room is on the third floor. Enjoy your stay."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-276",
@@ -6768,7 +6768,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking for directions",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking for directions.",
+  "promptEn": "Click the lines in the correct order: Asking for directions.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -6787,8 +6787,8 @@
    "Is it far from here?",
    "No, it is only about five minutes on foot."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-372",
@@ -6796,7 +6796,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the supermarket checkout",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the supermarket checkout.",
+  "promptEn": "Click the lines in the correct order: At the supermarket checkout.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -6815,8 +6815,8 @@
    "That will be forty-two dollars. How would you like to pay?",
    "By card, please."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-373",
@@ -6824,7 +6824,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Making a phone call",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Making a phone call.",
+  "promptEn": "Click the lines in the correct order: Making a phone call.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -6843,8 +6843,8 @@
    "I am calling about the job interview on Thursday.",
    "Ah yes. Could you come at ten o'clock instead of nine?"
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-374",
@@ -6852,7 +6852,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the gym",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the gym.",
+  "promptEn": "Click the lines in the correct order: At the gym.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -6871,8 +6871,8 @@
    "What does the membership include?",
    "It includes all classes, the pool and the sauna."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-375",
@@ -6880,7 +6880,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Borrowing a book",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Borrowing a book.",
+  "promptEn": "Click the lines in the correct order: Borrowing a book.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -6899,8 +6899,8 @@
    "Here it is. When do I need to bring it back?",
    "In three weeks. You can renew it online if you need more time."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-376",
@@ -8644,7 +8644,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the hairdresser",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the hairdresser.",
+  "promptEn": "Click the lines in the correct order: At the hairdresser.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -8663,7 +8663,7 @@
    "No problem. Would you like me to wash it first?",
    "Yes, please."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -8672,7 +8672,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A birthday phone call",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A birthday phone call.",
+  "promptEn": "Click the lines in the correct order: A birthday phone call.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -8691,8 +8691,8 @@
    "It is Omar. I am calling to wish you a happy birthday!",
    "Thank you so much! That is so kind of you."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-473",
@@ -8700,7 +8700,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the restaurant",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the restaurant.",
+  "promptEn": "Click the lines in the correct order: At the restaurant.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -8719,8 +8719,8 @@
    "Yes, please. Could we see the menu?",
    "Here you are. I will be back in a few minutes to take your order."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-474",
@@ -8728,7 +8728,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Returning a shirt",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Returning a shirt.",
+  "promptEn": "Click the lines in the correct order: Returning a shirt.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -8747,8 +8747,8 @@
    "It is too small, and I have the receipt here.",
    "No problem. Would you like a refund or an exchange?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-475",
@@ -8756,7 +8756,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the bank",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the bank.",
+  "promptEn": "Click the lines in the correct order: At the bank.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -8775,8 +8775,8 @@
    "Here you are. I also have my visa.",
    "Thank you. Please fill in this form, and I will help you."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-476",
@@ -10513,7 +10513,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Planning a picnic",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Planning a picnic.",
+  "promptEn": "Click the lines in the correct order: Planning a picnic.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -10532,8 +10532,8 @@
    "How about the park by the river? There is a lot of shade there.",
    "Perfect. I will bring the sandwiches and you bring the drinks."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-572",
@@ -10541,7 +10541,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the dentist",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the dentist.",
+  "promptEn": "Click the lines in the correct order: At the dentist.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -10560,8 +10560,8 @@
    "A little bit, yes. It has hurt for a week.",
    "You need a filling. It will take about twenty minutes."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-573",
@@ -10569,7 +10569,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Buying a bus pass",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Buying a bus pass.",
+  "promptEn": "Click the lines in the correct order: Buying a bus pass.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -10588,8 +10588,8 @@
    "Can I pay by card?",
    "Yes, of course. Here is your pass. It starts today."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-574",
@@ -10597,7 +10597,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the market stall",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the market stall.",
+  "promptEn": "Click the lines in the correct order: At the market stall.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -10616,8 +10616,8 @@
    "Three dollars a kilo. Take two kilos and I will give you a discount.",
    "That sounds good. I will take two kilos, please."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-575",
@@ -10625,7 +10625,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A job phone call",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A job phone call.",
+  "promptEn": "Click the lines in the correct order: A job phone call.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -10644,8 +10644,8 @@
    "We would like to offer you the job as a receptionist.",
    "That is wonderful news! When can I start?"
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-576",
@@ -12401,7 +12401,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the cinema",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the cinema.",
+  "promptEn": "Click the lines in the correct order: At the cinema.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -12420,8 +12420,8 @@
    "Just the tickets, thank you.",
    "That will be thirty dollars. Enjoy the film!"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-672",
@@ -12429,7 +12429,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about homework",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about homework.",
+  "promptEn": "Click the lines in the correct order: Asking about homework.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -12448,8 +12448,8 @@
    "Oh, I see. So the answer is 'went', not 'go'?",
    "Exactly! Well done."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-673",
@@ -12457,7 +12457,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the mechanic",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the mechanic.",
+  "promptEn": "Click the lines in the correct order: At the mechanic.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -12476,8 +12476,8 @@
    "It is a loud knocking sound when I turn left.",
    "Leave it with me. I will check it this afternoon and call you."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-674",
@@ -12485,7 +12485,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Booking a hotel room",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Booking a hotel room.",
+  "promptEn": "Click the lines in the correct order: Booking a hotel room.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -12504,8 +12504,8 @@
    "From Friday the twelfth to Sunday the fourteenth.",
    "We have a room with a sea view. Shall I book it for you?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-675",
@@ -12513,7 +12513,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the school office",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the school office.",
+  "promptEn": "Click the lines in the correct order: At the school office.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -12532,8 +12532,8 @@
    "Her name is Lina, and she is in Year Three.",
    "Thank you. I will tell her teacher. We hope she feels better soon."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-676",
@@ -14160,7 +14160,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the bank counter",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the bank counter.",
+  "promptEn": "Click the lines in the correct order: At the bank counter.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -14168,7 +14168,7 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Of course. Here is your new card.",
+   "Of course. I will cancel the old card and order a new one for you.",
    "Good morning. How can I help you today?",
    "Thank you very much. Goodbye!",
    "I have lost my bank card and I need a new one."
@@ -14176,10 +14176,10 @@
   "answer": [
    "Good morning. How can I help you today?",
    "I have lost my bank card and I need a new one.",
-   "Of course. Here is your new card.",
+   "Of course. I will cancel the old card and order a new one for you.",
    "Thank you very much. Goodbye!"
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -14188,7 +14188,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The job interview",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The job interview.",
+  "promptEn": "Click the lines in the correct order: The job interview.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -14196,16 +14196,16 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "I worked in sales for three years.",
+   "Tell me about your previous job.",
    "Thank you for coming in today. Please sit down.",
-   "Great, we will call you next week.",
-   "Tell me about your previous job."
+   "I worked in sales for three years.",
+   "Thank you. It is a pleasure to meet you."
   ],
   "answer": [
    "Thank you for coming in today. Please sit down.",
+   "Thank you. It is a pleasure to meet you.",
    "Tell me about your previous job.",
-   "I worked in sales for three years.",
-   "Great, we will call you next week."
+   "I worked in sales for three years."
   ],
   "cefr": "B1",
   "difficulty": "easy"
@@ -14216,7 +14216,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Renting a flat",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Renting a flat.",
+  "promptEn": "Click the lines in the correct order: Renting a flat.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -14224,19 +14224,19 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Yes, the flat is still available. When can you come to see it?",
+   "Yes, it is still available. It is $450 a week, and the bond is four weeks' rent.",
    "Hello, I am calling about the flat for rent.",
    "Wonderful, I will come on Saturday morning.",
-   "It is $450 a week, and the bond is four weeks' rent."
+   "That sounds fine. When can I come to see it?"
   ],
   "answer": [
    "Hello, I am calling about the flat for rent.",
-   "Yes, the flat is still available. When can you come to see it?",
-   "It is $450 a week, and the bond is four weeks' rent.",
+   "Yes, it is still available. It is $450 a week, and the bond is four weeks' rent.",
+   "That sounds fine. When can I come to see it?",
    "Wonderful, I will come on Saturday morning."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-764",
@@ -14244,7 +14244,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking for a day off",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking for a day off.",
+  "promptEn": "Click the lines in the correct order: Asking for a day off.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -14263,8 +14263,8 @@
    "Of course, take Friday off. We will cover your work.",
    "Thank you, I really appreciate it."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-765",
@@ -14272,7 +14272,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Opening a shop",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Opening a shop.",
+  "promptEn": "Click the lines in the correct order: Opening a shop.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -14291,8 +14291,8 @@
    "Then I will find a good location in the city centre.",
    "Finally, I will hire two friendly staff members."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-766",
@@ -16085,7 +16085,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Buying a house",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Buying a house.",
+  "promptEn": "Click the lines in the correct order: Buying a house.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -16093,16 +16093,16 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "We would like to buy it. What is the next step?",
+   "Wonderful! Let me show you around. The kitchen is through here.",
    "Good morning, welcome to the open house.",
-   "The bank has already approved our loan.",
-   "Wonderful! Let me show you around."
+   "We would like to buy it. What is the next step?",
+   "Thank you. We are looking for a house with three bedrooms."
   ],
   "answer": [
    "Good morning, welcome to the open house.",
-   "Wonderful! Let me show you around.",
-   "We would like to buy it. What is the next step?",
-   "The bank has already approved our loan."
+   "Thank you. We are looking for a house with three bedrooms.",
+   "Wonderful! Let me show you around. The kitchen is through here.",
+   "We would like to buy it. What is the next step?"
   ],
   "cefr": "B2",
   "difficulty": "medium"
@@ -16113,7 +16113,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The salary talk",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The salary talk.",
+  "promptEn": "Click the lines in the correct order: The salary talk.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -16121,16 +16121,16 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Thank you for your time. I will think about it.",
+   "Let me check the budget and get back to you next week.",
    "I would like to discuss my salary, please.",
-   "Let me check the budget and get back to you.",
+   "I have taken on extra work this year, so I would like a pay rise.",
    "Of course, please sit down. What would you like to say?"
   ],
   "answer": [
    "I would like to discuss my salary, please.",
    "Of course, please sit down. What would you like to say?",
-   "Let me check the budget and get back to you.",
-   "Thank you for your time. I will think about it."
+   "I have taken on extra work this year, so I would like a pay rise.",
+   "Let me check the budget and get back to you next week."
   ],
   "cefr": "B2",
   "difficulty": "medium"
@@ -16141,7 +16141,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the estate agent",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the estate agent.",
+  "promptEn": "Click the lines in the correct order: At the estate agent.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -16160,8 +16160,8 @@
    "Can you tell me more about this one?",
    "It has three bedrooms and a large garden."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-864",
@@ -16169,7 +16169,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The complaint call",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The complaint call.",
+  "promptEn": "Click the lines in the correct order: The complaint call.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -16197,7 +16197,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Starting work",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Starting work.",
+  "promptEn": "Click the lines in the correct order: Starting work.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -16205,19 +16205,19 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Your desk is over there, next to the window.",
+   "First, your desk is over there, next to the window.",
    "Welcome to the team! This is your first day.",
    "Thank you, I am excited to start.",
-   "Let me introduce you to your colleagues."
+   "Then let me introduce you to your colleagues."
   ],
   "answer": [
    "Welcome to the team! This is your first day.",
-   "Your desk is over there, next to the window.",
-   "Let me introduce you to your colleagues.",
+   "First, your desk is over there, next to the window.",
+   "Then let me introduce you to your colleagues.",
    "Thank you, I am excited to start."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-866",
@@ -17991,7 +17991,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The tax appointment",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The tax appointment.",
+  "promptEn": "Click the lines in the correct order: The tax appointment.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -17999,7 +17999,7 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Of course, bring your receipts and your bank statements.",
+   "Bring your receipts and your bank statements, please.",
    "Good morning. I need help with my tax return.",
    "Thank you, I will see you on Tuesday.",
    "What should I bring to the appointment?"
@@ -18007,11 +18007,11 @@
   "answer": [
    "Good morning. I need help with my tax return.",
    "What should I bring to the appointment?",
-   "Of course, bring your receipts and your bank statements.",
+   "Bring your receipts and your bank statements, please.",
    "Thank you, I will see you on Tuesday."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-962",
@@ -18019,7 +18019,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The promotion",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The promotion.",
+  "promptEn": "Click the lines in the correct order: The promotion.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -18030,16 +18030,16 @@
    "Congratulations! We would like to promote you to manager.",
    "Thank you so much, I am very happy.",
    "Thank you for coming to see me today.",
-   "I have worked hard for this opportunity."
+   "You have worked hard for this opportunity, and you deserve it."
   ],
   "answer": [
    "Thank you for coming to see me today.",
    "Congratulations! We would like to promote you to manager.",
    "Thank you so much, I am very happy.",
-   "I have worked hard for this opportunity."
+   "You have worked hard for this opportunity, and you deserve it."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-963",
@@ -18047,7 +18047,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The new office",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The new office.",
+  "promptEn": "Click the lines in the correct order: The new office.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -18066,8 +18066,8 @@
    "Then we need to buy new desks and computers.",
    "Finally, the whole team will move in next month."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-964",
@@ -18075,7 +18075,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The refund",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The refund.",
+  "promptEn": "Click the lines in the correct order: The refund.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -18094,8 +18094,8 @@
    "I am sorry about that. Would you like a refund or a replacement?",
    "Thank you, I would like a replacement, please."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-965",
@@ -18103,7 +18103,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The business idea",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The business idea.",
+  "promptEn": "Click the lines in the correct order: The business idea.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -18122,8 +18122,8 @@
    "First, I will take a course in small business management.",
    "Then I will look for a small shop to rent."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-966",
@@ -19898,7 +19898,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The interview follow-up",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The interview follow-up.",
+  "promptEn": "Click the lines in the correct order: The interview follow-up.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -19906,19 +19906,19 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
+   "I enjoyed meeting you and learning more about the position.",
    "Thank you for the interview yesterday.",
-   "I am writing to thank you for the interview.",
    "I look forward to hearing from you.",
    "I am very interested in the position."
   ],
   "answer": [
-   "I am writing to thank you for the interview.",
    "Thank you for the interview yesterday.",
+   "I enjoyed meeting you and learning more about the position.",
    "I am very interested in the position.",
    "I look forward to hearing from you."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1062",
@@ -19926,7 +19926,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The price quote",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The price quote.",
+  "promptEn": "Click the lines in the correct order: The price quote.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -19945,7 +19945,7 @@
    "It would cost around $5,000, including paint.",
    "That sounds fair. When can you start?"
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -19954,7 +19954,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The team meeting",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The team meeting.",
+  "promptEn": "Click the lines in the correct order: The team meeting.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -19973,8 +19973,8 @@
    "Sales are up by ten per cent this month.",
    "Finally, any questions before we finish?"
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1064",
@@ -19982,7 +19982,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The house viewing",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The house viewing.",
+  "promptEn": "Click the lines in the correct order: The house viewing.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -20001,8 +20001,8 @@
    "The bedrooms are upstairs. Let me show you.",
    "Thank you, the house looks lovely."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1065",
@@ -20010,7 +20010,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The loan approval",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The loan approval.",
+  "promptEn": "Click the lines in the correct order: The loan approval.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -20021,13 +20021,13 @@
    "Good news! Your home loan has been approved.",
    "That is wonderful news. Thank you so much.",
    "I applied for a home loan two weeks ago.",
-   "Yes, I will come in tomorrow to sign the papers."
+   "Great, I will come in tomorrow to sign the papers."
   ],
   "answer": [
    "I applied for a home loan two weeks ago.",
    "Good news! Your home loan has been approved.",
    "That is wonderful news. Thank you so much.",
-   "Yes, I will come in tomorrow to sign the papers."
+   "Great, I will come in tomorrow to sign the papers."
   ],
   "cefr": "B2",
   "difficulty": "medium"
@@ -21804,7 +21804,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The first day",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The first day.",
+  "promptEn": "Click the lines in the correct order: The first day.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -21823,8 +21823,8 @@
    "Let me show you where everything is.",
    "Thank you, I am looking forward to it."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1162",
@@ -21832,7 +21832,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The pay rise request",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The pay rise request.",
+  "promptEn": "Click the lines in the correct order: The pay rise request.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -21851,8 +21851,8 @@
    "Let me look at the budget and talk to you next week.",
    "Thank you, I appreciate your time."
   ],
-  "cefr": "B1",
-  "difficulty": "easy"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1163",
@@ -21860,7 +21860,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The house inspection",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The house inspection.",
+  "promptEn": "Click the lines in the correct order: The house inspection.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -21879,8 +21879,8 @@
    "The roof looks fine, but the bathroom needs work.",
    "Thank you, I will send you my report tomorrow."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1164",
@@ -21888,7 +21888,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The online order",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The online order.",
+  "promptEn": "Click the lines in the correct order: The online order.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -21907,8 +21907,8 @@
    "Your order will arrive tomorrow morning.",
    "Thank you, I will wait for the delivery."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1165",
@@ -21916,7 +21916,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The business meeting",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The business meeting.",
+  "promptEn": "Click the lines in the correct order: The business meeting.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -21924,19 +21924,19 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Thank you all for coming today.",
-   "We need to decide on the new prices.",
-   "Good morning, everyone. Let's begin.",
-   "I agree, let's raise the prices by five per cent."
+   "Let's begin. First, let us look at the sales figures for this month.",
+   "Then we will decide whether to raise the prices by five per cent.",
+   "Good morning, everyone. Thank you all for coming today.",
+   "Good. Let us start with the figures from January."
   ],
   "answer": [
-   "Good morning, everyone. Let's begin.",
-   "Thank you all for coming today.",
-   "We need to decide on the new prices.",
-   "I agree, let's raise the prices by five per cent."
+   "Good morning, everyone. Thank you all for coming today.",
+   "Let's begin. First, let us look at the sales figures for this month.",
+   "Then we will decide whether to raise the prices by five per cent.",
+   "Good. Let us start with the figures from January."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1166",
@@ -23770,8 +23770,8 @@
    "You need to fill in this form and bring your school results.",
    "Thank you. When will I hear back from you?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1262",
@@ -23798,8 +23798,8 @@
    "I am not sure how long the introduction should be.",
    "About two hundred words is fine. Focus on your main argument."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1263",
@@ -23826,8 +23826,8 @@
    "Great! Can I join you next week?",
    "Of course. Bring your notes and we will start at six."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1264",
@@ -23854,8 +23854,8 @@
    "Here it is. How long can I keep the book?",
    "Three weeks. You can renew it online if you need more time."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1265",
@@ -23882,8 +23882,8 @@
    "Yes, I have the list here on my phone.",
    "Perfect. Let me enter them into the system for you."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1266",
@@ -25656,8 +25656,8 @@
    "It looks red. I will give you some medicine for it.",
    "Thank you. How often should I take it?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1362",
@@ -25684,8 +25684,8 @@
    "Tablets, please. I find them easier to take.",
    "Here you are. Take one every six hours with food."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1363",
@@ -25712,8 +25712,8 @@
    "Then pour the liquid slowly into the beaker.",
    "Thank you. And where do we write down the results?"
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1364",
@@ -25740,8 +25740,8 @@
    "Yes, that works for me. What time should I come?",
    "Please arrive at eight o'clock, and do not eat before the test."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1365",
@@ -25768,8 +25768,8 @@
    "That sounds interesting. How many plants are you growing?",
    "Twelve plants, in three different types of soil."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1366",
@@ -27575,8 +27575,8 @@
    "Yes, and I would like a long battery life.",
    "Then this model is perfect for you. It lasts up to twelve hours."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1462",
@@ -27603,8 +27603,8 @@
    "Yes, I tried that twice, but the screen stays black.",
    "No problem. I will send a technician to your office."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1463",
@@ -27631,8 +27631,8 @@
    "Ten o'clock would be perfect for me.",
    "Great, I will send you the link in the morning."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1464",
@@ -27659,7 +27659,7 @@
    "I think I left it in a taxi last night.",
    "Thank you. We will block the phone and send you a new SIM card."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -27687,8 +27687,8 @@
    "About twenty gigabytes, mostly for videos.",
    "Then this plan should suit you. It includes unlimited calls too."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1466",
@@ -29467,8 +29467,8 @@
    "And where should I put the phone?",
    "In the electronics bin next to the entrance."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1562",
@@ -29495,8 +29495,8 @@
    "How much are they?",
    "Three dollars each, and they last for years."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1563",
@@ -29523,8 +29523,8 @@
    "That sounds wonderful. What will you grow?",
    "Tomatoes, lettuce and herbs, and we will sell them at the market."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1564",
@@ -29551,8 +29551,8 @@
    "The water is brown, and there are dead fish on the bank.",
    "We will send an inspector today. Please leave your phone number."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1565",
@@ -29579,8 +29579,8 @@
    "Great! Should I bring anything?",
    "Just gloves and a hat. We provide the bags."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1566",
@@ -31352,8 +31352,8 @@
    "It is number forty-two, Green Street.",
    "Our team is on the way. The power should be back within an hour."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1662",
@@ -31380,8 +31380,8 @@
    "Two adults and two children, please.",
    "The show starts at seven. Please arrive fifteen minutes early."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1663",
@@ -31408,8 +31408,8 @@
    "Mars, because I want to learn about the rovers.",
    "Excellent choice. You can start with the library books on Mars."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1664",
@@ -31436,8 +31436,8 @@
    "It is quite large, and it faces north.",
    "Perfect. That is the best direction for solar panels here."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1665",
@@ -31464,8 +31464,8 @@
    "That is clever! How does it work?",
    "It cuts the bottle into thin strips and twists them together."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-1666",
@@ -40357,7 +40357,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the airport",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the airport.",
+  "promptEn": "Click the lines in the correct order: At the airport.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40376,8 +40376,8 @@
    "Thank you. Your flight leaves from gate twelve.",
    "Perfect, thank you very much."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2149",
@@ -40385,7 +40385,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the doctor's clinic",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the doctor's clinic.",
+  "promptEn": "Click the lines in the correct order: At the doctor's clinic.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40404,8 +40404,8 @@
    "You need rest and plenty of water. Take this medicine twice a day.",
    "Thank you, doctor. I will follow your advice."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2150",
@@ -40413,7 +40413,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Ordering lunch",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Ordering lunch.",
+  "promptEn": "Click the lines in the correct order: Ordering lunch.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40432,8 +40432,8 @@
    "Would you like anything to drink with that?",
    "Just a glass of water, thank you."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2151",
@@ -40441,7 +40441,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Buying a train ticket",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Buying a train ticket.",
+  "promptEn": "Click the lines in the correct order: Buying a train ticket.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40460,8 +40460,8 @@
    "Return, please. How much is that?",
    "Ten dollars. The next train leaves in five minutes."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2152",
@@ -40469,7 +40469,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the bookshop",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the bookshop.",
+  "promptEn": "Click the lines in the correct order: At the bookshop.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40488,8 +40488,8 @@
    "Thank you. How much is this one?",
    "Twelve dollars. Would you like a bag with it?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2153",
@@ -40497,7 +40497,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the gym",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the gym.",
+  "promptEn": "Click the lines in the correct order: At the gym.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40516,7 +40516,7 @@
    "Yes, please. What time do the classes start?",
    "The first class is at seven in the morning."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -40525,7 +40525,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A family dinner",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A family dinner.",
+  "promptEn": "Click the lines in the correct order: A family dinner.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40544,8 +40544,8 @@
    "Roast chicken with vegetables. Sit down and enjoy it.",
    "Thank you, Mum. This is delicious."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2155",
@@ -40553,7 +40553,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Booking a hotel room",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Booking a hotel room.",
+  "promptEn": "Click the lines in the correct order: Booking a hotel room.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40572,8 +40572,8 @@
    "Perfect. What time is breakfast in the morning?",
    "Breakfast is served from seven to ten. Enjoy your stay."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2156",
@@ -40581,7 +40581,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the market",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the market.",
+  "promptEn": "Click the lines in the correct order: At the market.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40600,8 +40600,8 @@
    "Give me one kilo, please. And some fresh bread too.",
    "Here you are. That is four dollars altogether."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2157",
@@ -40609,7 +40609,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Planning a picnic",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Planning a picnic.",
+  "promptEn": "Click the lines in the correct order: Planning a picnic.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40620,16 +40620,16 @@
    "Perfect. Let us meet at the park at eleven.",
    "The weather will be lovely tomorrow. Shall we have a picnic?",
    "That is a great idea. I will make some sandwiches.",
-   "I will bring fruit and cold drinks."
+   "And I will bring fruit and cold drinks."
   ],
   "answer": [
    "The weather will be lovely tomorrow. Shall we have a picnic?",
    "That is a great idea. I will make some sandwiches.",
-   "I will bring fruit and cold drinks.",
+   "And I will bring fruit and cold drinks.",
    "Perfect. Let us meet at the park at eleven."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2158",
@@ -40637,7 +40637,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A phone call to a friend",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A phone call to a friend.",
+  "promptEn": "Click the lines in the correct order: A phone call to a friend.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40656,7 +40656,7 @@
    "Would you like to meet for coffee on Saturday?",
    "Yes, I would love to. See you at ten."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -40665,7 +40665,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the swimming pool",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the swimming pool.",
+  "promptEn": "Click the lines in the correct order: At the swimming pool.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40693,7 +40693,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A birthday surprise",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A birthday surprise.",
+  "promptEn": "Click the lines in the correct order: A birthday surprise.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40712,8 +40712,8 @@
    "Surprise! Happy birthday!",
    "Oh, thank you all so much! This is wonderful."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2161",
@@ -40721,7 +40721,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Visiting grandparents",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Visiting grandparents.",
+  "promptEn": "Click the lines in the correct order: Visiting grandparents.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40740,8 +40740,8 @@
    "Thank you, Grandma. It smells delicious.",
    "Sit down and tell me all your news."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "A2",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2162",
@@ -40749,7 +40749,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Catching a taxi",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Catching a taxi.",
+  "promptEn": "Click the lines in the correct order: Catching a taxi.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40768,8 +40768,8 @@
    "To the airport, please. My flight leaves at six.",
    "No problem. We will be there in twenty minutes."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2163",
@@ -40777,7 +40777,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A football match",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A football match.",
+  "promptEn": "Click the lines in the correct order: A football match.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40796,7 +40796,7 @@
    "The stadium will be full. Let us leave early.",
    "Good idea. I cannot wait for the game to start."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -40805,7 +40805,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Cooking together",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Cooking together.",
+  "promptEn": "Click the lines in the correct order: Cooking together.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40824,8 +40824,8 @@
    "Wash the tomatoes and chop them into small pieces.",
    "Okay. Then we add the garlic and the olive oil."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2165",
@@ -40833,7 +40833,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A walk in the park",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A walk in the park.",
+  "promptEn": "Click the lines in the correct order: A walk in the park.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40852,8 +40852,8 @@
    "The sunset is lovely tonight. Look at the colours.",
    "It is perfect. I love this time of day."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2166",
@@ -40861,7 +40861,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the dentist",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the dentist.",
+  "promptEn": "Click the lines in the correct order: At the dentist.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40869,18 +40869,18 @@
   "skill": "Reading",
   "time": "3 min",
   "options": [
-   "Does it hurt, doctor?",
+   "Will it hurt, doctor?",
    "Thank you. When should I come back?",
    "Good morning. Please sit down and open your mouth.",
-   "No, just a small hole. I will fix it now."
+   "No, it is just a small hole. I will fix it now."
   ],
   "answer": [
    "Good morning. Please sit down and open your mouth.",
-   "Does it hurt, doctor?",
-   "No, just a small hole. I will fix it now.",
+   "Will it hurt, doctor?",
+   "No, it is just a small hole. I will fix it now.",
    "Thank you. When should I come back?"
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -40889,7 +40889,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A new neighbour",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A new neighbour.",
+  "promptEn": "Click the lines in the correct order: A new neighbour.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40908,8 +40908,8 @@
    "Thank you. It is a lovely, quiet street.",
    "Yes, everyone is very friendly here."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2168",
@@ -40917,7 +40917,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Planning a holiday",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Planning a holiday.",
+  "promptEn": "Click the lines in the correct order: Planning a holiday.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40936,8 +40936,8 @@
    "That sounds perfect. Let us book a small house near the sea.",
    "I will look for one online tonight."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2169",
@@ -40945,7 +40945,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the library",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the library.",
+  "promptEn": "Click the lines in the correct order: At the library.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40964,8 +40964,8 @@
    "Thank you. Can I borrow three books at a time?",
    "Yes, and you can keep them for three weeks."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2170",
@@ -40973,7 +40973,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A rainy day",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A rainy day.",
+  "promptEn": "Click the lines in the correct order: A rainy day.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -40992,8 +40992,8 @@
    "Good idea. I will get the flour and the eggs.",
    "And I will make hot chocolate for everyone."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2171",
@@ -41001,7 +41001,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: The morning run",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: The morning run.",
+  "promptEn": "Click the lines in the correct order: The morning run.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -41020,7 +41020,7 @@
    "No problem. We will run slowly around the park.",
    "Perfect. Let us go before it gets too hot."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -41029,7 +41029,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Saying goodbye",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Saying goodbye.",
+  "promptEn": "Click the lines in the correct order: Saying goodbye.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -41048,8 +41048,8 @@
    "We will, I promise. The children do not want to leave.",
    "Safe journey home, and give my love to everyone."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2173",
@@ -49905,7 +49905,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the library desk",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the library desk.",
+  "promptEn": "Click the lines in the correct order: At the library desk.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -49924,8 +49924,8 @@
    "Wonderful. Please fill in this form, and I will make your card.",
    "Thank you very much. Can I borrow books straight away?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2649",
@@ -49933,7 +49933,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Joining the choir",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Joining the choir.",
+  "promptEn": "Click the lines in the correct order: Joining the choir.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -49952,8 +49952,8 @@
    "That sounds perfect. Do I need to audition first?",
    "No, everyone is welcome. Just come and sing with us."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2650",
@@ -49961,7 +49961,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the council office",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the council office.",
+  "promptEn": "Click the lines in the correct order: At the council office.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -49980,8 +49980,8 @@
    "It is outside number forty-two, near the park.",
    "Thank you. We will send someone to look at it this week."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2651",
@@ -49989,7 +49989,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the museum ticket desk",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the museum ticket desk.",
+  "promptEn": "Click the lines in the correct order: At the museum ticket desk.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50008,8 +50008,8 @@
    "Perfect. We would love to join the tour.",
    "Wonderful. Please wait by the front desk until the guide arrives."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2652",
@@ -50017,7 +50017,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about the festival",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about the festival.",
+  "promptEn": "Click the lines in the correct order: Asking about the festival.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50036,8 +50036,8 @@
    "That sounds lovely. Is there food from different countries?",
    "Yes, there are stalls from more than fifteen countries."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2653",
@@ -50045,7 +50045,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the charity shop",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the charity shop.",
+  "promptEn": "Click the lines in the correct order: At the charity shop.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50064,8 +50064,8 @@
    "You are welcome. Can I look around the shop as well?",
    "Of course. Everything on the shelves is for sale."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2654",
@@ -50073,7 +50073,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Joining the surf club",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Joining the surf club.",
+  "promptEn": "Click the lines in the correct order: Joining the surf club.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50092,8 +50092,8 @@
    "No, I am a beginner, but I am a strong swimmer.",
    "That is fine. Our next training day is on Sunday morning."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2655",
@@ -50101,7 +50101,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the radio station",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the radio station.",
+  "promptEn": "Click the lines in the correct order: At the radio station.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50120,8 +50120,8 @@
    "I would love to help. I speak Arabic and English.",
    "Wonderful! We have a program in Arabic on Saturday mornings."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2656",
@@ -50129,7 +50129,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Booking the hall",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Booking the hall.",
+  "promptEn": "Click the lines in the correct order: Booking the hall.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50148,8 +50148,8 @@
    "Yes, that is perfect. How much does it cost to hire?",
    "It is fifty dollars, and that includes tables and chairs."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2657",
@@ -50157,7 +50157,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the night market",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the night market.",
+  "promptEn": "Click the lines in the correct order: At the night market.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50176,8 +50176,8 @@
    "Lovely. I will take two, please, one for me and one for my sister.",
    "Thank you. Would you like a small bag for them?"
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2658",
@@ -50185,7 +50185,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about citizenship classes",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about citizenship classes.",
+  "promptEn": "Click the lines in the correct order: Asking about citizenship classes.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50204,8 +50204,8 @@
    "That is wonderful. What time does it start?",
    "It starts at six o'clock, and everyone is welcome."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2659",
@@ -50213,7 +50213,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the community garden",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the community garden.",
+  "promptEn": "Click the lines in the correct order: At the community garden.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50232,8 +50232,8 @@
    "That is great news. What can I grow in my plot?",
    "Anything you like. Most people grow tomatoes and herbs."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2660",
@@ -50241,7 +50241,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Reporting a broken streetlight",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Reporting a broken streetlight.",
+  "promptEn": "Click the lines in the correct order: Reporting a broken streetlight.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50260,8 +50260,8 @@
    "It is on Beach Road, outside the library.",
    "Thank you. We will send a team to fix it tomorrow."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2661",
@@ -50269,7 +50269,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the theatre box office",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the theatre box office.",
+  "promptEn": "Click the lines in the correct order: At the theatre box office.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50288,8 +50288,8 @@
    "Near the front, please. How much are the tickets?",
    "They are twenty-five dollars each. Here you are."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2662",
@@ -50297,7 +50297,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Joining the seniors' club",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Joining the seniors' club.",
+  "promptEn": "Click the lines in the correct order: Joining the seniors' club.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50316,8 +50316,8 @@
    "That sounds lovely. Do I need to become a member first?",
    "No, just come along on Wednesday and meet everyone."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2663",
@@ -50325,7 +50325,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the blood donation centre",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the blood donation centre.",
+  "promptEn": "Click the lines in the correct order: At the blood donation centre.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50344,7 +50344,7 @@
    "No, this is my first time. Is it painful?",
    "Only a little scratch. The whole visit takes about an hour."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -50353,7 +50353,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about the school fete",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about the school fete.",
+  "promptEn": "Click the lines in the correct order: Asking about the school fete.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50372,8 +50372,8 @@
    "Wonderful. Can parents help with the cake stall?",
    "Yes, please! We always need more cakes and helpers."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2665",
@@ -50381,7 +50381,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the art gallery",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the art gallery.",
+  "promptEn": "Click the lines in the correct order: At the art gallery.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50400,8 +50400,8 @@
    "It is beautiful. How much does it cost?",
    "The price is three hundred dollars. It is one of our most popular works."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2666",
@@ -50409,7 +50409,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Volunteering for the clean-up",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Volunteering for the clean-up.",
+  "promptEn": "Click the lines in the correct order: Volunteering for the clean-up.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50428,8 +50428,8 @@
    "What should I bring with me?",
    "Just gloves and a water bottle. We provide everything else."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2667",
@@ -50437,7 +50437,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the old post office",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the old post office.",
+  "promptEn": "Click the lines in the correct order: At the old post office.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50456,8 +50456,8 @@
    "It is beautiful. Is it protected as a heritage building?",
    "Yes, the council listed it ten years ago."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2668",
@@ -50465,7 +50465,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about the bus timetable",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about the bus timetable.",
+  "promptEn": "Click the lines in the correct order: Asking about the bus timetable.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50484,8 +50484,8 @@
    "Thank you. How often does the bus run on Sundays?",
    "Every thirty minutes, from seven in the morning."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2669",
@@ -50493,7 +50493,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the swimming pool",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the swimming pool.",
+  "promptEn": "Click the lines in the correct order: At the swimming pool.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50512,8 +50512,8 @@
    "That suits me well. How much do the lessons cost?",
    "They are fifteen dollars per lesson, and the first one is free."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2670",
@@ -50521,7 +50521,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Joining the mentoring program",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Joining the mentoring program.",
+  "promptEn": "Click the lines in the correct order: Joining the mentoring program.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50540,8 +50540,8 @@
    "Yes, I was a teacher for twenty years.",
    "Perfect. We will invite you to our next training day."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2671",
@@ -50549,7 +50549,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the war memorial tour",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the war memorial tour.",
+  "promptEn": "Click the lines in the correct order: At the war memorial tour.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50568,8 +50568,8 @@
    "They are local men and women who died in the wars.",
    "That is very moving. How old is the memorial?"
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2672",
@@ -50577,7 +50577,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about English classes",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about English classes.",
+  "promptEn": "Click the lines in the correct order: Asking about English classes.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -50596,8 +50596,8 @@
    "That is perfect. Can I join this week?",
    "Of course. Please bring your passport and a pen."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2673",
@@ -52396,7 +52396,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the polling station",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the polling station.",
+  "promptEn": "Click the lines in the correct order: At the polling station.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -52415,8 +52415,8 @@
    "Yes, you are. Please take a ballot paper and go to a booth.",
    "Thank you. I will mark my choices now."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2769",
@@ -52424,7 +52424,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Reporting a broken street light",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Reporting a broken street light.",
+  "promptEn": "Click the lines in the correct order: Reporting a broken street light.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -52443,8 +52443,8 @@
    "It is on Elm Street, near the bus stop.",
    "Thank you. We will send a team to fix it this week."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2770",
@@ -52452,7 +52452,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about the new park",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about the new park.",
+  "promptEn": "Click the lines in the correct order: Asking about the new park.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -52471,8 +52471,8 @@
    "Will there be a playground for children?",
    "Yes, there will be a playground and a barbecue area."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2771",
@@ -52480,7 +52480,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the council meeting",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the council meeting.",
+  "promptEn": "Click the lines in the correct order: At the council meeting.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -52499,8 +52499,8 @@
    "Thank you. I have a question about parking for visitors.",
    "Good question. We have planned fifty new parking spaces."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2772",
@@ -52508,7 +52508,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Enrolling to vote",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Enrolling to vote.",
+  "promptEn": "Click the lines in the correct order: Enrolling to vote.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -52527,8 +52527,8 @@
    "Here you are. Is there anything else I need to do?",
    "No, that is all. You will receive a letter to confirm the change."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2773",
@@ -54337,7 +54337,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A visit to the library",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A visit to the library.",
+  "promptEn": "Click the lines in the correct order: A visit to the library.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -54356,8 +54356,8 @@
    "Yes, here is my electricity bill.",
    "Thank you. Here is your card. You can borrow ten books at a time."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2869",
@@ -54365,7 +54365,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Complaining to the landlord",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Complaining to the landlord.",
+  "promptEn": "Click the lines in the correct order: Complaining to the landlord.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -54384,8 +54384,8 @@
    "It started after the heavy rain last week.",
    "Thank you. I will send a builder to look at it tomorrow."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2870",
@@ -54393,7 +54393,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the job centre",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the job centre.",
+  "promptEn": "Click the lines in the correct order: At the job centre.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -54412,8 +54412,8 @@
    "Yes, I worked in a hotel for two years.",
    "Excellent. I will arrange an interview for you this week."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2871",
@@ -54421,7 +54421,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Discussing the budget",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Discussing the budget.",
+  "promptEn": "Click the lines in the correct order: Discussing the budget.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -54440,8 +54440,8 @@
    "It includes more money for schools and cheaper childcare.",
    "The budget also gives hospitals extra funding for new nurses."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2872",
@@ -54449,7 +54449,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A debate about the new road",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A debate about the new road.",
+  "promptEn": "Click the lines in the correct order: A debate about the new road.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -56273,7 +56273,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the citizenship ceremony",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the citizenship ceremony.",
+  "promptEn": "Click the lines in the correct order: At the citizenship ceremony.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -56292,8 +56292,8 @@
    "I promise to follow the laws of Australia.",
    "Congratulations. You are now an Australian citizen."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2969",
@@ -56301,7 +56301,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Reporting unsafe work",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Reporting unsafe work.",
+  "promptEn": "Click the lines in the correct order: Reporting unsafe work.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -56320,8 +56320,8 @@
    "The machines have no safety guards, and workers are afraid.",
    "Thank you. An inspector will visit the factory this week."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2970",
@@ -56329,7 +56329,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking about childcare",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking about childcare.",
+  "promptEn": "Click the lines in the correct order: Asking about childcare.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -56348,8 +56348,8 @@
    "That would be wonderful. How much does it cost per day?",
    "It is ninety dollars a day, but the government may help with the cost."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2971",
@@ -56357,7 +56357,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the recycling centre",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the recycling centre.",
+  "promptEn": "Click the lines in the correct order: At the recycling centre.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -56376,8 +56376,8 @@
    "Thank you. Can I also leave this old television here?",
    "Yes, of course. We recycle televisions for free."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-2972",
@@ -56385,7 +56385,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A jury is chosen",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A jury is chosen.",
+  "promptEn": "Click the lines in the correct order: A jury is chosen.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -56404,8 +56404,8 @@
    "You will listen to the evidence and decide the case with eleven other jurors.",
    "I understand. When does the trial start?"
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2973",
@@ -58199,7 +58199,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Talking about the news",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Talking about the news.",
+  "promptEn": "Click the lines in the correct order: Talking about the news.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -58218,7 +58218,7 @@
    "That is good news. The buses are always crowded.",
    "I agree. I hope the tickets will not be too expensive."
   ],
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy"
  },
  {
@@ -58227,7 +58227,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Joining the community garden",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Joining the community garden.",
+  "promptEn": "Click the lines in the correct order: Joining the community garden.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -58246,8 +58246,8 @@
    "Of course. We have a free bed for you to grow vegetables.",
    "Wonderful! I would love to grow tomatoes and herbs."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-3070",
@@ -58255,7 +58255,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Complaining about noise",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Complaining about noise.",
+  "promptEn": "Click the lines in the correct order: Complaining about noise.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -58274,8 +58274,8 @@
    "The music late at night makes it hard for my children to sleep.",
    "I am sorry. I will turn the music down after nine o'clock."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-3071",
@@ -58283,7 +58283,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A visit to the museum",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A visit to the museum.",
+  "promptEn": "Click the lines in the correct order: A visit to the museum.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -58302,8 +58302,8 @@
    "The Aboriginal gallery is on the second floor.",
    "Thank you. How long is the museum open today?"
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-3072",
@@ -58311,7 +58311,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Discussing climate policy",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Discussing climate policy.",
+  "promptEn": "Click the lines in the correct order: Discussing climate policy.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -58330,8 +58330,8 @@
    "But what about jobs in the coal industry?",
    "Those workers need training for new jobs in clean energy."
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-3073",
@@ -60127,7 +60127,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Posting a parcel",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Posting a parcel.",
+  "promptEn": "Click the lines in the correct order: Posting a parcel.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -60146,8 +60146,8 @@
    "Express, please. How long will it take?",
    "It should arrive in two working days."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-3169",
@@ -60155,7 +60155,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Planning the school fair",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Planning the school fair.",
+  "promptEn": "Click the lines in the correct order: Planning the school fair.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -60174,8 +60174,8 @@
    "I can do that. I will ask local shops to donate food.",
    "Thank you. Now, who can look after the games for children?"
   ],
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy"
  },
  {
   "id": "PTE-3170",
@@ -60183,7 +60183,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: Asking for help at the council",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: Asking for help at the council.",
+  "promptEn": "Click the lines in the correct order: Asking for help at the council.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -60202,8 +60202,8 @@
    "Yes, my hours at work were cut last month.",
    "I understand. We can arrange a payment plan for you."
   ],
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-3171",
@@ -60211,7 +60211,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: A conversation about voting",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: A conversation about voting.",
+  "promptEn": "Click the lines in the correct order: A conversation about voting.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -60239,7 +60239,7 @@
   "type": "Re-order Paragraphs",
   "titleEn": "Put the dialogue in order: At the health clinic",
   "titleAr": "رتّب أسطر الحوار",
-  "promptEn": "Drag the lines into the correct order: At the health clinic.",
+  "promptEn": "Click the lines in the correct order: At the health clinic.",
   "promptAr": "رتّب الأسطر بالترتيب الصحيح.",
   "dialogueId": null,
   "lineId": null,
@@ -60258,7 +60258,7 @@
    "No, I was hoping to see someone today.",
    "I can fit you in at eleven o'clock this morning."
   ],
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy"
  }
 ]
