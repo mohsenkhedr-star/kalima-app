@@ -382,6 +382,11 @@
     "courier": ["rider", "driver", "delivery driver"],
     "parcel": ["package"],
     "tidy": ["calm", "comfortable", "cosy", "cozy", "peaceful", "relaxing"],
+    // Run 38 re-test: "My travel document runs out soon, so could
+    // you tell me how I can get a new one?" scored 28% for missing
+    // exact "renew my passport".
+    "passport": ["travel document"],
+    "renew": ["get a new", "new one", "replace", "runs out", "expiring", "expires"],
 
   };
   function groupHit(t, group) {
@@ -914,6 +919,16 @@
               .replace(/\b(got|gets|get) to\b/g, function (m, v) { return ({ got: "come", gets: "comes", get: "come" })[v] + " at"; })
               .replace(/\breached (the|a|an)\b/g, "come at $1")
               .replace(/\b(\d+) o'clock\b/g, "$1")
+
+              // Run 39 paraphrases rejected (2026-12-22): "Both bags
+              // weigh the same" 0%, "She'll come to see us" 39%,
+              // "Officers are on their way ... right now" 39%.
+              .replace(/\bboth ([a-z]+) weigh the same\b/g, function (m, n) { return "this " + n.replace(/s$/, "") + " is as heavy as that one"; })
+              .replace(/\b(come|comes|came|coming) to see\b/g, function (m, v) { return { come: "visit", comes: "visits", came: "visited", coming: "visiting" }[v]; })
+              .replace(/\bofficers are on their way\b/g, "police are coming")
+              .replace(/\bthe police\b/g, "police")
+              .replace(/\bthat one\b/g, "that 1")
+              .replace(/\bright now\b/g, "now")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
