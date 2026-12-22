@@ -17821,7 +17821,7 @@
     {
      "say": "Parents often argue about homework. What is your opinion?",
      "promptAr": "اذكر رأيك: قل إنّ الواجب القصير مفيد لأنّه يساعد الأطفال على التذكر.",
-     "model": "I believe short homework is useful because it helps children remember lessons.",
+     "model": "I believe a small amount of homework is useful because it helps children remember lessons.",
      "groups": [
       [
        "i think",

@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=4.53").then(function (r) {
+    return fetch("data/ai-chat.json?v=5.28").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -263,7 +263,11 @@
     // Run 34: correction itself read "I goe to park…" — goes stems to
     // go (oes rule above) and go park needs to the park; this rule sits
     // last so it also catches the already-corrected "I go park".
-    [/\b(go|goes|went|going) (?:to )?park\b/gi, "$1 to the park", "نقول go to the park — لا نقول go park"]
+    [/\b(go|goes|went|going) (?:to )?park\b/gi, "$1 to the park", "نقول go to the park — لا نقول go park"],
+    // Run 38: correction itself read "Twenty minutes every day are
+    // enough" — a length of time is one amount, so it takes is.
+    [/\b(minutes|hours|seconds) (every day|each day|a day|per day) are\b/gi, "$1 $2 is", "مدة زمنية واحدة تأخذ is لا are (twenty minutes every day is enough)"],
+    [/\b(minutes|hours|seconds) are (enough|too much|too long|plenty)\b/gi, "$1 is $2", "مدة زمنية واحدة تأخذ is لا are (twenty minutes is enough)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
