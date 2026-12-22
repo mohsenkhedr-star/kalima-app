@@ -107,7 +107,17 @@
     music: ["song", "tune", "beat"], hat: ["cap", "headwear"],
     // Run 30: "calm and focused" missed enjoying/relaxed point.
     relaxed: ["calm", "peaceful", "at ease"], enjoying: ["calm", "content", "happy"],
-    happy: ["calm", "content", "enjoying"] };
+    happy: ["calm", "content", "enjoying"],
+    // Run 38: correct paraphrase "a lady ... beside a large board ...
+    // explaining something during a lesson" scored content 0% (18%
+    // total) vs grammar-broken keyword answer 64% on SV-176.
+    teacher: ["lady", "woman", "man", "instructor", "tutor"],
+    teaching: ["explaining", "lesson", "giving a lesson", "instructing", "talking to the class"],
+    students: ["seated", "pupils", "learners", "someone seated"],
+    classroom: ["board", "lesson", "class", "indoors"],
+    listening: ["looking towards", "looking toward", "paying attention", "watching"],
+    learning: ["lesson", "studying"],
+    together: ["nearby", "with her", "with him"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
@@ -131,7 +141,7 @@
     // focused" scored 93% with no correction — plural agreement missed.
     has(/\b(children|people|students|families|they|we|you) is\b/, "مع الجمع نقول are لا is (children are / they are)");
     has(/\b(they|we|you) (looks|sits|stands|reads|plays|works|lives|goes|comes|likes|wants|needs|speaks|watches|teaches|knows|thinks|feels|gets|makes|takes|helps|uses|eats|drinks|sleeps|smiles|laughs)\b/, "مع they/we/you الفعل من غير s (they look / they sit)");
-    has(/\b(children|people|students) (looks|sits|stands|reads|plays|works|goes|comes|likes|wants|needs|speaks|watches|smiles|laughs)\b/, "مع الجمع الفعل من غير s (children read / children sit)");
+    has(/\b(children|people|students) (looks|sits|stands|reads|plays|works|goes|comes|likes|wants|needs|speaks|watches|smiles|laughs|learns|teaches|listens|studies|writes|draws|paints|sings|dances|cooks|clean|cleans)\b/, "مع الجمع الفعل من غير s (children read / children sit)");
     has(/\b(is|are) (read|sit|stand|look|play|work|cook|clean|wait|smile|laugh|eat|drink|sleep|write|draw|paint|wash|wear|study|teach|learn|speak|listen|walk|run|swim|drive|help|make|take|give|bring|hold|carry)\b/, "بعد is/are نحتاج -ing للفعل الجاري (they are reading / is sitting / is washing)");
     has(/\b(boy and girl|man and woman|mother and father|he and she) (sits|stands|looks|reads|plays|works|goes|comes|smiles|laughs)\b/, "فاعلان معًا جمع — الفعل من غير s (the boy and girl sit)");
     // Run 18: broken answers equalled/beat correct ones — missing-be,
