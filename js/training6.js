@@ -404,7 +404,12 @@
     // Run 40 sibling of ai-chat tax paraphrase (side gig / declare / fined).
     "job": ["gig", "side gig", "work"], "report": ["declare", "disclose"],
     "penalties": ["fined", "get fined", "fine", "fines"], "penalty": ["fine", "fined"],
-    "avoid": ["do not want", "not want", "stay out of"], "unsure": ["not sure", "uncertain"]
+    "avoid": ["do not want", "not want", "stay out of"], "unsure": ["not sure", "uncertain"],
+    // Run 40 re-test: favourite-food paraphrase (meal/stew/flavours/
+    // aroma) scored content 0%.
+    "dish": ["meal", "food", "stew"], "ingredient": ["component", "components"],
+    "flavourful": ["flavours", "flavors", "flavour", "flavor", "aroma", "delicious", "tasty"],
+    "traditional": ["homemade", "classic", "family recipe"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -606,7 +611,8 @@
     // ending in an article/preposition/conjunction, article+conjunction
     // or article+be-verb bigrams, noun+preposition+be opening.
     var joined = " " + words.join(" ") + " ";
-    if (/( the| a| an| to| of| in| on| and| is| are) $/.test(joined) ||
+    if (/( the| a| an| to| of| in| on| and| is| are| about| for| with| from| at| by) $/.test(joined) ||
+        /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(joined) ||
         /\b(the|a|an) (and|is|are|was|were)\b/.test(joined) ||
         /^ [a-z]+ (on|in|at) (is|are|was|were) /.test(joined) ||
         /\b(is|are) (work|go|come|play|study) the\b/.test(joined))

@@ -426,7 +426,12 @@
           // training6 fragmentNote: 7+ words, ratio <0.22, no
           // auxiliary, and not multi-sentence text = word list.
           var fragSentences = String(text || "").split(/[.!?]+/).filter(function (x) { return x.trim().split(/\s+/).length >= 4; }).length;
-          var frag = (fragWords.length >= 7 && fragSentences < 2 &&
+          // Run 40 re-test: salad "evening dinner after hour one
+          // television about" scored 88% called correct — ends in a
+          // preposition and reverses "one hour": broken order.
+          var fragBrokenOrder = /( the| a| an| to| of| in| on| and| is| are| about| for| with| from| at| by) $/.test(" " + fragWords.join(" ") + " ") ||
+            /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" "));
+          var frag = fragBrokenOrder || (fragWords.length >= 7 && fragSentences < 2 &&
             fragRatio < 0.22 &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
             (fragWords.length >= 7 &&
