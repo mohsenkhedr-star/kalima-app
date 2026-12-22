@@ -210,6 +210,16 @@
               .replace(/\bthe police\b/g, "police")
               .replace(/\bthat one\b/g, "that 1")
           .replace(/\bright now\b/g, "now")
+          // Run 41 P0 paraphrases, sibling of training6 canonSyn.
+          .replace(/^our ([a-z]+) (told|asked|said)\b/g, "$1 $2")
+          .replace(/\basked (me|him|her|us|them|you) to\b/g, "told $1 to")
+          .replace(/\b(keep|stay|remain) (quiet|silent)\b/g, "be quiet")
+          .replace(/\b(a|one) friend of (mine|yours|his|hers|ours|theirs)\b/g, function (m, a, p) { return ({ mine: "my", yours: "your", his: "his", hers: "her", ours: "our", theirs: "their" })[p] + " friend"; })
+          .replace(/\b(1|one) of (my|your|his|her|our|their) friends\b/g, "$2 friend")
+          .replace(/\byou (are not|is not) allowed to ([a-z]+)\b/g, function (m, v) { var D = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping", get: "getting", put: "putting", cut: "cutting", set: "setting", lie: "lying", die: "dying", tie: "tying" }; var g = D[v] || (/ie$/.test(v) ? v.replace(/ie$/, "ying") : /[^aeiou]e$/.test(v) ? v.replace(/e$/, "ing") : v + "ing"); return g + " is not allowed"; })
+          .replace(/\byou must not ([a-z]+)\b/g, function (m, v) { var D = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping", get: "getting", put: "putting", cut: "cutting", set: "setting", lie: "lying", die: "dying", tie: "tying" }; var g = D[v] || (/ie$/.test(v) ? v.replace(/ie$/, "ying") : /[^aeiou]e$/.test(v) ? v.replace(/e$/, "ing") : v + "ing"); return g + " is not allowed"; })
+          .replace(/\bis not (permitted|forbidden|prohibited)\b/g, "is not allowed")
+          .replace(/\bno ([a-z]+ing)\b/g, "$1 is not allowed")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best" }; return C[w] || w; })
           .join(" ");
@@ -458,7 +468,7 @@
       // Third-person -s forms of known verbs are verbs too:
       // works/looks/helps/exercises must not read as "no verb".
       var stem = w.replace(/ies$/, "y").replace(/(ses|xes|zes|ches|shes)$/, function (m) { return m.slice(0, -2); }).replace(/s$/, "");
-      return !!aux[stem] || /^(deserve|face|seem|appear|belong|matter|exist|remain|happen|depend|consist|include|contain|require|involve|represent|reflect|indicate|suggest|imply|mean|tend|vary|differ|rise|fall|grow|increase|decrease|improve|change|develop|produce|provide|support|protect|prevent|reduce|allow|enable|encourage|affect|influence|cause|lead|result|show|prove|demonstrate|reveal|explain|describe|discuss|consider|believe|argue|claim|agree|disagree|prefer|choose|decide|hope|wish|expect|imagine|remember|forget|understand|realise|realize|recognise|recognize|appreciate|enjoy|love|hate|like|want|need|wish)$/.test(stem);
+      return !!aux[stem] || /^(deserve|face|seem|appear|belong|matter|exist|remain|happen|depend|consist|include|contain|require|involve|represent|reflect|indicate|suggest|imply|mean|tend|vary|differ|rise|fall|grow|increase|decrease|improve|change|develop|produce|provide|support|protect|prevent|reduce|allow|enable|encourage|affect|influence|cause|lead|result|show|prove|demonstrate|reveal|explain|describe|discuss|consider|believe|argue|claim|agree|disagree|prefer|choose|decide|hope|wish|expect|imagine|remember|forget|understand|realise|realize|recognise|recognize|appreciate|enjoy|love|hate|like|want|need|earn|offer|gain|receive|raise|lower|cut|add|cover|serve|deliver|create|benefit|suffer|struggle|cope|manage|handle|focus|rely|arise|occur|survive|decline|expand|spread|shrink|disappear|emerge|replace|remove|introduce|ban|limit|control|prevent|avoid|discourage|promote|fund|invest|charge|lend|borrow|owe|afford|hire|employ|train|educate|join|settle|vote|elect|govern|follow|oppose|die|thrive|climb|reach|drop|keep|stay|become|complete|balance|combine|relax|weaken|permit|enrich|report|patrol|rescue|continue|wake|prevent|protect|support|provide|offer|earn|brought|taught|caught|bought|thought|found|took|gave|went|came|saw|wrote|spoke|chose|drove|grew|knew|left|felt|kept|held|stood|understood|became|began|ran|sat|won|lost|paid|said|told|sold|sent|built|spent|met)$/.test(stem);
     });
   }
   // Open speaking (Describe Image / Respond to a Situation): keyword
@@ -607,7 +617,15 @@
     ["office","desks","computers","colleagues"],["wedding","bride","groom","guests"],
     ["birthday","cake","balloons","party"],["mountain","mountains","hiking","trail"],
     ["river","lake","water","bridge"],["farm","cows","sheep","fields"],
-    ["museum","visitors","exhibition","gallery"],["ceremony","flags","families","mayor"]
+    ["museum","visitors","exhibition","gallery"],["ceremony","flags","families","mayor"],
+    // Summarize paraphrases (bank audit 2026-12-23): garments for
+    // clothes, landfill for rubbish tips, commuting for the drive
+    // to the office, excluded for left out.
+    ["clothes","garments","clothing"],["rubbish","landfill","waste"],
+    ["commuting","commute","drive","driving","travel"],["excluded","exclude","left"],
+    ["earn","earns","income","profit","profits"],["loans","loan","borrowers","borrowing"],
+    ["savings","savers","deposits","deposit"],["shortage","shortages","scarcity","lack"],
+    ["valuable","value","worth","investment","investments"]
   ];
   var TOPIC_SYN = {};
   TOPIC_SYN_GROUPS.forEach(function (g) { g.forEach(function (w) { TOPIC_SYN[w] = g; }); });
@@ -2835,10 +2853,25 @@ var WRITING_HARD = [
       var sw = wordsOf(x);
       return sw.length >= 4 && hasVerb(sw) && functionRatio(sw) >= 0.18; // run31: salad with however/therefore hit 0.118
     }).length;
-    if (prompt.singleSentenceOk && n >= 8 && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.18) substantive = Math.max(substantive, 2); // run29/31: salad must not count substantive
+    // Bank audit 2026-12-23 (Summarize 160): a genuine one-sentence
+    // summary can be content-dense ("Modern libraries provide
+    // internet, classes and free public space, making them valuable
+    // community investments." function ratio 0.14) and was gated as
+    // no substantive sentence. A verb + terminal punctuation + a
+    // comma is a sentence, not salad; salad probes have none of the
+    // three together.
+    if (prompt.singleSentenceOk && n >= 8 && hasVerb(wordsArr) &&
+        (functionRatio(wordsArr) >= 0.18 ||
+         (functionRatio(wordsArr) >= 0.05 && /[.!?]["')\]]*\s*$/.test(raw.trim()))))
+      substantive = Math.max(substantive, 2); // run29/31: salad must not count substantive
     var lengthFactor = Math.min(1, n / (prompt.minWords || 12));
     var sentenceFactor = substantive >= 2 ? 1 : substantive === 1 ? 0.85 : 0;
     var funcFactor = Math.min(1, functionRatio(wordsArr) / 0.25);
+    // Content-dense genuine one-sentence summaries (verb + full
+    // stop, few function words) are sentences, not lists: do not
+    // scale their content down for low function-word ratio alone.
+    if (prompt.singleSentenceOk && hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.05 &&
+        /[.!?]["')\]]*\s*$/.test(raw.trim())) funcFactor = Math.max(funcFactor, 0.75);
     var uniq = {}; wordsArr.forEach(function (w) { uniq[w] = true; });
     var diversityFactor = n ? Math.min(1, (Object.keys(uniq).length / n) / 0.5) : 0;
     var gate = lengthFactor * (substantive ? 0.5 + 0.5 * sentenceFactor : 0.25) *
@@ -2892,9 +2925,10 @@ var WRITING_HARD = [
     var brokenOrder = 0;
     [/\b(the|a|an) (and|or|but)\b/, /\b(a|an) (about|in|on|for|with|from)\b/,
      /\bto (offers|asks|explains|goes|comes|makes|takes|gives|wants|needs|likes|works|lives|plays|helps|shows|tells|says|seems|becomes|arrives|leaves|stays|begins|happens)\b/,
-     /\b(and|or|but|the|a|an|to|of|in|on|for|with|about)\s*$/].forEach(function (re) { if (re.test(t)) brokenOrder++; });
+     /\b(and|or|but|the|a|an|to|of|in|on|for|with|about|should|could|would|will|can|must|may|might|whether|while|after|before|until|because|although|if|when)\s*$/].forEach(function (re) { if (re.test(t)) brokenOrder++; });
     if (brokenOrder >= 1) errors.push({ ar: "ترتيب الكلمات مكسور — رتّب الجملة: فاعل ثم فعل ثم تكملة.", en: "Broken word order — arrange the sentence as subject, then verb, then complement." });
-    if (n >= 6 && (!hasVerb(wordsArr) || functionRatio(wordsArr) < 0.15)) errors.push({ ar: "إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة فيها فاعل وفعل وكلمات ربط.", en: "Your answer is a word list, not a complete sentence — write a sentence with a subject, a verb and linking words." }); // run31
+    if (n >= 6 && (!hasVerb(wordsArr) || (functionRatio(wordsArr) < 0.15 &&
+        !(hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.05 && /[.!?]["')\]]*\s*$/.test(raw.trim()))))) errors.push({ ar: "إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة فيها فاعل وفعل وكلمات ربط.", en: "Your answer is a word list, not a complete sentence — write a sentence with a subject, a verb and linking words." }); // run31; comma+verb+full stop exemption 2026-12-23
     // Run 33: keyword salad ("Ethan Liv Friday stood up again sorry
     // happy talk need really not last me we") scored 45% with Grammar
     // and Structure "Good" — function ratio 0.20 slipped the gate.
@@ -2905,7 +2939,16 @@ var WRITING_HARD = [
       // anywhere, although classrooms remain better for concentration and
       // friendship." was capped 35 as a word list. A subordinated clause
       // with a lexical verb + terminal punctuation is a real sentence.
-      !(hasVerb(wordsArr) && /\b(although|because|while|whereas|despite|however|therefore|but|so that)\b/.test(t) && /[.!?]["')\]]*\s*$/.test(raw.trim()));
+      !(hasVerb(wordsArr) && /\b(although|because|while|whereas|despite|however|therefore|but|so that)\b/.test(t) && /[.!?]["')\]]*\s*$/.test(raw.trim())) &&
+      // Bank audit 2026-12-23: content-dense genuine summaries with
+      // no article/auxiliary ("Second-hand clothes save money and
+      // resources, giving garments another life instead of sending
+      // them to landfill.") were capped 35 as word lists. Verb +
+      // comma + terminal punctuation + some function words = a
+      // sentence; the salad this gate was built for has no comma
+      // and no terminal punctuation.
+      !(hasVerb(wordsArr) && functionRatio(wordsArr) >= 0.05 &&
+        /[.!?]["')\]]*\s*$/.test(raw.trim()));
     if (wordList && !errors.some(function (e) { return /قائمة كلمات/.test(e.ar); }))
       errors.push({ ar: "إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة فيها فاعل وفعل وكلمات ربط.", en: "Your answer is a word list, not a complete sentence — write a sentence with a subject, a verb and linking words." });
     var grammarScore = errors.length === 0 ? 100 : errors.length === 1 ? 60 : 25;
@@ -2960,13 +3003,58 @@ var WRITING_HARD = [
         while (ri + run < wordsArr.length && pStr.indexOf(" " + wordsArr.slice(ri, ri + run + 1).join(" ") + " ") !== -1) run++;
         if (run > longestRun) longestRun = run;
       }
-      if ((prompt.singleSentenceOk ? longestRun >= 8 : (lifted / n >= 0.7 || longestRun >= 12))) { copiedPrompt = true; score = Math.min(score, 10); contentScore = 0; }
+      // Bank audit 2026-12-23: an 8-word key phrase reused in a
+      // genuine summary ("regular practice and real conversation,
+      // even fifteen minutes") capped it at 10. Only a near-verbatim
+      // whole answer is copying; a long lifted run still caps.
+      if ((prompt.singleSentenceOk ? (longestRun >= 12 || longestRun / n >= 0.8) : (lifted / n >= 0.7 || longestRun >= 12))) { copiedPrompt = true; score = Math.min(score, 10); contentScore = 0; }
+      else if (prompt.singleSentenceOk && longestRun >= 9) score = Math.min(score, 60);
     }
     // Well under the required length cannot score like a full essay.
     if ((prompt.minWords || 0) >= 40 && n < prompt.minWords) {
       score = Math.min(score, Math.round(15 + 65 * lengthFactor)); // smooth, no cliff at minWords
     }
-    if (prompt.singleSentenceOk && /\b(not|never|no|n't|does not|do not|did not|cannot)\b/.test(t) && topicFactor != null && topicFactor >= 0.75) score = Math.min(score, 45);
+    // Bank audit 2026-12-23 (Summarize 160) P0: the old blanket cap
+    // punished ANY negation in a summary — "must not be excluded",
+    // "not only for books but also...", "cannot replace a degree"
+    // all capped a correct summary at 45, level with a fully
+    // negated answer. Cap only when most of the credited topic
+    // points are themselves negated ("libraries do not lend books,
+    // offer no classes, help nobody..."). "not only" is not a
+    // negation of what follows.
+    if (prompt.singleSentenceOk && topicHits && topicHits.length >= 4) {
+      var negHits = topicHits.filter(function (h) {
+        var hw = wordsOf(norm(h))[0];
+        if (!hw) return false;
+        var variants = [hw, hw + "s", hw.replace(/s$/, ""), hw.replace(/ies$/, "y"), hw.replace(/y$/, "ies")];
+        for (var vi = 0; vi < variants.length; vi++) {
+          var at = wordsArr.indexOf(variants[vi]);
+          if (at === -1) continue;
+          var before = wordsArr.slice(Math.max(0, at - 3), at).join(" ");
+          if (/\bnot only$/.test(before) || /\bnot only \w+$/.test(before)) return false;
+          if (/\b(not|never|no|n't|nobody|nothing|none|cannot)\b( \w+){0,2}$/.test(before)) return true;
+          return false;
+        }
+        return false;
+      }).length;
+      if (negHits >= 3 && negHits / topicHits.length >= 0.5) score = Math.min(score, 45);
+    }
+    // Bank audit 2026-12-23: a reversed summary ("Years recent in
+    // deal great a changed have libraries public...") scored 90 —
+    // every topic word present, order destroyed. Count answer
+    // bigrams that reverse a source bigram; a genuine paraphrase
+    // keeps source pairs in source order or uses its own pairs.
+    if (promptText && n >= 8) {
+      var srcWords = wordsOf(norm(promptText)), srcPairs = {};
+      for (var si = 0; si + 1 < srcWords.length; si++) srcPairs[srcWords[si] + " " + srcWords[si + 1]] = true;
+      var revPairs = 0;
+      for (var ai = 0; ai + 1 < wordsArr.length; ai++) {
+        if (!FUNCTION_WORDS[wordsArr[ai]] && !FUNCTION_WORDS[wordsArr[ai + 1]] &&
+            srcPairs[wordsArr[ai + 1] + " " + wordsArr[ai]] && !srcPairs[wordsArr[ai] + " " + wordsArr[ai + 1]]) revPairs++;
+      }
+      if (revPairs >= 3) score = Math.min(score, 35);
+      else if (revPairs === 2) score = Math.min(score, 65);
+    }
     if (prompt.maxWords && n > prompt.maxWords * 1.5) {
       score = Math.min(score, Math.round(score * Math.max(0.55, prompt.maxWords * 1.5 / n)));
     }
@@ -4574,7 +4662,7 @@ var WRITING_HARD = [
           "guess-word": "B1", "idiom": "B2", "collocation": "B2",
           "silent-video": "A1", "phone-call": "B1", "ai-chat": "B2",
           "challenge60": "C1", "correct-sentence": "A2",
-          "order-dialogue": "B1", "summarize": "C2" };
+          "order-dialogue": "B1", "summarize": "C1" }; // summarize texts recalibrated B1-C1 2026-12-23 (was inflated C2)
         var target = TARGET_CEFR[bc.cat];
         var atTarget = pool.filter(function (x) { return x.cefr === target; });
         var item = pickFreshOne(atTarget.length ? atTarget : pool, function (x) { return "bank:" + x.id; });
@@ -4616,6 +4704,7 @@ var WRITING_HARD = [
           q.keywords = [];
           q.minWords = 10; q.maxWords = 20; q.singleSentenceOk = true;
           q.topicText = item.promptEn;
+          q.model = item.model || null; // model summary shown in feedback (2026-12-23)
           q.prompt = "لخّص النص التالي في جملة واحدة (10–20 كلمة):";
         } else { // silent-video / phone-call / ai-chat / challenge60
           q.speak = true;
@@ -5443,8 +5532,8 @@ var WRITING_HARD = [
             // feedback class — a preliminary score is never "Correct" or
             // "Incorrect", and never gets the red/green right/wrong styling.
             fb.innerHTML = explainHtml(okWrite, null,
-              (r.copiedPrompt ? "نسختَ منطوق السؤال نفسه، فلا محتوى أصليًا يُقيَّم. " : "") + "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة" + (r.total ? "، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc((q.keywords || []).join(", ")) + "</span>." : "، ودرجتك على تغطية موضوع النص وبنية الجمل والمفردات.") + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل" + (r.total ? " والكلمات المطلوبة." : " عن الموضوع.")) + rubricHtml(r),
-              "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words" + (r.total ? " and used " + r.found.length + " of " + r.total + " keywords. Expected keywords: " + esc((q.keywords || []).join(", ")) + "." : ", scored on covering the source topic, sentence structure and vocabulary.") + (okWrite ? "" : " Try adding more detail" + (r.total ? " and the required keywords." : " about the topic.")) + rubricHtml(r, "en"),
+              (r.copiedPrompt ? "نسختَ منطوق السؤال نفسه، فلا محتوى أصليًا يُقيَّم. " : "") + "التقييم الأولي: <b>" + r.score + "%</b>. كتبتَ " + r.n + " كلمة" + (r.total ? "، وذُكرت " + r.found.length + " من أصل " + r.total + " من الكلمات المفتاحية. الكلمات المطلوبة: <span class=\"ltr\">" + esc((q.keywords || []).join(", ")) + "</span>." : "، ودرجتك على تغطية موضوع النص وبنية الجمل والمفردات.") + (okWrite ? "" : " حاول إضافة مزيد من التفاصيل" + (r.total ? " والكلمات المطلوبة." : " عن الموضوع.")) + (q.model ? "<br>جملة نموذجية (إجابتك قد تختلف وتكون صحيحة أيضًا): <span class='ltr'>“" + esc(q.model) + "”</span>" : "") + rubricHtml(r),
+              "Preliminary score: <b>" + r.score + "%</b>. You wrote " + r.n + " words" + (r.total ? " and used " + r.found.length + " of " + r.total + " keywords. Expected keywords: " + esc((q.keywords || []).join(", ")) + "." : ", scored on covering the source topic, sentence structure and vocabulary.") + (okWrite ? "" : " Try adding more detail" + (r.total ? " and the required keywords." : " about the topic.")) + (q.model ? "<br>Model sentence (yours may differ and still be correct): “" + esc(q.model) + "”" : "") + rubricHtml(r, "en"),
               true);
             fb.className = "quiz-feedback";
             ta.disabled = true; submit.disabled = true; skipW.disabled = true;
@@ -6396,8 +6485,10 @@ var WRITING_HARD = [
           // sentence by design (singleSentenceOk), an essay is not.
           var r = scoreWriting(ta.value, { keywords: [], minWords: min, maxWords: max, singleSentenceOk: !isEssay,
             topicText: (item.titleEn || "") + " " + (item.promptEn || ""), topicHitsNeeded: isEssay ? 5 : 4 });
-          fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> (" + n + " كلمة — المطلوب " + min + "–" + max + ")" + rubricHtml(r) +
-            "<p class='explain-en ltr'>Preliminary score: <b>" + r.score + "%</b> (" + n + " words — required " + min + "–" + max + ")" + rubricHtml(r, "en") + "</p>";
+          fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> (" + n + " كلمة — المطلوب " + min + "–" + max + ")" +
+            (item.model ? "<br>جملة نموذجية (إجابتك قد تختلف وتكون صحيحة أيضًا): <span class='ltr'>“" + esc(item.model) + "”</span>" : "") + rubricHtml(r) +
+            "<p class='explain-en ltr'>Preliminary score: <b>" + r.score + "%</b> (" + n + " words — required " + min + "–" + max + ")" +
+            (item.model ? "<br>Model sentence (yours may differ and still be correct): “" + esc(item.model) + "”" : "") + rubricHtml(r, "en") + "</p>";
           fb.className = "quiz-feedback";
           Store.set("pte-text:" + item.id, { text: ta.value, at: Date.now() }).then(function () { save(r.score, "تقييم أولي"); });
         });

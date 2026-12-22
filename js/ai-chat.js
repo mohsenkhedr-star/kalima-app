@@ -109,7 +109,15 @@
     education: ["schooling", "learning"], school: ["classroom", "classrooms", "schooling"],
     teacher: ["educator", "educators", "tutor"], student: ["learner", "learners", "pupil", "pupils"],
     technology: ["digital tools", "digital", "computers"], exam: ["test", "tests"],
-    send: ["deliver", "collect and deliver", "ship", "post", "mail"] };
+    send: ["deliver", "collect and deliver", "ship", "post", "mail"],
+    // Run 41: swimming paraphrase (deep pools scared me / nowadays /
+    // relaxed) scored 34% vs model (scared of the deep end / now /
+    // confident).
+    confident: ["relaxed", "comfortable", "at ease", "confidently"],
+    scared: ["afraid", "frightened", "scared me", "fear"], afraid: ["scared", "frightened"],
+    deep: ["deep end", "deep pool", "deep pools"], now: ["nowadays", "these days"],
+    "used to": ["at first", "before", "previously", "in the past"],
+    comfortable: ["relaxed", "at ease", "confident"], water: ["pool", "pools"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit

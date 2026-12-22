@@ -409,7 +409,12 @@
     // aroma) scored content 0%.
     "dish": ["meal", "food", "stew"], "ingredient": ["component", "components"],
     "flavourful": ["flavours", "flavors", "flavour", "flavor", "aroma", "delicious", "tasty"],
-    "traditional": ["homemade", "classic", "family recipe"]
+    "traditional": ["homemade", "classic", "family recipe"],
+    // Run 41 sibling of ai-chat swimming paraphrase.
+    "confident": ["relaxed", "comfortable", "at ease"], "scared": ["afraid", "frightened", "scared me"],
+    "afraid": ["scared", "frightened"], "deep": ["deep end", "deep pool", "deep pools"],
+    "now": ["nowadays", "these days"], "used to": ["at first", "before", "previously"],
+    "comfortable": ["relaxed", "at ease", "confident"], "water": ["pool", "pools"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -959,6 +964,19 @@
               .replace(/\bthe police\b/g, "police")
               .replace(/\bthat one\b/g, "that 1")
               .replace(/\bright now\b/g, "now")
+              // Run 41 P0 paraphrases (see fix-run41): asked-to =
+              // told-to command, keep/stay quiet = be quiet, our
+              // teacher = the teacher, a friend of mine = my friend,
+              // you must not smoke = smoking is not allowed.
+              .replace(/^ ?our ([a-z]+) (told|asked|said)\b/g, "the $1 $2")
+              .replace(/\basked (me|him|her|us|them|you) to\b/g, "told $1 to")
+              .replace(/\b(keep|stay|remain) (quiet|silent)\b/g, "be quiet")
+              .replace(/\b(a|one) friend of (mine|yours|his|hers|ours|theirs)\b/g, function (m, a, p) { return ({ mine: "my", yours: "your", his: "his", hers: "her", ours: "our", theirs: "their" })[p] + " friend"; })
+              .replace(/\b(1|one) of (my|your|his|her|our|their) friends\b/g, "$2 friend")
+              .replace(/\byou (are not|is not) allowed to ([a-z]+)\b/g, function (m, v) { var D = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping", get: "getting", put: "putting", cut: "cutting", set: "setting", lie: "lying", die: "dying", tie: "tying" }; var g = D[v] || (/ie$/.test(v) ? v.replace(/ie$/, "ying") : /[^aeiou]e$/.test(v) ? v.replace(/e$/, "ing") : v + "ing"); return g + " is not allowed"; })
+              .replace(/\byou must not ([a-z]+)\b/g, function (m, v) { var D = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping", get: "getting", put: "putting", cut: "cutting", set: "setting", lie: "lying", die: "dying", tie: "tying" }; var g = D[v] || (/ie$/.test(v) ? v.replace(/ie$/, "ying") : /[^aeiou]e$/.test(v) ? v.replace(/e$/, "ing") : v + "ing"); return g + " is not allowed"; })
+              .replace(/\bis not (permitted|forbidden|prohibited)\b/g, "is not allowed")
+              .replace(/\bno ([a-z]+ing)\b/g, "$1 is not allowed")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1018,7 +1036,7 @@
               });
             }) && (!hasPoss(a) || hasPoss(text));
           });
-          var unchanged = norm(text) === norm(item.wrong);
+          var unchanged = norm(text) === norm(item.wrong) || canonSyn(text) === canonSyn(item.wrong);
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
           // Broken grammar must not outscore a correct paraphrase on word
           // overlap (human test 2026-12-19: "Him looked for his keys..."
@@ -1039,6 +1057,15 @@
             if (/\b(these|those|you|we|they) is\b/.test(nt)) gramWarn.push("مع these/those/you/we/they نقول are لا is.");
             if (/\b(you|we|they) was\b/.test(nt)) gramWarn.push("مع you/we/they نقول were لا was.");
             if (/\b(is|are|was|were) (go|come|do|make|take|get|see|know|want|like)\b/.test(nt)) gramWarn.push("لا يجتمع فعلان هكذا (is go) — فعل واحد يكفي، أو is going.");
+            // Run 41: broken near-misses outscored correct paraphrases
+            // on overlap ("to being quiet" 73%, "must not smoking"
+            // 73%, "a friend of my" 69%, "cannot speaks" 56%).
+            if (/\b(told|asked|ask|want|wants|need|needs|have|has|had|ought|going) ((me|him|her|us|them|you) )?to [a-z]+ing\b/.test(nt)) gramWarn.push("بعد to يأتي الفعل في صورته الأساسية (to be / to go) لا صورة -ing.");
+            if (/\b(must|can|could|should|would|will|may|might|cannot) (not )?[a-z]+ing\b/.test(nt)) gramWarn.push("بعد الأفعال المساعدة (must/can/should) يأتي الفعل الأساسي لا صورة -ing: must not smoke.");
+            if (/\b(cannot|can|could|must|should|would|will|may|might) [a-z]+[^s]s\b/.test(nt)) gramWarn.push("بعد الأفعال المساعدة (can/must) يأتي الفعل من غير s: cannot speak.");
+            if (/\b(cannot|can|could|must|should|would|will|may|might) to\b/.test(nt)) gramWarn.push("الأفعال المساعدة (can/must) لا يتبعها to: can speak لا can to speak.");
+            if (/\b(do not|does not|did not) must\b/.test(nt)) gramWarn.push("النفي من must هو must not — لا توجد صيغة don't must.");
+            if (/\bof (my|your|our|their|her) *$/.test(nt)) gramWarn.push("بعد of نستخدم ضمير الملكية المستقل: a friend of mine لا of my.");
             if (gramWarn.length) score = Math.min(score, gramWarn.length > 1 ? 25 : 40);
           }
           // Name the learner's REMAINING error, not only the original one
