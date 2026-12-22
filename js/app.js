@@ -793,7 +793,16 @@
     // up" (stored «أحتاج إلى مشروب ساخن لأشعر بالدفء»); correct
     // dialect «محتاج مشروب سخن عشان أدفى» was rejected.
     "محتاج": "احتاج", "محتاجه": "احتاج", "سخن": "ساخن", "سخنه": "ساخن",
-    "ادفي": "دفء", "اتدفي": "دفء", "دفيان": "دفء", "تدفيه": "دفء"
+    "ادفي": "دفء", "اتدفي": "دفء", "دفيان": "دفء", "تدفيه": "دفء",
+    // Run 38: correct dialect «الهوا الساقع بيخلّي الإحساس بالبرد أشد
+    // بكتير» / «برودة الهوا بتخليه يبان أبرد» rejected for "The wind
+    // chill makes it feel even colder" (stored «برودة الرياح تجعله
+    // يبدو أبرد») — هوا = رياح here, ساقع = برودة, بيخلي = تجعل.
+    "هواء": "رياح", "ساقع": "برود", "ساقعه": "برود", "بروده": "برود",
+    "بيخلي": "تجعل", "بتخلي": "تجعل", "يخلي": "تجعل", "تخلي": "تجعل",
+    "بيخليه": "تجعل", "بتخليه": "تجعل", "يجعله": "تجعل", "يجعل": "تجعل",
+    "يبان": "يبدو", "تبان": "يبدو", "اشد": "ابرد", "احساس": "يبدو",
+    "بكتير": "كثير", "ادفي": "دفء"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -907,7 +916,7 @@
     }
     var guessNums = arNumbers(guess);
     // Opposite-direction verbs/adjectives also flip the meaning.
-    var AR_OPPOSITES = [["نزل","وصل"],["انخفض","ارتفع"],["نزلت","وصلت"],["انخفضت","ارتفعت"],["بارد","حار"],["تلج","حار"],["ثلج","حار"],["بارد","ساخن"],["ساقع","ساخن"],["انتعاش","دفء"],["زاد","قل"],["زادت","قلت"],["فتح","قفل"],["فتح","اغلق"]];
+    var AR_OPPOSITES = [["نزل","وصل"],["انخفض","ارتفع"],["نزلت","وصلت"],["انخفضت","ارتفعت"],["بارد","حار"],["تلج","حار"],["ثلج","حار"],["بارد","ساخن"],["ساقع","ساخن"],["انتعاش","دفء"],["ابرد","دفء"],["ابرد","حار"],["زاد","قل"],["زادت","قلت"],["فتح","قفل"],["فتح","اغلق"]];
     function arHas(text, word) { return arContentWords(text).indexOf(arCanonWord(word)) !== -1; }
     for (var a = 0; a < answers.length; a++) {
       var seen = {}, total = 0, matched = 0;
@@ -2856,8 +2865,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.23").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.23").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.27").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.27").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
