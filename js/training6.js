@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.15").then(function (r) {
+    return fetch("data/training6.json?v=5.28").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -375,7 +375,14 @@
     "treatment": ["hospital care", "care", "treating", "proper care"],
     "hospitals": ["hospital"], "reactive system": ["only reacts", "reacts to emergencies", "waiting until"],
     // Run 36: pay = salary = wages in payroll contexts.
-    "salary": ["pay", "wages", "wage"], "pay": ["salary", "wages", "wage"], "wages": ["pay", "salary"]
+    "salary": ["pay", "wages", "wage"], "pay": ["salary", "wages", "wage"], "wages": ["pay", "salary"],
+    // Run 38: phone "arrange for a rider to collect and deliver a
+    // parcel" scored 56% for missing exact "book a courier".
+    "book": ["arrange", "organise", "organize", "schedule"],
+    "courier": ["rider", "driver", "delivery driver"],
+    "parcel": ["package"],
+    "tidy": ["calm", "comfortable", "cosy", "cozy", "peaceful", "relaxing"],
+
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -406,8 +413,12 @@
       if (f.indexOf(" ") !== -1) {
         if (t.indexOf(" " + f + " ") !== -1) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        // Run 38: phrase tokens must credit synonyms too ("arrange
+        // for a rider" = "book a courier"), as ai-chat already did.
         if (toks.length > 1 && toks.every(function (w) {
-          return variants(w).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+          return [w].concat(SYN[w] || []).some(function (f2) {
+            return variants(f2).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+          });
         })) return true;
         // Phrase with a word inserted ("we'll both come" for "we will
         // come", run 12): all phrase words present in order, small gaps.
