@@ -217,7 +217,14 @@
     // Run 30: repeated keyword list + "I likes she don't" scored 64%
     // content 100% — repetition pushed funcRatio over the old gate.
     var distinctRatio = words.length ? Object.keys(words.reduce(function (o, w) { o[w] = 1; return o; }, {})).length / words.length : 1;
-    var fragment = words.length >= 8 && (funcRatio < 0.08 || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22));
+    // Run 40: 9-word salad "music dancing woman body happily
+    // enjoying time moving she" scored 70% (content 100%), near the
+    // genuine paraphrase 73% — ratio 0.11 slipped the old <0.08
+    // gate and "she" counted as structure. A list with no finite
+    // verb (is/are/was...) and ratio <0.22 is a fragment at any
+    // length 8+; its total is capped like other sections.
+    var hasAux = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did|should|must)$/.test(w); });
+    var fragment = words.length >= 8 && ((funcRatio < 0.22 && !hasAux) || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22));
     var effContent = fragment ? Math.min(content, 0.4) : content;
     var score = Math.round(100 * gate * (0.55 + 0.45 * effContent) * (0.60 * effContent + 0.25 * fluency + 0.15 * range));
     // Grammar gate (human test run 6): a description full of agreement
@@ -227,6 +234,7 @@
     var gNotes = grammarNotes(text);
     var grammarCap = gNotes.length ? (gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 74) : null;
     if (grammarCap !== null) score = Math.min(score, grammarCap);
+    if (fragment) score = Math.min(score, 35);
     return { score: score, grammarCap: grammarCap, fragment: fragment, content: Math.round(effContent * 100),
              fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
              range: Math.round(range * 100), hit: hit, hitLabels: hitLabels, missed: missed, words: words.length,

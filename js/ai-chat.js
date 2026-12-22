@@ -98,7 +98,18 @@
     lost: ["could not find his way", "could not find her way", "did not know the way"],
     // Run 34: "bright and pleasantly warm" scored 54% missing sunny.
     sunny: ["bright", "sunshine", "sun is out"], sun: ["sunny", "bright", "sunshine"],
-    warm: ["pleasantly warm", "mild"] };
+    warm: ["pleasantly warm", "mild"],
+    // Run 40: "I've just started a side gig, I'm not sure what I have
+    // to declare, and I don't want to get fined" scored 34% (model:
+    // side job / unsure what to report / avoid penalties) — gig,
+    // declare and fined are the same meaning.
+    job: ["gig", "side gig", "work"], report: ["declare", "disclose"],
+    penalties: ["fined", "get fined", "fine", "fines"], penalty: ["fine", "fined"],
+    avoid: ["do not want", "not want", "stay out of"], unsure: ["not sure", "uncertain"],
+    education: ["schooling", "learning"], school: ["classroom", "classrooms", "schooling"],
+    teacher: ["educator", "educators", "tutor"], student: ["learner", "learners", "pupil", "pupils"],
+    technology: ["digital tools", "digital", "computers"], exam: ["test", "tests"],
+    send: ["deliver", "collect and deliver", "ship", "post", "mail"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -408,7 +419,17 @@
           // are function words, so the ratio gate missed it. Same
           // marker as training6 fragmentNote: 6+ words, no nominative
           // subject, no auxiliary, object pronoun as subject.
-          var frag = fragWords.length >= 7 &&
+          // Run 40: salad "receipts kept payments record tutoring
+          // dollars thousand three earned I" scored 60% called
+          // correct — ratio 0.10 with a lone final "I" slipped the
+          // old <0.08 / <0.12-and-no-subject gate. Same line as
+          // training6 fragmentNote: 7+ words, ratio <0.22, no
+          // auxiliary, and not multi-sentence text = word list.
+          var fragSentences = String(text || "").split(/[.!?]+/).filter(function (x) { return x.trim().split(/\s+/).length >= 4; }).length;
+          var frag = (fragWords.length >= 7 && fragSentences < 2 &&
+            fragRatio < 0.22 &&
+            !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
+            (fragWords.length >= 7 &&
             (fragRatio < 0.08 ||
             (fragRatio < 0.12 &&
             !fragWords.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); }))) ||
@@ -416,7 +437,7 @@
             !fragWords.some(function (w) { return /^(i|we|you|he|she|they|it)$/.test(w); }) &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); }) &&
             !/^(give|tell|show|send|bring|help|call|let|please|thank|thanks|sorry|excuse)$/.test(fragWords[0] || "") &&
-            fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); }));
+            fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); })));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
           if (frag) s = Math.min(s, 35); // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)

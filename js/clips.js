@@ -239,8 +239,33 @@
   // (teaching display: which words were missed/added); ordered/score
   // are sequence-aware, so shuffled words or extra words can never
   // reach 100, and exact requires the folded sequences to be identical.
+  // Run 40: paraphrase "That is a silly name for a town" and
+  // opposite "That is a perfectly normal name for a town" both
+  // scored 7/8 "قريب جدًا" for "That's a funny name for a town".
+  // A synonym of the heard word is the same meaning; an antonym
+  // flips it and must never be praised as near-perfect.
+  var DIFF_SYN = { silly: "funny", humorous: "funny", amusing: "funny",
+    big: "large", huge: "large", small: "little", tiny: "little",
+    fast: "quick", quick: "fast", happy: "glad", glad: "happy",
+    difficult: "hard", hard: "difficult", easy: "simple", simple: "easy",
+    buy: "purchase", purchase: "buy", start: "begin", begin: "start",
+    finish: "end", end: "finish", ask: "question", answer: "reply" };
+  var DIFF_ANT = [["funny","serious"],["funny","normal"],["big","small"],
+    ["large","small"],["hot","cold"],["warm","cold"],["good","bad"],
+    ["happy","sad"],["love","hate"],["always","never"],["more","less"],
+    ["first","last"],["open","closed"],["easy","hard"],["easy","difficult"],
+    ["fast","slow"],["early","late"],["right","wrong"],["true","false"],
+    ["alive","dead"],["safe","dangerous"],["rich","poor"],["young","old"],
+    ["new","old"],["same","different"],["before","after"],["win","lose"],
+    ["buy","sell"],["come","go"],["give","take"],["remember","forget"],
+    ["inside","outside"],["up","down"],["left","right"],["start","finish"]];
   function diffWords(attempt, target) {
-    var a = words(attempt), t = words(target);
+    var aRaw = words(attempt), t = words(target);
+    var a = aRaw.map(function (w) { return DIFF_SYN[w] && t.indexOf(DIFF_SYN[w]) !== -1 ? DIFF_SYN[w] : w; });
+    var opposite = DIFF_ANT.filter(function (p) {
+      return (t.indexOf(p[0]) !== -1 && aRaw.indexOf(p[1]) !== -1 && aRaw.indexOf(p[0]) === -1) ||
+             (t.indexOf(p[1]) !== -1 && aRaw.indexOf(p[0]) !== -1 && aRaw.indexOf(p[1]) === -1);
+    });
     var aCount = {}, missing = [], extra = [];
     a.forEach(function (w) { aCount[w] = (aCount[w] || 0) + 1; });
     t.forEach(function (w) {
@@ -253,10 +278,11 @@
     });
     var ordered = lcsLen(a, t);
     var denom = Math.max(a.length, t.length);
-    return { missing: missing, extra: extra,
+    return { missing: missing, extra: extra, opposite: opposite,
              matched: t.length - missing.length, total: t.length,
              ordered: ordered,
-             score: denom ? Math.round((ordered / denom) * 100) : 100,
+             score: opposite.length ? Math.min(49, denom ? Math.round((ordered / denom) * 100) : 100)
+                   : (denom ? Math.round((ordered / denom) * 100) : 100),
              exact: a.join(" ") === t.join(" ") };
   }
   // Fisher-Yates order of 0..n-1. MCQ options render in this order with
@@ -967,6 +993,10 @@
       var html = "";
       if (d.exact) {
         html += '<p class="clip-fb-ok">✅ أحسنت! كتبت العبارة صحيحة تمامًا.</p>';
+      } else if (d.opposite && d.opposite.length) {
+        html += '<p class="clip-fb-bad">⚠️ انتبه: كلمة في إجابتك عكست المعنى (' +
+          esc(d.opposite.map(function (p) { return p.join(" ≠ "); }).join(" · ")) +
+          ') — أعد الاستماع وركّز على الكلمة الأساسية.</p>';
       } else if (pct >= 70) {
         html += '<p class="clip-fb-near">👏 قريب جدًا! أصبت ' + d.ordered + ' من ' + d.total + ' كلمات بالترتيب الصحيح.</p>';
       } else {

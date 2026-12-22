@@ -387,7 +387,24 @@
     // exact "renew my passport".
     "passport": ["travel document"],
     "renew": ["get a new", "new one", "replace", "runs out", "expiring", "expires"],
-
+    // Run 40: challenge60 paraphrase "Schooling needs reform...
+    // Classrooms ought to use digital tools... Educators... Learners...
+    // rather than tests alone" scored 25% = keyword salad; none of
+    // schooling/classrooms/educators/learners/digital/tests credited.
+    "education": ["schooling", "learning"], "school": ["classroom", "classrooms", "schooling"],
+    "teacher": ["educator", "educators", "tutor"], "student": ["learner", "learners", "pupil", "pupils"],
+    "technology": ["digital tools", "digital", "computers", "online tools"],
+    "exam": ["test", "tests", "assessment"], "memorise": ["rote learning", "memorize", "learn by heart"],
+    "skills": ["abilities", "ability"], "practical": ["useful", "real-life", "hands-on"],
+    "coding": ["programming", "code"], "creativity": ["imagination", "creative thinking"],
+    "change": ["reform", "improve", "develop"], "subject": ["lesson", "lessons", "topic"],
+    // Run 40 phone: "arrange for a rider to collect and deliver a
+    // parcel" scored 32% on send-a-parcel (only parcel+please hit).
+    "send": ["deliver", "collect and deliver", "ship", "post", "mail", "arrange for a rider"],
+    // Run 40 sibling of ai-chat tax paraphrase (side gig / declare / fined).
+    "job": ["gig", "side gig", "work"], "report": ["declare", "disclose"],
+    "penalties": ["fined", "get fined", "fine", "fines"], "penalty": ["fine", "fined"],
+    "avoid": ["do not want", "not want", "stay out of"], "unsure": ["not sure", "uncertain"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -461,7 +478,7 @@
     var words = norm(text).trim().split(" ").filter(Boolean);
     if (!words.length) return { ratio: 0, words: 0 };
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
-    var hasVerb = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did)$/.test(w) || /ing$/.test(w) || /ed$/.test(w); });
+    var hasVerb = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did|should|must|may|might|ought|need|needs|require|requires)$/.test(w) || /ing$/.test(w) || /ed$/.test(w); });
     var lengthF = Math.min(1, words.length / (targetWords || 25));
     var funcF = Math.min(1, funcRatio / 0.2);
     var gate = words.length < 5 ? 0.7 : (funcRatio < 0.06 ? 0.6 : 1); // short replies ("Thank you, you too!") are correct English
@@ -578,7 +595,7 @@
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I had a tetanus vaccination five years ago)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     if (words.length < 7) return "";
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
-    var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
+    var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); });
     // Run 20: an 88-word keyword-stuffed family answer (content 100%)
     // scored 60, 3 points under a fluent paraphrase — its function-word
     // ratio sat above the old 0.12 line. Real sentences run ~0.3+.
@@ -604,12 +621,19 @@
     // on the table please") and elliptical replies with no object
     // pronoun ("Mondays and Wednesdays, from eight until five")
     // stay untouched.
-    var hasAux = words.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did)$/.test(w); });
+    var hasAux = words.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); });
     var hasNom = words.some(function (w) { return /^(i|we|you|he|she|they|it)$/.test(w); });
     var imperative = /^(give|tell|show|send|bring|help|call|let|please|thank|thanks|sorry|excuse)$/.test(words[0]);
     if (words.length >= 6 && !hasNom && !hasAux && !imperative &&
         words.some(function (w) { return /^(me|him|them|us)$/.test(w); }))
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (My children could not sleep because the sound reached their bedroom)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
+    // Run 40: a 4-sentence paraphrase ("Schooling needs reform...
+    // Educators require... Learners should...") was falsely accused
+    // of being a word list — should/ought were not counted as
+    // auxiliaries and its function ratio sat under 0.26. Real
+    // multi-sentence text is never a bare list.
+    var sentences = String(text || "").split(/[.!?]+/).filter(function (x) { return x.trim().split(/\s+/).length >= 4; }).length;
+    if (sentences >= 2 && funcRatio >= 0.15) return "";
     if (funcRatio < 0.22 || (funcRatio < 0.26 && !hasSubject)) // run 26: phone keyword list (could/not only, ratio .154) scored 96% above natural 28%
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I think this is important because…), والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     return "";
