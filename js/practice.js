@@ -31,7 +31,7 @@
     return a;
   }
   function pickN(a, n) { return shuffle(a).slice(0, n); }
-  function shuffleDeranged(a) { var r, tries = 0; do { r = shuffle(a); tries++; } while (tries < 20 && a.length > 2 && (r[0] === a[0] && r[1] === a[1])); return r; }
+  function shuffleDeranged(a) { var r, tries = 0; do { r = shuffle(a); tries++; } while (tries < 30 && a.length > 2 && r.every(function (x, i) { return x === a[i]; })); return r; }
   function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
   function norm(s) { return String(s || "").replace(/[\u2018\u2019\u02bc\u2032]/g, "'").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
   function wordsOf(s) { return norm(s).split(" ").filter(Boolean); }
@@ -731,12 +731,33 @@
   // correct adjacent pair, not all-or-nothing / in-place counting.
   function reorderScore(chosen, correct) {
     var n = correct.length;
-    if (n < 2) return { score: chosen.length === n ? 100 : 0, pairs: 0, totalPairs: 0 };
+    if (n < 2) return { score: chosen.length === n ? 100 : 0, pairs: 0, totalPairs: 0, inPlace: 0 };
     var pos = {};
     chosen.forEach(function (x, i) { pos[correct.indexOf(x)] = i; });
     var pairs = 0;
     for (var i = 0; i < n - 1; i++) if (pos[i] != null && pos[i + 1] === pos[i] + 1) pairs++;
-    return { score: Math.round(pairs / (n - 1) * 100), pairs: pairs, totalPairs: n - 1 };
+    // Fairness (Mohsen 2026-12-22): adjacent pairs alone scored a single
+    // middle swap 0% — the same as a fully reversed order — which
+    // frustrates learners who nearly had it. Blend in lines in their
+    // right place and correct relative order, capped below the pair
+    // score's ceiling so exact order still earns the only 100.
+    var inPlace = 0;
+    for (var j = 0; j < n; j++) if (chosen[j] === correct[j]) inPlace++;
+    var rel = 0, relTotal = 0;
+    for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) {
+      if (pos[a] == null || pos[b] == null) continue;
+      relTotal++; if (pos[a] < pos[b]) rel++;
+    }
+    var pairScore = pairs / (n - 1) * 100;
+    var partial = relTotal ? ((inPlace / n * 100) + (rel / relTotal * 100)) / 2 * 0.8 : 0;
+    var score = inPlace === n ? 100 : Math.round(Math.max(pairScore, partial));
+    return { score: score, pairs: pairs, totalPairs: n - 1, inPlace: inPlace };
+  }
+  function reorderFeedbackAr(rs, pct) {
+    if (pct === 100) return "🎉 الترتيب كله صحيح! أحسنت.";
+    if (pct >= 50) return "أحسنت، جزء كبير من ترتيبك صحيح (" + rs.pairs + " من " + rs.totalPairs + " أزواج متجاورة صحيحة). قارن ترتيبك بالترتيب الصحيح بالأسفل لترى السطر الذي يحتاج أن يتحرك.";
+    if (pct > 0) return "محاولة جيدة — بعض الأسطر في مكانها الصحيح (" + rs.pairs + " من " + rs.totalPairs + " أزواج متجاورة صحيحة). تلميح: ابحث عن السؤال وجوابه، وعن كلمات مثل First وThen وFinally.";
+    return "لا بأس، هذا النوع يحتاج تدريبًا. تلميح: ابحث عن السؤال وجوابه، وعن كلمات مثل First وThen وFinally، ثم قارن بالترتيب الصحيح بالأسفل.";
   }
   // Round 3.2 (bug 6): split a line into its sentences — a line can hold
   // two, e.g. "This part here. Do you need the original document?".
@@ -1403,7 +1424,7 @@
     modeHead(el, mode, d, function () { rerun(el, mode, RUNNERS["order-dialogue"]); });
     var n = Math.min(6, d.lines.length);
     var correct = d.lines.slice(0, n);
-    var shuffled = shuffle(correct);
+    var shuffled = shuffleDeranged(correct);
     var chosen = [];
     el.appendChild(mkEl("p", "card", "🔢 هذه الأسطر مختلطة — اضغط عليها بالترتيب الصحيح الذي وردت به في الحوار."));
     var btnWrap = mkEl("div");
@@ -1434,9 +1455,9 @@
     function check() {
       var rs = reorderScore(chosen.map(function (si) { return shuffled[si]; }), correct);
       var pct = rs.score;
-      fb.innerHTML = (pct === 100 ? "🎉 ممتاز! الترتيب كله صحيح!" : "الأزواج المتجاورة الصحيحة: " + rs.pairs + " من " + rs.totalPairs + ".") +
+      fb.innerHTML = reorderFeedbackAr(rs, pct) +
         "<br>الترتيب الصحيح:<br>" + correct.map(function (l, i) { return (i + 1) + ". " + esc((l.speaker ? l.speaker + ": " : "") + l.en); }).join("<br>");
-      fb.className = "quiz-feedback " + (pct === 100 ? "ok" : "no");
+      fb.className = "quiz-feedback " + (pct >= 50 ? "ok" : "no");
       Store.markComplete(d.id, pct);
     }
     var reset = mkEl("button", "btn btn-ghost", "↺ إبدأ من البداية");
@@ -6429,7 +6450,7 @@ var WRITING_HARD = [
           correctOrder = d3.lines.filter(function (l) { return (item.options || []).indexOf(l.en) !== -1; }).map(function (l) { return l.en; });
         }
         if (correctOrder.length < 2) correctOrder = (item.options || []).slice();
-        var shuffled3 = shuffle(item.options || []);
+        var shuffled3 = shuffleDeranged(item.options || []);
         var chosen3 = [];
         card.innerHTML = "<p class='muted'>اضغط على الأسطر بالترتيب الصحيح.</p><p class='muted ltr'>Click the lines in the correct order.</p>";
         var seq = mkEl("div");
@@ -6445,9 +6466,9 @@ var WRITING_HARD = [
             if (chosen3.length === shuffled3.length) {
               var rs3 = reorderScore(chosen3, correctOrder);
               var pct = rs3.score;
-              fb3.innerHTML = (pct === 100 ? "🎉 الترتيب كله صحيح!" : "الأزواج المتجاورة الصحيحة: " + rs3.pairs + " من " + rs3.totalPairs + ".") +
+              fb3.innerHTML = reorderFeedbackAr(rs3, pct) +
                 "<br>الترتيب الصحيح:<br>" + correctOrder.map(function (l, i) { return (i + 1) + ". " + esc(l); }).join("<br>");
-              fb3.className = "quiz-feedback " + (pct === 100 ? "ok" : "no");
+              fb3.className = "quiz-feedback " + (pct >= 50 ? "ok" : "no");
               save(pct);
             }
           });
