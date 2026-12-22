@@ -647,15 +647,16 @@
   "id": "PTE-041",
   "section": "Writing",
   "type": "Summarize Written Text",
-  "titleEn": "Summarize: Banking bills insurance and everyday administration",
+  "titleEn": "Summarize: An unfamiliar bank charge",
   "titleAr": "لخّص الحوار في جملة واحدة",
   "promptEn": "I’d like to ask about a charge on my statement. Which transaction are you referring to? This one. I don’t recognise it. I can explain the description and the date shown here.",
-  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة)",
+  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة).",
   "dialogueId": "V01-24-01",
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "A customer asks the bank to explain an unfamiliar charge appearing on their statement."
  },
  {
   "id": "PTE-042",
@@ -664,12 +665,13 @@
   "titleEn": "Summarize: Don't Mess Me Around",
   "titleAr": "لخّص الحوار في جملة واحدة",
   "promptEn": "Ethan, we need to talk. You stood me up again last Friday, and I'm not happy. I'm really sorry, Liv. Work ran late, I promise it won't happen again. But you keep messing me around with false promises, and I'm tired of it. I know, and I'm sorry. Look, I really like you, that's why I asked you out in the first place.",
-  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة)",
+  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة).",
   "dialogueId": "V3-14",
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Liv is tired of Ethan standing her up and breaking promises, despite his apologies."
  },
  {
   "id": "PTE-043",
@@ -678,26 +680,28 @@
   "titleEn": "Summarize: Friday’s deadline",
   "titleAr": "لخّص الحوار في جملة واحدة",
   "promptEn": "Could you give us a quick update? The draft is ready, but two figures still need checking. Can we still meet Friday's deadline? Only if we agree on what to put on the back burner.",
-  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة)",
+  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة).",
   "dialogueId": "03-03",
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "The draft is ready, but Friday's deadline depends on checking figures and delaying other work."
  },
  {
   "id": "PTE-044",
   "section": "Writing",
   "type": "Summarize Written Text",
-  "titleEn": "Summarize: Property projects and technical conversations",
+  "titleEn": "Summarize: A system that needs inspection",
   "titleAr": "لخّص الحوار في جملة واحدة",
   "promptEn": "Could you walk me through the main findings? The system isn’t working as expected. We need a further inspection. Will that affect the programme? Possibly. We’re reviewing the scope before we proceed.",
-  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة)",
+  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة).",
   "dialogueId": "V01-15-01",
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "A faulty system needs further inspection, which may affect the programme while the scope is reviewed."
  },
  {
   "id": "PTE-045",
@@ -706,12 +710,13 @@
   "titleEn": "Summarize: Booking a repair visit with the property manager",
   "titleAr": "لخّص الحوار في جملة واحدة",
   "promptEn": "The front-door lock keeps sticking. Could someone come and take a look? I’ll see whether a tradie can come by on Thursday. Could they come after four? I’ll be at work until then. That should work — I’ll ask them to give you a call half an hour before they arrive.",
-  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة)",
+  "promptAr": "اكتب جملة واحدة تلخّص الحوار (10-20 كلمة).",
   "dialogueId": "05-17",
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "A tenant reports a sticking front-door lock and arranges a repair visit after four on Thursday."
  },
  {
   "id": "PTE-046",
@@ -2487,7 +2492,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Working from home saves commuting time and money, although some employees feel lonely without colleagues nearby."
  },
  {
   "id": "PTE-142",
@@ -2503,7 +2509,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Plastic waste is filling the oceans and harming sea animals, so countries are banning single-use bags."
  },
  {
   "id": "PTE-143",
@@ -2518,8 +2525,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Adults can learn languages successfully through regular practice and real conversation, even fifteen minutes daily."
  },
  {
   "id": "PTE-144",
@@ -2535,7 +2543,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Libraries now offer far more than books, including free classes, study space and help for newcomers."
  },
  {
   "id": "PTE-145",
@@ -2550,8 +2559,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Electric cars are quiet and cheap to run, but Australia needs many more chargers outside big cities."
  },
  {
   "id": "PTE-146",
@@ -4701,8 +4711,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Online learning offers flexible, cheaper study, although students may miss classmates and struggle to stay focused."
  },
  {
   "id": "PTE-262",
@@ -4718,7 +4729,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Breakfast gives the body energy, helping children concentrate and adults make fewer mistakes at work."
  },
  {
   "id": "PTE-263",
@@ -4734,7 +4746,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Urban gardening provides fresh food, saves money, relaxes people and brings city neighbours together."
  },
  {
   "id": "PTE-264",
@@ -4749,8 +4762,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Four-day weeks can make workers happier and equally productive, although customers may miss an extra open day."
  },
  {
   "id": "PTE-265",
@@ -4766,7 +4780,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Cashless payments are quick and convenient, yet older people without bank accounts must not be excluded."
  },
  {
   "id": "PTE-266",
@@ -6571,7 +6586,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Reading before bed relaxes the mind, improves sleep and helps children learn new words faster."
  },
  {
   "id": "PTE-362",
@@ -6586,8 +6602,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Women's football is growing rapidly, with bigger crowds, more girls' teams and increasing sponsor investment."
  },
  {
   "id": "PTE-363",
@@ -6603,7 +6620,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Second-hand clothes save money and resources, giving garments another life instead of sending them to landfill."
  },
  {
   "id": "PTE-364",
@@ -6619,7 +6637,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Walking thirty minutes daily protects health, improves mood and makes cities happier when routes are safe."
  },
  {
   "id": "PTE-365",
@@ -6635,7 +6654,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Food delivery is convenient for customers and restaurants, but creates waste and poorly paid rider work."
  },
  {
   "id": "PTE-366",
@@ -8447,7 +8467,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Coding teaches logical problem-solving and is now useful for children and adults changing careers."
  },
  {
   "id": "PTE-462",
@@ -8463,7 +8484,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Fast fashion produces cheap, short-lived clothes at heavy environmental cost and with poorly paid factory workers."
  },
  {
   "id": "PTE-463",
@@ -8478,8 +8500,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Community sports clubs rely on volunteers to give children teamwork, fitness, friendship and family connection."
  },
  {
   "id": "PTE-464",
@@ -8494,8 +8517,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Speaking two languages improves attention, problem-solving and memory, with benefits for children and adults alike."
  },
  {
   "id": "PTE-465",
@@ -8511,7 +8535,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Space tourism excites wealthy travellers and supporters, but critics call it wasteful while Earth faces problems."
  },
  {
   "id": "PTE-466",
@@ -10316,7 +10341,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Regular seven-to-eight-hour sleep prevents an energy debt that one long Sunday sleep cannot repay."
  },
  {
   "id": "PTE-562",
@@ -10332,7 +10358,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Phone maps make travel easier and safer, although dependence on batteries can leave travellers lost."
  },
  {
   "id": "PTE-563",
@@ -10347,8 +10374,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Volunteers support Australian communities while gaining skills, friendships and experience that employers value highly."
  },
  {
   "id": "PTE-564",
@@ -10364,7 +10392,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Small shops are closing under price competition, taking local character and personal service with them."
  },
  {
   "id": "PTE-565",
@@ -10379,8 +10408,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Happiness depends more on relationships, meaningful work, sleep, nature and gratitude than on extra money."
  },
  {
   "id": "PTE-566",
@@ -12204,7 +12234,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Good public transport reduces traffic, pollution and stress when cities combine trains, buses, bikes and walking."
  },
  {
   "id": "PTE-662",
@@ -12219,8 +12250,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Podcasts turn driving, cooking and exercise time into free learning, especially valuable for English learners."
  },
  {
   "id": "PTE-663",
@@ -12236,7 +12268,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "The Great Barrier Reef, home to thousands of species, needs protection from warming water and pollution."
  },
  {
   "id": "PTE-664",
@@ -12252,7 +12285,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Gig work offers flexible hours through apps, but workers lack sick pay, holidays and job security."
  },
  {
   "id": "PTE-665",
@@ -12268,7 +12302,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Handwritten letters are returning because their time and personal touch feel special in a digital world."
  },
  {
   "id": "PTE-666",
@@ -13744,8 +13779,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Four-day working-week trials mostly report happier, productive staff, although hospitals and schools cannot simply close."
  },
  {
   "id": "PTE-742",
@@ -13761,7 +13797,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "House prices rise when demand, jobs and cheap loans outpace the slow building of new homes."
  },
  {
   "id": "PTE-743",
@@ -13776,8 +13813,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Credit cards help in emergencies, but paying only the minimum makes interest and debt grow quickly."
  },
  {
   "id": "PTE-744",
@@ -13792,8 +13830,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Gig work gives flexibility, especially for students and parents, but often no leave or regular income."
  },
  {
   "id": "PTE-745",
@@ -13809,7 +13848,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "First-home buyers should save, check borrowing capacity, research suburbs and budget for stamp duty and fees."
  },
  {
   "id": "PTE-746",
@@ -15673,7 +15713,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Remote work became normal after the pandemic, and employees now expect flexible home-and-office arrangements."
  },
  {
   "id": "PTE-842",
@@ -15689,7 +15730,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Banks earn money from the interest gap between loans and savings, plus fees for their services."
  },
  {
   "id": "PTE-843",
@@ -15704,8 +15746,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Property bubbles inflate prices through easy lending and speculation, leaving owners exposed when confidence falls."
  },
  {
   "id": "PTE-844",
@@ -15720,8 +15763,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Loyal customers buy regularly and recommend businesses, so companies should keep promises and solve problems quickly."
  },
  {
   "id": "PTE-845",
@@ -15737,7 +15781,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Henry Ford helped create the five-day week, believing rested workers would be productive and buy cars."
  },
  {
   "id": "PTE-846",
@@ -17578,8 +17623,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Shopping's future combines online convenience and phone payment with experiences and personal service in physical shops."
  },
  {
   "id": "PTE-942",
@@ -17594,8 +17640,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Workers join unions for collective strength on pay, safety and unfair treatment, despite falling membership."
  },
  {
   "id": "PTE-943",
@@ -17611,7 +17658,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Expensive childcare forces some parents to reduce work, so cheaper care would help families and economies."
  },
  {
   "id": "PTE-944",
@@ -17626,8 +17674,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "App-based gig work offers freedom but no minimum wage, paid holidays or protection during sickness."
  },
  {
   "id": "PTE-945",
@@ -17642,8 +17691,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Higher interest rates hurt borrowers and slow spending, while helping savers and controlling inflation."
  },
  {
   "id": "PTE-946",
@@ -19485,8 +19535,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Co-working spaces give freelancers affordable desks, internet and company, although costs and noise can distract."
  },
  {
   "id": "PTE-1042",
@@ -19501,8 +19552,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Small shops close mainly because of high rent and online price competition, unless they offer something special."
  },
  {
   "id": "PTE-1043",
@@ -19518,7 +19570,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "The two-day weekend spread after Henry Ford gave factory workers Saturdays off in the 1920s."
  },
  {
   "id": "PTE-1044",
@@ -19533,8 +19586,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Renting business premises offers flexibility, while buying builds wealth but requires confidence about staying long-term."
  },
  {
   "id": "PTE-1045",
@@ -19549,8 +19603,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Business reputations take years of honest service to build but can be destroyed quickly online."
  },
  {
   "id": "PTE-1046",
@@ -21391,8 +21446,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Online banking is now normal, although branch closures worry older and rural customers who struggle digitally."
  },
  {
   "id": "PTE-1142",
@@ -21407,8 +21463,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Moving house involves stamp duty, legal fees, removalists, connections and inspections beyond the purchase price."
  },
  {
   "id": "PTE-1143",
@@ -21423,8 +21480,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Food delivery apps bring restaurants customers and drivers flexibility, but commissions and low earnings cause concern."
  },
  {
   "id": "PTE-1144",
@@ -21439,8 +21497,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "High streets are shifting from shops to cafés, gyms and services that the internet cannot provide."
  },
  {
   "id": "PTE-1145",
@@ -21456,7 +21515,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Good managers retain staff through clear goals, feedback and support, while bad managers cause costly turnover."
  },
  {
   "id": "PTE-1146",
@@ -23338,8 +23398,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Online learning offers flexible, cheaper study, but blended teaching best combines convenience with hands-on classroom practice."
  },
  {
   "id": "PTE-1242",
@@ -23354,8 +23415,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Rising university costs leave students in debt and may discourage talented applicants from poorer backgrounds."
  },
  {
   "id": "PTE-1243",
@@ -23370,8 +23432,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "A well-planned gap year can build independence and improve first-year university performance, despite critics' concerns."
  },
  {
   "id": "PTE-1244",
@@ -23386,8 +23449,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Universities are expanding counselling and peer support as students face stress, anxiety, money and grade pressures."
  },
  {
   "id": "PTE-1245",
@@ -23402,8 +23466,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Short micro-credentials teach specific job skills quickly, although they cannot replace a full university degree."
  },
  {
   "id": "PTE-1246",
@@ -25224,8 +25289,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Biodiversity supports food, water, climate and health, so losing species weakens essential natural systems."
  },
  {
   "id": "PTE-1342",
@@ -25240,8 +25306,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Overusing antibiotics makes bacteria resistant, so medicines must be used carefully and new drugs developed."
  },
  {
   "id": "PTE-1343",
@@ -25257,7 +25324,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Deep sleep strengthens memory and concentration, so students should sleep eight hours after learning."
  },
  {
   "id": "PTE-1344",
@@ -25272,8 +25340,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Genetic testing can enable early treatment, but societies must protect privacy from employers and insurers."
  },
  {
   "id": "PTE-1345",
@@ -25289,7 +25358,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "The placebo effect shows belief can trigger real healing, so new drugs must outperform placebos."
  },
  {
   "id": "PTE-1346",
@@ -27143,8 +27213,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "AI can detect disease and speed drug research, but biased data means doctors still need oversight."
  },
  {
   "id": "PTE-1442",
@@ -27159,8 +27230,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "The digital divide limits education and work where reliable internet access remains unavailable or unaffordable."
  },
  {
   "id": "PTE-1443",
@@ -27175,8 +27247,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Social media helps teenagers connect, but heavy use can harm sleep, self-esteem, homework and sport."
  },
  {
   "id": "PTE-1444",
@@ -27192,7 +27265,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Hybrid work combines home flexibility with office teamwork, training and informal idea-sharing several days weekly."
  },
  {
   "id": "PTE-1445",
@@ -27207,8 +27281,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "E-commerce offers convenience and global reach, but delivery traffic, packaging waste and shop closures cause harm."
  },
  {
   "id": "PTE-1446",
@@ -29035,8 +29110,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Plastic pollution requires producing less plastic and designing reusable products, because recycling alone is insufficient."
  },
  {
   "id": "PTE-1542",
@@ -29051,8 +29127,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Climate change threatens crop yields while population grows, requiring resilient varieties, irrigation and shared farming knowledge."
  },
  {
   "id": "PTE-1543",
@@ -29067,8 +29144,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Rainforests store carbon and species but are cleared for cattle, palm oil and timber despite protection efforts."
  },
  {
   "id": "PTE-1544",
@@ -29083,8 +29161,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Fast fashion wastes water and chemicals, fills landfill and relies on poorly paid factory workers."
  },
  {
   "id": "PTE-1545",
@@ -29099,8 +29178,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Water shortages affect billions, but better irrigation, recycling and fixing leaks could save huge amounts."
  },
  {
   "id": "PTE-1546",
@@ -30920,8 +31000,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Solar and wind are now cheapest electricity sources, but storage, cables and smart grids remain challenges."
  },
  {
   "id": "PTE-1642",
@@ -30937,7 +31018,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "A Mars mission faces radiation, isolation and self-sufficiency challenges, while critics prefer cheaper robotic exploration."
  },
  {
   "id": "PTE-1643",
@@ -30953,7 +31035,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "The printing press made books affordable, spreading science, religion and politics beyond rich elites."
  },
  {
   "id": "PTE-1644",
@@ -30968,8 +31051,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Nuclear power offers low-carbon electricity, but waste, accidents and construction costs keep opinion divided."
  },
  {
   "id": "PTE-1645",
@@ -30984,8 +31068,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "The deep ocean holds undiscovered life and climate importance, yet mining and pollution threaten it."
  },
  {
   "id": "PTE-1646",
@@ -39339,8 +39424,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Our family enjoyed two relaxing weeks swimming, exploring a seaside village and planning to return."
  },
  {
   "id": "PTE-2099",
@@ -39355,8 +39441,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Learning to ride a bicycle takes falls and practice, then brings children freedom and new journeys."
  },
  {
   "id": "PTE-2100",
@@ -39371,8 +39458,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "The village doctor is trusted because he listens, explains simply, visits elderly patients and never hurries."
  },
  {
   "id": "PTE-2101",
@@ -39387,8 +39475,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "A friend's ginger vegetable soup smelled wonderful, pleased the family and became a weekly favourite."
  },
  {
   "id": "PTE-2102",
@@ -39403,8 +39492,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Our school football team improved through patient coaching and teamwork, finally winning its last match."
  },
  {
   "id": "PTE-2103",
@@ -39419,8 +39509,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Moving to a new city feels frightening initially, but gradually becomes home as routines and friendships form."
  },
  {
   "id": "PTE-2104",
@@ -39435,8 +39526,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "The morning market sells fresh farm produce while neighbours meet, share news and strengthen community bonds."
  },
  {
   "id": "PTE-2105",
@@ -39451,8 +39543,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Our mountain walk past pine trees and a waterfall to a clear lake was spring's best day."
  },
  {
   "id": "PTE-2106",
@@ -39467,8 +39560,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "My grandmother cooks wonderful bread from memory in her warm kitchen and teaches by watching and tasting."
  },
  {
   "id": "PTE-2107",
@@ -39483,8 +39577,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Night trains let passengers sleep in one city and wake relaxed hundreds of kilometres away."
  },
  {
   "id": "PTE-2108",
@@ -39499,8 +39594,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Daily walking, less salt and sugar, no smoking, good sleep and laughter protect the heart."
  },
  {
   "id": "PTE-2109",
@@ -39515,8 +39611,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Our eighty-year family farm requires hard work, but eating food from our land brings pride."
  },
  {
   "id": "PTE-2110",
@@ -39531,8 +39628,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Learning to cook through videos, friends and mistakes turned burnt meals into enjoyable dinners for friends."
  },
  {
   "id": "PTE-2111",
@@ -39547,8 +39645,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "We surprised my father on his sixtieth birthday with old friends, favourite food and a garden party."
  },
  {
   "id": "PTE-2112",
@@ -39563,8 +39662,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "The city marathon brings thousands together for charity, fun, music, cheering crowds and unforgettable finishes."
  },
  {
   "id": "PTE-2113",
@@ -39579,8 +39679,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Winter village life is cold and quiet, with families indoors and children enjoying snow and hot chocolate."
  },
  {
   "id": "PTE-2114",
@@ -39595,8 +39696,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "The new town hospital offers modern equipment, bright rooms, children's wards and treatment without city travel."
  },
  {
   "id": "PTE-2115",
@@ -39611,8 +39713,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Our desert trip combined fierce daytime heat with cool, starry nights, camels, tea and guide stories."
  },
  {
   "id": "PTE-2116",
@@ -39627,8 +39730,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "My aunt cooks for thirty relatives yearly through careful planning, producing abundant food and family laughter."
  },
  {
   "id": "PTE-2117",
@@ -39643,8 +39747,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "The two-hundred-year-old stone bridge symbolises home while surviving floods, wars and daily traffic."
  },
  {
   "id": "PTE-2118",
@@ -39659,8 +39764,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "A child's first school day brings family tears, but friendship and a kind teacher soon remove fear."
  },
  {
   "id": "PTE-2119",
@@ -39675,8 +39781,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Fishing villagers work from before dawn, sell their catch at midday and proudly serve famous fish soup."
  },
  {
   "id": "PTE-2120",
@@ -39691,8 +39798,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Sunday park yoga combines sunrise stretching, tea and conversation, becoming many participants' best weekly hour."
  },
  {
   "id": "PTE-2121",
@@ -39707,8 +39815,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "My cousin's spring garden wedding featured roses, music, dancing, all-night food and happy photographs."
  },
  {
   "id": "PTE-2122",
@@ -39723,8 +39832,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "B1",
+  "difficulty": "easy",
+  "model": "Travelling alone builds confidence as people choose freely, meet strangers and solve problems independently."
  },
  {
   "id": "PTE-2123",
@@ -48887,8 +48997,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Closing local newspapers leaves councils unreported and weakens democracy by removing community watchdogs."
  },
  {
   "id": "PTE-2599",
@@ -48904,7 +49015,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Volunteer community radio gives local languages and rarely heard groups a voice commercial stations cannot provide."
  },
  {
   "id": "PTE-2600",
@@ -48920,7 +49032,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Social media can increase loneliness through comparison, poor sleep and anxiety, so limited use is healthier."
  },
  {
   "id": "PTE-2601",
@@ -48935,8 +49048,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Cities balance street art's beauty and visitor appeal against property damage by permitting selected walls."
  },
  {
   "id": "PTE-2602",
@@ -48951,8 +49065,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Music education improves children's memory, concentration, patience and teamwork, so it should be a core subject."
  },
  {
   "id": "PTE-2603",
@@ -48968,7 +49083,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "ANZAC Day now emphasises remembering loss, courage and war's cost, attracting thousands of young Australians."
  },
  {
   "id": "PTE-2604",
@@ -48984,7 +49100,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Communities are recording and teaching endangered First Nations languages to preserve knowledge, stories and cultural pride."
  },
  {
   "id": "PTE-2605",
@@ -48999,8 +49116,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "The 1850s gold rush brought multicultural migration, conflict over Aboriginal land, wealth and grand public buildings."
  },
  {
   "id": "PTE-2606",
@@ -49015,8 +49133,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Cities must balance development's jobs and homes against protecting historic buildings that provide character and tourism."
  },
  {
   "id": "PTE-2607",
@@ -49031,8 +49150,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Compulsory voting gives Australian elections legitimacy, although critics say forcing people to vote is undemocratic."
  },
  {
   "id": "PTE-2608",
@@ -49047,8 +49167,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Jurors directly serve justice by weighing evidence together, often gaining deeper respect for the law."
  },
  {
   "id": "PTE-2609",
@@ -49064,7 +49185,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Citizenship ceremonies emotionally complete migrants' long journeys as they promise loyalty to Australia and its laws."
  },
  {
   "id": "PTE-2610",
@@ -49079,8 +49201,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Australian consumer law requires repairs, replacements or refunds for faulty products and bans misleading advertising."
  },
  {
   "id": "PTE-2611",
@@ -49095,8 +49218,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Car-dependent suburbs built far from services show town-planning mistakes now being corrected with walkable neighbourhoods."
  },
  {
   "id": "PTE-2612",
@@ -49111,8 +49235,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Adult migrants learn English fastest through daily use and overcoming fear of making mistakes."
  },
  {
   "id": "PTE-2613",
@@ -49127,8 +49252,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Australian beaches are free, shared spaces protected by volunteer lifesavers and simple surf-safety rules."
  },
  {
   "id": "PTE-2614",
@@ -49143,8 +49269,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Multicultural festivals celebrate food, music and dance, although real inclusion also requires jobs, housing and respect."
  },
  {
   "id": "PTE-2615",
@@ -49160,7 +49287,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "New suburb residents settle faster by joining clubs and groups, not merely learning streets and services."
  },
  {
   "id": "PTE-2616",
@@ -49176,7 +49304,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Volunteer surf lifesavers patrol beaches, rescue swimmers and teach children water safety without pay."
  },
  {
   "id": "PTE-2617",
@@ -49191,8 +49320,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Bushfire volunteers leave everyday jobs to protect neighbours' homes, then help communities rebuild afterwards."
  },
  {
   "id": "PTE-2618",
@@ -49208,7 +49338,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Meals on Wheels volunteers deliver hot lunches, check wellbeing and provide lonely elderly people friendly conversation."
  },
  {
   "id": "PTE-2619",
@@ -49224,7 +49355,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Charity shops fund crisis support, reduce landfill and provide affordable goods for low-income shoppers."
  },
  {
   "id": "PTE-2620",
@@ -49239,8 +49371,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Mentoring struggling teenagers for one hour weekly improves school results and can change both lives."
  },
  {
   "id": "PTE-2621",
@@ -49255,8 +49388,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Blood donations from volunteers are essential because blood cannot be manufactured and one donation helps three patients."
  },
  {
   "id": "PTE-2622",
@@ -49271,8 +49405,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Community centres welcome new arrivals through volunteer-run classes, activities and a strong sense of belonging."
  },
  {
   "id": "PTE-2623",
@@ -52198,8 +52333,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Postal voting helps people unable to reach polling stations, although critics worry about delays and privacy."
  },
  {
   "id": "PTE-2759",
@@ -52214,8 +52350,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Disappearing local newspapers reduce residents' knowledge of council decisions, schools, sport and community issues."
  },
  {
   "id": "PTE-2760",
@@ -52231,7 +52368,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Solving housing requires building more homes alongside renter protections, empty-home taxes and planning reform together."
  },
  {
   "id": "PTE-2761",
@@ -52246,8 +52384,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Australian union membership has fallen, but supporters still value collective voices for fair pay and safety."
  },
  {
   "id": "PTE-2762",
@@ -52262,8 +52401,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Online free speech empowers ordinary people, but false stories and hate require balanced protective rules."
  },
  {
   "id": "PTE-2763",
@@ -54139,8 +54279,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Cities must set public transport fares low enough for riders while covering drivers, fuel and trains."
  },
  {
   "id": "PTE-2859",
@@ -54156,7 +54297,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Peaceful protest lets powerless people be heard, provided it does not stop others' daily lives."
  },
  {
   "id": "PTE-2860",
@@ -54172,7 +54314,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "C1",
-  "difficulty": "hard"
+  "difficulty": "hard",
+  "model": "Countries disagree on climate-target speed, although scientists warn slow action brings floods, fires and droughts."
  },
  {
   "id": "PTE-2861",
@@ -54187,8 +54330,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Immigration enriches multicultural Australia, and communities work best when newcomers are welcomed and supported."
  },
  {
   "id": "PTE-2862",
@@ -54203,8 +54347,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "An independent commission balances workers' living costs against business job concerns when setting minimum wages."
  },
  {
   "id": "PTE-2863",
@@ -56075,8 +56220,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Ageing Australia needs more trained aged-care workers and kinder, better-checked home and residential care."
  },
  {
   "id": "PTE-2959",
@@ -56091,8 +56237,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Rural water must be shared among farmers, towns and rivers, especially during dry years."
  },
  {
   "id": "PTE-2960",
@@ -56107,8 +56254,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "School funding debates continue over whether private schools should receive public money alongside parent fees."
  },
  {
   "id": "PTE-2961",
@@ -56123,8 +56271,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Strict road-safety laws, cameras, breath tests and fines have saved thousands of lives despite criticism."
  },
  {
   "id": "PTE-2962",
@@ -56139,8 +56288,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Census privacy concerns must be balanced against accurate data for planning schools, hospitals and services."
  },
  {
   "id": "PTE-2963",
@@ -58001,8 +58151,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Australia must reduce landfill waste through buying less, reusing more and building better recycling industries."
  },
  {
   "id": "PTE-3059",
@@ -58017,8 +58168,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Technology will replace routine jobs and create new ones, making lifelong learning workers' most important skill."
  },
  {
   "id": "PTE-3060",
@@ -58033,8 +58185,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Public hospitals need more staff, beds, funding and home-care planning to reduce crowding and waiting lists."
  },
  {
   "id": "PTE-3061",
@@ -58049,8 +58202,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "C1",
+  "difficulty": "hard",
+  "model": "Press freedom exposes corruption, but governments argue some military and security secrets need protection."
  },
  {
   "id": "PTE-3062",
@@ -58065,8 +58219,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Young Australians care about climate, housing and jobs, but need encouragement to enrol and vote."
  },
  {
   "id": "PTE-3063",
@@ -59929,8 +60084,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Rising food, rent, energy and transport costs make families demand practical cost-of-living help now."
  },
  {
   "id": "PTE-3159",
@@ -59946,7 +60102,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "National parks protect unique wildlife and landscapes, while debate continues over farming and mining use."
  },
  {
   "id": "PTE-3160",
@@ -59961,8 +60118,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Immigration has little overall effect on jobs, provided governments plan schools, hospitals and services for growth."
  },
  {
   "id": "PTE-3161",
@@ -59978,7 +60136,8 @@
   "skill": "Writing",
   "time": "10 min",
   "cefr": "B2",
-  "difficulty": "medium"
+  "difficulty": "medium",
+  "model": "Justice should not depend on wealth, so underfunded legal aid needs reform and greater support."
  },
  {
   "id": "PTE-3162",
@@ -59993,8 +60152,9 @@
   "audio": null,
   "skill": "Writing",
   "time": "10 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium",
+  "model": "Modern libraries provide internet, classes and free public space, making them valuable community investments."
  },
  {
   "id": "PTE-3163",
