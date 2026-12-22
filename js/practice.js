@@ -549,7 +549,7 @@
   }
   // Topic vocabulary of a prompt/source text: distinct content words.
   var TOPIC_STOP = {};
-  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second imagine scene seconds speak would see shows show".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
+  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second imagine scene seconds speak would see shows show good things thing way ways every lot why how own dialog talk talks talked interesting day daily everyone single".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
   function topicWordsOf(text) {
     var seen = {}, out = [];
     wordsOf(text).forEach(function (w) {
@@ -669,7 +669,12 @@
         return false;
       });
       missed = topicWordsOf(topicText).filter(function (w) { return hits.indexOf(w) === -1; });
-      topicScore = Math.min(1, hits.length / 4);
+      // Bank audit 2026-12-22 (Re-tell 160): with a full lecture as
+      // topic text, any 4 incidental words (good/day/important...)
+      // saturated the topic score — fluent off-topic and generic
+      // filler scored 100. A long source needs 8 distinct hits; a
+      // short scene prompt (Describe Image) still needs 4.
+      topicScore = Math.min(1, hits.length / (topicWordsOf(topicText).length > 16 ? 8 : 4));
     }
     var funcFactor = Math.min(1, functionRatio(words) / 0.22);
     var gate = (0.35 + 0.65 * funcFactor) * (hasVerb(words) ? 1 : 0.5);
@@ -687,6 +692,7 @@
       return !FRAME[w] && !FUNCTION_WORDS[w] && !/^(morning|evening|building|ceiling|king|ring|thing|spring|string|during)$/.test(w) && hasVerb([w]);
     });
     if (words.length >= 8 && functionRatio(words) < 0.12) score = Math.min(score, 35);
+    else if (words.length >= 12 && functionRatio(words) < 0.18) score = Math.min(score, 45);
     else if (words.length >= 12 && !lexicalVerb && ownContent <= 2) score = Math.min(score, 45);
     // Repeating the same sentence to reach the length target.
     var uniq = {}; words.forEach(function (w) { uniq[w] = true; });
@@ -6198,7 +6204,11 @@ var WRITING_HARD = [
               "<br>التقييم الأولي: <b>" + r.score + "%</b> — يعتمد على طول الكلام وصلته بالموضوع وبناء الجمل، وليس على مجرد التسجيل." +
               (r.n < 15 ? "<br>حاول أن تتحدث بجمل كاملة أطول، واذكر تفاصيل من المشهد أو الحوار." : "") +
               (r.missed && r.missed.length ? "<br>حاول أن تذكر أيضًا: <span class='ltr'>" + esc(r.missed.slice(0, 6).join(", ")) + "</span>" : "") +
-              ((typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? "<br>وصف نموذجي: <span class='ltr'>" + esc(DI_KEYWORDS[item.id].model) + "</span>" : "");
+              ((typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? "<br>وصف نموذجي: <span class='ltr'>" + esc(DI_KEYWORDS[item.id].model) + "</span>" : "") +
+              // Bank audit 2026-12-22 (Re-tell 160): feedback listed
+              // missed words but never showed the source to compare
+              // against. Show the original lecture/dialogue situation.
+              (item.type === "Re-tell Lecture" ? "<br>النص الأصلي للمقارنة: <span class='ltr'>" + esc(item.promptEn.replace(/^Listen to the (lecture|dialogue), then retell (it|the situation) in your own words\. (Lecture|Situation): /, "")) + "</span>" : "");
             var ok = mkEl("button", "btn btn-teal", "حفظ درجتي الأولية (" + r.score + "%)");
             ok.addEventListener("click", function () { save(r.score, "تقييم أولي"); });
             o.appendChild(ok);
@@ -6246,10 +6256,24 @@ var WRITING_HARD = [
         break;
       }
       case "Re-tell Lecture": {
-        card.innerHTML = "<p class='muted'>" + esc(item.promptEn) + "</p>" +
-          '<p><button class="btn btn-teal" id="pte-play">▶ استمع إلى الحوار</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>";
-        card.querySelector("#pte-play").addEventListener("click", function (ev) { playPTEAudio(item, ev.currentTarget); });
-        recordBlock(null, "أعد الحكاية بكلماتك");
+        // Bank audit 2026-12-22: 155/160 items are lectures, yet the
+        // button said "listen to the dialogue", TTS read the
+        // instruction aloud too, and the 5 dialogue items played
+        // only the first of six lines. Play the whole dialogue, or
+        // the lecture text alone, with a bilingual instruction.
+        var rd = item.dialogueId && K().byId[item.dialogueId];
+        card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.1rem;font-weight:700;line-height:1.6'>" + esc(item.promptEn) + "</p>" +
+          (rd
+            ? "<p class='muted'>استمع إلى الحوار كاملًا، ثم أعد سرد الموقف بكلماتك.</p>" +
+              "<p class='muted ltr'>Listen to the whole dialogue, then retell the situation in your own words.</p>"
+            : "<p class='muted'>استمع إلى المحاضرة، ثم أعد سردها بكلماتك.</p>" +
+              "<p class='muted ltr'>Listen to the lecture, then retell it in your own words.</p>") +
+          '<p><button class="btn btn-teal" id="pte-play">▶ ' + (rd ? "استمع إلى الحوار كاملًا" : "استمع إلى المحاضرة") + '</button> ' + (App.speedSelectorHtml ? App.speedSelectorHtml() : "") + "</p>";
+        card.querySelector("#pte-play").addEventListener("click", function () {
+          if (rd && App.playAll) App.playAll(rd);
+          else App.speak(item.promptEn.replace(/^Listen to the lecture, then retell it in your own words\. Lecture: /, ""), {});
+        });
+        recordBlock(null, rd ? "أعد سرد الحوار بكلماتك" : "أعد سرد المحاضرة بكلماتك");
         break;
       }
       case "Answer Short Question":
