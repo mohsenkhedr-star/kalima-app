@@ -549,12 +549,12 @@
   }
   // Topic vocabulary of a prompt/source text: distinct content words.
   var TOPIC_STOP = {};
-  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
+  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second imagine scene seconds speak would see shows show".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
   function topicWordsOf(text) {
     var seen = {}, out = [];
     wordsOf(text).forEach(function (w) {
       var c = foldWord(w);
-      if (c.length < 4 || TOPIC_STOP[c] || FUNCTION_WORDS[c] || seen[c]) return;
+      if (c.length < 3 || TOPIC_STOP[c] || FUNCTION_WORDS[c] || seen[c]) return;
       seen[c] = true; out.push(c);
     });
     return out;
@@ -583,36 +583,133 @@
     ["affordable","cheap","cheaply","lower","costs","cost","expensive"],["focused","focus","concentration","concentrate"],
     ["friends","friend","friendship"],["classroom","classrooms","college","teachers","teacher"],
     ["millions","students","learners","people"],["home","anywhere","online","internet"],
-    ["better","help","helps","support","stay"],["together","grow","future","both"]
+    ["better","help","helps","support","stay"],["together","grow","future","both"],
+    // Describe-Image scene paraphrases (bank audit 2026-12-22): a correct
+    // description in other words must earn topic credit (ocean for sea,
+    // commuters/platforms for a train station, diners for a restaurant).
+    ["sea","ocean","waves","shore"],["beach","sand","shore","coast"],
+    ["station","platform","platforms","commuters","railway"],["train","trains","railway"],
+    ["market","stall","stalls","shoppers","vendors"],["restaurant","diners","waiters","tables"],
+    ["library","books","readers","shelves"],["hospital","patients","doctors","nurses"],
+    ["park","trees","grass","garden"],["children","kids","families","students"],
+    ["swimming","swimmers","pool","water"],["football","players","stadium","match"],
+    ["airport","travellers","travelers","flights","suitcases"],["kitchen","cooking","cook","food"],
+    ["office","desks","computers","colleagues"],["wedding","bride","groom","guests"],
+    ["birthday","cake","balloons","party"],["mountain","mountains","hiking","trail"],
+    ["river","lake","water","bridge"],["farm","cows","sheep","fields"],
+    ["museum","visitors","exhibition","gallery"],["ceremony","flags","families","mayor"]
   ];
   var TOPIC_SYN = {};
   TOPIC_SYN_GROUPS.forEach(function (g) { g.forEach(function (w) { TOPIC_SYN[w] = g; }); });
   function topicHitsOf(text, topicText) {
+    // One evidence word credits one topic word: "family" in an
+    // off-topic answer must not simultaneously hit ceremony, flags,
+    // families and mayor through a shared synonym group (2026-12-22).
+    var used = {};
     return topicWordsOf(topicText).filter(function (w) {
-      if (keywordHit(text, w)) return true;
+      if (keywordHit(text, w) && !used[foldWord(w)]) { used[foldWord(w)] = true; return true; }
       var g = TOPIC_SYN[w] || TOPIC_SYN[foldWord(w)];
-      return !!(g && g.some(function (syn) { return keywordHit(text, syn); }));
+      if (!g) return false;
+      for (var i = 0; i < g.length; i++) {
+        if (!used[foldWord(g[i])] && keywordHit(text, g[i])) { used[foldWord(g[i])] = true; return true; }
+      }
+      return false;
     });
   }
   // Exam-bank Describe Image / Re-tell: any recording is no longer
   // 100% (audit gap 6). Score = length + topic overlap, gated by
   // sentence-like structure. `keywords` (when known for the item)
   // replaces the generic topic-word overlap.
-  function scoreOpenRecording(heard, topicText, keywords) {
+  function scoreOpenRecording(heard, topicText, keywords, promptText) {
     var words = wordsOf(heard);
     var lengthFactor = Math.min(1, words.length / 30);
-    var topicScore, hits;
+    // Bank audit 2026-12-22 (Describe Image 160): copying the prompt,
+    // negating every element ("there are no trains, no people..."),
+    // repeating one sentence and fluent off-topic speech all scored
+    // ~45-100, level with a genuine description. Hits are now
+    // negation-aware and the caps below mirror scoreOpenSpeaking.
+    var normText = " " + canonAnswer(heard || "") + " ";
+    function negated(word) {
+      var base = canonAnswer(word);
+      if (!base || /^(not|no|never)\b/.test(base)) return false;
+      // The matched evidence may be a plural/singular variant of the
+      // form checked ("teachers" credited by the token "teacher"), so
+      // look for every variant token, not only the base form.
+      var variants = [base, base + "s", base.replace(/s$/, ""), base.replace(/ies$/, "y"), base.replace(/y$/, "ies")];
+      var idx = -1;
+      for (var vi = 0; vi < variants.length; vi++) {
+        var at = normText.indexOf(" " + variants[vi] + " ");
+        if (at !== -1 && (idx === -1 || at < idx)) idx = at;
+      }
+      if (idx === -1) return false;
+      var clause = normText.slice(0, idx).split(/[.;:!?]/).pop();
+      var before = clause.trim().split(" ").filter(Boolean).slice(-4).join(" ");
+      if (/\b(not|never|no|n't|dont|doesnt|didnt|wont|cannot|cant)\b( \w+){0,2}$/.test(before)) return true;
+      // A negated list ("I cannot see the people, the trains, the
+      // signs...") negates every element after it in the clause,
+      // unless a contrast ("but...") restarts the meaning. A plain
+      // "not empty" is not in this list, so it never negates.
+      var m = clause.match(/\b(cannot|can not|do not|does not|nothing|nobody|no one|there is no|there are no)\b[^.;:!?]*$/);
+      return !!(m && !/\b(but|however|although|though)\b/.test(m[0]));
+    }
+    var topicScore, hits, missed;
     if (keywords && keywords.length) {
-      hits = keywords.filter(function (k) { return keywordHit(heard, k); });
+      hits = keywords.filter(function (k) { return keywordHit(heard, k) && !negated(k); });
+      missed = keywords.filter(function (k) { return hits.indexOf(k) === -1; });
       topicScore = hits.length / keywords.length;
     } else {
-      hits = topicHitsOf(heard, topicText);
+      var usedEv = {};
+      hits = topicWordsOf(topicText).filter(function (w) {
+        var forms = [w].concat(TOPIC_SYN[w] || TOPIC_SYN[foldWord(w)] || []);
+        for (var i = 0; i < forms.length; i++) {
+          if (!usedEv[foldWord(forms[i])] && keywordHit(heard, forms[i]) && !negated(forms[i])) {
+            usedEv[foldWord(forms[i])] = true; return true;
+          }
+        }
+        return false;
+      });
+      missed = topicWordsOf(topicText).filter(function (w) { return hits.indexOf(w) === -1; });
       topicScore = Math.min(1, hits.length / 4);
     }
     var funcFactor = Math.min(1, functionRatio(words) / 0.22);
     var gate = (0.35 + 0.65 * funcFactor) * (hasVerb(words) ? 1 : 0.5);
     var score = Math.round(100 * (0.45 * lengthFactor + 0.55 * topicScore) * gate);
-    return { score: score, n: words.length, hits: hits, topicScore: topicScore };
+    // Fluent but off-topic earns length credit only up to a low cap;
+    // partial topic coverage caps proportionally.
+    score = Math.min(score, Math.round(25 + 75 * topicScore));
+    // Bare keyword list / frame salad ("I am train and the station is
+    // here..."): no lexical verb and almost no content of its own.
+    var topicSet = {}; topicWordsOf(topicText).forEach(function (w) { topicSet[w] = true; });
+    (keywords || []).forEach(function (k) { wordsOf(k).forEach(function (w) { topicSet[w] = true; }); });
+    var ownContent = words.filter(function (w) { return !topicSet[w] && !FUNCTION_WORDS[w]; }).length;
+    var FRAME = { am: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, here: 1, there: 1 };
+    var lexicalVerb = words.some(function (w) {
+      return !FRAME[w] && !FUNCTION_WORDS[w] && !/^(morning|evening|building|ceiling|king|ring|thing|spring|string|during)$/.test(w) && hasVerb([w]);
+    });
+    if (words.length >= 8 && functionRatio(words) < 0.12) score = Math.min(score, 35);
+    else if (words.length >= 12 && !lexicalVerb && ownContent <= 2) score = Math.min(score, 45);
+    // Repeating the same sentence to reach the length target.
+    var uniq = {}; words.forEach(function (w) { uniq[w] = true; });
+    if (words.length >= 20 && Object.keys(uniq).length / words.length < 0.45) score = Math.min(score, 45);
+    // Copying the prompt back (word-sequence overlap, so a genuine
+    // description that merely names the elements is not punished).
+    if (promptText && words.length >= 10) {
+      var pw = wordsOf(promptText), pBigrams = {};
+      for (var i = 0; i + 1 < pw.length; i++) pBigrams[pw[i] + " " + pw[i + 1]] = true;
+      var lifted = 0;
+      for (var j = 0; j + 1 < words.length; j++) if (pBigrams[words[j] + " " + words[j + 1]]) lifted++;
+      var ratio = lifted / (words.length - 1);
+      if (ratio >= 0.8) score = Math.min(score, 10);
+      else if (ratio >= 0.65) score = Math.min(score, 45);
+    }
+    if (typeof GRAMMAR_ERRORS !== "undefined") {
+      var t = norm(heard || "");
+      var nErr = GRAMMAR_ERRORS.filter(function (e) { return e.re.test(t); }).length;
+      if (nErr >= 3) score = Math.min(score, 55);
+      else if (nErr === 2) score = Math.min(score, 68);
+      else if (nErr === 1) score = Math.min(score, 82);
+    }
+    return { score: score, n: words.length, hits: hits, missed: missed, topicScore: topicScore };
   }
   // Re-order partial credit, PTE-style (audit gap 8): one point per
   // correct adjacent pair, not all-or-nothing / in-place counting.
@@ -6094,12 +6191,14 @@ var WRITING_HARD = [
               dTopic && item.type === "Re-tell Lecture" ? dTopic.lines.map(function (l) { return l.en; }).join(" ") : ""
             ].join(" ");
             var kws = item.keywordGroups || item.keywords || ((typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? DI_KEYWORDS[item.id].keywords : null);
-            var r = scoreOpenRecording(res.heard, topicText, kws);
+            var r = scoreOpenRecording(res.heard, topicText, kws, item.promptEn);
             o.innerHTML = "سمعناك تقول: <span class='ltr'>“" + esc(res.heard) + "”</span><br>" +
               "عدد الكلمات: <b>" + r.n + "</b> · كلمات من الموضوع: <b>" + r.hits.length + "</b>" +
               (r.hits.length ? " (<span class='ltr'>" + esc(r.hits.join(", ")) + "</span>)" : "") +
               "<br>التقييم الأولي: <b>" + r.score + "%</b> — يعتمد على طول الكلام وصلته بالموضوع وبناء الجمل، وليس على مجرد التسجيل." +
-              (r.n < 15 ? "<br>حاول أن تتحدث بجمل كاملة أطول، واذكر تفاصيل من الصورة أو الحوار." : "");
+              (r.n < 15 ? "<br>حاول أن تتحدث بجمل كاملة أطول، واذكر تفاصيل من المشهد أو الحوار." : "") +
+              (r.missed && r.missed.length ? "<br>حاول أن تذكر أيضًا: <span class='ltr'>" + esc(r.missed.slice(0, 6).join(", ")) + "</span>" : "") +
+              ((typeof DI_KEYWORDS !== "undefined" && DI_KEYWORDS[item.id]) ? "<br>وصف نموذجي: <span class='ltr'>" + esc(DI_KEYWORDS[item.id].model) + "</span>" : "");
             var ok = mkEl("button", "btn btn-teal", "حفظ درجتي الأولية (" + r.score + "%)");
             ok.addEventListener("click", function () { save(r.score, "تقييم أولي"); });
             o.appendChild(ok);
@@ -6133,9 +6232,17 @@ var WRITING_HARD = [
         var d = item.dialogueId && K().byId[item.dialogueId];
         var img = d ? sceneImg(d) : null;
         if (img) card.appendChild(img);
-        card.innerHTML += "<p class='muted'>صِف هذه الصورة بصوتك: من فيها؟ أين هم؟ وماذا يحدث؟</p>" +
-          "<p class='muted ltr'>Describe the picture aloud: who is in it, where are they, and what is happening?</p>";
-        recordBlock(null, "صِف الصورة بصوتك");
+        // Bank audit 2026-12-22: 155/160 items carry no picture, yet the
+        // card said "describe this picture" and never showed the English
+        // prompt — only the Arabic gloss named the scene. Show the
+        // prompt, and word picture-less items as an imagined scene.
+        card.innerHTML += "<p class='ltr' dir='ltr' style='font-size:1.1rem;font-weight:700;line-height:1.6'>" + esc(item.promptEn) + "</p>" +
+          (img
+            ? "<p class='muted'>صِف هذه الصورة بصوتك: من فيها؟ أين هم؟ وماذا يحدث؟</p>" +
+              "<p class='muted ltr'>Describe the picture aloud: who is in it, where are they, and what is happening?</p>"
+            : "<p class='muted'>تخيّل هذا المشهد وصِفه بصوتك: من فيه؟ أين هم؟ وماذا يحدث؟</p>" +
+              "<p class='muted ltr'>Imagine this scene and describe it aloud: who is in it, where are they, and what is happening?</p>");
+        recordBlock(null, img ? "صِف الصورة بصوتك" : "صِف المشهد بصوتك");
         break;
       }
       case "Re-tell Lecture": {
