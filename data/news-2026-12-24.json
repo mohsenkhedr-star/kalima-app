@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-24-01",
+  "date": "2026-12-24",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "More Qantas Christmas flights cancelled during pilot action",
+  "headlineAr": "إلغاء المزيد من رحلات Qantas في عيد الميلاد خلال إجراء الطيارين النقابي",
+  "summaryEn": "More Qantas flights were cancelled during the busy Christmas travel period while pilots were taking industrial action. The airline said only 20 of the flights cancelled on Wednesday were a result of that action, according to the report.",
+  "summaryAr": "أُلغيت المزيد من رحلات شركة Qantas خلال فترة سفر عيد الميلاد المزدحمة، بينما كان الطيارون يقومون بإجراء نقابي. وقالت الشركة إن 20 رحلة فقط من الرحلات الملغاة يوم الأربعاء كانت نتيجة لذلك الإجراء، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "industrial action",
+    "ar": "إجراء نقابي / إضراب",
+    "note": "Action by workers, such as a strike, to protest about pay or conditions."
+   },
+   {
+    "en": "cancelled flights",
+    "ar": "رحلات ملغاة",
+    "note": "Flights that will not take off as planned."
+   },
+   {
+    "en": "busy travel period",
+    "ar": "فترة سفر مزدحمة",
+    "note": "A time when many people travel, such as Christmas or summer holidays."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/travel/qantas/travel-chaos-more-christmas-flights-cancelled-amid-qantas-pilot-strike--c-23334857"
+ },
+ {
+  "id": "NEWS-2026-12-24-02",
+  "date": "2026-12-24",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "US consumer prices rose 3.8 percent in November",
+  "headlineAr": "أسعار المستهلكين في أمريكا ارتفعت بنسبة 3.8 بالمئة في نوفمبر",
+  "summaryEn": "Consumer prices in the United States rose by 3.8 percent in November compared with a year earlier. The figures come from the Personal Consumption Expenditures index, the Federal Reserve's preferred measure of inflation, and they show that price increases kept pressure on consumers.",
+  "summaryAr": "ارتفعت أسعار المستهلكين في الولايات المتحدة بنسبة 3.8 بالمئة في نوفمبر مقارنة بالعام السابق. وجاءت الأرقام من مؤشر نفقات الاستهلاك الشخصي، وهو مقياس التضخم المفضل لدى الاحتياطي الفيدرالي، وتُظهر أن زيادات الأسعار واصلت الضغط على المستهلكين.",
+  "phrases": [
+   {
+    "en": "consumer prices",
+    "ar": "أسعار المستهلكين",
+    "note": "The prices people pay for everyday goods and services."
+   },
+   {
+    "en": "inflation gauge",
+    "ar": "مقياس التضخم",
+    "note": "A measure used to track how fast prices are rising."
+   },
+   {
+    "en": "to keep pressure on consumers",
+    "ar": "يواصل الضغط على المستهلكين",
+    "note": "To continue making life more expensive or difficult for shoppers."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/23/business/economy/inflation-pce-interest-rates.html"
+ },
+ {
+  "id": "NEWS-2026-12-24-03",
+  "date": "2026-12-24",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "AfD plans in Saxony-Anhalt raise legal questions",
+  "headlineAr": "خطط حزب البديل من أجل ألمانيا في ساكسونيا-أنهالت تثير أسئلة قانونية",
+  "summaryEn": "In the German state of Saxony-Anhalt, the new far-right AfD government plans to set up a remigration coordination office. The report says not all of its proposals are feasible, and challenging them in court could also be a problem.",
+  "summaryAr": "في ولاية ساكسونيا-أنهالت الألمانية، تخطط حكومة حزب البديل من أجل ألمانيا اليمينية المتطرفة الجديدة لإنشاء مكتب لتنسيق إعادة الترحيل. ويقول التقرير إن ليست كل مقترحاتها قابلة للتنفيذ، وإن الطعن فيها أمام المحكمة قد يكون مشكلة أيضًا.",
+  "phrases": [
+   {
+    "en": "far-right",
+    "ar": "اليمين المتطرف",
+    "note": "Describes political groups with very nationalist or extreme right-wing views."
+   },
+   {
+    "en": "feasible",
+    "ar": "قابل للتنفيذ",
+    "note": "Possible to do in practice."
+   },
+   {
+    "en": "to challenge in court",
+    "ar": "يطعن أمام المحكمة",
+    "note": "To ask a court to decide that a plan or decision is not legal."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/afd-remigration-plans-in-saxony-anhalt-how-far-can-they-go/a-80287642?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-24-04",
+  "date": "2026-12-24",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Palestinians targeted amid pro-Netanyahu protests, report says",
+  "headlineAr": "فلسطينيون مستهدفون وسط احتجاجات مؤيدة لنتنياهو، وفقًا لتقرير",
+  "summaryEn": "Palestinian citizens of Israel are facing racist attacks, threats and intimidation by pro-Netanyahu protesters, according to the report. It describes how Palestinians have been targeted during the protests and the fear this has caused.",
+  "summaryAr": "يواجه المواطنون الفلسطينيون في إسرائيل هجمات عنصرية وتهديدات وترهيبًا من متظاهرين مؤيدين لنتنياهو، وفقًا للتقرير. ويصف التقرير كيف استُهدف الفلسطينيون خلال الاحتجاجات والخوف الذي سببه ذلك.",
+  "phrases": [
+   {
+    "en": "to be targeted",
+    "ar": "يُستهدف",
+    "note": "To be chosen as the object of an attack or criticism."
+   },
+   {
+    "en": "intimidation",
+    "ar": "الترهيب",
+    "note": "Frightening someone to make them do or stop doing something."
+   },
+   {
+    "en": "protester",
+    "ar": "متظاهر",
+    "note": "A person who takes part in a public protest."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/23/the-arab-hunt-palestinians-targeted-amid-pro-netanyahu-protests?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-24-05",
+  "date": "2026-12-24",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "A&E waiting-time target missed before festive period",
+  "headlineAr": "هدف أوقات الانتظار في أقسام الطوارئ لم يتحقق قبل فترة الأعياد",
+  "summaryEn": "Emergency departments missed their waiting-time target ahead of the busy festive period. Figures for the week ending 13 December showed that just 57.6 percent of patients were dealt with within four hours, according to the report.",
+  "summaryAr": "لم تحقق أقسام الطوارئ هدف أوقات الانتظار قبل فترة الأعياد المزدحمة. وأظهرت أرقام الأسبوع المنتهي في 13 ديسمبر أن 57.6 بالمئة فقط من المرضى عولجوا خلال أربع ساعات، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "waiting-time target",
+    "ar": "هدف وقت الانتظار",
+    "note": "An official goal for how quickly patients should be seen."
+   },
+   {
+    "en": "festive period",
+    "ar": "فترة الأعياد",
+    "note": "The Christmas and New Year holiday season."
+   },
+   {
+    "en": "within four hours",
+    "ar": "خلال أربع ساعات",
+    "note": "In less than four hours; used for deadlines and waiting times."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/ckg556dypyyro?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-24-06",
+  "date": "2026-12-24",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Ronaldo scores 992nd goal as Al-Nassr win Super Cup",
+  "headlineAr": "رونالدو يسجل هدفه رقم 992 وAl-Nassr يفوز بكأس السوبر",
+  "summaryEn": "Cristiano Ronaldo scored his 992nd goal as Al-Nassr beat Al-Ahli 3-1 in the final of the Saudi Super Cup. The goal takes him closer to 1,000 competitive goals in his career, according to the report.",
+  "summaryAr": "سجل كريستيانو رونالدو هدفه رقم 992 بينما فاز Al-Nassr على Al-Ahli بنتيجة 3-1 في نهائي كأس السوبر السعودي. ويقربه هذا الهدف من 1000 هدف رسمي في مسيرته، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "to close in on",
+    "ar": "يقترب من",
+    "note": "To get nearer to a target or record."
+   },
+   {
+    "en": "competitive goals",
+    "ar": "أهداف رسمية",
+    "note": "Goals scored in official matches, not friendly games."
+   },
+   {
+    "en": "final",
+    "ar": "النهائي",
+    "note": "The last match of a competition, which decides the winner."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cwdrrdlv1z56o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-24-07",
+  "date": "2026-12-24",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Australian teenager wins European karting title in Sweden",
+  "headlineAr": "مراهق أسترالي يفوز بلقب أوروبا للكارتينغ في السويد",
+  "summaryEn": "Melbourne teenager William Calleja is showing plenty of promise as a motor racer after winning the FIA European Karting Championship in Sweden. The report describes him as a rising Australian talent in the sport.",
+  "summaryAr": "يُظهر المراهق وليام كاليجا من ملبورن موهبة كبيرة كمتسابق سيارات بعد فوزه ببطولة أوروبا للكارتينغ التابعة للاتحاد الدولي للسيارات في السويد. ويصفه التقرير بأنه موهبة أسترالية صاعدة في هذه الرياضة.",
+  "phrases": [
+   {
+    "en": "to show promise",
+    "ar": "يُظهر موهبة واعدة",
+    "note": "To show signs of future success."
+   },
+   {
+    "en": "championship",
+    "ar": "بطولة",
+    "note": "A competition to find the best player or team."
+   },
+   {
+    "en": "rising talent",
+    "ar": "موهبة صاعدة",
+    "note": "A young person who is becoming successful in a field."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-24/teenage-kart-racer-australian-william-calleja-in-europe/107455500"
+ },
+ {
+  "id": "NEWS-2026-12-24-08",
+  "date": "2026-12-24",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Princeton PhD student breaks silence after detention",
+  "headlineAr": "طالبة دكتوراه في Princeton تكسر صمتها بعد الاحتجاز",
+  "summaryEn": "Eva Yi Xie, a Chinese PhD student at Princeton University, has spoken publicly nearly two weeks after her release from immigration detention in the United States. In a statement through her lawyers, the neuroscience student thanked her supporters and said she was eager to resume her research.",
+  "summaryAr": "تحدثت إيفا يي شيه، طالبة الدكتوراه الصينية في جامعة Princeton، علنًا بعد نحو أسبوعين من إطلاق سراحها من احتجاز الهجرة في الولايات المتحدة. وفي بيان عبر محاميها، شكرت طالبة علم الأعصاب داعميها وقالت إنها تتطلع إلى استئناف أبحاثها.",
+  "phrases": [
+   {
+    "en": "to break silence",
+    "ar": "يكسر الصمت",
+    "note": "To speak publicly after a period of not speaking."
+   },
+   {
+    "en": "immigration detention",
+    "ar": "احتجاز الهجرة",
+    "note": "Being held by immigration authorities while a case is decided."
+   },
+   {
+    "en": "to resume research",
+    "ar": "يستأنف البحث",
+    "note": "To start research work again after a break."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/china/diplomacy/article/3379176/chinese-princeton-phd-student-eva-yi-xie-breaks-silence-after-ice-detention"
+ },
+ {
+  "id": "NEWS-2026-12-24-09",
+  "date": "2026-12-24",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Firefighters praised for saving Victorian home from bushfire",
+  "headlineAr": "إشادة برجال الإطفاء لإنقاذهم منزلًا في فيكتوريا من حريق غابات",
+  "summaryEn": "A resident has praised CFA fire crews who helped save his home from a fierce bushfire at Dereel, south of Ballarat in Victoria. The fire destroyed at least three other homes, according to the report.",
+  "summaryAr": "أشاد أحد السكان بفرق إطفاء CFA التي ساعدت في إنقاذ منزله من حريق غابات شديد في ديريل، جنوب بالارات في ولاية فيكتوريا. ودمر الحريق ثلاثة منازل أخرى على الأقل، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "bushfire",
+    "ar": "حريق غابات",
+    "note": "A large uncontrolled fire in bush or forest land, common in Australia."
+   },
+   {
+    "en": "to praise firefighters",
+    "ar": "يشيد برجال الإطفاء",
+    "note": "To say good things about firefighters and their work."
+   },
+   {
+    "en": "fierce",
+    "ar": "شديد / عنيف",
+    "note": "Very strong or violent, used for fires, storms and battles."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-24/victoria-dereel-bushfire-south-ballarat-home-saved/107532402"
+ },
+ {
+  "id": "NEWS-2026-12-24-10",
+  "date": "2026-12-24",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "The year's coolest scientific achievements, from space to a cancer vaccine",
+  "headlineAr": "أبرز الإنجازات العلمية هذا العام، من الفضاء إلى لقاح للسرطان",
+  "summaryEn": "A look back at the scientific achievements of 2026 highlights 26 moments that amazed readers this year. They include a record in space, a cancer vaccine and a new cat, according to the report.",
+  "summaryAr": "تسلط نظرة إلى إنجازات عام 2026 العلمية الضوء على 26 لحظة أدهشت القراء هذا العام. وتشمل رقمًا قياسيًا في الفضاء ولقاحًا للسرطان وقطًا جديدًا، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "scientific achievement",
+    "ar": "إنجاز علمي",
+    "note": "An important success or discovery in science."
+   },
+   {
+    "en": "cancer vaccine",
+    "ar": "لقاح السرطان",
+    "note": "A vaccine designed to prevent or treat cancer."
+   },
+   {
+    "en": "to look back at the year",
+    "ar": "ينظر إلى العام الماضي",
+    "note": "To review the main events of a year that is ending."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/22/science/scientific-achievements-2026.html"
+ }
+]
