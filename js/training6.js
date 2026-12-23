@@ -421,7 +421,15 @@
     "confident": ["relaxed", "comfortable", "at ease"], "scared": ["afraid", "frightened", "scared me"],
     "afraid": ["scared", "frightened"], "deep": ["deep end", "deep pool", "deep pools"],
     "now": ["nowadays", "these days"], "used to": ["at first", "before", "previously"],
-    "comfortable": ["relaxed", "at ease", "confident"], "water": ["pool", "pools"]
+    "comfortable": ["relaxed", "at ease", "confident"], "water": ["pool", "pools"],
+    // Run 44: fluent ideal-weekend answer content 50% (sleep late /
+    // family / picnic wording missed relax + spend time + refresh).
+    "ideal": ["best", "favourite", "favorite", "perfect for me"],
+    "relax": ["rest", "resting", "unwind", "sleep late", "lie in", "slow morning", "no alarm", "switch off", "take things slowly"],
+    "spend time": ["with my family", "with family", "with my friends", "with friends", "family time"],
+    "refresh": ["rested", "recharged", "ready for the week", "ready for monday", "full of energy", "feel fresh"],
+    "recharge": ["rested", "ready for the week", "full of energy"],
+    "enjoy": ["love", "like", "have fun"]
   };
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
@@ -587,6 +595,10 @@
     has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
     has(/^\s*me (plan|want|need|like|go|come|think)\b/, "في أول الجملة نقول I لا me (I plan to come)");
     has(/\bplan (come|go|visit|join|start)\b/, "نقول plan to come — لا نحذف to");
+    // Run 44 sibling of ai-chat correction defect.
+    has(/\b(everyone|everybody|someone|somebody|nobody) (laugh|smile|cry|say|talk|walk|look|ask|answer|call|know|think|feel|want|need|like|love|work|live|speak|come|go)\b/, "مع everyone/someone الفعل يأخذ s (everyone laughs)");
+    has(/\b(try|tries|tried|want|wants|need|needs) be\b/, "بعد try/want/need نحتاج to قبل be (try to be nice)");
+    has(/\b(say|says|said) joke\b/, "نقول tell a joke لا say joke");
     // Run 32: "Case number is 4821 me letter lost you search please
     // case for me" scored 59% = a natural correct reply, unflagged.
     has(/\bme (letter|ticket|case|phone|bag|key|keys|passport|wallet) (lost|gone|missing)\b/, "نقول I lost the letter — فاعل وفعل، لا me letter lost");
@@ -623,7 +635,13 @@
     // ending in an article/preposition/conjunction, article+conjunction
     // or article+be-verb bigrams, noun+preposition+be opening.
     var joined = " " + words.join(" ") + " ";
-    if (/( the| a| an| to| of| in| on| and| is| are| about| for| with| from| at| by) $/.test(joined) ||
+    // Run 44 P0: "I'd like to know what my rights are." capped 35%
+    // as broken word order — terminal is/are is correct English in a
+    // subordinate clause (what my rights are / where it is / as happy
+    // as she is), so it only counts as broken order without one.
+    var legitBeEnding = /\b(what|where|when|who|whom|which|how|as) [a-z]+( [a-z]+){0,3} (is|are) $/.test(joined);
+    if ((/( the| a| an| to| of| in| on| and| about| for| with| from| at| by) $/.test(joined) ||
+        (!legitBeEnding && /( is| are) $/.test(joined))) ||
         /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(joined) ||
         /\b(the|a|an) (and|is|are|was|were)\b/.test(joined) ||
         /^ [a-z]+ (on|in|at) (is|are|was|were) /.test(joined) ||
@@ -929,7 +947,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if" };
           var canonSyn = function (t) {
             // Optional "that" after reporting verbs and subjunctive
             // "should" after suggest/recommend/... are the same sentence

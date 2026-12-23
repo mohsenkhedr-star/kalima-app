@@ -292,7 +292,15 @@
     // Run 38: correction itself read "Twenty minutes every day are
     // enough" — a length of time is one amount, so it takes is.
     [/\b(minutes|hours|seconds) (every day|each day|a day|per day) are\b/gi, "$1 $2 is", "مدة زمنية واحدة تأخذ is لا are (twenty minutes every day is enough)"],
-    [/\b(minutes|hours|seconds) are (enough|too much|too long|plenty)\b/gi, "$1 is $2", "مدة زمنية واحدة تأخذ is لا are (twenty minutes is enough)"]
+    [/\b(minutes|hours|seconds) are (enough|too much|too long|plenty)\b/gi, "$1 is $2", "مدة زمنية واحدة تأخذ is لا are (twenty minutes is enough)"],
+    // Run 44: correction itself read "He smile and say joke he will
+    // try be nice like him, everyone laugh." — smile/say/laugh were
+    // outside the he/she/it list, and try be / say joke uncorrected.
+    [/\b(he|she|it) (smile|laugh|cry|say|tell|ask|answer|call|show|give|send|bring|keep|hold|stand|sit|walk|talk|look|seem|stay|wait|speak|listen|wash|wear|become|borrow|pay|buy|sell|meet|visit|arrive|leave|return|happen|train|swim|run|open|close)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع he/she/it الفعل يأخذ s (he smiles)"],
+    [/\b(he|she|it) (\w+s) and (say|smile|laugh|cry|talk|walk|look|ask|answer|call)\b/gi, function(m,p,a,v){return p+" "+a+" and "+v.toLowerCase()+"s";}, "الفعل الثاني بعد and يأخذ s أيضًا مع he/she/it (he smiles and says)"],
+    [/\b(say|says|said) joke\b/gi, function(m,v){return ({say:"tell a joke",says:"tells a joke",said:"told a joke"})[v.toLowerCase()];}, "نقول tell a joke لا say joke"],
+    [/\b(try|tries|tried|want|wants|need|needs) be\b/gi, "$1 to be", "بعد try/want/need نحتاج to قبل be (try to be nice)"],
+    [/\b(everyone|everybody|someone|somebody|nobody) (laugh|smile|cry|say|talk|walk|look|ask|answer|call|know|think|feel|want|need|like|love|work|live|speak|come|go)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع everyone/someone الفعل يأخذ s (everyone laughs)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -443,7 +451,11 @@
           // Run 40 re-test: salad "evening dinner after hour one
           // television about" scored 88% called correct — ends in a
           // preposition and reverses "one hour": broken order.
-          var fragBrokenOrder = /( the| a| an| to| of| in| on| and| is| are| about| for| with| from| at| by) $/.test(" " + fragWords.join(" ") + " ") ||
+          // Run 44 sibling: terminal is/are after a subordinate
+          // clause ("what my rights are") is correct, not broken order.
+          var fragJoined = " " + fragWords.join(" ") + " ";
+          var fragBrokenOrder = (/( the| a| an| to| of| in| on| and| about| for| with| from| at| by) $/.test(fragJoined) ||
+            (!/\b(what|where|when|who|whom|which|how|as) [a-z]+( [a-z]+){0,3} (is|are) $/.test(fragJoined) && /( is| are) $/.test(fragJoined))) ||
             /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" "));
           var frag = fragBrokenOrder || (fragWords.length >= 7 && fragSentences < 2 &&
             fragRatio < 0.22 &&
