@@ -74,6 +74,13 @@
   // the point in different words must count — "hello / gratitude /
   // residents / meal" covers greetings / thank you / local / food.
   var SYN = {
+    // Run 42: broadband paraphrase 28%, surprise-party paraphrase 28%.
+    "friends": ["mates", "pals"], "organised": ["arranged", "organized", "planned"],
+    "organized": ["arranged", "organised", "planned"], "house": ["place", "home"],
+    "surprise": ["secretly", "secret"], "cheaper": ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
+    "discount": ["cheaper", "better deal", "lower price", "reduce", "reduction"],
+    "match": ["match it", "same price", "equal"], "increased": ["gone up", "went up", "risen", "higher"],
+    "bill": ["charge", "monthly charge", "payment"], "customer": ["customers", "one of your customers"],
     "greetings": ["hello", "hi", "greet", "welcome", "good morning"],
     "thank you": ["gratitude", "grateful", "thanks", "thank"],
     "basic phrases": ["basic words", "everyday expressions", "simple phrases", "useful phrases", "a few words"],
@@ -977,6 +984,13 @@
               .replace(/\byou must not ([a-z]+)\b/g, function (m, v) { var D = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping", get: "getting", put: "putting", cut: "cutting", set: "setting", lie: "lying", die: "dying", tie: "tying" }; var g = D[v] || (/ie$/.test(v) ? v.replace(/ie$/, "ying") : /[^aeiou]e$/.test(v) ? v.replace(/e$/, "ing") : v + "ing"); return g + " is not allowed"; })
               .replace(/\bis not (permitted|forbidden|prohibited)\b/g, "is not allowed")
               .replace(/\bno ([a-z]+ing)\b/g, "$1 is not allowed")
+              // Run 42 P0: "She's capable of speaking French" 25% =
+              // opposite "cannot speak"; "That blue book belongs to
+              // me" 11% < opposite "is not mine" 69%.
+              .replace(/\b(am|is|are) capable of ([a-z]+ing)\b/g, function (m, be, v) { var B = { speaking: "speak", reading: "read", writing: "write", swimming: "swim", running: "run", driving: "drive", playing: "play", singing: "sing", dancing: "dance", cooking: "cook", teaching: "teach", learning: "learn", working: "work", walking: "walk", talking: "talk", listening: "listen", understanding: "understand" }; return "can " + (B[v] || v.replace(/ying$/, "y").replace(/ing$/, "")); })
+              .replace(/\b(am|is|are) able to\b/g, "can")
+              .replace(/\b(was|were) able to\b/g, "could")
+              .replace(/\b(this|that) ((?:[a-z]+ )?[a-z]+) is (mine|yours|his|hers|ours|theirs)\b/g, "the $2 is $3")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1066,6 +1080,13 @@
             if (/\b(cannot|can|could|must|should|would|will|may|might) to\b/.test(nt)) gramWarn.push("الأفعال المساعدة (can/must) لا يتبعها to: can speak لا can to speak.");
             if (/\b(do not|does not|did not) must\b/.test(nt)) gramWarn.push("النفي من must هو must not — لا توجد صيغة don't must.");
             if (/\bof (my|your|our|their|her) *$/.test(nt)) gramWarn.push("بعد of نستخدم ضمير الملكية المستقل: a friend of mine لا of my.");
+            // Run 42: opposite meaning ("is not mine" for "is mine")
+            // scored 69% on word overlap. Polarity flip caps low.
+            var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)); };
+            if (negOf(text) && !item.answers.some(function (a) { return negOf(a); })) {
+              gramWarn.push("انتبه: نفيتَ المعنى (not/never) بينما الجملة الصحيحة مثبتة — المعنى انعكس.");
+              score = Math.min(score, 25);
+            }
             if (gramWarn.length) score = Math.min(score, gramWarn.length > 1 ? 25 : 40);
           }
           // Name the learner's REMAINING error, not only the original one

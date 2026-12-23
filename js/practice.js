@@ -220,6 +220,11 @@
           .replace(/\byou must not ([a-z]+)\b/g, function (m, v) { var D = { run: "running", swim: "swimming", sit: "sitting", stop: "stopping", get: "getting", put: "putting", cut: "cutting", set: "setting", lie: "lying", die: "dying", tie: "tying" }; var g = D[v] || (/ie$/.test(v) ? v.replace(/ie$/, "ying") : /[^aeiou]e$/.test(v) ? v.replace(/e$/, "ing") : v + "ing"); return g + " is not allowed"; })
           .replace(/\bis not (permitted|forbidden|prohibited)\b/g, "is not allowed")
           .replace(/\bno ([a-z]+ing)\b/g, "$1 is not allowed")
+          .replace(/\b(am|is|are) capable of ([a-z]+ing)\b/g, function (m, be, v) { var B = { speaking: "speak", reading: "read", writing: "write", swimming: "swim", running: "run", driving: "drive", playing: "play", singing: "sing", dancing: "dance", cooking: "cook", teaching: "teach", learning: "learn", working: "work", walking: "walk", talking: "talk", listening: "listen", understanding: "understand" }; return "can " + (B[v] || v.replace(/ying$/, "y").replace(/ing$/, "")); })
+          .replace(/\b(am|is|are) able to\b/g, "can")
+          .replace(/\b(was|were) able to\b/g, "could")
+          .replace(/\bbelongs to (me|you|him|her|us|them)\b/g, function (m, p) { return "is " + ({ me: "mine", you: "yours", him: "his", her: "hers", us: "ours", them: "theirs" })[p]; })
+          .replace(/\b(this|that) ((?:[a-z]+ )?[a-z]+) is (mine|yours|his|hers|ours|theirs)\b/g, "$2 is $3")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best" }; return C[w] || w; })
           .join(" ");
@@ -569,13 +574,17 @@
   }
   // Topic vocabulary of a prompt/source text: distinct content words.
   var TOPIC_STOP = {};
-  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second imagine scene seconds speak would see shows show good things thing way ways every lot why how own dialog talk talks talked interesting day daily everyone single".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
+  ("write writing essay words word discuss views view opinion summarize summarise summary sentence sentences one two three using use used english text passage dialogue situation describe picture image look happening retell lecture listen following question answer answers give gives given make makes made people person like likes liked really think thinks thought many much more most other others also first second imagine scene seconds speak would see shows show good things thing way ways every lot why how own dialog talk talks talked interesting day daily everyone single some both believe believes believed advantages disadvantages outweigh reasons reason include includes examples example extent agree disagree whether now today often better bad according argument arguments conclusion firstly secondly finally however therefore necessary possible important week weeks experience time year years".split(" ")).forEach(function (w) { TOPIC_STOP[w] = true; });
   function topicWordsOf(text) {
     var seen = {}, out = [];
     wordsOf(text).forEach(function (w) {
       var c = foldWord(w);
-      if (c.length < 3 || TOPIC_STOP[c] || FUNCTION_WORDS[c] || seen[c]) return;
-      seen[c] = true; out.push(c);
+      // working/work, studies/study are one topic concept, not two
+      // hits (bank audit 2026-12-23: one incidental "work" credited
+      // both on an off-topic essay).
+      var stem = c.replace(/ies$/, "y").replace(/(ing|ed)$/, "").replace(/s$/, "");
+      if (c.length < 3 || /^\d+$/.test(c) || TOPIC_STOP[c] || FUNCTION_WORDS[c] || seen[c] || seen[stem]) return;
+      seen[c] = true; seen[stem] = true; out.push(c);
     });
     return out;
   }
@@ -625,8 +634,27 @@
     ["commuting","commute","drive","driving","travel"],["excluded","exclude","left"],
     ["earn","earns","income","profit","profits"],["loans","loan","borrowers","borrowing"],
     ["savings","savers","deposits","deposit"],["shortage","shortages","scarcity","lack"],
-    ["valuable","value","worth","investment","investments"]
+    ["valuable","value","worth","investment","investments"],
+    // Write Essay paraphrases (bank audit 2026-12-23): tuition/
+    // graduates for university, remote/house for working from home,
+    // taxpayers for government funding — a genuine essay in other
+    // words must earn topic credit.
+    ["university","degree","tuition","campus","graduates","lectures"],
+    ["home","house","remote","apartment","household","flat"],
+    ["office","workplace","colleagues","commute","commuting","desks","computers"],
+    ["taxpayers","taxes","funding","funded","state"],
+    ["salary","wage","wages","earnings"],
+    ["rent","renting","landlord","tenant"],
+    ["buy","buying","purchase","mortgage","owner"],
+    ["ban","banned","banning","forbid","prohibit"],
+    ["free","freely","costless"],
+    ["children","youngsters","teenagers","teens","kids","young","child","families","students"],
+    ["english","language","speakers","conversation","conversations"],
+    ["learning","practising","practicing","practice","studying","lessons","study","education"]
   ];
+  // NOTE (bank audit 2026-12-23): do NOT merge groups transitively
+  // — home~anywhere~when credited a football essay as on-topic for
+  // working from home. Later curated groups win for their words.
   var TOPIC_SYN = {};
   TOPIC_SYN_GROUPS.forEach(function (g) { g.forEach(function (w) { TOPIC_SYN[w] = g; }); });
   function topicHitsOf(text, topicText) {
@@ -2886,7 +2914,39 @@ var WRITING_HARD = [
       if (prompt.topicText) {
         topicHits = topicHitsOf(raw, prompt.topicText);
         var needed = prompt.topicHitsNeeded || 4;
+        // A short prompt may only carry two topic words once
+        // boilerplate is stripped ("working", "home"): requiring
+        // three hits made a perfect essay score 63 (2026-12-23).
+        needed = Math.min(needed, topicWordsOf(prompt.topicText).length || needed);
         topicFactor = Math.min(1, topicHits.length / needed);
+        // Bank audit 2026-12-23 (Write Essay) P0: a fluent off-topic
+        // football essay scored 90 on a university-fees prompt —
+        // generic instruction words (some/believe/both) plus
+        // incidental school/children words saturated the topic
+        // score. The title carries the core topic: an answer that
+        // touches none of it (or its synonyms) is off-topic however
+        // many incidental prompt words it shares.
+        if (prompt.coreText) {
+          var coreWords = topicWordsOf(prompt.coreText);
+          if (coreWords.length) {
+            // A core word mentioned once in passing ("work" in a
+            // football essay) is not writing about the topic; a
+            // genuine 200-word essay returns to its key nouns (or
+            // their synonyms) at least twice.
+            var stemOf = function (w) { return foldWord(w).replace(/ies$/, "y").replace(/(ing|ed)$/, "").replace(/s$/, ""); };
+            var tokenStems = wordsArr.map(stemOf);
+            var coreScore = 0;
+            coreWords.forEach(function (cw) {
+              var forms = [cw].concat(TOPIC_SYN[cw] || []).map(stemOf);
+              var mentions = tokenStems.filter(function (ts) { return forms.indexOf(ts) !== -1; }).length;
+              coreScore += mentions >= 2 ? 1 : mentions === 1 ? 0.5 : 0;
+            });
+            if (coreScore === 0) topicFactor = Math.min(topicFactor, 0.2);
+            // Touching only one of two core words ("work" in a
+            // football essay, never "home") is partial topic at best.
+            else topicFactor *= 0.25 + 0.75 * (coreScore / coreWords.length);
+          }
+        }
         contentScore = Math.round(contentScore * Math.max(0.1, topicFactor));
       }
       contentScore = Math.round(contentScore * gate);
@@ -6464,8 +6524,10 @@ var WRITING_HARD = [
       case "Summarize Written Text":
       case "Write Essay": {
         var isEssay = item.type === "Write Essay";
-        var min = isEssay ? 150 : 10, max = isEssay ? 300 : 20;
+        var min = isEssay ? 200 : 10, max = isEssay ? 300 : 20; // essay prompt says 200-300; scorer/feedback said 150-300 (bank audit 2026-12-23)
         card.innerHTML = "<p class='ltr' dir='ltr'>" + esc(item.promptEn) + "</p>" +
+          (item.promptAr ? "<p class='muted'>" + esc(item.promptAr) + "</p>" : "") +
+          (isEssay ? "<p class='muted'>خطط قبل الكتابة: مقدمة برأيك، ثم فقرتان بالأسباب والأمثلة، ثم خاتمة. <span class='ltr'>Plan first: introduction with your opinion, two body paragraphs with reasons and examples, then a conclusion.</span></p>" : "") +
           '<p class="muted">' + (isEssay ? "اكتب 200–300 كلمة." : "لخّص في جملة واحدة (10–20 كلمة).") + "</p><p class='muted ltr'>" + (isEssay ? "Write 200–300 words." : "Summarize in one sentence (10–20 words).") + "</p>" +
           '<textarea id="pte-ta" rows="6" dir="ltr" lang="en" style="text-align:left" placeholder="اكتب هنا..."></textarea>' +
           '<p><span id="pte-wc" class="small muted">0 كلمة</span> ' +
@@ -6484,7 +6546,7 @@ var WRITING_HARD = [
           // content falls back to length vs [min, max]; a summary is one
           // sentence by design (singleSentenceOk), an essay is not.
           var r = scoreWriting(ta.value, { keywords: [], minWords: min, maxWords: max, singleSentenceOk: !isEssay,
-            topicText: (item.titleEn || "") + " " + (item.promptEn || ""), topicHitsNeeded: isEssay ? 5 : 4 });
+            topicText: (item.titleEn || "") + " " + (item.promptEn || ""), topicHitsNeeded: isEssay ? 3 : 4, coreText: isEssay ? (item.titleEn || "") : "" });
           fb.innerHTML = "تقييم أولي: <b>" + r.score + "%</b> (" + n + " كلمة — المطلوب " + min + "–" + max + ")" +
             (item.model ? "<br>جملة نموذجية (إجابتك قد تختلف وتكون صحيحة أيضًا): <span class='ltr'>“" + esc(item.model) + "”</span>" : "") + rubricHtml(r) +
             "<p class='explain-en ltr'>Preliminary score: <b>" + r.score + "%</b> (" + n + " words — required " + min + "–" + max + ")" +

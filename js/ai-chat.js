@@ -58,7 +58,13 @@
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
     return out;
   }
-  var SYN = { produce: ["products", "vegetables", "fruit", "goods"], products: ["produce", "goods"],
+  var SYN = { friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
+    organized: ["arranged", "organised", "planned"], house: ["place", "home"],
+    surprise: ["secretly", "secret"], cheaper: ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
+    discount: ["cheaper", "better deal", "lower price", "reduce", "reduction"],
+    match: ["match it", "same price", "equal"], increased: ["gone up", "went up", "risen", "higher"],
+    bill: ["charge", "monthly charge", "payment"], customer: ["customers", "one of your customers"],
+    produce: ["products", "vegetables", "fruit", "goods"], products: ["produce", "goods"],
     fresh: ["newly picked", "new"], crowded: ["busy", "packed"], colourful: ["colorful", "bright"],
     morning: ["early"], cheaper: ["less expensive", "lower prices"], prices: ["cost", "costs"],
     // Run 14: valid paraphrases scored 63%/32% below broken grammar —
