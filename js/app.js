@@ -2891,7 +2891,7 @@
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=5.38").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.46").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=5.48").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

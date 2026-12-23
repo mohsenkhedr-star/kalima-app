@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.28").then(function (r) {
+    return fetch("data/training6.json?v=5.48").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -795,7 +795,7 @@
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
           var gNotes = grammarNotes(text), frag = fragmentNote(text);
-          if (frag) s = Math.min(s, 35);
+          if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           else if (g.ratio === 1) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
@@ -1218,7 +1218,7 @@
         }
         draw._prev = shuffled.map(function (x) { return x.i; }).join(",");
         el.innerHTML = head("🔀 رتّب الحوار", "Order the Dialogue",
-          "جمل الحوار ملخبطة (<b>" + items.length + " حوارًا</b>). اضغط الجمل بالترتيب الصحيح من الأولى إلى الأخيرة. الدرجة على الأزواج المتجاورة الصحيحة كما في الامتحانات الحقيقية.") +
+          "جمل الحوار ملخبطة (<b>" + items.length + " حوارًا</b>). اضغط الجمل بالترتيب الصحيح من الأولى إلى الأخيرة. الدرجة على الأزواج المتجاورة الصحيحة والأسطر في مكانها وترتيبها النسبي، كما في الامتحانات الحقيقية — فالخطأ الصغير لا يضيّع درجتك كلها.") +
           '<p class="muted small">' + esc(item.titleAr) + ' · <span class="ltr">' + esc(item.titleEn) + "</span> · المستوى " + esc(item.level) + '</p>' +
           '<div id="od-chosen"></div><hr><div id="od-pool"></div>' +
           '<div><button type="button" class="btn btn-gold" id="od-check">تحقّق واحسب درجتي</button> ' +
@@ -1253,9 +1253,19 @@
           }
           var pairs = 0;
           for (var i = 0; i + 1 < chosen.length; i++) if (chosen[i + 1] === chosen[i] + 1) pairs++;
-          var score = Math.round(100 * pairs / (item.lines.length - 1));
+          // Run 46 fairness: adjacent pairs alone scored one middle swap
+          // in a 6-line dialogue 40% although 4 lines were in place and
+          // relative order was nearly perfect. Blend pairs with in-place
+          // + relative order, same formula as exam reorderScore; exact
+          // order alone earns 100, fully reversed stays 0.
+          var nL = item.lines.length, inPlace = 0, rel = 0, relTotal = 0, posOf = {};
+          chosen.forEach(function (x, i2) { posOf[x] = i2; if (x === i2) inPlace++; });
+          for (var a = 0; a < nL; a++) for (var b = a + 1; b < nL; b++) { relTotal++; if (posOf[a] < posOf[b]) rel++; }
+          var pairScore = 100 * pairs / (nL - 1);
+          var partial = ((inPlace / nL * 100) + (rel / relTotal * 100)) / 2 * 0.8;
+          var score = inPlace === nL ? 100 : Math.round(Math.max(pairScore, partial));
           el.querySelector("#od-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
-            '<p class="muted">الدرجة على الأزواج المتجاورة الصحيحة: أصبتَ ' + pairs + ' من ' + (item.lines.length - 1) +
+            '<p class="muted">الأزواج المتجاورة الصحيحة: أصبتَ ' + pairs + ' من ' + (item.lines.length - 1) +
             '. لماذا هذا الترتيب؟ كل ردّ يجيب عن الجملة التي قبله مباشرة: السؤال يتبعه جوابه، والطلب يتبعه الردّ عليه، والمتحدثان يتناوبان — فابحث عن الجملة التي لا تصلح إلا ردًّا على ما قبلها.</p>' +
             "<p><b>الترتيب الصحيح:</b></p>" + item.lines.map(function (l, i) {
               return '<p class="ltr" dir="ltr">' + (i + 1) + ". " + esc(l) + "</p>";
