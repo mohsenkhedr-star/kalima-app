@@ -33185,14 +33185,15 @@
   "promptEn": "He was reluctant to speak in front of the class. His hands shook, and he kept asking if someone else could go first.",
   "promptAr": "ما معنى كلمة «reluctant» في هذا السياق؟",
   "options": [
-   "loud and confident",
+   "very loud and confident",
    "unwilling and hesitant",
    "quick and careless",
    "eager and ready"
   ],
   "answer": "unwilling and hesitant",
   "explainAr": "يداه ترتجفان ويطلب أن يبدأ غيره، فهو متردد وغير راغب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متردد وغير راغب"
  },
  {
   "id": "NEW-guess-word-002",
@@ -33214,7 +33215,8 @@
   ],
   "answer": "hard to find",
   "explainAr": "يسافر الناس بعيدًا للعثور على القليل، فالماء نادر وقليل.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "نادر وقليل"
  },
  {
   "id": "NEW-guess-word-003",
@@ -33229,14 +33231,15 @@
   "promptEn": "After months without rain, a water shortage was inevitable. Everyone knew it could not be avoided.",
   "promptAr": "ما معنى كلمة «inevitable» في هذا السياق؟",
   "options": [
-   "quick to finish",
+   "quick and easy to finish",
    "certain to happen",
    "hard to imagine",
    "easy to prevent"
   ],
   "answer": "certain to happen",
   "explainAr": "عبارة could not be avoided توضح أنه أمر لا مفر منه.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "لا مفر منه"
  },
  {
   "id": "NEW-guess-word-004",
@@ -33254,11 +33257,12 @@
    "clear to see through",
    "smooth to touch",
    "thick and heavy",
-   "bright and shiny"
+   "quite bright and shiny"
   ],
   "answer": "clear to see through",
   "explainAr": "يمكن رؤية السمك بوضوح من خلاله، فهو شفاف.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شفاف"
  },
  {
   "id": "NEW-guess-word-005",
@@ -33280,7 +33284,8 @@
   ],
   "answer": "easily broken",
   "explainAr": "ضربة صغيرة قد تكسرها، فهي هشة وسهلة الكسر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "هش سهل الكسر"
  },
  {
   "id": "NEW-guess-word-006",
@@ -33302,7 +33307,8 @@
   ],
   "answer": "correct and exact",
   "explainAr": "لم ترتكب أخطاء، فإجابتها دقيقة وصحيحة تمامًا.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "دقيق وصحيح"
  },
  {
   "id": "NEW-guess-word-007",
@@ -33317,14 +33323,15 @@
   "promptEn": "The company plans to expand into new cities next year. It will open ten more shops across the country.",
   "promptAr": "ما معنى كلمة «expand» في هذا السياق؟",
   "options": [
-   "close down quietly",
+   "close down slowly and quietly",
    "grow and get bigger",
    "move away slowly",
    "save more money"
   ],
   "answer": "grow and get bigger",
   "explainAr": "فتح متاجر أكثر يعني التوسع والنمو.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتوسع وينمو"
  },
  {
   "id": "NEW-guess-word-008",
@@ -33346,7 +33353,8 @@
   ],
   "answer": "careful and alert",
   "explainAr": "النظر في الاتجاهين والانتظار حتى الأمان يدل على الحذر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "حذر ومنتبه"
  },
  {
   "id": "NEW-guess-word-009",
@@ -33368,7 +33376,8 @@
   ],
   "answer": "late arrival",
   "explainAr": "وصلوا متأخرين ساعتين، فالكلمة تعني التأخير.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "تأخير"
  },
  {
   "id": "NEW-guess-word-010",
@@ -33390,7 +33399,8 @@
   ],
   "answer": "necessary and vital",
   "explainAr": "بدونه لا يعمل الجسم والعقل، فهو ضروري جدًا.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ضروري جدًا"
  },
  {
   "id": "NEW-guess-word-011",
@@ -33412,7 +33422,8 @@
   ],
   "answer": "able to be seen",
   "explainAr": "يمكنهم رؤيته بسهولة، فهو مرئي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مرئي"
  },
  {
   "id": "NEW-guess-word-012",
@@ -33434,7 +33445,8 @@
   ],
   "answer": "normal and usual",
   "explainAr": "لا شيء خاص أو غير معتاد، فهو يوم عادي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "عادي ومألوف"
  },
  {
   "id": "NEW-guess-word-013",
@@ -33456,7 +33468,8 @@
   ],
   "answer": "very old indeed",
   "explainAr": "عمرها ألفا عام، فهي قديمة جدًا.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "قديم جدًا"
  },
  {
   "id": "NEW-guess-word-014",
@@ -33471,14 +33484,15 @@
   "promptEn": "Ahmed is a reliable worker who always finishes on time. His manager trusts him with important tasks.",
   "promptAr": "ما معنى كلمة «reliable» في هذا السياق؟",
   "options": [
-   "skilled and creative",
+   "really skilled and creative",
    "friendly and helpful",
    "fast and energetic",
    "trusted and dependable"
   ],
   "answer": "trusted and dependable",
   "explainAr": "ينجز دائمًا في الوقت ومديره يثق به، فهو موثوق.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "موثوق يعتمد عليه"
  },
  {
   "id": "NEW-guess-word-015",
@@ -33493,14 +33507,15 @@
   "promptEn": "The curious child asked questions about everything she saw. She wanted to know how the world worked.",
   "promptAr": "ما معنى كلمة «curious» في هذا السياق؟",
   "options": [
-   "young and playful",
+   "young and very playful",
    "eager to learn things",
    "shy and quiet",
    "clever and funny"
   ],
   "answer": "eager to learn things",
   "explainAr": "تسأل عن كل شيء وتريد المعرفة، فهي فضولية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "فضولي محب للمعرفة"
  },
  {
   "id": "NEW-guess-word-016",
@@ -33522,7 +33537,8 @@
   ],
   "answer": "make something better",
   "explainAr": "ستتكلم أفضل وتخطئ أقل، أي تتحسن.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتحسن أو يحسّن"
  },
  {
   "id": "NEW-guess-word-017",
@@ -33538,13 +33554,14 @@
   "promptAr": "ما معنى كلمة «damage» في هذا السياق؟",
   "options": [
    "water and wind",
-   "cost and repair",
+   "money cost and repair",
    "noise and fear",
    "harm and destruction"
   ],
   "answer": "harm and destruction",
   "explainAr": "سقوط البلاط ودخول المطر يدل على الضرر والتلف.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ضرر وتلف"
  },
  {
   "id": "NEW-guess-word-018",
@@ -33566,7 +33583,8 @@
   ],
   "answer": "come together in a group",
   "explainAr": "مئات يقفون معًا، أي تجمعوا.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتجمع"
  },
  {
   "id": "NEW-guess-word-019",
@@ -33582,13 +33600,14 @@
   "promptAr": "ما معنى كلمة «silent» في هذا السياق؟",
   "options": [
    "clean and tidy",
-   "large and bright",
+   "really large and very bright",
    "empty and dark",
    "quiet with no sound"
   ],
   "answer": "quiet with no sound",
   "explainAr": "لا أحد يتكلم ولا ضوضاء، فهي صامتة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "صامت"
  },
  {
   "id": "NEW-guess-word-020",
@@ -33610,7 +33629,8 @@
   ],
   "answer": "fast and quick",
   "explainAr": "يتحرك بسرعة كبيرة، فالكلمة تعني سريع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "سريع"
  },
  {
   "id": "NEW-guess-word-021",
@@ -33625,14 +33645,15 @@
   "promptEn": "He gave an honest answer even though the truth was embarrassing. He refused to tell a lie.",
   "promptAr": "ما معنى كلمة «honest» في هذا السياق؟",
   "options": [
-   "brave and confident",
+   "very brave and confident",
    "truthful and sincere",
    "short and direct",
    "polite and kind"
   ],
   "answer": "truthful and sincere",
   "explainAr": "رفض الكذب وقال الحقيقة، فهو صادق.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "صادق"
  },
  {
   "id": "NEW-guess-word-022",
@@ -33647,14 +33668,15 @@
   "promptEn": "We bought bread from a local bakery near our house. The owner lives in our own neighbourhood.",
   "promptAr": "ما معنى كلمة «local» في هذا السياق؟",
   "options": [
-   "busy and popular",
+   "busy and really popular",
    "from the nearby area",
    "new and modern",
    "small and cheap"
   ],
   "answer": "from the nearby area",
   "explainAr": "قرب المنزل وصاحبه من الحي نفسه، فهو محلي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "محلي"
  },
  {
   "id": "NEW-guess-word-023",
@@ -33669,14 +33691,15 @@
   "promptEn": "I prefer tea to coffee in the morning. I like its taste much more.",
   "promptAr": "ما معنى كلمة «prefer» في هذا السياق؟",
   "options": [
-   "drink very often",
+   "drink a lot of it every day",
    "buy every week",
    "like something more",
    "make for guests"
   ],
   "answer": "like something more",
   "explainAr": "يحب طعمه أكثر، أي يفضّله.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يفضّل"
  },
  {
   "id": "NEW-guess-word-024",
@@ -33698,7 +33721,8 @@
   ],
   "answer": "try to do something",
   "explainAr": "حاولت مرة أخرى بعد التدرب، فهي محاولة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "محاولة"
  },
  {
   "id": "NEW-guess-word-025",
@@ -33714,13 +33738,14 @@
   "promptAr": "ما معنى كلمة «discover» في هذا السياق؟",
   "options": [
    "find for the first time",
-   "study very carefully",
+   "study something very carefully",
    "describe in detail",
    "protect from danger"
   ],
   "answer": "find for the first time",
   "explainAr": "كانت غير معروفة من قبل، أي اكتشفوها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يكتشف"
  },
  {
   "id": "NEW-guess-word-026",
@@ -33742,7 +33767,8 @@
   ],
   "answer": "rich with much money",
   "explainAr": "يمتلك بيوتًا ويستطيع شراء كل شيء تقريبًا، فهو غني.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "غني"
  },
  {
   "id": "NEW-guess-word-027",
@@ -33764,7 +33790,8 @@
   ],
   "answer": "not wide at all",
   "explainAr": "لا تتسع لسيارتين، فهي ضيقة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ضيق"
  },
  {
   "id": "NEW-guess-word-028",
@@ -33780,13 +33807,14 @@
   "promptAr": "ما معنى كلمة «brave» في هذا السياق؟",
   "options": [
    "strong and tall",
-   "trained and careful",
+   "well trained and careful",
    "quick and clever",
    "courageous and fearless"
   ],
   "answer": "courageous and fearless",
   "explainAr": "دخل المبنى المحترق رغم الخطر، فهو شجاع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شجاع"
  },
  {
   "id": "NEW-guess-word-029",
@@ -33808,7 +33836,8 @@
   ],
   "answer": "having good manners",
   "explainAr": "الأخلاق الحسنة والشكر يدلان على الأدب والتهذيب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مهذب"
  },
  {
   "id": "NEW-guess-word-030",
@@ -33830,7 +33859,8 @@
   ],
   "answer": "completely sure indeed",
   "explainAr": "يتذكر إدارة المفتاح مرتين، فهو متأكد.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متأكد"
  },
  {
   "id": "NEW-guess-word-031",
@@ -33852,7 +33882,8 @@
   ],
   "answer": "happening very often",
   "explainAr": "يذهب كل أسبوع تقريبًا، فهي رحلات متكررة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متكرر"
  },
  {
   "id": "NEW-guess-word-032",
@@ -33874,7 +33905,8 @@
   ],
   "answer": "keep safe from harm",
   "explainAr": "الجذور تثبت التربة وتحميها من المطر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يحمي"
  },
  {
   "id": "NEW-guess-word-033",
@@ -33891,12 +33923,13 @@
   "options": [
    "make smaller or less",
    "check every month",
-   "increase gradually",
+   "increase slowly and gradually",
    "pay more quickly"
   ],
   "answer": "make smaller or less",
   "explainAr": "استخدام طاقة أقل يعني تقليل الفاتورة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يقلل"
  },
  {
   "id": "NEW-guess-word-034",
@@ -33918,7 +33951,8 @@
   ],
   "answer": "make pain less severe",
   "explainAr": "سيصبح الألم أضعف، أي يخفف.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يخفف الألم"
  },
  {
   "id": "NEW-guess-word-035",
@@ -33940,7 +33974,8 @@
   ],
   "answer": "able to change easily",
   "explainAr": "ساعاتها تتغير حسب حاجتها، فهي مرنة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مرن"
  },
  {
   "id": "NEW-guess-word-036",
@@ -33962,7 +33997,8 @@
   ],
   "answer": "unclear and imprecise",
   "explainAr": "لا تفاصيل واضحة، فهي غامضة وغير دقيقة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "غامض غير واضح"
  },
  {
   "id": "NEW-guess-word-037",
@@ -33979,12 +34015,13 @@
   "options": [
    "giving freely and kindly",
    "regular and monthly",
-   "large and unexpected",
+   "paid in small monthly amounts",
    "public and well known"
   ],
   "answer": "giving freely and kindly",
   "explainAr": "أعطى أكثر مما توقع الجميع، فهو كريم وسخي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "كريم سخي"
  },
  {
   "id": "NEW-guess-word-038",
@@ -34006,7 +34043,8 @@
   ],
   "answer": "alike in some ways",
   "explainAr": "يخلط الناس بينهما، فهما متشابهان.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متشابه"
  },
  {
   "id": "NEW-guess-word-039",
@@ -34022,13 +34060,14 @@
   "promptAr": "ما معنى كلمة «avoid» في هذا السياق؟",
   "options": [
    "stay away from something",
-   "plan carefully ahead",
+   "plan everything carefully ahead",
    "try very hard",
    "ask about something"
   ],
   "answer": "stay away from something",
   "explainAr": "الطرق مغلقة، فينبغي تجنب القيادة هناك.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتجنب"
  },
  {
   "id": "NEW-guess-word-040",
@@ -34043,14 +34082,15 @@
   "promptEn": "The hotel offers a variety of breakfast choices. Guests can pick from eggs, fruit, bread, and cereals.",
   "promptAr": "ما معنى كلمة «variety» في هذا السياق؟",
   "options": [
-   "traditional meal daily",
+   "traditional daily meal at home",
    "healthy selection only",
    "large amount indeed",
    "range of different things"
   ],
   "answer": "range of different things",
   "explainAr": "خيارات متعددة مختلفة، أي تنوع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "تنوع"
  },
  {
   "id": "NEW-guess-word-041",
@@ -34067,12 +34107,13 @@
   "options": [
    "feeling guilt and shame",
    "angry and upset",
-   "sorry and apologetic",
+   "angry with his parents instead",
    "afraid of punishment"
   ],
   "answer": "feeling guilt and shame",
   "explainAr": "شعر بالذنب ولم يستطع النظر إليهما، فهو خجلان.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "خجلان يشعر بالذنب"
  },
  {
   "id": "NEW-guess-word-042",
@@ -34090,11 +34131,12 @@
    "cold and salty",
    "wild and not calm",
    "deep and dark",
-   "wide and endless"
+   "wide and really endless"
   ],
   "answer": "wild and not calm",
   "explainAr": "أمواج ضخمة واهتزاز عنيف يدل على بحر هائج.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "هائج أو خشن"
  },
  {
   "id": "NEW-guess-word-043",
@@ -34109,14 +34151,15 @@
   "promptEn": "She spoke in a gentle voice to calm the baby. Her soft words soon stopped the crying.",
   "promptAr": "ما معنى كلمة «gentle» في هذا السياق؟",
   "options": [
-   "clear and simple",
+   "quite clear and simple",
    "soft and kind indeed",
    "quiet and slow",
    "warm and loving"
   ],
   "answer": "soft and kind indeed",
   "explainAr": "كلماتها الناعمة هدّأت الطفل، فصوتها لطيف ورقيق.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "لطيف رقيق"
  },
  {
   "id": "NEW-guess-word-044",
@@ -34138,7 +34181,8 @@
   ],
   "answer": "employ for a job",
   "explainAr": "سيبدؤون وظائفهم، أي ستوظفهم الشركة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يوظف"
  },
  {
   "id": "NEW-guess-word-045",
@@ -34160,7 +34204,8 @@
   ],
   "answer": "not being present there",
   "explainAr": "كرسيه ظل فارغًا، أي غيابه.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "غياب"
  },
  {
   "id": "NEW-guess-word-046",
@@ -34182,7 +34227,8 @@
   ],
   "answer": "typical middle amount",
   "explainAr": "بعض الأيام أحر وبعضها أبرد، فهو المتوسط.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متوسط"
  },
  {
   "id": "NEW-guess-word-047",
@@ -34204,7 +34250,8 @@
   ],
   "answer": "take and return later",
   "explainAr": "سيعيدونه غدًا، أي استعاروه.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يستعير"
  },
  {
   "id": "NEW-guess-word-048",
@@ -34226,7 +34273,8 @@
   ],
   "answer": "spoke well of someone",
   "explainAr": "قالت إنه أفضل عمل، أي مدحتها وأثنت عليها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مدح وأثنى"
  },
  {
   "id": "NEW-guess-word-049",
@@ -34241,14 +34289,15 @@
   "promptEn": "The wealth of the country comes mainly from oil. Its resources make it one of the richest nations.",
   "promptAr": "ما معنى كلمة «wealth» في هذا السياق؟",
   "options": [
-   "power and influence",
+   "political power and influence",
    "trade and industry",
    "riches and resources",
    "population and size"
   ],
   "answer": "riches and resources",
   "explainAr": "من أغنى الدول بمواردها، فالكلمة تعني الثروة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ثروة"
  },
  {
   "id": "NEW-guess-word-050",
@@ -34270,7 +34319,8 @@
   ],
   "answer": "confessed to something",
   "explainAr": "قال الحقيقة عن خطئه، أي اعترف.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "اعترف"
  },
  {
   "id": "NEW-guess-word-051",
@@ -34287,12 +34337,13 @@
   "options": [
    "bottom very deep",
    "edge near the shore",
-   "water cold and clear",
+   "very cold and clear water",
    "top outer part indeed"
   ],
   "answer": "top outer part indeed",
   "explainAr": "يعكس الجبال كالمرآة، فهو سطح البحيرة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "سطح"
  },
  {
   "id": "NEW-guess-word-052",
@@ -34307,14 +34358,15 @@
   "promptEn": "She felt grateful for her friend's help during the move. She thanked him many times.",
   "promptAr": "ما معنى كلمة «grateful» في هذا السياق؟",
   "options": [
-   "surprised and pleased",
+   "surprised and very pleased",
    "happy and relieved",
    "thankful and appreciative",
    "tired but satisfied"
   ],
   "answer": "thankful and appreciative",
   "explainAr": "شكرته مرات كثيرة، فهي ممتنة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ممتن"
  },
  {
   "id": "NEW-guess-word-053",
@@ -34330,13 +34382,14 @@
   "promptAr": "ما معنى كلمة «initial» في هذا السياق؟",
   "options": [
    "final and agreed",
-   "simple and practical",
+   "very simple and really practical",
    "first at the beginning",
    "secret and unknown"
   ],
   "answer": "first at the beginning",
   "explainAr": "غيّروها لاحقًا، فهي الخطة الأولى/الابتدائية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "أولي ابتدائي"
  },
  {
   "id": "NEW-guess-word-054",
@@ -34352,13 +34405,14 @@
   "promptAr": "ما معنى كلمة «convincing» في هذا السياق؟",
   "options": [
    "persuasive and believable",
-   "polite and respectful",
+   "really polite and very respectful",
    "long and detailed",
    "original and creative"
   ],
   "answer": "persuasive and believable",
   "explainAr": "أدلة قوية ووافق الجميع، فهو مقنع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مقنع"
  },
  {
   "id": "NEW-guess-word-055",
@@ -34375,12 +34429,13 @@
   "options": [
    "wind from the sea",
    "rise and fall of sea",
-   "wave near the shore",
+   "a wave breaking near the shore",
    "current under water"
   ],
   "answer": "rise and fall of sea",
   "explainAr": "الماء يصل إلى الصخور مرتين يوميًا، فهو المد والجزر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مد وجزر"
  },
  {
   "id": "NEW-guess-word-056",
@@ -34402,7 +34457,8 @@
   ],
   "answer": "paused before acting",
   "explainAr": "توقفت وفكرت طويلًا، أي ترددت.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "تردد"
  },
  {
   "id": "NEW-guess-word-057",
@@ -34418,13 +34474,14 @@
   "promptAr": "ما معنى كلمة «outcome» في هذا السياق؟",
   "options": [
    "final result of something",
-   "beginning very exciting",
+   "an exciting start to the match",
    "score at half time",
    "reason for the victory"
   ],
   "answer": "final result of something",
   "explainAr": "فوز الفريق الأضعف هو النتيجة النهائية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "نتيجة نهائية"
  },
  {
   "id": "NEW-guess-word-058",
@@ -34441,12 +34498,13 @@
   "options": [
    "large and heavy",
    "strong and solid indeed",
-   "locked and secure",
+   "quite locked and secure",
    "old and rusty"
   ],
   "answer": "strong and solid indeed",
   "explainAr": "قوي بما يكفي لتحمل السقوط، فهو متين.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متين قوي"
  },
  {
   "id": "NEW-guess-word-059",
@@ -34463,12 +34521,13 @@
   "options": [
    "person who saw an event",
    "neighbour next door",
-   "officer on duty then",
+   "the officer on duty at the time",
    "victim of the crime"
   ],
   "answer": "person who saw an event",
   "explainAr": "أخبرت الشرطة بما رأته، فهي شاهدة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شاهد"
  },
  {
   "id": "NEW-guess-word-060",
@@ -34490,7 +34549,8 @@
   ],
   "answer": "go up and down often",
   "explainAr": "ترتفع صيفًا وتنخفض شتاءً، أي تتقلب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتقلب صعودًا وهبوطًا"
  },
  {
   "id": "NEW-guess-word-061",
@@ -34507,12 +34567,13 @@
   "options": [
    "worried and nervous",
    "calm and relaxed",
-   "proud and pleased",
+   "really proud and pleased",
    "tired and sleepy"
   ],
   "answer": "worried and nervous",
   "explainAr": "قلبها يخفق وتخشى الرسوب، فهي قلقة ومتوترة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "قلق متوتر"
  },
  {
   "id": "NEW-guess-word-062",
@@ -34521,7 +34582,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: asleep",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The baby is asleep in her bed. Her eyes are closed and she is breathing slowly and quietly.",
@@ -34534,7 +34595,8 @@
   ],
   "answer": "sleeping and resting",
   "explainAr": "عيناها مغلقتان وتتنفس بهدوء، فهي نائمة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "نائم"
  },
  {
   "id": "NEW-guess-word-063",
@@ -34543,7 +34605,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: awake",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "It is midnight, but Omar is still awake. He is sitting up in bed reading a book with the light on.",
@@ -34556,7 +34618,8 @@
   ],
   "answer": "not sleeping yet",
   "explainAr": "يجلس ويقرأ في منتصف الليل، فهو مستيقظ ولم ينم بعد.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مستيقظ"
  },
  {
   "id": "NEW-guess-word-064",
@@ -34565,20 +34628,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: blank",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "He handed in a blank page at the end of the test. There was not a single word written on it.",
   "promptAr": "ما معنى كلمة «blank» في هذا السياق؟",
   "options": [
-   "full of small writing",
+   "full of tiny handwritten notes",
    "covered with pictures",
    "torn into pieces",
    "empty with nothing written"
   ],
   "answer": "empty with nothing written",
   "explainAr": "لا توجد كلمة واحدة مكتوبة، فالصفحة فارغة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "فارغ غير مكتوب"
  },
  {
   "id": "NEW-guess-word-065",
@@ -34595,12 +34659,13 @@
   "options": [
    "brave and fearless",
    "shy and quiet",
-   "slow and careful",
+   "very slow and really careful",
    "weak and tired"
   ],
   "answer": "brave and fearless",
   "explainAr": "دخل البيت المحترق بينما خاف غيره، فهو جريء وشجاع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "جريء شجاع"
  },
  {
   "id": "NEW-guess-word-066",
@@ -34622,7 +34687,8 @@
   ],
   "answer": "short and quick",
   "explainAr": "استغرق ثواني وكلمات قليلة، فالإجابة موجزة وقصيرة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "موجز قصير"
  },
  {
   "id": "NEW-guess-word-067",
@@ -34638,13 +34704,14 @@
   "promptAr": "ما معنى كلمة «brilliant» في هذا السياق؟",
   "options": [
    "very lazy and slow",
-   "very kind and patient",
+   "very kind and very patient",
    "very clever and talented",
    "very strong and fast"
   ],
   "answer": "very clever and talented",
   "explainAr": "يحل المسائل الصعبة بسهولة وهو من الأذكى، فهو لامع الذكاء.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "لامع الذكاء"
  },
  {
   "id": "NEW-guess-word-068",
@@ -34666,7 +34733,8 @@
   ],
   "answer": "wide from side to side",
   "explainAr": "يستغرق عبورها وقتًا طويلًا من ضفة إلى أخرى، فهي واسعة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "واسع"
  },
  {
   "id": "NEW-guess-word-069",
@@ -34688,7 +34756,8 @@
   ],
   "answer": "able to do something",
   "explainAr": "لديها المهارة وفعلت ذلك مرارًا، فهي قادرة على الإصلاح.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "قادر"
  },
  {
   "id": "NEW-guess-word-070",
@@ -34710,7 +34779,8 @@
   ],
   "answer": "not paying attention",
   "explainAr": "لم ينظر قبل الانعطاف ولا ينتبه أبدًا، فهو مهمل.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مهمل"
  },
  {
   "id": "NEW-guess-word-071",
@@ -34732,7 +34802,8 @@
   ],
   "answer": "happy and positive",
   "explainAr": "تبتسم وتضحك وتسعد الجميع، فهي مبتهجة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مبتهج"
  },
  {
   "id": "NEW-guess-word-072",
@@ -34747,14 +34818,15 @@
   "promptEn": "He is so clumsy that he drops his cup or trips over his own feet almost every day. His friends joke that he should use plastic cups.",
   "promptAr": "ما معنى كلمة «clumsy» في هذا السياق؟",
   "options": [
-   "always moving gracefully",
+   "always moving very gracefully",
    "quick at running races",
    "good at fixing things",
    "often dropping or tripping"
   ],
   "answer": "often dropping or tripping",
   "explainAr": "يسقط كوبه ويتعثر كل يوم تقريبًا، فهو أخرق الحركة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "أخرق الحركة"
  },
  {
   "id": "NEW-guess-word-073",
@@ -34776,7 +34848,8 @@
   ],
   "answer": "happening very often",
   "explainAr": "يمطر كل يوم تقريبًا في الشتاء، فالمطر شائع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شائع"
  },
  {
   "id": "NEW-guess-word-074",
@@ -34791,14 +34864,15 @@
   "promptEn": "Please write your complete address on the form, including your street, city, and postcode. Do not leave any part out.",
   "promptAr": "ما معنى كلمة «complete» في هذا السياق؟",
   "options": [
-   "short and simple to read",
+   "short and really simple to read",
    "whole with nothing missing",
    "new and recently changed",
    "private and kept secret"
   ],
   "answer": "whole with nothing missing",
   "explainAr": "طلب الشارع والمدينة والرمز وعدم ترك أي جزء، فالعنوان كامل.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "كامل"
  },
  {
   "id": "NEW-guess-word-075",
@@ -34813,14 +34887,15 @@
   "promptEn": "After the fall, he was still conscious. He could hear us, open his eyes, and answer questions.",
   "promptAr": "ما معنى كلمة «conscious» في هذا السياق؟",
   "options": [
-   "unable to move",
+   "completely unable to move",
    "badly injured",
    "awake and aware",
    "ready to stand"
   ],
   "answer": "awake and aware",
   "explainAr": "يسمع ويفتح عينيه ويجيب، فهو واعٍ.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "واعٍ"
  },
  {
   "id": "NEW-guess-word-076",
@@ -34835,14 +34910,15 @@
   "promptEn": "It is cruel to keep a dog outside in freezing weather without food. The poor animal suffers greatly.",
   "promptAr": "ما معنى كلمة «cruel» في هذا السياق؟",
   "options": [
-   "funny and entertaining",
+   "funny and truly entertaining",
    "necessary for safety",
    "normal and acceptable",
    "unkind and causing suffering"
   ],
   "answer": "unkind and causing suffering",
   "explainAr": "ترك الكلب في البرد بلا طعام يسبب معاناة، فهو قاسٍ.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "قاسٍ"
  },
  {
   "id": "NEW-guess-word-077",
@@ -34858,13 +34934,14 @@
   "promptAr": "ما معنى كلمة «current» في هذا السياق؟",
   "options": [
    "present and happening now",
-   "old and no longer used",
+   "really old and no longer used",
    "planned for the future",
    "written on paper"
   ],
   "answer": "present and happening now",
   "explainAr": "المطلوب مكان السكن الآن لا العام الماضي، فهو الحالي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "حالي"
  },
  {
   "id": "NEW-guess-word-078",
@@ -34886,7 +34963,8 @@
   ],
   "answer": "slightly wet",
   "explainAr": "ملمسها مبلل قليلًا، فهي رطبة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "رطب قليلًا"
  },
  {
   "id": "NEW-guess-word-079",
@@ -34895,7 +34973,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: deaf",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "My grandfather is deaf, so he cannot hear the doorbell. We use sign language to talk with him.",
@@ -34908,7 +34986,8 @@
   ],
   "answer": "unable to hear",
   "explainAr": "لا يسمع الجرس ويستخدم لغة الإشارة، فهو أصم.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "أصم"
  },
  {
   "id": "NEW-guess-word-080",
@@ -34917,20 +34996,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: delicious",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "This soup is delicious. Everyone asked for a second bowl because the taste was so good.",
   "promptAr": "ما معنى كلمة «delicious» في هذا السياق؟",
   "options": [
-   "very hot to touch",
+   "far too hot to touch safely",
    "easy to prepare",
    "healthy to eat",
    "very good to taste"
   ],
   "answer": "very good to taste",
   "explainAr": "طلب الجميع طبقًا ثانيًا لطعمها الرائع، فهي لذيذة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "لذيذ"
  },
  {
   "id": "NEW-guess-word-081",
@@ -34946,13 +35026,14 @@
   "promptAr": "ما معنى كلمة «delighted» في هذا السياق؟",
   "options": [
    "very pleased and happy",
-   "deeply disappointed",
+   "deeply disappointed and upset",
    "extremely confused",
    "quietly worried"
   ],
   "answer": "very pleased and happy",
   "explainAr": "قفزت فرحًا ولم تتوقف عن الابتسام، فهي مسرورة جدًا.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مسرور جدًا"
  },
  {
   "id": "NEW-guess-word-082",
@@ -34969,12 +35050,13 @@
   "options": [
    "able to live alone",
    "needing others for support",
-   "responsible for others",
+   "responsible for other people",
    "separate from others"
   ],
   "answer": "needing others for support",
   "explainAr": "يحتاج والديه للطعام والرعاية ولا يعيش وحده، فهو معتمد عليهما.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "معتمد على غيره"
  },
  {
   "id": "NEW-guess-word-083",
@@ -34996,7 +35078,8 @@
   ],
   "answer": "very sad and low",
   "explainAr": "حزين طوال اليوم وفقد الاهتمام بكل شيء، فهو مكتئب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مكتئب"
  },
  {
   "id": "NEW-guess-word-084",
@@ -35012,13 +35095,14 @@
   "promptAr": "ما معنى كلمة «detailed» في هذا السياق؟",
   "options": [
    "short and general",
-   "difficult to understand",
+   "very difficult to understand",
    "written very quickly",
    "including many small facts"
   ],
   "answer": "including many small facts",
   "explainAr": "ذكرت الطول والملابس والشعر وحذاءه، فالوصف مفصّل.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مفصّل"
  },
  {
   "id": "NEW-guess-word-085",
@@ -35034,13 +35118,14 @@
   "promptAr": "ما معنى كلمة «digital» في هذا السياق؟",
   "options": [
    "stored electronically",
-   "printed on paper",
+   "printed on sheets of paper",
    "taken by hand",
    "kept in a box"
   ],
   "answer": "stored electronically",
   "explainAr": "النسخ على الحاسوب لا مطبوعة على ورق، فهي رقمية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "رقمي"
  },
  {
   "id": "NEW-guess-word-086",
@@ -35055,14 +35140,15 @@
   "promptEn": "Is there a direct train to the airport? I do not want to change trains on the way.",
   "promptAr": "ما معنى كلمة «direct» في هذا السياق؟",
   "options": [
-   "stopping at every station",
+   "stopping at every single station",
    "going straight without changing",
    "leaving very early",
    "carrying many passengers"
   ],
   "answer": "going straight without changing",
   "explainAr": "لا يريد تبديل القطارات في الطريق، فهو مباشر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مباشر"
  },
  {
   "id": "NEW-guess-word-087",
@@ -35084,7 +35170,8 @@
   ],
   "answer": "far away",
   "explainAr": "بعيدة عن المدينة وتحتاج ست ساعات، فهي نائية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "بعيد ناءٍ"
  },
  {
   "id": "NEW-guess-word-088",
@@ -35101,12 +35188,13 @@
   "options": [
    "feeling hungry and weak",
    "feeling hot and sweaty",
-   "feeling calm and relaxed",
+   "feeling calm and completely relaxed",
    "feeling unsteady and spinning"
   ],
   "answer": "feeling unsteady and spinning",
   "explainAr": "بدا كل شيء يتحرك واحتاجت للجلوس، فهي دائخة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "دائخ"
  },
  {
   "id": "NEW-guess-word-089",
@@ -35122,13 +35210,14 @@
   "promptAr": "ما معنى كلمة «domestic» في هذا السياق؟",
   "options": [
    "living with people at home",
-   "living freely in forests",
+   "living freely in wild forests",
    "used for farm work",
    "dangerous to humans"
   ],
   "answer": "living with people at home",
   "explainAr": "تعيش مع الناس في البيوت لا في البرية، فهي أليفة منزلية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "أليف منزلي"
  },
  {
   "id": "NEW-guess-word-090",
@@ -35150,7 +35239,8 @@
   ],
   "answer": "sudden and great",
   "explainAr": "تغير مفاجئ وكبير من الشمس إلى عاصفة، فهو درامي حاد.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "حاد مفاجئ وكبير"
  },
  {
   "id": "NEW-guess-word-091",
@@ -35172,7 +35262,8 @@
   ],
   "answer": "wanting very much to do something",
   "explainAr": "لا يكادون ينتظرون ويسألون متى يبدأون، فهم متلهفون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متلهف"
  },
  {
   "id": "NEW-guess-word-092",
@@ -35194,7 +35285,8 @@
   ],
   "answer": "working well without waste",
   "explainAr": "تنجز في نصف الوقت وتستهلك كهرباء أقل، فهي كفؤة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "كفؤ دون هدر"
  },
  {
   "id": "NEW-guess-word-093",
@@ -35216,7 +35308,8 @@
   ],
   "answer": "old in age",
   "explainAr": "شعره أبيض وعمره نحو ثمانين، فهو مسنّ.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مسنّ"
  },
  {
   "id": "NEW-guess-word-094",
@@ -35234,11 +35327,12 @@
    "proud and confident",
    "ashamed and uncomfortable",
    "angry and loud",
-   "surprised and pleased"
+   "surprised and very pleased"
   ],
   "answer": "ashamed and uncomfortable",
   "explainAr": "احمرّ وجهه وتمنى الاختباء أمام الناس، فهو محرج.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "محرج"
  },
  {
   "id": "NEW-guess-word-095",
@@ -35260,7 +35354,8 @@
   ],
   "answer": "showing strong feelings",
   "explainAr": "بكت عند النهاية الحزينة ومشاعرها قوية، فهي عاطفية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "عاطفي"
  },
  {
   "id": "NEW-guess-word-096",
@@ -35269,7 +35364,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: empty",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The bottle is empty, so there is no water left to drink. Someone finished it all.",
@@ -35282,7 +35377,8 @@
   ],
   "answer": "containing nothing",
   "explainAr": "لا ماء متبقيًا فيها، فهي فارغة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "فارغ"
  },
  {
   "id": "NEW-guess-word-097",
@@ -35304,7 +35400,8 @@
   ],
   "answer": "full of energy and active",
   "explainAr": "ركضوا وقفزوا ولعبوا دون تعب، فهم مليئون بالطاقة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مليء بالطاقة"
  },
  {
   "id": "NEW-guess-word-098",
@@ -35326,7 +35423,8 @@
   ],
   "answer": "extremely large",
   "explainAr": "ضخم لدرجة أنه سدّ الطريق كله، فهو هائل الحجم.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "هائل الحجم"
  },
  {
   "id": "NEW-guess-word-099",
@@ -35348,7 +35446,8 @@
   ],
   "answer": "whole and complete",
   "explainAr": "لم تبقَ قطعة واحدة لغيره، فأكل الكعكة كلها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "كامل بأكمله"
  },
  {
   "id": "NEW-guess-word-100",
@@ -35370,7 +35469,8 @@
   ],
   "answer": "the same in amount",
   "explainAr": "سجل كل فريق ثلاثة أهداف ولم يفز أحد، فالنتيجة متعادلة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متساوٍ أو متعادل"
  },
  {
   "id": "NEW-guess-word-101",
@@ -35392,7 +35492,8 @@
   ],
   "answer": "precise and correct in detail",
   "explainAr": "لا يريد تخمينًا بل الدقيقة الصحيحة، فهو الوقت الدقيق.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "دقيق تمامًا"
  },
  {
   "id": "NEW-guess-word-102",
@@ -35401,7 +35502,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: excellent",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "She got excellent marks in all her exams, almost full marks in every subject. Her parents celebrated the results with a special dinner.",
@@ -35414,7 +35515,8 @@
   ],
   "answer": "extremely good",
   "explainAr": "درجات شبه كاملة في كل المواد، فهي ممتازة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ممتاز"
  },
  {
   "id": "NEW-guess-word-103",
@@ -35436,7 +35538,8 @@
   ],
   "answer": "extremely tired",
   "explainAr": "بالكاد يستطيع الوقوف ويحتاج نومًا طويلًا، فهو منهك.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "منهك"
  },
  {
   "id": "NEW-guess-word-104",
@@ -35458,7 +35561,8 @@
   ],
   "answer": "having much practice and skill",
   "explainAr": "درّس سنوات ويعرف التعامل مع الفصول الصعبة، فهو ذو خبرة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ذو خبرة"
  },
  {
   "id": "NEW-guess-word-105",
@@ -35480,7 +35584,8 @@
   ],
   "answer": "very great in degree",
   "explainAr": "تصل الحرارة إلى خمسين درجة، فهي شديدة إلى أقصى حد.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شديد إلى أقصى حد"
  },
  {
   "id": "NEW-guess-word-106",
@@ -35502,7 +35607,8 @@
   ],
   "answer": "known from before",
   "explainAr": "سمعها مرارًا ويعرف كلماتها، فهي مألوفة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مألوف معروف"
  },
  {
   "id": "NEW-guess-word-107",
@@ -35518,13 +35624,14 @@
   "promptAr": "ما معنى كلمة «fancy» في هذا السياق؟",
   "options": [
    "simple and cheap",
-   "small and crowded",
+   "very small and really crowded",
    "luxurious and expensive",
    "quiet and empty"
   ],
   "answer": "luxurious and expensive",
   "explainAr": "كراسي ذهبية وطعام غالٍ جدًا، فهو فاخر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "فاخر"
  },
  {
   "id": "NEW-guess-word-108",
@@ -35546,7 +35653,8 @@
   ],
   "answer": "popular in current style",
   "explainAr": "يرتديها الشباب لأنها رائجة هذا العام، فهي على الموضة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "على الموضة رائج"
  },
  {
   "id": "NEW-guess-word-109",
@@ -35568,7 +35676,8 @@
   ],
   "answer": "aggressive and frightening",
   "explainAr": "ينبح ويظهر أنيابه ويخشى الناس هجومه، فهو شرس.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شرس"
  },
  {
   "id": "NEW-guess-word-110",
@@ -35590,7 +35699,8 @@
   ],
   "answer": "hard and solid to touch",
   "explainAr": "ليست لينة لزجة وتحافظ على شكلها، فهي متماسكة صلبة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متماسك صلب"
  },
  {
   "id": "NEW-guess-word-111",
@@ -35599,20 +35709,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: flat",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The land here is completely flat, with no hills or mountains. You can see for miles in every direction.",
   "promptAr": "ما معنى كلمة «flat» في هذا السياق؟",
   "options": [
-   "covered with trees",
+   "covered with tall green trees",
    "near the sea",
    "level without hills",
    "full of farms"
   ],
   "answer": "level without hills",
   "explainAr": "لا تلال ولا جبال ويمكن الرؤية لأميال، فالأرض مستوية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مستوٍ"
  },
  {
   "id": "NEW-guess-word-112",
@@ -35634,7 +35745,8 @@
   ],
   "answer": "silly and unwise",
   "explainAr": "خطأ سخيف كلفه كل ماله، فهو تصرف أحمق.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "أحمق غير حكيم"
  },
  {
   "id": "NEW-guess-word-113",
@@ -35643,20 +35755,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: foreign",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "She speaks three foreign languages besides Arabic: English, French, and Spanish, which she learned abroad. She practises each one with native speakers online.",
   "promptAr": "ما معنى كلمة «foreign» في هذا السياق؟",
   "options": [
    "from another country",
-   "difficult to learn",
+   "difficult to learn in general",
    "spoken by children",
    "written in books"
   ],
   "answer": "from another country",
   "explainAr": "لغات غير لغتها تعلمتها في الخارج، فهي أجنبية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "أجنبي"
  },
  {
   "id": "NEW-guess-word-114",
@@ -35671,14 +35784,15 @@
   "promptEn": "Wear formal clothes to the wedding, such as a suit and tie. Jeans and trainers are not suitable for such an occasion.",
   "promptAr": "ما معنى كلمة «formal» في هذا السياق؟",
   "options": [
-   "comfortable for daily wear",
+   "comfortable enough for daily wear",
    "suitable for official occasions",
    "bright and colourful",
    "cheap and simple"
   ],
   "answer": "suitable for official occasions",
   "explainAr": "بدلة وربطة عنق لمناسبة رسمية، فالملابس رسمية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "رسمي"
  },
  {
   "id": "NEW-guess-word-115",
@@ -35694,13 +35808,14 @@
   "promptAr": "ما معنى كلمة «fortunate» في هذا السياق؟",
   "options": [
    "careful with time",
-   "tired from running",
+   "tired out from running fast",
    "lucky in a situation",
    "ready for travel"
   ],
   "answer": "lucky in a situation",
   "explainAr": "لحقوا آخر قطار قبل دقيقة من فواته، فهم محظوظون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "محظوظ"
  },
  {
   "id": "NEW-guess-word-116",
@@ -35709,7 +35824,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: fresh",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "This bread is fresh from the oven. It is still warm and was baked only an hour ago.",
@@ -35717,12 +35832,13 @@
   "options": [
    "old and stale",
    "sliced very thin",
-   "covered with seeds",
+   "covered with small hard seeds",
    "recently made or picked"
   ],
   "answer": "recently made or picked",
   "explainAr": "خرج من الفرن قبل ساعة وما زال دافئًا، فهو طازج.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "طازج"
  },
  {
   "id": "NEW-guess-word-117",
@@ -35731,7 +35847,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: frightened",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The little girl was frightened by the thunder. She hid under the blanket and cried for her mother.",
@@ -35744,7 +35860,8 @@
   ],
   "answer": "scared and afraid",
   "explainAr": "اختبأت تحت البطانية وبكت من الرعد، فهي خائفة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "خائف"
  },
  {
   "id": "NEW-guess-word-118",
@@ -35766,7 +35883,8 @@
   ],
   "answer": "extremely angry",
   "explainAr": "صرخ واحمرّ وجهه غضبًا، فهو غاضب جدًا.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "غاضب جدًا"
  },
  {
   "id": "NEW-guess-word-119",
@@ -35782,13 +35900,14 @@
   "promptAr": "ما معنى كلمة «global» في هذا السياق؟",
   "options": [
    "affecting one town",
-   "caused by factories",
+   "caused mainly by factories",
    "affecting the whole world",
    "difficult to solve"
   ],
   "answer": "affecting the whole world",
   "explainAr": "يؤثر في كل دول العالم، فهو عالمي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "عالمي"
  },
  {
   "id": "NEW-guess-word-120",
@@ -35803,14 +35922,15 @@
   "promptEn": "The greedy boy took all the sweets for himself and refused to share any with his sisters. He always wants more.",
   "promptAr": "ما معنى كلمة «greedy» في هذا السياق؟",
   "options": [
-   "sharing with others",
+   "sharing everything with others",
    "eating very slowly",
    "liking sweet food",
    "wanting more than needed"
   ],
   "answer": "wanting more than needed",
   "explainAr": "أخذ كل الحلوى ورفض المشاركة ويريد دائمًا المزيد، فهو جشع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "جشع"
  },
  {
   "id": "NEW-guess-word-121",
@@ -35827,12 +35947,13 @@
   "options": [
    "feeling bad for doing wrong",
    "proud of his actions",
-   "afraid of punishment only",
+   "only afraid of being punished",
    "angry at his mother"
   ],
   "answer": "feeling bad for doing wrong",
   "explainAr": "يعرف أنه أخطأ بالكذب ولم يستطع النوم، فهو يشعر بالذنب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشعر بالذنب"
  },
  {
   "id": "NEW-guess-word-122",
@@ -35847,14 +35968,15 @@
   "promptEn": "Keep a small torch in your bag; it is very handy when the lights go out. You will be glad to have it nearby.",
   "promptAr": "ما معنى كلمة «handy» في هذا السياق؟",
   "options": [
-   "expensive and rare",
+   "really expensive and very rare",
    "useful and convenient",
    "heavy to carry",
    "difficult to use"
   ],
   "answer": "useful and convenient",
   "explainAr": "مفيد وقريب عند انقطاع النور، فهو عملي نافع.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "عملي نافع"
  },
  {
   "id": "NEW-guess-word-123",
@@ -35876,7 +35998,8 @@
   ],
   "answer": "causing damage or injury",
   "explainAr": "يدمر الرئتين ويسبب أمراضًا خطيرة، فهو ضار.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ضار"
  },
  {
   "id": "NEW-guess-word-124",
@@ -35885,7 +36008,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: healthy",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "She eats vegetables, exercises daily, and rarely gets sick. She is a very healthy person.",
@@ -35898,7 +36021,8 @@
   ],
   "answer": "in good physical condition",
   "explainAr": "تأكل خضارًا وتتمرن ونادرًا تمرض، فهي بصحة جيدة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "بصحة جيدة"
  },
  {
   "id": "NEW-guess-word-125",
@@ -35915,12 +36039,13 @@
   "options": [
    "unable to help itself",
    "ready to fly away",
-   "hiding from danger",
+   "hiding from danger quickly",
    "calling its mother"
   ],
   "answer": "unable to help itself",
   "explainAr": "لا يستطيع الطيران أو إطعام نفسه ويحتاج إنقاذًا، فهو عاجز.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "عاجز"
  },
  {
   "id": "NEW-guess-word-126",
@@ -35937,12 +36062,13 @@
   "options": [
    "busy with her work",
    "willing to help others",
-   "friendly to visitors",
+   "friendly and kind to visitors",
    "good at cooking"
   ],
   "answer": "willing to help others",
   "explainAr": "تعرض المساعدة دائمًا دون أن تُطلب، فهي خدومة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "خدوم"
  },
  {
   "id": "NEW-guess-word-127",
@@ -35960,11 +36086,12 @@
    "happy to wait",
    "quiet in public",
    "unable to wait calmly",
-   "careful with time"
+   "very careful about time"
   ],
   "answer": "unable to wait calmly",
   "explainAr": "يتنهد وينظر لساعته ويشتكي بعد دقيقة، فهو قليل الصبر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "قليل الصبر"
  },
  {
   "id": "NEW-guess-word-128",
@@ -35986,7 +36113,8 @@
   ],
   "answer": "causing admiration",
   "explainAr": "توقف الجميع للإعجاب بعظمته، فهو مثير للإعجاب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مثير للإعجاب"
  },
  {
   "id": "NEW-guess-word-129",
@@ -36002,13 +36130,14 @@
   "promptAr": "ما معنى كلمة «independent» في هذا السياق؟",
   "options": [
    "not needing others' support",
-   "living far from family",
+   "living a long way from family",
    "working in a city",
    "studying at university"
   ],
   "answer": "not needing others' support",
   "explainAr": "تدفع فواتيرها وتقرر بنفسها، فهي مستقلة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مستقل"
  },
  {
   "id": "NEW-guess-word-130",
@@ -36030,7 +36159,8 @@
   ],
   "answer": "wanting to know more about something",
   "explainAr": "يقرأ كل ليلة ويريد معرفة المزيد، فهو مهتم.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "مهتم"
  },
  {
   "id": "NEW-guess-word-131",
@@ -36052,7 +36182,8 @@
   ],
   "answer": "envious of another's success",
   "explainAr": "تمنت أن يكون النجاح لها بدل صديقتها، فهي غيورة حاسدة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "غيور حاسد"
  },
  {
   "id": "NEW-guess-word-132",
@@ -36061,7 +36192,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: lazy",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The lazy cat sleeps all day and never catches mice. It does not want to move or work at all.",
@@ -36074,7 +36205,8 @@
   ],
   "answer": "unwilling to work or move",
   "explainAr": "ينام طوال اليوم ولا يريد الحركة أو العمل، فهو كسول.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "كسول"
  },
  {
   "id": "NEW-guess-word-133",
@@ -36083,20 +36215,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: lonely",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Since his friends moved away, he feels lonely in the evenings. He has no one to talk to at home.",
   "promptAr": "ما معنى كلمة «lonely» في هذا السياق؟",
   "options": [
    "sad from being alone",
-   "busy with friends",
+   "busy spending time with friends",
    "tired from work",
    "happy at home"
   ],
   "answer": "sad from being alone",
   "explainAr": "لا أحد يتحدث إليه بعد رحيل أصدقائه، فهو يشعر بالوحدة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشعر بالوحدة"
  },
  {
   "id": "NEW-guess-word-134",
@@ -36105,7 +36238,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: lucky",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "You are lucky to have found your lost phone. Most people never get theirs back.",
@@ -36118,7 +36251,8 @@
   ],
   "answer": "having good fortune",
   "explainAr": "وجد هاتفه بينما معظم الناس لا يستعيدونه، فهو محظوظ.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "محظوظ"
  },
  {
   "id": "NEW-guess-word-135",
@@ -36140,7 +36274,8 @@
   ],
   "answer": "worried and tense",
   "explainAr": "يداها ترتجفان وصوتها يرتعش قبل المقابلة، فهي متوترة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "متوتر"
  },
  {
   "id": "NEW-guess-word-136",
@@ -36149,7 +36284,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: noisy",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The street is very noisy at night with cars, music, and shouting people. It is hard to sleep.",
@@ -36162,7 +36297,8 @@
   ],
   "answer": "full of loud sounds",
   "explainAr": "سيارات وموسيقى وصراخ يصعب معها النوم، فهو صاخب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "صاخب"
  },
  {
   "id": "NEW-guess-word-137",
@@ -36178,13 +36314,14 @@
   "promptAr": "ما معنى كلمة «patient» في هذا السياق؟",
   "options": [
    "able to wait without anger",
-   "quick to finish lessons",
+   "quick to finish every lesson",
    "strict with students",
    "good at explaining"
   ],
   "answer": "able to wait without anger",
   "explainAr": "تشرح مرارًا دون غضب، فهي صبورة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "صبور"
  },
  {
   "id": "NEW-guess-word-138",
@@ -36202,11 +36339,12 @@
    "long and tiring",
    "enjoyable and agreeable",
    "quiet and formal",
-   "expensive and rare"
+   "very expensive and really rare"
   ],
   "answer": "enjoyable and agreeable",
   "explainAr": "ضحك وطعام طيب وغادر الجميع سعداء، فهي أمسية ممتعة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ممتع لطيف"
  },
  {
   "id": "NEW-guess-word-139",
@@ -36215,7 +36353,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: pleased",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "I am pleased with your work. You did it well and I am happy with the result.",
@@ -36228,7 +36366,8 @@
   ],
   "answer": "happy and satisfied",
   "explainAr": "عمل جيد وهي سعيدة بالنتيجة، فهي راضية مسرورة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "راضٍ مسرور"
  },
  {
   "id": "NEW-guess-word-140",
@@ -36237,20 +36376,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: popular",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Football is popular all over the world. Millions of people watch and play it in almost every country.",
   "promptAr": "ما معنى كلمة «popular» في هذا السياق؟",
   "options": [
    "played outdoors",
-   "difficult to learn",
+   "very difficult to learn well",
    "good for health",
    "liked by many people"
   ],
   "answer": "liked by many people",
   "explainAr": "ملايين يحبونها ويمارسونها في كل بلد تقريبًا، فهي شعبية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "شعبي محبوب"
  },
  {
   "id": "NEW-guess-word-141",
@@ -36268,11 +36408,12 @@
    "having great strength",
    "making loud noise",
    "using much fuel",
-   "difficult to repair"
+   "very difficult to repair"
   ],
   "answer": "having great strength",
   "explainAr": "قوته أكبر من غيره ويجر عشرين شاحنة، فهو قوي.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "قوي"
  },
  {
   "id": "NEW-guess-word-142",
@@ -36287,14 +36428,15 @@
   "promptEn": "Parents feel proud when their children succeed. They tell everyone about the achievement with great satisfaction.",
   "promptAr": "ما معنى كلمة «proud» في هذا السياق؟",
   "options": [
-   "worried about children",
+   "worried about their children",
    "pleased with an achievement",
    "angry at failure",
    "surprised by news"
   ],
   "answer": "pleased with an achievement",
   "explainAr": "يخبرون الجميع بالإنجاز برضا كبير، فهم فخورون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "فخور"
  },
  {
   "id": "NEW-guess-word-143",
@@ -36303,7 +36445,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: rude",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "It is rude to interrupt people while they are speaking. Polite people wait for their turn.",
@@ -36316,7 +36458,8 @@
   ],
   "answer": "impolite and offensive",
   "explainAr": "مقاطعة المتحدث عكس الأدب، فهي وقحة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "وقح غير مهذب"
  },
  {
   "id": "NEW-guess-word-144",
@@ -36338,7 +36481,8 @@
   ],
   "answer": "content and having enough",
   "explainAr": "لا يريد مزيدًا من الطعام وهو مكتفٍ، فهو شبعان راضٍ.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "راضٍ مكتفٍ"
  },
  {
   "id": "NEW-guess-word-145",
@@ -36360,7 +36504,8 @@
   ],
   "answer": "important and not for joking",
   "explainAr": "ليست مزحة وقد تغلق الشركة، فهي مشكلة خطيرة جدية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "جدي خطير"
  },
  {
   "id": "NEW-guess-word-146",
@@ -36369,7 +36514,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: accept",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "She decided to accept the job offer and signed the contract. She said yes to the company's proposal.",
@@ -36382,7 +36527,8 @@
   ],
   "answer": "agree to take something",
   "explainAr": "وقّعت العقد وقالت نعم للعرض، فقد قبلت الوظيفة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يقبل"
  },
  {
   "id": "NEW-guess-word-147",
@@ -36404,7 +36550,8 @@
   ],
   "answer": "succeed in reaching something",
   "explainAr": "النجاح والوصول إلى الهدف بالعمل الجاد، أي تحقيقه.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يحقق وينجز"
  },
  {
   "id": "NEW-guess-word-148",
@@ -36426,7 +36573,8 @@
   ],
   "answer": "have enough money for something",
   "explainAr": "تكلف أكثر مما ادخروه، فلا يستطيعون تحمّل ثمنها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يستطيع تحمل الثمن"
  },
  {
   "id": "NEW-guess-word-149",
@@ -36443,12 +36591,13 @@
   "options": [
    "tell people officially",
    "hide from people",
-   "write in a notebook",
+   "write it down in a notebook",
    "ask people about"
   ],
   "answer": "tell people officially",
   "explainAr": "سيخبر جميع الطلاب رسميًا بالنتائج، أي يعلنها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يعلن"
  },
  {
   "id": "NEW-guess-word-150",
@@ -36470,7 +36619,8 @@
   ],
   "answer": "say sorry for something",
   "explainAr": "قال إنه آسف ووعد بعدم التكرار، فقد اعتذر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يعتذر"
  },
  {
   "id": "NEW-guess-word-151",
@@ -36492,7 +36642,8 @@
   ],
   "answer": "formally request something",
   "explainAr": "ترسل نماذجها ودرجاتها طلبًا رسميًا للمنحة، أي تتقدم لها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتقدم بطلب رسمي"
  },
  {
   "id": "NEW-guess-word-152",
@@ -36508,13 +36659,14 @@
   "promptAr": "ما معنى كلمة «argue» في هذا السياق؟",
   "options": [
    "talk quietly with someone",
-   "laugh together with someone",
+   "laugh together with other people",
    "work together with someone",
    "disagree angrily with someone"
   ],
   "answer": "disagree angrily with someone",
   "explainAr": "يصرخان ولا يتفقان أبدًا، فهما يتشاجران ويتجادلان.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتجادل ويتشاجر"
  },
  {
   "id": "NEW-guess-word-153",
@@ -36536,7 +36688,8 @@
   ],
   "answer": "put things in order",
   "explainAr": "ضع الكراسي مرتبة في دائرة، أي رتّبها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يرتب وينظم"
  },
  {
   "id": "NEW-guess-word-154",
@@ -36558,7 +36711,8 @@
   ],
   "answer": "be present at something",
   "explainAr": "الحضور كل يوم وعكسه الغياب، أي يحضر الدروس.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يحضر"
  },
  {
   "id": "NEW-guess-word-155",
@@ -36576,11 +36730,12 @@
    "push something away",
    "hide something from view",
    "draw something towards itself",
-   "protect something from harm"
+   "protect something from any harm"
   ],
   "answer": "draw something towards itself",
   "explainAr": "يأتي النحل منجذبًا للألوان والرائحة، فالأزهار تجذبه.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يجذب"
  },
  {
   "id": "NEW-guess-word-156",
@@ -36602,7 +36757,8 @@
   ],
   "answer": "act in a proper way",
   "explainAr": "الاستماع وعدم الشجار تصرف سليم، أي يحسنون السلوك.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يحسن السلوك"
  },
  {
   "id": "NEW-guess-word-157",
@@ -36624,7 +36780,8 @@
   ],
   "answer": "be owned by someone",
   "explainAr": "الكتاب لأختها ويجب إعادته لصاحبته، فهو يخصها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يخص أو يعود إلى"
  },
  {
   "id": "NEW-guess-word-158",
@@ -36646,7 +36803,8 @@
   ],
   "answer": "say someone is responsible for a fault",
   "explainAr": "يقول ليست غلطتي ولم أكن بالبيت، فلا تلومني.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يلوم"
  },
  {
   "id": "NEW-guess-word-159",
@@ -36662,13 +36820,14 @@
   "promptAr": "ما معنى كلمة «bother» في هذا السياق؟",
   "options": [
    "help someone study",
-   "visit someone at home",
+   "visit someone at their home",
    "disturb or annoy someone",
    "call someone by phone"
   ],
   "answer": "disturb or annoy someone",
   "explainAr": "الموسيقى الصاخبة تزعجه وتمنع التركيز، فلا تضايقه.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يزعج ويضايق"
  },
  {
   "id": "NEW-guess-word-160",
@@ -36684,13 +36843,14 @@
   "promptAr": "ما معنى كلمة «cancel» في هذا السياق؟",
   "options": [
    "move a planned event",
-   "enjoy a planned event",
+   "enjoy a planned event together",
    "prepare for an event",
    "call off a planned event"
   ],
   "answer": "call off a planned event",
   "explainAr": "أُلغيت الخطة ولم يذهب أحد بسبب المطر، أي ألغوا النزهة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يلغي"
  },
  {
   "id": "NEW-guess-word-161",
@@ -36699,20 +36859,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: celebrate",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "We celebrate her birthday every year with a cake, music, and friends. It is a happy party for the occasion.",
   "promptAr": "ما معنى كلمة «celebrate» في هذا السياق؟",
   "options": [
    "mark a happy occasion with a party",
-   "remember a sad event quietly",
+   "remember a sad event quietly together",
    "prepare food for guests",
    "buy gifts for someone"
   ],
   "answer": "mark a happy occasion with a party",
   "explainAr": "كعكة وموسيقى وأصدقاء في حفلة سعيدة، أي يحتفلون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يحتفل"
  },
  {
   "id": "NEW-guess-word-162",
@@ -36734,7 +36895,8 @@
   ],
   "answer": "test someone's ability",
   "explainAr": "سيختبر قوتهم ومهارتهم إلى الحد الأقصى، أي يتحداهم.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتحدى ويختبر القدرة"
  },
  {
   "id": "NEW-guess-word-163",
@@ -36756,7 +36918,8 @@
   ],
   "answer": "gather and keep things",
   "explainAr": "يجمع مئات العملات ويحتفظ بها في ألبوم، أي يقتنيها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يجمع ويقتني"
  },
  {
   "id": "NEW-guess-word-164",
@@ -36771,14 +36934,15 @@
   "promptEn": "Please compare the two phones before buying. Look at their prices and features to see how they differ.",
   "promptAr": "ما معنى كلمة «compare» في هذا السياق؟",
   "options": [
-   "choose the cheaper thing",
+   "choose whichever thing is cheaper",
    "repair a broken thing",
    "describe one thing only",
    "examine how things differ"
   ],
   "answer": "examine how things differ",
   "explainAr": "انظر للأسعار والمزايا لترى الاختلاف، أي قارن بينهما.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يقارن"
  },
  {
   "id": "NEW-guess-word-165",
@@ -36800,7 +36964,8 @@
   ],
   "answer": "try to win against others",
   "explainAr": "كل فريق يحاول هزيمة الباقين والفوز، أي يتنافسون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتنافس"
  },
  {
   "id": "NEW-guess-word-166",
@@ -36822,7 +36987,8 @@
   ],
   "answer": "say you are unhappy about something",
   "explainAr": "يخبرون المدير بعدم رضاهم عن الخدمة، أي يشتكون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشتكي"
  },
  {
   "id": "NEW-guess-word-167",
@@ -36844,7 +37010,8 @@
   ],
   "answer": "join things together",
   "explainAr": "صل الطابعة بالحاسوب بالكابل ليعملا معًا، أي وصّلها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يوصل ويربط"
  },
  {
   "id": "NEW-guess-word-168",
@@ -36859,14 +37026,15 @@
   "promptEn": "Please consider my offer carefully before deciding. Think about it for a few days, then give me your answer.",
   "promptAr": "ما معنى كلمة «consider» في هذا السياق؟",
   "options": [
-   "accept something immediately",
+   "agree to accept something at once",
    "refuse something politely",
    "forget about something",
    "think carefully about something"
   ],
   "answer": "think carefully about something",
   "explainAr": "فكّر فيه أيامًا قبل القرار، أي خذه بعين الاعتبار.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يفكر بعناية"
  },
  {
   "id": "NEW-guess-word-169",
@@ -36882,13 +37050,14 @@
   "promptAr": "ما معنى كلمة «contain» في هذا السياق؟",
   "options": [
    "have something inside",
-   "be made of something",
+   "be made out of something else",
    "be sent to someone",
    "be locked with a key"
   ],
   "answer": "have something inside",
   "explainAr": "داخله خمسون رسالة قديمة، فهو يحتوي عليها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يحتوي"
  },
  {
   "id": "NEW-guess-word-170",
@@ -36910,7 +37079,8 @@
   ],
   "answer": "have power to limit or direct",
   "explainAr": "يضعون حدودًا ويقررون المسموح، أي يتحكمون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتحكم"
  },
  {
   "id": "NEW-guess-word-171",
@@ -36919,7 +37089,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: decide",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "We must decide today whether to travel by bus or train. Choose one and tell everyone the final choice.",
@@ -36932,7 +37102,8 @@
   ],
   "answer": "make a choice",
   "explainAr": "اختيار نهائي بين الحافلة والقطار، أي يقررون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يقرر"
  },
  {
   "id": "NEW-guess-word-172",
@@ -36954,7 +37125,8 @@
   ],
   "answer": "become less in amount",
   "explainAr": "سيكلف أقل مما الآن، أي ستنخفض الأسعار.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ينقص وينخفض"
  },
  {
   "id": "NEW-guess-word-173",
@@ -36963,7 +37135,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: deliver",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "The postman will deliver the parcel to your house tomorrow. He brings packages to people's doors.",
@@ -36976,7 +37148,8 @@
   ],
   "answer": "bring something to someone",
   "explainAr": "يحمل الطرود إلى بيوت الناس، أي يسلّمها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يسلّم ويوصل"
  },
  {
   "id": "NEW-guess-word-174",
@@ -36998,7 +37171,8 @@
   ],
   "answer": "rely on someone for support",
   "explainAr": "يعتمدون عليهم في كل ما يحتاجونه، أي يعتمدون.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يعتمد"
  },
  {
   "id": "NEW-guess-word-175",
@@ -37007,7 +37181,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: describe",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Can you describe the lost bag? Tell me its colour, size, and shape so I can recognise it.",
@@ -37020,7 +37194,8 @@
   ],
   "answer": "say what something is like",
   "explainAr": "اذكر اللون والحجم والشكل، أي صِف الحقيبة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يصف"
  },
  {
   "id": "NEW-guess-word-176",
@@ -37042,7 +37217,8 @@
   ],
   "answer": "damage something completely",
   "explainAr": "لن يبقى إلا الرماد، أي ستدمر النار البيت.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يدمر"
  },
  {
   "id": "NEW-guess-word-177",
@@ -37064,7 +37240,8 @@
   ],
   "answer": "create and improve something over time",
   "explainAr": "يختبرون أفكارًا لسنوات حتى يجهز العلاج، أي يطوّرون أدوية.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يطور"
  },
  {
   "id": "NEW-guess-word-178",
@@ -37086,7 +37263,8 @@
   ],
   "answer": "vanish from sight",
   "explainAr": "كانت في يده ثم اختفت، أي تختفي عن النظر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يختفي"
  },
  {
   "id": "NEW-guess-word-179",
@@ -37102,13 +37280,14 @@
   "promptAr": "ما معنى كلمة «discuss» في هذا السياق؟",
   "options": [
    "decide something alone",
-   "write something quickly",
+   "write something down very quickly",
    "talk about something together",
    "forget about something"
   ],
   "answer": "talk about something together",
   "explainAr": "نتحدث عن التفاصيل ونسمع الآراء، أي نناقش الخطة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يناقش"
  },
  {
   "id": "NEW-guess-word-180",
@@ -37117,7 +37296,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: divide",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Please divide the cake into eight equal pieces so each child gets the same amount. Make sure every piece is exactly the same size.",
@@ -37130,7 +37309,8 @@
   ],
   "answer": "split into parts",
   "explainAr": "اقسمها ثماني قطع متساوية، أي قسّم الكعكة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يقسم"
  },
  {
   "id": "NEW-guess-word-181",
@@ -37152,7 +37332,8 @@
   ],
   "answer": "feel unsure about something",
   "explainAr": "دائمًا متأخر وغير متأكد من حضوره، أي يشك.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشك"
  },
  {
   "id": "NEW-guess-word-182",
@@ -37174,7 +37355,8 @@
   ],
   "answer": "receive money for work",
   "explainAr": "راتبها من عملها يدفع الطعام والإيجار، أي تكسب المال.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يكسب"
  },
  {
   "id": "NEW-guess-word-183",
@@ -37196,7 +37378,8 @@
   ],
   "answer": "give confidence and support",
   "explainAr": "يمنحونهم الثقة ويقولون لا تخجلوا، أي يشجعونهم.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشجع"
  },
  {
   "id": "NEW-guess-word-184",
@@ -37218,7 +37401,8 @@
   ],
   "answer": "give one thing and take another",
   "explainAr": "يعيد هذا ويأخذ آخر بدلًا منه، أي يستبدل القميص.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يستبدل ويتبادل"
  },
  {
   "id": "NEW-guess-word-185",
@@ -37234,13 +37418,14 @@
   "promptAr": "ما معنى كلمة «expect» في هذا السياق؟",
   "options": [
    "think something will happen",
-   "hope something will happen",
+   "hope that something will happen",
    "fear something will happen",
    "plan something carefully"
   ],
   "answer": "think something will happen",
   "explainAr": "النشرة تقول إنه سيمطر شبه مؤكد، أي نتوقع المطر.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتوقع"
  },
  {
   "id": "NEW-guess-word-186",
@@ -37262,7 +37447,8 @@
   ],
   "answer": "make something clear to understand",
   "explainAr": "قل بوضوح كيف تعمل القاعدة ليفهمها، أي اشرحها.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشرح"
  },
  {
   "id": "NEW-guess-word-187",
@@ -37280,11 +37466,12 @@
    "hide feelings from others",
    "control feelings in public",
    "show thoughts or feelings in words",
-   "share feelings with friends only"
+   "share feelings only with close friends"
   ],
   "answer": "show thoughts or feelings in words",
   "explainAr": "يريد قول امتنانه بالكلمات، أي يعبّر عن مشاعره.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يعبّر"
  },
  {
   "id": "NEW-guess-word-188",
@@ -37293,7 +37480,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: fail",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "If you do not study, you may fail the exam. You need at least fifty marks to pass.",
@@ -37306,7 +37493,8 @@
   ],
   "answer": "not succeed in something",
   "explainAr": "عكسه النجاح بدرجة خمسين على الأقل، أي يرسب.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يرسب ويفشل"
  },
  {
   "id": "NEW-guess-word-189",
@@ -37322,13 +37510,14 @@
   "promptAr": "ما معنى كلمة «fetch» في هذا السياق؟",
   "options": [
    "go and bring something back",
-   "look for something lost",
+   "look everywhere for something lost",
    "put something away",
    "buy something new"
   ],
   "answer": "go and bring something back",
   "explainAr": "اذهب وخذها وأحضرها إليّ، أي اجلب النظارة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يجلب ويحضر"
  },
  {
   "id": "NEW-guess-word-190",
@@ -37345,12 +37534,13 @@
   "options": [
    "finish something quickly",
    "give full attention to something",
-   "share something with others",
+   "share something with other people",
    "think about many things"
   ],
   "answer": "give full attention to something",
   "explainAr": "أعطِ كل انتباهك للمهمة، أي ركّز على عملك.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يركز"
  },
  {
   "id": "NEW-guess-word-191",
@@ -37359,7 +37549,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: forget",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Do not forget your keys when you leave. Remember to take them, or you cannot open the door.",
@@ -37372,7 +37562,8 @@
   ],
   "answer": "fail to remember something",
   "explainAr": "تذكّر أخذها وعكس ذلك النسيان، أي لا تنسَ.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "ينسى"
  },
  {
   "id": "NEW-guess-word-192",
@@ -37381,20 +37572,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: freeze",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Water will freeze if you leave it outside on a very cold night. It turns into solid ice.",
   "promptAr": "ما معنى كلمة «freeze» في هذا السياق؟",
   "options": [
-   "boil and become steam",
+   "boil and turn into steam",
    "evaporate into air",
    "flow more quickly",
    "turn into ice from cold"
   ],
   "answer": "turn into ice from cold",
   "explainAr": "يتحول إلى جليد صلب في البرد، أي يتجمد.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتجمد"
  },
  {
   "id": "NEW-guess-word-193",
@@ -37410,13 +37602,14 @@
   "promptAr": "ما معنى كلمة «frighten» في هذا السياق؟",
   "options": [
    "make someone afraid",
-   "make someone laugh",
+   "make someone laugh out loud",
    "wake someone up",
    "hurt someone badly"
   ],
   "answer": "make someone afraid",
   "explainAr": "الضوضاء تخيفهم وتبكيهم، أي يرعب الأطفال.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يخيف ويرعب"
  },
  {
   "id": "NEW-guess-word-194",
@@ -37438,7 +37631,8 @@
   ],
   "answer": "get more of something",
   "explainAr": "كل عمل يضيف لمعرفتك وقدرتك، أي تكتسب خبرة.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يكتسب"
  },
  {
   "id": "NEW-guess-word-195",
@@ -37447,7 +37641,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: guess",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Can you guess my age? Try to say a number even though you do not know for certain.",
@@ -37460,7 +37654,8 @@
   ],
   "answer": "try to answer without knowing",
   "explainAr": "حاول قول رقم دون معرفة مؤكدة، أي خمّن.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يخمن"
  },
  {
   "id": "NEW-guess-word-196",
@@ -37475,14 +37670,15 @@
   "promptEn": "She can handle difficult customers calmly. She deals with their complaints without losing her temper.",
   "promptAr": "ما معنى كلمة «handle» في هذا السياق؟",
   "options": [
-   "avoid something completely",
+   "completely avoid doing something",
    "serve something quickly",
    "listen to someone politely",
    "deal with something successfully"
   ],
   "answer": "deal with something successfully",
   "explainAr": "تتعامل مع الشكاوى دون فقدان أعصابها، أي تتعامل بنجاح.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتعامل بنجاح"
  },
  {
   "id": "NEW-guess-word-197",
@@ -37491,20 +37687,21 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: imagine",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Close your eyes and imagine a beach with blue sea and warm sand. Picture it in your mind.",
   "promptAr": "ما معنى كلمة «imagine» في هذا السياق؟",
   "options": [
    "picture something in your mind",
-   "remember something clearly",
+   "remember something very clearly",
    "describe something aloud",
    "dream while sleeping"
   ],
   "answer": "picture something in your mind",
   "explainAr": "تصوّر الشاطئ في ذهنك، أي تخيّل.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يتخيل"
  },
  {
   "id": "NEW-guess-word-198",
@@ -37513,7 +37710,7 @@
   "type": "Guess the Word from Context",
   "titleEn": "Guess the word: include",
   "titleAr": "خمّن الكلمة من السياق",
-  "cefr": "B1",
+  "cefr": "A2",
   "difficulty": "easy",
   "skill": "Reading",
   "promptEn": "Does the price include breakfast? Yes, the morning meal is part of the total cost, so you pay nothing extra.",
@@ -37526,7 +37723,8 @@
   ],
   "answer": "have as part of the whole",
   "explainAr": "الإفطار جزء من السعر الكلي بلا زيادة، أي يشمل.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يشمل"
  },
  {
   "id": "NEW-guess-word-199",
@@ -37548,7 +37746,8 @@
   ],
   "answer": "become greater in number",
   "explainAr": "سيكبر العدد بولادات ووافدين، أي سيزداد السكان.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يزداد"
  },
  {
   "id": "NEW-guess-word-200",
@@ -37566,11 +37765,12 @@
    "invite people to dinner",
    "describe people in detail",
    "send people a message",
-   "present people to each other first time"
+   "present people to each other for the first time"
   ],
-  "answer": "present people to each other first time",
+  "answer": "present people to each other for the first time",
   "explainAr": "يقدّمهما لبعضهما أول مرة، أي يعرّف بهما.",
-  "time": "1 دقيقة"
+  "time": "1 دقيقة",
+  "meaningAr": "يعرّف ويقدّم"
  },
  {
   "id": "NEW-guess-word-201",
