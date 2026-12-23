@@ -300,7 +300,11 @@
     [/\b(he|she|it) (\w+s) and (say|smile|laugh|cry|talk|walk|look|ask|answer|call)\b/gi, function(m,p,a,v){return p+" "+a+" and "+v.toLowerCase()+"s";}, "الفعل الثاني بعد and يأخذ s أيضًا مع he/she/it (he smiles and says)"],
     [/\b(say|says|said) joke\b/gi, function(m,v){return ({say:"tell a joke",says:"tells a joke",said:"told a joke"})[v.toLowerCase()];}, "نقول tell a joke لا say joke"],
     [/\b(try|tries|tried|want|wants|need|needs) be\b/gi, "$1 to be", "بعد try/want/need نحتاج to قبل be (try to be nice)"],
-    [/\b(everyone|everybody|someone|somebody|nobody) (laugh|smile|cry|say|talk|walk|look|ask|answer|call|know|think|feel|want|need|like|love|work|live|speak|come|go)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع everyone/someone الفعل يأخذ s (everyone laughs)"]
+    [/\b(everyone|everybody|someone|somebody|nobody) (laugh|smile|cry|say|talk|walk|look|ask|answer|call|know|think|feel|want|need|like|love|work|live|speak|come|go)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع everyone/someone الفعل يأخذ s (everyone laughs)"],
+    // Run 45: correction itself was a run-on — "He smiles and tells
+    // a joke he will try to be nice like him, everyone laughs."
+    [/\b(tells|told) a joke (he|she|they|we|i) (will|would|can|could)\b/gi, "$1 a joke, and $2 $3", "جملتان تحتاجان رابطًا: tells a joke, and he will try — لا نلصقهما بلا رابط"],
+    [/\b(nice|kind|friendly) like (him|her|them)\b/gi, "$1 to $2", "نقول be nice to him — لا be nice like him"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

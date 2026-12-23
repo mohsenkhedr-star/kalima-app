@@ -947,7 +947,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company" };
           var canonSyn = function (t) {
             // Optional "that" after reporting verbs and subjunctive
             // "should" after suggest/recommend/... are the same sentence
@@ -1029,6 +1029,20 @@
               .replace(/\bhave to\b/g, "must").replace(/\bhas to\b/g, "must")
               .replace(/\b(maths|math) is the subject i like (most|best)\b/g, "my favorite subject is math")
               .replace(/\bmaths\b/g, "math")
+              // Run 45 P0: "As a child, I lived in Cairo." 7% and
+              // "He's been working for this firm since graduating."
+              // 11% < broken "He have work..." 44%. Childhood-time
+              // and since-gerund paraphrases are the same sentence.
+              .replace(/\bused to live\b/g, "lived")
+              .replace(/\bwhen (i|he|she) was a child\b/g, "as a child")
+              .replace(/\bwhen (you|we|they) were children\b/g, "as children")
+              .replace(/\bwhen (i|he|she|you|we|they) (was|were) young\b/g, "as a child")
+              .replace(/\bin my childhood\b/g, "as a child")
+              .replace(/\bworking for (this|that|the|a|an)\b/g, "working in $1")
+              .replace(/\bwork for (this|that|the|a|an)\b/g, "work in $1")
+              .replace(/\bsince (i|you|he|she|we|they) graduated\b/g, "since graduated")
+              .replace(/\bsince graduating\b/g, "since graduated")
+              .replace(/\bsince graduation\b/g, "since graduated")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1118,6 +1132,11 @@
             if (/\b(cannot|can|could|must|should|would|will|may|might) to\b/.test(nt)) gramWarn.push("الأفعال المساعدة (can/must) لا يتبعها to: can speak لا can to speak.");
             if (/\b(do not|does not|did not) must\b/.test(nt)) gramWarn.push("النفي من must هو must not — لا توجد صيغة don't must.");
             if (/\bof (my|your|our|their|her) *$/.test(nt)) gramWarn.push("بعد of نستخدم ضمير الملكية المستقل: a friend of mine لا of my.");
+            // Run 45: "He have work ... since he graduates" 44%
+            // outscored the correct paraphrase at 11%.
+            if (/\b(he|she|it) have\b/.test(nt)) gramWarn.push("مع he/she/it نقول has لا have (he has been working).");
+            if (/\bhave (work|go|come|live|study|teach|play|speak|read|write|eat|drink|sleep|run|swim|drive|sing|dance|cook|walk|talk|watch|listen|learn|help|start|finish|visit|travel)\b/.test(nt)) gramWarn.push("بعد have/has نحتاج التصريف الثالث أو been + فعل-ing: has been working — لا نقول have work.");
+            if (/\bsince (he|she|it) (graduates|leaves|comes|goes|starts|finishes|arrives|moves)\b/.test(nt)) gramWarn.push("بعد since نستخدم الماضي لبداية المدة: since he graduated — لا المضارع graduates.");
             // Run 42: opposite meaning ("is not mine" for "is mine")
             // scored 69% on word overlap. Polarity flip caps low.
             var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)); };
