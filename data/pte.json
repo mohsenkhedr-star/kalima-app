@@ -723,65 +723,65 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Remembering, apologising and showing thanks",
-  "titleAr": "اكتب مقال قصير",
-  "promptEn": "Some people think learning English through real-life dialogues like “Making up for a missed favour” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "titleAr": "التذكّر والاعتذار وإظهار الامتنان",
+  "promptEn": "Some people think learning English through real-life dialogues like “Remembering, apologising and showing thanks” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: التذكّر والاعتذار وإظهار الامتنان ناقش الرأيين واذكر رأيك مع أمثلة.",
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-047",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Everyday idioms and Australian English",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "التعابير اليومية والإنجليزية الأسترالية",
   "promptEn": "Some people think learning English through real-life dialogues like “Everyday idioms and Australian English” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: التعابير اليومية والإنجليزية الأسترالية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-048",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Disagreement, anger and difficult conversations",
-  "titleAr": "اكتب مقال قصير",
-  "promptEn": "Some people think learning English through real-life dialogues like “A quieter time” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "titleAr": "الخلاف والغضب والمحادثات الصعبة",
+  "promptEn": "Some people think learning English through real-life dialogues like “Disagreement, anger and difficult conversations” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الخلاف والغضب والمحادثات الصعبة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-049",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Starting a real conversation",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "بدء محادثة حقيقية",
   "promptEn": "Some people think learning English through real-life dialogues like “Starting a real conversation” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: بدء محادثة حقيقية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-050",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Travel",
-  "titleAr": "اكتب مقال قصير",
-  "promptEn": "Some people think learning English through real-life dialogues like “When Things Go Wrong” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "titleAr": "السفر",
+  "promptEn": "Some people think learning English through real-life dialogues like “Travel” is the best way to become fluent. Others prefer grammar books. Discuss both views and give your opinion (200-300 words).",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: السفر ناقش الرأيين واذكر رأيك مع أمثلة.",
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-051",
@@ -2568,73 +2568,73 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Learning a second language early",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تعلّم لغة ثانية في سن مبكرة",
   "promptEn": "Some people think children should start learning a second language at primary school. Others think it is better to wait until high school. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تعلّم لغة ثانية في سن مبكرة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-147",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Working from home",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العمل من المنزل",
   "promptEn": "Many people now work from home for most of the week. Do the advantages of working from home outweigh the disadvantages? Give reasons for your answer and include examples from your own experience (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العمل من المنزل هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-148",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Free public transport",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "وسائل النقل العام المجانية",
   "promptEn": "Some people believe that public transport should be free for everyone. To what extent do you agree or disagree? Give reasons for your answer and include examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: وسائل النقل العام المجانية إلى أي مدى توافق أو تختلف؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-149",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Young people and phones",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الشباب والهواتف",
   "promptEn": "In many countries, young people spend too much time on their phones. What are the causes of this, and what solutions can you suggest? Give reasons for your answer and include examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الشباب والهواتف اذكر الأسباب والحلول مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
   "skill": "Writing",
   "time": "20 min",
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-150",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Learning English abroad",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تعلّم الإنجليزية في الخارج",
   "promptEn": "Some people think that the best way to learn English is to live in an English-speaking country. Others believe you can learn it just as well at home. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تعلّم الإنجليزية في الخارج ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -4788,9 +4788,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should university be free?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تكون الجامعة مجانية؟",
   "promptEn": "Some people believe that university education should be free for all students, while others think students should pay for their own studies. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تكون الجامعة مجانية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -4805,7 +4805,7 @@
    "education"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -4813,9 +4813,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is social media good for society?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل وسائل التواصل الاجتماعي مفيدة للمجتمع؟",
   "promptEn": "Social media has changed the way people communicate and get news. Some people think it has made society better, while others think it has made it worse. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل وسائل التواصل الاجتماعي مفيدة للمجتمع؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -4830,17 +4830,17 @@
    "online"
   ],
   "minWords": 150,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-268",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should children do sport every day?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يمارس الأطفال الرياضة كل يوم؟",
   "promptEn": "Some people think children should do sport every day at school. Others think school should focus on academic subjects. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يمارس الأطفال الرياضة كل يوم؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -4855,17 +4855,17 @@
    "study"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-269",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Are exams the best way to test students?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الامتحانات أفضل طريقة لاختبار الطلاب؟",
   "promptEn": "Some people think exams are the best way to test what students have learned. Others believe there are better ways to assess students. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الامتحانات أفضل طريقة لاختبار الطلاب؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -4888,9 +4888,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should cars be banned from city centres?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب منع السيارات من مراكز المدن؟",
   "promptEn": "Some cities have banned cars from their centres to reduce pollution and traffic. Do the advantages of this outweigh the disadvantages? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب منع السيارات من مراكز المدن؟ هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -4905,7 +4905,7 @@
    "transport"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -6662,9 +6662,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to live in the city or the countryside?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأفضل العيش في المدينة أم في الريف؟",
   "promptEn": "Some people prefer to live in a big city, while others prefer to live in the countryside. Discuss the advantages and disadvantages of both and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأفضل العيش في المدينة أم في الريف؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -6679,17 +6679,17 @@
    "work"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-367",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should everyone learn to cook?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يتعلّم الجميع الطبخ؟",
   "promptEn": "Some people think everyone should learn to cook. Others think it is a waste of time when food can be bought ready-made. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يتعلّم الجميع الطبخ؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -6712,9 +6712,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Do video games help or harm children?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل تساعد ألعاب الفيديو الأطفال أم تضرّهم؟",
   "promptEn": "Many children spend a lot of time playing video games. Some people think games help children learn, while others think they are harmful. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل تساعد ألعاب الفيديو الأطفال أم تضرّهم؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -6737,9 +6737,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should plastic bags be banned everywhere?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب حظر الأكياس البلاستيكية في كل مكان؟",
   "promptEn": "Plastic bags cause serious harm to the environment. Some people think they should be banned everywhere. To what extent do you agree or disagree? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب حظر الأكياس البلاستيكية في كل مكان؟ إلى أي مدى توافق أو تختلف؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -6762,9 +6762,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is tourism good for local people?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل السياحة مفيدة للسكان المحليين؟",
   "promptEn": "Tourism brings money to many places, but it can also cause problems for local people. Do the advantages of tourism outweigh the disadvantages? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل السياحة مفيدة للسكان المحليين؟ هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -6779,8 +6779,8 @@
    "jobs"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-371",
@@ -8543,9 +8543,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should animals be kept in zoos?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب إبقاء الحيوانات في حدائق الحيوان؟",
   "promptEn": "Some people think zoos are good because they protect animals and teach children about nature. Others think it is cruel to keep animals in cages. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب إبقاء الحيوانات في حدائق الحيوان؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -8568,9 +8568,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to study alone or in a group?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأفضل المذاكرة منفردًا أم في مجموعة؟",
   "promptEn": "Some students prefer to study alone, while others prefer to study in a group. Discuss the advantages and disadvantages of both and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأفضل المذاكرة منفردًا أم في مجموعة؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -8585,17 +8585,17 @@
    "friends"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-468",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should school start later in the morning?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تبدأ المدرسة في وقت متأخر صباحًا؟",
   "promptEn": "Some people think school should start later in the morning because teenagers need more sleep. Others think the current times are fine. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تبدأ المدرسة في وقت متأخر صباحًا؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -8618,9 +8618,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Do rich countries have a duty to help poor countries?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل على الدول الغنية واجب مساعدة الدول الفقيرة؟",
   "promptEn": "Some people think rich countries have a duty to help poor countries with money and aid. Others think each country should look after itself. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل على الدول الغنية واجب مساعدة الدول الفقيرة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -8635,17 +8635,17 @@
    "aid"
   ],
   "minWords": 150,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-470",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should employees work four days a week?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يعمل الموظفون 4 أيام في الأسبوع؟",
   "promptEn": "Some companies now let their workers work four days a week instead of five, with the same pay. Do the advantages of this outweigh the disadvantages? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يعمل الموظفون 4 أيام في الأسبوع؟ هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -8660,8 +8660,8 @@
    "pay"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-471",
@@ -10417,9 +10417,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to buy or rent a house?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأفضل شراء منزل أم استئجاره؟",
   "promptEn": "Some people think it is better to buy a house, while others think renting is better. Discuss the advantages and disadvantages of both and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأفضل شراء منزل أم استئجاره؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -10442,9 +10442,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should children learn a musical instrument?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يتعلّم الأطفال آلة موسيقية؟",
   "promptEn": "Some parents think all children should learn to play a musical instrument. Others think children should choose their own activities. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يتعلّم الأطفال آلة موسيقية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -10459,17 +10459,17 @@
    "school"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-568",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Are books better than films?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الكتب أفضل من الأفلام؟",
   "promptEn": "Some people think books are better than films because they use the imagination more. Others think films are more entertaining and easier to enjoy. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الكتب أفضل من الأفلام؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -10484,17 +10484,17 @@
    "imagination"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-569",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should the government pay people to exercise?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تدفع الحكومة للناس لممارسة الرياضة؟",
   "promptEn": "Some people think the government should pay people to exercise, to make the country healthier. Others think people should take responsibility for their own health. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تدفع الحكومة للناس لممارسة الرياضة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -10509,17 +10509,17 @@
    "fit"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-570",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to travel alone or with friends?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأفضل السفر منفردًا أم مع الأصدقاء؟",
   "promptEn": "Some people prefer to travel alone, while others prefer to travel with friends or family. Discuss the advantages and disadvantages of both and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأفضل السفر منفردًا أم مع الأصدقاء؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -10534,8 +10534,8 @@
    "holiday"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-571",
@@ -12310,9 +12310,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should fast food advertising be banned?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب حظر إعلانات الوجبات السريعة؟",
   "promptEn": "Fast food advertising encourages people, especially children, to eat unhealthy food. Some people think it should be banned. To what extent do you agree or disagree? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب حظر إعلانات الوجبات السريعة؟ إلى أي مدى توافق أو تختلف؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -12327,17 +12327,17 @@
    "eat"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-667",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Do older people have an easier life than young people?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل حياة كبار السن أسهل من حياة الشباب؟",
   "promptEn": "Some people think older people have an easier life than young people today. Others think young people have more opportunities. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل حياة كبار السن أسهل من حياة الشباب؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -12360,9 +12360,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should everyone learn a second language?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يتعلّم الجميع لغة ثانية؟",
   "promptEn": "Some people think everyone should learn a second language at school. Others think it is a waste of time for most people. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يتعلّم الجميع لغة ثانية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -12385,9 +12385,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is climate change the biggest problem of our time?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل تغيّر المناخ أكبر مشكلة في عصرنا؟",
   "promptEn": "Some people think climate change is the biggest problem the world faces today. Others think there are more urgent problems. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل تغيّر المناخ أكبر مشكلة في عصرنا؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -12402,17 +12402,17 @@
    "future"
   ],
   "minWords": 150,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-670",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should students wear a school uniform?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يرتدي الطلاب زيًا مدرسيًا موحدًا؟",
   "promptEn": "Some schools make students wear a uniform. Some people think uniforms are good, while others think students should wear what they like. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يرتدي الطلاب زيًا مدرسيًا موحدًا؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -12427,8 +12427,8 @@
    "children"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-671",
@@ -13856,9 +13856,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Working from home vs working in an office",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العمل من المنزل مقابل العمل في المكتب",
   "promptEn": "Many people now work from home, while others still go to an office every day. Discuss the advantages and disadvantages of working from home, and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العمل من المنزل مقابل العمل في المكتب ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -13880,9 +13880,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should university education be free?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يكون التعليم الجامعي مجانيًا؟",
   "promptEn": "Some people believe university education should be free for all students. Others think students should pay for their own degrees. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يكون التعليم الجامعي مجانيًا؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -13896,7 +13896,7 @@
    "fees"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -13904,9 +13904,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The best way to find a job",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أفضل طريقة للعثور على عمل",
   "promptEn": "Some people find jobs by applying online, while others rely on personal contacts and recommendations. Which method do you think is more effective for finding a good job? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أفضل طريقة للعثور على عمل اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -13920,17 +13920,17 @@
    "experience"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-749",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should shops be open on Sundays?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تفتح المتاجر أيام الأحد؟",
   "promptEn": "In many countries, shops are open seven days a week, including Sundays. Some people think this is convenient for customers, while others believe shop workers should have Sundays off. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تفتح المتاجر أيام الأحد؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -13944,17 +13944,17 @@
    "weekend"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-750",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Saving money for the future",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "ادّخار المال للمستقبل",
   "promptEn": "Some people save money regularly for the future, while others prefer to spend their income on enjoying life now. Which approach do you think is better? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: ادّخار المال للمستقبل اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -13968,8 +13968,8 @@
    "budget"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-751",
@@ -15789,9 +15789,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should employees work from home?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يعمل الموظفون من المنزل؟",
   "promptEn": "Some companies allow employees to work from home, while others require everyone to come to the office. Discuss the advantages and disadvantages of working from home, and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يعمل الموظفون من المنزل؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -15805,17 +15805,17 @@
    "productivity"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-847",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to rent or buy a house?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأفضل استئجار منزل أم شراؤه؟",
   "promptEn": "Some people prefer to rent a house, while others think buying a house is a better investment. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأفضل استئجار منزل أم شراؤه؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -15837,9 +15837,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The importance of saving money",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أهمية ادخار المال",
   "promptEn": "Many financial experts say young people should start saving money as early as possible. Do you agree or disagree? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أهمية ادخار المال إلى أي مدى توافق أو تختلف؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -15853,17 +15853,17 @@
    "emergency"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-849",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should students work part-time?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يعمل الطلاب بدوام جزئي؟",
   "promptEn": "Many university students work part-time while they study. Some people think this helps students gain experience and money, while others think it harms their studies. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يعمل الطلاب بدوام جزئي؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -15877,17 +15877,17 @@
    "money"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-850",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Advertising and children",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الإعلانات والأطفال",
   "promptEn": "Some people think advertising aimed at children should be banned, because children cannot tell the difference between advertising and real information. Others think parents should control what their children watch. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الإعلانات والأطفال ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -15901,8 +15901,8 @@
    "products"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-851",
@@ -17700,9 +17700,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should the minimum wage be raised?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب رفع الحد الأدنى للأجور؟",
   "promptEn": "Some people think the minimum wage should be raised to help low-paid workers, while others believe a higher minimum wage would cost jobs. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب رفع الحد الأدنى للأجور؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -17716,17 +17716,17 @@
    "businesses"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-947",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The best age to start a business",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أفضل سن لبدء مشروع تجاري",
   "promptEn": "Some people start a business when they are young, while others wait until they have years of work experience. Which do you think is better? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أفضل سن لبدء مشروع تجاري اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -17748,9 +17748,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should companies pay for staff training?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تدفع الشركات تكاليف تدريب موظفيها؟",
   "promptEn": "Some people believe companies should pay for their employees' training, while others think workers should pay for their own professional development. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تدفع الشركات تكاليف تدريب موظفيها؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -17764,17 +17764,17 @@
    "cost"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-949",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Online shopping vs shopping in stores",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "التسوق عبر الإنترنت مقابل التسوق في المتاجر",
   "promptEn": "More and more people buy things online instead of going to shops. Do the advantages of online shopping outweigh the disadvantages? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: التسوق عبر الإنترنت مقابل التسوق في المتاجر هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -17788,17 +17788,17 @@
    "convenient"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-950",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is job security more important than a high salary?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأمان الوظيفي أهم من الراتب المرتفع؟",
   "promptEn": "Some people prefer a secure job with a lower salary, while others prefer a high salary even if the job is less secure. Which do you think is more important? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأمان الوظيفي أهم من الراتب المرتفع؟ اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -19612,9 +19612,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should the working week be shorter?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يكون أسبوع العمل أقصر؟",
   "promptEn": "Some people believe the working week should be shorter than five days, while others think five days are necessary for businesses to succeed. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يكون أسبوع العمل أقصر؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -19628,17 +19628,17 @@
    "businesses"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1047",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The best way to save money",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أفضل طريقة لادخار المال",
   "promptEn": "Some people save money by cutting their spending, while others try to earn more money. Which approach do you think is more effective for building savings? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أفضل طريقة لادخار المال اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -19652,17 +19652,17 @@
    "budget"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1048",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should children learn about money at school?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يتعلم الأطفال إدارة المال في المدرسة؟",
   "promptEn": "Some people think schools should teach children how to manage money, while others believe parents should teach this at home. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يتعلم الأطفال إدارة المال في المدرسة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -19676,17 +19676,17 @@
    "budget"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1049",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to work for a large company or a small one?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الأفضل العمل في شركة كبيرة أم صغيرة؟",
   "promptEn": "Some people prefer to work for a large company, while others prefer a small business. Discuss the advantages and disadvantages of each, and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الأفضل العمل في شركة كبيرة أم صغيرة؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -19700,17 +19700,17 @@
    "career"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1050",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should governments help first-home buyers?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تساعد الحكومات مشتري المنزل الأول؟",
   "promptEn": "Many governments offer grants or tax discounts to people buying their first home. Some people think this help is necessary, while others believe it pushes house prices even higher. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تساعد الحكومات مشتري المنزل الأول؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -19724,7 +19724,7 @@
    "prices"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -21523,9 +21523,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should workers be paid more for night shifts?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يتقاضى عمال الورديات الليلية أجرًا أعلى؟",
   "promptEn": "Workers who work at night often receive extra pay, but some employers think night work should be paid the same as day work. Do you think night-shift workers deserve higher pay? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يتقاضى عمال الورديات الليلية أجرًا أعلى؟ اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -21547,9 +21547,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The advantages of starting a business young",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "مزايا بدء مشروع تجاري في سن مبكرة",
   "promptEn": "Some young people start their own business straight after school, while others prefer to work for someone else first. Discuss the advantages and disadvantages of starting a business at a young age, and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: مزايا بدء مشروع تجاري في سن مبكرة ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -21563,17 +21563,17 @@
    "school"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1148",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should the government control house prices?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تتحكم الحكومة في أسعار المنازل؟",
   "promptEn": "House prices in many cities are now so high that ordinary workers cannot afford to buy. Some people think the government should control prices, while others believe the market should decide. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تتحكم الحكومة في أسعار المنازل؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -21587,7 +21587,7 @@
    "buyers"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -21595,9 +21595,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is a university degree necessary for a good career?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الشهادة الجامعية ضرورية لمهنة جيدة؟",
   "promptEn": "Many people believe a university degree is essential for a successful career, while others think skills and experience matter more. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الشهادة الجامعية ضرورية لمهنة جيدة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -21611,7 +21611,7 @@
    "experience"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -21619,9 +21619,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The impact of technology on jobs",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تأثير التكنولوجيا على الوظائف",
   "promptEn": "Technology is changing the world of work: some jobs disappear, while new jobs appear. Do the advantages of technology in the workplace outweigh the disadvantages? Give reasons and examples (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تأثير التكنولوجيا على الوظائف هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -21635,7 +21635,7 @@
    "skills"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -23475,9 +23475,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should university be free?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تكون الجامعة مجانية؟",
   "promptEn": "Some people believe university education should be free for all students, while others think students should pay for their own degrees. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تكون الجامعة مجانية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -23491,7 +23491,7 @@
    "students"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -23499,9 +23499,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Are online degrees equal?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الشهادات عبر الإنترنت مساوية للشهادات التقليدية؟",
   "promptEn": "Online degrees are becoming more common. Some people think an online degree is equal in value to a degree earned on campus. Others disagree. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الشهادات عبر الإنترنت مساوية للشهادات التقليدية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -23523,9 +23523,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Taking a gap year",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أخذ سنة فاصلة قبل الجامعة",
   "promptEn": "Many students choose to take a gap year before starting university. Do the advantages of taking a gap year outweigh the disadvantages? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أخذ سنة فاصلة قبل الجامعة هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -23539,17 +23539,17 @@
    "experience"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1249",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Exams versus coursework",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الامتحانات مقابل الأعمال الدراسية",
   "promptEn": "Some universities assess students mainly through final exams, while others use coursework, essays and projects. Which method do you think is fairer and more effective? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الامتحانات مقابل الأعمال الدراسية اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -23563,7 +23563,7 @@
    "fair"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -23571,9 +23571,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Students working part-time",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "عمل الطلاب بدوام جزئي",
   "promptEn": "Many university students work part-time while they study. Some people think this helps students gain useful experience, while others think it harms their studies. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: عمل الطلاب بدوام جزئي ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -23587,8 +23587,8 @@
    "experience"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1251",
@@ -25366,9 +25366,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Funding scientific research",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تمويل البحث العلمي",
   "promptEn": "Governments spend large amounts of money on scientific research. Some people think this money is well spent, while others believe it should be used for more immediate needs, such as hospitals and schools. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تمويل البحث العلمي ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -25382,7 +25382,7 @@
    "funding"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -25390,9 +25390,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Animal testing",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "اختبار الأدوية على الحيوانات",
   "promptEn": "Testing new medicines on animals is a controversial issue. Some people argue that it is necessary to save human lives, while others say it is cruel and should be banned. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: اختبار الأدوية على الحيوانات ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -25406,17 +25406,17 @@
    "cruel"
   ],
   "minWords": 150,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-1348",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Teaching science to young children",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تدريس العلوم للأطفال الصغار",
   "promptEn": "Some people believe science should be taught in primary schools from a young age, while others think young children should focus on reading, writing and mathematics first. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تدريس العلوم للأطفال الصغار ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -25430,17 +25430,17 @@
    "education"
   ],
   "minWords": 150,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1349",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Genetic engineering",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الهندسة الوراثية",
   "promptEn": "Genetic engineering allows scientists to change the DNA of plants, animals and even human beings. Some people see great benefits, such as curing disease and growing better crops, while others fear serious risks. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الهندسة الوراثية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -25454,7 +25454,7 @@
    "risks"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -25462,9 +25462,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Sharing scientific research freely",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "مشاركة البحث العلمي بحرية",
   "promptEn": "Some people think scientists should share all their research freely with everyone, while others believe companies and universities have the right to keep discoveries secret for commercial reasons. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: مشاركة البحث العلمي بحرية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -25478,7 +25478,7 @@
    "discoveries"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -27290,9 +27290,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Social media — good or bad?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "وسائل التواصل الاجتماعي: جيدة أم سيئة؟",
   "promptEn": "Social media has become a major part of everyday life. Some people believe it brings people closer together, while others think it harms relationships and mental health. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: وسائل التواصل الاجتماعي: جيدة أم سيئة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -27306,7 +27306,7 @@
    "online"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -27314,9 +27314,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should children have smartphones?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يمتلك الأطفال هواتف ذكية؟",
   "promptEn": "Many children now have their own smartphones. Some parents think this is useful and necessary, while others believe children should not have a phone until they are older. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يمتلك الأطفال هواتف ذكية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -27330,17 +27330,17 @@
    "young"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1448",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Will AI take our jobs?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل سيأخذ الذكاء الاصطناعي وظائفنا؟",
   "promptEn": "Artificial intelligence and robots are expected to replace many jobs in the future. Some people welcome this change, while others fear it will cause serious unemployment. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل سيأخذ الذكاء الاصطناعي وظائفنا؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -27354,7 +27354,7 @@
    "future"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -27362,9 +27362,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Privacy versus convenience online",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الخصوصية مقابل الراحة عبر الإنترنت",
   "promptEn": "Online services are very convenient, but using them means sharing a great deal of personal information. Some people are happy to trade privacy for convenience, while others think privacy is more important. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الخصوصية مقابل الراحة عبر الإنترنت ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -27378,7 +27378,7 @@
    "convenience"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -27386,9 +27386,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is the internet making us less social?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجعلنا الإنترنت أقل اجتماعية؟",
   "promptEn": "Some people say the internet is making us less social, because people spend more time looking at screens than talking to each other. Others argue that the internet helps people connect more than ever before. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجعلنا الإنترنت أقل اجتماعية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -27402,8 +27402,8 @@
    "connect"
   ],
   "minWords": 150,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-1451",
@@ -29187,9 +29187,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Banning single-use plastic",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حظر البلاستيك أحادي الاستخدام",
   "promptEn": "Some people think governments should ban single-use plastic products, such as bags, bottles and straws. Others believe education and recycling are better solutions. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حظر البلاستيك أحادي الاستخدام ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -29203,7 +29203,7 @@
    "government"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -29211,9 +29211,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Who should fight climate change?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "من يجب أن يواجه تغير المناخ؟",
   "promptEn": "Fighting climate change requires action from governments, companies and individuals. Some people argue that only governments can make a real difference, while others believe individual choices matter most. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: من يجب أن يواجه تغير المناخ؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -29227,7 +29227,7 @@
    "action"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -29235,9 +29235,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Taxing air travel",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "فرض ضرائب على السفر جوًا",
   "promptEn": "Air travel is one of the fastest-growing sources of greenhouse gases. Some people suggest that flights should be taxed more heavily to reduce flying, while others say this would unfairly punish ordinary travellers. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: فرض ضرائب على السفر جوًا ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -29251,7 +29251,7 @@
    "air"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -29259,9 +29259,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Zoos and conservation",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حدائق الحيوان والحفاظ على الحيوانات",
   "promptEn": "Zoos keep wild animals in captivity, often far from their natural homes. Some people believe zoos help conservation and education, while others think keeping animals in cages is cruel and should be stopped. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حدائق الحيوان والحفاظ على الحيوانات ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -29275,7 +29275,7 @@
    "wild"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -29283,9 +29283,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Banning cars from city centres",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حظر السيارات من مراكز المدن",
   "promptEn": "Many cities suffer from traffic congestion and air pollution. Some people think cars should be banned from city centres, while others believe better public transport is the answer. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حظر السيارات من مراكز المدن ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -29299,7 +29299,7 @@
    "transport"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -31077,9 +31077,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Spending money on space exploration",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "إنفاق الأموال على استكشاف الفضاء",
   "promptEn": "Some governments spend billions of dollars on space exploration. Some people believe this is a waste of money, while others think exploring space is essential for humanity's future. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: إنفاق الأموال على استكشاف الفضاء ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -31093,7 +31093,7 @@
    "future"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -31101,9 +31101,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Nuclear power — advantages and disadvantages",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الطاقة النووية — المزايا والعيوب",
   "promptEn": "Nuclear power is a low-carbon source of energy, but many people are afraid of it because of accidents and radioactive waste. Do the advantages of nuclear power outweigh the disadvantages? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الطاقة النووية — المزايا والعيوب هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -31117,7 +31117,7 @@
    "accidents"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -31125,9 +31125,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Banning petrol cars",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حظر سيارات البنزين",
   "promptEn": "Many cities plan to ban petrol and diesel cars in the coming years to reduce pollution. Some people support this change, while others think it will cause serious problems for ordinary drivers. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حظر سيارات البنزين ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -31141,7 +31141,7 @@
    "electric"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -31149,9 +31149,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Space tourism",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "السياحة الفضائية",
   "promptEn": "Space tourism now allows very rich people to travel into space for fun. Some people think this is an exciting step for humanity, while others believe it is a wasteful luxury while millions live in poverty. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: السياحة الفضائية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -31173,9 +31173,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Renewable versus fossil fuels",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الطاقة المتجددة مقابل الوقود الأحفوري",
   "promptEn": "The world still depends heavily on fossil fuels, such as coal, oil and gas. Some people believe countries should switch to renewable energy as quickly as possible, while others think fossil fuels will be necessary for many more years. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الطاقة المتجددة مقابل الوقود الأحفوري ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -31189,7 +31189,7 @@
    "coal"
   ],
   "minWords": 150,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -39841,9 +39841,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Cooking at home or eating out",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الطبخ في المنزل أم تناول الطعام خارجًا",
   "promptEn": "Some people prefer to cook at home, while others prefer to eat in restaurants. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الطبخ في المنزل أم تناول الطعام خارجًا ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -39866,9 +39866,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Public transport or private cars",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "المواصلات العامة أم السيارات الخاصة",
   "promptEn": "In many cities, traffic jams are a serious problem. Some people think everyone should use public transport, while others believe private cars are necessary. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: المواصلات العامة أم السيارات الخاصة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -39883,17 +39883,17 @@
    "cost"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2125",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should children learn to cook at school?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يتعلم الأطفال الطبخ في المدرسة؟",
   "promptEn": "Some people think cooking should be taught in schools, while others think schools should focus on academic subjects. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يتعلم الأطفال الطبخ في المدرسة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -39908,17 +39908,17 @@
    "healthy eating"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2126",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Holidays at home or abroad",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "إجازات في الوطن أم في الخارج",
   "promptEn": "Some people prefer to spend their holidays in their own country, while others like to travel abroad. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: إجازات في الوطن أم في الخارج ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -39941,9 +39941,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is fast food bad for society?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الوجبات السريعة ضارة بالمجتمع؟",
   "promptEn": "Fast food is becoming more popular all over the world. Some people say it is harmful to health and to local food culture. To what extent do you agree or disagree? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الوجبات السريعة ضارة بالمجتمع؟ إلى أي مدى توافق أو تختلف؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -39966,9 +39966,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should people exercise every day?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يمارس الناس الرياضة كل يوم؟",
   "promptEn": "Some people think daily exercise is essential for a healthy life, while others think a few times a week is enough. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يمارس الناس الرياضة كل يوم؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -39991,9 +39991,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Living in the city or the countryside",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العيش في المدينة أم في الريف",
   "promptEn": "Some people prefer to live in a big city, while others prefer the countryside. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العيش في المدينة أم في الريف ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40016,9 +40016,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should parents limit children's screen time?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب على الآباء الحد من وقت شاشات الأطفال؟",
   "promptEn": "Children spend many hours every day on phones and tablets. Some parents think screen time should be strictly limited, while others think it is a normal part of modern life. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب على الآباء الحد من وقت شاشات الأطفال؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40033,17 +40033,17 @@
    "parents"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2131",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is breakfast the most important meal?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل الإفطار أهم وجبة؟",
   "promptEn": "Some people say breakfast is the most important meal of the day, while others think it does not matter when you eat. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل الإفطار أهم وجبة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40066,9 +40066,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Learning a sport as a child",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تعلم رياضة في الطفولة",
   "promptEn": "Some people think every child should learn at least one sport, while others think sport is a waste of school time. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تعلم رياضة في الطفولة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40091,9 +40091,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should the government build more cycle lanes?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب على الحكومة إنشاء مزيد من ممرات الدراجات؟",
   "promptEn": "Many cities are building cycle lanes to encourage people to ride bicycles. Some people support this, while others say it wastes money and road space. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب على الحكومة إنشاء مزيد من ممرات الدراجات؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40116,9 +40116,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Eating meat or not",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تناول اللحم أم لا",
   "promptEn": "Some people choose not to eat meat for health or environmental reasons, while others think meat is an important part of a healthy diet. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تناول اللحم أم لا ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40141,9 +40141,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Are family meals important?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل وجبات العائلة مهمة؟",
   "promptEn": "In modern life, many families rarely eat together. Some people think shared family meals are essential, while others think they are old-fashioned. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل وجبات العائلة مهمة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40158,17 +40158,17 @@
    "communication"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2136",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should tourists respect local customs?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب على السياح احترام العادات المحلية؟",
   "promptEn": "When people travel abroad, some think they should follow local customs, while others think tourists should behave as they do at home. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب على السياح احترام العادات المحلية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40183,17 +40183,17 @@
    "local people"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2137",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is walking enough exercise?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل المشي تمرين كافٍ؟",
   "promptEn": "Some people say walking every day is enough to stay healthy, while others say people need stronger exercise like running or swimming. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل المشي تمرين كافٍ؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40208,17 +40208,17 @@
    "enough"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2138",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should schools teach first aid?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تعلّم المدارس الإسعافات الأولية؟",
   "promptEn": "Some people think first aid should be taught in all schools, while others think it is the job of parents or doctors. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تعلّم المدارس الإسعافات الأولية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40241,9 +40241,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Working from home",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العمل من المنزل",
   "promptEn": "More people are working from home than ever before. Some people think it is better for workers and families, while others think it harms teamwork and careers. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العمل من المنزل ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40266,9 +40266,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should children help with housework?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يساعد الأطفال في أعمال المنزل؟",
   "promptEn": "Some parents think children should help with cooking and cleaning at home, while others think children should only focus on study. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يساعد الأطفال في أعمال المنزل؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40283,17 +40283,17 @@
    "family"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2141",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is tourism good for a country?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل السياحة جيدة لبلد؟",
   "promptEn": "Tourism brings money and jobs, but it can also damage the environment and local culture. Discuss the advantages and disadvantages of tourism and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل السياحة جيدة لبلد؟ ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40308,17 +40308,17 @@
    "hotels"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2142",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The best way to learn English",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أفضل طريقة لتعلم الإنجليزية",
   "promptEn": "Some people think the best way to learn English is to live in an English-speaking country, while others think you can learn just as well at home with books and the internet. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أفضل طريقة لتعلم الإنجليزية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40341,9 +40341,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should older people exercise?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب على كبار السن ممارسة الرياضة؟",
   "promptEn": "Some people think exercise is only for the young, while others say older people need it even more. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب على كبار السن ممارسة الرياضة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40366,9 +40366,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Famous sports stars as role models",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "نجوم الرياضة المشهورون كقدوة",
   "promptEn": "Many young people look up to famous sports stars. Some people think they are good role models, while others think they are a bad influence. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: نجوم الرياضة المشهورون كقدوة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40391,9 +40391,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should cities ban cars from the centre?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب على المدن حظر السيارات من المركز؟",
   "promptEn": "Some cities have banned cars from the city centre to reduce pollution. Some people support this, while others say it hurts shops and drivers. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب على المدن حظر السيارات من المركز؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40416,9 +40416,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Cooking shows on television",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "برامج الطبخ على التلفاز",
   "promptEn": "Cooking shows are very popular on television. Some people think they teach useful skills, while others think they are only entertainment. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: برامج الطبخ على التلفاز ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -40433,17 +40433,17 @@
    "chefs"
   ],
   "minWords": 200,
-  "cefr": "C2",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2147",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Is it better to travel alone or with friends?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل من الأفضل السفر منفردًا أم مع الأصدقاء؟",
   "promptEn": "Some people prefer to travel alone, while others prefer to travel with friends or family. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل من الأفضل السفر منفردًا أم مع الأصدقاء؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49414,9 +49414,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Local newspapers and public funding",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الصحف المحلية والتمويل العام",
   "promptEn": "Some people think the government should give money to local newspapers because they are important for democracy. Others think newspapers should survive on their own or close. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الصحف المحلية والتمويل العام ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49431,7 +49431,7 @@
    "community"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49439,9 +49439,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Street art: vandalism or culture?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "فن الشارع: تخريب أم ثقافة؟",
   "promptEn": "Some people think painting on public walls is vandalism, even when the art is beautiful. Others think street art makes cities more interesting and should be encouraged. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: فن الشارع: تخريب أم ثقافة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49456,7 +49456,7 @@
    "public"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49464,9 +49464,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should voting be compulsory?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يكون التصويت إلزاميًا؟",
   "promptEn": "In some countries, every adult must vote in elections. Others think voting should be a free choice. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يكون التصويت إلزاميًا؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49481,17 +49481,17 @@
    "choice"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2626",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should museums be free for everyone?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تكون المتاحف مجانية للجميع؟",
   "promptEn": "Some people think museums should be free so everyone can learn about history and culture. Others think visitors should pay, because museums cost a lot of money to run. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تكون المتاحف مجانية للجميع؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49514,9 +49514,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Social media and teenagers",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "وسائل التواصل الاجتماعي والمراهقون",
   "promptEn": "Some people believe social media does more harm than good to teenagers. Others think it helps young people learn and stay connected. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: وسائل التواصل الاجتماعي والمراهقون ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49531,17 +49531,17 @@
    "young"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2628",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Funding community radio",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تمويل الإذاعة المجتمعية",
   "promptEn": "Some people think the government should fund community radio stations because they serve local people. Others think public money should not be spent on radio. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تمويل الإذاعة المجتمعية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49564,9 +49564,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Volunteering or donating money?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "التطوع أم التبرع بالمال؟",
   "promptEn": "Some people think giving your time as a volunteer is the best way to help others. Others think donating money is more useful. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: التطوع أم التبرع بالمال؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49589,9 +49589,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should history be compulsory at school?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن يكون التاريخ إلزاميًا في المدرسة؟",
   "promptEn": "Some people think history should be a compulsory subject at school. Others think students should be free to choose other subjects. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن يكون التاريخ إلزاميًا في المدرسة؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49614,9 +49614,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Public money for public art",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "المال العام للفن العام",
   "promptEn": "Some people think cities should spend public money on statues and murals. Others think the money should be spent on roads, hospitals and schools instead. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: المال العام للفن العام ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49639,9 +49639,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Multicultural festivals and public money",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "المهرجانات متعددة الثقافات والمال العام",
   "promptEn": "Some people think multicultural festivals are worth public money because they bring communities together. Others think the money should be spent on more important services. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: المهرجانات متعددة الثقافات والمال العام ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49656,7 +49656,7 @@
    "culture"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49664,9 +49664,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Language tests for citizenship",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب اشتراط اختبار لغة للحصول على الجنسية؟",
   "promptEn": "Some people think new migrants should pass an English test before becoming citizens. Others think a language test is unfair and unnecessary. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب اشتراط اختبار لغة للحصول على الجنسية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49681,7 +49681,7 @@
    "fair"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49689,9 +49689,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Living in a multicultural suburb",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العيش في حي متعدد الثقافات",
   "promptEn": "Some people prefer to live in a suburb where everyone shares the same culture and language. Others prefer a multicultural suburb with people from many countries. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العيش في حي متعدد الثقافات ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49706,7 +49706,7 @@
    "live"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49714,9 +49714,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should jury duty be voluntary?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب أن تكون خدمة هيئة المحلفين اختيارية؟",
   "promptEn": "Some people think serving on a jury should be voluntary, not compulsory. Others think every citizen has a duty to serve. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب أن تكون خدمة هيئة المحلفين اختيارية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49731,17 +49731,17 @@
    "trial"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2636",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Teaching students about fake news",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تعليم الطلاب كيفية كشف الأخبار الكاذبة",
   "promptEn": "Some people think schools should teach students how to spot fake news. Others think this is the job of parents, not teachers. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تعليم الطلاب كيفية كشف الأخبار الكاذبة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49756,17 +49756,17 @@
    "parents"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2637",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Are public libraries still necessary?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل ما زالت المكتبات العامة ضرورية؟",
   "promptEn": "Some people think public libraries are no longer necessary because everyone can find information on the internet. Others think libraries are more important than ever. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل ما زالت المكتبات العامة ضرورية؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49781,7 +49781,7 @@
    "necessary"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49789,9 +49789,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Protecting heritage buildings",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حماية المباني التراثية",
   "promptEn": "Some people think old buildings should be protected, even if it costs a lot of money. Others think old buildings should be replaced with modern ones. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حماية المباني التراثية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49814,9 +49814,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Community service for young offenders",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "خدمة المجتمع للجناة الشباب بدلًا من السجن",
   "promptEn": "Some people think young people who break the law should do community service instead of going to prison. Others think only prison can teach them a lesson. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: خدمة المجتمع للجناة الشباب بدلًا من السجن ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49831,17 +49831,17 @@
    "law"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2640",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Teaching First Nations history",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تدريس تاريخ الشعوب الأولى",
   "promptEn": "Some people think schools should teach much more about First Nations history and culture. Others think the current amount is enough. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تدريس تاريخ الشعوب الأولى ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49856,17 +49856,17 @@
    "teach"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2641",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Regulating television news",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تنظيم أخبار التلفزيون",
   "promptEn": "Some people think television news should be strictly regulated by the government. Others think news programs should be free to report as they choose. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تنظيم أخبار التلفزيون ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49881,7 +49881,7 @@
    "free"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -49889,9 +49889,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Learning English through real life",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "تعلم الإنجليزية من الحياة الواقعية",
   "promptEn": "Some people think the best way to learn English is through real-life conversations with native speakers. Others think classroom study with a teacher is better. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: تعلم الإنجليزية من الحياة الواقعية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49906,17 +49906,17 @@
    "real"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2643",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Parks or roads?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الحدائق أم الطرق؟",
   "promptEn": "Some people think local councils should spend more money on parks and public spaces. Others think roads and transport are more important. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الحدائق أم الطرق؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49931,17 +49931,17 @@
    "transport"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2644",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Charity shops and the environment",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "متاجر الجمعيات الخيرية والبيئة",
   "promptEn": "Some people think charity shops are good for the environment because they reuse old goods. Others think they are old-fashioned and should be replaced by modern shops. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: متاجر الجمعيات الخيرية والبيئة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49956,17 +49956,17 @@
    "modern"
   ],
   "minWords": 200,
-  "cefr": "C1",
-  "difficulty": "hard"
+  "cefr": "B2",
+  "difficulty": "medium"
  },
  {
   "id": "PTE-2645",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Should blood donors be paid?",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "هل يجب الدفع للمتبرعين بالدم؟",
   "promptEn": "Some people think blood donors should be paid for their blood. Others think blood donation should always be voluntary and free. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: هل يجب الدفع للمتبرعين بالدم؟ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -49981,17 +49981,17 @@
    "hospitals"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2646",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Music education and maths",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أهمية تعليم الموسيقى مقارنة بالرياضيات",
   "promptEn": "Some people think music education is as important as maths at school. Others think maths and science matter far more. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أهمية تعليم الموسيقى مقارنة بالرياضيات ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -50014,9 +50014,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Free English classes for migrants",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "دروس إنجليزية مجانية للمهاجرين الجدد",
   "promptEn": "Some people think new migrants should receive free English classes from the government. Others think migrants should pay for their own lessons. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: دروس إنجليزية مجانية للمهاجرين الجدد ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -50031,7 +50031,7 @@
    "lessons"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -52410,9 +52410,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Compulsory voting",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "التصويت الإلزامي",
   "promptEn": "Some people think voting should be compulsory for all citizens, as it is in Australia. Others think people should be free to choose whether to vote. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: التصويت الإلزامي ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -52435,9 +52435,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Lowering the voting age",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "خفض سن التصويت",
   "promptEn": "Some people think the voting age should be lowered to sixteen so young people have a voice. Others think sixteen is too young to vote. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: خفض سن التصويت ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -52452,17 +52452,17 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2765",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Public transport fares",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "أجور النقل العام",
   "promptEn": "Some cities make public transport free for everyone, while others charge passengers for every trip. Discuss the advantages and disadvantages of free public transport (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: أجور النقل العام ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -52477,7 +52477,7 @@
    "environment"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -52485,9 +52485,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Taxes and services",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الضرائب والخدمات العامة",
   "promptEn": "Some people think taxes are too high, while others think higher taxes are needed for better hospitals and schools. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الضرائب والخدمات العامة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -52502,17 +52502,17 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2767",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: News on social media",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الأخبار على وسائل التواصل الاجتماعي",
   "promptEn": "Many people now get their news from social media instead of newspapers and television. Is this a positive or negative development? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الأخبار على وسائل التواصل الاجتماعي هل هذا تطور إيجابي أم سلبي؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -52527,7 +52527,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -54356,9 +54356,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Housing prices",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "ارتفاع أسعار المساكن",
   "promptEn": "House prices in big cities have risen far above average wages. What are the causes of this problem, and what can governments do about it? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: ارتفاع أسعار المساكن اذكر الأسباب والحلول مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -54373,17 +54373,17 @@
    "solutions"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2864",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Protecting the environment",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حماية البيئة",
   "promptEn": "Some people think governments should make strict laws to protect the environment, even if it costs jobs. Others think jobs are more important than the environment. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حماية البيئة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -54398,7 +54398,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -54406,9 +54406,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Immigration benefits",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "فوائد الهجرة ومشكلاتها",
   "promptEn": "Some people think immigration brings great benefits to a country, while others think it causes problems. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: فوائد الهجرة ومشكلاتها ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -54423,7 +54423,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -54431,9 +54431,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The minimum wage",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الحد الأدنى للأجور",
   "promptEn": "Some people think the minimum wage should rise every year to match the cost of living. Others think a high minimum wage causes job losses. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الحد الأدنى للأجور ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -54448,17 +54448,17 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-2867",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Free press",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حرية الصحافة",
   "promptEn": "Some people think journalists should be free to report anything, even government secrets. Others think some information must be kept secret for safety. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حرية الصحافة ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -54473,7 +54473,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -56297,9 +56297,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Public vs private schools",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "المدارس العامة مقابل المدارس الخاصة",
   "promptEn": "Some parents send their children to private schools, while others prefer public schools. Discuss the advantages and disadvantages of each choice (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: المدارس العامة مقابل المدارس الخاصة ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -56314,7 +56314,7 @@
    "choice"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -56322,9 +56322,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Peaceful protest",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الاحتجاج السلمي",
   "promptEn": "Some people think peaceful protest is an important democratic right. Others think protests that block roads should be banned. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الاحتجاج السلمي ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -56339,7 +56339,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -56347,9 +56347,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Recycling at home",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "إعادة التدوير في المنزل",
   "promptEn": "Some people think every household should be forced to recycle, while others think recycling should be a personal choice. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: إعادة التدوير في المنزل ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -56372,9 +56372,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Working from home",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العمل من المنزل",
   "promptEn": "Many workers now work from home for part of the week. Do the advantages of working from home outweigh the disadvantages? Give reasons for your answer (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العمل من المنزل هل المزايا أكبر من العيوب؟ اذكر الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -56397,9 +56397,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Public holidays",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "العطلات الرسمية",
   "promptEn": "Some people think there are too many public holidays, while others think workers need more time off. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: العطلات الرسمية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -58228,9 +58228,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Renewable energy",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الطاقة المتجددة",
   "promptEn": "Some countries are moving quickly to renewable energy, while others still depend on coal and gas. Discuss the advantages and disadvantages of renewable energy (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الطاقة المتجددة ناقش المزايا والعيوب واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -58245,7 +58245,7 @@
    "jobs"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -58253,9 +58253,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Young people in politics",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "الشباب والسياسة",
   "promptEn": "Many young people do not vote, even though politics affects their future. Why do you think this is, and what can be done to change it? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: الشباب والسياسة اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -58270,17 +58270,17 @@
    "solutions"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-3065",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: The role of unions",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "دور النقابات العمالية",
   "promptEn": "Some people think unions are still important for workers, while others think unions belong to the past. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: دور النقابات العمالية ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -58295,17 +58295,17 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-3066",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Aged care",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "رعاية المسنين",
   "promptEn": "As populations grow older, aged care has become a major issue. What problems does this create, and what can governments do about it? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: رعاية المسنين اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -58320,17 +58320,17 @@
    "solutions"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-3067",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Water shortages",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "نقص المياه",
   "promptEn": "Many countries face water shortages because of drought and growing populations. What are the causes of this problem, and what solutions can you suggest? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: نقص المياه اذكر الأسباب والحلول مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -58345,7 +58345,7 @@
    "solutions"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -60161,9 +60161,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Freedom of speech",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "حرية التعبير",
   "promptEn": "Some people think freedom of speech should have no limits. Others think speech that harms others should be controlled. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: حرية التعبير ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -60178,17 +60178,17 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-3164",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Public libraries",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "المكتبات العامة في عصر الإنترنت",
   "promptEn": "Some people think public libraries are less important now that everyone has the internet. Others think libraries are more important than ever. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: المكتبات العامة في عصر الإنترنت ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -60203,7 +60203,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
@@ -60211,9 +60211,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Road safety",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "السلامة على الطرق",
   "promptEn": "Road deaths are still high in many countries. What can governments do to make roads safer, and what can drivers do themselves? (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: السلامة على الطرق اذكر رأيك مع الأسباب والأمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -60228,17 +60228,17 @@
    "solutions"
   ],
   "minWords": 200,
-  "cefr": "B2",
-  "difficulty": "medium"
+  "cefr": "C1",
+  "difficulty": "hard"
  },
  {
   "id": "PTE-3166",
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Climate change action",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "إجراءات مواجهة تغير المناخ",
   "promptEn": "Some people think rich countries should act first on climate change. Others think all countries must act together. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: إجراءات مواجهة تغير المناخ ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -60261,9 +60261,9 @@
   "section": "Writing",
   "type": "Write Essay",
   "titleEn": "Essay: Multicultural festivals",
-  "titleAr": "اكتب مقال قصير",
+  "titleAr": "المهرجانات متعددة الثقافات",
   "promptEn": "Some people think multicultural festivals help communities live together. Others think they change local culture too much. Discuss both views and give your opinion (200-300 words).",
-  "promptAr": "اكتب مقال 200-300 كلمة عن الموضوع.",
+  "promptAr": "اكتب مقالًا من 200 إلى 300 كلمة عن: المهرجانات متعددة الثقافات ناقش الرأيين واذكر رأيك مع أمثلة.",
   "dialogueId": null,
   "lineId": null,
   "audio": null,
@@ -60278,7 +60278,7 @@
    "opinion"
   ],
   "minWords": 200,
-  "cefr": "C2",
+  "cefr": "C1",
   "difficulty": "hard"
  },
  {
