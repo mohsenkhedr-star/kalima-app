@@ -1005,6 +1005,12 @@
               .replace(/\b(he|she) is (quicker|faster) than (i am|me)( when running)?\b/g, "$1 runs faster than me")
               .replace(/\bi am (quicker|faster) than (he is|him)( when running)?\b/g, "i run faster than him")
               .replace(/\b(really|very) /g, " ")
+              // Run 43 final re-test: "All students have to wear..."
+              // 18% though listed as alternative; "Maths is the
+              // subject I like most" 8%.
+              .replace(/\bhave to\b/g, "must").replace(/\bhas to\b/g, "must")
+              .replace(/\b(maths|math) is the subject i like (most|best)\b/g, "my favorite subject is math")
+              .replace(/\bmaths\b/g, "math")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };

@@ -234,6 +234,9 @@
           .replace(/\b(he|she) is (quicker|faster) than (i am|me)( when running)?\b/g, "$1 runs faster than me")
           .replace(/\bi am (quicker|faster) than (he is|him)( when running)?\b/g, "i run faster than him")
           .replace(/\b(really|very) /g, " ")
+          .replace(/\bhave to\b/g, "must").replace(/\bhas to\b/g, "must")
+          .replace(/\b(maths|math) is the subject i like (most|best)\b/g, "my favorite subject is math")
+          .replace(/\bmaths\b/g, "math")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each" }; return C[w] || w; })
           .join(" ");
