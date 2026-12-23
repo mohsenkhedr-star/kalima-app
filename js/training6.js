@@ -999,6 +999,12 @@
               .replace(/\b(i|you|we|they) (am|are) feeling\b/g, "$1 feel")
               .replace(/\bhas got\b/g, "has").replace(/\bhave got\b/g, "have")
               .replace(/\b(is|are|was|were) more than ((?:the|this|that|a|an) [a-z]+(?: [a-z]+)?) is worth\b/g, "$1 too much for $2")
+              // Run 43 re-test: "He's quicker than I am when
+              // running" 14%; "He's really good at..." 51% (extra
+              // intensifier). Intensifier degree is not the error.
+              .replace(/\b(he|she) is (quicker|faster) than (i am|me)( when running)?\b/g, "$1 runs faster than me")
+              .replace(/\bi am (quicker|faster) than (he is|him)( when running)?\b/g, "i run faster than him")
+              .replace(/\b(really|very) /g, " ")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
