@@ -1043,6 +1043,11 @@
               .replace(/\bsince (i|you|he|she|we|they) graduated\b/g, "since graduated")
               .replace(/\bsince graduating\b/g, "since graduated")
               .replace(/\bsince graduation\b/g, "since graduated")
+              // Run 45 re-test P0: "He's a very careful driver."
+              // 11% < broken "He drive very careful." 25%.
+              .replace(/\b(he|she) is a\s+(very |really )?careful driver\b/g, "$1 drives $2carefully")
+              .replace(/\b(he|she) is a\s+(very |really )?fast driver\b/g, "$1 drives $2fast")
+              .replace(/\b(he|she) is a\s+(very |really )?good driver\b/g, "$1 drives $2well")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
