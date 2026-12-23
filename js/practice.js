@@ -6547,6 +6547,14 @@ var WRITING_HARD = [
               simScore = Math.min(simScore, 25);
             if (csGrammar.length >= 2) simScore = Math.min(simScore, 25);
             else if (csGrammar.length === 1) simScore = Math.min(simScore, 40);
+            // Run 45: exam-card salad "bus school every she day goes"
+            // scored 43% (placement path cap did not cover this card).
+            var _w2 = norm(v).split(" ").filter(Boolean);
+            var _f2 = _w2.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since)$/.test(w); }).length;
+            if (_w2.length >= 5 && _f2 / _w2.length < 0.15) {
+              simScore = Math.min(simScore, 25);
+              csGrammar.push({ ar: "يبدو أن الإجابة قائمة كلمات بلا ترتيب — اكتب جملة كاملة بفاعل وفعل." });
+            }
           }
           var alsoList = (item.accept || []).filter(function (a, i, arr) {
             return canonAnswer(a) !== canonAnswer(item.answer || "") &&
