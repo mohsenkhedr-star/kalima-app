@@ -182,7 +182,7 @@
       if (cv.indexOf(" ") === -1 && ca.indexOf(" ") === -1 && pluralCanon(cv) === pluralCanon(ca)) return true;
       // Same-length sentence with a genuine synonym swapped in (very ->
       // really) is a correct answer, not an 80% similarity score.
-      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad"], glad: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"], bought: ["purchased"], purchased: ["bought"], laboratory: ["lab"], lab: ["laboratory"], bicycle: ["bike"], bike: ["bicycle"], movie: ["film"], film: ["movie"], children: ["kids"], kids: ["children"], photograph: ["photo", "picture"], photo: ["photograph"], picture: ["photograph"], students: ["pupils"], pupils: ["students"], student: ["pupil"], pupil: ["student"], teacher: ["instructor"], instructor: ["teacher"], worried: ["concerned", "anxious"], concerned: ["worried"], anxious: ["worried"], everyone: ["everybody"], everybody: ["everyone"], mother: ["mum", "mom"], mum: ["mother"], mom: ["mother"], father: ["dad"], dad: ["father"], built: ["completed", "constructed"], completed: ["built"], constructed: ["built"], difficult: ["hard", "challenging"], hard: ["difficult"], easy: ["simple"], simple: ["easy"] };
+      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad", "cheerful", "joyful"], glad: ["happy"], cheerful: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"], bought: ["purchased"], purchased: ["bought"], laboratory: ["lab"], lab: ["laboratory"], bicycle: ["bike"], bike: ["bicycle"], movie: ["film"], film: ["movie"], children: ["kids"], kids: ["children"], photograph: ["photo", "picture"], photo: ["photograph"], picture: ["photograph"], students: ["pupils"], pupils: ["students"], student: ["pupil"], pupil: ["student"], teacher: ["instructor"], instructor: ["teacher"], worried: ["concerned", "anxious"], concerned: ["worried"], anxious: ["worried"], everyone: ["everybody"], everybody: ["everyone"], mother: ["mum", "mom"], mum: ["mother"], mom: ["mother"], father: ["dad"], dad: ["father"], built: ["completed", "constructed"], completed: ["built"], constructed: ["built"], difficult: ["hard", "challenging"], hard: ["difficult"], easy: ["simple"], simple: ["easy"] };
       var vw = cv.split(" "), aw2 = ca.split(" ");
       if (vw.length === aw2.length && vw.length > 1 && vw.every(function (w, i) {
         return w === aw2[i] || (SYN_EQ[w] || []).indexOf(aw2[i]) !== -1 || (SYN_EQ[aw2[i]] || []).indexOf(w) !== -1;
@@ -225,8 +225,14 @@
           .replace(/\b(was|were) able to\b/g, "could")
           .replace(/\bbelongs to (me|you|him|her|us|them)\b/g, function (m, p) { return "is " + ({ me: "mine", you: "yours", him: "his", her: "hers", us: "ours", them: "theirs" })[p]; })
           .replace(/\b(this|that) ((?:[a-z]+ )?[a-z]+) is (mine|yours|his|hers|ours|theirs)\b/g, "$2 is $3")
+          // Run 43 P0 sibling: feeling cheerful / every+has got /
+          // more-than-worth paraphrases (see training6).
+          .replace(/\b(he|she|it) is feeling\b/g, "$1 feels")
+          .replace(/\b(i|you|we|they) (am|are) feeling\b/g, "$1 feel")
+          .replace(/\bhas got\b/g, "has").replace(/\bhave got\b/g, "have")
+          .replace(/\b(is|are|was|were) more than ((?:the|this|that|a|an) [a-z]+(?: [a-z]+)?) is worth\b/g, "$1 too much for $2")
           .split(" ").filter(function (w) { return w && w !== "together"; })
-          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best" }; return C[w] || w; })
+          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each" }; return C[w] || w; })
           .join(" ");
       };
       var foldSet = function (t) { return foldSeq(t).split(" ").filter(Boolean).sort().join(" "); };
@@ -5388,6 +5394,11 @@ var WRITING_HARD = [
             else sc = answerAccepted(v, item) ? 100 : App.scoreText(v, item.answer).score;
             if (q.category === "correct-sentence" && canonAnswer(v) === canonAnswer(item.promptEn || "")) sc = 0;
             if (q.category === "correct-sentence" && sc < 100 && answerAccepted(v, item)) sc = 100;
+            // Run 43: opposite "She never goes to school" scored
+            // 62% on overlap. Negation flip caps at 25.
+            if (q.category === "correct-sentence" && sc < 100 &&
+                /\b(not|never|cannot|no)\b/.test(norm(v)) &&
+                !/\b(not|never|cannot|no)\b/.test(norm(item.answer || ""))) sc = Math.min(sc, 25);
             tFinish(sc, v, false);
           });
           tSkip.addEventListener("click", function () { tFinish(0, "", true); });
@@ -6495,6 +6506,10 @@ var WRITING_HARD = [
           if (!ok && item.type === "Correct the Sentence") {
             var csT = norm(v);
             GRAMMAR_ERRORS.forEach(function (e) { if (e.re.test(csT)) csGrammar.push(e); });
+            if (!ok && item.type === "Correct the Sentence" &&
+                /\b(not|never|cannot|no)\b/.test(norm(v)) &&
+                !/\b(not|never|cannot|no)\b/.test(norm(item.answer || "")))
+              simScore = Math.min(simScore, 25);
             if (csGrammar.length >= 2) simScore = Math.min(simScore, 25);
             else if (csGrammar.length === 1) simScore = Math.min(simScore, 40);
           }

@@ -929,7 +929,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each" };
           var canonSyn = function (t) {
             // Optional "that" after reporting verbs and subjunctive
             // "should" after suggest/recommend/... are the same sentence
@@ -991,6 +991,14 @@
               .replace(/\b(am|is|are) able to\b/g, "can")
               .replace(/\b(was|were) able to\b/g, "could")
               .replace(/\b(this|that) ((?:[a-z]+ )?[a-z]+) is (mine|yours|his|hers|ours|theirs)\b/g, "the $2 is $3")
+              // Run 43 P0: "She's feeling cheerful today" 16% <
+              // opposite "sad" 56% < unchanged 63% (live, stale
+              // files); "Every student has got..." 69%; "Ten
+              // dollars is more than this pen is worth" 31%.
+              .replace(/\b(he|she|it) is feeling\b/g, "$1 feels")
+              .replace(/\b(i|you|we|they) (am|are) feeling\b/g, "$1 feel")
+              .replace(/\bhas got\b/g, "has").replace(/\bhave got\b/g, "have")
+              .replace(/\b(is|are|was|were) more than ((?:the|this|that|a|an) [a-z]+(?: [a-z]+)?) is worth\b/g, "$1 too much for $2")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1085,6 +1093,16 @@
             var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)); };
             if (negOf(text) && !item.answers.some(function (a) { return negOf(a); })) {
               gramWarn.push("انتبه: نفيتَ المعنى (not/never) بينما الجملة الصحيحة مثبتة — المعنى انعكس.");
+              score = Math.min(score, 25);
+            }
+            // Run 43: opposite adjective ("sad" for "happy") scored
+            // 56% on overlap, above a correct paraphrase.
+            var ANT = { happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always" };
+            var ansWords = {};
+            item.answers.forEach(function (a) { norm(a).split(" ").forEach(function (w) { ansWords[w] = 1; }); });
+            var antHit = norm(text).split(" ").some(function (w) { return ANT[w] && ansWords[ANT[w]] && !ansWords[w]; });
+            if (antHit) {
+              gramWarn.push("انتبه: استخدمتَ كلمة عكس المعنى المطلوب — المعنى انعكس.");
               score = Math.min(score, 25);
             }
             if (gramWarn.length) score = Math.min(score, gramWarn.length > 1 ? 25 : 40);
