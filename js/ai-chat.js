@@ -475,7 +475,7 @@
             fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); })));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
-          if (frag) s = Math.min(s, 35); // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
+          if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";

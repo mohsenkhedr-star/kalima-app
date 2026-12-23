@@ -236,7 +236,7 @@
     var gNotes = grammarNotes(text);
     var grammarCap = gNotes.length ? (gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 74) : null;
     if (grammarCap !== null) score = Math.min(score, grammarCap);
-    if (fragment) score = Math.min(score, 35);
+    if (fragment) score = Math.min(score, 25); // run46: align salad cap
     return { score: score, grammarCap: grammarCap, fragment: fragment, content: Math.round(effContent * 100),
              fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
              range: Math.round(range * 100), hit: hit, hitLabels: hitLabels, missed: missed, words: words.length,
@@ -302,6 +302,12 @@
           video.load();
         }
         video.addEventListener("error", trySrc, true);
+        // Run 46: 77/250 items have no poster, leaving a plain black
+        // rectangle before play. Seek to the scene start once metadata
+        // loads so the first frame shows instead (no autoplay).
+        if (!item.poster) video.addEventListener("loadedmetadata", function () {
+          try { if (video.paused) video.currentTime = start + 0.1; } catch (e) {}
+        });
         trySrc();
         video.addEventListener("timeupdate", function () { if (video.currentTime >= end) video.pause(); });
         el.querySelector(".sv-play").addEventListener("click", function () {
