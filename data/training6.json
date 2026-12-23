@@ -5,7 +5,7 @@
    "explainAr": "يداه ترتجفان ويطلب أن يبدأ غيره، فهو متردد وغير راغب.",
    "level": "B1",
    "options": [
-    "loud and confident",
+    "very loud and confident",
     "unwilling and hesitant",
     "quick and careless",
     "eager and ready"
@@ -31,7 +31,7 @@
    "explainAr": "عبارة could not be avoided توضح أنه أمر لا مفر منه.",
    "level": "B2",
    "options": [
-    "quick to finish",
+    "quick and easy to finish",
     "certain to happen",
     "hard to imagine",
     "easy to prevent"
@@ -47,7 +47,7 @@
     "clear to see through",
     "smooth to touch",
     "thick and heavy",
-    "bright and shiny"
+    "quite bright and shiny"
    ],
    "passage": "The glass is **transparent**, so you can see the fish inside clearly. Nothing is hidden behind it.",
    "word": "transparent"
@@ -83,7 +83,7 @@
    "explainAr": "فتح متاجر أكثر يعني التوسع والنمو.",
    "level": "B1",
    "options": [
-    "close down quietly",
+    "close down slowly and quietly",
     "grow and get bigger",
     "move away slowly",
     "save more money"
@@ -174,7 +174,7 @@
    "explainAr": "ينجز دائمًا في الوقت ومديره يثق به، فهو موثوق.",
    "level": "B2",
    "options": [
-    "skilled and creative",
+    "really skilled and creative",
     "friendly and helpful",
     "fast and energetic",
     "trusted and dependable"
@@ -187,7 +187,7 @@
    "explainAr": "تسأل عن كل شيء وتريد المعرفة، فهي فضولية.",
    "level": "B1",
    "options": [
-    "young and playful",
+    "young and very playful",
     "eager to learn things",
     "shy and quiet",
     "clever and funny"
@@ -214,7 +214,7 @@
    "level": "B1",
    "options": [
     "water and wind",
-    "cost and repair",
+    "money cost and repair",
     "noise and fear",
     "harm and destruction"
    ],
@@ -240,7 +240,7 @@
    "level": "B1",
    "options": [
     "clean and tidy",
-    "large and bright",
+    "really large and very bright",
     "empty and dark",
     "quiet with no sound"
    ],
@@ -265,7 +265,7 @@
    "explainAr": "رفض الكذب وقال الحقيقة، فهو صادق.",
    "level": "B1",
    "options": [
-    "brave and confident",
+    "very brave and confident",
     "truthful and sincere",
     "short and direct",
     "polite and kind"
@@ -278,7 +278,7 @@
    "explainAr": "قرب المنزل وصاحبه من الحي نفسه، فهو محلي.",
    "level": "B1",
    "options": [
-    "busy and popular",
+    "busy and really popular",
     "from the nearby area",
     "new and modern",
     "small and cheap"
@@ -291,7 +291,7 @@
    "explainAr": "يحب طعمه أكثر، أي يفضّله.",
    "level": "B1",
    "options": [
-    "drink very often",
+    "drink a lot of it every day",
     "buy every week",
     "like something more",
     "make for guests"
@@ -318,7 +318,7 @@
    "level": "B1",
    "options": [
     "find for the first time",
-    "study very carefully",
+    "study something very carefully",
     "describe in detail",
     "protect from danger"
    ],
@@ -357,7 +357,7 @@
    "level": "B1",
    "options": [
     "strong and tall",
-    "trained and careful",
+    "well trained and careful",
     "quick and clever",
     "courageous and fearless"
    ],
@@ -423,7 +423,7 @@
    "options": [
     "make smaller or less",
     "check every month",
-    "increase gradually",
+    "increase slowly and gradually",
     "pay more quickly"
    ],
    "passage": "Turning off lights will **reduce** your electricity bill. You will use less energy each month.",
@@ -475,7 +475,7 @@
    "options": [
     "giving freely and kindly",
     "regular and monthly",
-    "large and unexpected",
+    "paid in small monthly amounts",
     "public and well known"
    ],
    "passage": "His **generous** donation paid for the new school library. He gave far more money than anyone expected.",
@@ -500,7 +500,7 @@
    "level": "B1",
    "options": [
     "stay away from something",
-    "plan carefully ahead",
+    "plan everything carefully ahead",
     "try very hard",
     "ask about something"
    ],
@@ -512,7 +512,7 @@
    "explainAr": "خيارات متعددة مختلفة، أي تنوع.",
    "level": "B1",
    "options": [
-    "traditional meal daily",
+    "traditional daily meal at home",
     "healthy selection only",
     "large amount indeed",
     "range of different things"
@@ -527,7 +527,7 @@
    "options": [
     "feeling guilt and shame",
     "angry and upset",
-    "sorry and apologetic",
+    "angry with his parents instead",
     "afraid of punishment"
    ],
    "passage": "He was **ashamed** of lying to his parents. He felt guilty and could not look them in the eye.",
@@ -541,7 +541,7 @@
     "cold and salty",
     "wild and not calm",
     "deep and dark",
-    "wide and endless"
+    "wide and really endless"
    ],
    "passage": "The **rough** sea made the boat rock violently. Huge waves crashed against its sides.",
    "word": "rough"
@@ -551,7 +551,7 @@
    "explainAr": "كلماتها الناعمة هدّأت الطفل، فصوتها لطيف ورقيق.",
    "level": "B1",
    "options": [
-    "clear and simple",
+    "quite clear and simple",
     "soft and kind indeed",
     "quiet and slow",
     "warm and loving"
@@ -629,7 +629,7 @@
    "explainAr": "من أغنى الدول بمواردها، فالكلمة تعني الثروة.",
    "level": "B2",
    "options": [
-    "power and influence",
+    "political power and influence",
     "trade and industry",
     "riches and resources",
     "population and size"
@@ -657,7 +657,7 @@
    "options": [
     "bottom very deep",
     "edge near the shore",
-    "water cold and clear",
+    "very cold and clear water",
     "top outer part indeed"
    ],
    "passage": "The **surface** of the lake was smooth and shiny. It reflected the mountains like a mirror.",
@@ -668,7 +668,7 @@
    "explainAr": "شكرته مرات كثيرة، فهي ممتنة.",
    "level": "B1",
    "options": [
-    "surprised and pleased",
+    "surprised and very pleased",
     "happy and relieved",
     "thankful and appreciative",
     "tired but satisfied"
@@ -682,7 +682,7 @@
    "level": "B2",
    "options": [
     "final and agreed",
-    "simple and practical",
+    "very simple and really practical",
     "first at the beginning",
     "secret and unknown"
    ],
@@ -695,7 +695,7 @@
    "level": "B2",
    "options": [
     "persuasive and believable",
-    "polite and respectful",
+    "really polite and very respectful",
     "long and detailed",
     "original and creative"
    ],
@@ -709,7 +709,7 @@
    "options": [
     "wind from the sea",
     "rise and fall of sea",
-    "wave near the shore",
+    "a wave breaking near the shore",
     "current under water"
    ],
    "passage": "The **tide** comes in twice a day at this beach. In the morning the water reaches the rocks.",
@@ -734,7 +734,7 @@
    "level": "B2",
    "options": [
     "final result of something",
-    "beginning very exciting",
+    "an exciting start to the match",
     "score at half time",
     "reason for the victory"
    ],
@@ -748,7 +748,7 @@
    "options": [
     "large and heavy",
     "strong and solid indeed",
-    "locked and secure",
+    "quite locked and secure",
     "old and rusty"
    ],
    "passage": "He keeps his tools in a **sturdy** metal box. It is strong enough to survive any fall.",
@@ -761,7 +761,7 @@
    "options": [
     "person who saw an event",
     "neighbour next door",
-    "officer on duty then",
+    "the officer on duty at the time",
     "victim of the crime"
    ],
    "passage": "The **witness** told the police what she had seen. Her account helped them find the thief.",
@@ -787,7 +787,7 @@
    "options": [
     "worried and nervous",
     "calm and relaxed",
-    "proud and pleased",
+    "really proud and pleased",
     "tired and sleepy"
    ],
    "passage": "Sara felt **anxious** before the exam. Her heart raced and she kept worrying that she would fail.",
@@ -796,7 +796,7 @@
   {
    "answer": 1,
    "explainAr": "عيناها مغلقتان وتتنفس بهدوء، فهي نائمة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "awake and active",
     "sleeping and resting",
@@ -809,7 +809,7 @@
   {
    "answer": 2,
    "explainAr": "يجلس ويقرأ في منتصف الليل، فهو مستيقظ ولم ينم بعد.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "deeply asleep now",
     "ready for breakfast",
@@ -822,9 +822,9 @@
   {
    "answer": 3,
    "explainAr": "لا توجد كلمة واحدة مكتوبة، فالصفحة فارغة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "full of small writing",
+    "full of tiny handwritten notes",
     "covered with pictures",
     "torn into pieces",
     "empty with nothing written"
@@ -839,7 +839,7 @@
    "options": [
     "brave and fearless",
     "shy and quiet",
-    "slow and careful",
+    "very slow and really careful",
     "weak and tired"
    ],
    "passage": "The **bold** firefighter ran into the burning house to save the child. Others were too afraid to go in.",
@@ -864,7 +864,7 @@
    "level": "B1",
    "options": [
     "very lazy and slow",
-    "very kind and patient",
+    "very kind and very patient",
     "very clever and talented",
     "very strong and fast"
    ],
@@ -928,7 +928,7 @@
    "explainAr": "يسقط كوبه ويتعثر كل يوم تقريبًا، فهو أخرق الحركة.",
    "level": "B1",
    "options": [
-    "always moving gracefully",
+    "always moving very gracefully",
     "quick at running races",
     "good at fixing things",
     "often dropping or tripping"
@@ -954,7 +954,7 @@
    "explainAr": "طلب الشارع والمدينة والرمز وعدم ترك أي جزء، فالعنوان كامل.",
    "level": "B1",
    "options": [
-    "short and simple to read",
+    "short and really simple to read",
     "whole with nothing missing",
     "new and recently changed",
     "private and kept secret"
@@ -967,7 +967,7 @@
    "explainAr": "يسمع ويفتح عينيه ويجيب، فهو واعٍ.",
    "level": "B1",
    "options": [
-    "unable to move",
+    "completely unable to move",
     "badly injured",
     "awake and aware",
     "ready to stand"
@@ -980,7 +980,7 @@
    "explainAr": "ترك الكلب في البرد بلا طعام يسبب معاناة، فهو قاسٍ.",
    "level": "B1",
    "options": [
-    "funny and entertaining",
+    "funny and truly entertaining",
     "necessary for safety",
     "normal and acceptable",
     "unkind and causing suffering"
@@ -994,7 +994,7 @@
    "level": "B1",
    "options": [
     "present and happening now",
-    "old and no longer used",
+    "really old and no longer used",
     "planned for the future",
     "written on paper"
    ],
@@ -1017,7 +1017,7 @@
   {
    "answer": 2,
    "explainAr": "لا يسمع الجرس ويستخدم لغة الإشارة، فهو أصم.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "unable to see",
     "unable to walk",
@@ -1030,9 +1030,9 @@
   {
    "answer": 3,
    "explainAr": "طلب الجميع طبقًا ثانيًا لطعمها الرائع، فهي لذيذة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "very hot to touch",
+    "far too hot to touch safely",
     "easy to prepare",
     "healthy to eat",
     "very good to taste"
@@ -1046,7 +1046,7 @@
    "level": "B1",
    "options": [
     "very pleased and happy",
-    "deeply disappointed",
+    "deeply disappointed and upset",
     "extremely confused",
     "quietly worried"
    ],
@@ -1060,7 +1060,7 @@
    "options": [
     "able to live alone",
     "needing others for support",
-    "responsible for others",
+    "responsible for other people",
     "separate from others"
    ],
    "passage": "A baby is **dependent** on its parents for food and care. It cannot survive alone.",
@@ -1085,7 +1085,7 @@
    "level": "B1",
    "options": [
     "short and general",
-    "difficult to understand",
+    "very difficult to understand",
     "written very quickly",
     "including many small facts"
    ],
@@ -1098,7 +1098,7 @@
    "level": "B1",
    "options": [
     "stored electronically",
-    "printed on paper",
+    "printed on sheets of paper",
     "taken by hand",
     "kept in a box"
    ],
@@ -1110,7 +1110,7 @@
    "explainAr": "لا يريد تبديل القطارات في الطريق، فهو مباشر.",
    "level": "B1",
    "options": [
-    "stopping at every station",
+    "stopping at every single station",
     "going straight without changing",
     "leaving very early",
     "carrying many passengers"
@@ -1138,7 +1138,7 @@
    "options": [
     "feeling hungry and weak",
     "feeling hot and sweaty",
-    "feeling calm and relaxed",
+    "feeling calm and completely relaxed",
     "feeling unsteady and spinning"
    ],
    "passage": "After spinning round many times, she felt **dizzy** and had to sit down because everything seemed to move. She held the chair until the room stopped moving.",
@@ -1150,7 +1150,7 @@
    "level": "B1",
    "options": [
     "living with people at home",
-    "living freely in forests",
+    "living freely in wild forests",
     "used for farm work",
     "dangerous to humans"
    ],
@@ -1217,7 +1217,7 @@
     "proud and confident",
     "ashamed and uncomfortable",
     "angry and loud",
-    "surprised and pleased"
+    "surprised and very pleased"
    ],
    "passage": "He felt **embarrassed** when he fell in front of everyone. His face turned red and he wished he could hide.",
    "word": "embarrassed"
@@ -1238,7 +1238,7 @@
   {
    "answer": 3,
    "explainAr": "لا ماء متبقيًا فيها، فهي فارغة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "full to the top",
     "broken at the bottom",
@@ -1316,7 +1316,7 @@
   {
    "answer": 1,
    "explainAr": "درجات شبه كاملة في كل المواد، فهي ممتازة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "just acceptable",
     "extremely good",
@@ -1384,7 +1384,7 @@
    "level": "B1",
    "options": [
     "simple and cheap",
-    "small and crowded",
+    "very small and really crowded",
     "luxurious and expensive",
     "quiet and empty"
    ],
@@ -1433,9 +1433,9 @@
   {
    "answer": 2,
    "explainAr": "لا تلال ولا جبال ويمكن الرؤية لأميال، فالأرض مستوية.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "covered with trees",
+    "covered with tall green trees",
     "near the sea",
     "level without hills",
     "full of farms"
@@ -1459,10 +1459,10 @@
   {
    "answer": 0,
    "explainAr": "لغات غير لغتها تعلمتها في الخارج، فهي أجنبية.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "from another country",
-    "difficult to learn",
+    "difficult to learn in general",
     "spoken by children",
     "written in books"
    ],
@@ -1474,7 +1474,7 @@
    "explainAr": "بدلة وربطة عنق لمناسبة رسمية، فالملابس رسمية.",
    "level": "B1",
    "options": [
-    "comfortable for daily wear",
+    "comfortable enough for daily wear",
     "suitable for official occasions",
     "bright and colourful",
     "cheap and simple"
@@ -1488,7 +1488,7 @@
    "level": "B1",
    "options": [
     "careful with time",
-    "tired from running",
+    "tired out from running fast",
     "lucky in a situation",
     "ready for travel"
    ],
@@ -1498,11 +1498,11 @@
   {
    "answer": 3,
    "explainAr": "خرج من الفرن قبل ساعة وما زال دافئًا، فهو طازج.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "old and stale",
     "sliced very thin",
-    "covered with seeds",
+    "covered with small hard seeds",
     "recently made or picked"
    ],
    "passage": "This bread is **fresh** from the oven. It is still warm and was baked only an hour ago.",
@@ -1511,7 +1511,7 @@
   {
    "answer": 0,
    "explainAr": "اختبأت تحت البطانية وبكت من الرعد، فهي خائفة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "scared and afraid",
     "excited and happy",
@@ -1540,7 +1540,7 @@
    "level": "B1",
    "options": [
     "affecting one town",
-    "caused by factories",
+    "caused mainly by factories",
     "affecting the whole world",
     "difficult to solve"
    ],
@@ -1552,7 +1552,7 @@
    "explainAr": "أخذ كل الحلوى ورفض المشاركة ويريد دائمًا المزيد، فهو جشع.",
    "level": "B1",
    "options": [
-    "sharing with others",
+    "sharing everything with others",
     "eating very slowly",
     "liking sweet food",
     "wanting more than needed"
@@ -1567,7 +1567,7 @@
    "options": [
     "feeling bad for doing wrong",
     "proud of his actions",
-    "afraid of punishment only",
+    "only afraid of being punished",
     "angry at his mother"
    ],
    "passage": "He felt **guilty** after lying to his mother. He knew he had done wrong and could not sleep.",
@@ -1578,7 +1578,7 @@
    "explainAr": "مفيد وقريب عند انقطاع النور، فهو عملي نافع.",
    "level": "B1",
    "options": [
-    "expensive and rare",
+    "really expensive and very rare",
     "useful and convenient",
     "heavy to carry",
     "difficult to use"
@@ -1602,7 +1602,7 @@
   {
    "answer": 3,
    "explainAr": "تأكل خضارًا وتتمرن ونادرًا تمرض، فهي بصحة جيدة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "busy with work",
     "happy with life",
@@ -1619,7 +1619,7 @@
    "options": [
     "unable to help itself",
     "ready to fly away",
-    "hiding from danger",
+    "hiding from danger quickly",
     "calling its mother"
    ],
    "passage": "The baby bird was **helpless** on the ground. It could not fly or feed itself and needed someone to save it.",
@@ -1632,7 +1632,7 @@
    "options": [
     "busy with her work",
     "willing to help others",
-    "friendly to visitors",
+    "friendly and kind to visitors",
     "good at cooking"
    ],
    "passage": "Our neighbour is very **helpful**. Whenever we need anything, she offers to assist us without being asked.",
@@ -1646,7 +1646,7 @@
     "happy to wait",
     "quiet in public",
     "unable to wait calmly",
-    "careful with time"
+    "very careful about time"
    ],
    "passage": "He is **impatient** in queues. After waiting only a minute, he sighs, checks his watch, and complains.",
    "word": "impatient"
@@ -1670,7 +1670,7 @@
    "level": "B1",
    "options": [
     "not needing others' support",
-    "living far from family",
+    "living a long way from family",
     "working in a city",
     "studying at university"
    ],
@@ -1706,7 +1706,7 @@
   {
    "answer": 3,
    "explainAr": "ينام طوال اليوم ولا يريد الحركة أو العمل، فهو كسول.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "quick and active",
     "hungry and noisy",
@@ -1719,10 +1719,10 @@
   {
    "answer": 0,
    "explainAr": "لا أحد يتحدث إليه بعد رحيل أصدقائه، فهو يشعر بالوحدة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "sad from being alone",
-    "busy with friends",
+    "busy spending time with friends",
     "tired from work",
     "happy at home"
    ],
@@ -1732,7 +1732,7 @@
   {
    "answer": 1,
    "explainAr": "وجد هاتفه بينما معظم الناس لا يستعيدونه، فهو محظوظ.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "careful with things",
     "having good fortune",
@@ -1758,7 +1758,7 @@
   {
    "answer": 3,
    "explainAr": "سيارات وموسيقى وصراخ يصعب معها النوم، فهو صاخب.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "full of bright lights",
     "busy with shops",
@@ -1774,7 +1774,7 @@
    "level": "B1",
    "options": [
     "able to wait without anger",
-    "quick to finish lessons",
+    "quick to finish every lesson",
     "strict with students",
     "good at explaining"
    ],
@@ -1789,7 +1789,7 @@
     "long and tiring",
     "enjoyable and agreeable",
     "quiet and formal",
-    "expensive and rare"
+    "very expensive and really rare"
    ],
    "passage": "We had a **pleasant** evening with friends, laughing and enjoying good food. Everyone left feeling happy.",
    "word": "pleasant"
@@ -1797,7 +1797,7 @@
   {
    "answer": 2,
    "explainAr": "عمل جيد وهي سعيدة بالنتيجة، فهي راضية مسرورة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "angry and disappointed",
     "surprised and confused",
@@ -1810,10 +1810,10 @@
   {
    "answer": 3,
    "explainAr": "ملايين يحبونها ويمارسونها في كل بلد تقريبًا، فهي شعبية.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "played outdoors",
-    "difficult to learn",
+    "very difficult to learn well",
     "good for health",
     "liked by many people"
    ],
@@ -1828,7 +1828,7 @@
     "having great strength",
     "making loud noise",
     "using much fuel",
-    "difficult to repair"
+    "very difficult to repair"
    ],
    "passage": "The **powerful** engine can pull twenty heavy trucks. Its strength is greater than any other in the factory.",
    "word": "powerful"
@@ -1838,7 +1838,7 @@
    "explainAr": "يخبرون الجميع بالإنجاز برضا كبير، فهم فخورون.",
    "level": "B1",
    "options": [
-    "worried about children",
+    "worried about their children",
     "pleased with an achievement",
     "angry at failure",
     "surprised by news"
@@ -1849,7 +1849,7 @@
   {
    "answer": 2,
    "explainAr": "مقاطعة المتحدث عكس الأدب، فهي وقحة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "funny and friendly",
     "necessary in conversation",
@@ -1888,7 +1888,7 @@
   {
    "answer": 1,
    "explainAr": "وقّعت العقد وقالت نعم للعرض، فقد قبلت الوظيفة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "refuse to take something",
     "agree to take something",
@@ -1931,7 +1931,7 @@
    "options": [
     "tell people officially",
     "hide from people",
-    "write in a notebook",
+    "write it down in a notebook",
     "ask people about"
    ],
    "passage": "The principal will **announce** the exam results tomorrow in front of all students. Everyone will hear the news then.",
@@ -1969,7 +1969,7 @@
    "level": "B1",
    "options": [
     "talk quietly with someone",
-    "laugh together with someone",
+    "laugh together with other people",
     "work together with someone",
     "disagree angrily with someone"
    ],
@@ -2010,7 +2010,7 @@
     "push something away",
     "hide something from view",
     "draw something towards itself",
-    "protect something from harm"
+    "protect something from any harm"
    ],
    "passage": "Bright flowers **attract** bees to the garden. The insects come because they are drawn by the colours and smell.",
    "word": "attract"
@@ -2060,7 +2060,7 @@
    "level": "B1",
    "options": [
     "help someone study",
-    "visit someone at home",
+    "visit someone at their home",
     "disturb or annoy someone",
     "call someone by phone"
    ],
@@ -2073,7 +2073,7 @@
    "level": "B1",
    "options": [
     "move a planned event",
-    "enjoy a planned event",
+    "enjoy a planned event together",
     "prepare for an event",
     "call off a planned event"
    ],
@@ -2083,10 +2083,10 @@
   {
    "answer": 0,
    "explainAr": "كعكة وموسيقى وأصدقاء في حفلة سعيدة، أي يحتفلون.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "mark a happy occasion with a party",
-    "remember a sad event quietly",
+    "remember a sad event quietly together",
     "prepare food for guests",
     "buy gifts for someone"
    ],
@@ -2124,7 +2124,7 @@
    "explainAr": "انظر للأسعار والمزايا لترى الاختلاف، أي قارن بينهما.",
    "level": "B1",
    "options": [
-    "choose the cheaper thing",
+    "choose whichever thing is cheaper",
     "repair a broken thing",
     "describe one thing only",
     "examine how things differ"
@@ -2176,7 +2176,7 @@
    "explainAr": "فكّر فيه أيامًا قبل القرار، أي خذه بعين الاعتبار.",
    "level": "B1",
    "options": [
-    "accept something immediately",
+    "agree to accept something at once",
     "refuse something politely",
     "forget about something",
     "think carefully about something"
@@ -2190,7 +2190,7 @@
    "level": "B1",
    "options": [
     "have something inside",
-    "be made of something",
+    "be made out of something else",
     "be sent to someone",
     "be locked with a key"
    ],
@@ -2213,7 +2213,7 @@
   {
    "answer": 2,
    "explainAr": "اختيار نهائي بين الحافلة والقطار، أي يقررون.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "ask for advice",
     "change a plan",
@@ -2239,7 +2239,7 @@
   {
    "answer": 0,
    "explainAr": "يحمل الطرود إلى بيوت الناس، أي يسلّمها.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "bring something to someone",
     "open something for someone",
@@ -2265,7 +2265,7 @@
   {
    "answer": 2,
    "explainAr": "اذكر اللون والحجم والشكل، أي صِف الحقيبة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "draw a picture of something",
     "search everywhere for something",
@@ -2320,7 +2320,7 @@
    "level": "B1",
    "options": [
     "decide something alone",
-    "write something quickly",
+    "write something down very quickly",
     "talk about something together",
     "forget about something"
    ],
@@ -2330,7 +2330,7 @@
   {
    "answer": 3,
    "explainAr": "اقسمها ثماني قطع متساوية، أي قسّم الكعكة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "bake in an oven",
     "decorate with fruit",
@@ -2398,7 +2398,7 @@
    "level": "B1",
    "options": [
     "think something will happen",
-    "hope something will happen",
+    "hope that something will happen",
     "fear something will happen",
     "plan something carefully"
    ],
@@ -2426,7 +2426,7 @@
     "hide feelings from others",
     "control feelings in public",
     "show thoughts or feelings in words",
-    "share feelings with friends only"
+    "share feelings only with close friends"
    ],
    "passage": "It is hard to **express** my feelings in words. I want to say how grateful I am, but language seems too weak.",
    "word": "express"
@@ -2434,7 +2434,7 @@
   {
    "answer": 3,
    "explainAr": "عكسه النجاح بدرجة خمسين على الأقل، أي يرسب.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "succeed easily in something",
     "prepare well for something",
@@ -2450,7 +2450,7 @@
    "level": "B1",
    "options": [
     "go and bring something back",
-    "look for something lost",
+    "look everywhere for something lost",
     "put something away",
     "buy something new"
    ],
@@ -2464,7 +2464,7 @@
    "options": [
     "finish something quickly",
     "give full attention to something",
-    "share something with others",
+    "share something with other people",
     "think about many things"
    ],
    "passage": "Please **focus** on your work and stop looking at your phone. Give all your attention to the task in front of you.",
@@ -2473,7 +2473,7 @@
   {
    "answer": 2,
    "explainAr": "تذكّر أخذها وعكس ذلك النسيان، أي لا تنسَ.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "lose something forever",
     "leave something behind on purpose",
@@ -2486,9 +2486,9 @@
   {
    "answer": 3,
    "explainAr": "يتحول إلى جليد صلب في البرد، أي يتجمد.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "boil and become steam",
+    "boil and turn into steam",
     "evaporate into air",
     "flow more quickly",
     "turn into ice from cold"
@@ -2502,7 +2502,7 @@
    "level": "B1",
    "options": [
     "make someone afraid",
-    "make someone laugh",
+    "make someone laugh out loud",
     "wake someone up",
     "hurt someone badly"
    ],
@@ -2525,7 +2525,7 @@
   {
    "answer": 2,
    "explainAr": "حاول قول رقم دون معرفة مؤكدة، أي خمّن.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "know the answer exactly",
     "ask for the answer",
@@ -2540,7 +2540,7 @@
    "explainAr": "تتعامل مع الشكاوى دون فقدان أعصابها، أي تتعامل بنجاح.",
    "level": "B1",
    "options": [
-    "avoid something completely",
+    "completely avoid doing something",
     "serve something quickly",
     "listen to someone politely",
     "deal with something successfully"
@@ -2551,10 +2551,10 @@
   {
    "answer": 0,
    "explainAr": "تصوّر الشاطئ في ذهنك، أي تخيّل.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "picture something in your mind",
-    "remember something clearly",
+    "remember something very clearly",
     "describe something aloud",
     "dream while sleeping"
    ],
@@ -2564,7 +2564,7 @@
   {
    "answer": 1,
    "explainAr": "الإفطار جزء من السعر الكلي بلا زيادة، أي يشمل.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "add extra cost for something",
     "have as part of the whole",
@@ -2595,7 +2595,7 @@
     "invite people to dinner",
     "describe people in detail",
     "send people a message",
-    "present people to each other first time"
+    "present people to each other for the first time"
    ],
    "passage": "Let me **introduce** my friend Sara to you. Sara, this is Omar; Omar, meet Sara for the first time.",
    "word": "introduce"
