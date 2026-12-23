@@ -305,7 +305,7 @@
         // Run 46: 77/250 items have no poster, leaving a plain black
         // rectangle before play. Seek to the scene start once metadata
         // loads so the first frame shows instead (no autoplay).
-        if (!item.poster) video.addEventListener("loadedmetadata", function () {
+        video.addEventListener("loadedmetadata", function () {
           try { if (video.paused) video.currentTime = start + 0.1; } catch (e) {}
         });
         trySrc();
