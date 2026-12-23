@@ -237,8 +237,20 @@
           .replace(/\bhave to\b/g, "must").replace(/\bhas to\b/g, "must")
           .replace(/\b(maths|math) is the subject i like (most|best)\b/g, "my favorite subject is math")
           .replace(/\bmaths\b/g, "math")
+          // Run 45 P0 sibling of training6: childhood-time and
+          // since-gerund paraphrases must be accepted in exam too.
+          .replace(/\bused to live\b/g, "lived")
+          .replace(/\bwhen (i|he|she) was a child\b/g, "as a child")
+          .replace(/\bwhen (you|we|they) were children\b/g, "as children")
+          .replace(/\bwhen (i|he|she|you|we|they) (was|were) young\b/g, "as a child")
+          .replace(/\bin my childhood\b/g, "as a child")
+          .replace(/\bworking for (this|that|the|a|an)\b/g, "working in $1")
+          .replace(/\bwork for (this|that|the|a|an)\b/g, "work in $1")
+          .replace(/\bsince (i|you|he|she|we|they) graduated\b/g, "since graduated")
+          .replace(/\bsince graduating\b/g, "since graduated")
+          .replace(/\bsince graduation\b/g, "since graduated")
           .split(" ").filter(function (w) { return w && w !== "together"; })
-          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each" }; return C[w] || w; })
+          .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company" }; return C[w] || w; })
           .join(" ");
       };
       var foldSet = function (t) { return foldSeq(t).split(" ").filter(Boolean).sort().join(" "); };
@@ -5405,6 +5417,15 @@ var WRITING_HARD = [
             if (q.category === "correct-sentence" && sc < 100 &&
                 /\b(not|never|cannot|no)\b/.test(norm(v)) &&
                 !/\b(not|never|cannot|no)\b/.test(norm(item.answer || ""))) sc = Math.min(sc, 25);
+            // Run 45: exam keyword salad "bus school every she day
+            // goes" scored 43% with no word-order flag. A 5+ word
+            // answer with almost no function words is a word list,
+            // not a sentence — cap it below any real paraphrase.
+            if (q.category === "correct-sentence" && sc < 100) {
+              var _w = norm(v).split(" ").filter(Boolean);
+              var _f = _w.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since)$/.test(w); }).length;
+              if (_w.length >= 5 && _f / _w.length < 0.15) sc = Math.min(sc, 25);
+            }
             tFinish(sc, v, false);
           });
           tSkip.addEventListener("click", function () { tFinish(0, "", true); });
@@ -6584,7 +6605,11 @@ var WRITING_HARD = [
         var shuffledMc = shuffledOptions(item.options || [], (item.options || []).indexOf(item.answer));
         var opts = shuffledMc.opts;
         var correct = shuffledMc.correct;
-        card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.1rem'>" + esc(item.promptEn) + "</p>";
+        // Bilingual prompt (2026-12-23 idiom audit): card showed English
+        // only. promptAr for Guess/Idiom/Collocation is the question or
+        // instruction, never the answer, so it is safe to show.
+        card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.1rem'>" + esc(item.promptEn) + "</p>" +
+          (item.promptAr && item.type !== "Multiple Choice (Reading)" ? "<p class='muted'>" + esc(item.promptAr) + "</p>" : "");
         var fb2 = mkEl("div", "quiz-feedback");
         var done2 = false;
         opts.forEach(function (opt, oi) {
@@ -6600,7 +6625,9 @@ var WRITING_HARD = [
             });
             fb2.innerHTML = (ok ? "✓ صحيح!" : "✗ ليست الإجابة الصحيحة. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || opts[correct] || "") + "</b>") +
               (item.explainAr ? "<br>" + esc(item.explainAr) : "") +
-              (item.meaningAr ? "<br>المعنى: «" + esc(item.meaningAr) + "»" : (item.promptAr && item.type !== "Multiple Choice (Reading)" ? "<br>المعنى: «" + esc(item.promptAr) + "»" : ""));
+              // Never fall back to promptAr as "the meaning": for idiom
+              // items it is the question itself (2026-12-23 audit).
+              (item.meaningAr ? "<br>المعنى: «" + esc(item.meaningAr) + "»" : "");
             fb2.className = "quiz-feedback " + (ok ? "ok" : "no");
             save(ok ? 100 : 0);
           });
