@@ -249,6 +249,9 @@
           .replace(/\bsince (i|you|he|she|we|they) graduated\b/g, "since graduated")
           .replace(/\bsince graduating\b/g, "since graduated")
           .replace(/\bsince graduation\b/g, "since graduated")
+          .replace(/\b(he|she) is a\s+(very |really )?careful driver\b/g, "$1 drives $2carefully")
+          .replace(/\b(he|she) is a\s+(very |really )?fast driver\b/g, "$1 drives $2fast")
+          .replace(/\b(he|she) is a\s+(very |really )?good driver\b/g, "$1 drives $2well")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company" }; return C[w] || w; })
           .join(" ");
@@ -6338,7 +6341,12 @@ var WRITING_HARD = [
     crumb.innerHTML = "<button class='link-btn' id='pte-crumb'>← بنك التدريب على الامتحانات</button> · " + esc(item.section) + " · " + esc(item.type);
     el.appendChild(crumb);
     crumb.querySelector("#pte-crumb").addEventListener("click", function () { renderPTE(el); });
-    el.appendChild(mkEl("h2", "section-title", item.titleEn));
+    // Collocation audit 2026-12-23: titleEn is "Collocation: <answer>"
+    // for all 150 items, so the heading revealed the correct option
+    // before answering. Show the generic type name instead; the Arabic
+    // meaning clue in promptAr (same as placement) is the task.
+    el.appendChild(mkEl("h2", "section-title",
+      item.type === "Collocation" ? "التركيب الثابت — Collocation" : item.titleEn));
     // Round 3.12 (Fix 2): pure-listening / blank items hide the Arabic
     // gloss — the translation of the heard sentence (Repeat Sentence) or
     // of the sentence with the blank (Fill in the Blanks) would give away
