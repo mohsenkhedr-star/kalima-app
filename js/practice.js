@@ -3820,7 +3820,7 @@ var WRITING_HARD = [
   var ru = c.querySelector("#report-unlock");
   if (ru) ru.addEventListener("click", function () {
     var v = (c.querySelector("#report-code").value || "").trim().toUpperCase();
-    if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); if (window.fbq) { try { fbq("trackCustom", "FollowGateUnlock"); } catch (e) {} } if (window.gtag) { try { gtag("event", "follow_gate_unlock"); } catch (e) {} }
+    if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); if (window.kalimaMetaEvent) { try { window.kalimaMetaEvent("FollowGateUnlock", {}); } catch (e) {} } if (window.gtag) { try { gtag("event", "follow_gate_unlock"); } catch (e) {} }
       c.querySelector("#report-detail").hidden = false;
       c.querySelector("#report-gate").hidden = true;
       var pb=c.querySelector("#pl-print-report"); if(pb) pb.style.display="";
@@ -4219,7 +4219,7 @@ var WRITING_HARD = [
       el.appendChild(gate);
       gate.querySelector("#follow-unlock").addEventListener("click", function () {
         var v = (gate.querySelector("#follow-code").value || "").trim().toUpperCase();
-        if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); if (window.fbq) { try { fbq("trackCustom", "FollowGateUnlock"); } catch (e) {} } if (window.gtag) { try { gtag("event", "follow_gate_unlock"); } catch (e) {} } renderImprove(el); }
+        if (v === "KALIMA2026") { localStorage.setItem("kalimaFollowUnlocked", "1"); if (window.kalimaMetaEvent) { try { window.kalimaMetaEvent("FollowGateUnlock", {}); } catch (e) {} } if (window.gtag) { try { gtag("event", "follow_gate_unlock"); } catch (e) {} } renderImprove(el); }
         else gate.querySelector("#follow-msg").textContent = "الكود مش صح — تأكد منه من صفحة فيسبوك أو تيك توك.";
       });
       return;
@@ -5027,7 +5027,7 @@ var WRITING_HARD = [
       placementProgressFired = resumeDraft ? (resumeDraft.progressFired || {}) : {};
       placementEncouraged = {};
       if (resumeDraft) placementAttemptId = resumeDraft.attemptId || null;
-      if (!resumeDraft && window.fbq) { try { fbq("trackCustom", "PlacementStart"); } catch (e) {} }
+      if (!resumeDraft && window.kalimaMetaEvent) { try { window.kalimaMetaEvent("PlacementStart", {}); } catch (e) {} }
       if (!resumeDraft && window.gtag) { try { gtag("event", "placement_start"); } catch (e) {} }
       // Automatic emails: register the attempt only with explicit consent
       // + a valid email. Fire-and-forget — never blocks the test.
@@ -5087,7 +5087,7 @@ var WRITING_HARD = [
         var qNum = idx + 1;
         if ([1, 2, 3, 4, 5, 10, 15, 20].indexOf(qNum) !== -1 && !placementProgressFired[qNum]) {
           placementProgressFired[qNum] = true;
-          if (window.fbq) { try { fbq("trackCustom", "PlacementProgress" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
+          if (window.kalimaMetaEvent) { try { window.kalimaMetaEvent("PlacementProgress" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
           if (window.gtag) { try { gtag("event", "placement_progress_" + qNum, { question: qNum, total: qs.length }); } catch (e) {} }
         }
         var q = qs[idx];
@@ -6034,7 +6034,7 @@ var WRITING_HARD = [
         // answered/skipped, results computed) — never on start/retry/restore.
         if (!placementCompleteFired) {
           placementCompleteFired = true;
-          if (window.fbq) { try { fbq("trackCustom", "PlacementComplete", { level: level, pct: pct }); } catch (e) {} }
+          if (window.kalimaMetaEvent) { try { window.kalimaMetaEvent("PlacementComplete", { level: level, pct: pct }); } catch (e) {} }
           if (window.gtag) { try { gtag("event", "placement_complete", { level: level, pct: pct, skipped: skippedN }); } catch (e) {} }
         }
         // Congratulations email + cancels the abandonment reminder.

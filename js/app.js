@@ -2234,7 +2234,7 @@
       var p = mode === "in" ? Auth.signIn(email, pass) : Auth.signUp(email, pass, name, country);
       go.disabled = true;
       p.then(function (u) {
-        if (mode === "up" && window.fbq) { try { fbq("track", "CompleteRegistration"); } catch (e) {} }
+        if (mode === "up" && window.kalimaMetaEvent) { try { window.kalimaMetaEvent("CompleteRegistration", {}, true); } catch (e) {} }
         toast("أهلاً " + (u.name || "") + " 👋");
         navigate("home");
       }).catch(function (e) {
