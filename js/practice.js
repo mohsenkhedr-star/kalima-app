@@ -3063,7 +3063,7 @@ var WRITING_HARD = [
     // Off-topic SWT/Essay caps overall too: form points alone cannot
     // carry an answer that does not address the prompt/source.
     if (topicFactor != null) score = Math.min(score, Math.round(10 + 80 * topicFactor)); // run29/33: 1 generic hit must not floor at 40
-    if (typeof wordList !== "undefined" && wordList) score = Math.min(score, 35);
+    if (typeof wordList !== "undefined" && wordList) score = Math.min(score, 25); // run47: align salad cap (was 35, salad scored 28)
     // Keyword prompt with (near-)zero content: form points alone
     // must not carry an off-topic answer (audit: off-topic 49-60).
     if (kws.length) score = Math.min(score, Math.round(35 + 65 * (contentScore / 100)));

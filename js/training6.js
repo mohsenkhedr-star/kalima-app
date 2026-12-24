@@ -1048,6 +1048,12 @@
               .replace(/\b(he|she) is a\s+(very |really )?careful driver\b/g, "$1 drives $2carefully")
               .replace(/\b(he|she) is a\s+(very |really )?fast driver\b/g, "$1 drives $2fast")
               .replace(/\b(he|she) is a\s+(very |really )?good driver\b/g, "$1 drives $2well")
+              // Run 47 P0: "She's studying at Cairo University." 51%
+              // vs keyword salad 44% for "She is a student at Cairo
+              // University." — studying at X = a student at X.
+              .replace(/\b(am|is|are) studying at\b/g, "$1 a student at")
+              .replace(/\b(he|she|it) studies at\b/g, "$1 is a student at")
+              .replace(/\b(i|you|we|they) study at\b/g, "$1 are students at")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1142,6 +1148,13 @@
             if (/\b(he|she|it) have\b/.test(nt)) gramWarn.push("مع he/she/it نقول has لا have (he has been working).");
             if (/\bhave (work|go|come|live|study|teach|play|speak|read|write|eat|drink|sleep|run|swim|drive|sing|dance|cook|walk|talk|watch|listen|learn|help|start|finish|visit|travel)\b/.test(nt)) gramWarn.push("بعد have/has نحتاج التصريف الثالث أو been + فعل-ing: has been working — لا نقول have work.");
             if (/\bsince (he|she|it) (graduates|leaves|comes|goes|starts|finishes|arrives|moves)\b/.test(nt)) gramWarn.push("بعد since نستخدم الماضي لبداية المدة: since he graduated — لا المضارع graduates.");
+            // Run 47: fragment salad "they going school now" scored
+            // 44%, near a correct paraphrase at 51% — pronoun + -ing
+            // with no be-verb, and going + place with no to, are
+            // broken grammar, not partial credit.
+            if (/\b(i|you|he|she|it|we|they) [a-z]+ing\b/.test(nt)) gramWarn.push("ناقص فعل be قبل صورة -ing: they are going — لا نقول they going.");
+            if (/\b(going|go|goes|went) (school|university|college|hospital|market|office|work)\b/.test(nt)) gramWarn.push("نقول going to school — لا نحذف to قبل المكان (إلا home).");
+            if (/\b(walk|walks|go|goes|come|comes|drive|run) to there\b/.test(nt)) gramWarn.push("نقول walk there من غير to — there لا يسبقها to.");
             // Run 42: opposite meaning ("is not mine" for "is mine")
             // scored 69% on word overlap. Polarity flip caps low.
             var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)); };

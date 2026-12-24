@@ -304,7 +304,10 @@
     // Run 45: correction itself was a run-on — "He smiles and tells
     // a joke he will try to be nice like him, everyone laughs."
     [/\b(tells|told) a joke (he|she|they|we|i) (will|would|can|could)\b/gi, "$1 a joke, and $2 $3", "جملتان تحتاجان رابطًا: tells a joke, and he will try — لا نلصقهما بلا رابط"],
-    [/\b(nice|kind|friendly) like (him|her|them)\b/gi, "$1 to $2", "نقول be nice to him — لا be nice like him"]
+    [/\b(nice|kind|friendly) like (him|her|them)\b/gi, "$1 to $2", "نقول be nice to him — لا be nice like him"],
+    // Run 47: correction itself read "can I walk to there in ten
+    // minutes?" — there never takes to after walk/go/come.
+    [/\b(walk|walks|go|goes|come|comes|drive|drives|run|runs|get|gets) to there\b/gi, "$1 there", "نقول walk there من غير to — there لا يسبقها to"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
