@@ -1103,6 +1103,20 @@
               .replace(/\b(am|is|are) studying at\b/g, "$1 a student at")
               .replace(/\b(he|she|it) studies at\b/g, "$1 is a student at")
               .replace(/\b(i|you|we|they) study at\b/g, "$1 are students at")
+              // Run 50 P0 paraphrases (live): looking-forward-to =
+              // hope-to, drive-to = go-by-car, no-X-is-more-than-Y =
+              // Y is the most-X (comparative negation is superlative,
+              // not a meaning reversal).
+              .replace(/\bi'm looking forward to/g, "i am looking forward to").replace(/\b(i|you|we|they) (am|are) looking forward to (seeing|meeting) (you|him|her|them|us)\b/g, function (m, p, be, v, o) { return p + " hope to " + (v === "seeing" ? "see" : "meet") + " " + o; })
+              .replace(/\b(he|she) is looking forward to (seeing|meeting) (you|him|her|them|us|me)\b/g, function (m, p, v, o) { return p + " hopes to " + (v === "seeing" ? "see" : "meet") + " " + o; })
+              .replace(/\blook forward to (seeing|meeting) (you|him|her|them)\b/g, function (m, v, o) { return "hope to " + (v === "seeing" ? "see" : "meet") + " " + o; })
+              .replace(/\b(i|you|we|they) drive to\b/g, "$1 go to")
+              .replace(/\b(he|she) drives to\b/g, "$1 goes to")
+              .replace(/\b(i|you|we|they) (drive|drove) (home|there)\b/g, function (m, p, v, o) { return p + " " + (v === "drove" ? "went" : "go") + " " + o; })
+              .replace(/\bgo to ([a-z]+) by car\b/g, "go to $1")
+              .replace(/\bgoes to ([a-z]+) by car\b/g, "goes to $1")
+              .replace(/\bwent to ([a-z]+) by car\b/g, "went to $1")
+              .replace(/\bno ([a-z]+) in ([a-z]+) is (longer|bigger|larger|taller|higher|older|faster|stronger|deeper|wider|hotter|colder|better) than the ([a-z]+)\b/g, function (m, n, place, comp, subj) { var SUP = { longer: "longest", bigger: "biggest", larger: "largest", taller: "tallest", higher: "highest", older: "oldest", faster: "fastest", stronger: "strongest", deeper: "deepest", wider: "widest", hotter: "hottest", colder: "coldest", better: "best" }; return "the " + subj + " is the " + SUP[comp] + " " + n + " in " + place; })
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1206,7 +1220,7 @@
             if (/\b(walk|walks|go|goes|come|comes|drive|run) to there\b/.test(nt)) gramWarn.push("نقول walk there من غير to — there لا يسبقها to.");
             // Run 42: opposite meaning ("is not mine" for "is mine")
             // scored 69% on word overlap. Polarity flip caps low.
-            var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)); };
+            var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)) && !/^no [a-z]+ (in|on|at) [a-z]+ is [a-z]+er than\b/.test(norm(x).trim()); };
             if (negOf(text) && !item.answers.some(function (a) { return negOf(a); })) {
               gramWarn.push("انتبه: نفيتَ المعنى (not/never) بينما الجملة الصحيحة مثبتة — المعنى انعكس.");
               score = Math.min(score, 25);
@@ -1219,6 +1233,20 @@
             var antHit = norm(text).split(" ").some(function (w) { return ANT[w] && ansWords[ANT[w]] && !ansWords[w]; });
             if (antHit) {
               gramWarn.push("انتبه: استخدمتَ كلمة عكس المعنى المطلوب — المعنى انعكس.");
+              score = Math.min(score, 25);
+            }
+            // Run 50: keyword salad "hope see you soon to I" = 44%
+            // above a correct paraphrase. Scramble signs cap at 25.
+            var toks50 = nt.split(" ").filter(Boolean);
+            var PREP50 = { in:1, on:1, at:1, to:1, from:1, by:1, of:1, for:1, with:1, about:1, into:1, over:1, under:1 };
+            var scramble50 = toks50.length >= 4 && toks50.some(function (w, i) {
+              var nx = toks50[i + 1];
+              return (PREP50[w] && /^(i|he|she|we|they)$/.test(nx || "")) ||
+                (PREP50[w] && PREP50[nx]) ||
+                (i === toks50.length - 1 && (PREP50[w] || /^(a|an|the|and|or|but)$/.test(w)));
+            });
+            if (scramble50) {
+              gramWarn.push("إجابتك قائمة كلمات بترتيب مكسور لا جملة — اكتب جملة كاملة بفاعل وفعل.");
               score = Math.min(score, 25);
             }
             if (gramWarn.length) score = Math.min(score, gramWarn.length > 1 ? 25 : 40);
