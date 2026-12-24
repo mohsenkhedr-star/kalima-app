@@ -2621,7 +2621,7 @@
     "a quiet holiday at home",
     "an exciting risky experience",
     "a long boring journey",
-    "a job in a foreign country"
+    "a job in a faraway foreign country"
    ],
    "passage": "Their trip through the jungle was a real **adventure**, full of danger, excitement, and unexpected events. They returned home with stories they will never forget.",
    "word": "adventure"
@@ -2642,9 +2642,9 @@
   {
    "answer": 3,
    "explainAr": "مئات شاهدوا الممثلين وصفقوا، فهم الجمهور.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "people acting in a play",
+    "people acting in a play on stage",
     "people writing a story",
     "people selling tickets",
     "people watching a performance"
@@ -2659,7 +2659,7 @@
    "options": [
     "steady position without falling",
     "speed while moving",
-    "strength in your legs",
+    "strength and power in your legs",
     "warmth in your body"
    ],
    "passage": "It is hard to keep your **balance** on ice. You may slip and fall if your body leans too far to one side.",
@@ -2672,7 +2672,7 @@
    "options": [
     "something very expensive",
     "something bought very cheaply",
-    "something of poor quality",
+    "something of very poor quality overall",
     "something bought online"
    ],
    "passage": "This jacket was a real **bargain** at only ten dollars. The same one costs fifty dollars in other shops.",
@@ -2683,7 +2683,7 @@
    "explainAr": "نوم أفضل وصحة أحسن نتيجة جيدة، فهي فائدة.",
    "level": "B1",
    "options": [
-    "a difficult exercise",
+    "a difficult exercise to do daily",
     "a daily routine",
     "a good result or advantage",
     "a medical problem"
@@ -2722,7 +2722,7 @@
    "explainAr": "مهنة حياتها ثلاثين عامًا في المدارس، فهي مسيرة مهنية.",
    "level": "B1",
    "options": [
-    "a single job for a month",
+    "a single short job for one month",
     "a profession over a lifetime",
     "a course at university",
     "a hobby in free time"
@@ -2733,7 +2733,7 @@
   {
    "answer": 2,
    "explainAr": "اختر ما تفضله بين المتاحين، فهو خيار.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "a drink you must take",
     "a price you must pay",
@@ -2763,7 +2763,7 @@
    "options": [
     "belief in your own ability",
     "fear of making mistakes",
-    "respect for other people",
+    "respect and kindness for other people",
     "knowledge of a subject"
    ],
    "passage": "She speaks with **confidence** in meetings. She believes in herself and is not afraid to share her ideas.",
@@ -2776,7 +2776,7 @@
    "options": [
     "a speech to a crowd",
     "a talk between people",
-    "a letter to a friend",
+    "a long letter to an old friend",
     "a story in a book"
    ],
    "passage": "We had a long **conversation** about our childhood, talking and listening to each other for hours. Neither of us noticed how late it had become.",
@@ -2785,12 +2785,12 @@
   {
    "answer": 2,
    "explainAr": "يريد شراء حذاء من المحل، فهو زبون.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "a person who owns a shop",
     "a person who makes shoes",
     "a person who buys from a shop",
-    "a person who cleans a shop"
+    "a person who cleans and tidies a shop"
    ],
    "passage": "The shop assistant smiled at the **customer** who wanted to buy shoes and asked how she could help him. He chose a pair and paid at the counter.",
    "word": "customer"
@@ -2801,7 +2801,7 @@
    "level": "B1",
    "options": [
     "a hospital job",
-    "a medical examination",
+    "a full medical examination by a doctor",
     "a university building",
     "a university qualification"
    ],
@@ -2853,7 +2853,7 @@
    "level": "B1",
    "options": [
     "someone who helps you",
-    "someone who lives near you",
+    "someone who lives in a house near you",
     "someone who works with you",
     "someone who fights against you"
    ],
@@ -2863,10 +2863,10 @@
   {
    "answer": 0,
    "explainAr": "قوة للركض واللعب ساعات دون توقف، فهي طاقة.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "strength to be active",
-    "time to play outside",
+    "time to play outside with friends",
     "space to run around",
     "food to eat daily"
    ],
@@ -2889,9 +2889,9 @@
   {
    "answer": 2,
    "explainAr": "حدث مخطط يأتي الناس لمشاهدته، فهو فعالية.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "a place where people gather",
+    "a place where people gather for games",
     "a prize for winning",
     "something that happens, often planned",
     "a team of players"
@@ -2902,9 +2902,9 @@
   {
    "answer": 3,
    "explainAr": "التفاح والموز يوضحان معنى فاكهة، فهو مثال.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "something you must memorise",
+    "something you must memorise for an exam",
     "something that is very rare",
     "something you can eat",
     "something that shows what you mean"
@@ -2928,9 +2928,9 @@
   {
    "answer": 1,
    "explainAr": "فرق تعزف ثلاثة أيام وحشود تحتفل، فهو مهرجان.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "a concert in a theatre",
+    "a single concert inside a large theatre",
     "a celebration with performances",
     "a holiday from school",
     "a market in a town"
@@ -2946,7 +2946,7 @@
     "reports of real events",
     "books about history",
     "stories invented by imagination",
-    "science books for students"
+    "science books written for school students"
    ],
    "passage": "This novel is **fiction**, not a true story. The writer invented the characters and events in his imagination.",
    "word": "fiction"
@@ -2967,11 +2967,11 @@
   {
    "answer": 0,
    "explainAr": "أريكة وكراسٍ وطاولة لغرفة المعيشة، فهي أثاث.",
-   "level": "B1",
+   "level": "A2",
    "options": [
     "movable objects in a room",
     "paintings on walls",
-    "curtains on windows",
+    "long curtains hanging on the windows",
     "carpets on floors"
    ],
    "passage": "We bought new **furniture** for the living room: a sofa, two chairs, and a table. The room finally looks complete and comfortable.",
@@ -2980,9 +2980,9 @@
   {
    "answer": 1,
    "explainAr": "سنوات مقبلة لا يمكن التنبؤ بها، فهو المستقبل.",
-   "level": "B1",
+   "level": "A2",
    "options": [
-    "the time that has passed",
+    "the time that has already passed by",
     "the time that is yet to come",
     "the present moment now",
     "a plan for tomorrow"
@@ -2998,7 +2998,7 @@
     "easy to see and touch",
     "common in daily life",
     "existing as an idea, not physical",
-    "difficult to understand"
+    "easy to describe in very simple words"
    ],
    "passage": "Love and justice are **abstract** ideas. You cannot touch or photograph them, unlike a chair or a tree.",
    "word": "abstract"
@@ -3008,7 +3008,7 @@
    "explainAr": "فكرة لا معنى لها إطلاقًا، فهي سخيفة عبثية.",
    "level": "B2",
    "options": [
-    "quite fashionable and stylish",
+    "quite fashionable and stylish in every way",
     "necessary for protection",
     "comfortable in hot weather",
     "completely unreasonable and silly"
@@ -3037,7 +3037,7 @@
     "free to visit daily",
     "easy to reach or enter",
     "open at all hours",
-    "famous among tourists"
+    "famous and popular among many tourists"
    ],
    "passage": "The museum is **accessible** to wheelchair users, with ramps and lifts at every entrance. Everyone can get in easily.",
    "word": "accessible"
@@ -3045,7 +3045,7 @@
   {
    "answer": 2,
    "explainAr": "سقطت شمعة مصادفة ولم يخطط أحد، فهو عرضي غير مقصود.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "started on purpose",
     "caused by lightning",
@@ -3061,7 +3061,7 @@
    "level": "B2",
    "options": [
     "dull and mild",
-    "slow and steady",
+    "slow and really steady",
     "strange and new",
     "sharp and severe"
    ],
@@ -3097,10 +3097,10 @@
   {
    "answer": 2,
    "explainAr": "لمن يتقنون الإنجليزية أصلًا وصعب على المبتدئين، فهو متقدم.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "for complete beginners",
-    "taught by a native speaker",
+    "taught only by a native speaker",
     "at a high level of difficulty",
     "held in the evening"
    ],
@@ -3110,9 +3110,9 @@
   {
    "answer": 3,
    "explainAr": "يضغط ولا يقبل الرفض وسلوكه مهدد، فهو عدواني.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "polite and patient",
+    "polite and truly patient",
     "quiet and shy",
     "helpful and honest",
     "forceful and threatening"
@@ -3123,10 +3123,10 @@
   {
    "answer": 0,
    "explainAr": "الانتباه الدائم يمنع الحوادث، فهو يقظ منتبه.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "watchful and paying attention",
-    "relaxed and comfortable",
+    "really relaxed and comfortable",
     "awake but tired",
     "careful with speed only"
    ],
@@ -3136,11 +3136,11 @@
   {
    "answer": 1,
    "explainAr": "كمية صغيرة تورم حلقه وتمنع التنفس، فهو لديه حساسية.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "fond of eating something",
     "having a bad reaction to a substance",
-    "afraid of eating something",
+    "afraid of eating something new or strange",
     "unable to afford something"
    ],
    "passage": "He is **allergic** to peanuts. Even a tiny amount makes his throat swell and he cannot breathe.",
@@ -3149,9 +3149,9 @@
   {
    "answer": 2,
    "explainAr": "تعمل بجد لتصل للقمة وتصبح قاضية، فهي طموحة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "content with a small job",
+    "content with a small, quiet job",
     "afraid of responsibility",
     "determined to succeed greatly",
     "interested in law only"
@@ -3175,11 +3175,11 @@
   {
    "answer": 0,
    "explainAr": "غير مناسبة لعشاء رسمي ويلزم لبس ملائم، فهي مناسبة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "suitable for a situation",
     "comfortable to wear",
-    "fashionable this year",
+    "fashionable and popular this year",
     "expensive to buy"
    ],
    "passage": "Jeans are not **appropriate** for a formal dinner. You should wear something suitable for the occasion.",
@@ -3188,11 +3188,11 @@
   {
    "answer": 1,
    "explainAr": "مصنوعة من البلاستيك لا مزروعة، فهي اصطناعية.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "grown in a garden",
     "made by people, not natural",
-    "fresh and colourful",
+    "very fresh and very colourful indeed",
     "expensive and rare"
    ],
    "passage": "These flowers are **artificial**, made of plastic. They look real but they were manufactured, not grown.",
@@ -3203,7 +3203,7 @@
    "explainAr": "شهق الجمهور دهشة ولم يصدقوا أعينهم، فهي مذهلة.",
    "level": "B2",
    "options": [
-    "quite ordinary and expected",
+    "quite ordinary and expected in every way",
     "difficult to perform",
     "extremely surprising and amazing",
     "funny and entertaining"
@@ -3227,10 +3227,10 @@
   {
    "answer": 0,
    "explainAr": "بلا حذاء ولا جوارب، فقدماه عاريتان.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "not covered by clothing",
-    "injured and bleeding",
+    "very injured and bleeding",
     "dirty from walking",
     "cold and wet"
    ],
@@ -3242,7 +3242,7 @@
    "explainAr": "يحسن الصحة ويطيل العمر، فهو مفيد نافع.",
    "level": "B2",
    "options": [
-    "harmful and dangerous",
+    "harmful and really dangerous",
     "helpful and good for you",
     "difficult to maintain",
     "popular among doctors"
@@ -3268,7 +3268,7 @@
    "explainAr": "سمة نموذجية تساعد على تمييز الحمار الوحشي، فهي مميزة له.",
    "level": "B2",
    "options": [
-    "rare in someone or something",
+    "rare and unusual in someone or something",
     "beautiful on an animal",
     "useful for survival",
     "typical of someone or something"
@@ -3284,7 +3284,7 @@
     "related to business and trade",
     "related to education",
     "built for families",
-    "owned by the government"
+    "owned and run by the government"
    ],
    "passage": "This is a **commercial** building full of shops and offices, not homes where people live. Shoppers and office workers fill it during the day.",
    "word": "commercial"
@@ -3292,9 +3292,9 @@
   {
    "answer": 1,
    "explainAr": "يكره الخسارة والفوز أهم شيء عنده، فهو تنافسي.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "happy to lose gracefully",
+    "happy to lose gracefully in games",
     "eager to win against others",
     "fond of playing games",
     "good at team sports"
@@ -3305,12 +3305,12 @@
   {
    "answer": 2,
    "explainAr": "مليارات الأجزاء المتصلة وليس بسيطًا أبدًا، فهو معقد.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "easy to understand fully",
+    "easy to understand fully and quickly",
     "small but powerful",
     "having many connected parts",
-    "difficult to study"
+    "made of one single part"
    ],
    "passage": "The human brain is extremely **complex**, with billions of connected parts working together. It is not simple at all.",
    "word": "complex"
@@ -3320,7 +3320,7 @@
    "explainAr": "يغطي كل التفاصيل ولا يترك شيئًا، فهو شامل.",
    "level": "B2",
    "options": [
-    "short and general in scope",
+    "very short and really general in scope",
     "focused on one detail only",
     "written by an expert",
     "complete and covering everything"
@@ -3335,7 +3335,7 @@
    "options": [
     "required by law or rules",
     "free for all children",
-    "useful for future jobs",
+    "useful for getting future jobs later",
     "popular with parents"
    ],
    "passage": "Education is **compulsory** until age sixteen. Children must go to school by law; parents have no choice.",
@@ -3344,7 +3344,7 @@
   {
    "answer": 1,
    "explainAr": "نفس الجودة العالية دائمًا بلا أيام سيئة، فهو ثابت متسق.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "sometimes excellent, sometimes poor",
     "always of the same quality",
@@ -3357,10 +3357,10 @@
   {
    "answer": 2,
    "explainAr": "لا يتوقف ليلًا ولا نهارًا بلا انقطاع، فهو مستمر ثابت.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "loud and annoying",
-    "coming from traffic",
+    "coming from traffic on the road",
     "continuing without stopping",
     "worse at night"
    ],
@@ -3374,7 +3374,7 @@
    "options": [
     "from ancient history",
     "famous around the world",
-    "painted in bright colours",
+    "painted in very bright, bold colours",
     "belonging to the present time"
    ],
    "passage": "The gallery shows **contemporary** art by living artists, works created in our own time, not centuries ago. Visitors can even meet some of the artists in person.",
@@ -3388,7 +3388,7 @@
     "causing strong disagreement",
     "supported by everyone",
     "passed without debate",
-    "difficult to understand"
+    "difficult for most people to understand"
    ],
    "passage": "The new law is **controversial**. Supporters praise it while opponents protest angrily; people strongly disagree about it.",
    "word": "controversial"
@@ -3401,7 +3401,7 @@
     "using new experiments",
     "following traditional ways",
     "popular with students",
-    "effective in classrooms"
+    "effective and useful in real classrooms"
    ],
    "passage": "He prefers **conventional** methods of teaching, the traditional way schools have always used, rather than new experiments. He distrusts untested ideas in the classroom.",
    "word": "conventional"
@@ -3409,9 +3409,9 @@
   {
    "answer": 2,
    "explainAr": "متأكد تمامًا ولا شك متبقٍ بعد الأدلة، فهو مقتنع.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "still doubtful about something",
+    "still doubtful and unsure about something",
     "angry about something",
     "completely sure about something",
     "surprised by something"
@@ -3422,9 +3422,9 @@
   {
    "answer": 3,
    "explainAr": "يساعدون بعضهم ويتقاسمون المهام برغبة، فهم متعاونون.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "eager to finish quickly",
+    "eager to finish the work very quickly",
     "quiet and well behaved",
     "proud of their work",
     "willing to work together"
@@ -3435,7 +3435,7 @@
   {
    "answer": 0,
    "explainAr": "أكثر بكثير من أن تُعد، فهي لا تُحصى.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "too many to count",
     "bright and beautiful",
@@ -3448,9 +3448,9 @@
   {
    "answer": 1,
    "explainAr": "تخترع أفكارًا أصلية جديدة دائمًا، فهي مبدعة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "good at copying others",
+    "good at copying other people exactly",
     "good at inventing original ideas",
     "fast at finishing work",
     "careful with details"
@@ -3464,7 +3464,7 @@
    "level": "B2",
    "options": [
     "difficult for doctors",
-    "painful for the patient",
+    "painful and unpleasant for the patient",
     "extremely important and decisive",
     "long and tiring"
    ],
@@ -3487,7 +3487,7 @@
   {
    "answer": 0,
    "explainAr": "نعم أو لا بوضوح ويقين لا ربما غامضة، فهي إجابة قاطعة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "clear and certain",
     "vague and uncertain",
@@ -3504,7 +3504,7 @@
    "options": [
     "done by accident",
     "done on purpose, intended",
-    "said in anger only",
+    "said only in a moment of anger",
     "heard by everyone"
    ],
    "passage": "The insult was **deliberate**, not an accident. He chose those hurtful words on purpose to wound her.",
@@ -3528,7 +3528,7 @@
    "explainAr": "أشجار متقاربة بلا فراغات تقريبًا ولا يصل ضوء الشمس، فهي كثيفة.",
    "level": "B2",
    "options": [
-    "full of wild animals",
+    "full of many wild animals everywhere",
     "dark and frightening",
     "old and untouched",
     "thickly packed together"
@@ -3554,7 +3554,7 @@
    "explainAr": "فقدت الأمل ومستعدة لتجربة أي شيء، فهي يائسة.",
    "level": "B2",
    "options": [
-    "calm and patient with doctors",
+    "very calm and very patient with doctors indeed",
     "having lost hope, ready to try anything",
     "angry at the hospital",
     "grateful for the help"
@@ -3565,12 +3565,12 @@
   {
    "answer": 2,
    "explainAr": "لن يوقفها شيء وتدرس كل ليلة رغم التعب، فهي مصممة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "afraid of failing",
     "tired from studying",
     "firmly decided not to give up",
-    "confident of passing"
+    "confident of passing the exam easily"
    ],
    "passage": "She is **determined** to pass the exam. Nothing will stop her; she studies every night despite being tired.",
    "word": "determined"
@@ -3580,7 +3580,7 @@
    "explainAr": "يمنحهم كل وقته ويقدم حاجاتهم على حاجاته، فهو مخلص متفانٍ.",
    "level": "B2",
    "options": [
-    "strict with his children",
+    "very strict and firm with his children",
     "proud of his children",
     "busy with his work",
     "loving and loyal, giving much time"
@@ -3595,7 +3595,7 @@
    "options": [
     "careful not to offend anyone",
     "honest and direct",
-    "quick and confident",
+    "very quick and really confident",
     "written and formal"
    ],
    "passage": "She gave a **diplomatic** answer that offended nobody. She chose her words carefully to keep both sides happy.",
@@ -3606,7 +3606,7 @@
    "explainAr": "دمر مئات البيوت وخسر الآلاف كل شيء، فآثاره كارثية.",
    "level": "B2",
    "options": [
-    "causing slight inconvenience",
+    "causing only slight inconvenience to people",
     "causing great damage and suffering",
     "affecting many people",
     "difficult to predict"
@@ -3633,7 +3633,7 @@
    "level": "B2",
    "options": [
     "large in number",
-    "friendly and cooperative",
+    "friendly and truly cooperative",
     "interested in languages",
     "including many different kinds"
    ],
@@ -3646,7 +3646,7 @@
    "level": "B2",
    "options": [
     "most powerful or important",
-    "spoken by scientists",
+    "spoken by scientists around the world",
     "difficult to learn",
     "used in universities"
    ],
@@ -3658,7 +3658,7 @@
    "explainAr": "يتغير وينمو باستمرار وأعمال جديدة كل شهر، فهو ديناميكي نشط.",
    "level": "B2",
    "options": [
-    "stable and unchanging",
+    "very stable and really unchanging",
     "active and constantly changing",
     "rich and successful",
     "based on tourism"
@@ -3672,7 +3672,7 @@
    "level": "B2",
    "options": [
     "related to politics",
-    "caused by the weather",
+    "caused mainly by the bad weather",
     "related to money and trade",
     "difficult to solve"
    ],
@@ -3682,11 +3682,11 @@
   {
    "answer": 3,
    "explainAr": "يختفي الألم تمامًا خلال ساعة، فهو فعّال.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "expensive to buy",
     "easy to take",
-    "prescribed by doctors",
+    "prescribed by doctors for sick patients",
     "producing the desired result"
    ],
    "passage": "This medicine is very **effective**. Within an hour, the pain disappears completely for almost every patient.",
@@ -3698,7 +3698,7 @@
    "level": "B2",
    "options": [
     "detailed and complicated in design",
-    "simple and plain in design",
+    "very simple and very plain in design indeed",
     "expensive and fashionable",
     "colourful and bright"
    ],
@@ -3708,9 +3708,9 @@
   {
    "answer": 1,
    "explainAr": "رشيقة وأسلوبها راقٍ وذو ذوق بلا مباهاة، فهي أنيقة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "rich and fashionable",
+    "rich and fashionable in every way",
     "graceful and refined in style",
     "tall and beautiful",
     "quiet and polite"
@@ -3723,7 +3723,7 @@
    "explainAr": "القانون يسمح فقط للمواطنين فوق الثامنة عشرة، فهم مؤهلون.",
    "level": "B2",
    "options": [
-    "interested in voting",
+    "interested in voting in the election",
     "registered to vote",
     "qualified or allowed by rules",
     "required to vote"
@@ -3734,11 +3734,11 @@
   {
    "answer": 3,
    "explainAr": "يهتفون ويغنون وحماسهم لا يخفت، فهم متحمسون.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "loyal to their team",
     "loud in the stadium",
-    "happy with the result",
+    "happy and pleased with the final result",
     "full of excitement and interest"
    ],
    "passage": "The **enthusiastic** fans cheered, sang, and waved flags for their team. Their excitement never faded.",
@@ -3747,10 +3747,10 @@
   {
    "answer": 0,
    "explainAr": "تلوث الأنهار والهواء يضر الطبيعة، فهو ضرر بيئي.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "related to the natural world",
-    "related to business profits",
+    "related to business profits and sales",
     "caused by factories",
     "difficult to prevent"
    ],
@@ -3762,7 +3762,7 @@
    "explainAr": "وجه أحمر وقبضات مرتجفة يراها الجميع بوضوح، فغضبه ظاهر.",
    "level": "B2",
    "options": [
-    "hidden from everyone",
+    "hidden completely from everyone around",
     "clearly seen or understood",
     "difficult to control",
     "caused by an insult"
@@ -3790,7 +3790,7 @@
    "options": [
     "open to everyone",
     "expensive to join",
-    "famous in the city",
+    "famous and well known in the city",
     "limited to a selected few"
    ],
    "passage": "This is an **exclusive** club for members only. Ordinary people cannot enter; you must be invited and pay high fees.",
@@ -3804,7 +3804,7 @@
     "unusual and from a foreign place",
     "fresh and ripe",
     "expensive and rare",
-    "grown by local farmers"
+    "grown by local farmers in the area"
    ],
    "passage": "The market sells **exotic** fruits from distant tropical countries, kinds most local people have never seen. Shoppers stop to taste samples of the unfamiliar produce.",
    "word": "exotic"
@@ -3816,7 +3816,7 @@
    "options": [
     "written on paper",
     "clearly stated in detail",
-    "difficult to follow",
+    "difficult for anyone to follow properly",
     "given by an expert"
    ],
    "passage": "He gave **explicit** instructions, stating every step clearly and leaving nothing to guesswork. Nobody could claim they had not understood the order.",
@@ -3827,7 +3827,7 @@
    "explainAr": "عشر دول وثلاثون عامًا ونطاق واسع، فخبرتها واسعة.",
    "level": "B2",
    "options": [
-    "recent and up to date",
+    "very recent and completely up to date",
     "useful for the job",
     "large in amount or range",
     "gained abroad"
@@ -3840,7 +3840,7 @@
    "explainAr": "الخارج يبدو رثًا بينما الداخل دُهن العام الماضي، فهي خارجية.",
    "level": "B2",
    "options": [
-    "on the inside of something",
+    "on the inside part of something else",
     "made of brick",
     "facing the street",
     "on the outside of something"
@@ -3854,7 +3854,7 @@
    "level": "B2",
    "options": [
     "extremely unusual and remarkable",
-    "quite ordinary and expected",
+    "quite ordinary and expected in every way",
     "difficult to believe",
     "praised by newspapers"
    ],
@@ -3868,7 +3868,7 @@
    "options": [
     "loud and clear",
     "weak and difficult to hear",
-    "strange and frightening",
+    "very strange and rather frightening",
     "coming from far away"
    ],
    "passage": "We heard a **faint** sound from far away, so weak and quiet that we had to strain our ears to hear it. It seemed to come from a house across the valley.",
@@ -3877,12 +3877,12 @@
   {
    "answer": 2,
    "explainAr": "يقف بجانبك ولا يخون ثقتك أبدًا، فهو وفيّ مخلص.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "kind and generous",
     "honest in all things",
     "loyal and never betraying trust",
-    "present in hard times"
+    "present and helpful in hard times"
    ],
    "passage": "A **faithful** friend stands by you in hard times and never betrays your trust, however difficult things become. Such loyalty is rare and deeply valued.",
    "word": "faithful"
@@ -3890,7 +3890,7 @@
   {
    "answer": 3,
    "explainAr": "شاهدوه مندمجين تمامًا لا يستطيعون صرف النظر، فهو آسِر شديد الإثارة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "long and detailed",
     "beautifully filmed",
@@ -3903,7 +3903,7 @@
   {
    "answer": 0,
    "explainAr": "مات السائق في المكان قبل وصول المساعدة، فالحادث قاتل مميت.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "causing death",
     "causing serious injury",
@@ -3921,7 +3921,7 @@
     "dangerous for sailing",
     "helpful and giving advantage",
     "changing every hour",
-    "typical for the season"
+    "typical and normal for this season"
    ],
    "passage": "The weather was **favourable** for sailing, with gentle winds and calm seas helping the boats along. The sailors set off early to use the good conditions.",
    "word": "favourable"
@@ -3934,7 +3934,7 @@
     "impossible to attempt",
     "expensive to complete",
     "possible to do successfully",
-    "necessary for the region"
+    "necessary and important for the whole region"
    ],
    "passage": "Building the bridge in two years is **feasible**. Engineers say it can be done with the money and time available.",
    "word": "feasible"
@@ -3942,11 +3942,11 @@
   {
    "answer": 3,
    "explainAr": "تتحدث بسلاسة دون بحث عن الكلمات، فهي طليقة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "able to read and write",
     "interested in languages",
-    "taught by native speakers",
+    "taught at school by native speakers",
     "able to speak smoothly and easily"
    ],
    "passage": "After living in Paris for years, she is **fluent** in French and speaks it smoothly without searching for words. Native speakers often mistake her for a Parisian.",
@@ -3955,10 +3955,10 @@
   {
    "answer": 0,
    "explainAr": "ترك المنصب قبل خمس سنوات وحلّ محله قائد جديد، فهو السابق.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "previous, in an earlier time",
-    "current, in office now",
+    "current, still in office right now",
     "famous and respected",
     "elected by the people"
    ],
@@ -3973,7 +3973,7 @@
     "common in friendships",
     "basic and essential as a foundation",
     "difficult to build",
-    "important to everyone"
+    "new and modern in style"
    ],
    "passage": "Trust is **fundamental** to any friendship. Without this basic foundation, the relationship cannot survive.",
    "word": "fundamental"
@@ -4038,7 +4038,7 @@
     "increase something greatly",
     "introduce something new",
     "officially end something completely",
-    "collect something regularly"
+    "collect something regularly from everyone"
    ],
    "passage": "The government decided to **abolish** the old tax. From next year, nobody will have to pay it; it will no longer exist.",
    "word": "abolish"
@@ -4050,7 +4050,7 @@
    "options": [
     "push liquid away",
     "heat liquid quickly",
-    "spread liquid around",
+    "spread liquid around in all directions",
     "take liquid into itself"
    ],
    "passage": "The sponge will **absorb** the spilled water. It soaks liquid up into itself until the table is dry.",
@@ -4076,7 +4076,7 @@
    "options": [
     "serve food to people",
     "provide space for people to stay",
-    "entertain people at night",
+    "entertain people at night with music",
     "charge people for rooms"
    ],
    "passage": "The hotel can **accommodate** two hundred guests. It has enough rooms for all of them to stay overnight.",
@@ -4085,7 +4085,7 @@
   {
    "answer": 2,
    "explainAr": "لا يريد الذهاب وحده ويطلب أن يأتي معه، أي يرافقه.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "wait outside for someone",
     "drive someone somewhere",
@@ -4101,7 +4101,7 @@
    "level": "B2",
    "options": [
     "give up on something",
-    "dream about something",
+    "dream about something every single night",
     "talk about something",
     "succeed in achieving something"
    ],
@@ -4115,7 +4115,7 @@
    "options": [
     "build up gradually in amount",
     "disappear over time",
-    "spread through the air",
+    "spread quickly through the air everywhere",
     "damage wooden shelves"
    ],
    "passage": "Dust will **accumulate** on shelves if you never clean. Layer upon layer builds up over the months.",
@@ -4126,7 +4126,7 @@
    "explainAr": "يقولون إنه ارتكب الجريمة ويجب محاكمته، أي يتهمونه.",
    "level": "B2",
    "options": [
-    "prove someone is innocent",
+    "prove that someone is completely innocent",
     "say someone did something wrong",
     "arrest someone at home",
     "question someone politely"
@@ -4163,11 +4163,11 @@
   {
    "answer": 0,
    "explainAr": "تتغير عبر الزمن لتناسب الظروف والبقاء، أي تتكيف.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "change to suit new conditions",
     "move to warmer places",
-    "suffer in cold weather",
+    "suffer badly in cold winter weather",
     "hide during winter"
    ],
    "passage": "Animals **adapt** to cold climates by growing thicker fur. They change over time to survive in new conditions.",
@@ -4176,9 +4176,9 @@
   {
    "answer": 1,
    "explainAr": "اخفضه قليلًا ليصبح مريحًا، أي اضبط مستوى الصوت.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "turn something off completely",
+    "turn something off completely and quickly",
     "change something slightly to improve it",
     "repair something broken",
     "test something carefully"
@@ -4189,10 +4189,10 @@
   {
    "answer": 2,
    "explainAr": "سيصبح ابنهما قانونًا ويعيش معهما، أي يتبنيانه.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "visit a child regularly",
-    "support a child financially",
+    "support a child financially from abroad",
     "legally take a child as your own",
     "teach a child at home"
    ],
@@ -4202,10 +4202,10 @@
   {
    "answer": 3,
    "explainAr": "تتطور وتصبح أقدر كل عام، أي تتقدم التقنية.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "become more expensive",
-    "spread around the world",
+    "spread quickly around the whole world",
     "change people's lives",
     "develop and move forward"
    ],
@@ -4215,12 +4215,12 @@
   {
    "answer": 0,
    "explainAr": "إعلانات لإقناع الناس بالشراء، أي يروّجون لمنتجاتهم.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "promote something to the public",
     "sell something in shops",
     "design something carefully",
-    "test something with customers"
+    "test something carefully with real customers"
    ],
    "passage": "Companies **advertise** their products on television to persuade people to buy them. The ads appear between programmes.",
    "word": "advertise"
@@ -4228,9 +4228,9 @@
   {
    "answer": 1,
    "explainAr": "يوصون بالتمرين كأفضل شيء للصحة، أي ينصحون المرضى.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "order someone to do something",
+    "order someone to do something immediately",
     "recommend what someone should do",
     "treat someone for illness",
     "warn someone of danger"
@@ -4241,10 +4241,10 @@
   {
    "answer": 2,
    "explainAr": "سيصعب التركيز وتزداد الأخطاء، أي يؤثر في التركيز.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "improve something greatly",
-    "prevent something completely",
+    "prevent something completely from happening",
     "have an influence on something",
     "measure something accurately"
    ],
@@ -4280,7 +4280,7 @@
   {
    "answer": 1,
    "explainAr": "يفحصون كل جزء بعناية لمعرفة المحتوى، أي يحلّلون العينات.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "collect something carefully",
     "examine something in detail",
@@ -4310,7 +4310,7 @@
    "options": [
     "a promise of help",
     "a report about victims",
-    "a collection of clothes",
+    "a large collection of old clothes",
     "an urgent request for help"
    ],
    "passage": "The charity made an **appeal** for donations, asking the public urgently to give money to help flood victims. Thousands responded with generous gifts within days.",
@@ -4322,7 +4322,7 @@
    "level": "B2",
    "options": [
     "officially choose someone for a job",
-    "interview someone for a job",
+    "interview someone carefully for a new job",
     "train someone for a job",
     "pay someone for a job"
    ],
@@ -4332,11 +4332,11 @@
   {
    "answer": 1,
    "explainAr": "ممتن ويقدّر المساعدة كثيرًا، أي يقدّرها ويشكر عليها.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "need more of something",
     "be grateful for and value something",
-    "expect something from someone",
+    "expect something in return from someone",
     "ask politely for something"
    ],
    "passage": "I really **appreciate** your help. I am grateful for everything you have done and value it highly.",
@@ -4345,7 +4345,7 @@
   {
    "answer": 2,
    "explainAr": "يقتربون أكثر فأكثر من وجهتهم، أي يقتربون من المدينة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "leave something behind",
     "look at something carefully",
@@ -4358,9 +4358,9 @@
   {
    "answer": 3,
    "explainAr": "يلزم اتفاقهم الرسمي قبل البدء، أي يوافقون على الخطة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "discuss something thoroughly",
+    "discuss something thoroughly in a meeting",
     "reject something politely",
     "present something publicly",
     "officially agree to something"
@@ -4374,7 +4374,7 @@
    "level": "B2",
    "options": [
     "appear or come into existence",
-    "disappear without trace",
+    "disappear completely without any trace",
     "become more serious",
     "be solved quickly"
    ],
@@ -4384,12 +4384,12 @@
   {
    "answer": 1,
    "explainAr": "سيأخذونه للمحطة ويحتجزونه ويتهمونه، أي يعتقلونه.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "question someone at home",
     "take someone into police custody",
     "follow someone secretly",
-    "release someone from prison"
+    "release someone from prison very early"
    ],
    "passage": "Police will **arrest** the suspect tonight and take him to the station. He will be held there and charged with the crime.",
    "word": "arrest"
@@ -4423,10 +4423,10 @@
   {
    "answer": 0,
    "explainAr": "يساعدن الأطباء بتمرير الأدوات ومراقبة المريض، أي يساعدن.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "help someone do something",
-    "replace someone at work",
+    "replace someone at work for a week",
     "train someone for a job",
     "thank someone for help"
    ],
@@ -4451,8 +4451,8 @@
    "explainAr": "لا تأخذ الذنب كمسلّمة دون دليل، أي لا تفترض.",
    "level": "B2",
    "options": [
-    "prove something with evidence",
-    "believe something strongly",
+    "prove something clearly with strong evidence",
+    "check something carefully",
     "suppose something without proof",
     "deny something completely"
    ],
@@ -4475,7 +4475,7 @@
   {
    "answer": 0,
    "explainAr": "أضف الملف قبل إرسال الرسالة، أي أرفق الصورة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "add or join something to something else",
     "send something by email",
@@ -4503,7 +4503,7 @@
    "explainAr": "يلزم إذنها الرسمي قبل رد المال، أي تأذن بالمبالغ المستردة.",
    "level": "B2",
    "options": [
-    "refuse permission for something",
+    "refuse official permission for something",
     "ask permission for something",
     "give official permission for something",
     "record something officially"
@@ -4514,9 +4514,9 @@
   {
    "answer": 3,
    "explainAr": "يمنحونها الكأس والمال رسميًا، أي يمنحون الجائزة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "choose the best performer",
+    "choose the best performer in the contest",
     "praise someone publicly",
     "announce a competition",
     "officially give a prize to someone"
@@ -4545,7 +4545,7 @@
     "cut things into pieces",
     "tie things together firmly",
     "carry things carefully",
-    "arrange things in order"
+    "arrange things neatly in a certain order"
    ],
    "passage": "Please **bind** the sticks together with rope, tying them tightly so they form one bundle. The bundle will be easier to carry that way.",
    "word": "bind"
@@ -4556,7 +4556,7 @@
    "level": "B2",
    "options": [
     "reduce something greatly",
-    "measure something accurately",
+    "measure something accurately with instruments",
     "increase or improve something",
     "advertise something widely"
    ],
@@ -4566,7 +4566,7 @@
   {
    "answer": 3,
    "explainAr": "تتصفح الكتب على مهل دون خطة شراء محددة، أي تتصفح.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "buy things quickly",
     "search for one specific thing",
@@ -4579,10 +4579,10 @@
   {
    "answer": 0,
    "explainAr": "اجمع الأسعار وقل المجموع الدقيق، أي احسب التكلفة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "work out an amount using numbers",
-    "estimate an amount roughly",
+    "estimate an amount roughly without counting",
     "pay an amount exactly",
     "reduce an amount greatly"
    ],
@@ -4592,12 +4592,12 @@
   {
    "answer": 1,
    "explainAr": "يريدون الإمساك به وإعادته للسجن، أي يقبضون عليه.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "follow someone secretly",
     "catch and take control of someone",
     "question someone carefully",
-    "release someone from prison"
+    "release someone from prison immediately"
    ],
    "passage": "Police hope to **capture** the escaped prisoner tonight. They want to catch him and return him to prison.",
    "word": "capture"
@@ -4622,7 +4622,7 @@
    "options": [
     "repeat something loudly",
     "write something down",
-    "follow instructions carefully",
+    "follow the instructions carefully step by step",
     "make something clearer to understand"
    ],
    "passage": "Please **clarify** your instructions. They are confusing, so explain them again more clearly so we understand.",
@@ -4635,7 +4635,7 @@
    "options": [
     "arrange into groups by type",
     "count animals in an area",
-    "protect endangered animals",
+    "protect endangered animals in the wild",
     "study animal behaviour"
    ],
    "passage": "Scientists **classify** animals into groups according to their features, putting similar species in the same category. This system helps researchers compare species worldwide.",
@@ -4657,9 +4657,9 @@
   {
    "answer": 2,
    "explainAr": "بنيته ضعيفة وقد يسقط فجأة، أي قد ينهار الجسر.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "be repaired by engineers",
+    "be repaired by engineers next month",
     "carry heavy traffic",
     "fall down suddenly from weakness",
     "shake in strong winds"
@@ -4683,10 +4683,10 @@
   {
    "answer": 0,
    "explainAr": "قل رأيك في نقاط قوتها، أي علّق على المقال.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "give your opinion about something",
-    "correct mistakes in something",
+    "correct all the mistakes in something",
     "read something carefully",
     "write something similar"
    ],
@@ -4726,7 +4726,7 @@
    "options": [
     "apologize for a delay",
     "offer another flight",
-    "explain a cancellation",
+    "explain the reason for a cancellation",
     "pay money for loss or harm"
    ],
    "passage": "The airline will **compensate** passengers for the cancelled flight, paying them money for their loss and inconvenience. The payment should cover hotels and meals.",
@@ -4740,7 +4740,7 @@
     "collect information into one place",
     "publish information widely",
     "check information carefully",
-    "share information with others"
+    "share information with all the others"
    ],
    "passage": "She will **compile** a list of all the participants, gathering names from different sources into one document. The finished document will be sent to everyone.",
    "word": "compile"
@@ -4761,12 +4761,12 @@
   {
    "answer": 2,
    "explainAr": "أعطِ الطريق انتباهك الكامل وتجاهل هاتفك، أي ركّز.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "drive more slowly",
     "look around carefully",
     "give full attention to something",
-    "think about many things"
+    "think about many things at the same time"
    ],
    "passage": "Please **concentrate** on the road while driving. Give it your full attention and ignore your phone.",
    "word": "concentrate"
@@ -4774,7 +4774,7 @@
   {
    "answer": 3,
    "explainAr": "بعد القرار الأخير سيغادر الجميع، أي سيختتم الاجتماع.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "begin with a speech",
     "continue all day",
@@ -4790,7 +4790,7 @@
    "level": "B2",
    "options": [
     "carry out an activity or process",
-    "publish results of research",
+    "publish the results of the research",
     "design a new drug",
     "fund scientific research"
    ],
@@ -4839,10 +4839,10 @@
   {
    "answer": 0,
    "explainAr": "الأحد عشر عضوًا يكوّنون الفريق كله، أي يتألف منهم.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "be made up of parts or members",
-    "play together as a team",
+    "play together as a team every week",
     "train together daily",
     "win matches together"
    ],
@@ -4865,12 +4865,12 @@
   {
    "answer": 2,
    "explainAr": "تستهلك البنزين بسرعة ويجب التزود مرارًا، أي تستهلك وقودًا.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "save something carefully",
     "produce something useful",
     "use up something",
-    "waste something carelessly"
+    "store something carefully"
    ],
    "passage": "Cars **consume** a lot of fuel on long journeys. They use up petrol quickly, so drivers must refuel often.",
    "word": "consume"
@@ -4878,7 +4878,7 @@
   {
    "answer": 3,
    "explainAr": "أرسل رسالة وسيرد في اليوم نفسه، أي تواصل معه.",
-   "level": "B2",
+   "level": "A2",
    "options": [
     "visit someone at home",
     "meet someone in person",
@@ -4904,7 +4904,7 @@
   {
    "answer": 1,
    "explainAr": "حكام يتذوقون ويختارون أفضل طاهٍ فائزًا، فهي مسابقة.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "a cooking class for beginners",
     "a competition to win a prize",
@@ -4943,7 +4943,7 @@
   {
    "answer": 0,
    "explainAr": "يستطيعون الدخول واستخدام الكتب متى احتاجوا، فهو حق الوصول.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "the right or ability to enter or use",
     "a key to a building",
@@ -4956,7 +4956,7 @@
   {
    "answer": 1,
    "explainAr": "أنجزت هدفها أخيرًا بعد سنوات عمل، فهو إنجاز.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "a difficult examination",
     "something successfully accomplished",
@@ -4974,7 +4974,7 @@
     "a record of a meeting",
     "a plan for a journey",
     "a list of topics to discuss",
-    "a budget for a project"
+    "a detailed budget for a big project"
    ],
    "passage": "The first item on the meeting **agenda** is the budget. We will discuss it before moving to the other topics listed.",
    "word": "agenda"
@@ -4995,11 +4995,11 @@
   {
    "answer": 0,
    "explainAr": "خيار آخر يوصلك رغم إلغاء القطار، فهو بديل.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "another option you can choose",
     "a faster way to travel",
-    "a cheaper ticket to buy",
+    "a much cheaper ticket to buy instead",
     "a reason for cancelling"
    ],
    "passage": "If the train is cancelled, the bus is a good **alternative**. It is another option that will still get you there.",
@@ -5008,11 +5008,11 @@
   {
    "answer": 1,
    "explainAr": "تنحدر من مستوطن جاء قبل مئتي عام، فهو سلفها الأقدم.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "relatives living today",
     "people in your family from long ago",
-    "settlers in a new country",
+    "the first settlers in a new country",
     "children of a family"
    ],
    "passage": "Her earliest **ancestor** came to this country two hundred years ago. She is descended from that early settler.",
@@ -5034,10 +5034,10 @@
   {
    "answer": 3,
    "explainAr": "كتبت كم هي آسفة على كلماتها المؤذية، فهو اعتذار.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "a letter to a friend",
-    "an explanation of behaviour",
+    "a full explanation of someone’s behaviour",
     "a promise to change",
     "a statement saying you are sorry"
    ],
@@ -5047,11 +5047,11 @@
   {
    "answer": 0,
    "explainAr": "بدا أنحف وأكبر سنًا مما قبل، فمظهره تغير.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "the way someone or something looks",
     "the health someone has",
-    "the clothes someone wears",
+    "the clothes that someone usually wears",
     "the age someone reaches"
    ],
    "passage": "His **appearance** changed after the illness; he looked thinner and older than before. Friends who had not seen him were shocked.",
@@ -5060,9 +5060,9 @@
   {
    "answer": 1,
    "explainAr": "بدون موافقتها لا يستطيعون المضي، فهي موافقة رسمية.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "financial support for a project",
+    "financial support for a new project",
     "official agreement or permission",
     "advice about spending",
     "a signature on a document"
@@ -5073,9 +5073,9 @@
   {
    "answer": 2,
    "explainAr": "صراخ ورفض للاتفاق حول المال، فهو جدال وشجار.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "a quiet discussion between people",
+    "a quiet discussion between two people",
     "a decision about money",
     "an angry disagreement between people",
     "a problem with money"
@@ -5089,7 +5089,7 @@
    "level": "B2",
    "options": [
     "the whole of something",
-    "the main purpose of something",
+    "the main purpose of doing something",
     "a problem with something",
     "one part or feature of something"
    ],
@@ -5103,7 +5103,7 @@
    "options": [
     "a judgement of quality or amount",
     "a mark on an essay",
-    "a comment about grammar",
+    "a short comment about weak grammar",
     "a test for students"
    ],
    "passage": "The teacher's **assessment** of my essay gave it high marks for ideas but noted weak grammar. She judged its quality carefully.",
@@ -5112,7 +5112,7 @@
   {
    "answer": 1,
    "explainAr": "مهمة كلفهم بها المعلم لإنجازها بالبيت، فهو واجب مكلف.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "an essay to write",
     "a task given to do",
@@ -5127,7 +5127,7 @@
    "explainAr": "اعتقد دون تحقق وتبين عكس ذلك، فهو افتراض.",
    "level": "B2",
    "options": [
-    "something known for certain",
+    "something known for certain by everyone",
     "a question asked politely",
     "something believed without proof",
     "a fact checked carefully"
@@ -5138,10 +5138,10 @@
   {
    "answer": 3,
    "explainAr": "موسيقى هادئة وطاقم ودود يجعلان الجميع مسترخين، فهي أجواء.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "the air inside a place",
-    "the decoration of a place",
+    "the decoration and furniture of a place",
     "the size of a place",
     "the feeling or mood of a place"
    ],
@@ -5151,7 +5151,7 @@
   {
    "answer": 0,
    "explainAr": "طريقة تفكيرها إيجابية ولا تستسلم، فهو موقف واتجاه.",
-   "level": "B2",
+   "level": "B1",
    "options": [
     "a way of thinking or feeling about something",
     "a method of learning",
@@ -5168,7 +5168,7 @@
    "options": [
     "a uniform and badge",
     "official power to give orders",
-    "a duty to help people",
+    "a duty to help and protect people",
     "knowledge of the law"
    ],
    "passage": "The police have the **authority** to stop cars and check licences. The law gives them this power.",
@@ -5190,9 +5190,9 @@
   {
    "answer": 3,
    "explainAr": "بدون التحدث بها يصعب الحصول على عمل، فهي حاجز يعيق.",
-   "level": "B2",
+   "level": "B1",
    "options": [
-    "something that helps progress",
+    "something that helps progress and success",
     "a reason to travel",
     "a skill for work",
     "something that blocks progress"
