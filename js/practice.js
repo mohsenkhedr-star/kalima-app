@@ -252,6 +252,21 @@
           .replace(/\b(he|she) is a\s+(very |really )?careful driver\b/g, "$1 drives $2carefully")
           .replace(/\b(he|she) is a\s+(very |really )?fast driver\b/g, "$1 drives $2fast")
           .replace(/\b(he|she) is a\s+(very |really )?good driver\b/g, "$1 drives $2well")
+              // Run 50 P0 paraphrases (live): looking-forward-to =
+              // hope-to, drive-to = go-by-car, no-X-is-more-than-Y =
+              // Y is the most-X (comparative negation is superlative,
+              // not a meaning reversal).
+              .replace(/\bi'm looking forward to/g, "i am looking forward to").replace(/\b(i|you|we|they) (am|are) looking forward to (seeing|meeting) (you|him|her|them|us)\b/g, function (m, p, be, v, o) { return p + " hope to " + (v === "seeing" ? "see" : "meet") + " " + o; })
+              .replace(/\b(he|she) is looking forward to (seeing|meeting) (you|him|her|them|us|me)\b/g, function (m, p, v, o) { return p + " hopes to " + (v === "seeing" ? "see" : "meet") + " " + o; })
+              .replace(/\blook forward to (seeing|meeting) (you|him|her|them)\b/g, function (m, v, o) { return "hope to " + (v === "seeing" ? "see" : "meet") + " " + o; })
+              .replace(/\b(i|you|we|they) drive to\b/g, "$1 go to")
+              .replace(/\b(he|she) drives to\b/g, "$1 goes to")
+              .replace(/\b(i|you|we|they) (drive|drove) (home|there)\b/g, function (m, p, v, o) { return p + " " + (v === "drove" ? "went" : "go") + " " + o; })
+              .replace(/\bgo to ([a-z]+) by car\b/g, "go to $1")
+              .replace(/\bgoes to ([a-z]+) by car\b/g, "goes to $1")
+              .replace(/\bwent to ([a-z]+) by car\b/g, "went to $1")
+              .replace(/\bno ([a-z]+) in ([a-z]+) is (longer|bigger|larger|taller|higher|older|faster|stronger|deeper|wider|hotter|colder|better) than the ([a-z]+)\b/g, function (m, n, place, comp, subj) { var SUP = { longer: "longest", bigger: "biggest", larger: "largest", taller: "tallest", higher: "highest", older: "oldest", faster: "fastest", stronger: "strongest", deeper: "deepest", wider: "widest", hotter: "hottest", colder: "coldest", better: "best" }; return "the " + subj + " is the " + SUP[comp] + " " + n + " in " + place; })
+          .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company" }; return C[w] || w; })
           .join(" ");
@@ -271,6 +286,34 @@
       }
     }
     if (!isListening) {
+      // Run 50 P0: natural full-sentence short answers scored 0%
+      // ("It's called breakfast." / "There are seven days.").
+      var FRAME = { it:1, is:1, are:1, was:1, were:1, called:1, there:1, the:1, a:1, an:1, answer:1, i:1, think:1, that:1, this:1, in:1, on:1, of:1, to:1, be:1, would:1, name:1, named:1, has:1, have:1, had:1, its:1, they:1, he:1, she:1, we:1, you:1, one:1, day:1, days:1, morning:1, night:1, week:1, year:1, time:1, times:1, number:1, total:1, about:1, around:1, exactly:1, just:1, only:1 };
+      var promptWords = {};
+      String(item.promptEn || item.prompt || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(" ").forEach(function (w) { if (w) promptWords[canonAnswer(w)] = 1; });
+      var cvWords = cv.split(" ").filter(Boolean);
+      var FUNC50 = { it:1, is:1, are:1, was:1, were:1, there:1, the:1, a:1, an:1, that:1, this:1, in:1, on:1, of:1, to:1, be:1, would:1, has:1, have:1, i:1, they:1, he:1, she:1, we:1, you:1, its:1, called:1 };
+      var funcCount = cvWords.filter(function (w) { return FUNC50[w]; }).length;
+      var negated = /\b(not|never|cannot|no)\b/.test(cv);
+      for (var k = 0; k < all.length; k++) {
+        if (all[k] == null) continue;
+        var ca2 = canonAnswer(all[k]);
+        var aw3 = ca2.split(" ").filter(Boolean);
+        if (!ca2 || aw3.length > 4 || cvWords.length <= aw3.length) continue;
+        if (negated && !/\b(not|never|cannot|no)\b/.test(ca2)) continue;
+        // answer phrase must appear contiguously (plural-tolerant last word)
+        var at = -1;
+        for (var q = 0; q + aw3.length <= cvWords.length; q++) {
+          var okq = aw3.every(function (w, j) {
+            return cvWords[q + j] === w || (j === aw3.length - 1 && pluralCanon(cvWords[q + j]) === pluralCanon(w));
+          });
+          if (okq) { at = q; break; }
+        }
+        if (at === -1) continue;
+        var extras = cvWords.filter(function (w, j) { return j < at || j >= at + aw3.length; });
+        var extraContent = extras.filter(function (w) { return !FRAME[w] && !promptWords[w] && !promptWords[pluralCanon(w)]; });
+        if (funcCount >= 2 && extraContent.length <= 1 && extras.length <= 7) return true;
+      }
       var prompt = String(item.promptEn || item.prompt || "");
       var ansUnit = pluralCanon(canonAnswer(item.answer || ""));
       if (/_{3,}/.test(prompt) && TIME_UNITS[ansUnit] && TIME_UNITS[pluralCanon(cv)]) return true;
