@@ -827,10 +827,12 @@
     return { score: score, pairs: pairs, totalPairs: n - 1, inPlace: inPlace };
   }
   function reorderFeedbackAr(rs, pct) {
-    if (pct === 100) return "🎉 الترتيب كله صحيح! أحسنت.";
-    if (pct >= 50) return "أحسنت، جزء كبير من ترتيبك صحيح (" + rs.pairs + " من " + rs.totalPairs + " أزواج متجاورة صحيحة). قارن ترتيبك بالترتيب الصحيح بالأسفل لترى السطر الذي يحتاج أن يتحرك.";
-    if (pct > 0) return "محاولة جيدة — بعض الأسطر في مكانها الصحيح (" + rs.pairs + " من " + rs.totalPairs + " أزواج متجاورة صحيحة). تلميح: ابحث عن السؤال وجوابه، وعن كلمات مثل First وThen وFinally.";
-    return "لا بأس، هذا النوع يحتاج تدريبًا. تلميح: ابحث عن السؤال وجوابه، وعن كلمات مثل First وThen وFinally، ثم قارن بالترتيب الصحيح بالأسفل.";
+    // Run 48: feedback praised "جزء كبير صحيح" beside 1/5 pairs with no
+    // percentage shown — state the score plainly, praise matched to it.
+    if (pct === 100) return "🎉 الترتيب كله صحيح! درجتك: 100%. أحسنت.";
+    if (pct >= 50) return "درجتك: " + pct + "% — جزء كبير من ترتيبك في مكانه الصحيح (" + rs.pairs + " من " + rs.totalPairs + " أزواج متجاورة صحيحة). قارن ترتيبك بالترتيب الصحيح بالأسفل لترى السطر الذي يحتاج أن يتحرك.";
+    if (pct > 0) return "درجتك: " + pct + "% — بعض الأسطر في مكانها الصحيح (" + rs.pairs + " من " + rs.totalPairs + " أزواج متجاورة صحيحة). تلميح: ابحث عن السؤال وجوابه، وعن كلمات مثل First وThen وFinally.";
+    return "درجتك: 0% — لا بأس، هذا النوع يحتاج تدريبًا. تلميح: ابحث عن السؤال وجوابه، وعن كلمات مثل First وThen وFinally، ثم قارن بالترتيب الصحيح بالأسفل.";
   }
   // Round 3.2 (bug 6): split a line into its sentences — a line can hold
   // two, e.g. "This part here. Do you need the original document?".
@@ -2867,7 +2869,7 @@ var WRITING_HARD = [
     { re: /\b(doesn't|does not|didn't|did not|don't|do not) (works|likes|loves|wants|needs|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|saves|lives|gives|uses|tries|eats|drinks|sleeps|reads|has)\b/, ar: "بعد doesn't/don't/didn't يأتي الفعل في المصدر من غير s (doesn't like وليس doesn't likes)", en: "After doesn't/don't/didn't use the base verb (doesn't like, not doesn't likes)" },
     { re: /\b(they|we|you) (works|likes|loves|wants|needs|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|saves|lives|gives|uses|tries|eats|drinks|sleeps|reads)\b/, ar: "مع they/we/you الفعل من غير s (they save وليس they saves)", en: "With they/we/you the verb has no -s (they save, not they saves)" },
     { re: /\b(nobody|somebody|everybody|everyone) don't\b/, ar: "«nobody don't» خطأ — nobody نفسها نافية (nobody gave)", en: "“nobody don't” is wrong — nobody is already negative (nobody gave)" },
-    { re: /\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, ar: "الفاعل المفرد يأخذ «is» لا «are» (the worker is)", en: "A singular subject takes “is”, not “are” (the worker is)" },
+    { re: /(?<!\band )\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/, ar: "الفاعل المفرد يأخذ «is» لا «are» (the worker is)", en: "A singular subject takes “is”, not “are” (the worker is)" },
     { re: /\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/, ar: "لا نجمع «is» مع فعل مضارع بـs — نقول «it weighs» أو «it is weighing»", en: "Do not combine “is” with an -s verb — say “it weighs” or “it is weighing”" },
     { re: /\b(he|she|it|i|we|they|you) not (finish|go|come|like|want|need|know|have|do|work|study|play|read|write|speak|eat|drink|sleep|live|help|start|make|take|give|see|buy|meet)\b/, ar: "لا نقول «he not finish» — النفي يحتاج فعلًا مساعدًا: «he hasn't finished» أو «he doesn't finish»", en: "Do not say \u201che not finish\u201d — negation needs an auxiliary: \u201che hasn't finished\u201d" },
     { re: /\byet yesterday\b|\byesterday yet\b/, ar: "«yet» تُستخدم مع المضارع التام للحاضر، ولا تجتمع مع «yesterday»", en: "\u201cYet\u201d goes with the present perfect, not with \u201cyesterday\u201d" },
@@ -6510,6 +6512,12 @@ var WRITING_HARD = [
         var isListen = item.type === "Fill in the Blanks (Listening)" || item.type === "Dictation";
         var isASQ = item.type === "Answer Short Question";
         card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.2rem;font-weight:700'>" + esc(item.promptEn) + "</p>" +
+          // Bilingual prompt (2026-12-24 ASQ audit): promptAr is the Arabic
+          // question/instruction for ASQ, Dictation and Correct the Sentence
+          // (never the answer), but the card never showed it. Fill-in-the-
+          // Blanks promptAr is a meaning gloss, so it stays feedback-only.
+          ((isASQ || item.type === "Dictation" || item.type === "Correct the Sentence") && item.promptAr
+            ? "<p class='muted'>" + esc(item.promptAr) + "</p>" : "") +
           // Round 3.2 (speed): the listening item keeps its play button, and
           // Answer Short Question gains one (reads the question aloud) —
           // both with the speed selector next to them.
