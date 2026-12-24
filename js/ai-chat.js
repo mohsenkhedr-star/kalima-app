@@ -124,6 +124,10 @@
     deep: ["deep end", "deep pool", "deep pools"], now: ["nowadays", "these days"],
     "used to": ["at first", "before", "previously", "in the past"],
     comfortable: ["relaxed", "at ease", "confident"], water: ["pool", "pools"],
+    // Run 50: "fast food tastes great" missed tasty/delicious.
+    tasty: ["delicious", "tastes great", "great taste", "tastes good", "yummy", "nice"],
+    delicious: ["tasty", "tastes great", "great taste", "tastes good", "yummy"],
+    healthy: ["good for your health", "good for you"], unhealthy: ["bad for your health", "bad for you"],
     // Run 49 sibling synonyms (see training6).
     address: ["street", "road", "avenue", "lane"],
     refuse: ["turn down", "turn people down", "say no", "decline"],
@@ -334,7 +338,12 @@
     [/\b(nice|kind|friendly) like (him|her|them)\b/gi, "$1 to $2", "نقول be nice to him — لا be nice like him"],
     // Run 47: correction itself read "can I walk to there in ten
     // minutes?" — there never takes to after walk/go/come.
-    [/\b(walk|walks|go|goes|come|comes|drive|drives|run|runs|get|gets) to there\b/gi, "$1 there", "نقول walk there من غير to — there لا يسبقها to"]
+    [/\b(walk|walks|go|goes|come|comes|drive|drives|run|runs|get|gets) to there\b/gi, "$1 there", "نقول walk there من غير to — there لا يسبقها to"],
+    // Run 50: correction read "I eat burger one time week with my
+    // friend." — missing a, one time week = once a week.
+    [/\bone time (week|month|year|day)\b/gi, "once a $1", "نقول once a week — لا نقول one time week"],
+    [/\btwo times? (week|month|year|day)\b/gi, "twice a $1", "نقول twice a week — لا نقول two time week"],
+    [/\b(eat|eats|ate|have|has|had|order|orders|ordered|buy|buys|bought) (burger|pizza|sandwich|salad|meal|snack|apple|banana|orange|egg|chicken)\b/gi, "$1 a $2", "قبل الاسم المفرد المعدود نحتاج a (eat a burger)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
