@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.48").then(function (r) {
+    return fetch("data/training6.json?v=5.54").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -429,8 +429,43 @@
     "spend time": ["with my family", "with family", "with my friends", "with friends", "family time"],
     "refresh": ["rested", "recharged", "ready for the week", "ready for monday", "full of energy", "feel fresh"],
     "recharge": ["rested", "ready for the week", "full of energy"],
-    "enjoy": ["love", "like", "have fun"]
+    "enjoy": ["love", "like", "have fun"],
+    // Run 49: "It's 15 Nile Street in Cairo" scored 58% for missing
+    // the literal word "address"; "turn people down / healthy
+    // boundary" missed refuse/boundaries on the say-no topic.
+    "address": ["street", "road", "avenue", "lane"],
+    "refuse": ["turn down", "turn people down", "turning down", "say no", "decline"],
+    "decline": ["turn down", "refuse", "say no"],
+    "boundaries": ["boundary", "healthy boundary", "limits", "limit"],
+    "boundary": ["boundaries", "limits", "limit"],
+    "guilt": ["afraid of upsetting", "upsetting people", "feel bad", "feeling bad"],
+    "firm": ["clear", "clearly", "kind but clear"]
   };
+
+  // Run 49 P0: keyword matching was negation-blind — phone "I don't
+  // want express delivery because it is not urgent" scored 100%,
+  // silent "not shopping, no supermarket or food" scored 64% "good",
+  // challenge60 "never refuse" credited the refuse idea. A form only
+  // counts at an occurrence that is not negated in the 4 tokens before
+  // it; forms that themselves contain the negation ("not sure",
+  // "no extra pay", "without consulting") are exempt.
+  function negatedBefore(toks, pos) {
+    for (var i = Math.max(0, pos - 4); i < pos; i++)
+      if (/^(not|no|never|without|nor|cannot)$/.test(toks[i])) return true;
+    return false;
+  }
+  function formPresent(t, f) {
+    var toks = t.trim().split(" ").filter(Boolean);
+    var ft = f.split(" ").filter(Boolean);
+    var exempt = ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
+    for (var p = 0; p + ft.length <= toks.length; p++) {
+      var ok = true;
+      for (var j = 0; j < ft.length; j++)
+        if (variants(ft[j]).indexOf(toks[p + j]) === -1 && toks[p + j] !== ft[j]) { ok = false; break; }
+      if (ok && (exempt || !negatedBefore(toks, p))) return true;
+    }
+    return false;
+  }
   function groupHit(t, group) {
     // Run 20: "Hi Tom, it's Fatima here" missed the introduction group
     // (this is Fatima / Fatima speaking / my name is Fatima).
@@ -458,24 +493,27 @@
     return forms.some(function (form) {
       var f = norm(form).trim(); if (!f) return false;
       if (f.indexOf(" ") !== -1) {
-        if (t.indexOf(" " + f + " ") !== -1) return true;
+        if (formPresent(t, f)) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
         // Run 38: phrase tokens must credit synonyms too ("arrange
         // for a rider" = "book a courier"), as ai-chat already did.
         if (toks.length > 1 && toks.every(function (w) {
           return [w].concat(SYN[w] || []).some(function (f2) {
-            return variants(f2).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+            return formPresent(t, norm(f2).trim());
           });
         })) return true;
         // Phrase with a word inserted ("we'll both come" for "we will
         // come", run 12): all phrase words present in order, small gaps.
-        var tw = t.trim().split(" "), pos = 0;
-        return f.split(" ").every(function (w) {
+        var tw = t.trim().split(" "), pos = 0, firstPos = -1;
+        var subOk = f.split(" ").every(function (w) {
           while (pos < tw.length && variants(w).indexOf(tw[pos]) === -1) pos++;
-          if (pos >= tw.length) return false; pos++; return true;
+          if (pos >= tw.length) return false;
+          if (firstPos === -1) firstPos = pos;
+          pos++; return true;
         });
+        return subOk && !negatedBefore(tw, firstPos);
       }
-      if (variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; })) return true;
+      if (formPresent(t, f)) return true;
       // Derivational relatives count too (vaccination~vaccinated,
       // immunity~immune, culture~cultural) — but token-boundary
       // first (2026-12-20): a short keyword inside a longer word is
@@ -483,8 +521,8 @@
       // never count). Only a long shared stem (>=6 chars, >=80% of
       // the shorter token) counts as the same word family.
       if (f.length >= 7) {
-        return t.trim().split(" ").some(function (tok) {
-          if (tok.length < 7) return false;
+        return t.trim().split(" ").some(function (tok, ti, arr) {
+          if (tok.length < 7 || negatedBefore(arr, ti)) return false;
           var n = 0; while (n < f.length && n < tok.length && f[n] === tok[n]) n++;
           return n >= 6 && n >= 0.8 * Math.min(f.length, tok.length);
         });
@@ -526,6 +564,10 @@
     // "How long does it take?" is CORRECT — an auxiliary before the pronoun
     // means the base verb is right; blank those out before the s-rule check.
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
+    // Run 48: compound subject "a boy and girl are…" is CORRECT plural —
+    // the singular-noun+are rule below falsely flagged "girl are" and
+    // capped a correct paraphrase. Blank compound "X and Y are" first.
+    t = t.replace(/\b[a-z]+ and [a-z]+ are\b/g, " compoundplural ");
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
     has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
@@ -621,7 +663,7 @@
     // are fragments; shorter replies ("Thank you") stay untouched.
     if (words.length >= 4 && words.length < 7 &&
         !words.some(function (w) { return FUNC[w]; }))
-      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I had a tetanus vaccination five years ago)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
+      return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I would like to send this parcel, please)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     if (words.length < 7) return "";
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
     var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); });
@@ -806,7 +848,14 @@
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           turn++;
-          if (turn < sc.turns.length) { setTimeout(ask, 600); }
+          // Run 48: presenter accepted wrong/salad replies silently and
+          // carried on ("That works") — react honestly first, and update
+          // the hint at once so it never lags a turn behind.
+          if (s < 40) bubble("t6-them", sc.character, "Sorry, I didn't quite understand that. Could you say it another way?");
+          if (turn < sc.turns.length) {
+            el.querySelector("#cv-hint").innerHTML = "💡 دورك: " + esc(sc.turns[turn].promptAr);
+            setTimeout(ask, 600);
+          }
           else {
             var total = Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length);
             bubble("t6-them", sc.character, total >= 70 ? "Great talking to you. Goodbye!" : "Thank you. Goodbye!");
@@ -1334,7 +1383,7 @@
 
   /* ================= 6. 60-second challenge ================= */
   function renderChallenge60(el) {
-    loading(el, "تحدي الدقيقة");
+    loading(el, "تحدي 60 ثانية");
     return load().then(function (d) {
       var items = d.topics || [], idx = randIdx(items);
       function draw() {

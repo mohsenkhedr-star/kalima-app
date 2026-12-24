@@ -123,35 +123,62 @@
     scared: ["afraid", "frightened", "scared me", "fear"], afraid: ["scared", "frightened"],
     deep: ["deep end", "deep pool", "deep pools"], now: ["nowadays", "these days"],
     "used to": ["at first", "before", "previously", "in the past"],
-    comfortable: ["relaxed", "at ease", "confident"], water: ["pool", "pools"] };
+    comfortable: ["relaxed", "at ease", "confident"], water: ["pool", "pools"],
+    // Run 49 sibling synonyms (see training6).
+    address: ["street", "road", "avenue", "lane"],
+    refuse: ["turn down", "turn people down", "say no", "decline"],
+    boundaries: ["boundary", "healthy boundary", "limits", "limit"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
   // "category" (2026-12-20).
+
+  // Run 49 P0: keyword matching was negation-blind — phone "I don't
+  // want express delivery because it is not urgent" scored 100%,
+  // silent "not shopping, no supermarket or food" scored 64% "good",
+  // challenge60 "never refuse" credited the refuse idea. A form only
+  // counts at an occurrence that is not negated in the 4 tokens before
+  // it; forms that themselves contain the negation ("not sure",
+  // "no extra pay", "without consulting") are exempt.
+  function negatedBefore(toks, pos) {
+    for (var i = Math.max(0, pos - 4); i < pos; i++)
+      if (/^(not|no|never|without|nor|cannot)$/.test(toks[i])) return true;
+    return false;
+  }
+  function formPresent(t, f) {
+    var toks = t.trim().split(" ").filter(Boolean);
+    var ft = f.split(" ").filter(Boolean);
+    var exempt = ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
+    for (var p = 0; p + ft.length <= toks.length; p++) {
+      var ok = true;
+      for (var j = 0; j < ft.length; j++)
+        if (variants(ft[j]).indexOf(toks[p + j]) === -1 && toks[p + j] !== ft[j]) { ok = false; break; }
+      if (ok && (exempt || !negatedBefore(toks, p))) return true;
+    }
+    return false;
+  }
   function groupHit(t, group) {
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
     return forms.some(function (form) {
       var f = norm(form).trim(); if (!f) return false;
       if (f.indexOf(" ") !== -1) {
-        if (t.indexOf(" " + f + " ") !== -1) return true;
+        if (formPresent(t, f)) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
         // Run 14: "I want" group missed "I'd like" — a phrase with one
         // content word must still credit that word's synonyms.
         if (toks.length === 1) {
           var one = [toks[0]].concat(SYN[toks[0]] || []);
           return one.some(function (f2) {
-            var nf = norm(f2).trim();
-            return nf.indexOf(" ") !== -1 ? t.indexOf(" " + nf + " ") !== -1
-              : variants(nf).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+            return formPresent(t, norm(f2).trim());
           });
         }
         return toks.length > 1 && toks.every(function (w) {
           var forms = [w].concat(SYN[w] || []);
-          return forms.some(function (f) { return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; }); });
+          return forms.some(function (f) { return formPresent(t, norm(f).trim()); });
         });
       }
-      return variants(f).some(function (v) { return t.indexOf(" " + v + " ") !== -1; });
+      return formPresent(t, f);
     });
   }
   function scoreGroups(text, groups) {
@@ -236,7 +263,7 @@
     [/\b(nobody|somebody|everybody|everyone) don'?t\b/gi, "$1", "nobody نفسها نافية، فلا نضيف don't بعدها (nobody gave)"],
     [/\b(us|me|him|her|them) no (clear|useful|helpful|good|real|proper)\b/gi, "$1 any $2", "بعد النفي نقول any لا no (any clear information)"],
     [/\b(don't|doesn't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/gi, function(m,a,v){return a+" "+({gave:"give",went:"go",saw:"see",bought:"buy",took:"take",met:"meet",ate:"eat",came:"come",wrote:"write",did:"do"})[v.toLowerCase()];}, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)"],
-    [/\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (teamwork is)"],
+    [/(?<!\band )\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (teamwork is)"],
     [/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/gi, "$2", "لا نجمع is مع فعل مضارع بـs — نقول it weighs أو it is weighing"],
     [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms)"],
     [/\b(morning|weather|crowd|work|noise|productivity|concentration|traffic|life|time) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (the weather is / the crowd is)"],

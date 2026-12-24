@@ -819,6 +819,9 @@
     // Run 40 re-test: phrase rotated to "It's snowing outside —
     // look!" (stored «إنها تثلج في الخارج — انظر»); correct dialect
     // «الدنيا بتلج برّه — بص!» and «الثلج بينزل بره — شوف!» rejected.
+    // Run 49: خوف/خوّف = أخاف (dialect verb); salad «رعد كلب خوف»
+    // passed like «صوت الرعد خوّف الكلب» on nouns alone.
+    "خوف": "اخاف", "مخيف": "اخاف", "خايف": "خائف",
     "بتلج": "تثلج", "تلج": "تثلج", "ثلج": "تثلج", "بينزل": "تثلج",
     "ينزل": "تثلج", "بره": "خارج", "برا": "خارج", "بص": "انظر",
     "شوف": "انظر", "شوفي": "انظر", "بصي": "انظر"
@@ -1038,7 +1041,11 @@
       // stays above that.
       var gTokens = arContentWords(guess);
       var dupOk = gTokens.length < 4 || gCount / gTokens.length >= 0.6;
-      if (numsOk && !opposite && negOk && dupOk && orderOkAr && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      // Run 49: a 3-word answer with an unmatched content word is a
+      // keyword list, not a sentence («رعد كلب خوف»); longer answers
+      // keep the 40% precision allowance for natural extra words.
+      var shortOk = gCount > 3 || matched === gCount;
+      if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }
@@ -2892,14 +2899,14 @@
 
   function loadData() {
     return Promise.all([
-      fetch("data/content.json?v=5.26").then(function (r) { return r.json(); }),
+      fetch("data/content.json?v=5.53").then(function (r) { return r.json(); }),
       fetch("data/content2.json?v=5.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.38").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.48").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.54").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.54").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

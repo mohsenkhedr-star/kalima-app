@@ -119,10 +119,27 @@
     classroom: ["board", "lesson", "class", "indoors"],
     listening: ["looking towards", "looking toward", "paying attention", "watching"],
     learning: ["lesson", "studying"],
-    together: ["nearby", "with her", "with him"] };
+    together: ["nearby", "with her", "with him"],
+    // Run 48: "A young boy and girl are sharing a storybook while seated
+    // side by side indoors. Both youngsters look cheerful as they examine
+    // the pages." scored 42% vs 72% keyword wording — synonyms missed
+    // (and duplicate happy keys above overwrote each other; consolidated).
+    children: ["kids", "youngsters", "youngster", "boy and girl", "girl and boy", "little ones"],
+    reading: ["sharing a storybook", "storybook", "looking at the pages", "examine the pages", "examining the pages", "looking at the book", "looking at a book", "read"],
+    book: ["storybook", "picture book"], story: ["storybook", "tale"],
+    pages: ["page", "storybook"],
+    together: ["nearby", "with her", "with him", "side by side", "sharing", "with each other"],
+    enjoying: ["cheerful", "happy", "interested", "engaged", "absorbed", "delighted"],
+    interested: ["engaged", "absorbed", "focused", "examining", "looking"],
+    focused: ["concentrating", "concentrates", "carefully", "attention", "engaged", "absorbed"],
+    happy: ["smiling", "joyful", "pleased", "enjoying", "fun", "calm", "content", "cheerful", "delighted"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
+    // Run 48: compound subject "a boy and girl are…" is CORRECT plural —
+    // the singular-noun+are rule below falsely flagged "girl are" and
+    // capped a correct paraphrase. Blank compound "X and Y are" first.
+    t = t.replace(/\b[a-z]+ and [a-z]+ are\b/g, " compoundplural ");
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are|loves|likes|wants|needs|works|goes|plans|paints|swims)\b/, "مع I الفعل من غير s ونقول have/am (I love)");
     has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come|paint|focus|draw|sing|dance|cook|clean|look|seem|stay|wait|wash|wear|become|borrow|swim|run|walk|talk|ask|call|show|give|bring|stand|sit|smile|laugh|listen|open|close)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
@@ -169,6 +186,31 @@
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
   // "category" (2026-12-20).
+
+  // Run 49 P0: keyword matching was negation-blind — phone "I don't
+  // want express delivery because it is not urgent" scored 100%,
+  // silent "not shopping, no supermarket or food" scored 64% "good",
+  // challenge60 "never refuse" credited the refuse idea. A form only
+  // counts at an occurrence that is not negated in the 4 tokens before
+  // it; forms that themselves contain the negation ("not sure",
+  // "no extra pay", "without consulting") are exempt.
+  function negatedBefore(toks, pos) {
+    for (var i = Math.max(0, pos - 4); i < pos; i++)
+      if (/^(not|no|never|without|nor|cannot)$/.test(toks[i])) return true;
+    return false;
+  }
+  function formPresent(t, f) {
+    var toks = t.trim().split(" ").filter(Boolean);
+    var ft = f.split(" ").filter(Boolean);
+    var exempt = ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
+    for (var p = 0; p + ft.length <= toks.length; p++) {
+      var ok = true;
+      for (var j = 0; j < ft.length; j++)
+        if (variants(ft[j]).indexOf(toks[p + j]) === -1 && toks[p + j] !== ft[j]) { ok = false; break; }
+      if (ok && (exempt || !negatedBefore(toks, p))) return true;
+    }
+    return false;
+  }
   function groupHit(textNorm, group) {
     // Run 16: who-groups list bare pronouns (he/she/they), so a fluent
     // off-topic answer earned a content point just for saying "he".
@@ -181,16 +223,16 @@
       var f = norm(form).trim();
       if (!f) return false;
       if (f.indexOf(" ") !== -1) {
-        if (textNorm.indexOf(" " + f + " ") !== -1) return true;
+        if (formPresent(textNorm, f)) return true;
         // Phrase credit when every content word of the phrase is said
         // (any inflection/order): "man made of pins" ~ "a man made of
         // sharp pins", "asking to enter" ~ "asks to enter".
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
         return toks.length > 1 && toks.every(function (w) {
-          return variants(w).some(function (v) { return textNorm.indexOf(" " + v + " ") !== -1; });
+          return formPresent(textNorm, w);
         });
       }
-      return variants(f).some(function (v) { return textNorm.indexOf(" " + v + " ") !== -1; });
+      return formPresent(textNorm, f);
     }) || null;
   }
   // Returns {score, content, fluency, range, hit[], missed[], words}
