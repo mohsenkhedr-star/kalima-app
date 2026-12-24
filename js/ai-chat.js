@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=5.61").then(function (r) {
+    return fetch("data/ai-chat.json?v=5.62").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -26,6 +26,15 @@
   var NUM_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000", first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12", twentieth: "20", thirtieth: "30" };
   function foldWord(x) {
     if (SPELL_FOLD[x]) return SPELL_FOLD[x];
+    // Run 52 P0: generic -ises->-izes mangled practises->"practizes"
+    // (not a word) so correct US "practices" scored 25% < wrong 44%.
+    var _sp = { practises: "practices", practised: "practiced", practising: "practicing",
+      licences: "licenses", licensed: "licensed", defences: "defenses", offences: "offenses",
+      pretences: "pretenses", defence: "defense", offence: "offense", pretence: "pretense" };
+    if (_sp[x]) return _sp[x];
+    if (/^(promise|exercise|surprise|comprise|disguise|revise|advise|devise|supervise|advertise|premise|expertise|otherwise|likewise|raise|praise|noise|wise)s?$/.test(x) ||
+        /^(promis|exercis|surpris|compris|disguis|revis|advis|devis|supervis|advertis)(ing|ed)$/.test(x)) return x;
+
     if (NUM_WORDS[x]) return NUM_WORDS[x];
     var m = x.match(/^(\d+)(st|nd|rd|th)$/); if (m) return m[1];
     if (/^\d+$/.test(x)) return x;
@@ -136,7 +145,12 @@
     mother: ["mum", "mom", "mama", "father", "parent"],
     father: ["dad", "mother", "parent"],
     concerned: ["worried", "anxious"], worried: ["concerned", "anxious"],
-    bullying: ["picking on", "being picked on", "teasing", "bullied"] };
+    bullying: ["picking on", "being picked on", "teasing", "bullied"],
+    // Run 52 sibling: rubbish/lorry/pavement/emptying synonyms.
+    rubbish: ["trash", "garbage", "waste", "bin"], garbage: ["rubbish", "trash", "bin"],
+    truck: ["lorry"], lorry: ["truck"], kerb: ["pavement", "curb", "sidewalk", "kerbside"],
+    pavement: ["kerb", "curb", "sidewalk"], empty: ["emptying", "emptied", "collect", "collected"],
+    take: ["empty", "emptying", "collect", "collected"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -353,7 +367,12 @@
     // the same 63% as a fluent paraphrase — neither error had a rule.
     [/\b(admire|like|love|respect) she (patience|generosity|strength|kindness|smile|work)\b/gi, "$1 her $2", "قبل الاسم نقول her لا she (her patience)"],
     [/\b(admire|like|love|respect) he (patience|generosity|strength|kindness|smile|work)\b/gi, "$1 his $2", "قبل الاسم نقول his لا he (his patience)"],
-    [/(^|[,.;] | and )(she|he) (strong|generous|patient|kind|brave|honest|happy|sad|tired|ready)\b/gi, "$1$2 is $3", "قبل الصفة نحتاج is (she is strong)"]
+    [/(^|[,.;] | and )(she|he) (strong|generous|patient|kind|brave|honest|happy|sad|tired|ready)\b/gi, "$1$2 is $3", "قبل الصفة نحتاج is (she is strong)"],
+    // Run 52: broken "communication she skills / manage projects bad /
+    // English she hard" got 46% with no grammar note.
+    [/\b(english|maths|math|science|grammar) she (hard|difficult|easy)\b/gi, "$1 is $2", "قبل الصفة نحتاج is (English is hard)"],
+    [/\b(communication|english|language|writing|speaking|reading|listening) she (skills|skill)\b/gi, "$1 $2", "لا نضع she بين الاسم وصفته — my communication skills"],
+    [/\b(manage|do|work|play|sing|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/gi, "$1 $2 badly", "بعد الفعل نقول badly لا bad (manage projects badly)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -401,7 +420,7 @@
     return load().then(function (d) {
       var items = d.scenarios || [], idx = Math.floor(Math.random() * items.length);
       function draw() {
-        var sc = items[idx], turn = 0, scores = [], started = false, autoMic = true, rec = null, silenceTimer = null, awaiting = false;
+        var sc = items[idx], turn = 0, scores = [], started = false, autoMic = window.__kalimaAutoMic !== false, rec = null, silenceTimer = null, awaiting = false;
         el.innerHTML =
           '<h2 class="section-title">🤖 دردشة وتصحيح مع مساعد ذكي · <span class="ltr">AI Chat &amp; Correction</span></h2>' +
           '<p class="en-sub ltr" dir="ltr">AI Chat & Correction — talk, get corrected after every answer, keep going</p>' +
@@ -409,7 +428,7 @@
           '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span> · ' + sc.turns.length + ' أسئلة</p>' +
           '<div><button type="button" class="btn btn-gold" id="ai-start">▶ إبدأ الحوار</button> ' +
           '<button type="button" class="btn btn-ghost" id="ai-next">حوار آخر ↻</button> ' +
-          '<label class="small"><input type="checkbox" id="ai-auto" checked> المايك يفتح تلقائيًا</label></div>' +
+          '<label class="small"><input type="checkbox" id="ai-auto"' + (autoMic ? ' checked' : '') + '> المايك يفتح تلقائيًا</label></div>' +
           '<div class="ai-chat" id="ai-chat"></div><p id="ai-hint" class="muted"></p>' +
           '<p id="ai-status" aria-live="polite"></p>' +
           '<textarea id="ai-text" class="ltr" dir="ltr" rows="2" style="width:100%" placeholder="…or type your answer here"></textarea>' +
@@ -524,8 +543,8 @@
             fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); })));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
-          var negIntent = /\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b/i.test(text) &&
-            !/cancel|do not want|don't want/i.test(t.model);
+          var negIntent = (/\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
+            !/cancel|do not want|don't want|do not (explain|help|tell|show|send|book|order|make|give|call)/i.test(t.model);
           if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
           else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
@@ -571,7 +590,7 @@
           el.querySelector("#ai-start").hidden = false;
           el.querySelector("#ai-start").textContent = "↻ العب الحوار من جديد";
         }
-        el.querySelector("#ai-auto").addEventListener("change", function (e) { autoMic = e.target.checked; if (!autoMic) stopRec(); });
+        el.querySelector("#ai-auto").addEventListener("change", function (e) { autoMic = e.target.checked; window.__kalimaAutoMic = autoMic; if (!autoMic) stopRec(); });
         el.querySelector("#ai-start").addEventListener("click", function () {
           started = true; turn = 0; scores = []; chat.innerHTML = "";
           el.querySelector("#ai-final").innerHTML = "";

@@ -35,6 +35,15 @@
   var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, tour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, acre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
   function foldWord(x) {
     if (SPELL_FOLD[x]) return SPELL_FOLD[x];
+    // Run 52 P0: generic -ises->-izes mangled practises->"practizes"
+    // (not a word) so correct US "practices" scored 25% < wrong 44%.
+    var _sp = { practises: "practices", practised: "practiced", practising: "practicing",
+      licences: "licenses", licensed: "licensed", defences: "defenses", offences: "offenses",
+      pretences: "pretenses", defence: "defense", offence: "offense", pretence: "pretense" };
+    if (_sp[x]) return _sp[x];
+    if (/^(promise|exercise|surprise|comprise|disguise|revise|advise|devise|supervise|advertise|premise|expertise|otherwise|likewise|raise|praise|noise|wise)s?$/.test(x) ||
+        /^(promis|exercis|surpris|compris|disguis|revis|advis|devis|supervis|advertis)(ing|ed)$/.test(x)) return x;
+
     if (NUM_WORDS[x]) return NUM_WORDS[x];
     var m = x.match(/^(\d+)(st|nd|rd|th)$/); if (m) return m[1];
     if (/^\d+$/.test(x) || FOLD_KEEP[x]) return x;
@@ -450,7 +459,13 @@
     "worried": ["concerned", "anxious"],
     "bullying": ["picking on", "being picked on", "teasing", "bully", "bullied"],
     "confidentially": ["in private", "privately", "in confidence", "between us"],
-    "confidential": ["private", "in confidence"]
+    "confidential": ["private", "in confidence"],
+    // Run 52: rubbish-collection paraphrase ("bin out on the pavement,
+    // lorry went past without emptying it") scored 42%.
+    "rubbish": ["trash", "garbage", "waste", "bin"], "garbage": ["rubbish", "trash", "bin"],
+    "truck": ["lorry"], "lorry": ["truck"], "kerb": ["pavement", "curb", "sidewalk", "kerbside"],
+    "pavement": ["kerb", "curb", "sidewalk"], "empty": ["emptying", "emptied", "collect", "collected", "without emptying", "without collecting"],
+    "take": ["empty", "emptying", "collect", "collected", "without emptying", "without collecting"],
   };
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
@@ -506,6 +521,13 @@
       if (f.indexOf(" ") !== -1) {
         if (formPresent(t, f)) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        // Run 52: phrase with one content word ("on the kerb") must
+        // credit that word's synonyms (pavement), as ai-chat does.
+        if (toks.length === 1) {
+          return [toks[0]].concat(SYN[toks[0]] || []).some(function (f2) {
+            return formPresent(t, norm(f2).trim());
+          });
+        }
         // Run 38: phrase tokens must credit synonyms too ("arrange
         // for a rider" = "book a courier"), as ai-chat already did.
         if (toks.length > 1 && toks.every(function (w) {
@@ -663,6 +685,9 @@
     has(/^\s*me (want|need|like|plan|go|come|think)\b/, "في أول الجملة نقول I لا me (I want)");
     has(/\b(want|need) (return|single) ticket\b/, "قبل ticket المفردة نحتاج a (a return ticket)");
     has(/\bticket return me\b/, "لا تكرر الكلمات بترتيب مكسور — a return ticket, please تكفي");
+    // Run 52 sibling of ai-chat broken answer.
+    has(/\b(communication|english|language|writing|speaking) she (skills|skill|hard|difficult|easy)\b/, "لا نضع she بين الاسم وصفته — my communication skills / English is hard");
+    has(/\b(manage|do|work|play|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/, "بعد الفعل نقول badly لا bad (manage projects badly)");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -857,8 +882,8 @@
           // scored 68% and the presenter said "Of course" — negated
           // intent / cancellation flips the whole task, not just the
           // negated word. Cap it unless the task itself is to cancel.
-          var negIntent = /\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b/i.test(text) &&
-            !/cancel|do not want|don't want/i.test(t.model);
+          var negIntent = (/\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
+            !/cancel|do not want|don't want|do not (explain|help|tell|show|send|book|order|make|give|call)/i.test(t.model);
           if (negIntent) s = Math.min(s, 25);
           else if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);

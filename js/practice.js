@@ -57,6 +57,15 @@
   var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, supervise: 1, tour: 1, contour: 1, detour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, devour: 1, scour: 1, acre: 1, massacre: 1, mediocre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
   function foldWord(x) {
     if (SPELL_FOLD[x]) return SPELL_FOLD[x];
+    // Run 52 P0: generic -ises->-izes mangled practises->"practizes"
+    // (not a word) so correct US "practices" scored 25% < wrong 44%.
+    var _sp = { practises: "practices", practised: "practiced", practising: "practicing",
+      licences: "licenses", licensed: "licensed", defences: "defenses", offences: "offenses",
+      pretences: "pretenses", defence: "defense", offence: "offense", pretence: "pretense" };
+    if (_sp[x]) return _sp[x];
+    if (/^(promise|exercise|surprise|comprise|disguise|revise|advise|devise|supervise|advertise|premise|expertise|otherwise|likewise|raise|praise|noise|wise)s?$/.test(x) ||
+        /^(promis|exercis|surpris|compris|disguis|revis|advis|devis|supervis|advertis)(ing|ed)$/.test(x)) return x;
+
     if (NUM_WORDS[x]) return NUM_WORDS[x];
     var m = x.match(/^(\d+)(st|nd|rd|th)$/); if (m) return m[1];
     if (/^\d+$/.test(x) || FOLD_KEEP[x]) return x;
