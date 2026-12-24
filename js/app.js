@@ -2908,7 +2908,7 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.54").then(function (r) { return r.json(); }),
+        fetch("data/pte.json?v=5.57").then(function (r) { return r.json(); }),
         fetch("data/pte2.json?v=5.54").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
