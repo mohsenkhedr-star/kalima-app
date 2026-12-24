@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=5.28").then(function (r) {
+    return fetch("data/ai-chat.json?v=5.61").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -131,7 +131,12 @@
     // Run 49 sibling synonyms (see training6).
     address: ["street", "road", "avenue", "lane"],
     refuse: ["turn down", "turn people down", "say no", "decline"],
-    boundaries: ["boundary", "healthy boundary", "limits", "limit"] };
+    boundaries: ["boundary", "healthy boundary", "limits", "limit"],
+    // Run 51: role-model paraphrase with "mum" missed mother group.
+    mother: ["mum", "mom", "mama", "father", "parent"],
+    father: ["dad", "mother", "parent"],
+    concerned: ["worried", "anxious"], worried: ["concerned", "anxious"],
+    bullying: ["picking on", "being picked on", "teasing", "bullied"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -343,7 +348,12 @@
     // friend." — missing a, one time week = once a week.
     [/\bone time (week|month|year|day)\b/gi, "once a $1", "نقول once a week — لا نقول one time week"],
     [/\btwo times? (week|month|year|day)\b/gi, "twice a $1", "نقول twice a week — لا نقول two time week"],
-    [/\b(eat|eats|ate|have|has|had|order|orders|ordered|buy|buys|bought) (burger|pizza|sandwich|salad|meal|snack|apple|banana|orange|egg|chicken)\b/gi, "$1 a $2", "قبل الاسم المفرد المعدود نحتاج a (eat a burger)"]
+    [/\b(eat|eats|ate|have|has|had|order|orders|ordered|buy|buys|bought) (burger|pizza|sandwich|salad|meal|snack|apple|banana|orange|egg|chicken)\b/gi, "$1 a $2", "قبل الاسم المفرد المعدود نحتاج a (eat a burger)"],
+    // Run 51: broken "I admire she patience... she strong" scored
+    // the same 63% as a fluent paraphrase — neither error had a rule.
+    [/\b(admire|like|love|respect) she (patience|generosity|strength|kindness|smile|work)\b/gi, "$1 her $2", "قبل الاسم نقول her لا she (her patience)"],
+    [/\b(admire|like|love|respect) he (patience|generosity|strength|kindness|smile|work)\b/gi, "$1 his $2", "قبل الاسم نقول his لا he (his patience)"],
+    [/(^|[,.;] | and )(she|he) (strong|generous|patient|kind|brave|honest|happy|sad|tired|ready)\b/gi, "$1$2 is $3", "قبل الصفة نحتاج is (she is strong)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -514,7 +524,10 @@
             fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); })));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
-          if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
+          var negIntent = /\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b/i.test(text) &&
+            !/cancel|do not want|don't want/i.test(t.model);
+          if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
+          else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";

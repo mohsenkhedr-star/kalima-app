@@ -439,7 +439,18 @@
     "boundaries": ["boundary", "healthy boundary", "limits", "limit"],
     "boundary": ["boundaries", "limits", "limit"],
     "guilt": ["afraid of upsetting", "upsetting people", "feel bad", "feeling bad"],
-    "firm": ["clear", "clearly", "kind but clear"]
+    "firm": ["clear", "clearly", "kind but clear"],
+    // Run 51: phone bullying paraphrase ("mother of a girl in Year
+    // Seven... worried... picking on her") scored 9% — mother is a
+    // parent like father, worried = concerned, picking on = bullying.
+    "father": ["mother", "parent", "dad", "mum", "mom"],
+    "mother": ["father", "parent", "mum", "mom", "dad"],
+    "parent": ["mother", "father", "mum", "dad"],
+    "concerned": ["worried", "anxious", "concern"],
+    "worried": ["concerned", "anxious"],
+    "bullying": ["picking on", "being picked on", "teasing", "bully", "bullied"],
+    "confidentially": ["in private", "privately", "in confidence", "between us"],
+    "confidential": ["private", "in confidence"]
   };
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
@@ -618,6 +629,10 @@
     // Run 18: broken answers equalled/beat correct ones — missing-be,
     // double subjects, possessive-after-noun, noun stacks undetected.
     has(/\bi (available|ready|happy|sorry|busy|free|tired|hungry|sure|afraid|glad|proud)\b/, "بعد I نحتاج am قبل الصفة (I am available)");
+    // Run 51: "she strong" / "I admire she patience" unflagged in AI
+    // chat; same class here.
+    has(/(^|[,.;] | and )(she|he) (strong|generous|patient|kind|brave|honest|happy|sad|tired|ready)\b/, "قبل الصفة نحتاج is (she is strong)");
+    has(/\b(admire|like|love|respect) (she|he) (patience|generosity|strength|kindness|smile|work)\b/, "قبل الاسم نقول her/his لا she/he (her patience)");
     has(/\bi (child|student|teacher|boy|girl|doctor|driver|engineer)\b/, "نقول I was a child / I am a student — لا نحذف الفعل وa");
     has(/\b(weekends|days|mornings|evenings|nights) every\b/, "الترتيب الصحيح every weekend لا weekends every");
     has(/\bevery (is|are)\b/, "every تأتي قبل اسم مفرد (every weekend)، لا نقول every is");
@@ -837,14 +852,22 @@
           var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
           var gNotes = grammarNotes(text), frag = fragmentNote(text);
-          if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
+          // Run 51 P0: opposite "I do not want to order a birthday
+          // cake for my daughter, and I am cancelling everything"
+          // scored 68% and the presenter said "Of course" — negated
+          // intent / cancellation flips the whole task, not just the
+          // negated word. Cap it unless the task itself is to cancel.
+          var negIntent = /\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b/i.test(text) &&
+            !/cancel|do not want|don't want/i.test(t.model);
+          if (negIntent) s = Math.min(s, 25);
+          else if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           else if (g.ratio === 1) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
           scores.push(s);
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
+            (negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           turn++;
