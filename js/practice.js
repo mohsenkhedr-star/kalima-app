@@ -6605,7 +6605,17 @@ var WRITING_HARD = [
             // scored 43% (placement path cap did not cover this card).
             var _w2 = norm(v).split(" ").filter(Boolean);
             var _f2 = _w2.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since)$/.test(w); }).length;
-            if (_w2.length >= 5 && _f2 / _w2.length < 0.15) {
+            // Run 50: exam salad "married doctor she with a is" = 33%
+            // (function-word ratio high, so the gate above missed it).
+            // Structural scramble signs cap at 25 + warning, sibling
+            // of the standalone correct-sentence gate.
+            var _scr = _w2.length >= 4 && _w2.some(function (w, i) {
+              var nx = _w2[i + 1] || "";
+              return (/^(in|on|at|to|from|by|of|for|with|about|into|over|under)$/.test(w) && /^(i|he|she|we|they)$/.test(nx)) ||
+                (i === _w2.length - 1 && /^(a|an|the|and|or|but|is|are|was|were|has|have|in|on|at|to|from|by|of|for|with)$/.test(w)) ||
+                (/^(a|an|the)$/.test(w) && /^(is|are|was|were)$/.test(nx));
+            });
+            if ((_w2.length >= 5 && _f2 / _w2.length < 0.15) || _scr) {
               simScore = Math.min(simScore, 25);
               csGrammar.push({ ar: "يبدو أن الإجابة قائمة كلمات بلا ترتيب — اكتب جملة كاملة بفاعل وفعل." });
             }
