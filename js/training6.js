@@ -1117,6 +1117,8 @@
               .replace(/\bgoes to ([a-z]+) by car\b/g, "goes to $1")
               .replace(/\bwent to ([a-z]+) by car\b/g, "went to $1")
               .replace(/\bno ([a-z]+) in ([a-z]+) is (longer|bigger|larger|taller|higher|older|faster|stronger|deeper|wider|hotter|colder|better) than the ([a-z]+)\b/g, function (m, n, place, comp, subj) { var SUP = { longer: "longest", bigger: "biggest", larger: "largest", taller: "tallest", higher: "highest", older: "oldest", faster: "fastest", stronger: "strongest", deeper: "deepest", wider: "widest", hotter: "hottest", colder: "coldest", better: "best" }; return "the " + subj + " is the " + SUP[comp] + " " + n + " in " + place; })
+              .replace(/\bher husband is (a|an) ([a-z]+)\b/g, "she is married to $1 $2")
+              .replace(/\bhis wife is (a|an) ([a-z]+)\b/g, "he is married to $1 $2")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1243,7 +1245,8 @@
               var nx = toks50[i + 1];
               return (PREP50[w] && /^(i|he|she|we|they)$/.test(nx || "")) ||
                 (PREP50[w] && PREP50[nx]) ||
-                (i === toks50.length - 1 && (PREP50[w] || /^(a|an|the|and|or|but)$/.test(w)));
+                (i === toks50.length - 1 && (PREP50[w] || /^(a|an|the|and|or|but|is|are|was|were|has|have)$/.test(w))) ||
+                (/^(a|an|the)$/.test(w) && /^(is|are|was|were)$/.test(nx || ""));
             });
             if (scramble50) {
               gramWarn.push("إجابتك قائمة كلمات بترتيب مكسور لا جملة — اكتب جملة كاملة بفاعل وفعل.");
