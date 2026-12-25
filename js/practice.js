@@ -276,6 +276,8 @@
               .replace(/\bwent to ([a-z]+) by car\b/g, "went to $1")
               .replace(/\bno ([a-z]+) in ([a-z]+) is (longer|bigger|larger|taller|higher|older|faster|stronger|deeper|wider|hotter|colder|better) than the ([a-z]+)\b/g, function (m, n, place, comp, subj) { var SUP = { longer: "longest", bigger: "biggest", larger: "largest", taller: "tallest", higher: "highest", older: "oldest", faster: "fastest", stronger: "strongest", deeper: "deepest", wider: "widest", hotter: "hottest", colder: "coldest", better: "best" }; return "the " + subj + " is the " + SUP[comp] + " " + n + " in " + place; })
 
+              .replace(/\b(i|we|you|he|she|they) have never (read|seen|heard|watched|visited|tried) a more ([a-z]+) ([a-z]+) than this( one| 1)?\b/g, "this is the most $3 $4 $1 have ever $2")
+              .replace(/\b(i|we|you|he|she|they) have never (read|seen|heard|watched|visited|tried) a (better|bigger|smaller|faster|slower|hotter|colder|longer|shorter|taller|older|younger|happier|easier|harder) ([a-z]+) than this( one| 1)?\b/g, function (m, s, v, comp, n) { var SUP = { better: "best", bigger: "biggest", smaller: "smallest", faster: "fastest", slower: "slowest", hotter: "hottest", colder: "coldest", longer: "longest", shorter: "shortest", taller: "tallest", older: "oldest", younger: "youngest", happier: "happiest", easier: "easiest", harder: "hardest" }; return "this is the " + SUP[comp] + " " + n + " " + s + " have ever " + v; })
               .replace(/\beither ([a-z]+) or\b/g, "$1 or")
               .replace(/\b(will come to|will be at|is going to come to|are going to come to)\b/g, "is coming to")
               .replace(/\b(could|would|can) you tell me\b/g, "do you know")
