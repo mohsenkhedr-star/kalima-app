@@ -132,7 +132,14 @@
     enjoying: ["cheerful", "happy", "interested", "engaged", "absorbed", "delighted"],
     interested: ["engaged", "absorbed", "focused", "examining", "looking"],
     focused: ["concentrating", "concentrates", "carefully", "attention", "engaged", "absorbed"],
-    happy: ["smiling", "joyful", "pleased", "enjoying", "fun", "calm", "content", "cheerful", "delighted"] };
+    happy: ["smiling", "joyful", "pleased", "enjoying", "fun", "calm", "content", "cheerful", "delighted"],
+    // Run 59: correct "indoors in front of a computer... types...
+    // screen" missed office/desk points (75% vs broken 74%).
+    office: ["indoors", "workplace", "at work", "desk"],
+    desk: ["table", "computer", "laptop"],
+    laptop: ["computer", "screen"], computer: ["laptop", "screen"],
+    typing: ["types", "type", "working on a computer", "working on a laptop"],
+    tired: ["exhausted", "sleepy", "worried", "stressed"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
@@ -142,7 +149,7 @@
     t = t.replace(/\b[a-z]+ and (?:a |an |the )?(?:[a-z]+ ){0,2}[a-z]+ are\b/g, " compoundplural "); // run55: "a young girl and a little boy are" falsely flagged
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are|loves|likes|wants|needs|works|goes|plans|paints|swims)\b/, "مع I الفعل من غير s ونقول have/am (I love)");
-    has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come|paint|focus|draw|sing|dance|cook|clean|look|seem|stay|wait|wash|wear|become|borrow|swim|run|walk|talk|ask|call|show|give|bring|stand|sit|smile|laugh|listen|open|close)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
+    has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come|paint|focus|draw|sing|dance|cook|clean|look|seem|stay|wait|wash|wear|become|borrow|swim|run|walk|talk|ask|call|show|give|bring|stand|sit|smile|laugh|listen|open|close|type)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
     has(/\b(woman|man|girl|boy|artist|teacher|student) (paint|use|draw|sing|dance|cook|look|seem|stay|wait|work|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|try|eat|drink|sleep|come|go|love|like|want|need|wash|clean|wear|become|borrow|swim|run|walk|talk|ask|call|show|give|bring|stand|sit|smile|laugh|listen|open|close)\b/, "مع الفاعل المفرد الفعل يأخذ s (a woman paints)");
     has(/\b(people|children|families|students|teachers|parents|friends) (goes|comes|plays|brings|likes|loves|wants|needs|works|lives|speaks|studies|watches|moves|swims)\b/, "مع الجمع الفعل من غير s");
     has(/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|plans|paints)\b/, "بعد can/can't/may الفعل في المصدر من غير s");
@@ -175,6 +182,11 @@
     has(/\bfor (find|get|see|buy|make|take) (my|his|her|the|a|him|them)\b/, "بعد for نحتاج -ing: for finding — أو to find للغرض");
     has(/\b(mother|father|character|story|book|friend|house|name) (my|his|her|your|their) (because|and|but|is|was)\b/, "الملكية قبل الاسم: my mother / my favourite character — لا بعده");
     has(/\b(he|she) (scared|tired|afraid) (alone|very|and|because)\b/, "نحتاج was قبل الصفة: he was scared");
+    // Run 59: "Man he work laptop office he type very focus desk he
+    // tired work hard" scored 74%, 1 point below correct 75% — only
+    // one note fired. Missing-be + double subject are separate notes.
+    has(/\b(he|she) (tired|scared|afraid|happy|sad|busy|ready|hungry|worried)\b/, "نحتاج is/was قبل الصفة: he is tired — لا نقول he tired");
+    has(/\b(man|woman|boy|girl|teacher|student|worker|artist) (he|she) (work|works|type|types|paint|paints|look|looks|sit|sits|stand|stands|read|reads|write|writes)\b/, "فاعل واحد يكفي: the man works — لا نقول man he work");
     has(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (worker|man|woman|child|student|teacher|boy|girl|person)\b/, "بعد عدد أكبر من واحد الاسم بالجمع (two workers)");
     has(/\b(man|woman|boy|girl) (front|back) is\b/, "نقول the man in front — لا نقول man front is");
     has(/\b(background|foreground) in (see|look)\b/, "نقول in the background you can see — رتّب الجملة بفاعل وفعل");
@@ -204,6 +216,7 @@
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
       if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+      if (toks[i] === "far" && toks[i + 1] === "from") return true; // run59: "far from any office" is not office coverage
     }
     return false;
   }

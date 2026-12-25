@@ -486,7 +486,24 @@
     "sometimes": ["at times", "occasionally"], "fun": ["great fun", "enjoyable", "rewarding", "enjoy", "happy", "laugh"],
     "plan": ["organize", "organise", "arrange", "prepare", "in advance"],
     "well": ["in advance", "carefully", "properly", "ahead"],
-    "carry": ["take", "bring", "pack"]
+    "carry": ["take", "bring", "pack"],
+    // Run 59 P0: AI-chat smoking paraphrase ("smoker for a decade...
+    // give it up... wellbeing... kids") scored 14% = opposite, below
+    // salad 25%; phone "place by the sea... seven days" 42%;
+    // challenge60 happiness paraphrase content 50%.
+    "smoked for ten years": ["smoker for a decade", "been a smoker for a decade", "been a smoker"], "been smoking for ten years": ["been a smoker for a decade", "been a smoker"],
+    "smoked": ["smoker", "smoking", "smoke"], "smoking": ["smoker", "smoked"],
+    "ten": ["decade", "10"], "years": ["decade"], "decade": ["ten years", "10 years"],
+    "quit": ["give it up", "give up", "giving up", "stop", "stopping", "quit smoking"],
+    "health": ["healthy", "fitness", "wellbeing", "well-being", "well being"],
+    "wellbeing": ["health", "well-being"], "children": ["kids", "young people"],
+    "kids": ["children"], "beach": ["sea", "seaside", "coast", "by the sea", "on the beach"],
+    "week": ["seven days", "7 days", "seven nights", "7 nights"],
+    "simple things": ["everyday moments", "ordinary moments", "share a meal", "sharing a meal", "a walk", "fresh air", "laughing with", "helping others", "helping a neighbour", "helping a neighbor"],
+    "small pleasures": ["everyday moments", "ordinary moments", "share a meal", "sharing a meal", "a walk", "fresh air", "laughing with", "helping others", "helping a neighbour", "helping a neighbor"],
+    "little moments": ["small moments", "everyday moments", "ordinary moments", "moments with"],
+    "achievement": ["purpose", "meaningful", "accomplishment", "achieve", "success"],
+    "success": ["successful", "achieve", "achievement", "proud", "purpose", "meaningful"]
   };
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
@@ -506,6 +523,7 @@
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
       if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+      if (toks[i] === "far" && toks[i + 1] === "from") return true; // run59: "far from any office" is not office coverage
     }
     return false;
   }
