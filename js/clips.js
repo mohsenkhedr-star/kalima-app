@@ -244,7 +244,7 @@
   // scored 7/8 "قريب جدًا" for "That's a funny name for a town".
   // A synonym of the heard word is the same meaning; an antonym
   // flips it and must never be praised as near-perfect.
-  var DIFF_SYN = { silly: "funny", humorous: "funny", amusing: "funny",
+  var DIFF_SYN = { strange: "funny", odd: "funny", weird: "funny", silly: "funny", humorous: "funny", amusing: "funny",
     big: "large", huge: "large", small: "little", tiny: "little",
     fast: "quick", quick: "fast", happy: "glad", glad: "happy",
     difficult: "hard", hard: "difficult", easy: "simple", simple: "easy",
@@ -262,10 +262,17 @@
   function diffWords(attempt, target) {
     var aRaw = words(attempt), t = words(target);
     var a = aRaw.map(function (w) { return DIFF_SYN[w] && t.indexOf(DIFF_SYN[w]) !== -1 ? DIFF_SYN[w] : w; });
+    // Run 55 P0: "That's not a funny name..." scored 8/8 near-perfect,
+    // above the valid paraphrase "strange" 7/8 — an added/removed
+    // negation reverses the heard meaning, same class as an antonym.
+    var NEG = { not: 1, never: 1, no: 1, cannot: 1 };
+    var negA = aRaw.some(function (w) { return NEG[w]; });
+    var negT = t.some(function (w) { return NEG[w]; });
     var opposite = DIFF_ANT.filter(function (p) {
       return (t.indexOf(p[0]) !== -1 && aRaw.indexOf(p[1]) !== -1 && aRaw.indexOf(p[0]) === -1) ||
              (t.indexOf(p[1]) !== -1 && aRaw.indexOf(p[0]) !== -1 && aRaw.indexOf(p[1]) === -1);
     });
+    if (negA !== negT) opposite.push(["not (negation)", "no negation"]);
     var aCount = {}, missing = [], extra = [];
     a.forEach(function (w) { aCount[w] = (aCount[w] || 0) + 1; });
     t.forEach(function (w) {
