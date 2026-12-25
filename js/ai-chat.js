@@ -296,6 +296,10 @@
     [/\b(us|me|him|her|them) no (clear|useful|helpful|good|real|proper)\b/gi, "$1 any $2", "بعد النفي نقول any لا no (any clear information)"],
     [/\b(don't|doesn't|didn't) (gave|went|saw|bought|took|met|ate|came|wrote|did)\b/gi, function(m,a,v){return a+" "+({gave:"give",went:"go",saw:"see",bought:"buy",took:"take",met:"meet",ate:"eat",came:"come",wrote:"write",did:"do"})[v.toLowerCase()];}, "بعد don't/didn't الفعل في المصدر لا الماضي (didn't give)"],
     [/(?<!\band )\b(worker|woman|man|girl|boy|teacher|student|artist|driver|child|teamwork|information|homework|money) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (teamwork is)"],
+// Run 54: correction read "Here is passport mine, name writes
+    // on it" — possessive after noun + is writes both uncorrected.
+    [/\b(passport|ticket|bag|phone|book|name|address|room|key|wallet) (mine|yours|his|hers|ours|theirs)\b/gi, function(m,n,p){return ({mine:"my",yours:"your",his:"his",hers:"her",ours:"our",theirs:"their"})[p.toLowerCase()]+" "+n.toLowerCase();}, "الملكية قبل الاسم: my passport — لا passport mine"],
+    [/\b(name|address) is (writes|write|wrote)\b/gi, "$1 is written", "نقول my name is written on it — اسم مفعول بعد is"],
     [/\b(is|are) (weighs|costs|works|lives|goes|comes|likes|wants|needs|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads)\b/gi, "$2", "لا نجمع is مع فعل مضارع بـs — نقول it weighs أو it is weighing"],
     [/\b(two|three|four|five|six|seven|eight|nine|ten|\d+) (kilogram|year|hour|day|week|month|minute|dollar|pound)\b(?!-old| old)/gi, "$1 $2s", "بعد عدد أكبر من واحد الاسم بالجمع (two kilograms)"],
     [/\b(morning|weather|crowd|work|noise|productivity|concentration|traffic|life|time) are\b/gi, "$1 is", "الفاعل المفرد/غير المعدود يأخذ is لا are (the weather is / the crowd is)"],
