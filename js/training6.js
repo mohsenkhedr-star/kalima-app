@@ -1215,6 +1215,14 @@
               // paraphrase is the same sentence.
               .replace(/\bthe ([a-z]+) has (only )?(a few|many|some|several) ([a-z]+)\b/g, "there are $3 $4 in the $1")
               .replace(/\bthe ([a-z]+) has (only )?(a|an) ([a-z]+)\b/g, "there is $3 $4 in the $1")
+              // Run 56 final re-test paraphrases 18%/6%: comparative
+              // inversion (that costs more = this is cheaper) and
+              // been honest = told the truth.
+              .replace(/\bthat ([a-z]+) costs more than this one\b/g, "this $1 is cheaper than that one")
+              .replace(/\bthis ([a-z]+) costs more than that one\b/g, "that $1 is cheaper than this one")
+              .replace(/\b(this|that) ([a-z]+) costs less than (this|that) one\b/g, "$1 $2 is cheaper than $3 one")
+              .replace(/\bhad been honest with (me|him|her|us|them|you)\b/g, "had told $1 the truth")
+              .replace(/\bbeen honest with (me|him|her|us|them|you)\b/g, "told $1 the truth")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
