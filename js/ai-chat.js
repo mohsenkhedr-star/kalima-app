@@ -53,7 +53,7 @@
     return w;
   }
   function norm(t) {
-    var w = String(t || "").toLowerCase().replace(/[’‘]/g, "'")
+    var w = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'")
       .replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
       .join(" ").split(" ").filter(Boolean);
     return " " + w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot") + " ";
@@ -159,7 +159,12 @@
     clean: ["fresh", "pure"], wide: ["vast", "open", "see for miles", "for miles"],
     views: ["view", "scenery", "see for miles"], view: ["views", "scenery"],
     experience: ["spent", "worked for", "been working", "helping customers", "working with customers"],
-    "get to": ["way to", "tell me the way", "directions to", "how do i get", "reach"], train: ["railway"] };
+    "get to": ["way to", "tell me the way", "directions to", "how do i get", "reach"], train: ["railway"],
+    // Run 55: "getting on with math" missed doing/progress; "cafe"
+    // (unaccented) missed café; "accidentally" missed by-mistake.
+    doing: ["getting on", "get on", "progressing"], progress: ["getting on", "progressing", "doing"],
+    maths: ["math"], math: ["maths"], cafe: ["café", "coffee shop"],
+    mistake: ["accidentally", "by accident", "wrong word"], "by mistake": ["accidentally", "by accident"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -174,7 +179,7 @@
   // "no extra pay", "without consulting") are exempt.
   function negatedBefore(toks, pos) {
     for (var i = Math.max(0, pos - 4); i < pos; i++)
-      if (/^(not|no|never|without|nor|cannot)$/.test(toks[i])) return true;
+      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
     return false;
   }
   function formPresent(t, f) {
@@ -404,6 +409,11 @@
         function (m, sep, v) { coordFixed = true; var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return sep + " " + b; });
       if (coordFixed) notes.push("مع I الفعل من غير s في كل الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
     }
+    // Run 55 sibling: compound subject "a girl and a little boy are"
+    // is correct plural — protect it from the singular+are rule.
+    out = out.replace(/\b[a-z]+ and (?:a |an |the )?(?:[a-z]+ ){0,2}[a-z]+ are\b/gi, function (m) {
+      protectedSpans.push(m); return "\u0001" + (protectedSpans.length - 1) + "\u0002";
+    });
     RULES.forEach(function (r) {
       if (r[0].test(out)) { out = out.replace(r[0], r[1]); notes.push(r[2]); }
       r[0].lastIndex = 0;
@@ -565,7 +575,7 @@
             fragWords.some(function (w) { return /^(me|him|them|us)$/.test(w); })));
           var accuracy = corr.notes.length ? Math.max(0.3, 1 - 0.25 * corr.notes.length) : 1;
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
-          var negIntent = (/\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
+          var negIntent = (/\bnothing (we|i|you) can do\b|\bthere is nothing\b|\bno way to (help|improve)\b|\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
             !/cancel|do not want|don't want|do not (explain|help|tell|show|send|book|order|make|give|call)/i.test(t.model);
           if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
           else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)

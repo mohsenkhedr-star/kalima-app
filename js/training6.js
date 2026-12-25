@@ -65,7 +65,7 @@
     return w;
   }
   function norm(t) {
-    var w = String(t || "").toLowerCase().replace(/[’‘]/g, "'")
+    var w = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'")
       .replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
       .join(" ").split(" ").filter(Boolean);
     return " " + w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot") + " ";
@@ -176,7 +176,7 @@
     "young": ["youth", "teenager", "children"],
     "famous": ["well-known", "popular", "celebrity"],
     "success": ["successful", "achieve", "achievement", "proud"],
-    "mistake": ["error", "wrong", "failed", "failure"],
+    "mistake": ["error", "wrong", "failed", "failure", "accidentally", "by accident", "wrong word"], "by mistake": ["accidentally", "by accident"],
     "advice": ["advise", "suggest", "recommend", "tip"],
     "change": ["changed", "different", "transform"],
     "problem": ["issue", "difficulty", "challenge"],
@@ -232,6 +232,8 @@
     "culture": ["traditions", "customs", "heritage"],
     "experience": ["experienced", "lived", "background", "spent", "worked for", "been working", "helping customers", "working with customers"],
     "get to": ["way to", "tell me the way", "directions to", "how do i get", "reach"], "train": ["railway"],
+    "doing": ["getting on", "get on", "progressing"], "progress": ["getting on", "progressing", "doing"],
+    "maths": ["math"], "math": ["maths"], "cafe": ["café", "coffee shop"],
     "identity": ["who i am", "roots", "belonging"],
     "share": ["sharing", "give", "post", "tell"],
     "freedom": ["free", "choice", "independent", "liberty"],
@@ -489,7 +491,7 @@
   // "no extra pay", "without consulting") are exempt.
   function negatedBefore(toks, pos) {
     for (var i = Math.max(0, pos - 4); i < pos; i++)
-      if (/^(not|no|never|without|nor|cannot)$/.test(toks[i])) return true;
+      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
     return false;
   }
   function formPresent(t, f) {
@@ -549,14 +551,18 @@
         })) return true;
         // Phrase with a word inserted ("we'll both come" for "we will
         // come", run 12): all phrase words present in order, small gaps.
-        var tw = t.trim().split(" "), pos = 0, firstPos = -1;
+        var tw = t.trim().split(" "), pos = 0, firstPos = -1, anyNeg = false;
         var subOk = f.split(" ").every(function (w) {
           while (pos < tw.length && variants(w).indexOf(tw[pos]) === -1) pos++;
           if (pos >= tw.length) return false;
           if (firstPos === -1) firstPos = pos;
+          // Run 55: "grandparents do not help" credited grandparents-help
+          // via this subsequence — negation before ANY matched word
+          // (not only the first) flips that word's meaning.
+          if (!/^(not|no|never|without|nor|cannot|nobody|nothing)$/.test(w) && negatedBefore(tw, pos)) anyNeg = true;
           pos++; return true;
         });
-        return subOk && !negatedBefore(tw, firstPos);
+        return subOk && !anyNeg && !negatedBefore(tw, firstPos);
       }
       if (formPresent(t, f)) return true;
       // Derivational relatives count too (vaccination~vaccinated,
@@ -612,7 +618,7 @@
     // Run 48: compound subject "a boy and girl are…" is CORRECT plural —
     // the singular-noun+are rule below falsely flagged "girl are" and
     // capped a correct paraphrase. Blank compound "X and Y are" first.
-    t = t.replace(/\b[a-z]+ and [a-z]+ are\b/g, " compoundplural ");
+    t = t.replace(/\b[a-z]+ and (?:a |an |the )?(?:[a-z]+ ){0,2}[a-z]+ are\b/g, " compoundplural "); // run55: "a young girl and a little boy are" falsely flagged
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
     has(/\bi (walks|talks|looks|seems|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
@@ -895,7 +901,7 @@
           // scored 68% and the presenter said "Of course" — negated
           // intent / cancellation flips the whole task, not just the
           // negated word. Cap it unless the task itself is to cancel.
-          var negIntent = (/\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
+          var negIntent = (/\bnothing (we|i|you) can do\b|\bthere is nothing\b|\bno way to (help|improve)\b|\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
             !/cancel|do not want|don't want|do not (explain|help|tell|show|send|book|order|make|give|call)/i.test(t.model);
           if (negIntent) s = Math.min(s, 25);
           else if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)

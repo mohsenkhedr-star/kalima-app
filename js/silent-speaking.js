@@ -44,7 +44,7 @@
   ("the a an is are was were be been being am to of in on for with and but or if this that it its they them their we our you your i my me he she his her him us as at by from not no can could should would will may might must have has had do does did than then so such more most other into about over after before between through when while who which what there here also very just because although however therefore despite whereas unless since though").split(" ").forEach(function (w) { FUNC[w] = true; });
   var LINKERS = ["because", "then", "while", "however", "although", "but", "so", "after", "before", "when", "first", "finally", "meanwhile", "suddenly", "instead", "also"];
   function norm(t) {
-    return " " + String(t || "").toLowerCase()
+    return " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ")
       .replace(/\bcan't\b/g, "can not").replace(/\bdon't\b/g, "do not")
       .replace(/\bit's\b/g, "it is").replace(/\bthey're\b/g, "they are")
@@ -139,7 +139,7 @@
     // Run 48: compound subject "a boy and girl are…" is CORRECT plural —
     // the singular-noun+are rule below falsely flagged "girl are" and
     // capped a correct paraphrase. Blank compound "X and Y are" first.
-    t = t.replace(/\b[a-z]+ and [a-z]+ are\b/g, " compoundplural ");
+    t = t.replace(/\b[a-z]+ and (?:a |an |the )?(?:[a-z]+ ){0,2}[a-z]+ are\b/g, " compoundplural "); // run55: "a young girl and a little boy are" falsely flagged
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are|loves|likes|wants|needs|works|goes|plans|paints|swims)\b/, "مع I الفعل من غير s ونقول have/am (I love)");
     has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come|paint|focus|draw|sing|dance|cook|clean|look|seem|stay|wait|wash|wear|become|borrow|swim|run|walk|talk|ask|call|show|give|bring|stand|sit|smile|laugh|listen|open|close)\b/, "مع he/she/it الفعل يأخذ s (she uses / she paints)");
@@ -196,7 +196,7 @@
   // "no extra pay", "without consulting") are exempt.
   function negatedBefore(toks, pos) {
     for (var i = Math.max(0, pos - 4); i < pos; i++)
-      if (/^(not|no|never|without|nor|cannot)$/.test(toks[i])) return true;
+      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
     return false;
   }
   function formPresent(t, f) {
