@@ -4851,8 +4851,8 @@ var WRITING_HARD = [
             // Arabic sentence translation revealed the missing word
             // and the English sentence was duplicated. Show the
             // gapped sentence once; translation only in feedback.
-            q.prompt = "استمع واكتب الكلمة الناقصة:";
-            q.promptEn = "Listen and write the missing word:";
+            q.prompt = "استمع واكتب الكلمة الناقصة كما سمعتها بالضبط — المرادف الصحيح في المعنى لا يكفي هنا، لأن المطلوب التقاط الكلمة المسموعة نفسها:";
+            q.promptEn = "Listen and write the missing word exactly as you hear it:";
             q.gappedSentence = item.promptEn;
           }
         } else if (bc.cat === "guess-word" || bc.cat === "idiom" || bc.cat === "collocation") {
@@ -5485,7 +5485,7 @@ var WRITING_HARD = [
               (okT ? "درجتك: <b>" + sc + "%</b>." : "درجة جزئية: <b>" + sc + "%</b> — ليست إجابة صحيحة تمامًا بعد.") + (item.explainAr && !isAudioTyped ? " " + esc(item.explainAr) : "") + (item.meaningAr && !isAudioTyped ? " المعنى: «" + esc(item.meaningAr) + "»" : ""),
               "Your score: <b>" + sc + "%</b>.", false,
               isAudioTyped ? (q.category === "fib-listening"
-                ? "<p><b>الكلمة الناقصة الصحيحة:</b> <span class='ltr'>\u201c" + esc(item.answer) + "\u201d</span></p><p><b>إجابتك:</b> " + (heard ? "<span class='ltr'>\u201c" + esc(heard) + "\u201d</span>" : "لم تُجب") + "</p><p><b>الجملة كاملة:</b> <span class='ltr'>\u201c" + esc(String(item.promptEn || "").replace(/_{2,}/g, item.answer)) + "\u201d</span></p>" + (item.promptAr ? "<p><b>المعنى:</b> \u00ab" + esc(item.promptAr) + "\u00bb</p>" : "")
+                ? "<p><b>الكلمة الناقصة الصحيحة:</b> <span class='ltr'>\u201c" + esc(item.answer) + "\u201d</span></p><p><b>إجابتك:</b> " + (heard ? "<span class='ltr'>\u201c" + esc(heard) + "\u201d</span>" : "لم تُجب") + "</p><p>في هذا النوع اكتب الكلمة التي سمعتها نفسها، لا مرادفًا لها؛ فالمهارة هنا هي التقاط الكلمة المسموعة بدقة.</p><p><b>الجملة كاملة:</b> <span class='ltr'>\u201c" + esc(String(item.promptEn || "").replace(/_{2,}/g, item.answer)) + "\u201d</span></p>" + (item.promptAr ? "<p><b>المعنى:</b> \u00ab" + esc(item.promptAr) + "\u00bb</p>" : "")
                 : audioDiffHtml(item.answer, heard, item.meaningAr || "")) : "", sc);
             fb.className = "quiz-feedback " + (okT ? "ok" : "no");
             tin.disabled = true; tBtn.disabled = true; tSkip.disabled = true;
@@ -6449,7 +6449,9 @@ var WRITING_HARD = [
       item.type === "Fill in the Blanks (R&W)" ||
       item.type === "Fill in the Blanks (Listening)";
     if (item.promptAr && !hidePromptAr) el.appendChild(mkEl("p", "", esc(item.promptAr)));
-    if (item.time) el.appendChild(mkEl("p", "small muted", "⏱ " + esc(item.time)));
+    if (item.time || item.cefr) el.appendChild(mkEl("p", "small muted",
+      (item.time ? "⏱ " + esc(item.time) : "") +
+      (item.cefr ? (item.time ? " · " : "") + "المستوى " + esc(item.cefr) : "")));
     var card = mkEl("div", "card");
     el.appendChild(card);
     var out = mkEl("div");
@@ -6603,7 +6605,10 @@ var WRITING_HARD = [
       case "Fill in the Blanks (Listening)": {
         var isListen = item.type === "Fill in the Blanks (Listening)" || item.type === "Dictation";
         var isASQ = item.type === "Answer Short Question";
-        card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.2rem;font-weight:700'>" + esc(item.promptEn) + "</p>" +
+        card.innerHTML = (item.type === "Fill in the Blanks (Listening)"
+            ? "<p class='muted'>استمع إلى الجملة واكتب الكلمة الناقصة كما سمعتها بالضبط؛ المرادف الصحيح في المعنى لا يكفي هنا، لأن المطلوب التقاط الكلمة المسموعة نفسها.</p>"
+            : "") +
+          "<p class='ltr' dir='ltr' style='font-size:1.2rem;font-weight:700'>" + esc(item.promptEn) + "</p>" +
           // Bilingual prompt (2026-12-24 ASQ audit): promptAr is the Arabic
           // question/instruction for ASQ, Dictation and Correct the Sentence
           // (never the answer), but the card never showed it. Fill-in-the-
@@ -6674,7 +6679,10 @@ var WRITING_HARD = [
             ? " <span class='muted'>(وتُقبل أيضًا: <b class='ltr'>" + esc(alsoList.join(" / ")) + "</b>)</span>" : "";
           // Run 27: fill-blank feedback gave only the answer; the
           // item's promptAr is the Arabic gloss, so show it as meaning.
-          var teachTxt = (item.explainAr ? "<br>" + esc(item.explainAr) : "") +
+          var teachTxt = (!ok && item.type === "Fill in the Blanks (Listening)"
+              ? "<br>في هذا النوع اكتب الكلمة التي سمعتها نفسها، لا مرادفًا لها؛ فالمهارة هنا هي التقاط الكلمة المسموعة بدقة."
+              : "") +
+            (item.explainAr ? "<br>" + esc(item.explainAr) : "") +
             (item.meaningAr ? "<br>المعنى: «" + esc(item.meaningAr) + "»"
               : (/^Fill in the Blanks/.test(item.type || "") && item.promptAr
                   ? "<br>المعنى: «" + esc(item.promptAr) + "»" : ""));
