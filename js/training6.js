@@ -209,7 +209,18 @@
     "read": ["reading", "told", "telling", "bedtime"], "listen": ["listening", "heard"],
     "tell": ["told", "telling", "narrated"], "imagine": ["imagined", "pictured", "in my mind"],
     "magic": ["magical", "enchanted", "talking animals"],
-    "child": ["childhood", "growing up", "young", "little"], "loved": ["captivated", "adored", "enjoyed"],
+    // Run 53: phone prompt «طفلًا صغيرًا» but group only "baby at
+    // home" — "small child at home" scored 68%. baby/child/toddler
+    // credit each other.
+    "baby": ["child", "toddler", "infant"],
+    // Run 54: nature paraphrase (outdoors/particularly/fresh air/see
+    // for miles) scored 47% < salad 51% < broken 79% in AI chat.
+    love: ["like", "enjoy", "really like"], nature: ["outdoors", "being outdoors", "outside", "natural"],
+    especially: ["particularly"], particularly: ["especially"],
+    clean: ["fresh", "pure"], wide: ["vast", "open", "see for miles", "for miles"],
+    views: ["view", "scenery", "see for miles"], view: ["views", "scenery"],
+
+    "child": ["childhood", "growing up", "young", "little", "baby", "toddler"], "loved": ["captivated", "adored", "enjoyed"],
     "brave": ["courageous", "fearless", "clever", "outwitted"], "favourite": ["favorite", "best-loved"],
     "worker": ["labourer", "laborer", "builder", "workman"], "workers": ["labourers", "laborers", "builders"],
     "mandatory": ["forcing", "forced", "compulsory", "required", "obligatory"],
@@ -603,7 +614,7 @@
     t = t.replace(/\b[a-z]+ and [a-z]+ are\b/g, " compoundplural ");
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
-    has(/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
+    has(/\bi (walks|talks|looks|seems|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
     has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/, "مع he/she/it الفعل يأخذ s (he works)");
     has(/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
     has(/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/, "قبل الوصف المفرد نحتاج a (a complete beginner)");
@@ -636,6 +647,7 @@
     // Human test run 10: "Working from home are… I doesn't travel… it
     // save… people is… workers is" — only 2 notes, cap 64 > paraphrase 40.
     has(/\bi doesn't\b/, "مع I نقول I don't لا I doesn't");
+    has(/\bi [a-z]+s?\b[^.!?]*\b(and|,) (walks|talks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries)\b/, "مع I الفعل من غير s في الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
     has(/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/, "مع it الفعل يأخذ s (it saves)");
     has(/\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
     has(/\b(people|workers|students|children|families|colleagues|employees) is\b/, "مع الجمع نقول are لا is (people are)");
@@ -1044,7 +1056,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company", departs: "leaves", depart: "leave", departed: "left" };
           var canonSyn = function (t) {
             // Optional "that" after reporting verbs and subjunctive
             // "should" after suggest/recommend/... are the same sentence
@@ -1165,6 +1177,9 @@
               .replace(/\bgoes to ([a-z]+) by car\b/g, "goes to $1")
               .replace(/\bwent to ([a-z]+) by car\b/g, "went to $1")
               .replace(/\bno ([a-z]+) in ([a-z]+) is (longer|bigger|larger|taller|higher|older|faster|stronger|deeper|wider|hotter|colder|better) than the ([a-z]+)\b/g, function (m, n, place, comp, subj) { var SUP = { longer: "longest", bigger: "biggest", larger: "largest", taller: "tallest", higher: "highest", older: "oldest", faster: "fastest", stronger: "strongest", deeper: "deepest", wider: "widest", hotter: "hottest", colder: "coldest", better: "best" }; return "the " + subj + " is the " + SUP[comp] + " " + n + " in " + place; })
+              .replace(/\b(could|would|can) you tell me\b/g, "do you know")
+              .replace(/\bdo you happen to know\b/g, "do you know")
+              .replace(/\bwhat time\b/g, "when")
               .replace(/\bher husband is (a|an) ([a-z]+)\b/g, "she is married to $1 $2")
               .replace(/\bhis wife is (a|an) ([a-z]+)\b/g, "he is married to $1 $2")
               .trim().split(" ").filter(Boolean)
@@ -1268,6 +1283,9 @@
             if (/\b(i|you|he|she|it|we|they) [a-z]+ing\b/.test(nt)) gramWarn.push("ناقص فعل be قبل صورة -ing: they are going — لا نقول they going.");
             if (/\b(going|go|goes|went) (school|university|college|hospital|market|office|work)\b/.test(nt)) gramWarn.push("نقول going to school — لا نحذف to قبل المكان (إلا home).");
             if (/\b(walk|walks|go|goes|come|comes|drive|run) to there\b/.test(nt)) gramWarn.push("نقول walk there من غير to — there لا يسبقها to.");
+            // Run 54: unchanged indirect question "Do you know when
+            // does the train leave?" scored 67% > valid paraphrase 11%.
+            if (/\b(know|tell me|ask|wonder|remember|say) (when|where|why|how|what|who|whether|if) (does|do|did)\b/.test(nt)) gramWarn.push("في السؤال غير المباشر لا نستخدم does/do بعد when/where — الترتيب فاعل ثم فعل: when the train leaves.");
             // Run 42: opposite meaning ("is not mine" for "is mine")
             // scored 69% on word overlap. Polarity flip caps low.
             var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)) && !/^no [a-z]+ (in|on|at) [a-z]+ is [a-z]+er than\b/.test(norm(x).trim()); };
