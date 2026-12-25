@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-26-01",
+  "date": "2026-12-26",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Sydney father builds a business and buys a home through odd jobs",
+  "headlineAr": "أب في سيدني يبني عمله ويشتري منزلًا للعائلة من أعمال مؤقتة",
+  "summaryEn": "A father in Sydney was finding it hard to pay his rent, so he started taking small odd jobs through the Airtasker platform. Over time, those jobs helped him build his own engineering business and buy a family home, and now large companies call him for work, according to the report.",
+  "summaryAr": "كان أب في سيدني يجد صعوبة في دفع الإيجار، فبدأ يقبل أعمالًا مؤقتة صغيرة عبر منصة Airtasker. ومع الوقت، ساعدته تلك الأعمال على بناء عمله الخاص في الهندسة وشراء منزل للعائلة، والآن تتصل به شركات كبيرة لطلب عمله، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "odd jobs",
+    "ar": "أعمال مؤقتة صغيرة",
+    "note": "Small pieces of work done for different people, not one regular job."
+   },
+   {
+    "en": "to struggle to pay the rent",
+    "ar": "يجد صعوبة في دفع الإيجار",
+    "note": "To find it very hard to pay the money for your home each month."
+   },
+   {
+    "en": "to build a business",
+    "ar": "يبني عملًا تجاريًا",
+    "note": "To start a business and make it grow step by step."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/lifestyle/personal-finance/sydney-father-builds-engineering-business-and-buys-family-home-through-airtasker-gigs-c-23308306"
+ },
+ {
+  "id": "NEWS-2026-12-26-02",
+  "date": "2026-12-26",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Sale of Meta smart glasses banned in the Netherlands",
+  "headlineAr": "حظر بيع نظارات Meta الذكية في هولندا",
+  "summaryEn": "The sale of Meta's smart glasses has been banned in the Netherlands. Meta said it would appeal against the decision, arguing that it was based on a wrong assessment of its products and of the privacy protections they offer, according to the report.",
+  "summaryAr": "حُظر بيع نظارات Meta الذكية في هولندا. وقالت Meta إنها ستستأنف القرار، معتبرة أنه استند إلى تقييم غير صحيح لمنتجاتها ولحماية الخصوصية التي توفرها، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "smart glasses",
+    "ar": "نظارات ذكية",
+    "note": "Glasses with technology inside, such as a camera or a small computer."
+   },
+   {
+    "en": "to appeal against a decision",
+    "ar": "يستأنف قرارًا",
+    "note": "To ask a higher authority to change an official decision."
+   },
+   {
+    "en": "privacy protections",
+    "ar": "حماية الخصوصية",
+    "note": "Rules or tools that keep people's personal information safe."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-26-03",
+  "date": "2026-12-26",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Finland says downed object was likely a Russian cruise missile",
+  "headlineAr": "فنلندا تقول إن الجسم الذي أسقطته كان على الأرجح صاروخًا روسيًا",
+  "summaryEn": "Finland's president, Alexander Stubb, said an object shot down over Finland was likely a Russian cruise missile, but the incident did not seem to be deliberate. NATO's chief said the alliance would keep strengthening its defences on its eastern side, according to the report.",
+  "summaryAr": "قال رئيس فنلندا، ألكسندر ستوب، إن جسمًا أُسقط فوق فنلندا كان على الأرجح صاروخًا روسيًا مجنحًا، لكن الحادث لم يبدُ متعمدًا. وقال رئيس حلف الناتو إن الحلف سيواصل تقوية دفاعاته على جانبه الشرقي، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "cruise missile",
+    "ar": "صاروخ مجنح",
+    "note": "A guided missile that flies like a small plane towards its target."
+   },
+   {
+    "en": "deliberate",
+    "ar": "متعمد",
+    "note": "Done on purpose, not by accident."
+   },
+   {
+    "en": "to strengthen defences",
+    "ar": "يقوي الدفاعات",
+    "note": "To make military protection stronger and safer."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/finland-downed-suspected-russian-cruise-missile-stubb-says/a-80295962?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-26-04",
+  "date": "2026-12-26",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Trump praises his record on crime and immigration in Christmas message",
+  "headlineAr": "ترامب يشيد بسجله في الجريمة والهجرة في رسالة عيد الميلاد",
+  "summaryEn": "US President Donald Trump used a Christmas message to praise his administration's record on crime and deportations, while playing down his party's losses in the midterm elections. He wished people a merry Christmas while attacking criminals and immigration, according to the report.",
+  "summaryAr": "استخدم الرئيس الأمريكي دونالد ترامب رسالة عيد الميلاد للإشادة بسجل إدارته في الجريمة والترحيل، بينما قلل من خسائر حزبه في انتخابات التجديد النصفي. وتمنى للناس عيد ميلاد سعيدًا بينما هاجم المجرمين والهجرة، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "deportations",
+    "ar": "عمليات ترحيل",
+    "note": "Officially forcing people to leave a country."
+   },
+   {
+    "en": "midterm elections",
+    "ar": "انتخابات التجديد النصفي",
+    "note": "US elections held in the middle of a president's four years."
+   },
+   {
+    "en": "to play down",
+    "ar": "يقلل من أهمية",
+    "note": "To make something seem less important or less serious."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-26-05",
+  "date": "2026-12-26",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "More than 100,000 cancer patients wait too long in England",
+  "headlineAr": "أكثر من 100,000 مريض سرطان ينتظرون طويلًا في إنجلترا",
+  "summaryEn": "Almost every hospital trust in England is missing the key target for starting cancer treatment, and more than 100,000 patients waited too long in the last year. The target says at least 85% of patients should start treatment within 62 days of referral, and experts called the results unacceptable, according to the report.",
+  "summaryAr": "تكاد كل هيئات المستشفيات في إنجلترا تخفق في تحقيق الهدف الرئيسي لبدء علاج السرطان، وانتظر أكثر من 100,000 مريض وقتًا طويلًا في العام الماضي. وينص الهدف على أن يبدأ 85% على الأقل من المرضى العلاج خلال 62 يومًا من الإحالة، ووصف خبراء النتائج بأنها غير مقبولة، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "waiting time target",
+    "ar": "هدف وقت الانتظار",
+    "note": "An official goal for how long people should wait at most."
+   },
+   {
+    "en": "referral",
+    "ar": "إحالة",
+    "note": "Sending a patient from one doctor to a specialist or hospital."
+   },
+   {
+    "en": "unacceptable",
+    "ar": "غير مقبول",
+    "note": "So bad that people cannot accept it."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/society/2026/dec/25/hospitals-england-missing-key-cancer-target"
+ },
+ {
+  "id": "NEWS-2026-12-26-06",
+  "date": "2026-12-26",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Melbourne powder gives hope to children with type 1 diabetes",
+  "headlineAr": "مسحوق من ملبورن يمنح الأمل لأطفال مصابين بالسكري من النوع الأول",
+  "summaryEn": "Australian researchers in Melbourne are developing a new powder treatment to help children manage type 1 diabetes. For families such as Dipti Goel, who watches her children struggle with the condition, the new treatment is offering real hope, according to the report.",
+  "summaryAr": "يطور باحثون أستراليون في ملبورن علاجًا جديدًا على شكل مسحوق لمساعدة الأطفال على التعامل مع السكري من النوع الأول. وبالنسبة لعائلات مثل عائلة ديبتي غويل، التي ترى أطفالها يعانون من المرض، يمنح العلاج الجديد أملًا حقيقيًا، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "type 1 diabetes",
+    "ar": "السكري من النوع الأول",
+    "note": "A condition in which the body cannot control blood sugar properly."
+   },
+   {
+    "en": "to manage a condition",
+    "ar": "يتعامل مع مرض",
+    "note": "To control an illness in daily life so it causes fewer problems."
+   },
+   {
+    "en": "to offer hope",
+    "ar": "يمنح الأمل",
+    "note": "To give people a reason to believe things may get better."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/lifestyle/health-wellbeing/australian-researchers-develop-powder-to-help-children-manage-type-1-diabetes-c-23340976"
+ },
+ {
+  "id": "NEWS-2026-12-26-07",
+  "date": "2026-12-26",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Cummins and Hazlewood return for Australia's Boxing Day Test",
+  "headlineAr": "عودة كامينز وهازلوود لاختبار يوم الصناديق مع أستراليا",
+  "summaryEn": "Australia's captain Pat Cummins and fast bowler Josh Hazlewood will return for the Boxing Day Test against New Zealand in Melbourne. Their return is a boost for Australia as the team tries to avoid a historic series defeat, according to the report.",
+  "summaryAr": "سيعود قائد أستراليا بات كامينز والرامي السريع جوش هازلوود لمباراة اختبار يوم الصناديق ضد نيوزيلندا في ملبورن. وتعد عودتهما دفعة لأستراليا بينما يحاول الفريق تجنب هزيمة تاريخية في السلسلة، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "Boxing Day Test",
+    "ar": "مباراة اختبار يوم الصناديق",
+    "note": "A famous cricket match that starts on 26 December in Australia."
+   },
+   {
+    "en": "fast bowler",
+    "ar": "رامٍ سريع",
+    "note": "A cricket player who bowls the ball at high speed."
+   },
+   {
+    "en": "to avoid defeat",
+    "ar": "يتجنب الهزيمة",
+    "note": "To stop yourself from losing a match or competition."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-25/boxing-day-test-australia-vs-new-zealand/107534772"
+ },
+ {
+  "id": "NEWS-2026-12-26-08",
+  "date": "2026-12-26",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "England's Asa Tribe out of tour after eye surgery",
+  "headlineAr": "غياب الإنجليزي آسا ترايب عن الجولة بعد جراحة في العين",
+  "summaryEn": "England cricketer Asa Tribe will miss the Boxing Day Test and the rest of England's tour of South Africa. He had an eye operation on Christmas Eve, so he cannot continue with the team on the tour, according to the report.",
+  "summaryAr": "سيغيب لاعب الكريكيت الإنجليزي آسا ترايب عن مباراة اختبار يوم الصناديق وبقية جولة إنجلترا في جنوب أفريقيا. فقد خضع لجراحة في العين في ليلة عيد الميلاد، ولذلك لا يستطيع مواصلة الجولة مع الفريق، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "out of the tour",
+    "ar": "خارج الجولة",
+    "note": "Unable to take part in a team's trip of matches abroad."
+   },
+   {
+    "en": "eye surgery",
+    "ar": "جراحة في العين",
+    "note": "A medical operation on the eye."
+   },
+   {
+    "en": "Christmas Eve",
+    "ar": "ليلة عيد الميلاد",
+    "note": "The day and evening before Christmas Day, 24 December."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/cricket/articles/c6jrr4rx7nxgo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-26-09",
+  "date": "2026-12-26",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "King Charles warns technology must not eclipse humanity",
+  "headlineAr": "الملك تشارلز يحذر من أن التكنولوجيا يجب ألا تحجب الإنسانية",
+  "summaryEn": "Britain's King Charles used his Christmas message to warn that artificial intelligence can bring great harm as well as huge benefits. He urged people to put humanity and compassion above technology, so that it never eclipses the light of humanity, according to the report.",
+  "summaryAr": "استخدم ملك بريطانيا تشارلز رسالة عيد الميلاد للتحذير من أن الذكاء الاصطناعي يمكن أن يجلب ضررًا كبيرًا كما يجلب فوائد ضخمة. وحث الناس على تقديم الإنسانية والرحمة على التكنولوجيا، حتى لا تحجب أبدًا نور الإنسانية، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "artificial intelligence",
+    "ar": "الذكاء الاصطناعي",
+    "note": "Computer systems that can do tasks that usually need human thinking."
+   },
+   {
+    "en": "to eclipse",
+    "ar": "يحجب / يطغى على",
+    "note": "To cover or become more important than something else."
+   },
+   {
+    "en": "compassion",
+    "ar": "رحمة وتعاطف",
+    "note": "Kindness and care for other people's suffering."
+   }
+  ],
+  "sourceName": "Channel NewsAsia",
+  "sourceCountry": "سنغافورة",
+  "sourceUrl": "https://www.channelnewsasia.com/world/king-charles-warns-ai-must-not-eclipse-humanity-in-christmas-message-6737186"
+ },
+ {
+  "id": "NEWS-2026-12-26-10",
+  "date": "2026-12-26",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Giant mosaic found at school where Aristotle may have taught",
+  "headlineAr": "اكتشاف فسيفساء ضخمة في مدرسة ربما درّس فيها أرسطو",
+  "summaryEn": "A giant ancient mosaic showing a garden of paradise has been unearthed at a school in northern Greece. The school is the place where the philosopher Aristotle is said to have taught the young boy who later became Alexander the Great, according to the report.",
+  "summaryAr": "اكتُشفت فسيفساء قديمة ضخمة تصور حديقة من الجنة في مدرسة في شمال اليونان. وتلك المدرسة هي المكان الذي يُقال إن الفيلسوف أرسطو درّس فيه الصبي الذي أصبح لاحقًا الإسكندر الأكبر، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "mosaic",
+    "ar": "فسيفساء",
+    "note": "A picture made from many small coloured pieces of stone or glass."
+   },
+   {
+    "en": "to unearth",
+    "ar": "يكتشف بالحفر",
+    "note": "To find something buried under the ground by digging."
+   },
+   {
+    "en": "philosopher",
+    "ar": "فيلسوف",
+    "note": "A thinker who studies big questions about life and knowledge."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/24/world/mosaic-aristotle-alexander-the-great-school.html"
+ }
+]
