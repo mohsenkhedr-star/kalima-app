@@ -67,7 +67,8 @@
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
     return out;
   }
-  var SYN = { friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
+  var SYN = { baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
+    friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
     organized: ["arranged", "organised", "planned"], house: ["place", "home"],
     surprise: ["secretly", "secret"], cheaper: ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
     discount: ["cheaper", "better deal", "lower price", "reduce", "reduction"],
@@ -150,7 +151,13 @@
     rubbish: ["trash", "garbage", "waste", "bin"], garbage: ["rubbish", "trash", "bin"],
     truck: ["lorry"], lorry: ["truck"], kerb: ["pavement", "curb", "sidewalk", "kerbside"],
     pavement: ["kerb", "curb", "sidewalk"], empty: ["emptying", "emptied", "collect", "collected"],
-    take: ["empty", "emptying", "collect", "collected"] };
+    take: ["empty", "emptying", "collect", "collected"],
+    // Run 54: nature paraphrase (outdoors/particularly/fresh air/see
+    // for miles) scored 47% < salad 51% < broken 79% in AI chat.
+    love: ["like", "enjoy", "really like"], nature: ["outdoors", "being outdoors", "outside", "natural"],
+    especially: ["particularly"], particularly: ["especially"],
+    clean: ["fresh", "pure"], wide: ["vast", "open", "see for miles", "for miles"],
+    views: ["view", "scenery", "see for miles"], view: ["views", "scenery"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -382,6 +389,15 @@
     out = out.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) (\w+)/gi, function (m) {
       protectedSpans.push(m); return "\u0001" + (protectedSpans.length - 1) + "\u0002";
     });
+    // Run 54: "I walks on the trails, takes photos..., and eats..."
+    // only walks was corrected; coordinated verb-s after comma/and
+    // with I as subject are the same error.
+    if (/\bI\s+[a-z]+s\b/.test(out) || /^I\s/.test(out)) {
+      var coordFixed = false;
+      out = out.replace(/(,|\band)\s+(walks|talks|looks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|wears|becomes|trains|sells|focuses|records|tracks|counts|reviews|notes|follows|studies|teaches|knows|thinks|feels|learns|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens)\b/gi,
+        function (m, sep, v) { coordFixed = true; var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return sep + " " + b; });
+      if (coordFixed) notes.push("مع I الفعل من غير s في كل الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
+    }
     RULES.forEach(function (r) {
       if (r[0].test(out)) { out = out.replace(r[0], r[1]); notes.push(r[2]); }
       r[0].lastIndex = 0;
@@ -529,7 +545,7 @@
           var fragBrokenOrder = (/( the| a| an| to| of| in| on| and| about| for| with| from| at| by) $/.test(fragJoined) ||
             (!/\b(what|where|when|who|whom|which|how|as) [a-z]+( [a-z]+){0,3} (is|are) $/.test(fragJoined) && /( is| are) $/.test(fragJoined))) ||
             /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" "));
-          var frag = fragBrokenOrder || (fragWords.length >= 7 && fragSentences < 2 &&
+          var frag = fragBrokenOrder || (fragWords.length >= 4 && fragWords.length < 7 && fragRatio === 0) || (fragWords.length >= 7 && fragSentences < 2 &&
             fragRatio < 0.22 &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
             (fragWords.length >= 7 &&
