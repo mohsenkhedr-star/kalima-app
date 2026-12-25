@@ -1210,6 +1210,11 @@
               .replace(/\b(am|is|are) acquainted with\b/g, "know")
               .replace(/\bwho is fluent in\b/g, "who speaks")
               .replace(/\bfluent in ([a-z]+) languages\b/g, "speaks $1 languages")
+              // Run 56 re-test: "The room has only a few chairs" 14%
+              // for "There are a few chairs in the room" — has-there
+              // paraphrase is the same sentence.
+              .replace(/\bthe ([a-z]+) has (only )?(a few|many|some|several) ([a-z]+)\b/g, "there are $3 $4 in the $1")
+              .replace(/\bthe ([a-z]+) has (only )?(a|an) ([a-z]+)\b/g, "there is $3 $4 in the $1")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
