@@ -498,7 +498,7 @@
           '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span> · ' + sc.turns.length + ' أسئلة</p>' +
           '<div><button type="button" class="btn btn-gold" id="ai-start">▶ إبدأ الحوار</button> ' +
           '<button type="button" class="btn btn-ghost" id="ai-next">حوار آخر ↻</button> ' +
-          '<label class="small"><input type="checkbox" id="ai-auto"' + (autoMic ? ' checked' : '') + '> المايك يفتح تلقائيًا</label></div>' +
+          '<label class="small"><input type="checkbox" id="ai-auto" style="width:auto;vertical-align:middle"' + (autoMic ? ' checked' : '') + '> المايك يفتح تلقائيًا</label></div>' +
           '<div class="ai-chat" id="ai-chat"></div><p id="ai-hint" class="muted"></p>' +
           '<p id="ai-status" aria-live="polite"></p>' +
           '<textarea id="ai-text" class="ltr" dir="ltr" rows="2" style="width:100%" placeholder="…or type your answer here"></textarea>' +

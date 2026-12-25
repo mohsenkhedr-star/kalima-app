@@ -1750,7 +1750,9 @@
               if (order[xj] === q.correct) x.classList.add("opt-correct");
               else if (x === b) x.classList.add("opt-wrong");
             });
-            fb.textContent = ok ? "✓ صحيح! أحسنت" : "✗ الإجابة الصحيحة مظللة بالأخضر";
+            fb.innerHTML = ok
+              ? "✓ صحيح! أحسنت — الإجابة: <b class='ltr'>" + esc(q.opts[q.correct]) + "</b>. راجع سطر الحوار الذي وردت فيه لتثبيت معناها في السياق."
+              : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(q.opts[q.correct]) + "</b> — قارنها بسطر الحوار الذي وردت فيه لترى لماذا تناسب السياق.";
             fb.className = "quiz-feedback " + (ok ? "ok" : "no");
             if (ok) Store.recordActivity();
           });
