@@ -1068,10 +1068,16 @@
       var guessHasFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w]; });
       var storedHasFunc = rawToksOf(answers[a]).some(function (w) { return FUNC_AR[w]; });
       var guessHasVerb = rawToksOf(guess).some(function (w) {
-        return ["قطعت","انقطعت","رجعت","اشتغلت","تسببت","انتهت","خوف","نور","انار","اضاء","بتلج","بينزل","ينزل","هتمطر","تمطر","بعرق","اتصبب","اشعر","احب","اريد","اذهب","يوجد","هناك"].indexOf(w) !== -1 ||
+        return ["قطعت","انقطعت","رجعت","اشتغلت","تسببت","انتهت","خوف","نور","انار","اضاء","بتلج","بينزل","ينزل","هتمطر","تمطر","بعرق","اتصبب","اشعر","احب","اريد","اذهب","يوجد","هناك","نازل","جاي","رايح","ماشي","تعوي","يعوي","بيصفر","تصفر","واقف","قاعد","نايم","صاحي"].indexOf(w) !== -1 ||
           (w.length >= 4 && w.charAt(w.length - 1) === "ت" && ["وقت","بنت","صوت","موت","زيت","بيت"].indexOf(w) === -1);
       });
-      var sentenceOk = gCount < 4 || guessHasFunc || guessHasVerb || !storedHasFunc || matched < gCount;
+      var storedContent = {}; arContentWords(answers[a]).forEach(function (w) { storedContent[w] = 1; });
+      var verbNotStored = rawToksOf(guess).some(function (w) {
+        var isVerb = ["قطعت","انقطعت","رجعت","اشتغلت","تسببت","انتهت","خوف","نور","انار","اضاء","بتلج","بينزل","ينزل","هتمطر","تمطر","بعرق","اتصبب","اشعر","احب","اريد","اذهب","نازل","جاي","رايح","ماشي","تعوي","يعوي","بيصفر","تصفر","واقف","قاعد","نايم","صاحي"].indexOf(w) !== -1 ||
+          (w.length >= 4 && w.charAt(w.length - 1) === "ت" && ["وقت","بنت","صوت","موت","زيت","بيت"].indexOf(w) === -1);
+        return isVerb && !storedContent[arCanonWord(w)];
+      });
+      var sentenceOk = gCount < 4 || guessHasFunc || !storedHasFunc || verbNotStored || (guessHasVerb && matched / gCount >= 0.75);
       if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
