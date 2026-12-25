@@ -158,7 +158,8 @@
     especially: ["particularly"], particularly: ["especially"],
     clean: ["fresh", "pure"], wide: ["vast", "open", "see for miles", "for miles"],
     views: ["view", "scenery", "see for miles"], view: ["views", "scenery"],
-    experience: ["spent", "worked for", "been working", "helping customers", "working with customers"] };
+    experience: ["spent", "worked for", "been working", "helping customers", "working with customers"],
+    "get to": ["way to", "tell me the way", "directions to", "how do i get", "reach"], train: ["railway"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
