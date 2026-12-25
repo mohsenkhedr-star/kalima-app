@@ -234,6 +234,8 @@
     "get to": ["way to", "tell me the way", "directions to", "how do i get", "reach"], "train": ["railway"],
     "doing": ["getting on", "get on", "progressing"], "progress": ["getting on", "progressing", "doing"],
     "maths": ["math"], "math": ["maths"], "cafe": ["café", "coffee shop"],
+    // Run 56: "I'm after a three-seater sofa" missed looking group (67% < broken 79%).
+    "looking": ["i am after", "after a", "after an", "in the market for"], "looking for": ["i am after", "after a", "after an"],
     "identity": ["who i am", "roots", "belonging"],
     "share": ["sharing", "give", "post", "tell"],
     "freedom": ["free", "choice", "independent", "liberty"],
@@ -621,7 +623,7 @@
     t = t.replace(/\b[a-z]+ and (?:a |an |the )?(?:[a-z]+ ){0,2}[a-z]+ are\b/g, " compoundplural "); // run55: "a young girl and a little boy are" falsely flagged
     function has(re, note) { if (re.test(t)) notes.push(note); }
     has(/\bi (has|does|is|are)\b/, "مع I نقول have / do / am — لا نقول I has");
-    has(/\bi (walks|talks|looks|seems|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
+    has(/\bi (prefers|walks|talks|looks|seems|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|sees|feels|saves|trusts|sets|checks|worries|pays|thinks|eats|drinks|sleeps|reads)\b/, "مع I الفعل من غير s (I love / I like)");
     has(/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/, "مع he/she/it الفعل يأخذ s (he works)");
     has(/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
     has(/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/, "قبل الوصف المفرد نحتاج a (a complete beginner)");
@@ -706,6 +708,7 @@
     has(/\bticket return me\b/, "لا تكرر الكلمات بترتيب مكسور — a return ticket, please تكفي");
     // Run 52 sibling of ai-chat broken answer.
     has(/\b(communication|english|language|writing|speaking) she (skills|skill|hard|difficult|easy)\b/, "لا نضع she بين الاسم وصفته — my communication skills / English is hard");
+    has(/\b(easy|hard|difficult|simple) (clean|wash|use|read|open|close|carry)\b/, "نقول easy to clean — نحتاج to قبل الفعل (easy to clean)");
     has(/\b(manage|do|work|play|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/, "بعد الفعل نقول badly لا bad (manage projects badly)");
     return notes;
   }
@@ -746,7 +749,12 @@
         /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(joined) ||
         /\b(the|a|an) (and|is|are|was|were)\b/.test(joined) ||
         /^ [a-z]+ (on|in|at) (is|are|was|were) /.test(joined) ||
-        /\b(is|are) (work|go|come|play|study) the\b/.test(joined))
+        /\b(is|are) (work|go|come|play|study) the\b/.test(joined) ||
+        // Run 56: salad "work part-time study can I because job" = 95%
+        // = correct paraphrase. Modal+subject inversion mid-sentence
+        // and because + bare noun at the end are broken order.
+        /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so) \b/.test(joined) ||
+        /\bbecause (job|work|money|time|school|family) $/.test(joined))
       return "ترتيب الكلمات مكسور — الجملة الإنجليزية تبدأ بفاعل ثم فعل (The team has finished the first phase)، والكلمات الصحيحة بترتيب خاطئ لا تُحتسب إجابة صحيحة.";
     // Run 36: "salary less hundred pounds no payslip me not receive"
     // (phone, 44%) and "children me no sleep sound go bedroom them
@@ -1194,6 +1202,14 @@
               .replace(/\bwhat time\b/g, "when")
               .replace(/\bher husband is (a|an) ([a-z]+)\b/g, "she is married to $1 $2")
               .replace(/\bhis wife is (a|an) ([a-z]+)\b/g, "he is married to $1 $2")
+              // Run 56 P0 paraphrases: "I'm nearly done with my work"
+              // 18%, "acquainted with a man who's fluent in five
+              // languages" 25% — both genuinely correct.
+              .replace(/\b(i am|you are|we are|they are) (nearly|almost) (done|finished) with\b/g, function (m, s) { return s.split(" ")[0] + " have almost finished"; })
+              .replace(/\b(he is|she is) (nearly|almost) (done|finished) with\b/g, function (m, s) { return s.split(" ")[0] + " has almost finished"; })
+              .replace(/\b(am|is|are) acquainted with\b/g, "know")
+              .replace(/\bwho is fluent in\b/g, "who speaks")
+              .replace(/\bfluent in ([a-z]+) languages\b/g, "speaks $1 languages")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1254,6 +1270,10 @@
             }) && (!hasPoss(a) || hasPoss(text));
           });
           var unchanged = norm(text) === norm(item.wrong) || canonSyn(text) === canonSyn(item.wrong);
+          // Run 56 P0: unchanged "I almost have finished my work"
+          // scored 100% — token-set equality with the answer (same
+          // words, wrong order is the error) beat the unchanged check.
+          if (unchanged) exact = false;
           var score = exact ? 100 : unchanged ? 0 : Math.round(100 * best * best);
           // Broken grammar must not outscore a correct paraphrase on word
           // overlap (human test 2026-12-19: "Him looked for his keys..."
@@ -1455,7 +1475,10 @@
       var items = d.context || [], idx = randIdx(items), streak = 0, answered = 0, right = 0;
       function draw() {
         var item = items[idx];
-        var opts = shuffle(item.options.map(function (o, i) { return { o: o, ok: i === item.answer }; }));
+        // Run 56 P0: 100/500 context items store answer as option
+        // TEXT, not index — every option marked wrong, correct blank.
+        var ansIdx = typeof item.answer === "number" ? item.answer : item.options.indexOf(item.answer);
+        var opts = shuffle(item.options.map(function (o, i) { return { o: o, ok: i === ansIdx }; }));
         var passage = esc(item.passage).replace(/\*\*(.+?)\*\*/g, "<b><u>$1</u></b>");
         el.innerHTML = head("🔍 خمّن الكلمة من السياق", "Guess the Word from Context",
           "اقرأ الفقرة وخمّن معنى الكلمة المظللة من السياق (<b>" + items.length + " فقرة</b>) — مهارة أساسية في IELTS وTOEFL.") +
@@ -1479,7 +1502,7 @@
               else if (bb === b) { bb.classList.add("t6-wrong"); bb.textContent = "× " + bb.textContent; }
             });
             el.querySelector("#gw-fb").innerHTML = '<hr><p class="t6-score">' + (x.ok ? "✅ صحيحة!" : "❌ ليست هذه") + "</p>" +
-              '<p><b>المعنى الصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.options[item.answer]) + "</span></p>" +
+              '<p><b>المعنى الصحيح:</b> <span class="ltr" dir="ltr">' + esc(item.options[ansIdx]) + "</span></p>" +
               "<p><b>كيف عرفنا من السياق؟</b> " + esc(item.explainAr) + "</p>" +
               '<p class="muted small">نتيجتك: ' + right + "/" + answered + (streak >= 3 ? " · سلسلة صحيحة: " + streak + " 🔥" : "") + "</p>";
             save("kalima-guess", "g" + idx, x.ok ? 100 : 0);

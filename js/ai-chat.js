@@ -164,6 +164,7 @@
     // (unaccented) missed café; "accidentally" missed by-mistake.
     doing: ["getting on", "get on", "progressing"], progress: ["getting on", "progressing", "doing"],
     maths: ["math"], math: ["maths"], cafe: ["café", "coffee shop"],
+    looking: ["i am after", "after a", "after an", "in the market for"], "looking for": ["i am after", "after a", "after an"],
     mistake: ["accidentally", "by accident", "wrong word"], "by mistake": ["accidentally", "by accident"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
@@ -284,7 +285,7 @@
     [/\bhow much people\b/gi, "how many people", "people تُعدّ فنقول how many"],
     [/\bhow many money\b/gi, "how much money", "money لا تُعدّ فنقول how much"],
     [/\bi (has|does|is|are|was)\b/gi, function(m,v){return "I "+({has:"have",does:"do",is:"am",are:"am",was:"was"})[v.toLowerCase()];}, "مع I نقول have / do / am"],
-    [/\bi (loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|records|tracks|counts|reviews|notes|follows|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|washes|cleans|wears|becomes|trains|sells|focuses)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
+    [/\bi (prefers|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|records|tracks|counts|reviews|notes|follows|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|washes|cleans|wears|becomes|trains|sells|focuses)\b/gi, function(m,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return "I "+b;}, "مع I الفعل من غير s (I love / I like)"],
     [/\b(he|she|it) (have|go|work|love|like|want|need|live|speak|study|play|watch|teach|know|think|feel|get|make|take|drive|write|learn|help|start|finish|use|try|eat|drink|sleep|come)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/y$/.test(b)?b.slice(0,-1)+"ies":/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s"; return p+" "+b;}, "مع he/she/it الفعل يأخذ s"],
     [/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=b==="has"?"have":/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد doesn't/don't/didn't الفعل في المصدر من غير s"],
     [/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/gi, "$1 a $2 $3", "قبل المهنة/الوصف المفرد نحتاج a (a complete beginner)"],
@@ -390,7 +391,10 @@
     // English she hard" got 46% with no grammar note.
     [/\b(english|maths|math|science|grammar) she (hard|difficult|easy)\b/gi, "$1 is $2", "قبل الصفة نحتاج is (English is hard)"],
     [/\b(communication|english|language|writing|speaking|reading|listening) she (skills|skill)\b/gi, "$1 $2", "لا نضع she بين الاسم وصفته — my communication skills"],
-    [/\b(manage|do|work|play|sing|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/gi, "$1 $2 badly", "بعد الفعل نقول badly لا bad (manage projects badly)"]
+    [/\b(manage|do|work|play|sing|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/gi, "$1 $2 badly", "بعد الفعل نقول badly لا bad (manage projects badly)"],
+    // Run 56: "I prefers grey fabric easy clean because I has
+    // children" corrected only has->have, still ungrammatical, 79%.
+    [/\b(easy|hard|difficult|simple) (clean|wash|use|read|open|close|carry)\b/gi, "$1 to $2", "نقول easy to clean — نحتاج to قبل الفعل"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -560,7 +564,9 @@
           var fragJoined = " " + fragWords.join(" ") + " ";
           var fragBrokenOrder = (/( the| a| an| to| of| in| on| and| about| for| with| from| at| by) $/.test(fragJoined) ||
             (!/\b(what|where|when|who|whom|which|how|as) [a-z]+( [a-z]+){0,3} (is|are) $/.test(fragJoined) && /( is| are) $/.test(fragJoined))) ||
-            /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" "));
+            /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" ")) ||
+            /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so)\b/.test(fragJoined) ||
+            /\bbecause (job|work|money|time|school|family) $/.test(fragJoined);
           var frag = fragBrokenOrder || (fragWords.length >= 4 && fragWords.length < 7 && fragRatio === 0) || (fragWords.length >= 7 && fragSentences < 2 &&
             fragRatio < 0.22 &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
