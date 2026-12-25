@@ -286,6 +286,18 @@
               .replace(/\bwhat time\b/g, "when")
               .replace(/\bher husband is (a|an) ([a-z]+)\b/g, "she is married to $1 $2")
               .replace(/\bhis wife is (a|an) ([a-z]+)\b/g, "he is married to $1 $2")
+              // Run 58 P0 paraphrases (sibling of training6): hoping
+              // we'll meet again = hope to see you; known each other
+              // for a decade = has known him for ten years.
+              .replace(/\b(i am|you are|we are|they are) hoping (that )?(we|you|they) will meet( again)?\b/g, function (m, s) { return s.split(" ")[0] + " hope to see you"; })
+              .replace(/\b(he is|she is) hoping (that )?(they|we) will meet( again)?\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see you"; })
+              .replace(/\b(i am|you are|we are|they are) hoping (that )?(i|we|you|they) will (see|meet) (you|him|her|them|us)\b/g, function (m, s, t, subj, v, o) { return s.split(" ")[0] + " hope to see " + o; })
+              .replace(/\b(he is|she is) hoping (that )?(he|she|they|we) will (see|meet) (you|him|her|them|us|me)\b/g, function (m, s, t, subj, v, o) { return s.split(" ")[0] + " hopes to see " + o; })
+              .replace(/\b(i am|you are|we are|they are) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hope to see"; })
+              .replace(/\b(he is|she is) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see"; })
+              .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
+              .replace(/\bfor a decade\b/g, "for 10 years")
+              .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
           .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" }; return C[w] || w; })
