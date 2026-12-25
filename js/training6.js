@@ -1237,6 +1237,20 @@
               .replace(/\b(this|that) ([a-z]+) costs less than (this|that) one\b/g, "$1 $2 is cheaper than $3 one")
               .replace(/\bhad been honest with (me|him|her|us|them|you)\b/g, "had told $1 the truth")
               .replace(/\bbeen honest with (me|him|her|us|them|you)\b/g, "told $1 the truth")
+              // Run 58 P0 paraphrases 6%/8% (live): "I'm hoping we'll
+              // meet again soon" for "I hope to see you soon" and
+              // "They've known each other for a decade" for "She has
+              // known him for ten years" — hoping-that-clause,
+              // meet-again = see you, reciprocal known, decade = 10 years.
+              .replace(/\b(i am|you are|we are|they are) hoping (that )?(we|you|they) will meet( again)?\b/g, function (m, s) { return s.split(" ")[0] + " hope to see you"; })
+              .replace(/\b(he is|she is) hoping (that )?(they|we) will meet( again)?\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see you"; })
+              .replace(/\b(i am|you are|we are|they are) hoping (that )?(i|we|you|they) will (see|meet) (you|him|her|them|us)\b/g, function (m, s, t, subj, v, o) { return s.split(" ")[0] + " hope to see " + o; })
+              .replace(/\b(he is|she is) hoping (that )?(he|she|they|we) will (see|meet) (you|him|her|them|us|me)\b/g, function (m, s, t, subj, v, o) { return s.split(" ")[0] + " hopes to see " + o; })
+              .replace(/\b(i am|you are|we are|they are) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hope to see"; })
+              .replace(/\b(he is|she is) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see"; })
+              .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
+              .replace(/\bfor a decade\b/g, "for 10 years")
+              .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
