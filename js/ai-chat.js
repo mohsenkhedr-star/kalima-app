@@ -157,7 +157,8 @@
     love: ["like", "enjoy", "really like"], nature: ["outdoors", "being outdoors", "outside", "natural"],
     especially: ["particularly"], particularly: ["especially"],
     clean: ["fresh", "pure"], wide: ["vast", "open", "see for miles", "for miles"],
-    views: ["view", "scenery", "see for miles"], view: ["views", "scenery"] };
+    views: ["view", "scenery", "see for miles"], view: ["views", "scenery"],
+    experience: ["spent", "worked for", "been working", "helping customers", "working with customers"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
