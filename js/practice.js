@@ -6704,9 +6704,11 @@ var WRITING_HARD = [
         var correct = shuffledMc.correct;
         // Bilingual prompt (2026-12-23 idiom audit): card showed English
         // only. promptAr for Guess/Idiom/Collocation is the question or
-        // instruction, never the answer, so it is safe to show.
+        // instruction, never the answer, so it is safe to show. MCQ
+        // situational items set promptArShow (scenario translation);
+        // reading-passage promptAr translates the passage, stays hidden.
         card.innerHTML = "<p class='ltr' dir='ltr' style='font-size:1.1rem'>" + esc(item.promptEn) + "</p>" +
-          (item.promptAr && item.type !== "Multiple Choice (Reading)" ? "<p class='muted'>" + esc(item.promptAr) + "</p>" : "");
+          (item.promptAr && (item.type !== "Multiple Choice (Reading)" || item.promptArShow) ? "<p class='muted'>" + esc(item.promptAr) + "</p>" : "");
         var fb2 = mkEl("div", "quiz-feedback");
         var done2 = false;
         opts.forEach(function (opt, oi) {
