@@ -833,7 +833,12 @@
     // الكهرباء») — قطعت = انقطاع, كهربا = كهرباء in Egyptian.
     "قطعت": "انقطاع", "قطع": "انقطاع", "انقطعت": "انقطاع",
     "انقطع": "انقطاع", "كهرب": "كهرباء", "كهربا": "كهرباء",
-    "الكهربا": "كهرباء", "عننا": "عنا"
+    "الكهربا": "كهرباء", "عننا": "عنا",
+    // Run 53: «العاصفة قطعت النور خالص» rejected identically to the
+    // opposite and to salad — النور = electricity/power in Egyptian
+    // (bare نور stays = أضاء for the lightning phrase, run 49), and
+    // خالص is a plain intensifier.
+    "النور": "كهرباء", "خالص": "جدا"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1054,7 +1059,20 @@
       // keyword list, not a sentence («رعد كلب خوف»); longer answers
       // keep the 40% precision allowance for natural extra words.
       var shortOk = gCount > 3 || matched === gCount;
-      if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      // Run 54: salad «تحذير طقس شديد الليلة» (stored words, no
+      // sentence) was accepted ✅ like a real paraphrase. When the
+      // stored meaning carries a function word, a 4+ word guess with
+      // none at all is a keyword list, not a sentence.
+      var rawToksOf = function (x) { return String(x || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").split(/[^ء-ي0-9]+/).filter(Boolean); };
+      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1 };
+      var guessHasFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w]; });
+      var storedHasFunc = rawToksOf(answers[a]).some(function (w) { return FUNC_AR[w]; });
+      var guessHasVerb = rawToksOf(guess).some(function (w) {
+        return ["قطعت","انقطعت","رجعت","اشتغلت","تسببت","انتهت","خوف","نور","انار","اضاء","بتلج","بينزل","ينزل","هتمطر","تمطر","بعرق","اتصبب","اشعر","احب","اريد","اذهب","يوجد","هناك"].indexOf(w) !== -1 ||
+          (w.length >= 4 && w.charAt(w.length - 1) === "ت" && ["وقت","بنت","صوت","موت","زيت","بيت"].indexOf(w) === -1);
+      });
+      var sentenceOk = gCount < 4 || guessHasFunc || guessHasVerb || !storedHasFunc || matched < gCount;
+      if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }
@@ -2914,8 +2932,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.57").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.54").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.65").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.65").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
