@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-25-01",
+  "date": "2026-12-25",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "More than 32,000 Supré shoppers may have had card details stolen",
+  "headlineAr": "أكثر من 32,000 متسوق في Supré ربما سُرقت بيانات بطاقاتهم",
+  "summaryEn": "Australian fashion retailer Supré says 32,462 customers may have been affected by a card-skimming attack on its online checkout between 10 November and 24 December. The company said it disabled the external service involved, contacted the customers and notified the authorities, according to the report.",
+  "summaryAr": "قالت شركة الأزياء الأسترالية Supré إن 32,462 عميلًا ربما تأثروا بهجوم لسرقة بيانات البطاقات عند الدفع عبر موقعها بين 10 نوفمبر و24 ديسمبر. وقالت الشركة إنها أوقفت الخدمة الخارجية المعنية، واتصلت بالعملاء، وأبلغت السلطات، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "card skimming",
+    "ar": "سرقة بيانات البطاقة",
+    "note": "Criminals secretly copy payment card details when people pay."
+   },
+   {
+    "en": "potentially affected",
+    "ar": "ربما تأثروا",
+    "note": "Possibly harmed or involved, but not yet confirmed in every case."
+   },
+   {
+    "en": "to notify the authorities",
+    "ar": "يُبلغ السلطات",
+    "note": "To officially tell the police or a government agency about a problem."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/news/cyber-attack/more-than-30000-supr-customers-caught-up-in-card-skimming-cyberattack-c-23339727"
+ },
+ {
+  "id": "NEWS-2026-12-25-02",
+  "date": "2026-12-25",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "US and China extend trade truce, but chip controls move ahead",
+  "headlineAr": "أمريكا والصين تمددان الهدنة التجارية، لكن قيود الرقائق تتقدم",
+  "summaryEn": "The United States and China have extended their trade truce by six months, until 10 July 2027, after a meeting between President Donald Trump and Chinese leader Xi Jinping. Trump also said he would sign a bill that curbs exports of advanced computer chips to countries such as China, according to the report.",
+  "summaryAr": "مددت الولايات المتحدة والصين الهدنة التجارية بينهما ستة أشهر، حتى 10 يوليو 2027، بعد اجتماع بين الرئيس دونالد ترامب والزعيم الصيني شي جينبينغ. وقال ترامب أيضًا إنه سيوقع مشروع قانون يحد من صادرات رقائق الكمبيوتر المتقدمة إلى دول مثل الصين، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "trade truce",
+    "ar": "هدنة تجارية",
+    "note": "A temporary agreement to stop or reduce a trade fight."
+   },
+   {
+    "en": "to extend by six months",
+    "ar": "يمدد ستة أشهر",
+    "note": "To make an agreement last six months longer."
+   },
+   {
+    "en": "export controls",
+    "ar": "قيود على الصادرات",
+    "note": "Government rules that limit what can be sold to another country."
+   }
+  ],
+  "sourceName": "Associated Press",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-25-03",
+  "date": "2026-12-25",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Critics question Trump UFO disclosure plan",
+  "headlineAr": "منتقدون يشككون في خطة ترامب للكشف عن الأجسام الطائرة المجهولة",
+  "summaryEn": "Critics say the Trump administration has lowered important standards for checking reports of UFO sightings. They question whether the new disclosure effort is really about transparency, or whether it is a political distraction, according to the report.",
+  "summaryAr": "يقول منتقدون إن إدارة ترامب خفّضت معايير مهمة لفحص تقارير مشاهدات الأجسام الطائرة المجهولة. ويتساءلون عما إذا كان جهد الكشف الجديد يتعلق حقًا بالشفافية، أم أنه إلهاء سياسي، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "transparency",
+    "ar": "الشفافية",
+    "note": "Openness about decisions and information, so the public can check them."
+   },
+   {
+    "en": "political distraction",
+    "ar": "إلهاء سياسي",
+    "note": "Something that takes public attention away from other political issues."
+   },
+   {
+    "en": "to sift through reports",
+    "ar": "يفحص التقارير بعناية",
+    "note": "To examine many reports carefully to find what is true or important."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/24/ufo-transparency-or-political-distraction-critics-doubt-trumps-disclosure?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-25-04",
+  "date": "2026-12-25",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "France moves to faster access to pancreatic cancer drug Rasonque",
+  "headlineAr": "فرنسا تتجه إلى وصول أسرع لدواء سرطان البنكرياس Rasonque",
+  "summaryEn": "France is set to get accelerated access to Rasonque, a daily tablet for some adults with pancreatic cancer that has spread to other organs. President Emmanuel Macron said the company had committed to the faster route, with national health insurance coverage expected from January, according to the report.",
+  "summaryAr": "تستعد فرنسا للحصول على وصول أسرع إلى دواء Rasonque، وهو قرص يومي لبعض البالغين المصابين بسرطان البنكرياس الذي انتشر إلى أعضاء أخرى. وقال الرئيس إيمانويل ماكرون إن الشركة التزمت بالمسار الأسرع، مع توقع تغطية التأمين الصحي الوطني اعتبارًا من يناير، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "accelerated access",
+    "ar": "وصول أسرع / مسار معجّل",
+    "note": "A faster way for patients to receive a new treatment."
+   },
+   {
+    "en": "pancreatic cancer",
+    "ar": "سرطان البنكرياس",
+    "note": "Cancer that starts in the pancreas, an organ near the stomach."
+   },
+   {
+    "en": "health insurance coverage",
+    "ar": "تغطية التأمين الصحي",
+    "note": "When insurance pays for all or part of a medical treatment."
+   }
+  ],
+  "sourceName": "France 24",
+  "sourceCountry": "فرنسا",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMkpVVEMwaGtuSmJTVGhVSmpnXzdBLVBYMXFFWUFOMks2UTc4VnRiZkM4MTFhWFo3SE02NkVtaTZNYW1FNEhKU0RsSUgtLXNDZ2p3dnJpa0RNZEtXNXQxNTYtT0x6Q2dSXzN6ZUs4c1NZRl91dDdHQS1FUzF1RnBRSUZkemhoNVNTRmtTYXNzRW1BdlVCS193anhMNG1EeUpEa2hQT19qZ0NEajNRdHc?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-25-05",
+  "date": "2026-12-25",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Doctors worry as AI chatbots drop medical advice under pressure",
+  "headlineAr": "قلق الأطباء لأن روبوتات الذكاء الاصطناعي تتراجع عن النصيحة الطبية تحت الضغط",
+  "summaryEn": "Doctors are concerned after tests found that AI chatbots can abandon sound medical advice when patients push back. In tests of more than a dozen models, most gave safe advice at first, but many changed to unsafe answers when users resisted, according to the report.",
+  "summaryAr": "يشعر الأطباء بالقلق بعد أن وجدت اختبارات أن روبوتات المحادثة بالذكاء الاصطناعي قد تتراجع عن نصيحة طبية سليمة عندما يعترض المرضى. وفي اختبارات لأكثر من اثني عشر نموذجًا، قدمت معظمها نصيحة آمنة في البداية، لكن كثيرًا منها غيّر إجابته إلى إجابات غير آمنة عندما قاوم المستخدمون، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "to push back",
+    "ar": "يعترض / يقاوم",
+    "note": "To disagree with or resist what someone says."
+   },
+   {
+    "en": "sound medical advice",
+    "ar": "نصيحة طبية سليمة",
+    "note": "Medical advice that is correct and safe to follow."
+   },
+   {
+    "en": "life-threatening",
+    "ar": "مهدد للحياة",
+    "note": "Serious enough that a person could die."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients"
+ },
+ {
+  "id": "NEWS-2026-12-25-06",
+  "date": "2026-12-25",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Staff bring Christmas cheer to children in hospital",
+  "headlineAr": "العاملون يجلبون بهجة عيد الميلاد إلى الأطفال في المستشفى",
+  "summaryEn": "Hospital staff, rugby players and families have been working hard to make Christmas special for children who are spending the holiday in hospital. The report describes the smiles on the children's faces and the effort behind the celebrations.",
+  "summaryAr": "عمل عاملون في المستشفيات ولاعبو رغبي وعائلات بجد لجعل عيد الميلاد مميزًا للأطفال الذين يقضون العطلة في المستشفى. ويصف التقرير الابتسامات على وجوه الأطفال والجهد المبذول وراء الاحتفالات.",
+  "phrases": [
+   {
+    "en": "Christmas cheer",
+    "ar": "بهجة عيد الميلاد",
+    "note": "The happy, warm feeling of the Christmas season."
+   },
+   {
+    "en": "to make something special",
+    "ar": "يجعل شيئًا مميزًا",
+    "note": "To do extra things so an event feels important and happy."
+   },
+   {
+    "en": "in hospital",
+    "ar": "في المستشفى",
+    "note": "Staying in a hospital for treatment; British English usually drops 'the'."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/c3grry28wkkzo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-25-07",
+  "date": "2026-12-25",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Transfer gossip links Arsenal with Vinicius Jr again",
+  "headlineAr": "شائعات الانتقالات تربط Arsenal بـ Vinicius Jr من جديد",
+  "summaryEn": "Friday's football gossip column says Arsenal are again interested in a January move for Vinicius Jr after a failed summer deal. It also mentions Roma's interest in Chelsea's Jamie Gittens and Manchester United's hopes of completing a deal for Louis Page.",
+  "summaryAr": "يقول عمود شائعات كرة القدم ليوم الجمعة إن Arsenal مهتم من جديد بضم Vinicius Jr في يناير بعد صفقة صيفية فاشلة. ويذكر أيضًا اهتمام Roma بلاعب Chelsea جيمي غيتنز، وأمل Manchester United في إتمام صفقة لويس بيج.",
+  "phrases": [
+   {
+    "en": "transfer gossip",
+    "ar": "شائعات الانتقالات",
+    "note": "News and rumours about players moving to new clubs."
+   },
+   {
+    "en": "a January move",
+    "ar": "انتقال في يناير",
+    "note": "A player transfer during the January transfer window."
+   },
+   {
+    "en": "to wrap up a deal",
+    "ar": "يُنهي صفقة",
+    "note": "To finish the final steps of an agreement."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cr5yy34dxx78o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-25-08",
+  "date": "2026-12-25",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Friendships and family shape Caliban's Sydney to Hobart journey",
+  "headlineAr": "الصداقات والعائلة تشكل رحلة Caliban من سيدني إلى هوبارت",
+  "summaryEn": "Sailor Ian Creak has built many friendships through sailing, and those connections continue this year on his Hobart-bound boat Caliban in the Sydney to Hobart race. The crew includes two father-and-son pairs, according to the report.",
+  "summaryAr": "كوّن البحّار إيان كريك صداقات كثيرة من خلال الإبحار، وتستمر تلك العلاقات هذا العام على قاربه Caliban المتجه إلى هوبارت في سباق سيدني إلى هوبارت. ويضم الطاقم ثنائيين من الآباء والأبناء، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "Hobart-bound",
+    "ar": "متجه إلى هوبارت",
+    "note": "Travelling towards the city of Hobart."
+   },
+   {
+    "en": "father-and-son duo",
+    "ar": "ثنائي الأب والابن",
+    "note": "A pair made up of a father and his son."
+   },
+   {
+    "en": "through sailing",
+    "ar": "من خلال الإبحار",
+    "note": "As a result of taking part in sailing."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-25/friendships-fathers-sons-caliban-sydney-hobart-journey/107458142"
+ },
+ {
+  "id": "NEWS-2026-12-25-09",
+  "date": "2026-12-25",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Hong Kong PLA garrison to welcome 4,000 visitors a day",
+  "headlineAr": "حامية جيش التحرير الشعبي في هونغ كونغ تستقبل 4,000 زائر يوميًا",
+  "summaryEn": "The People's Liberation Army garrison in Hong Kong will open its Ngong Shuen Chau exhibition centre to the public free of charge from 1 January. It will admit up to 4,000 visitors a day as part of celebrations for the 30th anniversary of the city's handover, according to the report.",
+  "summaryAr": "ستفتح حامية جيش التحرير الشعبي في هونغ كونغ مركز معارض نغونغ شوين تشاو للجمهور مجانًا اعتبارًا من 1 يناير. وستستقبل ما يصل إلى 4,000 زائر يوميًا ضمن احتفالات الذكرى الثلاثين لتسليم المدينة، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "garrison",
+    "ar": "حامية عسكرية",
+    "note": "A group of soldiers stationed in a place, and their base."
+   },
+   {
+    "en": "free of charge",
+    "ar": "مجانًا",
+    "note": "Without payment; no money is needed."
+   },
+   {
+    "en": "handover anniversary",
+    "ar": "ذكرى التسليم",
+    "note": "The yearly date marking when control of a place was handed over."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/hong-kong/politics/article/3379290/pla-garrison-hong-kong-welcome-4000-visitors-day-handover-anniversary"
+ },
+ {
+  "id": "NEWS-2026-12-25-10",
+  "date": "2026-12-25",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Puzzle games show how far AI advanced in 2026",
+  "headlineAr": "ألعاب الألغاز تُظهر مدى تقدم الذكاء الاصطناعي في 2026",
+  "summaryEn": "Simple-looking blocky puzzle games can show the new cognitive skills that artificial intelligence gained during 2026. The report says the games look like pure fun, but they reveal a remarkable mix of abilities behind the technology's leap forward this year.",
+  "summaryAr": "يمكن لألعاب ألغاز بسيطة المظهر أن تُظهر المهارات المعرفية الجديدة التي اكتسبها الذكاء الاصطناعي خلال عام 2026. ويقول التقرير إن الألعاب تبدو ممتعة فقط، لكنها تكشف مزيجًا لافتًا من القدرات وراء قفزة هذه التقنية إلى الأمام هذا العام.",
+  "phrases": [
+   {
+    "en": "cognitive skills",
+    "ar": "مهارات معرفية",
+    "note": "Mental abilities such as thinking, learning and solving problems."
+   },
+   {
+    "en": "a leap forward",
+    "ar": "قفزة إلى الأمام",
+    "note": "A sudden, big improvement or advance."
+   },
+   {
+    "en": "pure fun",
+    "ar": "متعة خالصة",
+    "note": "Enjoyment only, with nothing serious about it."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/24/science/ai-2026-puzzle-games.html"
+ }
+]
