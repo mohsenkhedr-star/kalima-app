@@ -298,6 +298,13 @@
               .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
               .replace(/\bfor a decade\b/g, "for 10 years")
               .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
+              .replace(/ {2,}/g, " ")
+              // Run 58 re-test P0: "She's a very good tennis player" 8%
+              // for "She plays tennis very well" — good-X-player =
+              // plays X well (very already stripped above).
+              .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) ([a-z]+) player\b/g, "$1 plays $4 well")
+              .replace(/\b(i am|you are|we are|they are) an? (very |really )?(good|excellent|great) ([a-z]+) players?\b/g, function (m, s, adv, adj, sport) { return s.split(" ")[0] + " play " + sport + " well"; })
+              .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) player of ([a-z]+)\b/g, "$1 plays $4 well")
           .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" }; return C[w] || w; })
@@ -6360,6 +6367,16 @@ var WRITING_HARD = [
     render();
   }
 
+  // Bank audit 2026-12-26 P0: 310/315 Fill-in-the-Blanks (Listening)
+  // items have no recording, so TTS read the blanked prompt aloud and
+  // the missing word was never heard, while scoring demands that exact
+  // word. Speak the completed sentence (blank filled with the answer).
+  function spokenPrompt(item) {
+    var p = String(item.promptEn || "");
+    if (/_{3,}/.test(p) && typeof item.answer === "string" && item.answer)
+      return p.replace(/_{3,}/, item.answer);
+    return p;
+  }
   function playPTEAudio(item, btn) {
     if (item.audio) {
       // Routed through the shared element (App.playUrl) so stopAudio()
@@ -6374,7 +6391,7 @@ var WRITING_HARD = [
             d.lines.forEach(function (l, i) { if (l.id === item.lineId) li = i; });
           }
           App.playLine(d, li, btn);
-        } else if (item.promptEn) { App.speak(item.promptEn, {}); }
+        } else if (item.promptEn) { App.speak(spokenPrompt(item), {}); }
       });
     } else if (item.dialogueId && K().byId[item.dialogueId]) {
       var d2 = K().byId[item.dialogueId];
@@ -6382,7 +6399,7 @@ var WRITING_HARD = [
       if (item.lineId) d2.lines.forEach(function (l, i) { if (l.id === item.lineId) li2 = i; });
       App.playLine(d2, li2, btn);
     } else if (item.audioText) { App.speak(item.audioText, {}); }
-    else if (item.promptEn) { App.speak(item.promptEn, {}); }
+    else if (item.promptEn) { App.speak(spokenPrompt(item), {}); }
   }
 
   function runPTEItem(el, item, list, idx) {
