@@ -1251,6 +1251,13 @@
               .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
               .replace(/\bfor a decade\b/g, "for 10 years")
               .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
+              .replace(/ {2,}/g, " ")
+              // Run 58 re-test P0: "She's a very good tennis player" 8%
+              // for "She plays tennis very well" — good-X-player =
+              // plays X well (very already stripped above).
+              .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) ([a-z]+) player\b/g, "$1 plays $4 well")
+              .replace(/\b(i am|you are|we are|they are) an? (very |really )?(good|excellent|great) ([a-z]+) players?\b/g, function (m, s, adv, adj, sport) { return s.split(" ")[0] + " play " + sport + " well"; })
+              .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) player of ([a-z]+)\b/g, "$1 plays $4 well")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
