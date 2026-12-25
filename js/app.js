@@ -838,7 +838,13 @@
     // opposite and to salad — النور = electricity/power in Egyptian
     // (bare نور stays = أضاء for the lightning phrase, run 49), and
     // خالص is a plain intensifier.
-    "النور": "كهرباء", "خالص": "جدا"
+    "النور": "كهرباء", "خالص": "جدا",
+    // Run 57: «خلينا قاعدين جوه لحد ما العاصفة تعدي» rejected for
+    // "Let's stay inside until the storm passes" (stored «لنبقَ في
+    // الداخل حتى تمر العاصفة») — قاعدين = لنبقَ, جوه = الداخل,
+    // تعدي = تمر in Egyptian.
+    "قاعدين": "لنبق", "قاعد": "لنبق", "نقعد": "لنبق", "نفضل": "لنبق",
+    "جوه": "داخل", "جوا": "داخل", "تعدي": "تمر", "يعدي": "تمر", "تعدى": "تمر"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1046,6 +1052,10 @@
         // a positive stored word (مخدرة) — not a meaning-flipping negation.
         var t = " " + String(text || "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي") + " ";
         ["مش حاسس", "مش حاسه", "لا اشعر"].forEach(function (ph) { t = t.split(" " + ph + " ").join(" مخدر "); });
+        // Run 57: «لحد ما العاصفة تعدي» — ما after لحد/بعد/قبل/زي is a
+        // relative particle (until/after/before/as), not negation;
+        // it rejected a correct dialect paraphrase as negated.
+        ["لحد ما", "لغايه ما", "بعد ما", "قبل ما", "زي ما", "اول ما"].forEach(function (ph) { t = t.split(" " + ph + " ").join(" حتى "); });
         return t
           .split(/[^ء-ي]+/).some(function (w) { return NEG[w] || NEG[arCanonWord(w)]; });
       }

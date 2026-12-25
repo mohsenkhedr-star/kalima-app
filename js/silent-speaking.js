@@ -195,8 +195,16 @@
   // it; forms that themselves contain the negation ("not sure",
   // "no extra pay", "without consulting") are exempt.
   function negatedBefore(toks, pos) {
-    for (var i = Math.max(0, pos - 4); i < pos; i++)
+    // Run 57: challenge60 negated answer ("never think carefully
+    // about options or pros and cons... never have to live with the
+    // consequences") kept content 75% = fluent answer — the negation
+    // sat 6 tokens before pros/consequences, outside the old window.
+    // Widen to 8, but a clause break (but/because/although/however/
+    // so/then) between negation and word ends its scope.
+    for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
+      if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+    }
     return false;
   }
   function formPresent(t, f) {

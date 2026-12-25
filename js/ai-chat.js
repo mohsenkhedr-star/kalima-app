@@ -151,7 +151,7 @@
     rubbish: ["trash", "garbage", "waste", "bin"], garbage: ["rubbish", "trash", "bin"],
     truck: ["lorry"], lorry: ["truck"], kerb: ["pavement", "curb", "sidewalk", "kerbside"],
     pavement: ["kerb", "curb", "sidewalk"], empty: ["emptying", "emptied", "collect", "collected"],
-    take: ["empty", "emptying", "collect", "collected"],
+    take: ["empty", "emptying", "collect", "collected", "carry", "bring"],
     // Run 54: nature paraphrase (outdoors/particularly/fresh air/see
     // for miles) scored 47% < salad 51% < broken 79% in AI chat.
     love: ["like", "enjoy", "really like"], nature: ["outdoors", "being outdoors", "outside", "natural"],
@@ -165,7 +165,14 @@
     doing: ["getting on", "get on", "progressing"], progress: ["getting on", "progressing", "doing"],
     maths: ["math"], math: ["maths"], cafe: ["café", "coffee shop"],
     looking: ["i am after", "after a", "after an", "in the market for"], "looking for": ["i am after", "after a", "after an"],
-    mistake: ["accidentally", "by accident", "wrong word"], "by mistake": ["accidentally", "by accident"] };
+    mistake: ["accidentally", "by accident", "wrong word"], "by mistake": ["accidentally", "by accident"],
+    // Run 57: travelling-with-children paraphrase ("tiring at times,
+    // great fun if you organise things in advance and take some
+    // snacks") scored 28% < broken grammar 79%.
+    sometimes: ["at times", "occasionally"], fun: ["great fun", "enjoyable", "rewarding"],
+    plan: ["organize", "organise", "arrange", "prepare", "in advance"],
+    well: ["in advance", "carefully", "properly", "ahead"],
+    carry: ["take", "bring", "pack"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -179,8 +186,16 @@
   // it; forms that themselves contain the negation ("not sure",
   // "no extra pay", "without consulting") are exempt.
   function negatedBefore(toks, pos) {
-    for (var i = Math.max(0, pos - 4); i < pos; i++)
+    // Run 57: challenge60 negated answer ("never think carefully
+    // about options or pros and cons... never have to live with the
+    // consequences") kept content 75% = fluent answer — the negation
+    // sat 6 tokens before pros/consequences, outside the old window.
+    // Widen to 8, but a clause break (but/because/although/however/
+    // so/then) between negation and word ends its scope.
+    for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
+      if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+    }
     return false;
   }
   function formPresent(t, f) {
@@ -292,6 +307,7 @@
     [/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/gi, "$1 a $2", "قبل المهنة المفردة نحتاج a (I am a student)"],
     [/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/gi, function(m,v){return "have never "+({drive:"driven",go:"gone",see:"seen",eat:"eaten",try:"tried",visit:"visited",fly:"flown",swim:"swum"})[v.toLowerCase()];}, "مع never للتجربة نستخدم المضارع التام: have never + التصريف الثالث (have never driven)"],
     [/\b(you|we|they) is\b/gi, "$1 are", "مع you/we/they نقول are"],
+    [/\b(they|we|you) (prefers|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|wears|becomes|trains|sells|focuses)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return p+" "+b;}, "مع they/we/you الفعل من غير s (they watch / we play)"],
     [/\b(he|she|it) are\b/gi, "$1 is", "مع he/she/it نقول is"],
     [/\bi plans\b/gi, "I plan", "مع I الفعل من غير s (I plan)"],
     [/\b(can't|cannot|can not|could not|will not|would not|should not|must not|can|could|will|would|should|must|may|might) (swims|works|goes|comes|likes|loves|wants|needs|lives|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|plans|paints|borrows|washes|cleans|wears|becomes|trains|pays|buys|meets|visits)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد can/can't/may/will الفعل في المصدر من غير s (may work)"],

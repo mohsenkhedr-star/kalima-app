@@ -481,7 +481,12 @@
     "rubbish": ["trash", "garbage", "waste", "bin"], "garbage": ["rubbish", "trash", "bin"],
     "truck": ["lorry"], "lorry": ["truck"], "kerb": ["pavement", "curb", "sidewalk", "kerbside"],
     "pavement": ["kerb", "curb", "sidewalk"], "empty": ["emptying", "emptied", "collect", "collected", "without emptying", "without collecting"],
-    "take": ["empty", "emptying", "collect", "collected", "without emptying", "without collecting"],
+    "take": ["empty", "emptying", "collect", "collected", "without emptying", "without collecting", "carry", "bring"],
+    // Run 57 sibling of ai-chat travelling-with-children paraphrase.
+    "sometimes": ["at times", "occasionally"], "fun": ["great fun", "enjoyable", "rewarding", "enjoy", "happy", "laugh"],
+    "plan": ["organize", "organise", "arrange", "prepare", "in advance"],
+    "well": ["in advance", "carefully", "properly", "ahead"],
+    "carry": ["take", "bring", "pack"]
   };
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
@@ -492,8 +497,16 @@
   // it; forms that themselves contain the negation ("not sure",
   // "no extra pay", "without consulting") are exempt.
   function negatedBefore(toks, pos) {
-    for (var i = Math.max(0, pos - 4); i < pos; i++)
+    // Run 57: challenge60 negated answer ("never think carefully
+    // about options or pros and cons... never have to live with the
+    // consequences") kept content 75% = fluent answer — the negation
+    // sat 6 tokens before pros/consequences, outside the old window.
+    // Widen to 8, but a clause break (but/because/although/however/
+    // so/then) between negation and word ends its scope.
+    for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
+      if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+    }
     return false;
   }
   function formPresent(t, f) {
@@ -630,6 +643,7 @@
     has(/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/, "قبل المهنة المفردة نحتاج a (I am a student)");
     has(/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/, "مع never للتجربة: have never + التصريف الثالث (have never driven)");
     has(/\b(you|we|they) (is|was)\b/, "مع you/we/they نقول are / were");
+    has(/\b(they|we|you) (prefers|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|wears|becomes|trains|sells|focuses)\b/, "مع they/we/you الفعل من غير s (they watch / we play)"); // run57 sibling
     has(/\b(he|she|it) are\b/, "مع he/she/it نقول is");
     has(/\bmore (better|easier|faster|bigger)\b/, "better/easier وحدها تكفي، من غير more");
     has(/\b(informations|advices|peoples|childs|childrens)\b/, "information/advice لا تُجمع، وpeople/children جمع أصلًا");
