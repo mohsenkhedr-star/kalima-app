@@ -276,6 +276,8 @@
               .replace(/\bwent to ([a-z]+) by car\b/g, "went to $1")
               .replace(/\bno ([a-z]+) in ([a-z]+) is (longer|bigger|larger|taller|higher|older|faster|stronger|deeper|wider|hotter|colder|better) than the ([a-z]+)\b/g, function (m, n, place, comp, subj) { var SUP = { longer: "longest", bigger: "biggest", larger: "largest", taller: "tallest", higher: "highest", older: "oldest", faster: "fastest", stronger: "strongest", deeper: "deepest", wider: "widest", hotter: "hottest", colder: "coldest", better: "best" }; return "the " + subj + " is the " + SUP[comp] + " " + n + " in " + place; })
 
+              .replace(/\beither ([a-z]+) or\b/g, "$1 or")
+              .replace(/\b(will come to|will be at|is going to come to|are going to come to)\b/g, "is coming to")
               .replace(/\b(could|would|can) you tell me\b/g, "do you know")
               .replace(/\bdo you happen to know\b/g, "do you know")
               .replace(/\bwhat time\b/g, "when")
