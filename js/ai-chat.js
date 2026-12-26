@@ -202,7 +202,12 @@
     "slow travel": ["train", "rail", "slower travel"],
     "holidays nearby": ["holidays near home", "holidays closer to home", "closer to home", "near home", "local holidays"],
     staycation: ["holiday at home", "holidays near home", "closer to home", "near home"],
-    habits: ["habit", "travel habits", "journeys that matter"] };
+    habits: ["habit", "travel habits", "journeys that matter"],
+    // Run 62: phone/AI paraphrase "reserve a meeting space" scored 57%.
+    book: ["reserve", "arrange", "organise", "organize", "schedule"],
+    reserve: ["book", "arrange", "schedule"],
+    room: ["space"], "meeting room": ["meeting space"],
+    "conference room": ["meeting room", "meeting space"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -336,7 +341,9 @@
     [/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=b==="has"?"have":/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return a+" "+b;}, "بعد doesn't/don't/didn't الفعل في المصدر من غير s"],
     [/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/gi, "$1 a $2 $3", "قبل المهنة/الوصف المفرد نحتاج a (a complete beginner)"],
     [/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/gi, "$1 a $2", "قبل المهنة المفردة نحتاج a (I am a student)"],
-    [/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/gi, function(m,v){return "have never "+({drive:"driven",go:"gone",see:"seen",eat:"eaten",try:"tried",visit:"visited",fly:"flown",swim:"swum"})[v.toLowerCase()];}, "مع never للتجربة نستخدم المضارع التام: have never + التصريف الثالث (have never driven)"],
+    // Run 62: habitual present simple with never ("I never go for a walk
+    // after dinner", "I never drive at night") is CORRECT English — the old
+    // rule falsely "corrected" it to have never gone. Rule removed.
     [/\b(you|we|they) is\b/gi, "$1 are", "مع you/we/they نقول are"],
     [/\b(they|we|you) (prefers|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|wears|becomes|trains|sells|focuses)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return p+" "+b;}, "مع they/we/you الفعل من غير s (they watch / we play)"],
     [/\b(he|she|it) are\b/gi, "$1 is", "مع he/she/it نقول is"],
@@ -630,12 +637,28 @@
           var s = Math.round(100 * (0.55 * g.ratio + 0.25 * f.ratio + 0.20 * accuracy) * (0.3 + 0.7 * g.ratio)); // off-topic floor low
           var negIntent = (/\bnothing (we|i|you) can do\b|\bthere is nothing\b|\bno way to (help|improve)\b|\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
             !/cancel|do not want|don't want|do not (explain|help|tell|show|send|book|order|make|give|call)/i.test(t.model);
+          // Run 62: a fluent, on-topic "No" answer to a yes/no question
+          // ("No, it has not changed anything. I still always take the lift
+          // and never go for a walk after dinner.") scored 12% — it is a
+          // valid conversational answer even though the exercise model says
+          // yes. Floor it at partial credit and say so in feedback; the
+          // model sentence is still shown as the exercise target.
+          var stanceNo = !frag && !negIntent && fragWords.length >= 8 &&
+            /^(has|have|had|do|does|did|is|are|was|were|would|can|could|will|should)\b/i.test(t.say) &&
+            /^\s*(no\b|not really\b|not yet\b|never\b)/i.test(text) &&
+            (t.groups || []).filter(function (grp) {
+              return grp.some(function (form) {
+                return norm(form).split(" ").filter(function (w) { return w && !FUNC[w]; })
+                  .some(function (w) { return fragWords.indexOf(w) !== -1; });
+              });
+            }).length >= 2;
+          if (stanceNo) s = Math.max(s, 60);
           if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
           else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";
-          fb.innerHTML = "<p>" + (frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
+          fb.innerHTML = "<p>" + (frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : stanceNo ? "👍 إجابتك صحيحة لغويًا ومفهومة — لكن المطلوب في هذا التمرين أن تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
             ' <b class="ltr" dir="ltr">' + esc(t.model) + "</b></p>" +
             (corr.notes.length ? "<p><b>جملتك بعد التصحيح:</b> <span class='ltr' dir='ltr'>" + esc(corr.corrected) + "</span><br><span class='muted'>" + esc(corr.notes.join(" · ")) + "</span></p>" : "") +
             (g.missed.length ? "<p><b>كلمات كان يجب أن تستخدمها:</b> <span class='ltr'>" + esc(g.missed.map(function (x) { return x.slice(0, 3).join(" / "); }).join(" · ")) + "</span></p>" : "") +
