@@ -6641,7 +6641,13 @@ var WRITING_HARD = [
           // Correct-the-Sentence answer is correct only when it truly
           // matches an accepted correction — 83% similar can still be
           // grammatically wrong ("doesn't likes").
-          if (item.type === "Dictation" && simScore >= 80) ok = true;
+          // Bank audit 2026-12-26 (Dictation 51-250): >=80 used to flip
+          // ok=true and the score was then bumped to 100, so a one-word
+          // opposite/negation ("will NOT cancel", "lost" for "won")
+          // showed "✓ صحيح 100%". Only a true 100 (or an accepted
+          // equivalent writing, which scoreText canonicalises to 100)
+          // is correct; 80-99 stays an encouraging partial score.
+          if (item.type === "Dictation" && simScore >= 100) ok = true;
           if (ok) simScore = 100;
           // Broken grammar must not earn high partial credit from word
           // overlap alone (human test 2026-12-18: "He not finish

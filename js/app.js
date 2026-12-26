@@ -600,8 +600,35 @@
   }
   function expandForms(s) {
     var out = String(s || "").toLowerCase()
+      // Accents are not heard: "cafe" for "café" is the same word
+      // (bank audit 2026-12-26 Dictation 114 scored 89 without the é).
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       // Curly/typographic apostrophes (don’t) are the same contraction.
       .replace(/[‘’ʼ`´]/g, "'").replace(/[“”]/g, '"');
+    // Ambiguous contractions (bank audit 2026-12-26 Dictation 51-250):
+    // "he's never travelled / he's written / he's been waiting" is
+    // he HAS, not he is — SPOKEN_FORMS alone scored those correct
+    // writings 89-90. The practice.js answerAccepted sibling already
+    // accepts both readings; here the following participle/adverb
+    // decides. Adjective readings (he's tired/married/interested)
+    // keep "is". Same for she'd + participle = she HAD.
+    var PARTICIPLE = "(?:been|gone|done|seen|written|taken|given|known|shown|chosen|spoken|broken|driven|eaten|fallen|grown|forgotten|drawn|worn|become|come|run|taught|bought|thought|caught|brought|left|kept|slept|met|paid|said|sold|told|found|heard|held|made|read|put|set|cut|hit|let|built|sent|spent|lost|won|understood|begun|drunk|sung|swum|woken|stolen|hidden|bitten|blown|flown|thrown|shaken|ridden|risen|shone|stuck|struck|dug|fed|fought|led|lent|meant|shot|sat|stood|undergone|withdrawn)";
+    var ED_ADJ = { tired:1, married:1, interested:1, worried:1, bored:1,
+      excited:1, surprised:1, pleased:1, used:1, believed:1, supposed:1,
+      located:1, situated:1, dressed:1, closed:1, retired:1,
+      divorced:1, engaged:1, scared:1, confused:1, amazed:1, delighted:1,
+      satisfied:1, disappointed:1, embarrassed:1, exhausted:1, relaxed:1,
+      stressed:1, shocked:1, annoyed:1, concerned:1, involved:1 };
+    out = out.replace(/\b(he|she|it)'s\s+(?=(?:never|already|just|always|often|recently|finally|ever)\s+(?:\w+ed\b|been\b))/g, "$1 has ")
+             .replace(new RegExp("\\b(he|she|it)'s\\s+(?=" + PARTICIPLE + "\\b)", "g"), "$1 has ")
+             .replace(/\b(he|she|it)'s\s+(\w+ed)\b/g, function (m, p, w) {
+               return ED_ADJ[w] ? m : p + " has " + w;
+             })
+             .replace(/\b(\w+)'s\s+(?=been\b)/g, "$1 has ")
+             .replace(new RegExp("\\b(i|you|he|she|it|we|they)'d\\s+(?=(?:never|already|just|always|often|recently|finally|ever)\\s+(?:\\w+ed\\b|been\\b)|" + PARTICIPLE + "\\b)", "g"), "$1 had ")
+             .replace(/\b(i|you|he|she|it|we|they)'d\s+(\w+ed)\b/g, function (m, p, w) {
+               return ED_ADJ[w] ? m : p + " had " + w;
+             });
     out = out.replace(/(\d),(\d)/g, "$1$2").replace(/(\d),(\d)/g, "$1$2");
     // Bank audit 2026-12-26 (Dictation 1-50): equivalent time/currency
     // writings of the heard words scored 40-94 at word level ("half past
@@ -862,7 +889,12 @@
     // الداخل حتى تمر العاصفة») — قاعدين = لنبقَ, جوه = الداخل,
     // تعدي = تمر in Egyptian.
     "قاعدين": "لنبق", "قاعد": "لنبق", "نقعد": "لنبق", "نفضل": "لنبق",
-    "جوه": "داخل", "جوا": "داخل", "تعدي": "تمر", "يعدي": "تمر", "تعدى": "تمر"
+    "جوه": "داخل", "جوا": "داخل", "تعدي": "تمر", "يعدي": "تمر", "تعدى": "تمر",
+    // Run 63: «أيام الصيف تحسها ما بتخلصش أبدًا» rejected for
+    // "Summer days seem to last forever" (stored now «يبدو أن أيام
+    // الصيف لا تنتهي أبدًا») — تحسها = يبدو, ما بتخلصش = لا تنتهي.
+    "تحسها": "يبدو", "تحس": "يبدو", "بتخلصش": "تنتهي", "تخلصش": "تنتهي",
+    "بيخلصش": "ينتهي", "يخلصش": "ينتهي", "مابتخلصش": "تنتهي"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -2971,15 +3003,15 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.81").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.81").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.84").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.84").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=4.66").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=5.85").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
       fetch("data/idioms-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),
