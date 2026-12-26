@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-27-01",
+  "date": "2026-12-27",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Payment systems shut on five Australian retail websites after card attack",
+  "headlineAr": "إغلاق أنظمة الدفع في خمسة مواقع تجزئة أسترالية بعد هجوم على البطاقات",
+  "summaryEn": "Electrolux has shut down the payment gateways on five Australian retail websites after a card-skimming attack that lasted for months. Customers are being urged to check their bank accounts because their payment details may have been exposed, according to the report.",
+  "summaryAr": "أغلقت شركة Electrolux بوابات الدفع في خمسة مواقع تجزئة أسترالية بعد هجوم لسرقة بيانات البطاقات استمر أشهرًا. ويُحث العملاء على فحص حساباتهم البنكية لأن بيانات الدفع الخاصة بهم ربما تعرضت للكشف، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "payment gateway",
+    "ar": "بوابة دفع",
+    "note": "The online system that takes card payments on a website."
+   },
+   {
+    "en": "card-skimming attack",
+    "ar": "هجوم سرقة بيانات البطاقات",
+    "note": "A secret attack that copies people's bank card details."
+   },
+   {
+    "en": "to check your bank account",
+    "ar": "يفحص حسابه البنكي",
+    "note": "To look at your account to see if anything is wrong."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/news/cyber-attack/electrolux-shuts-down-payment-gateways-on-five-australian-retail-websites-following-months-long-card-skimming-attack-c-23341969"
+ },
+ {
+  "id": "NEWS-2026-12-27-02",
+  "date": "2026-12-27",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Boxing Day shopping visits fall 11% in the UK",
+  "headlineAr": "تراجع زيارات التسوق في يوم الصناديق بنسبة 11% في بريطانيا",
+  "summaryEn": "The number of people visiting shops and other retail places in the UK on Boxing Day was 11% lower than last year. The figures came from MRI Software and covered retail destinations across the country, according to the report.",
+  "summaryAr": "كان عدد الأشخاص الذين زاروا المتاجر وأماكن التجزئة الأخرى في بريطانيا في يوم الصناديق أقل بنسبة 11% من العام الماضي. وجاءت الأرقام من شركة MRI Software وشملت وجهات التجزئة في أنحاء البلاد، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "footfall",
+    "ar": "عدد الزوار",
+    "note": "The number of people who visit a shop or place."
+   },
+   {
+    "en": "year on year",
+    "ar": "مقارنة بالعام الماضي",
+    "note": "Compared with the same time in the previous year."
+   },
+   {
+    "en": "retail destination",
+    "ar": "وجهة تسوق",
+    "note": "A place with many shops that people visit to buy things."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-27-03",
+  "date": "2026-12-27",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Nine people, including a child, killed in Israeli strikes in Gaza",
+  "headlineAr": "مقتل تسعة أشخاص بينهم طفل في ضربات إسرائيلية في غزة",
+  "summaryEn": "Israeli strikes in Gaza killed nine people, including a child, and Hamas media reported that a commander was also killed. A Civil Defence spokesperson said there may have been more than five targeting operations since the early hours, according to the report.",
+  "summaryAr": "قتلت ضربات إسرائيلية في غزة تسعة أشخاص، بينهم طفل، وأفادت وسائل إعلام تابعة لحماس بمقتل قائد أيضًا. وقال متحدث باسم الدفاع المدني إنه ربما وقعت أكثر من خمس عمليات استهداف منذ الساعات الأولى، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "air strike",
+    "ar": "ضربة جوية",
+    "note": "An attack from aircraft on a target on the ground."
+   },
+   {
+    "en": "spokesperson",
+    "ar": "متحدث رسمي",
+    "note": "A person who speaks officially for an organisation."
+   },
+   {
+    "en": "targeting operation",
+    "ar": "عملية استهداف",
+    "note": "A military action aimed at a chosen person or place."
+   }
+  ],
+  "sourceName": "Channel NewsAsia",
+  "sourceCountry": "سنغافورة",
+  "sourceUrl": "https://www.channelnewsasia.com/world/israel-strike-gaza-kill-nine-child-6737801"
+ },
+ {
+  "id": "NEWS-2026-12-27-04",
+  "date": "2026-12-27",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Missile debris kills two women in Riyadh as Yemen fighting grows",
+  "headlineAr": "حطام صاروخ يقتل امرأتين في الرياض مع تصاعد القتال في اليمن",
+  "summaryEn": "Debris from a missile killed two women in Riyadh, in the first conflict-related deaths in the Saudi capital since October. The deaths came as renewed fighting deepened Yemen's humanitarian crisis, according to the report.",
+  "summaryAr": "قتل حطام صاروخ امرأتين في الرياض، في أول وفيات مرتبطة بالنزاع في العاصمة السعودية منذ أكتوبر. وجاءت الوفيات بينما عمق تجدد القتال الأزمة الإنسانية في اليمن، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "missile debris",
+    "ar": "حطام صاروخ",
+    "note": "Broken pieces that fall after a missile is destroyed."
+   },
+   {
+    "en": "conflict-related deaths",
+    "ar": "وفيات مرتبطة بالنزاع",
+    "note": "Deaths caused by fighting or war."
+   },
+   {
+    "en": "humanitarian crisis",
+    "ar": "أزمة إنسانية",
+    "note": "A serious situation where many people need food, shelter or medical help."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-27-05",
+  "date": "2026-12-27",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Egyptian news outlet case raises press freedom concerns",
+  "headlineAr": "قضية وسيلة إعلام مصرية تثير مخاوف بشأن حرية الصحافة",
+  "summaryEn": "The case against the Egyptian news portal Mada Masr includes a prison sentence for Lina Attalah, a court order to shut down the outlet and terrorism charges against its newsroom. The report describes the case as part of a wider clampdown on independent media in Egypt.",
+  "summaryAr": "تشمل القضية ضد موقع Mada Masr الإخباري المصري حكمًا بالسجن على لينا عطا الله، وأمرًا قضائيًا بإغلاق الموقع، وتهمًا بالإرهاب ضد غرفة أخباره. ويصف التقرير القضية بأنها جزء من حملة أوسع ضد وسائل الإعلام المستقلة في مصر.",
+  "phrases": [
+   {
+    "en": "press freedom",
+    "ar": "حرية الصحافة",
+    "note": "The right of journalists to report without government control."
+   },
+   {
+    "en": "to shut down an outlet",
+    "ar": "يغلق وسيلة إعلامية",
+    "note": "To close a newspaper, website or broadcaster."
+   },
+   {
+    "en": "clampdown on the media",
+    "ar": "حملة تضييق على الإعلام",
+    "note": "Strong official action to limit or control journalists."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/mada-masr-case-puts-press-freedom-on-trial-in-egypt/a-80285705?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-27-06",
+  "date": "2026-12-27",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Scented candles and incense at home may harm air quality",
+  "headlineAr": "الشموع المعطرة والبخور في المنزل قد يضران بجودة الهواء",
+  "summaryEn": "A study of homes in London found that everyday use of scented candles, incense and similar products can significantly affect indoor air quality. The report suggests opening a window afterwards to let fresh air in and reduce the risk to health.",
+  "summaryAr": "وجدت دراسة لمنازل في لندن أن الاستخدام اليومي للشموع المعطرة والبخور ومنتجات مشابهة يمكن أن يؤثر بشكل كبير في جودة الهواء داخل المنزل. ويقترح التقرير فتح نافذة بعد ذلك لدخول الهواء النقي وتقليل الخطر على الصحة.",
+  "phrases": [
+   {
+    "en": "scented candle",
+    "ar": "شمعة معطرة",
+    "note": "A candle made to produce a pleasant smell."
+   },
+   {
+    "en": "indoor air quality",
+    "ar": "جودة الهواء الداخلي",
+    "note": "How clean or polluted the air inside a building is."
+   },
+   {
+    "en": "health risk",
+    "ar": "خطر على الصحة",
+    "note": "Something that could harm people's health."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/lifeandstyle/2026/dec/25/christmas-candles-incense-oil-diffusers-air-pollution-health-risk"
+ },
+ {
+  "id": "NEWS-2026-12-27-07",
+  "date": "2026-12-27",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Rooney says criticism of Everton manager Moyes is unfair",
+  "headlineAr": "روني يقول إن انتقاد مدرب إيفرتون مويس غير عادل",
+  "summaryEn": "Everton lost to Sunderland and their winless run reached seven games, with boos greeting the final whistle. Wayne Rooney said criticism of manager David Moyes was unfair, while the report asked whether Moyes could survive the latest slump.",
+  "summaryAr": "خسر إيفرتون أمام سندرلاند ووصلت سلسلة مبارياته من دون فوز إلى سبع مباريات، وقوبلت صافرة النهاية بصيحات استهجان. وقال واين روني إن انتقاد المدرب ديفيد مويس غير عادل، بينما تساءل التقرير عما إذا كان مويس يستطيع تجاوز التراجع الأخير.",
+  "phrases": [
+   {
+    "en": "winless run",
+    "ar": "سلسلة من دون فوز",
+    "note": "A period in which a team does not win any games."
+   },
+   {
+    "en": "final whistle",
+    "ar": "صافرة النهاية",
+    "note": "The whistle that shows a match has finished."
+   },
+   {
+    "en": "to survive a slump",
+    "ar": "يتجاوز فترة تراجع",
+    "note": "To keep your job or position during a bad period of results."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cw8rrj268mdpo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-27-08",
+  "date": "2026-12-27",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Disputed no-ball call marks first day of Boxing Day Test",
+  "headlineAr": "قرار مثير للجدل بشأن كرة غير قانونية يميز اليوم الأول من مباراة يوم الصناديق",
+  "summaryEn": "Opinions were divided over a close no-ball decision that went New Zealand's way on the first day of the Boxing Day Test against Australia at the MCG. A pitch invader also provided excitement on a frustrating day, according to the report.",
+  "summaryAr": "انقسمت الآراء بشأن قرار قريب حول كرة غير قانونية جاء في صالح نيوزيلندا في اليوم الأول من مباراة يوم الصناديق ضد أستراليا في ملعب MCG. كما أثار مقتحم للملعب بعض الإثارة في يوم محبط، وفقًا للتقرير.",
+  "phrases": [
+   {
+    "en": "no-ball",
+    "ar": "كرة غير قانونية",
+    "note": "In cricket, a ball bowled in a way that breaks the rules."
+   },
+   {
+    "en": "opinions are divided",
+    "ar": "الآراء منقسمة",
+    "note": "People disagree about what is correct."
+   },
+   {
+    "en": "pitch invader",
+    "ar": "مقتحم الملعب",
+    "note": "A person who runs onto the field during a match without permission."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-26/quick-hits-australia-new-zealand-boxing-day-test-day-one-no-ball/107534770"
+ },
+ {
+  "id": "NEWS-2026-12-27-09",
+  "date": "2026-12-27",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Fire at Brazilian retirement home kills 14 people",
+  "headlineAr": "حريق في دار للمسنين في البرازيل يقتل 14 شخصًا",
+  "summaryEn": "A fire in a retirement home in Brazil has killed 14 people, officials said. The report gave the number of deaths from the fire at the home for older people, while officials continued to deal with the emergency and its effects.",
+  "summaryAr": "قال مسؤولون إن حريقًا في دار للمسنين في البرازيل قتل 14 شخصًا. وذكر التقرير عدد الوفيات جراء الحريق في دار كبار السن، بينما واصل المسؤولون التعامل مع حالة الطوارئ وآثارها.",
+  "phrases": [
+   {
+    "en": "retirement home",
+    "ar": "دار للمسنين",
+    "note": "A home where older people live and receive care."
+   },
+   {
+    "en": "officials say",
+    "ar": "يقول مسؤولون",
+    "note": "Words used in news to show where information came from."
+   },
+   {
+    "en": "emergency",
+    "ar": "حالة طوارئ",
+    "note": "A dangerous situation that needs immediate action."
+   }
+  ],
+  "sourceName": "Associated Press",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT1FBU01MMTRvOGJ4aFRJOEZlMUE1RHVDNzF3X0NqLTlMM2dzcXFKVG8wdEZLbGFVdGRJOHJMVHFvS0dEX3RZYUZ1NUR6LWVhQXFZb3JRMGdXbHppNTljUTZYRHMyXzBHZ09qVUpHLWt6UnN6YmQ2SlJRR2VNT29sYkhjZVJTd0ZzVzIxaHlGV21SSzRTaFRLUDlWZG9IanB3ZlN5eU1qSHM?oc=5"
+ },
+ {
+  "id": "NEWS-2026-12-27-10",
+  "date": "2026-12-27",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Can food change mental health? Evidence is still unclear",
+  "headlineAr": "هل يمكن للطعام أن يغير الصحة النفسية؟ الأدلة ما زالت غير واضحة",
+  "summaryEn": "Psychiatrists are interested in the possibility that diet can weaken or strengthen mental health. However, the report says the evidence is far from conclusive, so scientists cannot yet give a clear final answer about the link between food and the mind.",
+  "summaryAr": "يهتم الأطباء النفسيون بإمكانية أن يضعف النظام الغذائي الصحة النفسية أو يقويها. لكن التقرير يقول إن الأدلة بعيدة عن أن تكون حاسمة، لذلك لا يستطيع العلماء بعد تقديم إجابة نهائية واضحة عن العلاقة بين الطعام والعقل.",
+  "phrases": [
+   {
+    "en": "mental health",
+    "ar": "الصحة النفسية",
+    "note": "The health of a person's mind and feelings."
+   },
+   {
+    "en": "conclusive evidence",
+    "ar": "أدلة حاسمة",
+    "note": "Proof that clearly shows something is true."
+   },
+   {
+    "en": "link between food and the mind",
+    "ar": "العلاقة بين الطعام والعقل",
+    "note": "The connection between what people eat and how they feel or think."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/26/science/can-diet-weaken-or-strengthen-mental-health.html"
+ }
+]
