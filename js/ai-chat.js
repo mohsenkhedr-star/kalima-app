@@ -189,7 +189,20 @@
     achievement: ["purpose", "meaningful", "accomplishment", "achieve", "success"],
     success: ["successful", "achieve", "achievement", "proud", "purpose", "meaningful"],
     grateful: ["gratitude", "appreciate", "thankful", "thanks"],
-    thankful: ["grateful", "gratitude", "appreciate", "thanks"] };
+    thankful: ["grateful", "gratitude", "appreciate", "thanks"],
+    // Run 61 sibling of training6 flying-less synonyms.
+    flights: ["flight", "flying", "planes", "air travel"],
+    emissions: ["carbon emissions", "pollution", "carbon"],
+    "carbon footprint": ["carbon emissions", "emissions", "footprint"],
+    "fly less": ["flying less", "fly less often", "fewer flights", "reduce flying", "save flying", "cut down on flying"],
+    climate: ["planet", "environment", "global warming"],
+    responsibility: ["responsible", "duty", "our part", "do our part"],
+    trains: ["train", "rail", "railway", "fast train"],
+    alternatives: ["alternative", "instead", "other ways", "rail", "train"],
+    "slow travel": ["train", "rail", "slower travel"],
+    "holidays nearby": ["holidays near home", "holidays closer to home", "closer to home", "near home", "local holidays"],
+    staycation: ["holiday at home", "holidays near home", "closer to home", "near home"],
+    habits: ["habit", "travel habits", "journeys that matter"] };
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
