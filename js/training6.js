@@ -503,7 +503,22 @@
     "small pleasures": ["everyday moments", "ordinary moments", "share a meal", "sharing a meal", "a walk", "fresh air", "laughing with", "helping others", "helping a neighbour", "helping a neighbor"],
     "little moments": ["small moments", "everyday moments", "ordinary moments", "moments with"],
     "achievement": ["purpose", "meaningful", "accomplishment", "achieve", "success"],
-    "success": ["successful", "achieve", "achievement", "proud", "purpose", "meaningful"]
+    "success": ["successful", "achieve", "achievement", "proud", "purpose", "meaningful"],
+    // Run 61: challenge60 flying-less fluent paraphrase content 50%
+    // (carbon footprint / holidays closer to home / fast train / save
+    // flying for journeys that matter / cheaper rail).
+    "flights": ["flight", "flying", "planes", "air travel"],
+    "emissions": ["carbon emissions", "pollution", "carbon"],
+    "carbon footprint": ["carbon emissions", "emissions", "footprint"],
+    "fly less": ["flying less", "fly less often", "fewer flights", "reduce flying", "save flying", "cut down on flying", "take fewer flights"],
+    "climate": ["planet", "environment", "global warming"],
+    "responsibility": ["responsible", "duty", "our part", "do our part"],
+    "trains": ["train", "rail", "railway", "fast train", "high speed train"],
+    "alternatives": ["alternative", "instead", "other ways", "rail", "train"],
+    "slow travel": ["train", "rail", "slower travel", "travel slowly"],
+    "holidays nearby": ["holidays near home", "holidays closer to home", "holiday near home", "holiday closer to home", "closer to home", "near home", "local holidays", "holiday at home"],
+    "staycation": ["holiday at home", "holidays near home", "closer to home", "near home"],
+    "habits": ["habit", "change how we travel", "travel habits", "journeys that matter"]
   };
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
@@ -690,7 +705,7 @@
     has(/\bi doesn't\b/, "مع I نقول I don't لا I doesn't");
     has(/\bi [a-z]+s?\b[^.!?]*\b(and|,) (walks|talks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries)\b/, "مع I الفعل من غير s في الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
     has(/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/, "مع it الفعل يأخذ s (it saves)");
-    has(/\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
+    has(/(?<!near )(?<!at )(?<!from )\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
     has(/\b(people|workers|students|children|families|colleagues|employees) is\b/, "مع الجمع نقول are لا is (people are)");
     has(/\b(working|studying|talking|learning|teaching|reading|writing) [^.]{0,30}\bare\b/, "الفاعل بصيغة -ing مفرد يأخذ is (working from home is)");
     // Run 10 re-test: keyword-rich broken answers still beat paraphrases
@@ -908,7 +923,7 @@
     return load().then(function (d) {
       var items = d.scenarios || [], idx = randIdx(items);
       function draw() {
-        var sc = items[idx], turn = 0, scores = [];
+        var sc = items[idx], turn = 0, scores = [], retried = {};
         el.innerHTML = head("📞 مكالمة تليفونية مع شخصية", "Phone Call Role-Play",
           "مكالمة صوتية مع شخصية في موقف حقيقي (<b>" + items.length + " موقفًا</b>: مطعم، مقابلة عمل، فندق…). الشخصية تتكلم بصوتها، وأنت ترد بصوتك أو بالكتابة. الدرجة على إتمام المهمة في كل رد (أي صياغة صحيحة تُحتسب) + الطلاقة.") +
           '<p class="muted small">الموقف: <b>' + esc(sc.titleAr) + '</b> · <span class="ltr">' + esc(sc.titleEn) + '</span> · المستوى ' + esc(sc.level) + ' · الشخصية: <span class="ltr">' + esc(sc.character) + '</span></p>' +
@@ -948,17 +963,23 @@
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           else if (g.ratio === 1) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
-          scores.push(s);
+          // Run 61: a low score said "could you say it another way?"
+          // then advanced anyway, skipping the failed step. Give one
+          // retry on the same turn; only the retry score counts.
+          var retrying = s < 40 && !retried[turn];
+          if (!retrying) scores.push(s); else retried[turn] = true;
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
             (negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
+          if (retrying) {
+            bubble("t6-them", sc.character, "Sorry, I didn't quite understand that. Could you say it another way?");
+            el.querySelector("#cv-hint").innerHTML = "💡 دورك: " + esc(t.promptAr) + " (حاول مرة أخرى بصياغة أخرى)";
+            return;
+          }
           turn++;
-          // Run 48: presenter accepted wrong/salad replies silently and
-          // carried on ("That works") — react honestly first, and update
-          // the hint at once so it never lags a turn behind.
-          if (s < 40) bubble("t6-them", sc.character, "Sorry, I didn't quite understand that. Could you say it another way?");
+          if (s < 40) bubble("t6-them", sc.character, "Sorry, I didn't quite understand that. Let us move on.");
           if (turn < sc.turns.length) {
             el.querySelector("#cv-hint").innerHTML = "💡 دورك: " + esc(sc.turns[turn].promptAr);
             setTimeout(ask, 600);
