@@ -67,7 +67,7 @@
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
     return out;
   }
-  var SYN = { two: ["pair of us", "both of us", "the two of us"], "2": ["pair of us", "both of us", "the two of us"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
+  var SYN = { two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
     friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
     organized: ["arranged", "organised", "planned"], house: ["place", "home"],
     surprise: ["secretly", "secret"], cheaper: ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
@@ -83,7 +83,7 @@
     full: ["everywhere", "lots", "many", "covered"], like: ["love", "enjoy", "favorite", "favourite"],
     favourite: ["favorite", "like most"], favorite: ["favourite", "like most"],
     mild: ["pleasant", "gentle", "not too hot"], happy: ["glad", "pleased"],
-    want: ["would like", "like", "need", "looking for"], need: ["want", "would like", "looking for"],
+    want: ["would like", "like", "need", "looking for", "would be great", "would be lovely"], need: ["want", "would like", "looking for", "would be great", "would be lovely"], bags: ["ones", "bag"],
     // Run 16: correct "called my new boss by my old boss's name" scored
     // 47% because the model says "manager" — boss IS a manager here.
     manager: ["boss", "supervisor"], boss: ["manager", "supervisor"],
@@ -386,6 +386,9 @@
     // Run 20: correction itself was ungrammatical — "Me plan come three
     // times a week after work gym every week three."
     [/^me (plan|want|need|like|go|come|think)\b/gi, "I $1", "في أول الجملة نقول I لا me (I plan to come)"],
+    // Run 64: broken "Me can increase... but me want finish..." scored 100% called correct.
+    [/\bme (can|could|will|would|should|must|want|need|plan|like|think)\b/gi, "I $1", "الفاعل I لا me (I can / I want)"],
+    [/\bwant (finish|pay|buy|sell|go|come|start|stop|leave|stay|move|increase|reduce)\b/gi, "want to $1", "نقول want to finish — لا نحذف to بعد want"],
     [/\bplan (come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to come — لا نحذف to"],
     [/\bafter work gym\b/gi, "after work", "نقول after work وحدها، أو at the gym بعدها بترتيب كامل"],
     [/\b(every week|every day|every month) (two|three|four|five|\d+)\.?\s*$/gi, "", "لا نكرر عدد المرات في آخر الجملة — three times a week تكفي"],
@@ -455,7 +458,12 @@
     [/\bseat (window|aisle)\b/gi, "a $1 seat", "الصفة قبل الاسم: a window seat / an aisle seat"],
     [/\b(and|want|need|like) meal (vegetarian|vegan|halal|kosher)\b/gi, "$1 a $2 meal", "الصفة قبل الاسم ومعها a: a vegetarian meal — لا meal vegetarian"],
     [/\bmeal (vegetarian|vegan|halal|kosher)\b/gi, "a $1 meal", "الصفة قبل الاسم: a vegetarian meal"],
-    [/\bplease is (good|fine|ok|okay)\b/gi, "please; that would be $1", "نقول please وحدها، أو that would be good — لا please is good"]
+    [/\bplease is (good|fine|ok|okay)\b/gi, "please; that would be $1", "نقول please وحدها، أو that would be good — لا please is good"],
+    // Run 63 re-test: "Me plan retire at sixty-five in seven years
+    // and maybe work part-time before that is good" 79% uncorrected.
+    [/\bplan (retire|work|move|study|travel|save|buy|sell|leave|stay|come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to retire — لا نحذف to بعد plan"],
+    [/\band maybe (work|go|come|stay|move|study|travel)\b/gi, "and I might $1", "نقول and I might work — maybe وحدها لا تكفي"],
+    [/\bbefore that is (good|fine|ok|okay)\b/gi, "before that", "نقول before that وحدها — لا before that is good"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -658,7 +666,7 @@
                 return norm(form).split(" ").filter(function (w) { return w && !FUNC[w]; })
                   .some(function (w) { return fragWords.indexOf(w) !== -1; });
               });
-            }).length >= 2;
+            }).length >= 1; // run64: fluent No-never sharing 1 group scored 14%
           if (stanceNo) s = Math.max(s, 60);
           if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
           else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)

@@ -84,7 +84,10 @@
   // residents / meal" covers greetings / thank you / local / food.
   var SYN = {
     // Run 63: phone "a table for a pair of us" scored 68% — pair of us = two.
-    "two": ["pair of us", "both of us", "the two of us"], "2": ["pair of us", "both of us", "the two of us"],
+    "two": ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"],
+    // Run 63 re-test: jewellery "necklace has snapped... getting it mended" 68%.
+    "want": ["would like", "like", "need", "looking for", "would be great", "would be lovely"], "need": ["want", "would like", "looking for", "would be great", "would be lovely"], "bags": ["ones", "bag"], // run64 supermarket paraphrase 27%
+    "broken": ["snapped", "broke", "damaged", "cracked"], "repairing": ["mended", "mending", "fixing", "mend"], "repair": ["mend", "mended", "mending", "fix", "fixing"],
     // Run 42: broadband paraphrase 28%, surprise-party paraphrase 28%.
     "friends": ["mates", "pals"], "organised": ["arranged", "organized", "planned"],
     "organized": ["arranged", "organised", "planned"], "house": ["place", "home"],
@@ -768,6 +771,12 @@
     has(/\bseat (window|aisle)\b/, "الصفة قبل الاسم: a window seat / an aisle seat — لا seat window");
     has(/\bmeal (vegetarian|vegan|halal|kosher)\b/, "الصفة قبل الاسم: a vegetarian meal — لا meal vegetarian");
     has(/\bplease is (good|fine|ok|okay)\b/, "نقول please وحدها، أو that would be good — لا please is good");
+    // Run 63 re-test: "Me plan retire... maybe work part-time before
+    // that is good" 79%, correction still broken.
+    has(/\bme (can|could|will|would|should|must|want|need|plan|like|think)\b/, "الفاعل I لا me (I can / I want)"); // run64 sibling
+    has(/\bplan (retire|work|move|study|travel|save|buy|sell|leave|stay|come|go|visit|join|start)\b/, "نقول plan to retire — لا نحذف to بعد plan");
+    has(/\band maybe (work|go|come|stay|move|study|travel)\b/, "نقول and I might work — maybe وحدها لا تكفي فاعلًا وفعلًا");
+    has(/\bbefore that is (good|fine|ok|okay)\b/, "نقول before that وحدها — لا before that is good");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
