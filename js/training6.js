@@ -410,7 +410,7 @@
     "salary": ["pay", "wages", "wage"], "pay": ["salary", "wages", "wage"], "wages": ["pay", "salary"],
     // Run 38: phone "arrange for a rider to collect and deliver a
     // parcel" scored 56% for missing exact "book a courier".
-    "book": ["arrange", "organise", "organize", "schedule"],
+    "book": ["reserve", "arrange", "organise", "organize", "schedule"],
     "courier": ["rider", "driver", "delivery driver"],
     "parcel": ["package"],
     "tidy": ["calm", "comfortable", "cosy", "cozy", "peaceful", "relaxing"],
@@ -518,7 +518,10 @@
     "slow travel": ["train", "rail", "slower travel", "travel slowly"],
     "holidays nearby": ["holidays near home", "holidays closer to home", "holiday near home", "holiday closer to home", "closer to home", "near home", "local holidays", "holiday at home"],
     "staycation": ["holiday at home", "holidays near home", "closer to home", "near home"],
-    "habits": ["habit", "change how we travel", "travel habits", "journeys that matter"]
+    "habits": ["habit", "change how we travel", "travel habits", "journeys that matter"],
+    // Run 62: phone paraphrase "reserve a meeting space for Thursday" 57%.
+    "reserve": ["book", "arrange", "schedule"], "room": ["space"],
+    "meeting room": ["meeting space"], "conference room": ["meeting room", "meeting space"]
   };
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
@@ -674,7 +677,8 @@
     has(/\b(doesn't|don't|didn't|does not|do not|did not) (likes|loves|wants|needs|works|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|eats|drinks|sleeps|reads|has)\b/, "بعد doesn't/don't/didn't الفعل في المصدر من غير s");
     has(/\b(am|is|are) (complete|total|real|good|great|new) (beginner|student|teacher|driver|doctor|engineer|nurse|manager)\b/, "قبل الوصف المفرد نحتاج a (a complete beginner)");
     has(/\b(am|is|are) (beginner|student|teacher|doctor|driver|engineer|nurse|manager)\b/, "قبل المهنة المفردة نحتاج a (I am a student)");
-    has(/\bnever (drive|go|see|eat|try|visit|fly|swim)\b/, "مع never للتجربة: have never + التصريف الثالث (have never driven)");
+    // Run 62: habitual "I never go/drive..." is correct present simple;
+    // the old note falsely flagged it (sibling of ai-chat fix).
     has(/\b(you|we|they) (is|was)\b/, "مع you/we/they نقول are / were");
     has(/\b(they|we|you) (prefers|loves|likes|wants|needs|works|lives|goes|comes|speaks|studies|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|carries|misses|wishes|fixes|passes|eats|drinks|sleeps|reads|cooks|bakes|cleans|washes|paints|dances|sings|runs|walks|talks|looks|seems|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|happens|borrows|wears|becomes|trains|sells|focuses)\b/, "مع they/we/you الفعل من غير s (they watch / we play)"); // run57 sibling
     has(/\b(he|she|it) are\b/, "مع he/she/it نقول is");
@@ -1084,6 +1088,8 @@
             return gotOrig.length === got.length && gi !== -1 ? gotOrig[gi] : w;
           });
           el.querySelector("#dt-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
+            // Run 62: near-miss (91%) showed no encouragement — only 100% did.
+            (score >= 100 ? "" : score >= 70 ? "<p>👍 أحسنت، اقتربت كثيرًا! راجع الكلمات التي فاتتك تحت.</p>" : score >= 40 ? "<p>👍 بداية طيبة — التقطتَ جزءًا جيدًا من الجملة. راجع الكلمات التي فاتتك تحت وحاول مرة أخرى.</p>" : score > 0 ? "<p>لا بأس، الإملاء يحتاج تدريبًا — اسمعها مرة أخرى وركّز على الكلمات الأساسية.</p>" : "") +
             '<p><b>الجملة الصحيحة:</b> <span class="ltr" dir="ltr">' + esc(item.en) + "</span></p>" +
             '<p class="muted">' + esc(item.ar) + "</p>" +
             (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr" dir="ltr">' + esc(missing.join(" · ")) + "</span></p>" : score >= 100 ? "<p>كتبتَ كل الكلمات بترتيبها الصحيح — أحسنت!</p>" : extra.length ? "<p>كتبتَ كل كلمات الجملة بترتيبها، لكن أضفتَ كلمات لم تُقَل — في الإملاء اكتب ما سمعته بالضبط.</p>" : "<p>كتبتَ كل الكلمات، لكن <b>ترتيبها</b> لم يكن صحيحًا — في الإملاء الترتيب مهم مثل الكلمات نفسها.</p>") +
