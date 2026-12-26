@@ -90,6 +90,10 @@
     return w;
   }
   function canonAnswer(s) {
+    // Bank audit 2026-12-26: "%" / "per cent" for the heard word
+    // "percent" was stripped by norm() and could never be accepted.
+    s = String(s == null ? "" : s).replace(/%/g, " percent ")
+      .replace(/\bper cent\b/gi, "percent");
     var w = wordsOf(s).map(foldWord).join(" ").split(" ").filter(Boolean);
     // "can not" = "cannot" (and a stray split "can t" from dictation).
     var joined = w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot");
@@ -6690,7 +6694,13 @@ var WRITING_HARD = [
             : (item.type === "Correct the Sentence" && simScore > 0
                 ? (unchangedCS ? "✗ لم تُصحّح الخطأ بعد — درجتك: <b>0%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt
                   : "✗ ليست صحيحة تمامًا بعد — درجة جزئية: <b>" + simScore + "%</b>. الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)
-                : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt)) +
+                : (item.type === "Dictation" && simScore > 0
+                    // Bank audit 2026-12-26: near-correct dictation got a
+                    // bare ✗ with no score/encouragement (placement sibling
+                    // already showed partial credit). Name the progress.
+                    ? (simScore >= 50 ? "أحسنت، اقتربت كثيرًا — " : "محاولة جيدة — ") +
+                      "درجة جزئية: <b>" + simScore + "%</b>. الجملة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt
+                    : "✗ الإجابة الصحيحة: <b class='ltr'>" + esc(item.answer || "") + "</b>" + alsoTxt))) +
             (csGrammar.length ? "<br>⚠️ " + csGrammar.map(function (e) { return esc(e.ar); }).join("<br>⚠️ ") : "") + teachTxt;
           fb.className = "quiz-feedback " + (ok ? "ok" : "no");
           save(simScore);

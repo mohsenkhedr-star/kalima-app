@@ -501,7 +501,7 @@
   var SPELLING_FOLD = {
     "licence": "license", "licences": "licenses", "defence": "defense",
     "offence": "offense", "pretence": "pretense",
-    "practise": "practice", "practised": "practiced", "practising": "practicing",
+    "practise": "practice", "practises": "practices", "practised": "practiced", "practising": "practicing",
     "aluminium": "aluminum", "grey": "gray", "cheque": "check", "cheques": "checks",
     "kerb": "curb", "tyre": "tire", "tyres": "tires", "pyjamas": "pajamas",
     "storey": "story", "storeys": "stories", "sceptic": "skeptic", "sceptical": "skeptical",
@@ -603,6 +603,24 @@
       // Curly/typographic apostrophes (don’t) are the same contraction.
       .replace(/[‘’ʼ`´]/g, "'").replace(/[“”]/g, '"');
     out = out.replace(/(\d),(\d)/g, "$1$2").replace(/(\d),(\d)/g, "$1$2");
+    // Bank audit 2026-12-26 (Dictation 1-50): equivalent time/currency
+    // writings of the heard words scored 40-94 at word level ("half past
+    // four" vs "4:30", "$20" vs "twenty dollars", "6.30" vs "six
+    // thirty"). Canonicalise both sides to hour+minute / amount+unit.
+    var HOUR_WORDS = { one:1, two:2, three:3, four:4, five:5, six:6, seven:7,
+      eight:8, nine:9, ten:10, eleven:11, twelve:12 };
+    out = out.replace(/\bhalf past (\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,
+      function (m, h) { return (HOUR_WORDS[h] || h) + " thirty"; });
+    out = out.replace(/\bquarter past (\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,
+      function (m, h) { return (HOUR_WORDS[h] || h) + " fifteen"; });
+    out = out.replace(/\bquarter to (\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,
+      function (m, h) { var n = +(HOUR_WORDS[h] || h); return ((n + 10) % 12 + 1) + " forty five"; });
+    out = out.replace(/\b(\d{1,2})[:.]00\b/g, "$1")
+             .replace(/\b(\d{1,2})\.(\d{2})\b/g, "$1 $2")
+             .replace(/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) o'clock\b/g, "$1");
+    out = out.replace(/\$\s?(\d[\d,]*)/g, "$1 dollars")
+             .replace(/\u00a3\s?(\d[\d,]*)/g, "$1 pounds")
+             .replace(/\u20ac\s?(\d[\d,]*)/g, "$1 euros");
     // "per cent" / "%" / "percent" are the same spoken word; the recogniser
     // writes one word (or the symbol) where the target may write two
     // (bank audit 2026-12-21: correct "sixty percent" scored 87).
@@ -2953,8 +2971,8 @@
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
-        fetch("data/pte.json?v=5.73").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.67").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte.json?v=5.81").then(function (r) { return r.json(); }),
+        fetch("data/pte2.json?v=5.81").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
