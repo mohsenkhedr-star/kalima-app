@@ -83,6 +83,8 @@
   // the point in different words must count — "hello / gratitude /
   // residents / meal" covers greetings / thank you / local / food.
   var SYN = {
+    // Run 63: phone "a table for a pair of us" scored 68% — pair of us = two.
+    "two": ["pair of us", "both of us", "the two of us"], "2": ["pair of us", "both of us", "the two of us"],
     // Run 42: broadband paraphrase 28%, surprise-party paraphrase 28%.
     "friends": ["mates", "pals"], "organised": ["arranged", "organized", "planned"],
     "organized": ["arranged", "organised", "planned"], "house": ["place", "home"],
@@ -761,6 +763,11 @@
     has(/\b(communication|english|language|writing|speaking) she (skills|skill|hard|difficult|easy)\b/, "لا نضع she بين الاسم وصفته — my communication skills / English is hard");
     has(/\b(easy|hard|difficult|simple) (clean|wash|use|read|open|close|carry)\b/, "نقول easy to clean — نحتاج to قبل الفعل (easy to clean)");
     has(/\b(manage|do|work|play|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/, "بعد الفعل نقول badly لا bad (manage projects badly)");
+    // Run 63: "Me want seat window and meal vegetarian please is good"
+    // scored 79% in AI chat, correction still broken — noun-stack order.
+    has(/\bseat (window|aisle)\b/, "الصفة قبل الاسم: a window seat / an aisle seat — لا seat window");
+    has(/\bmeal (vegetarian|vegan|halal|kosher)\b/, "الصفة قبل الاسم: a vegetarian meal — لا meal vegetarian");
+    has(/\bplease is (good|fine|ok|okay)\b/, "نقول please وحدها، أو that would be good — لا please is good");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -1070,10 +1077,16 @@
           var score = contentHit ? Math.round(100 * bestPair.sc) : 0;
           // Dictation is exact: a missing possessive 's (folded in norm)
           // still costs marks.
-          if (score === 100 && /[a-z](?:'s|s')\b/i.test(item.en) && !/[a-z](?:'s|s')\b/i.test(text)) score = 90;
+          var possMissed = score === 100 && /[a-z](?:'s|s')\b/i.test(item.en) && !/[a-z](?:'s|s')\b/i.test(text);
+          if (possMissed) score = 90;
           // All the right words in the wrong order is not dictation
           // (run 21: scrambled hotel sentence scored 60%). Cap at 40.
+          // Run 63: omitting only the possessive 's scored 40% with a
+          // false wrong-order message — norm folds narrator's to
+          // narrator, so folded tokens are identical AND in order.
+          // The cap must require the order to actually differ.
           if (score < 100 && got.length === want.length &&
+              got.join(" ") !== want.join(" ") &&
               got.slice().sort().join(" ") === want.slice().sort().join(" ")) score = Math.min(score, 40);
           var pool = got.slice(), missing = [];
           // Show the words as actually said/typed ("two", not folded "2")
@@ -1092,7 +1105,7 @@
             (score >= 100 ? "" : score >= 70 ? "<p>👍 أحسنت، اقتربت كثيرًا! راجع الكلمات التي فاتتك تحت.</p>" : score >= 40 ? "<p>👍 بداية طيبة — التقطتَ جزءًا جيدًا من الجملة. راجع الكلمات التي فاتتك تحت وحاول مرة أخرى.</p>" : score > 0 ? "<p>لا بأس، الإملاء يحتاج تدريبًا — اسمعها مرة أخرى وركّز على الكلمات الأساسية.</p>" : "") +
             '<p><b>الجملة الصحيحة:</b> <span class="ltr" dir="ltr">' + esc(item.en) + "</span></p>" +
             '<p class="muted">' + esc(item.ar) + "</p>" +
-            (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr" dir="ltr">' + esc(missing.join(" · ")) + "</span></p>" : score >= 100 ? "<p>كتبتَ كل الكلمات بترتيبها الصحيح — أحسنت!</p>" : extra.length ? "<p>كتبتَ كل كلمات الجملة بترتيبها، لكن أضفتَ كلمات لم تُقَل — في الإملاء اكتب ما سمعته بالضبط.</p>" : "<p>كتبتَ كل الكلمات، لكن <b>ترتيبها</b> لم يكن صحيحًا — في الإملاء الترتيب مهم مثل الكلمات نفسها.</p>") +
+            (missing.length ? '<p><b>كلمات فاتتك:</b> <span class="ltr" dir="ltr">' + esc(missing.join(" · ")) + "</span></p>" : score >= 100 ? "<p>كتبتَ كل الكلمات بترتيبها الصحيح — أحسنت!</p>" : possMissed ? "<p>كتبتَ كل الكلمات بترتيبها الصحيح — أحسنت! فاتتك فقط علامة الملكية <span class=\"ltr\" dir=\"ltr\">'s</span> في الجملة الصحيحة أعلاه، وهي تُسمَع وتُكتَب في الإملاء.</p>" : extra.length ? "<p>كتبتَ كل كلمات الجملة بترتيبها، لكن أضفتَ كلمات لم تُقَل — في الإملاء اكتب ما سمعته بالضبط.</p>" : "<p>كتبتَ كل الكلمات، لكن <b>ترتيبها</b> لم يكن صحيحًا — في الإملاء الترتيب مهم مثل الكلمات نفسها.</p>") +
             (extra.length ? '<p><b>كلمات زائدة لم تُقَل:</b> <span class="ltr" dir="ltr">' + esc(extra.join(" · ")) + "</span></p>" : "") +
             (!contentHit ? '<p class="muted">لم تلتقط أي كلمة أساسية من الجملة، فالدرجة 0% حتى لو تطابقت كلمة صغيرة مثل <span class="ltr" dir="ltr">the / this</span> — ركّز على الكلمات الأساسية أولًا.</p>' : "") +
             '<p class="muted small">💡 في الإملاء اكتب ما سمعته بالضبط، وانتبه خصوصًا للكلمات الصغيرة مثل <span class="ltr" dir="ltr">a / the / in / at</span> لأنها تغيّر المعنى.</p>' +

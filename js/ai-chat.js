@@ -67,7 +67,7 @@
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
     return out;
   }
-  var SYN = { baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
+  var SYN = { two: ["pair of us", "both of us", "the two of us"], "2": ["pair of us", "both of us", "the two of us"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
     friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
     organized: ["arranged", "organised", "planned"], house: ["place", "home"],
     surprise: ["secretly", "secret"], cheaper: ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
@@ -448,7 +448,14 @@
     [/\b(manage|do|work|play|sing|drive|write|speak) (projects|project|it|this|that|work|english) bad\b/gi, "$1 $2 badly", "بعد الفعل نقول badly لا bad (manage projects badly)"],
     // Run 56: "I prefers grey fabric easy clean because I has
     // children" corrected only has->have, still ungrammatical, 79%.
-    [/\b(easy|hard|difficult|simple) (clean|wash|use|read|open|close|carry)\b/gi, "$1 to $2", "نقول easy to clean — نحتاج to قبل الفعل"]
+    [/\b(easy|hard|difficult|simple) (clean|wash|use|read|open|close|carry)\b/gi, "$1 to $2", "نقول easy to clean — نحتاج to قبل الفعل"],
+    // Run 63: "Me want seat window and meal vegetarian please is good"
+    // scored 79%, correction still ungrammatical.
+    [/\b(want|need|like) seat (window|aisle)\b/gi, "$1 a $2 seat", "الصفة قبل الاسم ومعها a: a window seat — لا seat window"],
+    [/\bseat (window|aisle)\b/gi, "a $1 seat", "الصفة قبل الاسم: a window seat / an aisle seat"],
+    [/\b(and|want|need|like) meal (vegetarian|vegan|halal|kosher)\b/gi, "$1 a $2 meal", "الصفة قبل الاسم ومعها a: a vegetarian meal — لا meal vegetarian"],
+    [/\bmeal (vegetarian|vegan|halal|kosher)\b/gi, "a $1 meal", "الصفة قبل الاسم: a vegetarian meal"],
+    [/\bplease is (good|fine|ok|okay)\b/gi, "please; that would be $1", "نقول please وحدها، أو that would be good — لا please is good"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
