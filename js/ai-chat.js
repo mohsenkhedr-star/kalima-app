@@ -67,7 +67,7 @@
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
     return out;
   }
-  var SYN = { two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
+  var SYN = { "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], facial: ["facial treatment"], manicure: ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
     friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
     organized: ["arranged", "organised", "planned"], house: ["place", "home"],
     surprise: ["secretly", "secret"], cheaper: ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
@@ -387,8 +387,8 @@
     // times a week after work gym every week three."
     [/^me (plan|want|need|like|go|come|think)\b/gi, "I $1", "في أول الجملة نقول I لا me (I plan to come)"],
     // Run 64: broken "Me can increase... but me want finish..." scored 100% called correct.
-    [/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am)\b/gi, "I $1", "الفاعل I لا me (I can / I want)"],
-    [/\bwant (finish|pay|buy|sell|go|come|start|stop|leave|stay|move|increase|reduce|do|sleep|rest|relax|learn|study|work)\b/gi, "want to $1", "نقول want to finish — لا نحذف to بعد want"],
+    [/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am|prefer|say|tell|ask|hope|wish|believe|remember|forget|understand|agree)\b/gi, "I $1", "الفاعل I لا me (I can / I want)"],
+    [/\bwant (finish|pay|buy|sell|go|come|start|stop|leave|stay|move|increase|reduce|do|sleep|rest|relax|learn|study|work|say|tell|ask|speak|talk|explain|describe)\b/gi, "want to $1", "نقول want to finish — لا نحذف to بعد want"],
     [/\bplan (come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to come — لا نحذف to"],
     [/\bafter work gym\b/gi, "after work", "نقول after work وحدها، أو at the gym بعدها بترتيب كامل"],
     [/\b(every week|every day|every month) (two|three|four|five|\d+)\.?\s*$/gi, "", "لا نكرر عدد المرات في آخر الجملة — three times a week تكفي"],
@@ -463,7 +463,11 @@
     // and maybe work part-time before that is good" 79% uncorrected.
     [/\bplan (retire|work|move|study|travel|save|buy|sell|leave|stay|come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to retire — لا نحذف to بعد plan"],
     [/\band maybe (work|go|come|stay|move|study|travel)\b/gi, "and I might $1", "نقول and I might work — maybe وحدها لا تكفي"],
-    [/\bbefore that is (good|fine|ok|okay)\b/gi, "before that", "نقول before that وحدها — لا before that is good"]
+    [/\bbefore that is (good|fine|ok|okay)\b/gi, "before that", "نقول before that وحدها — لا before that is good"],
+    // Run 66: "Me want say my skin is little sensitive and me prefer
+    // natural product" 79% > fluent 47%, correction still broken.
+    [/\b(is|are) little (sensitive|tired|hungry|busy|nervous|worried)\b/gi, "$1 a little $2", "نقول is a little sensitive — نحتاج a قبل little"],
+    [/\b(natural|organic|gentle) product\b/gi, "$1 products", "منتجات بصيغة الجمع: natural products"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

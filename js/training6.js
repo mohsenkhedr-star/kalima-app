@@ -84,6 +84,7 @@
   // residents / meal" covers greetings / thank you / local / food.
   var SYN = {
     // Run 63: phone "a table for a pair of us" scored 68% — pair of us = two.
+    "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], "facial": ["facial treatment"], "manicure": ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], // run66 salon paraphrase 47%
     "two": ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"],
     // Run 63 re-test: jewellery "necklace has snapped... getting it mended" 68%.
     "want": ["would like", "like", "need", "looking for", "would be great", "would be lovely"], "need": ["want", "would like", "looking for", "would be great", "would be lovely"], "bags": ["ones", "bag"], // run64 supermarket paraphrase 27%
@@ -712,6 +713,9 @@
     // Human test run 10: "Working from home are… I doesn't travel… it
     // save… people is… workers is" — only 2 notes, cap 64 > paraphrase 40.
     has(/\bi doesn't\b/, "مع I نقول I don't لا I doesn't");
+    has(/\bme (prefer|say|tell|ask|hope|wish|believe|remember|forget|understand|agree)\b/, "الفاعل I لا me (I prefer / I say)"); // run66
+    has(/\bwant (say|tell|ask|speak|talk|explain|describe)\b/, "نقول want to say — لا نحذف to بعد want");
+    has(/\b(is|are) little (sensitive|tired|hungry|busy|nervous|worried)\b/, "نقول is a little sensitive — نحتاج a قبل little");
     has(/\bi [a-z]+s?\b[^.!?]*\b(and|,) (walks|talks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries)\b/, "مع I الفعل من غير s في الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
     has(/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/, "مع it الفعل يأخذ s (it saves)");
     has(/(?<!near )(?<!at )(?<!from )\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
@@ -990,7 +994,7 @@
           if (!retrying) scores.push(s); else retried[turn] = true;
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — كان ينقصك: <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
+            (negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           if (retrying) {
@@ -1316,6 +1320,8 @@
               .replace(/\b(i am|you are|we are|they are) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hope to see"; })
               .replace(/\b(he is|she is) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see"; })
               .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
+              .replace(/\bdaily\b/g, "every day")
+              .replace(/\bif (i|you|he|she|we|they) (do not|does not) (hurry|get a move on),? (i|you|he|she|we|they) will (miss|not catch) the (bus|train|tram)\b/g, "if $1 hurry $4 will catch the $6") // run66 joint negation flip
               .replace(/\bfor a decade\b/g, "for 10 years")
               .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
               .replace(/ {2,}/g, " ")
