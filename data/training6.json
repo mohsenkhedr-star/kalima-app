@@ -10852,9 +10852,9 @@
    "lines": [
     "A: Good evening. A table for two, please.",
     "B: Of course. Here's the menu. Would you like a drink first?",
-    "A: Two glasses of water, please. And I'll have the chicken.",
-    "B: And for you, madam?",
-    "A: The fish, please, with rice.",
+    "A: Two glasses of water, please.",
+    "B: Are you ready to order your food?",
+    "A: Yes. The chicken for me, and the fish with rice for my wife.",
     "B: Excellent. Your food will be ready in fifteen minutes."
    ],
    "titleAr": "في المطعم",
@@ -10933,7 +10933,7 @@
     "A: Not too short — just a little off the sides.",
     "B: Would you like me to wash it first?",
     "A: Yes, please.",
-    "B: All done! Take a look in the mirror."
+    "B: Great. Follow me to the basin, and then I'll cut a little off the sides."
    ],
    "titleAr": "عند الحلاق",
    "titleEn": "At the Hair Salon"
@@ -11193,7 +11193,7 @@
     "A: Four people, and one of us uses a wheelchair.",
     "B: Then I'll reserve the table near the wide entrance for you.",
     "A: What time can we have it?",
-    "B: At seven thirty. May I take your name?"
+    "B: At seven thirty. Your table for four is booked — see you on Saturday."
    ],
    "titleAr": "حجز طاولة بالهاتف",
    "titleEn": "Booking a Table by Phone"
@@ -11206,7 +11206,7 @@
     "A: Is the lemonade sweet or sour?",
     "B: It's a little sour, but I can add honey to it.",
     "A: Then I'll have the lemonade with honey, please.",
-    "B: Coming right up. Would you like ice in it as well?"
+    "B: Coming right up, with ice in it as well."
    ],
    "titleAr": "مشروب بارد في يوم حار",
    "titleEn": "A Cold Drink on a Hot Day"
@@ -11232,7 +11232,7 @@
     "A: Lined pages, because I write a lot of sentences.",
     "B: Then this blue one is good. It has two hundred pages.",
     "A: Does it have a pocket for loose papers?",
-    "B: Yes, at the back. Shall I put it in a bag for you?"
+    "B: Yes, at the back. I'll put it in a bag for you."
    ],
    "titleAr": "دفتر جديد",
    "titleEn": "A New Notebook"
@@ -11414,7 +11414,7 @@
     "A: Is the chicken sandwich spicy?",
     "B: No, it's plain, but it has a little mayonnaise.",
     "A: Then I'll take the chicken one and a bottle of water.",
-    "B: Here you are. Would you like a napkin with that?"
+    "B: Here you are, with a napkin as well."
    ],
    "titleAr": "شراء وجبة خفيفة في القطار",
    "titleEn": "Buying a Train Snack"
@@ -12267,12 +12267,12 @@
   {
    "level": "A2",
    "lines": [
-    "A: Attention: the train to Leeds now leaves from platform six.",
-    "B: Excuse me, did that announcement say platform six?",
-    "A: Yes, it changed from platform two to platform six.",
-    "B: Then we need to hurry across the bridge.",
-    "A: We have five minutes, so walk quickly but don't run.",
-    "B: Thanks. I'll follow you to platform six."
+    "A: Excuse me, which platform does the train to Leeds leave from?",
+    "B: Platform six. It changed from platform two.",
+    "A: Then we need to hurry across the bridge.",
+    "B: We have five minutes, so walk quickly but don't run.",
+    "A: Thanks. I'll follow you to platform six.",
+    "B: Come on, the bridge is this way."
    ],
    "titleAr": "تغيير رصيف القطار",
    "titleEn": "A Train Platform Change"
@@ -12311,7 +12311,7 @@
     "A: Five postcards, all to addresses in Europe.",
     "B: Then you need five international stamps.",
     "A: How much are those stamps in total?",
-    "B: Six dollars fifty. Shall I stick them on for you?"
+    "B: Six dollars fifty. I'll stick them on for you."
    ],
    "titleAr": "عند شباك مكتب البريد",
    "titleEn": "At the Post Office Counter"
@@ -12597,7 +12597,7 @@
     "A: Tuna, please, and a bottle of sparkling water.",
     "B: Would you like the sandwich toasted?",
     "A: No, cold is fine for the journey.",
-    "B: Here you are. Your train leaves in fifteen minutes."
+    "B: Here you are. Enjoy your sandwich on the train!"
    ],
    "titleAr": "في مقهى محطة القطار",
    "titleEn": "At the Train Station Café"
@@ -12843,8 +12843,8 @@
     "B: What is her address?",
     "A: 14 River Road, flat two.",
     "B: When should we deliver them?",
-    "A: Tomorrow morning, before ten.",
-    "B: I'll add a card saying 'With love' as you asked."
+    "A: Tomorrow morning, before ten, with a card saying 'With love'.",
+    "B: Perfect. We'll deliver them before ten with that card."
    ],
    "titleAr": "طلب زهور للتوصيل",
    "titleEn": "Ordering Flowers for Delivery"
@@ -13039,7 +13039,7 @@
     "A: Is the curry very spicy?",
     "B: It's medium spicy, but we can make it mild.",
     "A: Then I'll have the mild vegetable curry with rice.",
-    "B: Good choice. Would you like flatbread with it?"
+    "B: Good choice. I'll bring flatbread with it as well."
    ],
    "titleAr": "طلب وجبة نباتية",
    "titleEn": "Ordering a Vegetarian Meal"
