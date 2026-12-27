@@ -73,7 +73,7 @@
     focused: ["concentrating", "concentrates", "carefully", "attention"],
     woman: ["lady", "artist", "person"], man: ["guy", "artist", "person"],
     swimming: ["doing laps", "laps", "in the pool", "underwater"], swim: ["doing laps", "laps"],
-    swimmer: ["person", "guy", "man", "woman"], colours: ["colors", "paint"],
+    swimmer: ["person", "guy", "man"], colours: ["colors", "paint"],
     colors: ["colours", "paint"], happy: ["smiling", "joyful", "pleased"],
     sitting: ["seated"], standing: ["upright"], walking: ["strolling", "moving"],
     talking: ["speaking", "chatting"], looking: ["watching", "gazing"],

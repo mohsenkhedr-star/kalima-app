@@ -387,8 +387,8 @@
     // times a week after work gym every week three."
     [/^me (plan|want|need|like|go|come|think)\b/gi, "I $1", "في أول الجملة نقول I لا me (I plan to come)"],
     // Run 64: broken "Me can increase... but me want finish..." scored 100% called correct.
-    [/\bme (can|could|will|would|should|must|want|need|plan|like|think)\b/gi, "I $1", "الفاعل I لا me (I can / I want)"],
-    [/\bwant (finish|pay|buy|sell|go|come|start|stop|leave|stay|move|increase|reduce)\b/gi, "want to $1", "نقول want to finish — لا نحذف to بعد want"],
+    [/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am)\b/gi, "I $1", "الفاعل I لا me (I can / I want)"],
+    [/\bwant (finish|pay|buy|sell|go|come|start|stop|leave|stay|move|increase|reduce|do|sleep|rest|relax|learn|study|work)\b/gi, "want to $1", "نقول want to finish — لا نحذف to بعد want"],
     [/\bplan (come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to come — لا نحذف to"],
     [/\bafter work gym\b/gi, "after work", "نقول after work وحدها، أو at the gym بعدها بترتيب كامل"],
     [/\b(every week|every day|every month) (two|three|four|five|\d+)\.?\s*$/gi, "", "لا نكرر عدد المرات في آخر الجملة — three times a week تكفي"],
