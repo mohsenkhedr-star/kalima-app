@@ -300,6 +300,8 @@
               .replace(/\b(i am|you are|we are|they are) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hope to see"; })
               .replace(/\b(he is|she is) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see"; })
               .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
+              .replace(/\bdaily\b/g, "every day")
+              .replace(/\bif (i|you|he|she|we|they) (do not|does not) (hurry|get a move on),? (i|you|he|she|we|they) will (miss|not catch) the (bus|train|tram)\b/g, "if $1 hurry $4 will catch the $6") // run66 sibling
               .replace(/\bfor a decade\b/g, "for 10 years")
               .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
               .replace(/ {2,}/g, " ")
