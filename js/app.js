@@ -504,7 +504,8 @@
     "practise": "practice", "practises": "practices", "practised": "practiced", "practising": "practicing",
     "aluminium": "aluminum", "grey": "gray", "cheque": "check", "cheques": "checks",
     "kerb": "curb", "tyre": "tire", "tyres": "tires", "pyjamas": "pajamas",
-    "storey": "story", "storeys": "stories", "sceptic": "skeptic", "sceptical": "skeptical",
+    "storey": "story", "storeys": "stories", "sceptic": "skeptic", "sceptics": "skeptics",
+    "sceptical": "skeptical", "sceptically": "skeptically", "scepticism": "skepticism",
     "aeroplane": "airplane", "aeroplanes": "airplanes",
     "programme": "program", "programmes": "programs",
     "enrol": "enroll", "enrols": "enrolls", "enrolment": "enrollment", "enrolments": "enrollments",
@@ -630,6 +631,10 @@
                return ED_ADJ[w] ? m : p + " had " + w;
              });
     out = out.replace(/(\d),(\d)/g, "$1$2").replace(/(\d),(\d)/g, "$1$2");
+    // "short-listed" is the same word as "shortlisted" (bank audit
+    // 2026-12-27 Dictation 452 scored 87); hyphenated adjectives
+    // (cutting-edge) already split the same both ways.
+    out = out.replace(/\bshort[- ]listed\b/g, "shortlisted");
     // Bank audit 2026-12-26 (Dictation 1-50): equivalent time/currency
     // writings of the heard words scored 40-94 at word level ("half past
     // four" vs "4:30", "$20" vs "twenty dollars", "6.30" vs "six
@@ -894,7 +899,13 @@
     // "Summer days seem to last forever" (stored now «يبدو أن أيام
     // الصيف لا تنتهي أبدًا») — تحسها = يبدو, ما بتخلصش = لا تنتهي.
     "تحسها": "يبدو", "تحس": "يبدو", "بتخلصش": "تنتهي", "تخلصش": "تنتهي",
-    "بيخلصش": "ينتهي", "يخلصش": "ينتهي", "مابتخلصش": "تنتهي"
+    "بيخلصش": "ينتهي", "يخلصش": "ينتهي", "مابتخلصش": "تنتهي",
+    // Run 65: «الجنينة بتصحى وترجع لها الحياة في الربيع» rejected
+    // identically to the opposite for "The garden comes alive in
+    // spring" (stored «تنبض الحديقة بالحياة في الربيع») — جنينة =
+    // حديقة, بتصحى (wakes up) = تنبض بالحياة in Egyptian.
+    "جنينه": "حديقه", "الجنينه": "حديقه", "بتصحي": "تنبض",
+    "تصحي": "تنبض", "بيصحي": "ينبض", "يصحي": "ينبض"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -3004,7 +3015,7 @@
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=5.84").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.87").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=5.94").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

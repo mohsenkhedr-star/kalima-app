@@ -46,7 +46,7 @@
     "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is",
     "you've": "you have", "they've": "they have", "he'll": "he will", "she'll": "she will", "they'll": "they will",
     oclock: "o'clock", "o clock": "o'clock", enrolment: "enrollment", fulfil: "fulfill", fulfilment: "fulfillment",
-    manoeuvre: "maneuver", neighbourhood: "neighborhood", behavioural: "behavioral", paediatric: "pediatric", encyclopaedia: "encyclopedia", aeroplane: "airplane",
+    manoeuvre: "maneuver", sceptic: "skeptic", sceptics: "skeptics", sceptical: "skeptical", scepticism: "skepticism", neighbourhood: "neighborhood", behavioural: "behavioral", paediatric: "pediatric", encyclopaedia: "encyclopedia", aeroplane: "airplane",
     whilst: "while", amongst: "among" };
   var NUM_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000", million: "1000000",
     first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12", twentieth: "20", thirtieth: "30" };
@@ -6648,6 +6648,12 @@ var WRITING_HARD = [
           // equivalent writing, which scoreText canonicalises to 100)
           // is correct; 80-99 stays an encouraging partial score.
           if (item.type === "Dictation" && simScore >= 100) ok = true;
+          // Bank audit 2026-12-27 (Correct 1-150): a canonical-equivalent
+          // correction (digits for number words, contractions, $10)
+          // scored simScore 100 but ok stayed false, so feedback said
+          // "partial: 100%". scoreText 100 = same sentence; unchanged
+          // prompt was already zeroed above.
+          if (item.type === "Correct the Sentence" && simScore >= 100) ok = true;
           if (ok) simScore = 100;
           // Broken grammar must not earn high partial credit from word
           // overlap alone (human test 2026-12-18: "He not finish
