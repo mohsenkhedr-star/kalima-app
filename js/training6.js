@@ -1321,6 +1321,7 @@
               .replace(/\b(he is|she is) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see"; })
               .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
               .replace(/\bdaily\b/g, "every day")
+              .replace(/\b(i|you|we|they) (am|are) off to\b/g, function(m,p){return p+" will travel to";}).replace(/\b(he|she) is off to\b/g, "$1 will travel to").replace(/\bin the next (month|week|year)\b/g, "next $1") // run66 re-test off-to paraphrase 51%
               .replace(/\bif (i|you|he|she|we|they) (do not|does not) (hurry|get a move on),? (i|you|he|she|we|they) will (miss|not catch) the (bus|train|tram)\b/g, "if $1 hurry $4 will catch the $6") // run66 joint negation flip
               .replace(/\bfor a decade\b/g, "for 10 years")
               .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")

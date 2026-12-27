@@ -31,7 +31,7 @@
     return a;
   }
   function pickN(a, n) { return shuffle(a).slice(0, n); }
-  function shuffleDeranged(a) { var r, tries = 0; do { r = shuffle(a); tries++; } while (tries < 30 && a.length > 2 && r.every(function (x, i) { return x === a[i]; })); return r; }
+  function shuffleDeranged(a) { var r, tries = 0; do { r = shuffle(a); tries++; } while (tries < 30 && a.length > 2 && r.filter(function (x, i) { return x === a[i]; }).length > Math.floor(a.length / 2)); return r; } // audit 2026-12-28: also reject near-correct layouts (one swap) that reveal the order
   function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
   function norm(s) { return String(s || "").replace(/[\u2018\u2019\u02bc\u2032]/g, "'").toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim(); }
   function wordsOf(s) { return norm(s).split(" ").filter(Boolean); }
@@ -301,6 +301,7 @@
               .replace(/\b(he is|she is) hoping to (see|meet)\b/g, function (m, s) { return s.split(" ")[0] + " hopes to see"; })
               .replace(/\b(hope|hopes) to meet (you|him|her|them|us|me)\b/g, "$1 to see $2")
               .replace(/\bdaily\b/g, "every day")
+              .replace(/\b(i|you|we|they) (am|are) off to\b/g, function(m,p){return p+" will travel to";}).replace(/\b(he|she) is off to\b/g, "$1 will travel to").replace(/\bin the next (month|week|year)\b/g, "next $1") // run66 re-test off-to paraphrase 51%
               .replace(/\bif (i|you|he|she|we|they) (do not|does not) (hurry|get a move on),? (i|you|he|she|we|they) will (miss|not catch) the (bus|train|tram)\b/g, "if $1 hurry $4 will catch the $6") // run66 sibling
               .replace(/\bfor a decade\b/g, "for 10 years")
               .replace(/\b(he|she|they|we|i|you) (has|have) known (him|her|them|me|you|each other|one another|1 another)\b/g, "they have known each other")
