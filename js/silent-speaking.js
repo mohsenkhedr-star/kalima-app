@@ -198,7 +198,8 @@
     // very are separate basic errors.
     has(/\b(people|children|students|friends) they (eat|sit|stand|talk|play|work|look|smile|laugh|drink|read)\b/, "فاعل واحد يكفي: People eat together — لا نضيف they بعدها");
     has(/\btalk many\b/, "نقول talk a lot — لا talk many");
-    has(/\b(delicious|tasty|good|nice|beautiful) very\b/, "very قبل الصفة: very delicious — لا delicious very");
+    has(/\b(sleep|sleeps|slept) good\b/, "بعد الفعل نقول well لا good (sleep well)");
+    has(/\b(delicious|tasty|good|nice|beautiful|safe|quiet|happy|busy|clean) very\b/, "very قبل الصفة: very delicious — لا delicious very");
     has(/\bfood (delicious|tasty|good) (very|and)\b/, "نحتاج is: The food is delicious");
     return notes;
   }

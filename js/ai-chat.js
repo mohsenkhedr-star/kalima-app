@@ -485,7 +485,15 @@
     // Run 69: "It start last night after dinner eat me pain" scored 78%
     // and the correction read "It starts last night ... eat me pain".
     [/\b(it|he|she) (start|starts|begin|begins) (last night|yesterday|last week)\b/gi, function(m,p,v,t){return p+" "+(/^begin/.test(v.toLowerCase())?"began":"started")+" "+t;}, "مع last night/yesterday نستخدم الماضي: it started — لا it start/starts"],
-    [/\bafter (dinner|lunch|breakfast) eat me (pain|a pain|an ache)\b/gi, "after $1, and eating gave me $2", "نقول eating gave me pain — لا eat me pain"]
+    [/\bafter (dinner|lunch|breakfast) eat me (pain|a pain|an ache)\b/gi, "after $1, and eating gave me $2", "نقول eating gave me pain — لا eat me pain"],
+    // Run 72: broken "The area it is quiet generally and it is safe
+    // very at night, people they sleep good" scored 100% > fluent 71%.
+    [/\bthe (area|place|street|house|room|city|town|neighbourhood|neighborhood|park|school) it is\b/gi, "the $1 is", "فاعل واحد: The area is — لا نضيف it بعدها"],
+    [/\b(people|children|students|workers|neighbours|neighbors) they (sleep|live|work|play|walk|talk|eat|drink|go|come|stay|feel)\b/gi, "$1 $2", "فاعل واحد يكفي: People sleep — لا نضيف they بعدها"],
+    [/\b(woman|girl|mother|sister|teacher) she (is|was|works|lives|speaks|smiles|looks)\b/gi, "the $1 $2", "فاعل واحد: The woman is — لا نضيف she بعدها"],
+    [/\b(man|boy|father|brother) he (is|was|works|lives|speaks|smiles|looks)\b/gi, "the $1 $2", "فاعل واحد: The man is — لا نضيف he بعدها"],
+    [/\b(safe|quiet|nice|beautiful|delicious|tasty|happy|busy|clean|big|small|good) very\b/gi, "very $1", "very قبل الصفة: very safe — لا safe very"],
+    [/\b(sleep|sleeps|slept) good\b/gi, "$1 well", "بعد الفعل نقول well لا good (sleep well)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

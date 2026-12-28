@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=6.09").then(function (r) {
+    return fetch("data/training6.json?v=6.10").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -790,6 +790,14 @@
     has(/\bthis make\b/, "مع this الفعل يأخذ s: this makes");
     has(/\bmy time have\b/, "مع my time نقول has لا have");
     has(/\bbefore that is (good|fine|ok|okay)\b/, "نقول before that وحدها — لا before that is good");
+    // Run 72 sibling: double subjects + adjective-very + sleep good
+    // scored 100% in AI chat, above a fluent paraphrase.
+    has(/\bthe (area|place|street|house|room|city|town|neighbourhood|neighborhood|park|school) it is\b/, "فاعل واحد: The area is — لا نضيف it بعدها");
+    has(/\b(people|children|students|workers|neighbours|neighbors) they (sleep|live|work|play|walk|talk|eat|drink|go|come|stay|feel)\b/, "فاعل واحد يكفي: People sleep — لا نضيف they بعدها");
+    has(/\b(woman|girl|mother|sister) she (is|was|works|lives|speaks|smiles|looks)\b/, "فاعل واحد: The woman is — لا نضيف she بعدها");
+    has(/\b(man|boy|father|brother) he (is|was|works|lives|speaks|smiles|looks)\b/, "فاعل واحد: The man is — لا نضيف he بعدها");
+    has(/\b(safe|quiet|nice|beautiful|delicious|tasty|happy|busy|clean|big|small|good) very\b/, "very قبل الصفة: very safe — لا safe very");
+    has(/\b(sleep|sleeps|slept) good\b/, "بعد الفعل نقول well لا good (sleep well)");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
