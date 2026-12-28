@@ -60,6 +60,7 @@
     if (/ed$/.test(w)) out.push(w.slice(0,-2), w.slice(0,-1), w.slice(0,-2)+"ing", w.slice(0,-2)+"s");
     if (/e$/.test(w)) out.push(w.slice(0, -1) + "ing", w.slice(0, -1) + "ed");
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
+    if (/ies$/.test(w)) out.push(w.slice(0,-3)+"y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0,-2)); if (/s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0,-1)); // run67 plate/dish = plates/dishes
     // UK/US spelling folds
     if (/our$/.test(w)) out.push(w.replace(/our$/, "or"));
     if (/or$/.test(w)) out.push(w.replace(/or$/, "our"));

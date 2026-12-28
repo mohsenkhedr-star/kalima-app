@@ -915,7 +915,15 @@
     // «عطلة الصيف على الأبواب») — أجازة = عطلة, قربت = على الأبواب.
     "اجازه": "عطله", "الاجازه": "عطله", "قربت": "ابواب",
     "صيفي": "صيف", "صيفيه": "صيف", "خلاص": "تماما",
-    "قرب": "ابواب", "قريبه": "ابواب", "قريب": "ابواب"
+    "قرب": "ابواب", "قريبه": "ابواب", "قريب": "ابواب",
+    // Run 68: «النشرة بتقول إن الجو هيصفى على العصر» rejected for
+    // «تقول التوقعات إن الطقس سيتحسن بعد الظهر» — نشرة = forecast,
+    // هيصفى = will clear up, العصر = afternoon in Egyptian.
+    "نشره": "توقعات", "النشرة": "توقعات",
+    "بتقول": "تقول", "بيقول": "تقول",
+    "هيصفي": "سيتحسن", "هيصفى": "سيتحسن", "تصفي": "سيتحسن",
+    "يصفي": "سيتحسن", "يتحسن": "سيتحسن", "تحسن": "سيتحسن",
+    "هيتحسن": "سيتحسن", "اتحسن": "سيتحسن", "عصر": "ظهر", "العصر": "ظهر"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1046,7 +1054,11 @@
     var AR_OPPOSITES = [["نزل","وصل"],["انخفض","ارتفع"],["نزلت","وصلت"],["انخفضت","ارتفعت"],["بارد","حار"],["تلج","حار"],["ثلج","حار"],["بارد","ساخن"],["ساقع","ساخن"],["انتعاش","دفء"],["ابرد","دفء"],["ابرد","حار"],["زاد","قل"],["زادت","قلت"],["فتح","قفل"],["فتح","اغلق"],["دائما","ابدا"],["دايما","ابدا"],["هادي","عاصف"],["هدوء","عاصف"],["اظلم","اضاء"],["مظلم","اضاء"],["رجعت","انقطاع"],["اشتغلت","انقطاع"],["رجع","انقطاع"],
       // Run 57 re-test: «الربيع أسوأ وقت في السنة عندي» accepted for
       // المفضل (shared ربيع/وقت/سنة) — worst vs favourite is opposite.
-      ["اسوا","مفضل"],["اسوا","احلي"],["اكره","احب"],["اكره","مفضل"]];
+      ["اسوا","مفضل"],["اسوا","احلي"],["اكره","احب"],["اكره","مفضل"],
+      // Run 68: opposite «سيزداد سوءًا» accepted for «سيتحسن» on
+      // shared تقول/التوقعات/الطقس/الظهر alone.
+      ["سوء","سيتحسن"],["سيزداد","سيتحسن"],["يزداد","سيتحسن"],
+      ["يسوء","سيتحسن"],["سيتدهور","سيتحسن"],["تدهور","سيتحسن"]];
     function arHas(text, word) { return arContentWords(text).indexOf(arCanonWord(word)) !== -1; }
     for (var a = 0; a < answers.length; a++) {
       var seen = {}, total = 0, matched = 0;
@@ -1161,7 +1173,15 @@
           (w.length >= 4 && w.charAt(w.length - 1) === "ت" && ["وقت","بنت","صوت","موت","زيت","بيت"].indexOf(w) === -1);
         return isVerb && !storedContent[arCanonWord(w)];
       });
-      var sentenceOk = gCount < 4 || guessHasFunc || !storedHasFunc || verbNotStored || (guessHasVerb && matched / gCount >= 0.75);
+      // Run 68: salad «توقعات طقس بعد ظهر يتحسن» accepted — بعد alone
+      // counted as the sentence function word. A 4+ word guess whose
+      // only function words are بعد/قبل/عند/بين and with no dialect
+      // verb prefix (بتقول/هيصفى) is a keyword list, not a sentence.
+      var WEAK_FUNC = { "بعد":1, "قبل":1, "عند":1, "بين":1 };
+      var guessHasStrongFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w] && !WEAK_FUNC[w]; });
+      var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا)/.test(w) && w.length >= 4; });
+      var bareListAr = gCount >= 4 && storedHasFunc && !guessHasStrongFunc && !guessHasDialectVerb && !verbNotStored;
+      var sentenceOk = !bareListAr && (gCount < 4 || guessHasFunc || !storedHasFunc || verbNotStored || (guessHasVerb && matched / gCount >= 0.75));
       if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
@@ -3025,7 +3045,7 @@
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=5.84").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=5.94").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=6.02").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

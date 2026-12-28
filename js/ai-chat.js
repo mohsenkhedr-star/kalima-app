@@ -22,7 +22,7 @@
   // training6.js — contractions, UK/US spelling, number words vs digits
   // and possessives (mother's -> mother) all fold to one form, so a
   // genuinely correct answer is never marked wrong for its variant.
-  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", "i've": "i have", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will", "wasn't": "was not", "weren't": "were not", "hadn't": "had not", "mustn't": "must not", "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is", "you've": "you have", "they've": "they have", oclock: "o'clock", enrolment: "enrollment", fulfil: "fulfill", neighbourhood: "neighborhood", aeroplane: "airplane", whilst: "while", amongst: "among" };
+  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", "i've": "i have", "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would", "we'd": "we would", "they'd": "they would", "it'd": "it would", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will", "wasn't": "was not", "weren't": "were not", "hadn't": "had not", "mustn't": "must not", "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is", "you've": "you have", "they've": "they have", oclock: "o'clock", enrolment: "enrollment", fulfil: "fulfill", neighbourhood: "neighborhood", aeroplane: "airplane", whilst: "while", amongst: "among" };
   var NUM_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000", first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12", twentieth: "20", thirtieth: "30" };
   function foldWord(x) {
     if (SPELL_FOLD[x]) return SPELL_FOLD[x];
@@ -65,6 +65,7 @@
     if (/ed$/.test(w)) out.push(w.slice(0, -2), w.slice(0, -1), w.slice(0, -2) + "ing");
     if (/e$/.test(w)) out.push(w.slice(0, -1) + "ing", w.slice(0, -1) + "ed");
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
+    if (/ies$/.test(w)) out.push(w.slice(0, -3) + "y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0, -2)); if (/s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0, -1)); // run67 singular = plural
     return out;
   }
   var SYN = { "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], facial: ["facial treatment"], manicure: ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
@@ -207,7 +208,13 @@
     book: ["reserve", "arrange", "organise", "organize", "schedule"],
     reserve: ["book", "arrange", "schedule"],
     room: ["space"], "meeting room": ["meeting space"],
-    "conference room": ["meeting room", "meeting space"] };
+    "conference room": ["meeting room", "meeting space"],
+    "two tickets": ["pair of tickets", "a pair of tickets"], "2 tickets": ["pair of tickets"],
+    film: ["screening", "movie"], movie: ["screening", "film"], university: ["uni"],
+    card: ["id", "uni id", "student id"], every: ["everyone", "each", "all"],
+    // Run 69 P0: "I've got a sore tooth... it's been bothering me" scored 71% < broken 78%.
+    pain: ["sore", "ache", "aching", "hurts", "hurting", "bothering me", "bothering", "throbbing", "toothache"],
+    ache: ["sore", "pain", "hurts"], hurt: ["sore", "pain", "bothering me"] }; // run67+69 paraphrases
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -467,7 +474,11 @@
     // Run 66: "Me want say my skin is little sensitive and me prefer
     // natural product" 79% > fluent 47%, correction still broken.
     [/\b(is|are) little (sensitive|tired|hungry|busy|nervous|worried)\b/gi, "$1 a little $2", "نقول is a little sensitive — نحتاج a قبل little"],
-    [/\b(natural|organic|gentle) product\b/gi, "$1 products", "منتجات بصيغة الجمع: natural products"]
+    [/\b(natural|organic|gentle) product\b/gi, "$1 products", "منتجات بصيغة الجمع: natural products"],
+    // Run 69: "It start last night after dinner eat me pain" scored 78%
+    // and the correction read "It starts last night ... eat me pain".
+    [/\b(it|he|she) (start|starts|begin|begins) (last night|yesterday|last week)\b/gi, function(m,p,v,t){return p+" "+(/^begin/.test(v.toLowerCase())?"began":"started")+" "+t;}, "مع last night/yesterday نستخدم الماضي: it started — لا it start/starts"],
+    [/\bafter (dinner|lunch|breakfast) eat me (pain|a pain|an ache)\b/gi, "after $1, and eating gave me $2", "نقول eating gave me pain — لا eat me pain"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -671,13 +682,23 @@
                   .some(function (w) { return fragWords.indexOf(w) !== -1; });
               });
             }).length >= 1; // run64: fluent No-never sharing 1 group scored 14%
-          if (stanceNo) s = Math.max(s, 60);
-          if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
+          var oppSeat = /\b(middle|centre|center|not too close)\b/i.test(JSON.stringify(t.groups)) &&
+            /\b(very front|front row|right at the front|as close[^.]*as possible|closest to the screen)\b/i.test(text); // run67 sibling
+          // Run 69: opposite "No, cold drinks feel lovely and there is
+          // no pain at all" floored at 60 by stanceNo although the task
+          // requires confirming pain with cold drinks.
+          var oppPain = /\b(pain|hurt|hurts|ache|sore)\b/i.test(JSON.stringify(t.groups)) &&
+            /\b(no pain at all|no pain|does not hurt|doesn't hurt|feel(s)? lovely|feel(s)? fine|no ache)\b/i.test(text) &&
+            !/\bno pain\b/i.test(t.model);
+          if (stanceNo && !oppPain) s = Math.max(s, 60);
+          if (oppPain) s = Math.min(s, 35);
+          else if (oppSeat) s = Math.min(s, 25);
+          else if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
           else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";
-          fb.innerHTML = "<p>" + (frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : stanceNo ? "👍 إجابتك صحيحة لغويًا ومفهومة — لكن المطلوب في هذا التمرين أن تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
+          fb.innerHTML = "<p>" + (oppPain ? "⚠️ إجابتك عكس المطلوب في هذا الموقف: المطلوب تأكيد الألم لا نفيه. الأفضل تقول:" : oppSeat ? "⚠️ إجابتك عكس المطلوب: الأمام قريب من الشاشة، والمطلوب المنتصف. الأفضل تقول:" : negIntent ? "⚠️ إجابتك تنفي المطلوب بدل إتمامه — النقاط المنفية لا تُحتسب. الأفضل تقول:" : frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : stanceNo ? "👍 إجابتك صحيحة لغويًا ومفهومة — لكن المطلوب في هذا التمرين أن تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
             ' <b class="ltr" dir="ltr">' + esc(t.model) + "</b></p>" +
             (corr.notes.length ? "<p><b>جملتك بعد التصحيح:</b> <span class='ltr' dir='ltr'>" + esc(corr.corrected) + "</span><br><span class='muted'>" + esc(corr.notes.join(" · ")) + "</span></p>" : "") +
             (g.missed.length ? "<p><b>كلمات كان يجب أن تستخدمها:</b> <span class='ltr'>" + esc(g.missed.map(function (x) { return x.slice(0, 3).join(" / "); }).join(" · ")) + "</span></p>" : "") +

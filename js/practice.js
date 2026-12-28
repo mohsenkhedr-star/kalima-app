@@ -3233,6 +3233,37 @@ var WRITING_HARD = [
       if (revPairs >= 3) score = Math.min(score, 35);
       else if (revPairs === 2) score = Math.min(score, 65);
     }
+    // Run 68 P0: opposite summary ("Falling university costs free
+    // students from debt, ending debate...") scored 90% = correct
+    // paraphrases, Content "Good" — topic words all present, main
+    // direction reversed. In a summary (not an essay, where an
+    // opposite stance is allowed) an antonym of a source direction
+    // word, with the source word itself absent, reverses the meaning.
+    if (prompt.singleSentenceOk && promptText && n >= 8) {
+      var ANT_PAIRS = [["rising","falling"],["rise","fall"],["rises","falls"],["rose","fell"],
+        ["increasing","decreasing"],["increase","decrease"],["increased","decreased"],
+        ["growing","shrinking"],["growth","decline"],["higher","lower"],
+        ["improves","worsens"],["improved","worsened"],["better","worse"],["best","worst"],
+        ["success","failure"],["successful","unsuccessful"],["opens","closes"],["opened","closed"],
+        ["starts","ends"],["started","ended"],["allows","prevents"],["helps","harms"],
+        ["benefits","harms"],["safe","dangerous"],["healthy","unhealthy"],["clean","polluted"],
+        ["cheap","expensive"],["popular","unpopular"],["common","rare"],["easy","difficult"],
+        ["saves","wastes"],["save","waste"],["gains","loses"],["gain","loss"],["wins","loses"],
+        ["won","lost"],["available","unavailable"],["possible","impossible"]];
+      var srcSet = {}, ansSet = {};
+      wordsOf(norm(promptText)).forEach(function (w) { srcSet[w] = 1; });
+      wordsArr.forEach(function (w) { ansSet[w] = 1; });
+      var reversed = ANT_PAIRS.some(function (pr) {
+        return (srcSet[pr[0]] && ansSet[pr[1]] && !ansSet[pr[0]]) ||
+               (srcSet[pr[1]] && ansSet[pr[0]] && !ansSet[pr[1]]);
+      });
+      if (reversed) {
+        score = Math.min(score, 45);
+        contentScore = Math.min(contentScore, 30);
+        if (!errors.some(function (e) { return /انعكس/.test(e.ar); }))
+          errors.push({ ar: "انتبه: عكستَ اتجاه المعنى في النص (مثل rising بدل falling) — راجع اتجاه الفكرة الرئيسية.", en: "You reversed the direction of the text's meaning (e.g. falling for rising) — check the main idea's direction." });
+      }
+    }
     if (prompt.maxWords && n > prompt.maxWords * 1.5) {
       score = Math.min(score, Math.round(score * Math.max(0.55, prompt.maxWords * 1.5 / n)));
     }
@@ -6685,7 +6716,10 @@ var WRITING_HARD = [
                 (i === _w2.length - 1 && /^(a|an|the|and|or|but|is|are|was|were|has|have|in|on|at|to|from|by|of|for|with)$/.test(w)) ||
                 (/^(a|an|the)$/.test(w) && /^(is|are|was|were)$/.test(nx));
             });
-            if ((_w2.length >= 5 && _f2 / _w2.length < 0.15) || _scr) {
+            // Run 68 sibling: salad "she famous for songs her" — pronoun
+            // + adjective with no be-verb is a fragment, not a sentence.
+            var _frag = /^(i|he|she|it|we|they|you) (famous|happy|sad|ready|tired|hungry|angry|busy|late|early|good|bad|big|small|hot|cold|young|old|rich|poor|ill|sick|fine|well|right|wrong|sure|afraid|glad|sorry|proud|known|married|single|free|safe|careful|quiet|loud|strong|weak|fast|slow|easy|difficult|important|beautiful|pretty|nice|kind|clever|brave|shy|polite|rude)\b/.test(norm(v).trim());
+            if ((_w2.length >= 5 && _f2 / _w2.length < 0.15) || _scr || _frag) {
               simScore = Math.min(simScore, 25);
               csGrammar.push({ ar: "يبدو أن الإجابة قائمة كلمات بلا ترتيب — اكتب جملة كاملة بفاعل وفعل." });
             }

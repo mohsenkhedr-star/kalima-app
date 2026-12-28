@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=5.94").then(function (r) {
+    return fetch("data/training6.json?v=6.02").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -30,7 +30,7 @@
   // contractions, UK/US spelling and number words vs digits all fold
   // to one form, so a genuinely correct answer is never marked wrong
   // for its spelling variant (cannot = can't, two = 2, colour = color).
-  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", spelt: "spelled", "i've": "i have", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will", "wasn't": "was not", "weren't": "were not", "hadn't": "had not", "mustn't": "must not", "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is", "you've": "you have", "they've": "they have", "he'll": "he will", "she'll": "she will", "they'll": "they will", oclock: "o'clock", enrolment: "enrollment", fulfil: "fulfill", manoeuvre: "maneuver", sceptic: "skeptic", sceptics: "skeptics", sceptical: "skeptical", scepticism: "skepticism", neighbourhood: "neighborhood", aeroplane: "airplane", whilst: "while", amongst: "among" };
+  var SPELL_FOLD = { organise: "organize", organised: "organized", organisation: "organization", realise: "realize", recognised: "recognized", recognise: "recognize", behaviour: "behavior", favourite: "favorite", neighbour: "neighbor", neighbours: "neighbors", colour: "color", centre: "center", travelling: "traveling", travelled: "traveled", practise: "practice", licence: "license", cheque: "check", programme: "program", grey: "gray", learnt: "learned", spelt: "spelled", "i've": "i have", "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would", "we'd": "we would", "they'd": "they would", "it'd": "it would", "i'm": "i am", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "isn't": "is not", "aren't": "are not", "we've": "we have", "they're": "they are", "it's": "it is", "that's": "that is", "there's": "there is", "let's": "let us", "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not", "haven't": "have not", "hasn't": "has not", "you're": "you are", "we're": "we are", "i'll": "i will", "you'll": "you will", "we'll": "we will", "wasn't": "was not", "weren't": "were not", "hadn't": "had not", "mustn't": "must not", "he's": "he is", "she's": "she is", "here's": "here is", "what's": "what is", "who's": "who is", "you've": "you have", "they've": "they have", "he'll": "he will", "she'll": "she will", "they'll": "they will", oclock: "o'clock", enrolment: "enrollment", fulfil: "fulfill", manoeuvre: "maneuver", sceptic: "skeptic", sceptics: "skeptics", sceptical: "skeptical", scepticism: "skepticism", neighbourhood: "neighborhood", aeroplane: "airplane", whilst: "while", amongst: "among" };
   var NUM_WORDS = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000", first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10", eleventh: "11", twelfth: "12", twentieth: "20", thirtieth: "30" };
   var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, tour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, acre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
   function foldWord(x) {
@@ -77,6 +77,7 @@
     if (/ed$/.test(w)) out.push(w.slice(0,-2), w.slice(0,-1), w.slice(0,-2)+"ing");
     if (/e$/.test(w)) out.push(w.slice(0,-1)+"ing", w.slice(0,-1)+"ed");
     if (/y$/.test(w)) out.push(w.slice(0,-1)+"ies", w.slice(0,-1)+"ied");
+    if (/ies$/.test(w)) out.push(w.slice(0,-3)+"y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0,-2)); if (/s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0,-1)); // run67 singular plate/dish = plates/dishes
     return out;
   }
   // Synonym expansion (human test 2026-12-17): a paraphrase that covers
@@ -107,7 +108,7 @@
     "respect": ["respectful", "culture", "respectfully"],
     "smile": ["friendly", "kind", "warm"],
     "emergency": ["ill", "sick", "lost", "hospital", "police", "help", "urgent", "as soon as possible", "right away"],
-    "pain": ["hurts", "hurting", "aching", "ache", "throbbing", "sore", "toothache"],
+    "pain": ["hurts", "hurting", "aching", "ache", "throbbing", "sore", "toothache", "bothering me", "bothering"],
     "tooth": ["teeth", "dental", "dentist"],
     "appointment": ["see someone", "see the dentist", "see a dentist", "come in", "fit me in", "slot"],
     "urgent": ["as soon as possible", "right away", "emergency", "today"],
@@ -527,8 +528,11 @@
     "habits": ["habit", "change how we travel", "travel habits", "journeys that matter"],
     // Run 62: phone paraphrase "reserve a meeting space for Thursday" 57%.
     "reserve": ["book", "arrange", "schedule"], "room": ["space"],
-    "meeting room": ["meeting space"], "conference room": ["meeting room", "meeting space"]
-  };
+    "meeting room": ["meeting space"], "conference room": ["meeting room", "meeting space"],
+    "two tickets": ["pair of tickets", "a pair of tickets"], "2 tickets": ["pair of tickets"],
+    "film": ["screening", "movie"], "movie": ["screening", "film"], "university": ["uni"],
+    "card": ["id", "uni id", "student id"], "every": ["everyone", "each", "all"]
+  }; // run67 pair/screening/uni paraphrases
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
   // want express delivery because it is not urgent" scored 100%,
@@ -982,10 +986,20 @@
           // negated word. Cap it unless the task itself is to cancel.
           var negIntent = (/\bnothing (we|i|you) can do\b|\bthere is nothing\b|\bno way to (help|improve)\b|\b(do not|don't|dont|not) want\b|\bcancell?ing\b|\bcancel (everything|it|the|my)\b|\b(do not|don't|dont|please do not) (explain|help|tell|show|send|book|order|make|give|call)\b/i.test(text)) &&
             !/cancel|do not want|don't want|do not (explain|help|tell|show|send|book|order|make|give|call)/i.test(t.model);
+          // Run 67: opposite "seats right at the very front, as close
+          // as possible" scored 56% > valid paraphrase 42% — front is
+          // the opposite of the requested middle/not-too-close.
+          var oppSeat = /\b(middle|centre|center|not too close)\b/i.test(JSON.stringify(t.groups)) &&
+            /\b(very front|front row|right at the front|as close[^.]*as possible|closest to the screen)\b/i.test(text);
+          var oppPain = /\b(pain|hurt|hurts|ache|sore)\b/i.test(JSON.stringify(t.groups)) &&
+            /\b(no pain at all|no pain|does not hurt|doesn't hurt|feel(s)? lovely|feel(s)? fine|no ache)\b/i.test(text) &&
+            !/\bno pain\b/i.test(t.model); // run69 sibling
+          if (oppPain) s = Math.min(s, 35);
+          if (oppSeat) s = Math.min(s, 25);
           if (negIntent) s = Math.min(s, 25);
           else if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
-          else if (g.ratio === 1) s = Math.max(s, 95); // whole task done cleanly
+          else if (g.ratio === 1 && !oppPain && !oppSeat) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
           // Run 61: a low score said "could you say it another way?"
           // then advanced anyway, skipping the failed step. Give one
@@ -994,7 +1008,7 @@
           if (!retrying) scores.push(s); else retried[turn] = true;
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : " — أكملتَ المهمة كلها، أحسنت!") +
+            (oppSeat ? ' — ⚠️ إجابتك عكس المطلوب: طلبتَ مقاعد في الأمام قريبة من الشاشة، والمطلوب في المنتصف ليست قريبة جدًّا' : negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : (turn < sc.turns.length - 1 ? " — أحسنت، أكملتَ هذه الخطوة! كمّل الحوار." : " — أكملتَ المهمة كلها، أحسنت!")) +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           if (retrying) {
@@ -1332,6 +1346,14 @@
               .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) ([a-z]+) player\b/g, "$1 plays $4 well")
               .replace(/\b(i am|you are|we are|they are) an? (very |really )?(good|excellent|great) ([a-z]+) players?\b/g, function (m, s, adv, adj, sport) { return s.split(" ")[0] + " play " + sport + " well"; })
               .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) player of ([a-z]+)\b/g, "$1 plays $4 well")
+              // Run 68 P0: "Her songs have made her famous" 11% for
+              // "She is famous for her songs" — causative restructuring
+              // is the same correction. Also became-famous-through /
+              // famous-because-of forms.
+              .replace(/\b(her|his|their|my|your) ([a-z]+) (have|has|had) made (her|him|them|me|you) famous\b/g, function (m, poss, noun, hv, obj) { return ({ her: "she", him: "he", them: "they", me: "i", you: "you" })[obj] + " is famous for " + poss + " " + noun; })
+              .replace(/\b(her|his|their|my|your) ([a-z]+) made (her|him|them|me|you) famous\b/g, function (m, poss, noun, obj) { return ({ her: "she", him: "he", them: "they", me: "i", you: "you" })[obj] + " is famous for " + poss + " " + noun; })
+              .replace(/\b(i|you|he|she|we|they) (became|becomes|become|got|gets) famous (through|because of|for) (her|his|their|my|your) ([a-z]+)\b/g, "$1 is famous for $4 $5")
+              .replace(/\b(i|you|he|she|we|they) (am|is|are|was|were) famous because of (her|his|their|my|your) ([a-z]+)\b/g, "$1 is famous for $3 $4")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1468,6 +1490,13 @@
                 (i === toks50.length - 1 && (PREP50[w] || /^(a|an|the|and|or|but|is|are|was|were|has|have)$/.test(w))) ||
                 (/^(a|an|the)$/.test(w) && /^(is|are|was|were)$/.test(nx || ""));
             });
+            // Run 68: salad "she famous for songs her" scored 44% above
+            // the correct restructuring at 11% — pronoun + adjective
+            // with no be-verb is a fragment, not a sentence.
+            if (/^(i|he|she|it|we|they|you) (famous|happy|sad|ready|tired|hungry|angry|busy|late|early|good|bad|big|small|hot|cold|young|old|rich|poor|ill|sick|fine|well|right|wrong|sure|afraid|glad|sorry|proud|known|married|single|free|safe|careful|quiet|loud|strong|weak|fast|slow|easy|difficult|important|beautiful|pretty|nice|kind|clever|brave|shy|polite|rude)\b/.test(nt.trim())) {
+              gramWarn.push("ناقص فعل be قبل الصفة: she is famous — لا نقول she famous.");
+              score = Math.min(score, 25);
+            }
             if (scramble50) {
               gramWarn.push("إجابتك قائمة كلمات بترتيب مكسور لا جملة — اكتب جملة كاملة بفاعل وفعل.");
               score = Math.min(score, 25);
@@ -1526,7 +1555,12 @@
           var key = shuffled.map(function (x) { return x.i; }).join(",");
           var speakers = shuffled.map(function (x) { return String(x.l).slice(0, 2); }).join("");
           var grouped = /^(A:)+(B:)+$/.test(speakers) || /^(B:)+(A:)+$/.test(speakers);
-          if (!shuffled.every(function (x, i) { return x.i === i; }) && !grouped && key !== prevOrder) break;
+          // Audit 2026-12-28 fairness: a near-correct layout (one swap,
+          // >half the lines already in place) reveals the answer — the
+          // exam shuffleDeranged already rejects it; reject it here too.
+          var inPlace0 = shuffled.filter(function (x, i) { return x.i === i; }).length;
+          var nearCorrect = inPlace0 > Math.floor(shuffled.length / 2);
+          if (!shuffled.every(function (x, i) { return x.i === i; }) && !grouped && !nearCorrect && key !== prevOrder) break;
           shuffled = shuffle(shuffled);
         }
         draw._prev = shuffled.map(function (x) { return x.i; }).join(",");
