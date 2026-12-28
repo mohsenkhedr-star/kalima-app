@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-29-01",
+  "date": "2026-12-29",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Australian expert warns shoppers as big retailers expand AI use",
+  "headlineAr": "خبير أسترالي يحذّر المتسوقين مع توسّع كبار تجار التجزئة في استخدام الذكاء الاصطناعي",
+  "summaryEn": "An Australian technology expert says big retailers will use artificial intelligence in new ways, and shoppers need to know how to stay safe. A wave of cyberattacks and data breaches during the Christmas period has raised questions about the private details that shops ask customers to hand over.",
+  "summaryAr": "يقول خبير تكنولوجيا أسترالي إن كبار تجار التجزئة سيستخدمون الذكاء الاصطناعي بطرق جديدة، وإن على المتسوقين أن يعرفوا كيف يحافظون على سلامتهم. وقد أثارت موجة من الهجمات الإلكترونية وتسريبات البيانات خلال فترة عيد الميلاد أسئلة حول التفاصيل الخاصة التي تطلب المتاجر من العملاء تقديمها.",
+  "phrases": [
+   {
+    "ar": "تسريب البيانات",
+    "en": "data breach",
+    "note": "When private computer information is stolen or seen by people who should not have it."
+   },
+   {
+    "ar": "يقدّم أو يسلّم",
+    "en": "to hand over",
+    "note": "To give something to another person or organisation."
+   },
+   {
+    "ar": "يسلّط الضوء على",
+    "en": "to turn the spotlight on",
+    "note": "To make people pay attention to a problem or subject."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/news/cyber-security/australian-tech-expert-predicts-evolution-of-ai-use-by-big-retailers-and-how-shoppers-can-remain-safe-c-23346497"
+ },
+ {
+  "id": "NEWS-2026-12-29-02",
+  "date": "2026-12-29",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Trump will not sign bill for tight limits on AI chip exports",
+  "headlineAr": "ترامب لن يوقّع مشروع قانون يفرض قيودًا مشددة على صادرات رقائق الذكاء الاصطناعي",
+  "summaryEn": "President Donald Trump says he will not sign a bill that puts tight limits on exports of artificial intelligence chips. He said the bill would damage the relationship between the United States and China, but he will still allow it to move forward without his signature.",
+  "summaryAr": "يقول الرئيس دونالد ترامب إنه لن يوقّع مشروع قانون يفرض قيودًا مشددة على صادرات رقائق الذكاء الاصطناعي. وقال إن مشروع القانون سيضر بالعلاقة بين الولايات المتحدة والصين، لكنه سيسمح له مع ذلك بالمضي قدمًا من دون توقيعه.",
+  "phrases": [
+   {
+    "ar": "قيود مشددة",
+    "en": "tight limits",
+    "note": "Strict rules that control how much of something is allowed."
+   },
+   {
+    "ar": "الصادرات",
+    "en": "exports",
+    "note": "Goods that a country sells to other countries."
+   },
+   {
+    "ar": "يمضي قدمًا",
+    "en": "to move forward",
+    "note": "To continue to the next stage."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-29-03",
+  "date": "2026-12-29",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Putin admits missile entered Finland and blames technical fault",
+  "headlineAr": "بوتين يعترف بدخول صاروخ إلى فنلندا ويلوم عطلًا فنيًا",
+  "summaryEn": "Russian President Vladimir Putin has admitted that a missile entered Finland and blamed a technical fault. Finland said it shot down a Kh-101 cruise missile in its airspace on 23 December, and Putin told Finland's president by phone that he regretted the airspace violation.",
+  "summaryAr": "اعترف الرئيس الروسي فلاديمير بوتين بأن صاروخًا دخل فنلندا، وألقى باللوم على عطل فني. وقالت فنلندا إنها أسقطت صاروخ كروز من طراز Kh-101 في مجالها الجوي في 23 ديسمبر، وقال بوتين لرئيس فنلندا عبر الهاتف إنه يأسف لانتهاك المجال الجوي.",
+  "phrases": [
+   {
+    "ar": "المجال الجوي",
+    "en": "airspace",
+    "note": "The air above a country, which that country controls."
+   },
+   {
+    "ar": "عطل فني",
+    "en": "technical fault",
+    "note": "A problem with a machine or system."
+   },
+   {
+    "ar": "يأسف",
+    "en": "to regret",
+    "note": "To feel sorry about something that happened."
+   }
+  ],
+  "sourceName": "Channel NewsAsia",
+  "sourceCountry": "سنغافورة",
+  "sourceUrl": "https://www.channelnewsasia.com/world/russias-putin-admits-finland-missile-incursion-blames-technical-fault-6740201"
+ },
+ {
+  "id": "NEWS-2026-12-29-04",
+  "date": "2026-12-29",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Thailand's Supreme Court suspends 25 senators in vote-rigging case",
+  "headlineAr": "المحكمة العليا في تايلاند توقف 25 عضوًا في مجلس الشيوخ في قضية تزوير أصوات",
+  "summaryEn": "Thailand's Supreme Court has suspended 25 senators in a case about alleged vote-rigging. The Election Commission accused 77 people of working together to buy and rig votes in the Senate election of 2024.",
+  "summaryAr": "أوقفت المحكمة العليا في تايلاند 25 عضوًا في مجلس الشيوخ في قضية تتعلق بتزوير مزعوم للأصوات. واتهمت لجنة الانتخابات 77 شخصًا بالعمل معًا لشراء الأصوات وتزويرها في انتخابات مجلس الشيوخ عام 2024.",
+  "phrases": [
+   {
+    "ar": "يوقف عن العمل مؤقتًا",
+    "en": "to suspend",
+    "note": "To stop someone from doing their job for a period of time."
+   },
+   {
+    "ar": "مزعوم",
+    "en": "alleged",
+    "note": "Said to have happened, but not yet proved."
+   },
+   {
+    "ar": "تزوير الأصوات",
+    "en": "vote-rigging",
+    "note": "Dishonestly changing the result of an election."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-29-05",
+  "date": "2026-12-29",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Bayer resumes free early access to cancer drugs in the UK",
+  "headlineAr": "شركة باير تستأنف إتاحة أدوية السرطان مبكرًا ومجانًا في بريطانيا",
+  "summaryEn": "The drug company Bayer will start accepting new patients again on a scheme that gives free early access to some cancer medicines in the United Kingdom. The decision follows a government tax change in October, so that value added tax is no longer charged on medicines donated free of charge.",
+  "summaryAr": "ستبدأ شركة الأدوية باير في قبول مرضى جدد مرة أخرى في برنامج يتيح الوصول المبكر والمجاني إلى بعض أدوية السرطان في المملكة المتحدة. ويأتي القرار بعد تغيير حكومي في الضرائب في أكتوبر، بحيث لم تعد ضريبة القيمة المضافة تُفرض على الأدوية المتبرع بها مجانًا.",
+  "phrases": [
+   {
+    "ar": "الوصول المبكر",
+    "en": "early access",
+    "note": "Being allowed to use something before most other people."
+   },
+   {
+    "ar": "مجانًا",
+    "en": "free of charge",
+    "note": "Without paying any money."
+   },
+   {
+    "ar": "يستأنف",
+    "en": "to resume",
+    "note": "To start again after a pause."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma"
+ },
+ {
+  "id": "NEWS-2026-12-29-06",
+  "date": "2026-12-29",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Alcohol-related liver disease rises sharply in over-60s in England",
+  "headlineAr": "ارتفاع حاد في أمراض الكبد المرتبطة بالكحول لدى من تجاوزوا الستين في إنجلترا",
+  "summaryEn": "Alcohol-related liver disease is rising sharply among people over 60 in England, and more of them need hospital care. New analysis from the National Health Service shows that treatment for this age group has risen by more than a third since before the pandemic.",
+  "summaryAr": "ترتفع أمراض الكبد المرتبطة بالكحول بشدة بين الأشخاص الذين تجاوزوا سن الستين في إنجلترا، ويحتاج عدد أكبر منهم إلى رعاية في المستشفى. ويُظهر تحليل جديد من هيئة الخدمات الصحية الوطنية أن علاج هذه الفئة العمرية ارتفع بأكثر من الثلث منذ ما قبل الجائحة.",
+  "phrases": [
+   {
+    "ar": "مرض الكبد",
+    "en": "liver disease",
+    "note": "An illness that damages the liver, an important organ in the body."
+   },
+   {
+    "ar": "الرعاية في المستشفى",
+    "en": "hospital care",
+    "note": "Medical treatment given in a hospital."
+   },
+   {
+    "ar": "بأكثر من الثلث",
+    "en": "by more than a third",
+    "note": "An increase of over 33 percent."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-29-07",
+  "date": "2026-12-29",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Women compete in Four Hills ski jumping for the first time",
+  "headlineAr": "النساء يتنافسن في القفز التزلجي ببطولة التلال الأربعة لأول مرة",
+  "summaryEn": "Women are competing in the Four Hills ski jumping tournament for the first time in its history. The 75th edition of the tournament features women jumping alongside the men, but the prize money offered to the women is only a fraction of what the men can earn.",
+  "summaryAr": "تتنافس النساء في بطولة التلال الأربعة للقفز التزلجي لأول مرة في تاريخها. وتشهد النسخة الخامسة والسبعون من البطولة قفز النساء إلى جانب الرجال، لكن الجوائز المالية المعروضة على النساء لا تمثل إلا جزءًا صغيرًا مما يمكن أن يكسبه الرجال.",
+  "phrases": [
+   {
+    "ar": "لأول مرة",
+    "en": "for the first time",
+    "note": "Happening now, and never before."
+   },
+   {
+    "ar": "الجوائز المالية",
+    "en": "prize money",
+    "note": "Money given to the winners of a competition."
+   },
+   {
+    "ar": "جزء صغير من",
+    "en": "a fraction of",
+    "note": "Only a small part of a larger amount."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/four-hills-tournament-women-jump-for-the-first-time/a-80308229?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-29-08",
+  "date": "2026-12-29",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Boxing Day Test day three brings history and old memories",
+  "headlineAr": "اليوم الثالث من مباراة بوكسينغ داي للكريكيت يجلب التاريخ والذكريات القديمة",
+  "summaryEn": "Day three of the Boxing Day Test between Australia and New Zealand brought unusual moments for cricket fans. Tom Blundell made history by raising an unwashed towel, while the Beige Brigade supporters remembered an old trans-Tasman injustice and drank in the name of a wronged countryman.",
+  "summaryAr": "جلب اليوم الثالث من مباراة بوكسينغ داي للكريكيت بين أستراليا ونيوزيلندا لحظات غير عادية لمشجعي الكريكيت. فقد صنع توم بلانديل التاريخ برفع منشفة غير مغسولة، بينما تذكّر مشجعو فريق بيج بريغيد ظلمًا قديمًا عبر بحر تسمان وشربوا باسم مواطن تعرّض للظلم.",
+  "phrases": [
+   {
+    "ar": "يصنع التاريخ",
+    "en": "to make history",
+    "note": "To do something important that people will remember."
+   },
+   {
+    "ar": "باسم",
+    "en": "in the name of",
+    "note": "To honour or remember a person."
+   },
+   {
+    "ar": "ظلم",
+    "en": "an injustice",
+    "note": "Unfair treatment of a person or group."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-28/quick-hits-australia-new-zealand-boxing-day-test-day-three/107534822"
+ },
+ {
+  "id": "NEWS-2026-12-29-09",
+  "date": "2026-12-29",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "British couple jailed in Iran appeal for help to win release",
+  "headlineAr": "زوجان بريطانيان مسجونان في إيران يناشدان المساعدة لنيل الحرية",
+  "summaryEn": "A British couple on hunger strike in an Iranian prison have appealed for international help to secure their release. Craig and Lindsay Foreman were arrested during a round-the-world motorcycle trip, and their letter was also signed by two other foreign detainees, Turkish aid worker Serkan Eren and German documentary filmmaker Bastian Brusecke.",
+  "summaryAr": "ناشد زوجان بريطانيان مضربان عن الطعام في سجن إيراني الحصول على مساعدة دولية لضمان إطلاق سراحهما. وقد اعتُقل كريغ وليندسي فورمان خلال رحلة حول العالم بالدراجة النارية، ووقّع رسالتهما أيضًا محتجزَان أجنبيان آخران، هما عامل الإغاثة التركي سيركان إرين وصانع الأفلام الوثائقية الألماني باستيان بروسيكه.",
+  "phrases": [
+   {
+    "ar": "إضراب عن الطعام",
+    "en": "hunger strike",
+    "note": "Refusing to eat as a form of protest."
+   },
+   {
+    "ar": "يضمن إطلاق سراحهم",
+    "en": "to secure their release",
+    "note": "To succeed in getting prisoners freed."
+   },
+   {
+    "ar": "محتجز",
+    "en": "detainee",
+    "note": "A person who is kept in prison or by the authorities."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/world/middle-east/article/3379600/british-couple-jailed-iran-appeal-international-help-secure-their-release"
+ },
+ {
+  "id": "NEWS-2026-12-29-10",
+  "date": "2026-12-29",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Queensland pitch drop experiment reaches its 100th anniversary",
+  "headlineAr": "تجربة قطرة القطران في كوينزلاند تصل إلى ذكراها المئوية",
+  "summaryEn": "The Queensland pitch drop experiment has reached its 100th anniversary, after running continuously since 1927. The very slow science experiment continues to fascinate its fans, even though waiting for a drop to fall can also frustrate them.",
+  "summaryAr": "وصلت تجربة قطرة القطران في كوينزلاند إلى ذكراها المئوية، بعد أن استمرت من دون توقف منذ عام 1927. وما تزال هذه التجربة العلمية البطيئة جدًا تثير إعجاب متابعيها، رغم أن انتظار سقوط قطرة قد يصيبهم أيضًا بالإحباط.",
+  "phrases": [
+   {
+    "ar": "ذكرى سنوية",
+    "en": "anniversary",
+    "note": "The date on which an event happened in an earlier year."
+   },
+   {
+    "ar": "باستمرار من دون توقف",
+    "en": "continuously",
+    "note": "Without stopping."
+   },
+   {
+    "ar": "يثير الإعجاب الشديد",
+    "en": "to fascinate",
+    "note": "To interest someone very much."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/28/science/queensland-pitch-drop-100-anniversary.html"
+ }
+]
