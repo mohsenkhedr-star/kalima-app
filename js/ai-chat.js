@@ -295,6 +295,13 @@
 
   /* ---- common-error correction engine: fixes the student's own sentence ---- */
   var RULES = [
+    // Run 71: correction of "Man I visit he smile and say my visit
+    // best day in his week, this make me feel my time have real
+    // value" was itself ungrammatical.
+    [/\bman i visit he (smile|smiles) and (say|says)\b/gi, "The man I visit smiles and says", "فاعل واحد: The man I visit smiles — لا نضيف he بعدها"],
+    [/\bmy visit best day\b/gi, "my visit is the best day", "نحتاج is قبل the best day: my visit is the best day"],
+    [/\bthis make me feel\b/gi, "this makes me feel", "مع this الفعل يأخذ s: this makes me feel"],
+    [/\bmy time have\b/gi, "my time has", "مع my time نقول has لا have"],
     // Run 24: "He doesn't could reads…" correction stayed ungrammatical.
     [/\b(doesn't|does not|don't|do not|didn't|did not) could\b/gi, "could not", "النفي من could هو could not — لا نقول doesn't could"],
     [/\b(doesn't|does not|don't|do not|didn't|did not) (can|will|would|should|must|may|might)\b/gi, function(m,a,v){return ({can:"cannot",will:"will not",would:"would not",should:"should not",must:"must not",may:"may not",might:"might not"})[v.toLowerCase()];}, "النفي يلحق الفعل المساعد نفسه: cannot / will not — لا نقول doesn't can"],
@@ -488,6 +495,13 @@
     out = out.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) (\w+)/gi, function (m) {
       protectedSpans.push(m); return "\u0001" + (protectedSpans.length - 1) + "\u0002";
     });
+    out = out.replace(/\bthis make me feel\b/gi, "this makes me feel"); // run71 before protection below
+    // Run 71: causative/perception "makes me feel / let me go / saw
+    // me leave" is correct — me is object there, not subject; the
+    // me-as-subject rule mangled it to "makes I feel".
+    out = out.replace(/\b(makes?|made|lets?|helps?|helped|saw|see|sees|heard|hear|hears|watched|watch|watches) me (\w+)/gi, function (m) {
+      protectedSpans.push(m); return "\u0001" + (protectedSpans.length - 1) + "\u0002";
+    });
     // Run 54: "I walks on the trails, takes photos..., and eats..."
     // only walks was corrected; coordinated verb-s after comma/and
     // with I as subject are the same error.
@@ -650,7 +664,8 @@
             (!/\b(what|where|when|who|whom|which|how|as) [a-z]+( [a-z]+){0,3} (is|are) $/.test(fragJoined) && /( is| are) $/.test(fragJoined))) ||
             /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" ")) ||
             /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so)\b/.test(fragJoined) ||
-            /\bbecause (job|work|money|time|school|family) $/.test(fragJoined);
+            /\bbecause (job|work|money|time|school|family) $/.test(fragJoined) ||
+            /\b(what|where|when|who|how|why) (do|does|did|is|are|was|were) $/.test(fragJoined); // run71 salad "…good people what do" 91%
           var frag = fragBrokenOrder || (fragWords.length >= 4 && fragWords.length < 7 && fragRatio === 0) || (fragWords.length >= 7 && fragSentences < 2 &&
             fragRatio < 0.22 &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
@@ -690,7 +705,11 @@
           var oppPain = /\b(pain|hurt|hurts|ache|sore)\b/i.test(JSON.stringify(t.groups)) &&
             /\b(no pain at all|no pain|does not hurt|doesn't hurt|feel(s)? lovely|feel(s)? fine|no ache)\b/i.test(text) &&
             !/\bno pain\b/i.test(t.model);
-          if (stanceNo && !oppPain) s = Math.max(s, 60);
+          var oppNeed = /\b(i|we) need\b/i.test(t.model) &&
+            /\b(do not|don't|dont|does not|doesn't) need\b/i.test(text) &&
+            !/\b(do not|don't|dont) need\b/i.test(t.model); // run71 sibling
+          if (stanceNo && !oppPain && !oppNeed) s = Math.max(s, 60);
+          if (oppNeed) s = Math.min(s, 25);
           if (oppPain) s = Math.min(s, 35);
           else if (oppSeat) s = Math.min(s, 25);
           else if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap

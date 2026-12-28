@@ -193,6 +193,13 @@
     has(/\b(background|foreground) in (see|look)\b/, "نقول in the background you can see — رتّب الجملة بفاعل وفعل");
     has(/\b(see|look) can you\b/, "الترتيب الصحيح you can see — لا نقول see can you");
     has(/\b(worker|workers) (construction|building) (yellow|orange|they|he|she)\b/, "رتب الجملة: construction workers are wearing… — لا تكدّس الأسماء بلا فعل");
+    // Run 71: broken café answer 74% ≈ fluent 76%, fluency 88% —
+    // only they-is fired. Double subject / talk many / delicious
+    // very are separate basic errors.
+    has(/\b(people|children|students|friends) they (eat|sit|stand|talk|play|work|look|smile|laugh|drink|read)\b/, "فاعل واحد يكفي: People eat together — لا نضيف they بعدها");
+    has(/\btalk many\b/, "نقول talk a lot — لا talk many");
+    has(/\b(delicious|tasty|good|nice|beautiful) very\b/, "very قبل الصفة: very delicious — لا delicious very");
+    has(/\bfood (delicious|tasty|good) (very|and)\b/, "نحتاج is: The food is delicious");
     return notes;
   }
   // Token/word-boundary matching only: a keyword counts as a whole
@@ -302,7 +309,7 @@
     if (grammarCap !== null) score = Math.min(score, grammarCap);
     if (fragment) score = Math.min(score, 25); // run46: align salad cap
     return { score: score, grammarCap: grammarCap, fragment: fragment, content: Math.round(effContent * 100),
-             fluency: Math.round(fluency * (0.3 + 0.7 * content) * 100),
+             fluency: Math.min(grammarCap === null ? 100 : grammarCap, Math.round(fluency * (0.3 + 0.7 * content) * 100)), // run71 fluency display cannot exceed grammar cap
              range: Math.round(range * 100), hit: hit, hitLabels: hitLabels, missed: missed, words: words.length,
              grammar: gNotes };
   }

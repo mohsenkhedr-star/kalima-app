@@ -676,6 +676,7 @@
     // "How long does it take?" is CORRECT — an auxiliary before the pronoun
     // means the base verb is right; blank those out before the s-rule check.
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
+    t = t.replace(/\b(makes?|made|lets?|helps?|helped|saw|see|sees|heard|hear|hears|watched|watch|watches) me \w+/g, " causative "); // run71 makes me feel is correct
     // Run 48: compound subject "a boy and girl are…" is CORRECT plural —
     // the singular-noun+are rule below falsely flagged "girl are" and
     // capped a correct paraphrase. Blank compound "X and Y are" first.
@@ -784,6 +785,10 @@
     has(/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am)\b/, "الفاعل I لا me (I can / I want)"); // run64 sibling
     has(/\bplan (retire|work|move|study|travel|save|buy|sell|leave|stay|come|go|visit|join|start)\b/, "نقول plan to retire — لا نحذف to بعد plan");
     has(/\band maybe (work|go|come|stay|move|study|travel)\b/, "نقول and I might work — maybe وحدها لا تكفي فاعلًا وفعلًا");
+    has(/\b(man|woman|boy|girl) i (visit|see|help|meet) (he|she) \b/, "فاعل واحد: The man I visit smiles — لا نضيف he بعدها"); // run71
+    has(/\bmy (visit|day|work|time) (best|good|great) (day|time)\b/, "نحتاج is: my visit is the best day");
+    has(/\bthis make\b/, "مع this الفعل يأخذ s: this makes");
+    has(/\bmy time have\b/, "مع my time نقول has لا have");
     has(/\bbefore that is (good|fine|ok|okay)\b/, "نقول before that وحدها — لا before that is good");
     return notes;
   }
@@ -829,7 +834,8 @@
         // = correct paraphrase. Modal+subject inversion mid-sentence
         // and because + bare noun at the end are broken order.
         /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so) \b/.test(joined) ||
-        /\bbecause (job|work|money|time|school|family) $/.test(joined))
+        /\bbecause (job|work|money|time|school|family) $/.test(joined) ||
+        /\b(what|where|when|who|how|why) (do|does|did|is|are|was|were) $/.test(joined)) // run71 sibling
       return "ترتيب الكلمات مكسور — الجملة الإنجليزية تبدأ بفاعل ثم فعل (The team has finished the first phase)، والكلمات الصحيحة بترتيب خاطئ لا تُحتسب إجابة صحيحة.";
     // Run 36: "salary less hundred pounds no payslip me not receive"
     // (phone, 44%) and "children me no sleep sound go bedroom them
@@ -994,6 +1000,13 @@
           var oppPain = /\b(pain|hurt|hurts|ache|sore)\b/i.test(JSON.stringify(t.groups)) &&
             /\b(no pain at all|no pain|does not hurt|doesn't hurt|feel(s)? lovely|feel(s)? fine|no ache)\b/i.test(text) &&
             !/\bno pain\b/i.test(t.model); // run69 sibling
+          // Run 71: task "No, I need a small tank and fish food" —
+          // opposite "Yes, I already have a big tank… I don't need
+          // anything else" scored 68% and script advanced.
+          var oppNeed = /\b(i|we) need\b/i.test(t.model) &&
+            /\b(do not|don't|dont|does not|doesn't) need\b|\balready have\b[^.]*\b(do not|don't|dont) need\b/i.test(text) &&
+            !/\b(do not|don't|dont) need\b/i.test(t.model);
+          if (oppNeed) s = Math.min(s, 25);
           if (oppPain) s = Math.min(s, 35);
           if (oppSeat) s = Math.min(s, 25);
           if (negIntent) s = Math.min(s, 25);
@@ -1008,7 +1021,7 @@
           if (!retrying) scores.push(s); else retried[turn] = true;
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (oppSeat ? ' — ⚠️ إجابتك عكس المطلوب: طلبتَ مقاعد في الأمام قريبة من الشاشة، والمطلوب في المنتصف ليست قريبة جدًّا' : negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : (turn < sc.turns.length - 1 ? " — أحسنت، أكملتَ هذه الخطوة! كمّل الحوار." : " — أكملتَ المهمة كلها، أحسنت!")) +
+            (oppNeed ? ' — ⚠️ إجابتك عكس المطلوب: المهمة أنك تحتاج الشيء، وأنت قلت إن عندك ولا تحتاج شيئًا' : oppSeat ? ' — ⚠️ إجابتك عكس المطلوب: طلبتَ مقاعد في الأمام قريبة من الشاشة، والمطلوب في المنتصف ليست قريبة جدًّا' : negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : (turn < sc.turns.length - 1 ? " — أحسنت، أكملتَ هذه الخطوة! كمّل الحوار." : " — أكملتَ المهمة كلها، أحسنت!")) +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           if (retrying) {

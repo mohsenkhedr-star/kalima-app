@@ -1193,7 +1193,7 @@
       // counted as the sentence function word. A 4+ word guess whose
       // only function words are بعد/قبل/عند/بين and with no dialect
       // verb prefix (بتقول/هيصفى) is a keyword list, not a sentence.
-      var WEAK_FUNC = { "بعد":1, "قبل":1, "عند":1, "بين":1 };
+      var WEAK_FUNC = { "بعد":1, "قبل":1, "عند":1, "بين":1, "انا":1, "هو":1, "هي":1, "انت":1, "نحن":1 }; // run71: salad «توقعات قبل تحققت غادرت أنا الجو» passed — a lone pronoun is not sentence structure
       var guessHasStrongFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w] && !WEAK_FUNC[w]; });
       var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا)/.test(w) && w.length >= 4; });
       var bareListAr = gCount >= 4 && storedHasFunc && !guessHasStrongFunc && !guessHasDialectVerb && !verbNotStored;
