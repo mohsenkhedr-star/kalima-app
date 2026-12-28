@@ -65626,7 +65626,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about homework",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الواجبات المدرسية",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65642,22 +65642,40 @@
    [
     "homework",
     "assignments",
-    "tasks"
+    "tasks",
+    "schoolwork",
+    "work from school",
+    "maths exercises",
+    "essay for tomorrow"
    ],
    [
     "study",
     "write",
-    "read"
+    "read",
+    "practise",
+    "solve problems",
+    "learn by heart",
+    "finish exercises"
    ],
    [
     "evening",
     "desk",
-    "quiet"
+    "quiet",
+    "after dinner",
+    "at my table",
+    "on my own",
+    "in my bedroom"
    ],
    [
     "helpful",
     "boring",
-    "tired"
+    "tired",
+    "useful practice",
+    "repetitive",
+    "exhausting",
+    "helps me learn",
+    "easier to follow",
+    "makes lessons easier"
    ]
   ],
   "time": "1 دقيقة"
@@ -65668,7 +65686,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about exams at school",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الامتحانات في المدرسة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65684,22 +65702,38 @@
    [
     "exam",
     "test",
-    "questions"
+    "questions",
+    "assessment",
+    "written paper",
+    "oral check",
+    "quiz"
    ],
    [
     "nervous",
     "worried",
-    "confident"
+    "confident",
+    "anxious",
+    "stressed",
+    "calm",
+    "under pressure"
    ],
    [
     "study",
     "revise",
-    "prepare"
+    "prepare",
+    "look over notes",
+    "do past papers",
+    "memorise facts",
+    "go over lessons"
    ],
    [
     "marks",
     "results",
-    "pass"
+    "pass",
+    "grade",
+    "score",
+    "get through",
+    "fail"
    ]
   ],
   "time": "1 دقيقة"
@@ -65710,7 +65744,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a library you know",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مكتبة تعرفها",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65726,22 +65760,38 @@
    [
     "library",
     "books",
-    "shelves"
+    "shelves",
+    "reading room",
+    "book collection",
+    "rows of novels",
+    "public shelves"
    ],
    [
     "borrow",
     "return",
-    "read"
+    "read",
+    "take out a book",
+    "bring it back",
+    "look through pages",
+    "renew a book"
    ],
    [
     "quiet",
     "silent",
-    "study"
+    "study",
+    "no talking",
+    "peaceful",
+    "concentrate there",
+    "whisper only"
    ],
    [
     "card",
     "member",
-    "librarian"
+    "librarian",
+    "membership",
+    "borrower",
+    "staff at the desk",
+    "library pass"
    ]
   ],
   "time": "1 دقيقة"
@@ -65752,7 +65802,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a teacher you remember well",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: معلم تتذكره جيدًا",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65768,22 +65818,38 @@
    [
     "teacher",
     "lesson",
-    "subject"
+    "subject",
+    "instructor",
+    "classroom",
+    "maths teacher",
+    "english teacher"
    ],
    [
     "kind",
     "strict",
-    "funny"
+    "funny",
+    "patient",
+    "demanding",
+    "made us laugh",
+    "warm-hearted"
    ],
    [
     "explain",
     "help",
-    "encourage"
+    "encourage",
+    "make things clear",
+    "support us",
+    "praise us",
+    "give examples"
    ],
    [
     "remember",
     "never forget",
-    "memory"
+    "memory",
+    "still recall",
+    "stays in my mind",
+    "unforgettable",
+    "think back"
    ]
   ],
   "time": "1 دقيقة"
@@ -65794,7 +65860,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about your classmates or workmates",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زملائك في الدراسة أو العمل",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65810,22 +65876,38 @@
    [
     "classmates",
     "colleagues",
-    "workmates"
+    "workmates",
+    "students in my class",
+    "people at work",
+    "teammates at school",
+    "desk neighbours"
    ],
    [
     "friendly",
     "helpful",
-    "kind"
+    "kind",
+    "welcoming",
+    "supportive",
+    "warm-hearted",
+    "easy to talk to"
    ],
    [
     "lunch",
     "break",
-    "chat"
+    "chat",
+    "eat together",
+    "coffee break",
+    "have a talk",
+    "midday meal"
    ],
    [
     "together",
     "team",
-    "group"
+    "group",
+    "as a group",
+    "work alongside",
+    "share tasks",
+    "help one another"
    ]
   ],
   "time": "1 دقيقة"
@@ -65836,7 +65918,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about school uniform",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الزي المدرسي",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65852,22 +65934,38 @@
    [
     "uniform",
     "clothes",
-    "shirt"
+    "shirt",
+    "school outfit",
+    "blazer",
+    "tie and trousers",
+    "skirt"
    ],
    [
     "same",
     "equal",
-    "neat"
+    "neat",
+    "identical",
+    "no one stands out",
+    "smart-looking",
+    "tidy appearance"
    ],
    [
     "comfortable",
     "expensive",
-    "hot"
+    "hot",
+    "itchy",
+    "costly to replace",
+    "too warm in summer",
+    "easy to move in"
    ],
    [
     "wear",
     "every day",
-    "rules"
+    "rules",
+    "put it on",
+    "on school days",
+    "dress code",
+    "must wear it"
    ]
   ],
   "time": "1 دقيقة"
@@ -65878,7 +65976,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about learning to ride a bicycle",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تعلّم ركوب الدراجة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65894,22 +65992,38 @@
    [
     "bicycle",
     "bike",
-    "ride"
+    "ride",
+    "two wheels",
+    "cycling",
+    "pedals",
+    "handlebars"
    ],
    [
     "fall",
     "hurt",
-    "scared"
+    "scared",
+    "came off",
+    "scraped my knee",
+    "frightened",
+    "lost my balance"
    ],
    [
     "practice",
     "try again",
-    "balance"
+    "balance",
+    "keep trying",
+    "have another go",
+    "stay upright",
+    "train every day"
    ],
    [
     "proud",
     "happy",
-    "success"
+    "success",
+    "delighted with myself",
+    "over the moon",
+    "managed it",
+    "first time alone"
    ]
   ],
   "time": "1 دقيقة"
@@ -65920,7 +66034,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about your first mobile phone",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أول هاتف محمول امتلكته",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65936,22 +66050,38 @@
    [
     "phone",
     "mobile",
-    "device"
+    "device",
+    "handset",
+    "cellphone",
+    "smartphone",
+    "old nokia"
    ],
    [
     "call",
     "message",
-    "games"
+    "games",
+    "phone someone",
+    "send texts",
+    "play snake",
+    "ring my parents"
    ],
    [
     "old",
     "small",
-    "simple"
+    "simple",
+    "basic",
+    "tiny screen",
+    "heavy brick",
+    "no internet"
    ],
    [
     "new",
     "fast",
-    "camera"
+    "camera",
+    "modern",
+    "touchscreen",
+    "takes photos",
+    "apps and internet"
    ]
   ],
   "time": "1 دقيقة"
@@ -65962,7 +66092,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about apps you use every day",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تطبيقات تستخدمها كل يوم",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -65978,22 +66108,38 @@
    [
     "app",
     "application",
-    "phone"
+    "phone",
+    "programs on my phone",
+    "mobile software",
+    "whatsapp",
+    "banking app"
    ],
    [
     "message",
     "map",
-    "weather"
+    "weather",
+    "chat with friends",
+    "directions",
+    "forecast",
+    "check emails"
    ],
    [
     "useful",
     "easy",
-    "free"
+    "free",
+    "handy",
+    "simple to use",
+    "costs nothing",
+    "saves time"
    ],
    [
     "every day",
     "often",
-    "always"
+    "always",
+    "daily",
+    "all the time",
+    "several times a day",
+    "constantly"
    ]
   ],
   "time": "1 دقيقة"
@@ -66004,7 +66150,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about sending messages to friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إرسال الرسائل إلى الأصدقاء",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66020,22 +66166,38 @@
    [
     "message",
     "text",
-    "chat"
+    "chat",
+    "send a text",
+    "write to them",
+    "messaging",
+    "type a reply"
    ],
    [
     "friend",
     "reply",
-    "answer"
+    "answer",
+    "mate",
+    "respond",
+    "get back to me",
+    "hear from them"
    ],
    [
     "voice note",
     "photo",
-    "emoji"
+    "emoji",
+    "recorded message",
+    "send a picture",
+    "smiley face",
+    "sticker"
    ],
    [
     "quick",
     "slow",
-    "wait"
+    "wait",
+    "straight away",
+    "takes ages",
+    "still waiting",
+    "within minutes"
    ]
   ],
   "time": "1 دقيقة"
@@ -66046,7 +66208,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about video calls with family",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مكالمات الفيديو مع العائلة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66062,22 +66224,38 @@
    [
     "video call",
     "call",
-    "screen"
+    "screen",
+    "facetime",
+    "zoom call",
+    "see them on screen",
+    "camera on"
    ],
    [
     "family",
     "mother",
-    "father"
+    "father",
+    "mum and dad",
+    "my parents",
+    "relatives overseas",
+    "my sister"
    ],
    [
     "see",
     "talk",
-    "laugh"
+    "laugh",
+    "look at their faces",
+    "catch up",
+    "share a joke",
+    "chat face to face"
    ],
    [
     "far away",
     "abroad",
-    "miss"
+    "miss",
+    "living overseas",
+    "in another country",
+    "far from home",
+    "long to see them"
    ]
   ],
   "time": "1 دقيقة"
@@ -66088,7 +66266,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about the computer in your home",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الحاسوب في بيتك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66104,22 +66282,38 @@
    [
     "computer",
     "laptop",
-    "screen"
+    "screen",
+    "desktop",
+    "pc",
+    "monitor",
+    "family laptop"
    ],
    [
     "work",
     "study",
-    "games"
+    "games",
+    "office tasks",
+    "homework",
+    "video games",
+    "emails"
    ],
    [
     "keyboard",
     "mouse",
-    "internet"
+    "internet",
+    "typing",
+    "clicking",
+    "online",
+    "wifi"
    ],
    [
     "room",
     "desk",
-    "chair"
+    "chair",
+    "spare bedroom",
+    "work table",
+    "office chair",
+    "corner of the room"
    ]
   ],
   "time": "1 دقيقة"
@@ -66130,7 +66324,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about listening to the radio or podcasts",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الاستماع إلى الراديو أو البودكاست",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66146,22 +66340,38 @@
    [
     "radio",
     "podcast",
-    "programme"
+    "programme",
+    "fm station",
+    "audio show",
+    "episode",
+    "presenter voice"
    ],
    [
     "listen",
     "voice",
-    "host"
+    "host",
+    "tune in",
+    "hear voices",
+    "show presenter",
+    "episode host"
    ],
    [
     "car",
     "kitchen",
-    "walking"
+    "walking",
+    "while driving",
+    "cooking",
+    "on a walk",
+    "on the bus"
    ],
    [
     "news",
     "music",
-    "stories"
+    "stories",
+    "headlines",
+    "songs",
+    "true stories",
+    "interviews"
    ]
   ],
   "time": "1 دقيقة"
@@ -66172,7 +66382,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about summer in your city",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الصيف في مدينتك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66188,22 +66398,40 @@
    [
     "summer",
     "hot",
-    "sunny"
+    "sunny",
+    "summertime",
+    "scorching",
+    "bright sunshine",
+    "heatwave",
+    "baking",
+    "long bright days"
    ],
    [
     "beach",
     "pool",
-    "ice cream"
+    "ice cream",
+    "seaside",
+    "swim outdoors",
+    "cold dessert",
+    "shade under trees"
    ],
    [
     "light clothes",
     "shorts",
-    "sandals"
+    "sandals",
+    "t-shirt",
+    "short trousers",
+    "open shoes",
+    "thin dress"
    ],
    [
     "evening",
     "night",
-    "outside"
+    "outside",
+    "after sunset",
+    "warm nights",
+    "sit outdoors",
+    "late daylight"
    ]
   ],
   "time": "1 دقيقة"
@@ -66214,7 +66442,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about winter in your city",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الشتاء في مدينتك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66230,22 +66458,38 @@
    [
     "winter",
     "cold",
-    "rain"
+    "rain",
+    "wintertime",
+    "freezing",
+    "wet weather",
+    "frosty mornings"
    ],
    [
     "coat",
     "heater",
-    "blanket"
+    "blanket",
+    "thick jacket",
+    "heating",
+    "warm blanket",
+    "scarf and gloves"
    ],
    [
     "soup",
     "hot drinks",
-    "tea"
+    "tea",
+    "hot soup",
+    "warm drinks",
+    "cup of tea",
+    "stew"
    ],
    [
     "stay at home",
     "inside",
-    "cosy"
+    "cosy",
+    "indoors",
+    "at home",
+    "snug",
+    "curled up on sofa"
    ]
   ],
   "time": "1 دقيقة"
@@ -66256,7 +66500,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a rainy day",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: يوم ممطر",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66272,22 +66516,38 @@
    [
     "rain",
     "rainy",
-    "wet"
+    "wet",
+    "downpour",
+    "showers",
+    "soaking wet",
+    "drizzle"
    ],
    [
     "umbrella",
     "coat",
-    "boots"
+    "boots",
+    "raincoat",
+    "wellingtons",
+    "carry an umbrella",
+    "waterproof jacket"
    ],
    [
     "stay inside",
     "home",
-    "warm"
+    "warm",
+    "remain indoors",
+    "indoors at home",
+    "keep dry",
+    "watch from window"
    ],
    [
     "clouds",
     "grey",
-    "puddles"
+    "puddles",
+    "dark sky",
+    "overcast",
+    "water on pavement",
+    "grey clouds"
    ]
   ],
   "time": "1 دقيقة"
@@ -66298,7 +66558,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about seeing snow",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: رؤية الثلج",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66314,22 +66574,38 @@
    [
     "snow",
     "white",
-    "cold"
+    "cold",
+    "snowfall",
+    "white ground",
+    "freezing cold",
+    "snowflakes"
    ],
    [
     "snowman",
     "play",
-    "throw"
+    "throw",
+    "build a snowman",
+    "snowball fight",
+    "sledging",
+    "make snow angels"
    ],
    [
     "gloves",
     "hat",
-    "thick coat"
+    "thick coat",
+    "woolly gloves",
+    "warm hat",
+    "padded jacket",
+    "boots in snow"
    ],
    [
     "winter",
     "mountains",
-    "ice"
+    "ice",
+    "snowy season",
+    "ski slopes",
+    "frozen lake",
+    "icy roads"
    ]
   ],
   "time": "1 دقيقة"
@@ -66340,7 +66616,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about what you do on a sunny day",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تفعله في يوم مشمس",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66356,22 +66632,38 @@
    [
     "sunny",
     "sun",
-    "bright"
+    "bright",
+    "sunshine",
+    "clear sky",
+    "warm and bright",
+    "blue sky"
    ],
    [
     "park",
     "beach",
-    "outside"
+    "outside",
+    "local park",
+    "seaside",
+    "in the garden",
+    "outdoors all day"
    ],
    [
     "hat",
     "sunglasses",
-    "sunscreen"
+    "sunscreen",
+    "cap",
+    "dark glasses",
+    "sun cream",
+    "stay in shade"
    ],
    [
     "picnic",
     "walk",
-    "play"
+    "play",
+    "eat outdoors",
+    "go for a stroll",
+    "kick a ball",
+    "cycle outside"
    ]
   ],
   "time": "1 دقيقة"
@@ -66382,7 +66674,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a visit to the zoo",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة إلى حديقة الحيوان",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66398,22 +66690,38 @@
    [
     "zoo",
     "animals",
-    "cages"
+    "cages",
+    "animal park",
+    "wild animals",
+    "enclosures",
+    "safari park"
    ],
    [
     "lions",
     "elephants",
-    "monkeys"
+    "monkeys",
+    "elephant",
+    "giraffe",
+    "tiger",
+    "penguins"
    ],
    [
     "children",
     "family",
-    "tickets"
+    "tickets",
+    "kids",
+    "parents",
+    "entry tickets",
+    "school trip"
    ],
    [
     "feed",
     "watch",
-    "photos"
+    "photos",
+    "give them food",
+    "look at them",
+    "take pictures",
+    "watch them eat"
    ]
   ],
   "time": "1 دقيقة"
@@ -66424,7 +66732,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about birds in your area",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الطيور في منطقتك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66440,22 +66748,38 @@
    [
     "birds",
     "pigeons",
-    "sparrows"
+    "sparrows",
+    "sparrow",
+    "pigeon",
+    "crows",
+    "small songbirds"
    ],
    [
     "sing",
     "fly",
-    "wings"
+    "wings",
+    "chirp",
+    "soar",
+    "flap",
+    "dawn chorus"
    ],
    [
     "morning",
     "trees",
-    "roof"
+    "roof",
+    "early morning",
+    "in the branches",
+    "on rooftops",
+    "garden fence"
    ],
    [
     "feed",
     "bread",
-    "seeds"
+    "seeds",
+    "put out food",
+    "crumbs",
+    "birdseed",
+    "fat balls"
    ]
   ],
   "time": "1 دقيقة"
@@ -66466,7 +66790,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about cats",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: القطط",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66482,22 +66806,38 @@
    [
     "cats",
     "kitten",
-    "pet"
+    "pet",
+    "tabby",
+    "stray cat",
+    "house cat",
+    "feline"
    ],
    [
     "sleep",
     "play",
-    "hunt"
+    "hunt",
+    "nap all day",
+    "chase toys",
+    "catch mice",
+    "curl up"
    ],
    [
     "milk",
     "fish",
-    "food"
+    "food",
+    "cat food",
+    "tuna",
+    "bowl of milk",
+    "treats"
    ],
    [
     "cute",
     "independent",
-    "quiet"
+    "quiet",
+    "adorable",
+    "does its own thing",
+    "calm animal",
+    "soft fur"
    ]
   ],
   "time": "1 دقيقة"
@@ -66508,7 +66848,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about dogs",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الكلاب",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66524,22 +66864,38 @@
    [
     "dogs",
     "puppy",
-    "pet"
+    "pet",
+    "labrador",
+    "pup",
+    "canine",
+    "guard dog"
    ],
    [
     "walk",
     "park",
-    "lead"
+    "lead",
+    "take for a walk",
+    "off the leash",
+    "dog lead",
+    "morning walk"
    ],
    [
     "loyal",
     "friendly",
-    "playful"
+    "playful",
+    "faithful",
+    "sociable",
+    "full of energy",
+    "best friend"
    ],
    [
     "bark",
     "run",
-    "fetch"
+    "fetch",
+    "woof",
+    "chase a ball",
+    "bring it back",
+    "wag its tail"
    ]
   ],
   "time": "1 دقيقة"
@@ -66550,7 +66906,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about fish and seafood you eat",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: السمك والمأكولات البحرية التي تأكلها",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66566,22 +66922,38 @@
    [
     "fish",
     "seafood",
-    "shrimp"
+    "shrimp",
+    "salmon",
+    "prawns",
+    "sea bass",
+    "tuna"
    ],
    [
     "grilled",
     "fried",
-    "baked"
+    "baked",
+    "on the grill",
+    "in batter",
+    "in the oven",
+    "steamed"
    ],
    [
     "fresh",
     "market",
-    "sea"
+    "sea",
+    "caught today",
+    "fish counter",
+    "from the coast",
+    "not frozen"
    ],
    [
     "healthy",
     "tasty",
-    "lemon"
+    "lemon",
+    "good for you",
+    "full of flavour",
+    "squeeze of lemon",
+    "omega oils"
    ]
   ],
   "time": "1 دقيقة"
@@ -66592,7 +66964,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about farm animals",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: حيوانات المزرعة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66609,22 +66981,38 @@
     "farm",
     "cows",
     "sheep",
-    "chickens"
+    "chickens",
+    "cattle",
+    "goats",
+    "ducks",
+    "horses"
    ],
    [
     "milk",
     "eggs",
-    "cheese"
+    "cheese",
+    "fresh milk",
+    "hen eggs",
+    "yoghurt",
+    "wool"
    ],
    [
     "grass",
     "field",
-    "barn"
+    "barn",
+    "green pasture",
+    "open fields",
+    "stable",
+    "hay"
    ],
    [
     "farmer",
     "feed",
-    "work"
+    "work",
+    "look after animals",
+    "give them food",
+    "early chores",
+    "milk the cows"
    ]
   ],
   "time": "1 دقيقة"
@@ -66635,7 +67023,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about shopping for clothes",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التسوق لشراء الملابس",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66652,22 +67040,38 @@
     "clothes",
     "shirt",
     "trousers",
-    "dress"
+    "dress",
+    "jeans",
+    "jacket",
+    "top",
+    "outfit"
    ],
    [
     "size",
     "colour",
-    "fit"
+    "fit",
+    "medium",
+    "favourite shade",
+    "fits well",
+    "too tight"
    ],
    [
     "try on",
     "changing room",
-    "mirror"
+    "mirror",
+    "fitting room",
+    "try it on",
+    "check the mirror",
+    "changing cubicle"
    ],
    [
     "price",
     "sale",
-    "cheap"
+    "cheap",
+    "discount",
+    "bargain",
+    "how much",
+    "half price"
    ]
   ],
   "time": "1 دقيقة"
@@ -66678,7 +67082,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about buying shoes",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: شراء الأحذية",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66694,22 +67098,38 @@
    [
     "shoes",
     "trainers",
-    "boots"
+    "boots",
+    "sneakers",
+    "sandals",
+    "running shoes",
+    "leather shoes"
    ],
    [
     "comfortable",
     "size",
-    "feet"
+    "feet",
+    "comfy",
+    "right fit",
+    "sore feet",
+    "cushioned sole"
    ],
    [
     "walk",
     "run",
-    "sport"
+    "sport",
+    "walking all day",
+    "jogging",
+    "football boots",
+    "gym shoes"
    ],
    [
     "shop",
     "price",
-    "expensive"
+    "expensive",
+    "shoe store",
+    "how much",
+    "cost a lot",
+    "worth the money"
    ]
   ],
   "time": "1 دقيقة"
@@ -66720,7 +67140,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about choosing a gift for a friend",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: اختيار هدية لصديق",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66736,22 +67156,38 @@
    [
     "gift",
     "present",
-    "surprise"
+    "surprise",
+    "birthday present",
+    "something wrapped",
+    "little surprise",
+    "gift voucher"
    ],
    [
     "friend",
     "birthday",
-    "occasion"
+    "occasion",
+    "close friend",
+    "special day",
+    "anniversary",
+    "thank-you gift"
    ],
    [
     "choose",
     "wrap",
-    "card"
+    "card",
+    "pick something",
+    "wrap it up",
+    "write a card",
+    "choose carefully"
    ],
    [
     "happy",
     "thank you",
-    "smile"
+    "smile",
+    "delighted",
+    "thanks so much",
+    "big grin",
+    "really pleased"
    ]
   ],
   "time": "1 دقيقة"
@@ -66762,7 +67198,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about things you buy every week",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أشياء تشتريها كل أسبوع",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66778,22 +67214,41 @@
    [
     "shopping",
     "list",
-    "supermarket"
+    "supermarket",
+    "weekly shop",
+    "grocery list",
+    "local shop",
+    "market run"
    ],
    [
     "bread",
     "milk",
-    "vegetables"
+    "vegetables",
+    "loaf",
+    "carton of milk",
+    "fruit and veg",
+    "eggs and cheese",
+    "loaves",
+    "dairy",
+    "fruit"
    ],
    [
     "every week",
     "regularly",
-    "usually"
+    "usually",
+    "once a week",
+    "on a regular basis",
+    "most weeks",
+    "every saturday"
    ],
    [
     "pay",
     "money",
-    "bag"
+    "bag",
+    "at the till",
+    "card payment",
+    "shopping bags",
+    "carry home"
    ]
   ],
   "time": "1 دقيقة"
@@ -66804,7 +67259,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about prices in shops",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الأسعار في المتاجر",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66820,22 +67275,38 @@
    [
     "prices",
     "expensive",
-    "cheap"
+    "cheap",
+    "cost of living",
+    "pricey",
+    "affordable",
+    "price tags"
    ],
    [
     "compare",
     "shops",
-    "market"
+    "market",
+    "shop around",
+    "different stores",
+    "street market",
+    "check online"
    ],
    [
     "money",
     "pay",
-    "cost"
+    "cost",
+    "cash",
+    "pay at till",
+    "total cost",
+    "budget"
    ],
    [
     "offer",
     "discount",
-    "sale"
+    "sale",
+    "special offer",
+    "money off",
+    "reduced price",
+    "two for one"
    ]
   ],
   "time": "1 دقيقة"
@@ -66846,7 +67317,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about making a simple meal",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إعداد وجبة بسيطة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66863,22 +67334,38 @@
     "ingredients",
     "eggs",
     "rice",
-    "vegetables"
+    "vegetables",
+    "pasta",
+    "onions",
+    "tomatoes",
+    "olive oil"
    ],
    [
     "cook",
     "fry",
-    "boil"
+    "boil",
+    "chop",
+    "stir fry",
+    "simmer",
+    "heat the pan"
    ],
    [
     "minutes",
     "easy",
-    "quick"
+    "quick",
+    "ten minutes",
+    "simple recipe",
+    "ready quickly",
+    "not complicated"
    ],
    [
     "tasty",
     "share",
-    "eat"
+    "eat",
+    "full of flavour",
+    "serve everyone",
+    "sit and eat",
+    "second helping"
    ]
   ],
   "time": "1 دقيقة"
@@ -66889,7 +67376,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about making tea for guests",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إعداد الشاي للضيوف",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66905,22 +67392,38 @@
    [
     "tea",
     "pot",
-    "cup"
+    "cup",
+    "brew tea",
+    "teapot",
+    "glass of tea",
+    "pour tea"
    ],
    [
     "guests",
     "visitors",
-    "welcome"
+    "welcome",
+    "company",
+    "callers",
+    "make them welcome",
+    "drop by"
    ],
    [
     "sugar",
     "mint",
-    "biscuits"
+    "biscuits",
+    "two sugars",
+    "fresh mint",
+    "sweet biscuits",
+    "dates"
    ],
    [
     "chat",
     "sit together",
-    "hospitality"
+    "hospitality",
+    "have a talk",
+    "sit around table",
+    "warm welcome",
+    "offer more tea"
    ]
   ],
   "time": "1 دقيقة"
@@ -66931,7 +67434,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about washing the dishes",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: غسل الصحون",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66947,22 +67450,38 @@
    [
     "dishes",
     "plates",
-    "cups"
+    "cups",
+    "dirty plates",
+    "glasses",
+    "bowls",
+    "cutlery"
    ],
    [
     "wash",
     "sink",
-    "soap"
+    "soap",
+    "scrub",
+    "in the sink",
+    "washing-up liquid",
+    "rinse them"
    ],
    [
     "after meals",
     "evening",
-    "kitchen"
+    "kitchen",
+    "after dinner",
+    "before bed",
+    "kitchen sink",
+    "every night"
    ],
    [
     "help",
     "share",
-    "together"
+    "together",
+    "do it together",
+    "take turns",
+    "lend a hand",
+    "share the job"
    ]
   ],
   "time": "1 دقيقة"
@@ -66973,7 +67492,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about cleaning your room",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تنظيف غرفتك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -66989,22 +67508,38 @@
    [
     "clean",
     "tidy",
-    "organise"
+    "organise",
+    "tidy up",
+    "sort out",
+    "clear the mess",
+    "make it neat"
    ],
    [
     "bed",
     "desk",
-    "floor"
+    "floor",
+    "make the bed",
+    "clear my table",
+    "sweep the floor",
+    "fold clothes"
    ],
    [
     "vacuum",
     "dust",
-    "wash"
+    "wash",
+    "hoover",
+    "wipe surfaces",
+    "mop",
+    "empty bin"
    ],
    [
     "fresh",
     "comfortable",
-    "proud"
+    "proud",
+    "clean and fresh",
+    "relaxing",
+    "satisfied",
+    "looks much better"
    ]
   ],
   "time": "1 دقيقة"
@@ -67015,7 +67550,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about washing clothes",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: غسل الملابس",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67031,22 +67566,38 @@
    [
     "washing machine",
     "laundry",
-    "clothes"
+    "clothes",
+    "laundry load",
+    "dirty clothes",
+    "wash cycle",
+    "detergent"
    ],
    [
     "soap",
     "water",
-    "dry"
+    "dry",
+    "washing powder",
+    "rinse",
+    "spin cycle",
+    "soak them"
    ],
    [
     "hang outside",
     "balcony",
-    "sun"
+    "sun",
+    "dry on line",
+    "on the balcony",
+    "in sunshine",
+    "clothes rack"
    ],
    [
     "iron",
     "fold",
-    "wardrobe"
+    "wardrobe",
+    "press them",
+    "fold neatly",
+    "put away",
+    "hang in wardrobe"
    ]
   ],
   "time": "1 دقيقة"
@@ -67057,7 +67608,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about getting a haircut",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: قصّ شعرك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67073,22 +67624,38 @@
    [
     "haircut",
     "barber",
-    "salon"
+    "salon",
+    "trim",
+    "hairdresser",
+    "barbershop",
+    "cut my hair"
    ],
    [
     "short",
     "long",
-    "style"
+    "style",
+    "short back and sides",
+    "leave it longer",
+    "new look",
+    "tidy up"
    ],
    [
     "mirror",
     "chair",
-    "scissors"
+    "scissors",
+    "look in mirror",
+    "barber chair",
+    "clippers",
+    "electric razor"
    ],
    [
     "pay",
     "tip",
-    "thank"
+    "thank",
+    "pay at counter",
+    "extra tip",
+    "thanks very much",
+    "book next time"
    ]
   ],
   "time": "1 دقيقة"
@@ -67099,7 +67666,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about going to the dentist",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الذهاب إلى طبيب الأسنان",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67115,22 +67682,38 @@
    [
     "dentist",
     "teeth",
-    "toothache"
+    "toothache",
+    "dental clinic",
+    "molars",
+    "aching tooth",
+    "gums"
    ],
    [
     "pain",
     "afraid",
-    "nervous"
+    "nervous",
+    "sore",
+    "scared of drill",
+    "anxious",
+    "throbbing"
    ],
    [
     "brush",
     "floss",
-    "clean"
+    "clean",
+    "toothbrush",
+    "dental floss",
+    "mouthwash",
+    "twice a day"
    ],
    [
     "appointment",
     "check-up",
-    "filling"
+    "filling",
+    "booked visit",
+    "routine check",
+    "have a filling",
+    "x-ray"
    ]
   ],
   "time": "1 دقيقة"
@@ -67141,7 +67724,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about visiting a doctor",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة الطبيب",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67157,22 +67740,38 @@
    [
     "doctor",
     "clinic",
-    "appointment"
+    "appointment",
+    "gp",
+    "medical centre",
+    "see a doctor",
+    "surgery visit"
    ],
    [
     "sick",
     "pain",
-    "fever"
+    "fever",
+    "unwell",
+    "aching",
+    "high temperature",
+    "cough"
    ],
    [
     "medicine",
     "prescription",
-    "rest"
+    "rest",
+    "tablets",
+    "prescribed drugs",
+    "take it easy",
+    "drink fluids"
    ],
    [
     "better",
     "recover",
-    "healthy"
+    "healthy",
+    "feel better",
+    "get over it",
+    "back to normal",
+    "fully recovered"
    ]
   ],
   "time": "1 دقيقة"
@@ -67183,7 +67782,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about buying medicine at a pharmacy",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: شراء الدواء من الصيدلية",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67199,22 +67798,38 @@
    [
     "pharmacy",
     "medicine",
-    "tablets"
+    "tablets",
+    "chemist",
+    "painkillers",
+    "antibiotics",
+    "cough syrup"
    ],
    [
     "pharmacist",
     "advice",
-    "help"
+    "help",
+    "chemist staff",
+    "give advice",
+    "explain how",
+    "ask about allergies"
    ],
    [
     "prescription",
     "instructions",
-    "dose"
+    "dose",
+    "doctor note",
+    "follow directions",
+    "twice daily",
+    "read the label"
    ],
    [
     "pain",
     "ill",
-    "recover"
+    "recover",
+    "headache",
+    "feeling ill",
+    "get better",
+    "side effects"
    ]
   ],
   "time": "1 دقيقة"
@@ -67225,7 +67840,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a day when you felt ill",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: يوم شعرت فيه بالمرض",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67241,22 +67856,38 @@
    [
     "ill",
     "sick",
-    "unwell"
+    "unwell",
+    "poorly",
+    "under the weather",
+    "caught a bug",
+    "feeling rough"
    ],
    [
     "fever",
     "headache",
-    "tired"
+    "tired",
+    "high temperature",
+    "aching head",
+    "no energy",
+    "sore throat"
    ],
    [
     "bed",
     "rest",
-    "sleep"
+    "sleep",
+    "stay in bed",
+    "take it easy",
+    "nap all day",
+    "under blanket"
    ],
    [
     "soup",
     "medicine",
-    "care"
+    "care",
+    "hot soup",
+    "take tablets",
+    "looked after me",
+    "brought me tea"
    ]
   ],
   "time": "1 دقيقة"
@@ -67267,7 +67898,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about drinking enough water",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: شرب الماء بكميات كافية",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67283,22 +67914,38 @@
    [
     "water",
     "bottle",
-    "glass"
+    "glass",
+    "tap water",
+    "water bottle",
+    "tumbler",
+    "litre a day"
    ],
    [
     "thirsty",
     "drink",
-    "hydrate"
+    "hydrate",
+    "parched",
+    "sip water",
+    "stay hydrated",
+    "dry mouth"
    ],
    [
     "healthy",
     "skin",
-    "energy"
+    "energy",
+    "good for health",
+    "clear skin",
+    "more energy",
+    "helps digestion"
    ],
    [
     "morning",
     "exercise",
-    "hot weather"
+    "hot weather",
+    "first thing",
+    "during workout",
+    "on hot days",
+    "with meals"
    ]
   ],
   "time": "1 دقيقة"
@@ -67309,7 +67956,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about eating sweets and chocolate",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أكل الحلويات والشوكولاتة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67325,22 +67972,38 @@
    [
     "sweets",
     "chocolate",
-    "cake"
+    "cake",
+    "candies",
+    "dark chocolate",
+    "pastries",
+    "ice cream"
    ],
    [
     "sugar",
     "sweet",
-    "delicious"
+    "delicious",
+    "sugary",
+    "sweet tooth",
+    "yummy",
+    "creamy"
    ],
    [
     "teeth",
     "weight",
-    "health"
+    "health",
+    "tooth decay",
+    "gain weight",
+    "too much sugar",
+    "dentist warns"
    ],
    [
     "sometimes",
     "treat",
-    "celebration"
+    "celebration",
+    "now and then",
+    "little treat",
+    "birthday cake",
+    "special occasions"
    ]
   ],
   "time": "1 دقيقة"
@@ -67351,7 +68014,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about fast food",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الوجبات السريعة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67368,22 +68031,41 @@
     "fast food",
     "burger",
     "pizza",
-    "fries"
+    "fries",
+    "takeaway",
+    "hamburger",
+    "fried chicken",
+    "chips"
    ],
    [
     "quick",
     "cheap",
-    "tasty"
+    "tasty",
+    "ready in minutes",
+    "not expensive",
+    "full of flavour",
+    "convenient"
    ],
    [
     "unhealthy",
     "fat",
-    "salt"
+    "salt",
+    "junk food",
+    "greasy",
+    "too much salt",
+    "high calories",
+    "not good for you",
+    "grease",
+    "fizzy drink"
    ],
    [
     "restaurant",
     "delivery",
-    "order"
+    "order",
+    "takeaway place",
+    "home delivery",
+    "place an order",
+    "drive-through"
    ]
   ],
   "time": "1 دقيقة"
@@ -67394,7 +68076,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about eating at a restaurant",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الأكل في مطعم",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67410,22 +68092,38 @@
    [
     "restaurant",
     "menu",
-    "table"
+    "table",
+    "dining place",
+    "look at menu",
+    "book a table",
+    "local eatery"
    ],
    [
     "waiter",
     "order",
-    "serve"
+    "serve",
+    "server",
+    "place order",
+    "bring the food",
+    "ask for water"
    ],
    [
     "delicious",
     "fresh",
-    "hot"
+    "hot",
+    "tasty dishes",
+    "cooked fresh",
+    "served hot",
+    "chef special"
    ],
    [
     "bill",
     "pay",
-    "tip"
+    "tip",
+    "ask for bill",
+    "pay by card",
+    "leave a tip",
+    "split the bill"
    ]
   ],
   "time": "1 دقيقة"
@@ -67436,7 +68134,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about sitting in a cafe",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الجلوس في مقهى",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67452,22 +68150,38 @@
    [
     "cafe",
     "coffee",
-    "tea"
+    "tea",
+    "coffee shop",
+    "flat white",
+    "cup of tea",
+    "espresso"
    ],
    [
     "sit",
     "chat",
-    "read"
+    "read",
+    "take a seat",
+    "talk with friends",
+    "read a book",
+    "watch people"
    ],
    [
     "friends",
     "alone",
-    "people-watching"
+    "people-watching",
+    "with mates",
+    "on my own",
+    "watch the street",
+    "meet someone"
    ],
    [
     "music",
     "quiet",
-    "comfortable"
+    "comfortable",
+    "background music",
+    "peaceful",
+    "cosy seats",
+    "relaxed atmosphere"
    ]
   ],
   "time": "1 دقيقة"
@@ -67478,7 +68192,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a picnic with family or friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: نزهة مع العائلة أو الأصدقاء",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67494,22 +68208,38 @@
    [
     "picnic",
     "park",
-    "blanket"
+    "blanket",
+    "eat outdoors",
+    "local park",
+    "picnic mat",
+    "under trees"
    ],
    [
     "sandwiches",
     "fruit",
-    "juice"
+    "juice",
+    "sandwiches and fruit",
+    "juice boxes",
+    "salad",
+    "snacks"
    ],
    [
     "play",
     "laugh",
-    "photos"
+    "photos",
+    "kick a ball",
+    "have fun",
+    "take pictures",
+    "play games"
    ],
    [
     "sunny",
     "trees",
-    "fresh air"
+    "fresh air",
+    "blue sky",
+    "shade of trees",
+    "clean air",
+    "warm sunshine"
    ]
   ],
   "time": "1 دقيقة"
@@ -67520,7 +68250,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a barbecue outdoors",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: حفلة شواء في الهواء الطلق",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67536,22 +68266,38 @@
    [
     "barbecue",
     "grill",
-    "fire"
+    "fire",
+    "bbq",
+    "charcoal",
+    "open fire",
+    "grill outside"
    ],
    [
     "meat",
     "chicken",
-    "vegetables"
+    "vegetables",
+    "lamb chops",
+    "chicken wings",
+    "corn",
+    "peppers"
    ],
    [
     "smoke",
     "smell",
-    "delicious"
+    "delicious",
+    "smoky smell",
+    "sizzling",
+    "mouth-watering",
+    "charcoal smoke"
    ],
    [
     "garden",
     "friends",
-    "evening"
+    "evening",
+    "back garden",
+    "with mates",
+    "summer evening",
+    "eat outside"
    ]
   ],
   "time": "1 دقيقة"
@@ -67562,7 +68308,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a wedding you attended",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: حفل زفاف حضرته",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67578,22 +68324,38 @@
    [
     "wedding",
     "bride",
-    "groom"
+    "groom",
+    "marriage ceremony",
+    "newlyweds",
+    "wedding hall",
+    "big day"
    ],
    [
     "guests",
     "dress",
-    "suit"
+    "suit",
+    "invited guests",
+    "evening gown",
+    "smart suit",
+    "family and friends"
    ],
    [
     "music",
     "dance",
-    "photos"
+    "photos",
+    "live band",
+    "dancing",
+    "wedding photos",
+    "first dance"
    ],
    [
     "cake",
     "flowers",
-    "celebration"
+    "celebration",
+    "wedding cake",
+    "bouquet",
+    "party",
+    "celebrate together"
    ]
   ],
   "time": "1 دقيقة"
@@ -67604,7 +68366,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about visiting your relatives",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة أقاربك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67620,22 +68382,38 @@
    [
     "relatives",
     "family",
-    "visit"
+    "visit",
+    "family visit",
+    "drop by",
+    "go and see them",
+    "family gathering"
    ],
    [
     "uncle",
     "aunt",
-    "cousins"
+    "cousins",
+    "my uncle",
+    "my auntie",
+    "nieces and nephews",
+    "grandparents"
    ],
    [
     "gift",
     "sweets",
-    "flowers"
+    "flowers",
+    "bring a present",
+    "box of sweets",
+    "bunch of flowers",
+    "something for kids"
    ],
    [
     "talk",
     "laugh",
-    "remember"
+    "remember",
+    "catch up",
+    "share jokes",
+    "old memories",
+    "talk for hours"
    ]
   ],
   "time": "1 دقيقة"
@@ -67646,7 +68424,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about visiting older relatives",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة الأقارب المسنين",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67662,22 +68440,38 @@
    [
     "grandparents",
     "grandmother",
-    "grandfather"
+    "grandfather",
+    "grandma",
+    "grandpa",
+    "elderly relatives",
+    "old uncle"
    ],
    [
     "stories",
     "memories",
-    "past"
+    "past",
+    "old tales",
+    "childhood memories",
+    "how life was",
+    "war stories"
    ],
    [
     "help",
     "shop",
-    "clean"
+    "clean",
+    "lend a hand",
+    "do their shopping",
+    "tidy their home",
+    "fix things"
    ],
    [
     "respect",
     "love",
-    "listen"
+    "listen",
+    "show respect",
+    "care for them",
+    "sit and listen",
+    "ask their advice"
    ]
   ],
   "time": "1 دقيقة"
@@ -67688,7 +68482,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about playing with children",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: اللعب مع الأطفال",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67704,22 +68498,38 @@
    [
     "children",
     "kids",
-    "play"
+    "play",
+    "little ones",
+    "youngsters",
+    "play together",
+    "nieces and nephews"
    ],
    [
     "games",
     "toys",
-    "ball"
+    "ball",
+    "board games",
+    "building blocks",
+    "football",
+    "hide and seek"
    ],
    [
     "laugh",
     "energy",
-    "fun"
+    "fun",
+    "giggle",
+    "full of energy",
+    "great fun",
+    "never stop"
    ],
    [
     "patient",
     "kind",
-    "imagination"
+    "imagination",
+    "be patient",
+    "gentle",
+    "use imagination",
+    "make up stories"
    ]
   ],
   "time": "1 دقيقة"
@@ -67730,7 +68540,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about toys children play with today",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الألعاب التي يلعب بها الأطفال اليوم",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67746,22 +68556,38 @@
    [
     "toys",
     "games",
-    "tablet"
+    "tablet",
+    "playthings",
+    "video games",
+    "ipad",
+    "toy box"
    ],
    [
     "dolls",
     "cars",
-    "blocks"
+    "blocks",
+    "teddy bear",
+    "toy cars",
+    "lego bricks",
+    "puzzle"
    ],
    [
     "screen",
     "electronic",
-    "plastic"
+    "plastic",
+    "touchscreen",
+    "battery powered",
+    "plastic toys",
+    "apps for kids"
    ],
    [
     "learn",
     "share",
-    "imagine"
+    "imagine",
+    "educational",
+    "take turns",
+    "pretend play",
+    "creative"
    ]
   ],
   "time": "1 دقيقة"
@@ -67772,7 +68598,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about board games",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ألعاب الطاولة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67788,22 +68614,38 @@
    [
     "board game",
     "dice",
-    "cards"
+    "cards",
+    "chess",
+    "monopoly",
+    "playing cards",
+    "dice game"
    ],
    [
     "players",
     "turns",
-    "rules"
+    "rules",
+    "two players",
+    "take turns",
+    "follow rules",
+    "move your piece"
    ],
    [
     "win",
     "lose",
-    "points"
+    "points",
+    "be the winner",
+    "come last",
+    "score points",
+    "close game"
    ],
    [
     "family",
     "friends",
-    "evening"
+    "evening",
+    "family night",
+    "with mates",
+    "rainy evening",
+    "around table"
    ]
   ],
   "time": "1 دقيقة"
@@ -67814,7 +68656,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about video games",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ألعاب الفيديو",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67830,22 +68672,38 @@
    [
     "video games",
     "console",
-    "phone"
+    "phone",
+    "gaming",
+    "playstation",
+    "mobile games",
+    "xbox"
    ],
    [
     "play",
     "level",
-    "win"
+    "win",
+    "complete a level",
+    "beat the boss",
+    "score points",
+    "unlock levels"
    ],
    [
     "online",
     "friends",
-    "team"
+    "team",
+    "play online",
+    "with mates",
+    "multiplayer",
+    "voice chat"
    ],
    [
     "fun",
     "addictive",
-    "time"
+    "time",
+    "entertaining",
+    "hard to stop",
+    "hours fly by",
+    "relaxing"
    ]
   ],
   "time": "1 دقيقة"
@@ -67856,7 +68714,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about puzzles and brain games",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الألغاز وألعاب الذكاء",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67872,22 +68730,38 @@
    [
     "puzzle",
     "crossword",
-    "sudoku"
+    "sudoku",
+    "jigsaw",
+    "word puzzle",
+    "brain teaser",
+    "riddle"
    ],
    [
     "solve",
     "think",
-    "concentrate"
+    "concentrate",
+    "work it out",
+    "think hard",
+    "focus",
+    "find solution"
    ],
    [
     "brain",
     "memory",
-    "logic"
+    "logic",
+    "sharp mind",
+    "better memory",
+    "logical thinking",
+    "mental exercise"
    ],
    [
     "challenge",
     "satisfied",
-    "clever"
+    "clever",
+    "tricky",
+    "sense of achievement",
+    "feel smart",
+    "satisfying"
    ]
   ],
   "time": "1 دقيقة"
@@ -67898,7 +68772,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about watching a football match",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مشاهدة مباراة كرة قدم",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67914,22 +68788,38 @@
    [
     "match",
     "stadium",
-    "television"
+    "television",
+    "football game",
+    "at the ground",
+    "on tv",
+    "live broadcast"
    ],
    [
     "fans",
     "cheer",
-    "shout"
+    "shout",
+    "supporters",
+    "sing and cheer",
+    "jump and shout",
+    "wave flags"
    ],
    [
     "goal",
     "win",
-    "lose"
+    "lose",
+    "score a goal",
+    "our team won",
+    "lost the game",
+    "penalty"
    ],
    [
     "exciting",
     "nervous",
-    "happy"
+    "happy",
+    "thrilling",
+    "on edge",
+    "overjoyed",
+    "heart beating"
    ]
   ],
   "time": "1 دقيقة"
@@ -67940,7 +68830,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about your favourite football team",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: فريق كرة القدم المفضل لديك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67956,22 +68846,38 @@
    [
     "team",
     "club",
-    "players"
+    "players",
+    "football club",
+    "squad",
+    "star striker",
+    "local side"
    ],
    [
     "support",
     "fan",
-    "shirt"
+    "shirt",
+    "cheer for them",
+    "loyal supporter",
+    "wear the jersey",
+    "season ticket"
    ],
    [
     "win",
     "champion",
-    "trophy"
+    "trophy",
+    "lift the cup",
+    "league champions",
+    "win the league",
+    "trophy cabinet"
    ],
    [
     "stadium",
     "match",
-    "goals"
+    "goals",
+    "home ground",
+    "derby game",
+    "scored twice",
+    "match day"
    ]
   ],
   "time": "1 دقيقة"
@@ -67982,7 +68888,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a swimming pool you go to",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مسبح تذهب إليه",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -67998,22 +68904,38 @@
    [
     "swimming pool",
     "water",
-    "deep"
+    "deep",
+    "public pool",
+    "lane swimming",
+    "shallow end",
+    "chlorine"
    ],
    [
     "lifeguard",
     "safe",
-    "rules"
+    "rules",
+    "pool attendant",
+    "stay safe",
+    "no diving",
+    "swim lanes"
    ],
    [
     "children",
     "adults",
-    "lessons"
+    "lessons",
+    "kids learning",
+    "adult swimmers",
+    "swimming lessons",
+    "families"
    ],
    [
     "towel",
     "changing room",
-    "shower"
+    "shower",
+    "dry off",
+    "locker room",
+    "rinse off",
+    "swimsuit"
    ]
   ],
   "time": "1 دقيقة"
@@ -68024,7 +68946,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a trip to the mountains",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: رحلة إلى الجبال",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68040,22 +68962,38 @@
    [
     "mountains",
     "climb",
-    "view"
+    "view",
+    "mountain trip",
+    "hike up",
+    "panoramic view",
+    "peak"
    ],
    [
     "fresh air",
     "cold",
-    "wind"
+    "wind",
+    "clean air",
+    "chilly breeze",
+    "windy top",
+    "cool air"
    ],
    [
     "trees",
     "rocks",
-    "path"
+    "path",
+    "pine trees",
+    "rocky path",
+    "trail",
+    "waterfall"
    ],
    [
     "photos",
     "quiet",
-    "beautiful"
+    "beautiful",
+    "take pictures",
+    "peaceful",
+    "stunning scenery",
+    "above clouds"
    ]
   ],
   "time": "1 دقيقة"
@@ -68066,7 +69004,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a river or lake near you",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: نهر أو بحيرة قربك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68082,22 +69020,38 @@
    [
     "river",
     "lake",
-    "water"
+    "water",
+    "riverbank",
+    "lake shore",
+    "flowing water",
+    "pond"
    ],
    [
     "fish",
     "boats",
-    "bridge"
+    "bridge",
+    "go fishing",
+    "rowing boats",
+    "cross the bridge",
+    "ducks"
    ],
    [
     "walk",
     "picnic",
-    "swim"
+    "swim",
+    "stroll along bank",
+    "eat outdoors",
+    "go swimming",
+    "sit by water"
    ],
    [
     "sunset",
     "quiet",
-    "nature"
+    "nature",
+    "evening sky",
+    "tranquil",
+    "wildlife",
+    "reeds"
    ]
   ],
   "time": "1 دقيقة"
@@ -68108,7 +69062,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about the desert",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الصحراء",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68124,22 +69078,38 @@
    [
     "desert",
     "sand",
-    "dunes"
+    "dunes",
+    "sahara",
+    "golden sand",
+    "sand hills",
+    "arid land"
    ],
    [
     "hot",
     "sun",
-    "thirsty"
+    "thirsty",
+    "blazing sun",
+    "dry heat",
+    "need water",
+    "shade nowhere"
    ],
    [
     "stars",
     "night",
-    "quiet"
+    "quiet",
+    "clear sky",
+    "bright stars",
+    "silent night",
+    "milky way"
    ],
    [
     "camels",
     "cactus",
-    "oasis"
+    "oasis",
+    "camel ride",
+    "desert plants",
+    "water hole",
+    "palm trees"
    ]
   ],
   "time": "1 دقيقة"
@@ -68150,7 +69120,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about walking in a forest",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: المشي في غابة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68166,22 +69136,38 @@
    [
     "forest",
     "trees",
-    "path"
+    "path",
+    "woodland",
+    "tall trees",
+    "forest trail",
+    "pine forest"
    ],
    [
     "birds",
     "animals",
-    "leaves"
+    "leaves",
+    "songbirds",
+    "wildlife",
+    "fallen leaves",
+    "squirrels"
    ],
    [
     "shade",
     "fresh air",
-    "quiet"
+    "quiet",
+    "cool shade",
+    "clean air",
+    "peaceful",
+    "smell of pine"
    ],
    [
     "walk",
     "explore",
-    "nature"
+    "nature",
+    "stroll",
+    "wander",
+    "be in nature",
+    "listen to birds"
    ]
   ],
   "time": "1 دقيقة"
@@ -68192,7 +69178,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about visiting an island",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة جزيرة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68208,22 +69194,38 @@
    [
     "island",
     "sea",
-    "boat"
+    "boat",
+    "island trip",
+    "surrounded by sea",
+    "ferry",
+    "tropical island"
    ],
    [
     "beach",
     "palm trees",
-    "swim"
+    "swim",
+    "sandy shore",
+    "coconut trees",
+    "swim in sea",
+    "snorkelling"
    ],
    [
     "fish",
     "seafood",
-    "boats"
+    "boats",
+    "fresh fish",
+    "seafood lunch",
+    "fishing boats",
+    "harbour"
    ],
    [
     "quiet",
     "escape",
-    "holiday"
+    "holiday",
+    "peaceful",
+    "get away",
+    "summer holiday",
+    "slow life"
    ]
   ],
   "time": "1 دقيقة"
@@ -68234,7 +69236,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about life in a village",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الحياة في قرية",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68250,22 +69252,40 @@
    [
     "village",
     "fields",
-    "farm"
+    "farm",
+    "small village",
+    "green fields",
+    "farmland",
+    "country life"
    ],
    [
     "quiet",
     "fresh air",
-    "nature"
+    "nature",
+    "tranquil",
+    "clean air",
+    "green nature",
+    "birds singing"
    ],
    [
     "neighbours",
     "community",
-    "friendly"
+    "friendly",
+    "know everyone",
+    "close community",
+    "warm welcome",
+    "help each other"
    ],
    [
     "animals",
     "crops",
-    "simple life"
+    "simple life",
+    "farm animals",
+    "grow vegetables",
+    "simple lifestyle",
+    "no traffic",
+    "grow their own food",
+    "completely silent"
    ]
   ],
   "time": "1 دقيقة"
@@ -68276,7 +69296,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about visiting a farm",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة مزرعة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68292,22 +69312,38 @@
    [
     "farm",
     "farmer",
-    "fields"
+    "fields",
+    "working farm",
+    "farm owner",
+    "crop fields",
+    "countryside"
    ],
    [
     "animals",
     "crops",
-    "vegetables"
+    "vegetables",
+    "cows and sheep",
+    "wheat",
+    "fresh vegetables",
+    "orchard"
    ],
    [
     "milk",
     "eggs",
-    "fresh"
+    "fresh",
+    "fresh milk",
+    "free-range eggs",
+    "just picked",
+    "homemade cheese"
    ],
    [
     "work",
     "early morning",
-    "hard"
+    "hard",
+    "daily chores",
+    "up at dawn",
+    "physical work",
+    "feed animals"
    ]
   ],
   "time": "1 دقيقة"
@@ -68318,7 +69354,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about market day in your town",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: يوم السوق في مدينتك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68334,22 +69370,38 @@
    [
     "market",
     "stalls",
-    "sellers"
+    "sellers",
+    "street market",
+    "market stalls",
+    "traders",
+    "weekly market"
    ],
    [
     "vegetables",
     "fruit",
-    "clothes"
+    "clothes",
+    "fresh produce",
+    "fruit stalls",
+    "second-hand clothes",
+    "spices"
    ],
    [
     "crowded",
     "noisy",
-    "colourful"
+    "colourful",
+    "busy crowds",
+    "shouting sellers",
+    "bright colours",
+    "lively"
    ],
    [
     "bargain",
     "prices",
-    "buy"
+    "buy",
+    "haggle",
+    "good prices",
+    "do shopping",
+    "carry bags"
    ]
   ],
   "time": "1 دقيقة"
@@ -68360,7 +69412,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a bakery you like",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مخبز تحبه",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68376,22 +69428,38 @@
    [
     "bakery",
     "bread",
-    "pastries"
+    "pastries",
+    "bakers",
+    "loaf of bread",
+    "croissants",
+    "bread rolls"
    ],
    [
     "fresh",
     "warm",
-    "smell"
+    "smell",
+    "just baked",
+    "still warm",
+    "wonderful aroma",
+    "crusty"
    ],
    [
     "morning",
     "queue",
-    "buy"
+    "buy",
+    "early morning",
+    "long line",
+    "buy daily",
+    "before work"
    ],
    [
     "cakes",
     "biscuits",
-    "sweet"
+    "sweet",
+    "sweet buns",
+    "cookies",
+    "chocolate cake",
+    "pastries"
    ]
   ],
   "time": "1 دقيقة"
@@ -68402,7 +69470,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about sending a parcel",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إرسال طرد بالبريد",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68418,22 +69486,38 @@
    [
     "parcel",
     "package",
-    "post office"
+    "post office",
+    "send a package",
+    "mail a box",
+    "post office counter",
+    "courier"
    ],
    [
     "address",
     "box",
-    "weight"
+    "weight",
+    "write address",
+    "cardboard box",
+    "weigh it",
+    "wrap carefully"
    ],
    [
     "send",
     "deliver",
-    "arrive"
+    "arrive",
+    "post it",
+    "courier delivers",
+    "reach in days",
+    "track it"
    ],
    [
     "stamp",
     "pay",
-    "receipt"
+    "receipt",
+    "postage",
+    "pay at counter",
+    "keep receipt",
+    "tracking number"
    ]
   ],
   "time": "1 دقيقة"
@@ -68444,7 +69528,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about using a cash machine",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: استخدام ماكينة الصراف الآلي",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68460,22 +69544,38 @@
    [
     "cash machine",
     "ATM",
-    "card"
+    "card",
+    "cashpoint",
+    "hole in wall",
+    "bank card",
+    "debit card"
    ],
    [
     "money",
     "withdraw",
-    "balance"
+    "balance",
+    "take out cash",
+    "check balance",
+    "notes",
+    "bank account"
    ],
    [
     "PIN",
     "secret",
-    "safe"
+    "safe",
+    "secret number",
+    "cover keypad",
+    "stay safe",
+    "do not share"
    ],
    [
     "queue",
     "bank",
-    "receipt"
+    "receipt",
+    "wait in line",
+    "outside bank",
+    "printed receipt",
+    "balance slip"
    ]
   ],
   "time": "1 دقيقة"
@@ -68486,7 +69586,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about the clothes you wear for work or school",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ملابسك للعمل أو المدرسة",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68502,22 +69602,38 @@
    [
     "shirt",
     "trousers",
-    "uniform"
+    "uniform",
+    "work clothes",
+    "school shirt",
+    "dark trousers",
+    "blazer"
    ],
    [
     "neat",
     "clean",
-    "smart"
+    "smart",
+    "tidy",
+    "freshly washed",
+    "professional",
+    "polished shoes"
    ],
    [
     "comfortable",
     "shoes",
-    "bag"
+    "bag",
+    "easy to wear",
+    "comfy shoes",
+    "school bag",
+    "all day comfort"
    ],
    [
     "every day",
     "morning",
-    "choose"
+    "choose",
+    "daily outfit",
+    "get dressed",
+    "pick clothes",
+    "iron shirt"
    ]
   ],
   "time": "1 دقيقة"
@@ -68528,7 +69644,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about what you do before going to bed",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تفعله قبل النوم",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68544,22 +69660,38 @@
    [
     "bed",
     "sleep",
-    "night"
+    "night",
+    "go to bed",
+    "fall asleep",
+    "bedtime",
+    "late evening"
    ],
    [
     "brush teeth",
     "pyjamas",
-    "lights"
+    "lights",
+    "clean teeth",
+    "night clothes",
+    "turn off lights",
+    "wash face"
    ],
    [
     "phone",
     "book",
-    "music"
+    "music",
+    "scroll phone",
+    "read a chapter",
+    "listen to music",
+    "set alarm"
    ],
    [
     "relax",
     "tired",
-    "dream"
+    "dream",
+    "wind down",
+    "sleepy",
+    "sweet dreams",
+    "quiet mind"
    ]
   ],
   "time": "1 دقيقة"
@@ -68570,7 +69702,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a journey that went wrong",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: رحلة سارت بشكل سيئ",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68586,22 +69718,38 @@
    [
     "delay",
     "cancelled",
-    "lost"
+    "lost",
+    "missed train",
+    "flight delayed",
+    "got lost",
+    "breakdown"
    ],
    [
     "problem",
     "trouble",
-    "stress"
+    "stress",
+    "went wrong",
+    "nightmare trip",
+    "panic",
+    "stuck for hours"
    ],
    [
     "solve",
     "help",
-    "plan B"
+    "plan B",
+    "found solution",
+    "someone helped",
+    "alternative plan",
+    "booked hotel"
    ],
    [
     "lesson",
     "experience",
-    "never again"
+    "never again",
+    "learned my lesson",
+    "valuable experience",
+    "never do again",
+    "check twice"
    ]
   ],
   "time": "1 دقيقة"
@@ -68612,7 +69760,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about getting lost in a new place",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الضياع في مكان جديد",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68628,22 +69776,38 @@
    [
     "lost",
     "wrong way",
-    "unfamiliar"
+    "unfamiliar",
+    "could not find way",
+    "took wrong turn",
+    "strange city",
+    "no idea where"
    ],
    [
     "map",
     "phone",
-    "directions"
+    "directions",
+    "google maps",
+    "phone battery",
+    "ask directions",
+    "street signs"
    ],
    [
     "ask for help",
     "stranger",
-    "signs"
+    "signs",
+    "ask a local",
+    "kind stranger",
+    "follow signs",
+    "call friend"
    ],
    [
     "worried",
     "relieved",
-    "safe"
+    "safe",
+    "anxious",
+    "what a relief",
+    "got home safe",
+    "panic then calm"
    ]
   ],
   "time": "1 دقيقة"
@@ -68654,7 +69818,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a surprise you received",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مفاجأة تلقيتها",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68670,22 +69834,38 @@
    [
     "surprise",
     "unexpected",
-    "sudden"
+    "sudden",
+    "out of nowhere",
+    "completely unexpected",
+    "caught me off guard",
+    "surprise party"
    ],
    [
     "gift",
     "party",
-    "visit"
+    "visit",
+    "present",
+    "birthday party",
+    "unexpected visit",
+    "flowers"
    ],
    [
     "shocked",
     "delighted",
-    "speechless"
+    "speechless",
+    "stunned",
+    "overjoyed",
+    "could not speak",
+    "tears of joy"
    ],
    [
     "thank",
     "grateful",
-    "remember"
+    "remember",
+    "say thanks",
+    "really grateful",
+    "will always remember",
+    "touched my heart"
    ]
   ],
   "time": "1 دقيقة"
@@ -68696,7 +69876,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a gift you will never forget",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: هدية لن تنساها أبدًا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68712,22 +69892,38 @@
    [
     "gift",
     "present",
-    "keepsake"
+    "keepsake",
+    "keepsake gift",
+    "something to treasure",
+    "birthday present",
+    "handmade gift"
    ],
    [
     "special",
     "meaningful",
-    "precious"
+    "precious",
+    "very special",
+    "full of meaning",
+    "priceless to me",
+    "thoughtful"
    ],
    [
     "memory",
     "reminds me",
-    "sentimental"
+    "sentimental",
+    "brings back memories",
+    "think of her",
+    "emotional value",
+    "story behind it"
    ],
    [
     "keep",
     "treasure",
-    "look at"
+    "look at",
+    "keep safely",
+    "treasure it",
+    "look at it often",
+    "on my shelf"
    ]
   ],
   "time": "1 دقيقة"
@@ -68738,7 +69934,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a kind stranger who helped you",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: شخص غريب لطيف ساعدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68754,22 +69950,38 @@
    [
     "stranger",
     "unknown person",
-    "passers-by"
+    "passers-by",
+    "complete stranger",
+    "person i did not know",
+    "man in street",
+    "woman on bus"
    ],
    [
     "help",
     "kindness",
-    "generous"
+    "generous",
+    "lend a hand",
+    "act of kindness",
+    "went out of way",
+    "paid for me"
    ],
    [
     "grateful",
     "thankful",
-    "touched"
+    "touched",
+    "so grateful",
+    "deeply appreciative",
+    "moved by it",
+    "restored my faith"
    ],
    [
     "pay it forward",
     "help others",
-    "return the favour"
+    "return the favour",
+    "do same for others",
+    "help someone else",
+    "pass it on",
+    "return kindness"
    ]
   ],
   "time": "1 دقيقة"
@@ -68780,7 +69992,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a neighbour you get on well with",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: جار تتفاهم معه جيدًا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68796,22 +70008,38 @@
    [
     "neighbour",
     "next door",
-    "nearby"
+    "nearby",
+    "woman next door",
+    "man upstairs",
+    "people nearby",
+    "across street"
    ],
    [
     "get on well",
     "friendly",
-    "chat"
+    "chat",
+    "get along",
+    "warm and friendly",
+    "talk often",
+    "coffee together"
    ],
    [
     "help each other",
     "borrow",
-    "look after"
+    "look after",
+    "water plants",
+    "borrow sugar",
+    "feed cat",
+    "help with shopping"
    ],
    [
     "respect",
     "privacy",
-    "boundaries"
+    "boundaries",
+    "respect boundaries",
+    "not intrusive",
+    "private life",
+    "knock first"
    ]
   ],
   "time": "1 دقيقة"
@@ -68822,7 +70050,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about sharing a home with other people",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مشاركة السكن مع آخرين",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68838,22 +70066,38 @@
    [
     "share",
     "flatmates",
-    "housemates"
+    "housemates",
+    "share a flat",
+    "roommates",
+    "people i live with",
+    "shared house"
    ],
    [
     "rent",
     "bills",
-    "expenses"
+    "expenses",
+    "split rent",
+    "share bills",
+    "monthly costs",
+    "divide expenses"
    ],
    [
     "cleaning rota",
     "rules",
-    "agreement"
+    "agreement",
+    "cleaning schedule",
+    "house rules",
+    "agreed rota",
+    "tidy kitchen"
    ],
    [
     "noise",
     "privacy",
-    "conflict"
+    "conflict",
+    "loud music",
+    "own space",
+    "arguments",
+    "different habits"
    ]
   ],
   "time": "1 دقيقة"
@@ -68864,7 +70108,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about moving house",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الانتقال إلى بيت جديد",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68880,22 +70124,38 @@
    [
     "move house",
     "relocate",
-    "new home"
+    "new home",
+    "move away",
+    "move to new place",
+    "new apartment",
+    "moving day"
    ],
    [
     "pack boxes",
     "belongings",
-    "furniture"
+    "furniture",
+    "packing boxes",
+    "my stuff",
+    "sofa and beds",
+    "removal van"
    ],
    [
     "tiring",
     "stressful",
-    "exciting"
+    "exciting",
+    "exhausting",
+    "stressful day",
+    "looking forward",
+    "emotional"
    ],
    [
     "settle in",
     "unpack",
-    "neighbours"
+    "neighbours",
+    "feel at home",
+    "unpack boxes",
+    "meet neighbours",
+    "first night"
    ]
   ],
   "time": "1 دقيقة"
@@ -68906,7 +70166,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about renting a home",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: استئجار منزل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68922,22 +70182,38 @@
    [
     "rent",
     "landlord",
-    "tenant"
+    "tenant",
+    "rental",
+    "property owner",
+    "as a tenant",
+    "lease a flat"
    ],
    [
     "monthly payment",
     "deposit",
-    "contract"
+    "contract",
+    "rent each month",
+    "security deposit",
+    "rental agreement",
+    "bills included"
    ],
    [
     "location",
     "neighbourhood",
-    "transport"
+    "transport",
+    "good area",
+    "quiet street",
+    "near station",
+    "close to work"
    ],
    [
     "repair",
     "responsibility",
-    "agreement"
+    "agreement",
+    "fix repairs",
+    "owner responsibility",
+    "written agreement",
+    "give notice"
    ]
   ],
   "time": "1 دقيقة"
@@ -68948,7 +70224,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about buying a home one day",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: شراء منزل في المستقبل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -68964,22 +70240,38 @@
    [
     "buy",
     "own",
-    "mortgage"
+    "mortgage",
+    "purchase",
+    "be a homeowner",
+    "bank loan",
+    "own place"
    ],
    [
     "save up",
     "deposit",
-    "loan"
+    "loan",
+    "put money aside",
+    "down payment",
+    "home loan",
+    "save for years"
    ],
    [
     "investment",
     "security",
-    "stability"
+    "stability",
+    "good investment",
+    "feel secure",
+    "stable life",
+    "build equity"
    ],
    [
     "expensive",
     "prices",
-    "afford"
+    "afford",
+    "house prices",
+    "costly",
+    "can afford",
+    "monthly payments"
    ]
   ],
   "time": "1 دقيقة"
@@ -68990,7 +70282,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a small business you would like to start",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مشروع صغير تود بدءه",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69006,22 +70298,38 @@
    [
     "business",
     "start-up",
-    "shop"
+    "shop",
+    "own business",
+    "new venture",
+    "coffee shop",
+    "online store"
    ],
    [
     "customers",
     "sell",
-    "profit"
+    "profit",
+    "local customers",
+    "sell products",
+    "make profit",
+    "regular clients"
    ],
    [
     "investment",
     "capital",
-    "costs"
+    "costs",
+    "startup money",
+    "initial investment",
+    "running costs",
+    "rent and stock"
    ],
    [
     "risk",
     "competition",
-    "success"
+    "success",
+    "take a risk",
+    "rival shops",
+    "be successful",
+    "could fail"
    ]
   ],
   "time": "1 دقيقة"
@@ -69032,7 +70340,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a part-time job you have done or would like",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: عمل جزئي قمت به أو تتمناه",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69048,22 +70356,38 @@
    [
     "part-time job",
     "work",
-    "shift"
+    "shift",
+    "weekend job",
+    "work shifts",
+    "cafe job",
+    "evening work"
    ],
    [
     "earn money",
     "experience",
-    "skills"
+    "skills",
+    "earn some cash",
+    "gain experience",
+    "learn skills",
+    "independent"
    ],
    [
     "hours",
     "weekend",
-    "evenings"
+    "evenings",
+    "few hours",
+    "saturdays",
+    "after school",
+    "flexible shifts"
    ],
    [
     "balance",
     "study",
-    "tired"
+    "tired",
+    "juggle studies",
+    "keep studying",
+    "exhausted",
+    "manage time"
    ]
   ],
   "time": "1 دقيقة"
@@ -69074,7 +70398,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a difficult day at work or school",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: يوم صعب في العمل أو الدراسة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69090,22 +70414,38 @@
    [
     "difficult",
     "tough",
-    "challenging"
+    "challenging",
+    "hard day",
+    "rough day",
+    "demanding day",
+    "day from hell"
    ],
    [
     "pressure",
     "deadline",
-    "workload"
+    "workload",
+    "under pressure",
+    "tight deadline",
+    "too much work",
+    "urgent tasks"
    ],
    [
     "cope",
     "manage",
-    "handle"
+    "handle",
+    "get through it",
+    "stay calm",
+    "prioritise",
+    "ask for help"
    ],
    [
     "exhausted",
     "relieved",
-    "proud"
+    "proud",
+    "worn out",
+    "glad it ended",
+    "proud i coped",
+    "need rest"
    ]
   ],
   "time": "1 دقيقة"
@@ -69116,7 +70456,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about what makes a good boss",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: يجعل المدير جيدًا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69132,22 +70472,38 @@
    [
     "boss",
     "manager",
-    "supervisor"
+    "supervisor",
+    "team leader",
+    "department head",
+    "person in charge",
+    "direct manager"
    ],
    [
     "fair",
     "supportive",
-    "approachable"
+    "approachable",
+    "treats everyone fairly",
+    "backs the team",
+    "easy to approach",
+    "listens well"
    ],
    [
     "motivate",
     "appreciate",
-    "feedback"
+    "feedback",
+    "encourage staff",
+    "say well done",
+    "constructive feedback",
+    "recognise effort"
    ],
    [
     "trust",
     "respect",
-    "communication"
+    "communication",
+    "mutual trust",
+    "treat with respect",
+    "clear communication",
+    "open door"
    ]
   ],
   "time": "1 دقيقة"
@@ -69158,7 +70514,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a job interview",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مقابلة عمل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69174,22 +70530,42 @@
    [
     "interview",
     "employer",
-    "candidate"
+    "candidate",
+    "job interview",
+    "hiring manager",
+    "applicant",
+    "panel interview",
+    "meeting the company",
+    "the company"
    ],
    [
     "nervous",
     "confident",
-    "prepared"
+    "prepared",
+    "anxious",
+    "self-assured",
+    "well prepared",
+    "practised answers"
    ],
    [
     "questions",
     "experience",
-    "skills"
+    "skills",
+    "tough questions",
+    "work history",
+    "strengths",
+    "why this job"
    ],
    [
     "first impression",
     "body language",
-    "dress"
+    "dress",
+    "first few minutes",
+    "eye contact",
+    "smart clothes",
+    "firm handshake",
+    "stay calm",
+    "smile"
    ]
   ],
   "time": "1 دقيقة"
@@ -69200,7 +70576,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about writing a CV",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: كتابة السيرة الذاتية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69216,22 +70592,38 @@
    [
     "CV",
     "resume",
-    "application"
+    "application",
+    "curriculum vitae",
+    "job application",
+    "cover letter",
+    "personal statement"
    ],
    [
     "experience",
     "qualifications",
-    "skills"
+    "skills",
+    "work history",
+    "education",
+    "key skills",
+    "achievements"
    ],
    [
     "brief",
     "clear",
-    "honest"
+    "honest",
+    "keep it short",
+    "easy to read",
+    "be truthful",
+    "no spelling errors"
    ],
    [
     "employer",
     "impression",
-    "interview"
+    "interview",
+    "hiring manager",
+    "make impression",
+    "get shortlisted",
+    "stand out"
    ]
   ],
   "time": "1 دقيقة"
@@ -69242,7 +70634,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about skills employers look for",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مهارات يبحث عنها أصحاب العمل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69258,22 +70650,38 @@
    [
     "skills",
     "abilities",
-    "qualifications"
+    "qualifications",
+    "key skills",
+    "strengths",
+    "credentials",
+    "soft skills"
    ],
    [
     "communication",
     "teamwork",
-    "problem-solving"
+    "problem-solving",
+    "clear communication",
+    "work in team",
+    "solve problems",
+    "leadership"
    ],
    [
     "experience",
     "technology",
-    "languages"
+    "languages",
+    "years of experience",
+    "computer skills",
+    "speak languages",
+    "customer service"
    ],
    [
     "adapt",
     "flexible",
-    "learn quickly"
+    "learn quickly",
+    "adaptable",
+    "open to change",
+    "pick things up",
+    "willing to learn"
    ]
   ],
   "time": "1 دقيقة"
@@ -69284,7 +70692,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about university study versus work experience",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الدراسة الجامعية مقابل الخبرة العملية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69300,22 +70708,38 @@
    [
     "degree",
     "university",
-    "qualification"
+    "qualification",
+    "bachelor degree",
+    "go to university",
+    "academic qualification",
+    "graduate"
    ],
    [
     "experience",
     "practical skills",
-    "workplace"
+    "workplace",
+    "hands-on experience",
+    "real-world skills",
+    "on the job",
+    "internship"
    ],
    [
     "employers",
     "career",
-    "opportunities"
+    "opportunities",
+    "hiring managers",
+    "future career",
+    "job prospects",
+    "better salary"
    ],
    [
     "both",
     "combine",
-    "balance"
+    "balance",
+    "combine both",
+    "theory and practice",
+    "balance both",
+    "study and work"
    ]
   ],
   "time": "1 دقيقة"
@@ -69326,7 +70750,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about taking courses online",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أخذ دورات عبر الإنترنت",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69342,22 +70766,38 @@
    [
     "online course",
     "platform",
-    "lessons"
+    "lessons",
+    "learn online",
+    "e-learning",
+    "video lessons",
+    "distance learning"
    ],
    [
     "flexible",
     "own pace",
-    "anywhere"
+    "anywhere",
+    "learn anytime",
+    "at my speed",
+    "from home",
+    "fit around work"
    ],
    [
     "certificate",
     "skills",
-    "knowledge"
+    "knowledge",
+    "get certificate",
+    "new skills",
+    "gain knowledge",
+    "career change"
    ],
    [
     "discipline",
     "motivation",
-    "distractions"
+    "distractions",
+    "self-discipline",
+    "stay motivated",
+    "phone distractions",
+    "finish course"
    ]
   ],
   "time": "1 دقيقة"
@@ -69368,7 +70808,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about studying with friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: المذاكرة مع الأصدقاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69384,22 +70824,38 @@
    [
     "study group",
     "classmates",
-    "together"
+    "together",
+    "revise together",
+    "study buddies",
+    "group revision",
+    "friends at library"
    ],
    [
     "explain",
     "discuss",
-    "quiz each other"
+    "quiz each other",
+    "teach each other",
+    "talk through topics",
+    "test each other",
+    "share notes"
    ],
    [
     "distracted",
     "chat",
-    "waste time"
+    "waste time",
+    "get distracted",
+    "talk too much",
+    "waste an hour",
+    "phone scrolling"
    ],
    [
     "focus",
     "plan",
-    "breaks"
+    "breaks",
+    "stay focused",
+    "study plan",
+    "regular breaks",
+    "set goals"
    ]
   ],
   "time": "1 دقيقة"
@@ -69410,7 +70866,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about ways to memorise new vocabulary",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: طرق حفظ المفردات الجديدة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69426,22 +70882,38 @@
    [
     "vocabulary",
     "words",
-    "phrases"
+    "phrases",
+    "new words",
+    "english phrases",
+    "word list",
+    "useful expressions"
    ],
    [
     "memorise",
     "remember",
-    "recall"
+    "recall",
+    "commit to memory",
+    "not forget",
+    "bring to mind",
+    "learn by heart"
    ],
    [
     "flashcards",
     "examples",
-    "sentences"
+    "sentences",
+    "word cards",
+    "example sentences",
+    "use in context",
+    "pictures"
    ],
    [
     "revise",
     "repeat",
-    "review"
+    "review",
+    "go over again",
+    "say aloud",
+    "regular review",
+    "spaced repetition"
    ]
   ],
   "time": "1 دقيقة"
@@ -69452,7 +70924,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about speaking English with people from other countries",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التحدث بالإنجليزية مع أشخاص من بلدان أخرى",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69468,22 +70940,38 @@
    [
     "communicate",
     "conversation",
-    "chat"
+    "chat",
+    "talk in english",
+    "have conversation",
+    "speak with tourists",
+    "chat online"
    ],
    [
     "accent",
     "pronunciation",
-    "understand"
+    "understand",
+    "different accents",
+    "clear pronunciation",
+    "make myself understood",
+    "listen carefully"
    ],
    [
     "nervous",
     "confident",
-    "proud"
+    "proud",
+    "shy at first",
+    "more confident",
+    "proud of myself",
+    "relieved"
    ],
    [
     "practice",
     "real life",
-    "fluency"
+    "fluency",
+    "real practice",
+    "everyday situations",
+    "speak fluently",
+    "improve speaking"
    ]
   ],
   "time": "1 دقيقة"
@@ -69494,7 +70982,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about making mistakes when speaking a foreign language",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ارتكاب الأخطاء عند التحدث بلغة أجنبية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69510,22 +70998,38 @@
    [
     "mistakes",
     "errors",
-    "wrong words"
+    "wrong words",
+    "make errors",
+    "say wrong word",
+    "grammar mistakes",
+    "mix up words"
    ],
    [
     "embarrassed",
     "shy",
-    "afraid"
+    "afraid",
+    "feel embarrassed",
+    "too shy",
+    "fear of mistakes",
+    "go red"
    ],
    [
     "laugh",
     "learn",
-    "correct"
+    "correct",
+    "have a laugh",
+    "learn from it",
+    "correct myself",
+    "people help"
    ],
    [
     "confidence",
     "practice",
-    "improve"
+    "improve",
+    "build confidence",
+    "keep practising",
+    "get better",
+    "not give up"
    ]
   ],
   "time": "1 دقيقة"
@@ -69536,7 +71040,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about watching films with subtitles",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مشاهدة الأفلام بترجمة مكتوبة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69552,22 +71056,38 @@
    [
     "subtitles",
     "captions",
-    "translation"
+    "translation",
+    "english subtitles",
+    "arabic subtitles",
+    "on-screen text",
+    "captions on"
    ],
    [
     "understand",
     "follow",
-    "learn words"
+    "learn words",
+    "follow story",
+    "understand dialogue",
+    "pick up words",
+    "learn phrases"
    ],
    [
     "reading",
     "listening",
-    "pronunciation"
+    "pronunciation",
+    "read along",
+    "hear pronunciation",
+    "match sounds",
+    "reading speed"
    ],
    [
     "distracting",
     "annoying",
-    "helpful"
+    "helpful",
+    "takes attention",
+    "bit annoying",
+    "really helpful",
+    "eyes on text"
    ]
   ],
   "time": "1 دقيقة"
@@ -69578,7 +71098,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a TV series you could not stop watching",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مسلسل لم تستطع التوقف عن مشاهدته",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69594,22 +71114,38 @@
    [
     "series",
     "episodes",
-    "season"
+    "season",
+    "tv show",
+    "ten episodes",
+    "first season",
+    "drama series"
    ],
    [
     "addictive",
     "gripping",
-    "hooked"
+    "hooked",
+    "could not stop",
+    "gripping story",
+    "completely hooked",
+    "one more episode"
    ],
    [
     "characters",
     "plot",
-    "twists"
+    "twists",
+    "main characters",
+    "storyline",
+    "plot twists",
+    "cliffhanger"
    ],
    [
     "binge-watch",
     "all night",
-    "next episode"
+    "next episode",
+    "watch back to back",
+    "stay up late",
+    "another episode",
+    "weekend binge"
    ]
   ],
   "time": "1 دقيقة"
@@ -69620,7 +71156,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a documentary you watched",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: فيلم وثائقي شاهدته",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69636,22 +71172,38 @@
    [
     "documentary",
     "facts",
-    "real life"
+    "real life",
+    "nature documentary",
+    "factual programme",
+    "real stories",
+    "bbc documentary"
    ],
    [
     "learn",
     "discover",
-    "informative"
+    "informative",
+    "learn something",
+    "find out",
+    "very informative",
+    "new facts"
    ],
    [
     "wildlife",
     "history",
-    "science"
+    "science",
+    "animals in wild",
+    "ancient history",
+    "space and science",
+    "climate"
    ],
    [
     "recommend",
     "eye-opening",
-    "thought-provoking"
+    "thought-provoking",
+    "highly recommend",
+    "opened my eyes",
+    "makes you think",
+    "watch it"
    ]
   ],
   "time": "1 دقيقة"
@@ -69662,7 +71214,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about how you follow the news",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: كيفية متابعتك للأخبار",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69678,22 +71230,38 @@
    [
     "news",
     "headlines",
-    "reports"
+    "reports",
+    "follow headlines",
+    "daily news",
+    "breaking news",
+    "news reports"
    ],
    [
     "website",
     "app",
-    "television"
+    "television",
+    "news site",
+    "news app",
+    "tv bulletin",
+    "social media"
    ],
    [
     "politics",
     "sport",
-    "local news"
+    "local news",
+    "world politics",
+    "football results",
+    "local stories",
+    "weather forecast"
    ],
    [
     "trust",
     "reliable",
-    "fake news"
+    "fake news",
+    "trust source",
+    "check facts",
+    "misinformation",
+    "reliable channel"
    ]
   ],
   "time": "1 دقيقة"
@@ -69704,7 +71272,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about newspapers versus online news",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الصحف الورقية مقابل الأخبار الإلكترونية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69720,22 +71288,38 @@
    [
     "newspaper",
     "print",
-    "paper"
+    "paper",
+    "printed newspaper",
+    "paper copy",
+    "daily paper",
+    "broadsheet"
    ],
    [
     "online",
     "website",
-    "instant"
+    "instant",
+    "read online",
+    "news website",
+    "updates instantly",
+    "breaking alerts"
    ],
    [
     "free",
     "subscription",
-    "pay"
+    "pay",
+    "read for free",
+    "pay subscription",
+    "monthly fee",
+    "paywall"
    ],
    [
     "decline",
     "disappear",
-    "future"
+    "future",
+    "sales falling",
+    "may vanish",
+    "digital future",
+    "older readers"
    ]
   ],
   "time": "1 دقيقة"
@@ -69746,7 +71330,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about how advertising influences people",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تأثير الإعلانات في الناس",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69762,22 +71346,38 @@
    [
     "advertising",
     "adverts",
-    "commercials"
+    "commercials",
+    "ads",
+    "tv commercials",
+    "online ads",
+    "billboards"
    ],
    [
     "influence",
     "persuade",
-    "attract"
+    "attract",
+    "affect choices",
+    "convince us",
+    "catch attention",
+    "create desire"
    ],
    [
     "brand",
     "product",
-    "desire"
+    "desire",
+    "famous brand",
+    "new product",
+    "want to buy",
+    "latest phone"
    ],
    [
     "children",
     "vulnerable",
-    "pressure"
+    "pressure",
+    "target kids",
+    "easily influenced",
+    "peer pressure",
+    "pester parents"
    ]
   ],
   "time": "1 دقيقة"
@@ -69788,7 +71388,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about social media influencers",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مؤثري وسائل التواصل الاجتماعي",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69804,22 +71404,38 @@
    [
     "influencer",
     "followers",
-    "content"
+    "content",
+    "content creator",
+    "millions of followers",
+    "instagram star",
+    "youtuber"
    ],
    [
     "promote",
     "advertise",
-    "sponsored"
+    "sponsored",
+    "promote products",
+    "paid partnership",
+    "sponsored post",
+    "discount code"
    ],
    [
     "trust",
     "honest",
-    "fake"
+    "fake",
+    "believe them",
+    "be genuine",
+    "staged life",
+    "hidden ads"
    ],
    [
     "lifestyle",
     "fame",
-    "money"
+    "money",
+    "luxury lifestyle",
+    "be famous",
+    "earn from ads",
+    "glamorous life"
    ]
   ],
   "time": "1 دقيقة"
@@ -69830,7 +71446,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about taking selfies",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التقاط صور السيلفي",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69846,22 +71462,38 @@
    [
     "selfie",
     "photo",
-    "camera"
+    "camera",
+    "self-portrait",
+    "front camera",
+    "snap of myself",
+    "picture of myself"
    ],
    [
     "filter",
     "edit",
-    "beauty"
+    "beauty",
+    "smoothing filter",
+    "retouch",
+    "airbrushed",
+    "make myself look better"
    ],
    [
     "post",
     "share",
-    "likes"
+    "likes",
+    "upload",
+    "instagram",
+    "followers",
+    "comments"
    ],
    [
     "confidence",
     "vanity",
-    "obsession"
+    "obsession",
+    "self-esteem",
+    "showing off",
+    "attention seeking",
+    "too many"
    ]
   ],
   "time": "1 دقيقة"
@@ -69872,7 +71504,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about giving up social media for a week",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ترك وسائل التواصل أسبوعًا كاملًا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69888,22 +71520,38 @@
    [
     "give up",
     "quit",
-    "take a break"
+    "take a break",
+    "switch off social media",
+    "delete the apps",
+    "stay offline",
+    "log out"
    ],
    [
     "addicted",
     "habit",
-    "scrolling"
+    "scrolling",
+    "hooked",
+    "checking my phone",
+    "endless feed",
+    "can't stop"
    ],
    [
     "free time",
     "read",
-    "exercise"
+    "exercise",
+    "go for a walk",
+    "meet in person",
+    "cook",
+    "sleep better"
    ],
    [
     "calm",
     "bored",
-    "miss friends"
+    "miss friends",
+    "relaxed",
+    "restless",
+    "left out",
+    "clearer head"
    ]
   ],
   "time": "1 دقيقة"
@@ -69914,7 +71562,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about family group chats",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مجموعات الدردشة العائلية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69930,22 +71578,38 @@
    [
     "group chat",
     "messages",
-    "family"
+    "family",
+    "family whatsapp",
+    "relatives group",
+    "chat group",
+    "family thread"
    ],
    [
     "photos",
     "voice notes",
-    "greetings"
+    "greetings",
+    "good morning pictures",
+    "baby photos",
+    "video clips",
+    "jokes"
    ],
    [
     "notifications",
     "too many",
-    "silent"
+    "silent",
+    "muted",
+    "buzzing all day",
+    "hundreds of messages",
+    "turn off alerts"
    ],
    [
     "stay in touch",
     "connected",
-    "close"
+    "close",
+    "keep everyone updated",
+    "feel nearer",
+    "family news",
+    "support each other"
    ]
   ],
   "time": "1 دقيقة"
@@ -69956,7 +71620,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about using emojis in messages",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: استخدام الرموز التعبيرية في الرسائل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -69972,22 +71636,38 @@
    [
     "emojis",
     "stickers",
-    "symbols"
+    "symbols",
+    "smiley faces",
+    "little pictures",
+    "emoticons",
+    "heart emoji"
    ],
    [
     "express feelings",
     "tone",
-    "mood"
+    "mood",
+    "show how i feel",
+    "add humour",
+    "soften a message",
+    "express emotion"
    ],
    [
     "misunderstanding",
     "confusing",
-    "generations"
+    "generations",
+    "taken the wrong way",
+    "unclear meaning",
+    "older people",
+    "misread"
    ],
    [
     "formal",
     "professional",
-    "inappropriate"
+    "inappropriate",
+    "at work",
+    "serious email",
+    "unprofessional",
+    "keep it formal"
    ]
   ],
   "time": "1 دقيقة"
@@ -69998,7 +71678,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about voice messages versus texting",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الرسائل الصوتية مقابل المكتوبة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70014,22 +71694,38 @@
    [
     "voice message",
     "voice note",
-    "recording"
+    "recording",
+    "audio message",
+    "record my voice",
+    "spoken message",
+    "voice recording"
    ],
    [
     "text",
     "type",
-    "write"
+    "write",
+    "written message",
+    "typing",
+    "text message",
+    "written words"
    ],
    [
     "quick",
     "personal",
-    "convenient"
+    "convenient",
+    "faster than typing",
+    "hear my voice",
+    "hands free",
+    "easier"
    ],
    [
     "long",
     "annoying",
-    "listen later"
+    "listen later",
+    "five minutes long",
+    "can't listen at work",
+    "rambling",
+    "play it later"
    ]
   ],
   "time": "1 دقيقة"
@@ -70040,7 +71736,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about online banking",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الخدمات المصرفية عبر الإنترنت",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70056,22 +71752,44 @@
    [
     "online banking",
     "app",
-    "account"
+    "account",
+    "banking app",
+    "internet banking",
+    "bank account online",
+    "mobile banking",
+    "from my mobile",
+    "on my mobile",
+    "move money"
    ],
    [
     "transfer",
     "pay bills",
-    "check balance"
+    "check balance",
+    "send money",
+    "pay the rent",
+    "see my balance",
+    "move money"
    ],
    [
     "convenient",
     "fast",
-    "anywhere"
+    "anywhere",
+    "from home",
+    "no queue",
+    "twenty four hours",
+    "save a trip"
    ],
    [
     "security",
     "password",
-    "fraud"
+    "fraud",
+    "scam",
+    "hacked",
+    "secure login",
+    "two step verification",
+    "thieves",
+    "stealing my details",
+    "steal my details"
    ]
   ],
   "time": "1 دقيقة"
@@ -70082,7 +71800,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about paying by card versus cash",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الدفع بالبطاقة مقابل النقد",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70098,22 +71816,38 @@
    [
     "card",
     "cash",
-    "payment"
+    "payment",
+    "debit card",
+    "banknotes",
+    "coins",
+    "paying"
    ],
    [
     "tap",
     "contactless",
-    "PIN"
+    "PIN",
+    "wave my card",
+    "insert my card",
+    "enter my pin",
+    "tap and go"
    ],
    [
     "budget",
     "spending",
-    "control"
+    "control",
+    "keep track",
+    "monthly limit",
+    "watch my money",
+    "stick to a plan"
    ],
    [
     "fees",
     "debt",
-    "overspend"
+    "overspend",
+    "bank charges",
+    "borrowed money",
+    "spend too much",
+    "lose track"
    ]
   ],
   "time": "1 دقيقة"
@@ -70124,7 +71858,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about borrowing money from friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: اقتراض المال من الأصدقاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70140,22 +71874,38 @@
    [
     "borrow",
     "lend",
-    "loan"
+    "loan",
+    "ask a friend for money",
+    "borrow cash",
+    "short term loan",
+    "lend me"
    ],
    [
     "repay",
     "pay back",
-    "owe"
+    "owe",
+    "return the money",
+    "settle up",
+    "still owe",
+    "pay him back"
    ],
    [
     "awkward",
     "embarrassing",
-    "trust"
+    "trust",
+    "uncomfortable",
+    "ashamed to ask",
+    "risk the friendship",
+    "trust each other"
    ],
    [
     "friendship",
     "arguments",
-    "avoid"
+    "avoid",
+    "fall out",
+    "resentment",
+    "stop answering",
+    "ruin a friendship"
    ]
   ],
   "time": "1 دقيقة"
@@ -70166,7 +71916,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about lending your things to others",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إعارة أشيائك للآخرين",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70182,22 +71932,38 @@
    [
     "lend",
     "borrow",
-    "share"
+    "share",
+    "let someone use",
+    "hand over",
+    "share my things",
+    "borrow my"
    ],
    [
     "books",
     "tools",
-    "charger"
+    "charger",
+    "bicycle",
+    "umbrella",
+    "phone charger",
+    "car"
    ],
    [
     "return",
     "damage",
-    "lose"
+    "lose",
+    "bring it back",
+    "broken",
+    "never returned",
+    "in good condition"
    ],
    [
     "trust",
     "careful",
-    "refuse"
+    "refuse",
+    "someone i trust",
+    "say no",
+    "set a deadline",
+    "reluctant"
    ]
   ],
   "time": "1 دقيقة"
@@ -70208,7 +71974,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about tipping in restaurants",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الإكراميات في المطاعم",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70224,22 +71990,38 @@
    [
     "tip",
     "gratuity",
-    "extra"
+    "extra",
+    "leave something extra",
+    "service charge",
+    "round up the bill",
+    "ten percent"
    ],
    [
     "waiter",
     "service",
-    "bill"
+    "bill",
+    "serving staff",
+    "table service",
+    "final bill",
+    "restaurant staff"
    ],
    [
     "generous",
     "fair",
-    "expected"
+    "expected",
+    "kind hearted",
+    "what is expected",
+    "reasonable amount",
+    "reward good service"
    ],
    [
     "salary",
     "low pay",
-    "custom"
+    "custom",
+    "poorly paid",
+    "minimum wage",
+    "local tradition",
+    "rely on tips"
    ]
   ],
   "time": "1 دقيقة"
@@ -70250,7 +72032,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about bargaining in markets",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: المساومة في الأسواق",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70266,22 +72048,38 @@
    [
     "bargain",
     "haggle",
-    "negotiate"
+    "negotiate",
+    "ask for a lower price",
+    "beat the price down",
+    "strike a deal",
+    "offer less"
    ],
    [
     "price",
     "discount",
-    "cheaper"
+    "cheaper",
+    "best price",
+    "half price",
+    "bring the price down",
+    "money off"
    ],
    [
     "seller",
     "market",
-    "tourists"
+    "tourists",
+    "stallholder",
+    "souq",
+    "visitors pay more",
+    "shopkeeper"
    ],
    [
     "polite",
     "firm",
-    "walk away"
+    "walk away",
+    "stay friendly",
+    "stand my ground",
+    "leave the stall",
+    "smile"
    ]
   ],
   "time": "1 دقيقة"
@@ -70292,7 +72090,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about buying second-hand things",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: شراء الأشياء المستعملة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70308,22 +72106,38 @@
    [
     "second-hand",
     "used",
-    "pre-owned"
+    "pre-owned",
+    "preloved",
+    "charity shop",
+    "second hand",
+    "used goods"
    ],
    [
     "cheaper",
     "save money",
-    "bargain"
+    "bargain",
+    "cost less",
+    "keep money",
+    "good deal",
+    "half the price"
    ],
    [
     "environment",
     "waste",
-    "reuse"
+    "reuse",
+    "landfill",
+    "throw less away",
+    "give things a second life",
+    "carbon footprint"
    ],
    [
     "quality",
     "check",
-    "risk"
+    "risk",
+    "worn out",
+    "test it first",
+    "hidden faults",
+    "no guarantee"
    ]
   ],
   "time": "1 دقيقة"
@@ -70334,7 +72148,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about repairing things instead of buying new ones",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إصلاح الأشياء بدل شراء جديد",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70350,22 +72164,38 @@
    [
     "repair",
     "fix",
-    "mend"
+    "mend",
+    "get it fixed",
+    "patch up",
+    "repair shop",
+    "restore"
    ],
    [
     "broken",
     "spare parts",
-    "tools"
+    "tools",
+    "not working",
+    "replacement part",
+    "screwdriver",
+    "faulty"
    ],
    [
     "cheaper",
     "environment",
-    "waste"
+    "waste",
+    "costs less",
+    "less rubbish",
+    "better for the planet",
+    "save money"
    ],
    [
     "replace",
     "new model",
-    "throw away"
+    "throw away",
+    "buy a replacement",
+    "latest version",
+    "bin it",
+    "planned obsolescence"
    ]
   ],
   "time": "1 دقيقة"
@@ -70376,7 +72206,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about plastic bags when shopping",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الأكياس البلاستيكية عند التسوق",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70392,22 +72222,38 @@
    [
     "plastic bags",
     "reusable bag",
-    "cloth bag"
+    "cloth bag",
+    "single use bags",
+    "shopping bag",
+    "tote bag",
+    "canvas bag"
    ],
    [
     "pollution",
     "ocean",
-    "animals"
+    "animals",
+    "plastic waste",
+    "sea life",
+    "turtles",
+    "rivers"
    ],
    [
     "ban",
     "charge",
-    "rule"
+    "rule",
+    "banned",
+    "pay for a bag",
+    "government rule",
+    "supermarket charge"
    ],
    [
     "recycle",
     "reuse",
-    "reduce"
+    "reduce",
+    "bring my own",
+    "use again",
+    "cut down",
+    "use it again"
    ]
   ],
   "time": "1 دقيقة"
@@ -70418,7 +72264,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about recycling at home",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إعادة التدوير في المنزل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70434,22 +72280,38 @@
    [
     "recycle",
     "sort",
-    "separate"
+    "separate",
+    "put in the right bin",
+    "divide rubbish",
+    "recycling",
+    "separate waste"
    ],
    [
     "plastic",
     "glass",
-    "paper"
+    "paper",
+    "cans",
+    "cardboard",
+    "food waste",
+    "bottles"
    ],
    [
     "bins",
     "collection",
-    "council"
+    "council",
+    "recycling bin",
+    "weekly collection",
+    "local council",
+    "kerbside"
    ],
    [
     "habit",
     "effort",
-    "environment"
+    "environment",
+    "daily routine",
+    "takes effort",
+    "protect the planet",
+    "second nature"
    ]
   ],
   "time": "1 دقيقة"
@@ -70460,7 +72322,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about saving water at home",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ترشيد استهلاك الماء في المنزل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70476,22 +72338,38 @@
    [
     "save water",
     "conserve",
-    "use less"
+    "use less",
+    "waste less water",
+    "cut water use",
+    "save every drop",
+    "use water wisely"
    ],
    [
     "shower",
     "tap",
-    "leak"
+    "leak",
+    "shorter showers",
+    "dripping tap",
+    "fix a leak",
+    "bath"
    ],
    [
     "drought",
     "shortage",
-    "precious"
+    "precious",
+    "dry season",
+    "water restrictions",
+    "valuable resource",
+    "not enough rain"
    ],
    [
     "habits",
     "turn off",
-    "reuse"
+    "reuse",
+    "close the tap",
+    "collect rainwater",
+    "water plants with it",
+    "mindful"
    ]
   ],
   "time": "1 دقيقة"
@@ -70502,7 +72380,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about saving electricity",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ترشيد استهلاك الكهرباء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70518,22 +72396,38 @@
    [
     "electricity",
     "power",
-    "energy"
+    "energy",
+    "electric bill",
+    "energy use",
+    "power supply",
+    "watts"
    ],
    [
     "lights",
     "air conditioning",
-    "appliances"
+    "appliances",
+    "switch lights off",
+    "cooling",
+    "fridge",
+    "washing machine"
    ],
    [
     "bill",
     "cost",
-    "expensive"
+    "expensive",
+    "monthly bill",
+    "rising costs",
+    "price of energy",
+    "costly"
    ],
    [
     "switch off",
     "unplug",
-    "save"
+    "save",
+    "turn everything off",
+    "pull the plug",
+    "standby",
+    "use less"
    ]
   ],
   "time": "1 دقيقة"
@@ -70544,7 +72438,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about air pollution in big cities",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تلوث الهواء في المدن الكبرى",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70560,22 +72454,38 @@
    [
     "air pollution",
     "smoke",
-    "fumes"
+    "fumes",
+    "dirty air",
+    "exhaust smoke",
+    "smog",
+    "polluted air"
    ],
    [
     "traffic",
     "factories",
-    "emissions"
+    "emissions",
+    "cars and buses",
+    "industry",
+    "carbon emissions",
+    "burning fuel"
    ],
    [
     "lungs",
     "asthma",
-    "health"
+    "health",
+    "breathing problems",
+    "chest infections",
+    "damage health",
+    "coughing"
    ],
    [
     "clean air",
     "public transport",
-    "trees"
+    "trees",
+    "fresh air",
+    "buses and trains",
+    "plant more trees",
+    "cycle lanes"
    ]
   ],
   "time": "1 دقيقة"
@@ -70586,7 +72496,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about noise in cities",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الضوضاء في المدن",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70602,22 +72512,38 @@
    [
     "noise",
     "loud",
-    "sounds"
+    "sounds",
+    "racket",
+    "deafening",
+    "city sounds",
+    "constant noise"
    ],
    [
     "traffic",
     "construction",
-    "neighbours"
+    "neighbours",
+    "honking horns",
+    "building work",
+    "loud neighbours",
+    "sirens"
    ],
    [
     "sleep",
     "concentrate",
-    "stress"
+    "stress",
+    "can't sleep",
+    "lose focus",
+    "headaches",
+    "irritated"
    ],
    [
     "quiet",
     "escape",
-    "earplugs"
+    "earplugs",
+    "peaceful place",
+    "get away",
+    "block the sound",
+    "park"
    ]
   ],
   "time": "1 دقيقة"
@@ -70628,7 +72554,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about road safety",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: السلامة على الطرق",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70644,22 +72570,38 @@
    [
     "road safety",
     "rules",
-    "seatbelt"
+    "seatbelt",
+    "stay safe on roads",
+    "traffic rules",
+    "wear a seat belt",
+    "drive safely"
    ],
    [
     "speed",
     "dangerous driving",
-    "phone"
+    "phone",
+    "drive too fast",
+    "reckless driving",
+    "texting while driving",
+    "distracted"
    ],
    [
     "pedestrians",
     "crossing",
-    "children"
+    "children",
+    "people walking",
+    "zebra crossing",
+    "school children",
+    "look both ways"
    ],
    [
     "accidents",
     "injuries",
-    "prevent"
+    "prevent",
+    "crashes",
+    "serious injuries",
+    "avoid accidents",
+    "save lives"
    ]
   ],
   "time": "1 دقيقة"
@@ -70670,7 +72612,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about cycling safely in a city",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ركوب الدراجة بأمان في المدينة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70686,22 +72628,38 @@
    [
     "cycling",
     "bike lanes",
-    "helmet"
+    "helmet",
+    "ride a bike",
+    "cycle lane",
+    "wear a helmet",
+    "bicycle"
    ],
    [
     "traffic",
     "danger",
-    "visible"
+    "visible",
+    "busy roads",
+    "lorries and buses",
+    "be seen",
+    "close passes"
    ],
    [
     "lights",
     "reflective clothing",
-    "signal"
+    "signal",
+    "bike lights",
+    "bright jacket",
+    "hand signals",
+    "reflectors"
    ],
    [
     "healthy",
     "cheap",
-    "environment"
+    "environment",
+    "keep fit",
+    "save money",
+    "no emissions",
+    "faster in traffic"
    ]
   ],
   "time": "1 دقيقة"
@@ -70712,7 +72670,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about electric cars",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: السيارات الكهربائية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70728,22 +72686,38 @@
    [
     "electric car",
     "battery",
-    "charge"
+    "charge",
+    "battery powered car",
+    "plug in",
+    "charging point",
+    "ev"
    ],
    [
     "quiet",
     "clean",
-    "no petrol"
+    "no petrol",
+    "silent",
+    "zero emissions",
+    "no fuel",
+    "greener"
    ],
    [
     "charging stations",
     "range",
-    "journey"
+    "journey",
+    "charging network",
+    "distance per charge",
+    "long trips",
+    "charge at home"
    ],
    [
     "expensive",
     "price",
-    "future"
+    "future",
+    "high purchase price",
+    "costly battery",
+    "way of the future",
+    "prices falling"
    ]
   ],
   "time": "1 دقيقة"
@@ -70754,7 +72728,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about self-driving cars",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: السيارات ذاتية القيادة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70770,22 +72744,38 @@
    [
     "self-driving",
     "autonomous",
-    "driverless"
+    "driverless",
+    "driverless car",
+    "no driver",
+    "autopilot",
+    "automatic driving"
    ],
    [
     "safety",
     "accidents",
-    "sensors"
+    "sensors",
+    "crash risk",
+    "cameras and radar",
+    "safer roads",
+    "software errors"
    ],
    [
     "traffic",
     "parking",
-    "convenience"
+    "convenience",
+    "less congestion",
+    "park itself",
+    "relax on journeys",
+    "call a car"
    ],
    [
     "jobs",
     "drivers",
-    "replaced"
+    "replaced",
+    "taxi drivers",
+    "lose their jobs",
+    "delivery drivers",
+    "unemployment"
    ]
   ],
   "time": "1 دقيقة"
@@ -70796,7 +72786,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about space tourism",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: السياحة في الفضاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70812,22 +72802,38 @@
    [
     "space tourism",
     "rocket",
-    "astronaut"
+    "astronaut",
+    "trip into space",
+    "spacecraft",
+    "space tourists",
+    "orbit"
    ],
    [
     "expensive",
     "billionaires",
-    "ticket"
+    "ticket",
+    "costs millions",
+    "very rich people",
+    "price of a seat",
+    "luxury travel"
    ],
    [
     "weightless",
     "Earth view",
-    "experience"
+    "experience",
+    "float around",
+    "see earth from above",
+    "once in a lifetime",
+    "zero gravity"
    ],
    [
     "waste of money",
     "research",
-    "future"
+    "future",
+    "pointless spending",
+    "scientific progress",
+    "open up space",
+    "pollution"
    ]
   ],
   "time": "1 دقيقة"
@@ -70838,7 +72844,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about living on Mars one day",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: العيش على المريخ يومًا ما",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70854,22 +72860,38 @@
    [
     "Mars",
     "planet",
-    "space"
+    "space",
+    "red planet",
+    "another planet",
+    "outer space",
+    "mars colony"
    ],
    [
     "air",
     "water",
-    "food"
+    "food",
+    "breathable air",
+    "drinking water",
+    "grow food",
+    "oxygen"
    ],
    [
     "dangerous",
     "cold",
-    "radiation"
+    "radiation",
+    "deadly cold",
+    "cosmic rays",
+    "no atmosphere",
+    "hostile"
    ],
    [
     "explore",
     "survival",
-    "future generations"
+    "future generations",
+    "discovery",
+    "live there permanently",
+    "humanity's future",
+    "backup planet"
    ]
   ],
   "time": "1 دقيقة"
@@ -70880,7 +72902,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about robots in our homes",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الروبوتات في بيوتنا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70896,22 +72918,38 @@
    [
     "robots",
     "machines",
-    "automation"
+    "automation",
+    "household robots",
+    "smart machines",
+    "robot helper",
+    "automated help"
    ],
    [
     "clean",
     "cook",
-    "remind"
+    "remind",
+    "vacuum the floor",
+    "prepare meals",
+    "remind me to take medicine",
+    "carry shopping"
    ],
    [
     "elderly",
     "disabled",
-    "assistance"
+    "assistance",
+    "older people",
+    "people with disabilities",
+    "live independently",
+    "companionship"
    ],
    [
     "dependent",
     "lazy",
-    "jobs"
+    "jobs",
+    "rely on them",
+    "become lazy",
+    "take human jobs",
+    "lose skills"
    ]
   ],
   "time": "1 دقيقة"
@@ -70922,7 +72960,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about smart homes",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: البيوت الذكية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70938,22 +72976,38 @@
    [
     "smart home",
     "devices",
-    "app"
+    "app",
+    "connected home",
+    "smart gadgets",
+    "control from my phone",
+    "home automation"
    ],
    [
     "lights",
     "heating",
-    "security cameras"
+    "security cameras",
+    "smart bulbs",
+    "thermostat",
+    "doorbell camera",
+    "smart locks"
    ],
    [
     "convenient",
     "save energy",
-    "control"
+    "control",
+    "easy to control",
+    "cut energy bills",
+    "control remotely",
+    "automatic"
    ],
    [
     "hacking",
     "privacy",
-    "data"
+    "data",
+    "hackers",
+    "private information",
+    "being watched",
+    "data theft"
    ]
   ],
   "time": "1 دقيقة"
@@ -70964,7 +73018,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about smartwatches and wearable technology",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الساعات الذكية والتقنيات القابلة للارتداء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -70980,22 +73034,38 @@
    [
     "smartwatch",
     "wearable",
-    "device"
+    "device",
+    "watch on my wrist",
+    "fitness tracker",
+    "wearable tech",
+    "smart watch"
    ],
    [
     "heart rate",
     "steps",
-    "sleep tracking"
+    "sleep tracking",
+    "pulse",
+    "step count",
+    "monitor sleep",
+    "exercise data"
    ],
    [
     "notifications",
     "messages",
-    "calls"
+    "calls",
+    "alerts on my wrist",
+    "read texts",
+    "answer calls",
+    "buzzing"
    ],
    [
     "expensive",
     "battery",
-    "useful"
+    "useful",
+    "pricey",
+    "charge every night",
+    "handy",
+    "worth it"
    ]
   ],
   "time": "1 دقيقة"
@@ -71006,7 +73076,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about drones",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الطائرات المسيّرة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71022,22 +73092,38 @@
    [
     "drones",
     "flying cameras",
-    "delivery"
+    "delivery",
+    "unmanned aircraft",
+    "camera drone",
+    "parcel delivery",
+    "quadcopter"
    ],
    [
     "photography",
     "filming",
-    "aerial views"
+    "aerial views",
+    "aerial photography",
+    "film from above",
+    "bird's eye view",
+    "wedding videos"
    ],
    [
     "privacy",
     "safety",
-    "accidents"
+    "accidents",
+    "spying",
+    "crashing",
+    "near airports",
+    "invading privacy"
    ],
    [
     "rules",
     "laws",
-    "permission"
+    "permission",
+    "regulations",
+    "licence",
+    "no fly zones",
+    "register it"
    ]
   ],
   "time": "1 دقيقة"
@@ -71048,7 +73134,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about skipping breakfast",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تخطي وجبة الفطور",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71064,22 +73150,38 @@
    [
     "skip breakfast",
     "miss a meal",
-    "no time"
+    "no time",
+    "go without breakfast",
+    "nothing in the morning",
+    "rush out",
+    "skip the first meal"
    ],
    [
     "hungry",
     "energy",
-    "concentration"
+    "concentration",
+    "starving by eleven",
+    "low energy",
+    "can't concentrate",
+    "empty stomach"
    ],
    [
     "tired",
     "headache",
-    "snack later"
+    "snack later",
+    "feel weak",
+    "head hurts",
+    "eat biscuits later",
+    "irritable"
    ],
    [
     "important",
     "healthy",
-    "habit"
+    "habit",
+    "most important meal",
+    "good start",
+    "daily routine",
+    "healthy start"
    ]
   ],
   "time": "1 دقيقة"
@@ -71090,7 +73192,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about dieting and losing weight",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الحمية وإنقاص الوزن",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71106,22 +73208,38 @@
    [
     "diet",
     "lose weight",
-    "calories"
+    "calories",
+    "watch what i eat",
+    "shed kilos",
+    "count calories",
+    "slimming"
    ],
    [
     "healthy food",
     "portion control",
-    "sugar"
+    "sugar",
+    "salads",
+    "smaller plates",
+    "cut out sugar",
+    "balanced meals"
    ],
    [
     "willpower",
     "temptation",
-    "give up"
+    "give up",
+    "self control",
+    "chocolate cravings",
+    "quit the diet",
+    "cheat day"
    ],
    [
     "exercise",
     "walking",
-    "gym"
+    "gym",
+    "running",
+    "daily walk",
+    "work out",
+    "swimming"
    ]
   ],
   "time": "1 دقيقة"
@@ -71132,7 +73250,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about vegetarian food",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الطعام النباتي",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71148,22 +73266,38 @@
    [
     "vegetarian",
     "plant-based",
-    "no meat"
+    "no meat",
+    "meat free",
+    "veggie",
+    "plant based meals",
+    "give up meat"
    ],
    [
     "vegetables",
     "beans",
-    "lentils"
+    "lentils",
+    "chickpeas",
+    "beans and lentils",
+    "tofu",
+    "salads"
    ],
    [
     "health",
     "animals",
-    "environment"
+    "environment",
+    "better health",
+    "animal welfare",
+    "climate",
+    "lower cholesterol"
    ],
    [
     "protein",
     "nutrition",
-    "balance"
+    "balance",
+    "enough protein",
+    "vitamins",
+    "varied diet",
+    "nutrients"
    ]
   ],
   "time": "1 دقيقة"
@@ -71174,7 +73308,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about street food",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: طعام الشارع",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71190,22 +73324,38 @@
    [
     "street food",
     "stalls",
-    "vendors"
+    "vendors",
+    "food stalls",
+    "street vendors",
+    "market food",
+    "roadside food"
    ],
    [
     "tasty",
     "cheap",
-    "quick"
+    "quick",
+    "delicious",
+    "affordable",
+    "served in minutes",
+    "full of flavour"
    ],
    [
     "hygiene",
     "clean",
-    "safety"
+    "safety",
+    "food poisoning",
+    "dirty hands",
+    "safe to eat",
+    "fresh ingredients"
    ],
    [
     "atmosphere",
     "crowds",
-    "smells"
+    "smells",
+    "busy streets",
+    "queues of people",
+    "cooking smells",
+    "lively"
    ]
   ],
   "time": "1 دقيقة"
@@ -71216,7 +73366,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about food from another country that you tried",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: طعام من بلد آخر جربته",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71232,22 +73382,38 @@
    [
     "foreign food",
     "dish",
-    "cuisine"
+    "cuisine",
+    "dishes from abroad",
+    "foreign dish",
+    "world cuisine",
+    "another culture's food"
    ],
    [
     "spicy",
     "unusual",
-    "new flavours"
+    "new flavours",
+    "hot and spicy",
+    "strange texture",
+    "new tastes",
+    "unfamiliar"
    ],
    [
     "try",
     "taste",
-    "adventurous"
+    "adventurous",
+    "give it a go",
+    "first bite",
+    "open minded",
+    "try something new"
    ],
    [
     "restaurant",
     "travel",
-    "friends"
+    "friends",
+    "local restaurant",
+    "on holiday",
+    "cooked by a friend",
+    "food market"
    ]
   ],
   "time": "1 دقيقة"
@@ -71258,7 +73424,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about traditional dishes in your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أطباق تقليدية في بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71274,22 +73440,38 @@
    [
     "traditional dishes",
     "national food",
-    "recipes"
+    "recipes",
+    "national dishes",
+    "home cooking",
+    "family recipes",
+    "traditional food"
    ],
    [
     "ingredients",
     "spices",
-    "cooking method"
+    "cooking method",
+    "main ingredients",
+    "seasoning",
+    "slow cooked",
+    "fried"
    ],
    [
     "celebrations",
     "family gatherings",
-    "guests"
+    "guests",
+    "weddings",
+    "eid",
+    "family meals",
+    "special occasions"
    ],
    [
     "grandmother",
     "homemade",
-    "heritage"
+    "heritage",
+    "my grandmother cooks it",
+    "made at home",
+    "passed down",
+    "cultural heritage"
    ]
   ],
   "time": "1 دقيقة"
@@ -71300,7 +73482,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about eating customs in different cultures",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: عادات الأكل في ثقافات مختلفة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71316,22 +73498,38 @@
    [
     "customs",
     "manners",
-    "etiquette"
+    "etiquette",
+    "table manners",
+    "eating habits",
+    "cultural rules",
+    "dining etiquette"
    ],
    [
     "hands",
     "fork and knife",
-    "chopsticks"
+    "chopsticks",
+    "eat with my hands",
+    "cutlery",
+    "spoon",
+    "chop sticks"
    ],
    [
     "guests",
     "host",
-    "share dishes"
+    "share dishes",
+    "welcome guests",
+    "serve guests first",
+    "shared plates",
+    "generous host"
    ],
    [
     "surprising",
     "different",
-    "respect"
+    "respect",
+    "unexpected",
+    "quite different",
+    "show respect",
+    "learn the customs"
    ]
   ],
   "time": "1 دقيقة"
@@ -71342,7 +73540,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about reading restaurant reviews online",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: قراءة تقييمات المطاعم على الإنترنت",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71358,22 +73556,38 @@
    [
     "reviews",
     "ratings",
-    "stars"
+    "stars",
+    "online reviews",
+    "star rating",
+    "customer comments",
+    "google reviews"
    ],
    [
     "choose",
     "decide",
-    "recommend"
+    "recommend",
+    "pick a place",
+    "make a choice",
+    "highly rated",
+    "recommended"
    ],
    [
     "fake",
     "exaggerated",
-    "honest"
+    "honest",
+    "false reviews",
+    "overrated",
+    "genuine",
+    "paid reviews"
    ],
    [
     "experience",
     "service",
-    "price"
+    "price",
+    "food quality",
+    "waiting staff",
+    "value for money",
+    "atmosphere"
    ]
   ],
   "time": "1 دقيقة"
@@ -71384,7 +73598,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about cooking shows on television",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: برامج الطبخ في التلفاز",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71400,22 +73614,38 @@
    [
     "cooking show",
     "chef",
-    "recipe"
+    "recipe",
+    "cookery programme",
+    "celebrity chef",
+    "follow a recipe",
+    "tv chef"
    ],
    [
     "watch",
     "learn",
-    "try"
+    "try",
+    "tune in",
+    "pick up tips",
+    "cook along",
+    "recreate it"
    ],
    [
     "ingredients",
     "techniques",
-    "presentation"
+    "presentation",
+    "fresh ingredients",
+    "knife skills",
+    "plating",
+    "seasoning"
    ],
    [
     "entertaining",
     "hungry",
-    "inspired"
+    "inspired",
+    "fun to watch",
+    "makes me hungry",
+    "motivated to cook",
+    "relaxing"
    ]
   ],
   "time": "1 دقيقة"
@@ -71426,7 +73656,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about growing vegetables at home",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زراعة الخضروات في المنزل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71442,22 +73672,38 @@
    [
     "grow vegetables",
     "garden",
-    "pots"
+    "pots",
+    "grow my own",
+    "vegetable patch",
+    "planters",
+    "balcony garden"
    ],
    [
     "seeds",
     "water",
-    "sunlight"
+    "sunlight",
+    "plant seeds",
+    "water them daily",
+    "plenty of sun",
+    "soil"
    ],
    [
     "fresh",
     "tasty",
-    "organic"
+    "organic",
+    "picked fresh",
+    "better taste",
+    "no chemicals",
+    "home grown"
    ],
    [
     "patience",
     "harvest",
-    "satisfaction"
+    "satisfaction",
+    "wait weeks",
+    "pick the crop",
+    "proud",
+    "rewarding"
    ]
   ],
   "time": "1 دقيقة"
@@ -71468,7 +73714,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about herbs and spices in cooking",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الأعشاب والتوابل في الطبخ",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71484,23 +73730,39 @@
    [
     "herbs",
     "spices",
-    "seasoning"
+    "seasoning",
+    "fresh herbs",
+    "ground spices",
+    "spice mix",
+    "flavourings"
    ],
    [
     "flavour",
     "aroma",
-    "smell"
+    "smell",
+    "adds flavour",
+    "fragrance",
+    "cooking smells",
+    "taste"
    ],
    [
     "chilli",
     "cumin",
     "mint",
-    "cinnamon"
+    "cinnamon",
+    "garlic",
+    "black pepper",
+    "parsley",
+    "turmeric"
    ],
    [
     "market",
     "fresh",
-    "dried"
+    "dried",
+    "spice market",
+    "fresh leaves",
+    "dried spices",
+    "store in jars"
    ]
   ],
   "time": "1 دقيقة"
@@ -71511,7 +73773,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about coffee culture in your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ثقافة القهوة في بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71527,22 +73789,38 @@
    [
     "coffee",
     "cafe",
-    "culture"
+    "culture",
+    "coffee shops",
+    "cafe culture",
+    "morning coffee",
+    "coffee house"
    ],
    [
     "meet friends",
     "chat",
-    "socialise"
+    "socialise",
+    "catch up",
+    "long conversations",
+    "meet up",
+    "social ritual"
    ],
    [
     "espresso",
     "Turkish coffee",
-    "Arabic coffee"
+    "Arabic coffee",
+    "flat white",
+    "turkish style",
+    "arabic style",
+    "strong espresso"
    ],
    [
     "work",
     "study",
-    "relax"
+    "relax",
+    "before work",
+    "while studying",
+    "unwind",
+    "take a break"
    ]
   ],
   "time": "1 دقيقة"
@@ -71553,7 +73831,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about tea and hospitality",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الشاي والضيافة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71569,22 +73847,38 @@
    [
     "tea",
     "hospitality",
-    "guests"
+    "guests",
+    "cup of tea",
+    "welcoming guests",
+    "offer tea",
+    "tea tray"
    ],
    [
     "welcome",
     "offer",
-    "serve"
+    "serve",
+    "make guests welcome",
+    "pour tea",
+    "serve visitors",
+    "insist"
    ],
    [
     "mint tea",
     "black tea",
-    "green tea"
+    "green tea",
+    "mint leaves",
+    "strong black tea",
+    "green leaves",
+    "sweet tea"
    ],
    [
     "generous",
     "warm",
-    "tradition"
+    "tradition",
+    "kind and generous",
+    "friendly welcome",
+    "old custom",
+    "honour guests"
    ]
   ],
   "time": "1 دقيقة"
@@ -71595,7 +73889,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about exercising with a friend",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: ممارسة الرياضة مع صديق",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71611,22 +73905,40 @@
    [
     "workout partner",
     "exercise together",
-    "train"
+    "train",
+    "training partner",
+    "work out together",
+    "gym buddy",
+    "exercise with someone"
    ],
    [
     "motivate",
     "encourage",
-    "commitment"
+    "commitment",
+    "push each other",
+    "keep me going",
+    "show up",
+    "stay committed"
    ],
    [
     "regular",
     "routine",
-    "not give up"
+    "not give up",
+    "same time every week",
+    "stick to it",
+    "not quit",
+    "habit",
+    "never skip",
+    "three mornings a week"
    ],
    [
     "fun",
     "competition",
-    "challenge"
+    "challenge",
+    "more enjoyable",
+    "friendly rivalry",
+    "compete",
+    "laugh"
    ]
   ],
   "time": "1 دقيقة"
@@ -71637,7 +73949,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about walking ten thousand steps a day",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: المشي عشرة آلاف خطوة يوميًا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71653,22 +73965,38 @@
    [
     "steps",
     "walking",
-    "daily goal"
+    "daily goal",
+    "ten thousand steps",
+    "daily walk",
+    "step goal",
+    "walk more"
    ],
    [
     "tracker",
     "app",
-    "count"
+    "count",
+    "fitness watch",
+    "phone app",
+    "track steps",
+    "counter"
    ],
    [
     "stairs",
     "walk to work",
-    "park further"
+    "park further",
+    "take the stairs",
+    "walk instead of driving",
+    "get off early",
+    "lunchtime walk"
    ],
    [
     "healthy",
     "energy",
-    "habit"
+    "habit",
+    "fitter",
+    "more energy",
+    "healthy habit",
+    "clear my head"
    ]
   ],
   "time": "1 دقيقة"
@@ -71679,7 +74007,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about yoga and stretching",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: اليوغا وتمارين الإطالة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71695,22 +74023,38 @@
    [
     "yoga",
     "stretching",
-    "flexibility"
+    "flexibility",
+    "yoga poses",
+    "stretch",
+    "more flexible",
+    "yoga class"
    ],
    [
     "breathing",
     "relax",
-    "meditate"
+    "meditate",
+    "deep breathing",
+    "unwind",
+    "mindfulness",
+    "slow down"
    ],
    [
     "back pain",
     "posture",
-    "balance"
+    "balance",
+    "sore back",
+    "stand straighter",
+    "keep my balance",
+    "stiff joints"
    ],
    [
     "calm",
     "stress",
-    "mind"
+    "mind",
+    "peaceful",
+    "less stressed",
+    "clear mind",
+    "sleep better"
    ]
   ],
   "time": "1 دقيقة"
@@ -71721,7 +74065,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about back pain from sitting too long",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: آلام الظهر من الجلوس الطويل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71737,22 +74081,38 @@
    [
     "back pain",
     "posture",
-    "sitting"
+    "sitting",
+    "aching back",
+    "bad posture",
+    "sit all day",
+    "backache"
    ],
    [
     "desk",
     "computer",
-    "chair"
+    "chair",
+    "office desk",
+    "laptop",
+    "office chair",
+    "screen"
    ],
    [
     "stand up",
     "stretch",
-    "move"
+    "move",
+    "get up regularly",
+    "stretch my back",
+    "walk around",
+    "move every hour"
    ],
    [
     "exercise",
     "physiotherapy",
-    "prevent"
+    "prevent",
+    "strengthen muscles",
+    "physio",
+    "avoid problems",
+    "ergonomic chair"
    ]
   ],
   "time": "1 دقيقة"
@@ -71763,7 +74123,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about dealing with stress",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التعامل مع التوتر",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71779,22 +74139,38 @@
    [
     "stress",
     "pressure",
-    "anxiety"
+    "anxiety",
+    "stressed out",
+    "under pressure",
+    "worried",
+    "overwhelmed"
    ],
    [
     "relax",
     "breathe",
-    "take a break"
+    "take a break",
+    "deep breaths",
+    "switch off",
+    "rest",
+    "slow down"
    ],
    [
     "exercise",
     "music",
-    "nature"
+    "nature",
+    "go running",
+    "listen to music",
+    "walk in nature",
+    "yoga"
    ],
    [
     "talk to someone",
     "support",
-    "help"
+    "help",
+    "open up",
+    "ask for support",
+    "see a doctor",
+    "share worries"
    ]
   ],
   "time": "1 دقيقة"
@@ -71805,7 +74181,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about sharing your feelings with friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مشاركة مشاعرك مع الأصدقاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71821,22 +74197,38 @@
    [
     "feelings",
     "emotions",
-    "open up"
+    "open up",
+    "talk about feelings",
+    "bottled up",
+    "share emotions",
+    "open heart"
    ],
    [
     "talk",
     "share",
-    "listen"
+    "listen",
+    "tell a friend",
+    "confide",
+    "be listened to",
+    "honest conversation"
    ],
    [
     "support",
     "understand",
-    "comfort"
+    "comfort",
+    "be there for me",
+    "understanding",
+    "hug",
+    "reassurance"
    ],
    [
     "trust",
     "private",
-    "close friends"
+    "close friends",
+    "someone i trust",
+    "keep it between us",
+    "closest friends",
+    "not gossip"
    ]
   ],
   "time": "1 دقيقة"
@@ -71847,7 +74239,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about humour and laughing",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الفكاهة والضحك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71863,22 +74255,38 @@
    [
     "humour",
     "jokes",
-    "funny"
+    "funny",
+    "sense of humour",
+    "telling jokes",
+    "make me laugh",
+    "comedy"
    ],
    [
     "laugh",
     "smile",
-    "cheer up"
+    "cheer up",
+    "burst out laughing",
+    "grin",
+    "lift my mood",
+    "giggle"
    ],
    [
     "health",
     "stress",
-    "relax"
+    "relax",
+    "good for health",
+    "ease tension",
+    "unwind",
+    "live longer"
    ],
    [
     "culture",
     "different tastes",
-    "offensive"
+    "offensive",
+    "cultural differences",
+    "taste in comedy",
+    "cause offence",
+    "sarcasm"
    ]
   ],
   "time": "1 دقيقة"
@@ -71889,7 +74297,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about why people cry",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أسباب بكاء الناس",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71905,22 +74313,38 @@
    [
     "cry",
     "tears",
-    "emotions"
+    "emotions",
+    "burst into tears",
+    "weep",
+    "tearful",
+    "emotional"
    ],
    [
     "sad",
     "happy",
-    "overwhelmed"
+    "overwhelmed",
+    "grief",
+    "joy",
+    "too much at once",
+    "moved"
    ],
    [
     "weakness",
     "strength",
-    "natural"
+    "natural",
+    "not a sign of weakness",
+    "inner strength",
+    "human",
+    "healthy"
    ],
    [
     "relief",
     "comfort",
-    "feel better"
+    "feel better",
+    "release tension",
+    "be comforted",
+    "feel relieved",
+    "let it out"
    ]
   ],
   "time": "1 دقيقة"
@@ -71931,7 +74355,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a fear you have",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: خوف لديك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71947,22 +74371,38 @@
    [
     "fear",
     "afraid",
-    "phobia"
+    "phobia",
+    "scared of",
+    "terrified",
+    "irrational fear",
+    "dread"
    ],
    [
     "heights",
     "spiders",
-    "darkness"
+    "darkness",
+    "high places",
+    "insects",
+    "the dark",
+    "deep water"
    ],
    [
     "face",
     "avoid",
-    "panic"
+    "panic",
+    "confront it",
+    "run away",
+    "heart racing",
+    "freeze"
    ],
    [
     "overcome",
     "brave",
-    "courage"
+    "courage",
+    "get over it",
+    "face my fear",
+    "courageous",
+    "gradual exposure"
    ]
   ],
   "time": "1 دقيقة"
@@ -71973,7 +74413,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about overcoming shyness",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التغلب على الخجل",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -71989,22 +74429,38 @@
    [
     "shy",
     "quiet",
-    "reserved"
+    "reserved",
+    "timid",
+    "introverted",
+    "bashful",
+    "socially anxious"
    ],
    [
     "confidence",
     "speak up",
-    "introduce yourself"
+    "introduce yourself",
+    "self confidence",
+    "join conversations",
+    "say hello first",
+    "introduce myself"
    ],
    [
     "practice",
     "small steps",
-    "gradually"
+    "gradually",
+    "regular practice",
+    "baby steps",
+    "bit by bit",
+    "push myself"
    ],
    [
     "support",
     "encouragement",
-    "friends"
+    "friends",
+    "patient friends",
+    "words of encouragement",
+    "supportive people",
+    "mentor"
    ]
   ],
   "time": "1 دقيقة"
@@ -72015,7 +74471,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about speaking in public",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التحدث أمام الجمهور",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72031,22 +74487,38 @@
    [
     "public speaking",
     "audience",
-    "presentation"
+    "presentation",
+    "speak to a crowd",
+    "stage",
+    "give a talk",
+    "presenting"
    ],
    [
     "nervous",
     "stage fright",
-    "butterflies"
+    "butterflies",
+    "nervous stomach",
+    "fear of the stage",
+    "dry mouth",
+    "shaking hands"
    ],
    [
     "prepare",
     "practise",
-    "notes"
+    "notes",
+    "rehearse",
+    "plan my points",
+    "cue cards",
+    "know my topic"
    ],
    [
     "eye contact",
     "voice",
-    "confidence"
+    "confidence",
+    "look at the audience",
+    "clear voice",
+    "appear confident",
+    "body language"
    ]
   ],
   "time": "1 دقيقة"
@@ -72057,7 +74529,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about giving a presentation at work or school",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تقديم عرض في العمل أو الدراسة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72073,22 +74545,38 @@
    [
     "presentation",
     "slides",
-    "topic"
+    "topic",
+    "powerpoint",
+    "slide deck",
+    "subject",
+    "talk"
    ],
    [
     "audience",
     "questions",
-    "feedback"
+    "feedback",
+    "listeners",
+    "take questions",
+    "comments afterwards",
+    "colleagues"
    ],
    [
     "prepare",
     "research",
-    "design"
+    "design",
+    "plan ahead",
+    "do research",
+    "make slides",
+    "rehearse"
    ],
    [
     "nervous",
     "proud",
-    "successful"
+    "successful",
+    "anxious beforehand",
+    "pleased with myself",
+    "went well",
+    "applause"
    ]
   ],
   "time": "1 دقيقة"
@@ -72099,7 +74587,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a time you nearly gave up but kept going",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مرة كدت تستسلم فيها لكنك واصلت",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72115,22 +74603,38 @@
    [
     "give up",
     "quit",
-    "abandon"
+    "abandon",
+    "throw in the towel",
+    "walk away",
+    "give in",
+    "call it quits"
    ],
    [
     "perseverance",
     "persistence",
-    "determination"
+    "determination",
+    "never give up",
+    "sticking power",
+    "grit",
+    "willpower"
    ],
    [
     "struggle",
     "hardship",
-    "setbacks"
+    "setbacks",
+    "tough times",
+    "obstacles",
+    "failures",
+    "difficulties"
    ],
    [
     "keep going",
     "carry on",
-    "not give up"
+    "not give up",
+    "push through",
+    "persevere",
+    "keep at it",
+    "see it through"
    ]
   ],
   "time": "1 دقيقة"
@@ -72141,7 +74645,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about taking risks in life",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: المخاطرة في الحياة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72157,22 +74661,38 @@
    [
     "risk",
     "take a chance",
-    "gamble"
+    "gamble",
+    "take risks",
+    "leap of faith",
+    "chance it",
+    "risky move"
    ],
    [
     "brave",
     "bold",
-    "opportunity"
+    "opportunity",
+    "courageous",
+    "daring",
+    "chance to succeed",
+    "seize the moment"
    ],
    [
     "careful",
     "safe",
-    "calculated"
+    "calculated",
+    "think it through",
+    "play safe",
+    "measured risk",
+    "weigh it up"
    ],
    [
     "regret",
     "what if",
-    "decision"
+    "decision",
+    "look back with regret",
+    "missed chance",
+    "tough choice",
+    "no regrets"
    ]
   ],
   "time": "1 دقيقة"
@@ -72183,7 +74703,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about making decisions",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: اتخاذ القرارات",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72199,22 +74719,38 @@
    [
     "decision",
     "choose",
-    "decide"
+    "decide",
+    "make a choice",
+    "pick one",
+    "come to a decision",
+    "choice"
    ],
    [
     "options",
     "pros and cons",
-    "think carefully"
+    "think carefully",
+    "weigh up options",
+    "advantages and disadvantages",
+    "sleep on it",
+    "consider"
    ],
    [
     "advice",
     "opinion",
-    "consult"
+    "consult",
+    "ask for advice",
+    "second opinion",
+    "talk it over",
+    "mentor"
    ],
    [
     "regret",
     "confident",
-    "result"
+    "result",
+    "wish i hadn't",
+    "sure of myself",
+    "outcome",
+    "live with it"
    ]
   ],
   "time": "1 دقيقة"
@@ -72225,7 +74761,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about being on time",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الالتزام بالمواعيد",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72241,22 +74777,38 @@
    [
     "on time",
     "punctual",
-    "late"
+    "late",
+    "arrive on time",
+    "punctuality",
+    "running late",
+    "in good time"
    ],
    [
     "appointment",
     "meeting",
-    "deadline"
+    "deadline",
+    "dental appointment",
+    "work meeting",
+    "submission date",
+    "arranged time"
    ],
    [
     "traffic",
     "forget",
-    "oversleep"
+    "oversleep",
+    "heavy traffic",
+    "slipped my mind",
+    "alarm didn't go off",
+    "public transport"
    ],
    [
     "respect",
     "rude",
-    "waiting"
+    "waiting",
+    "value their time",
+    "impolite",
+    "kept waiting",
+    "apologise"
    ]
   ],
   "time": "1 دقيقة"
@@ -72267,7 +74819,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about waiting in queues",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الانتظار في الطوابير",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72283,22 +74835,38 @@
    [
     "queue",
     "line",
-    "wait"
+    "wait",
+    "stand in line",
+    "waiting your turn",
+    "long queue",
+    "line up"
    ],
    [
     "patient",
     "impatient",
-    "frustrated"
+    "frustrated",
+    "calmly wait",
+    "annoyed",
+    "fed up",
+    "bored"
    ],
    [
     "push in",
     "jump the queue",
-    "unfair"
+    "unfair",
+    "cut in front",
+    "skip the line",
+    "not fair",
+    "cheeky"
    ],
    [
     "bank",
     "airport",
-    "shop"
+    "shop",
+    "post office",
+    "supermarket checkout",
+    "doctor's surgery",
+    "ticket office"
    ]
   ],
   "time": "1 دقيقة"
@@ -72309,7 +74877,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about apologising to someone",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الاعتذار لشخص ما",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72325,22 +74893,38 @@
    [
     "apologise",
     "say sorry",
-    "apology"
+    "apology",
+    "say i am sorry",
+    "apologize",
+    "make amends",
+    "own up"
    ],
    [
     "mistake",
     "hurt feelings",
-    "regret"
+    "regret",
+    "my fault",
+    "upset someone",
+    "feel bad",
+    "careless words"
    ],
    [
     "sincere",
     "honest",
-    "face to face"
+    "face to face",
+    "genuinely sorry",
+    "own it honestly",
+    "in person",
+    "mean it"
    ],
    [
     "forgive",
     "accept",
-    "move on"
+    "move on",
+    "accept my apology",
+    "let it go",
+    "rebuild trust",
+    "move forward"
    ]
   ],
   "time": "1 دقيقة"
@@ -72351,7 +74935,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about forgiving someone who hurt you",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: مسامحة شخص آذاك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72367,22 +74951,38 @@
    [
     "forgive",
     "forgiveness",
-    "let go"
+    "let go",
+    "let go of anger",
+    "pardon",
+    "forgive them",
+    "move past it"
    ],
    [
     "hurt",
     "angry",
-    "betrayed"
+    "betrayed",
+    "deeply hurt",
+    "furious",
+    "let down",
+    "betrayal"
    ],
    [
     "time",
     "heal",
-    "understand"
+    "understand",
+    "takes months",
+    "wounds heal",
+    "see their side",
+    "process it"
    ],
    [
     "peace",
     "relief",
-    "stronger"
+    "stronger",
+    "inner peace",
+    "weight lifted",
+    "grown from it",
+    "free"
    ]
   ],
   "time": "1 دقيقة"
@@ -72393,7 +74993,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about keeping secrets",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: حفظ الأسرار",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72409,22 +75009,38 @@
    [
     "secret",
     "confidential",
-    "private"
+    "private",
+    "keep a secret",
+    "confided in me",
+    "not for sharing",
+    "sensitive"
    ],
    [
     "trust",
     "reliable",
-    "promise"
+    "promise",
+    "trustworthy",
+    "dependable",
+    "sworn to secrecy",
+    "keep my word"
    ],
    [
     "tell",
     "keep",
-    "reveal"
+    "reveal",
+    "spill the beans",
+    "keep quiet",
+    "let it slip",
+    "tell no one"
    ],
    [
     "danger",
     "help",
-    "protect"
+    "protect",
+    "someone in danger",
+    "get help",
+    "keep them safe",
+    "serious harm"
    ]
   ],
   "time": "1 دقيقة"
@@ -72435,7 +75051,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about white lies",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الكذبات البيضاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72451,22 +75067,38 @@
    [
     "white lie",
     "small lie",
-    "not the truth"
+    "not the truth",
+    "little fib",
+    "harmless lie",
+    "bend the truth",
+    "fib"
    ],
    [
     "polite",
     "protect feelings",
-    "kind"
+    "kind",
+    "spare their feelings",
+    "be tactful",
+    "avoid hurting",
+    "politeness"
    ],
    [
     "honest",
     "dishonest",
-    "guilty"
+    "guilty",
+    "tell the truth",
+    "feel dishonest",
+    "conscience",
+    "guilt"
    ],
    [
     "discovered",
     "embarrassing",
-    "consequences"
+    "consequences",
+    "found out",
+    "awkward moment",
+    "backfires",
+    "lose trust"
    ]
   ],
   "time": "1 دقيقة"
@@ -72477,7 +75109,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about being honest with friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الصراحة مع الأصدقاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72493,22 +75125,38 @@
    [
     "honest",
     "truthful",
-    "frank"
+    "frank",
+    "straight talking",
+    "tell the truth",
+    "open and honest",
+    "candid"
    ],
    [
     "opinion",
     "advice",
-    "feedback"
+    "feedback",
+    "give my view",
+    "honest advice",
+    "constructive criticism",
+    "tell them straight"
    ],
    [
     "hurt feelings",
     "diplomatic",
-    "kind"
+    "kind",
+    "upset them",
+    "tactful",
+    "gentle honesty",
+    "choose words carefully"
    ],
    [
     "trust",
     "respect",
-    "real friend"
+    "real friend",
+    "mutual trust",
+    "mutual respect",
+    "true friend",
+    "value honesty"
    ]
   ],
   "time": "1 دقيقة"
@@ -72519,7 +75167,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about keeping promises",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الوفاء بالوعود",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72535,22 +75183,38 @@
    [
     "promise",
     "keep your word",
-    "commitment"
+    "commitment",
+    "make a promise",
+    "word is my bond",
+    "pledge",
+    "vow"
    ],
    [
     "trust",
     "reliable",
-    "dependable"
+    "dependable",
+    "trustworthy",
+    "count on me",
+    "reliable person",
+    "depend on"
    ],
    [
     "break a promise",
     "disappoint",
-    "let down"
+    "let down",
+    "let someone down",
+    "broken promise",
+    "disappointed",
+    "fail to deliver"
    ],
    [
     "careful",
     "realistic",
-    "say no"
+    "say no",
+    "think before promising",
+    "be realistic",
+    "refuse politely",
+    "only promise what i can do"
    ]
   ],
   "time": "1 دقيقة"
@@ -72561,7 +75225,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about asking other people for help",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: طلب المساعدة من الآخرين",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72577,22 +75241,38 @@
    [
     "ask for help",
     "support",
-    "assistance"
+    "assistance",
+    "reach out for help",
+    "ask someone",
+    "need a hand",
+    "seek support"
    ],
    [
     "proud",
     "independent",
-    "embarrassed"
+    "embarrassed",
+    "too proud",
+    "do it myself",
+    "feel awkward asking",
+    "self reliant"
    ],
    [
     "grateful",
     "thankful",
-    "relieved"
+    "relieved",
+    "appreciate it",
+    "thank them",
+    "weight off my shoulders",
+    "glad i asked"
    ],
    [
     "teamwork",
     "share the load",
-    "cope"
+    "cope",
+    "work as a team",
+    "share the burden",
+    "get through it",
+    "not alone"
    ]
   ],
   "time": "1 دقيقة"
@@ -72603,7 +75283,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about learning to say no",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تعلّم قول لا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72619,22 +75299,38 @@
    [
     "say no",
     "refuse",
-    "decline"
+    "decline",
+    "turn down",
+    "refuse politely",
+    "decline an invitation",
+    "say no thanks"
    ],
    [
     "please everyone",
     "pressure",
-    "guilt"
+    "guilt",
+    "people pleaser",
+    "feel obliged",
+    "guilty saying no",
+    "overcommitted"
    ],
    [
     "boundaries",
     "time",
-    "energy"
+    "energy",
+    "set limits",
+    "protect my time",
+    "protect my energy",
+    "priorities"
    ],
    [
     "polite",
     "firm",
-    "honest"
+    "honest",
+    "kind but firm",
+    "stand firm",
+    "be upfront",
+    "explain briefly"
    ]
   ],
   "time": "1 دقيقة"
@@ -72645,7 +75341,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about giving and receiving compliments",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: إعطاء المجاملات وتلقيها",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72661,22 +75357,38 @@
    [
     "compliment",
     "praise",
-    "kind words"
+    "kind words",
+    "nice compliment",
+    "praise someone",
+    "kind remark",
+    "flattering words"
    ],
    [
     "flattered",
     "embarrassed",
-    "thank you"
+    "thank you",
+    "pleased",
+    "blush",
+    "say thanks",
+    "don't know what to say"
    ],
    [
     "sincere",
     "exaggerated",
-    "fake"
+    "fake",
+    "genuine",
+    "over the top",
+    "insincere",
+    "flattery"
    ],
    [
     "confidence",
     "encourage",
-    "motivate"
+    "motivate",
+    "boost confidence",
+    "spur someone on",
+    "feel valued",
+    "motivation"
    ]
   ],
   "time": "1 دقيقة"
@@ -72687,7 +75399,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about small talk with strangers",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الأحاديث القصيرة مع الغرباء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72703,22 +75415,38 @@
    [
     "small talk",
     "chat",
-    "conversation"
+    "conversation",
+    "chit chat",
+    "casual conversation",
+    "brief chat",
+    "chat with strangers"
    ],
    [
     "weather",
     "weekend",
-    "journey"
+    "journey",
+    "talk about weather",
+    "plans for weekend",
+    "train journey",
+    "football"
    ],
    [
     "queue",
     "lift",
-    "waiting room"
+    "waiting room",
+    "at the bus stop",
+    "in a lift",
+    "waiting for appointment",
+    "cafe"
    ],
    [
     "friendly",
     "awkward",
-    "avoid"
+    "avoid",
+    "warm and friendly",
+    "feel awkward",
+    "keep to myself",
+    "break the ice"
    ]
   ],
   "time": "1 دقيقة"
@@ -72729,7 +75457,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about making new friends as an adult",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تكوين صداقات جديدة وأنت بالغ",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72745,22 +75473,38 @@
    [
     "make friends",
     "meet people",
-    "socialise"
+    "socialise",
+    "build friendships",
+    "meet new people",
+    "social life",
+    "new circle"
    ],
    [
     "adult",
     "work",
-    "busy life"
+    "busy life",
+    "grown up",
+    "colleagues",
+    "hectic life",
+    "after university"
    ],
    [
     "clubs",
     "hobbies",
-    "classes"
+    "classes",
+    "sports club",
+    "shared hobbies",
+    "evening class",
+    "book club"
    ],
    [
     "effort",
     "time",
-    "common interests"
+    "common interests",
+    "make an effort",
+    "invest time",
+    "things in common",
+    "regular contact"
    ]
   ],
   "time": "1 دقيقة"
@@ -72771,7 +75515,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about keeping in touch with childhood friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: البقاء على تواصل مع أصدقاء الطفولة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72787,22 +75531,38 @@
    [
     "childhood friends",
     "old friends",
-    "school friends"
+    "school friends",
+    "friends from school",
+    "old schoolmates",
+    "childhood mates",
+    "grew up together"
    ],
    [
     "keep in touch",
     "message",
-    "meet up"
+    "meet up",
+    "stay in contact",
+    "text each other",
+    "get together",
+    "annual reunion"
    ],
    [
     "changed",
     "moved away",
-    "married"
+    "married",
+    "lives changed",
+    "live abroad",
+    "have children",
+    "different jobs"
    ],
    [
     "memories",
     "nostalgia",
-    "bond"
+    "bond",
+    "shared memories",
+    "old times",
+    "lasting bond",
+    "know each other well"
    ]
   ],
   "time": "1 دقيقة"
@@ -72813,7 +75573,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about long-distance friendships",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: صداقات المسافات البعيدة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72829,22 +75589,38 @@
    [
     "long-distance",
     "far away",
-    "abroad"
+    "abroad",
+    "friend overseas",
+    "live far apart",
+    "different countries",
+    "miles apart"
    ],
    [
     "video calls",
     "messages",
-    "photos"
+    "photos",
+    "video chat",
+    "text messages",
+    "send photos",
+    "voice notes"
    ],
    [
     "miss",
     "visit",
-    "reunion"
+    "reunion",
+    "miss them",
+    "plan a visit",
+    "meet again",
+    "catch up in person"
    ],
    [
     "effort",
     "trust",
-    "stay close"
+    "stay close",
+    "make the effort",
+    "mutual trust",
+    "stay connected",
+    "regular calls"
    ]
   ],
   "time": "1 دقيقة"
@@ -72855,7 +75631,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about friends you only know online",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: أصدقاء تعرفهم عبر الإنترنت فقط",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72871,22 +75647,38 @@
    [
     "online friends",
     "internet",
-    "gaming community"
+    "gaming community",
+    "internet friends",
+    "met online",
+    "gaming friends",
+    "online community"
    ],
    [
     "chat",
     "share interests",
-    "support"
+    "support",
+    "message daily",
+    "common interests",
+    "emotional support",
+    "talk for hours"
    ],
    [
     "trust",
     "caution",
-    "safety"
+    "safety",
+    "build trust slowly",
+    "be careful",
+    "stay safe online",
+    "never share address"
    ],
    [
     "meet in person",
     "real life",
-    "one day"
+    "one day",
+    "meet face to face",
+    "offline",
+    "someday",
+    "real world"
    ]
   ],
   "time": "1 دقيقة"
@@ -72897,7 +75689,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about community events in your area",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: فعاليات مجتمعية في منطقتك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72913,22 +75705,38 @@
    [
     "community events",
     "local festival",
-    "fair"
+    "fair",
+    "local events",
+    "street festival",
+    "village fair",
+    "community day"
    ],
    [
     "neighbours",
     "families",
-    "volunteers"
+    "volunteers",
+    "local residents",
+    "families with children",
+    "helpers",
+    "stallholders"
    ],
    [
     "food",
     "music",
-    "stalls"
+    "stalls",
+    "food stalls",
+    "live music",
+    "craft stalls",
+    "games"
    ],
    [
     "together",
     "belonging",
-    "spirit"
+    "spirit",
+    "bring people together",
+    "sense of belonging",
+    "neighbourhood spirit",
+    "proud of area"
    ]
   ],
   "time": "1 دقيقة"
@@ -72939,7 +75747,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about street celebrations in your neighbourhood",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: احتفالات الشارع في حيّك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72955,22 +75763,38 @@
    [
     "street party",
     "celebration",
-    "closed road"
+    "closed road",
+    "street celebration",
+    "party in the street",
+    "road closed",
+    "neighbourhood party"
    ],
    [
     "tables",
     "food",
-    "music"
+    "music",
+    "long tables",
+    "shared food",
+    "speakers",
+    "bunting"
    ],
    [
     "children",
     "games",
-    "neighbours"
+    "neighbours",
+    "kids playing",
+    "street games",
+    "neighbours chatting",
+    "face painting"
    ],
    [
     "noise",
     "fun",
-    "once a year"
+    "once a year",
+    "loud music",
+    "great fun",
+    "annual event",
+    "brings street together"
    ]
   ],
   "time": "1 دقيقة"
@@ -72981,7 +75805,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about wedding traditions in your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تقاليد الزفاف في بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -72997,22 +75821,38 @@
    [
     "wedding traditions",
     "customs",
-    "celebration"
+    "celebration",
+    "wedding customs",
+    "marriage traditions",
+    "big celebration",
+    "engagement"
    ],
    [
     "bride",
     "groom",
-    "families"
+    "families",
+    "bride and groom",
+    "both families",
+    "guests",
+    "henna night"
    ],
    [
     "dress",
     "dancing",
-    "feast"
+    "feast",
+    "wedding dress",
+    "dancing all night",
+    "wedding feast",
+    "music"
    ],
    [
     "modern",
     "expensive",
-    "simpler"
+    "simpler",
+    "modern weddings",
+    "cost a fortune",
+    "smaller weddings",
+    "changing traditions"
    ]
   ],
   "time": "1 دقيقة"
@@ -73023,7 +75863,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about how people greet each other in your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: كيفية تحية الناس لبعضهم في بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73039,22 +75879,38 @@
    [
     "greet",
     "greeting",
-    "handshake"
+    "handshake",
+    "say hello",
+    "greetings",
+    "shake hands",
+    "welcome someone"
    ],
    [
     "hug",
     "kiss on the cheek",
-    "bow"
+    "bow",
+    "embrace",
+    "cheek kisses",
+    "nod",
+    "salute"
    ],
    [
     "respect",
     "elders",
-    "formal"
+    "formal",
+    "show respect",
+    "older people",
+    "formal greeting",
+    "stand up"
    ],
    [
     "customs",
     "culture",
-    "different"
+    "different",
+    "local custom",
+    "cultural difference",
+    "men and women",
+    "religious greeting"
    ]
   ],
   "time": "1 دقيقة"
@@ -73065,7 +75921,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about hospitality in your culture",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الضيافة في ثقافتك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73081,22 +75937,38 @@
    [
     "hospitality",
     "guests",
-    "welcome"
+    "welcome",
+    "welcoming guests",
+    "hosting visitors",
+    "make people welcome",
+    "open door"
    ],
    [
     "food and drink",
     "offer",
-    "generous"
+    "generous",
+    "serve food",
+    "offer drinks",
+    "generous host",
+    "best food"
    ],
    [
     "home open",
     "visit anytime",
-    "warmth"
+    "warmth",
+    "door always open",
+    "drop in anytime",
+    "warm welcome",
+    "treat like family"
    ],
    [
     "refuse",
     "insist",
-    "politeness"
+    "politeness",
+    "say no thank you",
+    "host insists",
+    "good manners",
+    "eat more"
    ]
   ],
   "time": "1 دقيقة"
@@ -73107,7 +75979,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about gift-giving customs",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: عادات إهداء الهدايا",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73123,22 +75995,38 @@
    [
     "gift-giving",
     "presents",
-    "occasions"
+    "occasions",
+    "giving presents",
+    "gift customs",
+    "special occasions",
+    "birthday presents"
    ],
    [
     "flowers",
     "sweets",
-    "money"
+    "money",
+    "bouquet",
+    "box of chocolates",
+    "cash envelope",
+    "perfume"
    ],
    [
     "appropriate",
     "taboo",
-    "superstition"
+    "superstition",
+    "suitable gift",
+    "avoid giving",
+    "bad luck",
+    "cultural taboo"
    ],
    [
     "open immediately",
     "thank",
-    "wrap"
+    "wrap",
+    "unwrap it",
+    "thank the giver",
+    "beautifully wrapped",
+    "open in front of them"
    ]
   ],
   "time": "1 دقيقة"
@@ -73149,7 +76037,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about traditional clothes in your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الملابس التقليدية في بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73165,22 +76053,38 @@
    [
     "traditional clothes",
     "costume",
-    "dress"
+    "dress",
+    "national dress",
+    "traditional outfit",
+    "folk costume",
+    "ceremonial clothes"
    ],
    [
     "colours",
     "fabric",
-    "embroidery"
+    "embroidery",
+    "bright colours",
+    "cotton fabric",
+    "hand embroidery",
+    "patterns"
    ],
    [
     "festivals",
     "weddings",
-    "celebrations"
+    "celebrations",
+    "cultural festivals",
+    "wedding guests",
+    "national day",
+    "religious holidays"
    ],
    [
     "heritage",
     "pride",
-    "identity"
+    "identity",
+    "cultural heritage",
+    "proud to wear",
+    "national identity",
+    "roots"
    ]
   ],
   "time": "1 دقيقة"
@@ -73191,7 +76095,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about symbols of your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: رموز بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73207,22 +76111,38 @@
    [
     "flag",
     "national anthem",
-    "symbols"
+    "symbols",
+    "national flag",
+    "anthem",
+    "national symbols",
+    "coat of arms"
    ],
    [
     "colours",
     "meaning",
-    "history"
+    "history",
+    "flag colours",
+    "what colours mean",
+    "history behind it",
+    "story"
    ],
    [
     "landmark",
     "monument",
-    "famous"
+    "famous",
+    "famous building",
+    "national monument",
+    "well known place",
+    "pyramids"
    ],
    [
     "pride",
     "belonging",
-    "identity"
+    "identity",
+    "patriotic",
+    "sense of belonging",
+    "who we are",
+    "proud of my country"
    ]
   ],
   "time": "1 دقيقة"
@@ -73233,7 +76153,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a famous landmark in your country",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: معلم مشهور في بلدك",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73249,22 +76169,38 @@
    [
     "landmark",
     "monument",
-    "famous place"
+    "famous place",
+    "famous site",
+    "historic monument",
+    "iconic place",
+    "tourist landmark"
    ],
    [
     "history",
     "built",
-    "ancient"
+    "ancient",
+    "built centuries ago",
+    "ancient history",
+    "story behind it",
+    "oldest building"
    ],
    [
     "tourists",
     "visitors",
-    "photos"
+    "photos",
+    "tour groups",
+    "sightseers",
+    "take pictures",
+    "queues"
    ],
    [
     "proud",
     "impressive",
-    "visit"
+    "visit",
+    "proud of it",
+    "breathtaking",
+    "visited it myself",
+    "must see"
    ]
   ],
   "time": "1 دقيقة"
@@ -73275,7 +76211,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a museum you visited",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: متحف زرته",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73291,22 +76227,38 @@
    [
     "museum",
     "exhibition",
-    "artefacts"
+    "artefacts",
+    "museum visit",
+    "exhibits",
+    "ancient objects",
+    "gallery rooms"
    ],
    [
     "history",
     "art",
-    "science"
+    "science",
+    "ancient history",
+    "paintings",
+    "science exhibits",
+    "dinosaurs"
    ],
    [
     "guide",
     "tickets",
-    "visit"
+    "visit",
+    "audio guide",
+    "entry ticket",
+    "school trip",
+    "tour"
    ],
    [
     "interesting",
     "boring",
-    "learn"
+    "learn",
+    "fascinating",
+    "dull",
+    "learn something new",
+    "inspiring"
    ]
   ],
   "time": "1 دقيقة"
@@ -73317,7 +76269,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about art galleries",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: معارض الفن",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73333,22 +76285,38 @@
    [
     "art gallery",
     "paintings",
-    "sculpture"
+    "sculpture",
+    "art exhibition",
+    "oil paintings",
+    "statues",
+    "gallery"
    ],
    [
     "artist",
     "exhibition",
-    "creative"
+    "creative",
+    "painter",
+    "exhibit",
+    "imagination",
+    "artwork"
    ],
    [
     "modern art",
     "abstract",
-    "confusing"
+    "confusing",
+    "contemporary art",
+    "abstract painting",
+    "hard to understand",
+    "baffling"
    ],
    [
     "expensive",
     "collectors",
-    "value"
+    "value",
+    "sell for millions",
+    "art buyers",
+    "worth a fortune",
+    "investment"
    ]
   ],
   "time": "1 دقيقة"
@@ -73359,7 +76327,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about going to the theatre versus the cinema",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الذهاب إلى المسرح مقابل السينما",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73375,22 +76343,40 @@
    [
     "theatre",
     "stage",
-    "live performance"
+    "live performance",
+    "live theatre",
+    "theatre stage",
+    "live actors",
+    "play"
    ],
    [
     "cinema",
     "film",
-    "screen"
+    "screen",
+    "movie theatre",
+    "watch a film",
+    "big screen",
+    "popcorn"
    ],
    [
     "actors",
     "audience",
-    "applause"
+    "applause",
+    "performers",
+    "crowd",
+    "clapping",
+    "standing ovation"
    ],
    [
     "tickets",
     "expensive",
-    "special occasion"
+    "special occasion",
+    "ticket prices",
+    "pricey seats",
+    "special night out",
+    "book ahead",
+    "cheaper",
+    "applause at the end"
    ]
   ],
   "time": "1 دقيقة"
@@ -73401,7 +76387,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about live music concerts",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: حفلات الموسيقى الحية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73417,22 +76403,38 @@
    [
     "concert",
     "live music",
-    "stage"
+    "stage",
+    "gig",
+    "live gig",
+    "concert stage",
+    "music festival"
    ],
    [
     "crowd",
     "sing along",
-    "atmosphere"
+    "atmosphere",
+    "huge crowd",
+    "sing together",
+    "electric atmosphere",
+    "dancing"
    ],
    [
     "band",
     "singer",
-    "performance"
+    "performance",
+    "rock band",
+    "lead singer",
+    "live show",
+    "musicians"
    ],
    [
     "tickets",
     "expensive",
-    "sold out"
+    "sold out",
+    "ticket prices",
+    "costly",
+    "fully booked",
+    "book early"
    ]
   ],
   "time": "1 دقيقة"
@@ -73443,7 +76445,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about street performers",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: فناني الشارع",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73459,22 +76461,38 @@
    [
     "street performers",
     "buskers",
-    "musicians"
+    "musicians",
+    "busking",
+    "street musician",
+    "perform in public",
+    "street artists"
    ],
    [
     "sing",
     "play instruments",
-    "acrobatics"
+    "acrobatics",
+    "sing songs",
+    "guitar",
+    "juggling",
+    "magic tricks"
    ],
    [
     "coins",
     "donate",
-    "appreciate"
+    "appreciate",
+    "throw coins",
+    "give money",
+    "show appreciation",
+    "tip them"
    ],
    [
     "talent",
     "crowd",
-    "entertainment"
+    "entertainment",
+    "amazing skill",
+    "gathering crowd",
+    "free entertainment",
+    "no stage"
    ]
   ],
   "time": "1 دقيقة"
@@ -73485,7 +76503,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about photography as a hobby",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التصوير كهواية",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73501,22 +76519,38 @@
    [
     "photography",
     "camera",
-    "lens"
+    "lens",
+    "taking photos",
+    "digital camera",
+    "zoom lens",
+    "photographer"
    ],
    [
     "landscape",
     "portraits",
-    "street photography"
+    "street photography",
+    "scenery",
+    "people portraits",
+    "street scenes",
+    "wildlife"
    ],
    [
     "light",
     "composition",
-    "angle"
+    "angle",
+    "natural light",
+    "framing",
+    "different angle",
+    "golden hour"
    ],
    [
     "hobby",
     "creative",
-    "share online"
+    "share online",
+    "pastime",
+    "express myself",
+    "post photos online",
+    "photo walks"
    ]
   ],
   "time": "1 دقيقة"
@@ -73527,7 +76561,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about a famous work of art",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: عمل فني مشهور",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73543,22 +76577,38 @@
    [
     "painting",
     "masterpiece",
-    "artist"
+    "artist",
+    "famous painting",
+    "work of art",
+    "renowned artist",
+    "artwork"
    ],
    [
     "colours",
     "details",
-    "expression"
+    "expression",
+    "vivid colours",
+    "fine detail",
+    "facial expression",
+    "brushstrokes"
    ],
    [
     "story",
     "message",
-    "meaning"
+    "meaning",
+    "tells a story",
+    "hidden message",
+    "deeper meaning",
+    "symbolism"
    ],
    [
     "famous",
     "museum",
-    "reproductions"
+    "reproductions",
+    "world famous",
+    "hangs in a museum",
+    "prints everywhere",
+    "recognised worldwide"
    ]
   ],
   "time": "1 دقيقة"
@@ -73569,7 +76619,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about handwriting and calligraphy",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الخط اليدوي وفن الخط",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73585,22 +76635,38 @@
    [
     "handwriting",
     "calligraphy",
-    "pen"
+    "pen",
+    "hand written",
+    "calligraphy art",
+    "fountain pen",
+    "writing by hand"
    ],
    [
     "letters",
     "notes",
-    "diary"
+    "diary",
+    "handwritten letters",
+    "shopping notes",
+    "journal",
+    "cards"
    ],
    [
     "beautiful",
     "neat",
-    "messy"
+    "messy",
+    "elegant writing",
+    "tidy writing",
+    "hard to read",
+    "scruffy"
    ],
    [
     "art",
     "patience",
-    "practice"
+    "practice",
+    "decorative art",
+    "slow and patient",
+    "daily practice",
+    "arabic calligraphy"
    ]
   ],
   "time": "1 دقيقة"
@@ -73611,7 +76677,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about travelling by bus between cities",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: السفر بالحافلة بين المدن",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73627,22 +76693,38 @@
    [
     "coach",
     "long-distance bus",
-    "journey"
+    "journey",
+    "intercity bus",
+    "coach travel",
+    "bus journey",
+    "long bus ride"
    ],
    [
     "seats",
     "legroom",
-    "comfortable"
+    "comfortable",
+    "comfy seats",
+    "leg space",
+    "reclining seat",
+    "air conditioning"
    ],
    [
     "stops",
     "rest break",
-    "snacks"
+    "snacks",
+    "comfort stops",
+    "service station",
+    "buy snacks",
+    "stretch legs"
    ],
    [
     "cheap",
     "slow",
-    "scenery"
+    "scenery",
+    "affordable",
+    "takes hours",
+    "views from window",
+    "scenic route"
    ]
   ],
   "time": "1 دقيقة"
@@ -73653,7 +76735,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about renting a car on holiday",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: استئجار سيارة في العطلة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73669,22 +76751,38 @@
    [
     "rent a car",
     "hire car",
-    "driving"
+    "driving",
+    "hire a vehicle",
+    "rental car",
+    "drive myself",
+    "car hire"
    ],
    [
     "freedom",
     "explore",
-    "independent"
+    "independent",
+    "go where i want",
+    "explore freely",
+    "not depend on buses",
+    "stop anywhere"
    ],
    [
     "cost",
     "insurance",
-    "fuel"
+    "fuel",
+    "rental fee",
+    "full insurance",
+    "petrol costs",
+    "deposit"
    ],
    [
     "unfamiliar roads",
     "signs",
-    "rules"
+    "rules",
+    "strange roads",
+    "road signs",
+    "drive on other side",
+    "traffic laws"
    ]
   ],
   "time": "1 دقيقة"
@@ -73695,7 +76793,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about staying in hotels versus with friends",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الإقامة في الفنادق مقابل عند الأصدقاء",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73711,22 +76809,38 @@
    [
     "hotel",
     "room",
-    "reception"
+    "reception",
+    "hotel stay",
+    "hotel room",
+    "front desk",
+    "book a room"
    ],
    [
     "stay with friends",
     "hosts",
-    "home"
+    "home",
+    "crash at a friend's",
+    "friend's sofa",
+    "stay over",
+    "host family"
    ],
    [
     "privacy",
     "comfort",
-    "service"
+    "service",
+    "own space",
+    "comfortable bed",
+    "room service",
+    "breakfast included"
    ],
    [
     "cost",
     "free",
-    "grateful"
+    "grateful",
+    "hotel bill",
+    "stay for free",
+    "thank my hosts",
+    "save money"
    ]
   ],
   "time": "1 دقيقة"
@@ -73737,7 +76851,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about hostels for young travellers",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: نزل الشباب للمسافرين",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73753,22 +76867,38 @@
    [
     "hostel",
     "dormitory",
-    "shared room"
+    "shared room",
+    "youth hostel",
+    "shared dorm",
+    "bunk beds",
+    "hostel room"
    ],
    [
     "cheap",
     "budget",
-    "backpackers"
+    "backpackers",
+    "low price",
+    "tight budget",
+    "backpacking",
+    "save money"
    ],
    [
     "meet people",
     "social",
-    "common room"
+    "common room",
+    "meet travellers",
+    "friendly atmosphere",
+    "shared kitchen",
+    "make friends"
    ],
    [
     "clean",
     "safe",
-    "lockers"
+    "lockers",
+    "clean sheets",
+    "secure lockers",
+    "safe area",
+    "reception"
    ]
   ],
   "time": "1 دقيقة"
@@ -73779,7 +76909,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about camping outdoors",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: التخييم في الطبيعة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73795,22 +76925,38 @@
    [
     "camping",
     "tent",
-    "campsite"
+    "campsite",
+    "go camping",
+    "pitch a tent",
+    "camp site",
+    "sleep outdoors"
    ],
    [
     "outdoors",
     "nature",
-    "fresh air"
+    "fresh air",
+    "in the wild",
+    "natural surroundings",
+    "open air",
+    "under the stars"
    ],
    [
     "campfire",
     "cook",
-    "stars"
+    "stars",
+    "open fire",
+    "cook outside",
+    "starry sky",
+    "barbecue"
    ],
    [
     "insects",
     "cold",
-    "adventure"
+    "adventure",
+    "mosquitoes",
+    "freezing night",
+    "sense of adventure",
+    "wake with birds"
    ]
   ],
   "time": "1 دقيقة"
@@ -73821,7 +76967,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about packing a suitcase",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: تجهيز حقيبة السفر",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73837,22 +76983,38 @@
    [
     "suitcase",
     "pack",
-    "luggage"
+    "luggage",
+    "travel bag",
+    "packing",
+    "baggage",
+    "case"
    ],
    [
     "clothes",
     "toiletries",
-    "documents"
+    "documents",
+    "spare clothes",
+    "toothbrush",
+    "passport",
+    "chargers"
    ],
    [
     "roll",
     "fold",
-    "space"
+    "space",
+    "roll clothes",
+    "fold neatly",
+    "save space",
+    "packing cubes"
    ],
    [
     "weight limit",
     "airport",
-    "extra fees"
+    "extra fees",
+    "baggage allowance",
+    "check in desk",
+    "pay extra",
+    "weigh it"
    ]
   ],
   "time": "1 دقيقة"
@@ -73863,7 +77025,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about losing your luggage at an airport",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: فقدان أمتعتك في مطار",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73879,22 +77041,38 @@
    [
     "luggage",
     "suitcase",
-    "lost"
+    "lost",
+    "missing baggage",
+    "lost suitcase",
+    "bag didn't arrive",
+    "luggage gone"
    ],
    [
     "airport",
     "airline",
-    "report"
+    "report",
+    "arrivals hall",
+    "airline desk",
+    "fill in a form",
+    "report it missing"
    ],
    [
     "wait",
     "deliver",
-    "compensation"
+    "compensation",
+    "wait days",
+    "courier delivery",
+    "claim money back",
+    "hotel delivery"
    ],
    [
     "hand luggage",
     "essentials",
-    "medicine"
+    "medicine",
+    "cabin bag",
+    "spare clothes",
+    "medication",
+    "valuables"
    ]
   ],
   "time": "1 دقيقة"
@@ -73905,7 +77083,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about souvenirs you buy when travelling",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الهدايا التذكارية التي تشتريها في السفر",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73921,22 +77099,38 @@
    [
     "souvenirs",
     "gifts",
-    "keepsakes"
+    "keepsakes",
+    "travel souvenirs",
+    "small gifts",
+    "mementos",
+    "presents from trip"
    ],
    [
     "family",
     "friends",
-    "bring back"
+    "bring back",
+    "for my family",
+    "for colleagues",
+    "take home",
+    "bring gifts"
    ],
    [
     "local crafts",
     "magnets",
-    "postcards"
+    "postcards",
+    "handmade crafts",
+    "fridge magnets",
+    "picture postcards",
+    "local sweets"
    ],
    [
     "memory",
     "trip",
-    "collect"
+    "collect",
+    "reminds me",
+    "holiday memories",
+    "collection",
+    "shelf full"
    ]
   ],
   "time": "1 دقيقة"
@@ -73947,7 +77141,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about crowded tourist places",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: الأماكن السياحية المزدحمة",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -73963,21 +77157,37 @@
    [
     "tourists",
     "crowded",
-    "queues"
+    "queues",
+    "tourist crowds",
+    "packed with visitors",
+    "long lines",
+    "overcrowded"
    ],
    [
     "famous sights",
-    "attractions"
+    "attractions",
+    "landmarks",
+    "must see sights",
+    "tourist attractions",
+    "famous places"
    ],
    [
     "expensive",
     "tourist prices",
-    "rip-off"
+    "rip-off",
+    "inflated prices",
+    "charge tourists more",
+    "overpriced",
+    "tourist trap"
    ],
    [
     "early morning",
     "off season",
-    "quiet"
+    "quiet",
+    "arrive early",
+    "low season",
+    "peaceful",
+    "avoid crowds"
    ]
   ],
   "time": "1 دقيقة"
@@ -73988,7 +77198,7 @@
   "section": "Speaking",
   "type": "60-Second Challenge",
   "titleEn": "60-second challenge: Talk about visiting a capital city",
-  "titleAr": "تحدي 60 ثانية",
+  "titleAr": "تحدي 60 ثانية: زيارة عاصمة بلد ما",
   "cefr": "B1",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -74004,22 +77214,41 @@
    [
     "capital city",
     "landmarks",
-    "government"
+    "government",
+    "capital",
+    "famous landmarks",
+    "seat of government",
+    "main city"
    ],
    [
     "museums",
     "palaces",
-    "history"
+    "history",
+    "national museum",
+    "royal palace",
+    "rich history",
+    "old town"
    ],
    [
     "busy",
     "fast",
-    "expensive"
+    "expensive",
+    "hectic",
+    "fast paced",
+    "costly",
+    "traffic",
+    "rushing everywhere",
+    "costs more",
+    "people rushing"
    ],
    [
     "visit",
     "sightseeing",
-    "photos"
+    "photos",
+    "tour the city",
+    "sightseeing tour",
+    "take photos",
+    "explore"
    ]
   ],
   "time": "1 دقيقة"
