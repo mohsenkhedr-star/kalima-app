@@ -929,7 +929,13 @@
     // saying) = يتوقعون in a forecast, هتمطر = المطر (rain verb =
     // noun), طول = طوال, الويك إند = عطلة نهاية الأسبوع (phrase).
     "بيقولوا": "يتوقعون", "بيقولو": "يتوقعون", "بيتوقعوا": "يتوقعون",
-    "متوقعين": "يتوقعون", "ستمطر": "مطر", "طول": "طوال"
+    "متوقعين": "يتوقعون", "ستمطر": "مطر", "طول": "طوال",
+    // Run 70 re-check (29 Dec item): «بصيت على توقعات الجو قبل ما
+    // أمشي» rejected for «تحققت من التوقعات قبل أن أغادر» — بصيت =
+    // تحققت (checked), أمشي = أغادر (leave).
+    "بصيت": "تحققت", "راجعت": "تحققت", "اطلعت": "تحققت",
+    "امشي": "غادر", "اغادر": "غادر", "غادرت": "غادر", "يغادر": "غادر",
+    "مشيت": "غادر"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -965,7 +971,8 @@
     ["الليل اللي فات", "الليله الماضيه"], ["ليلة امبارح", "الليله الماضيه"],
     // Run 70: الويك إند = عطلة نهاية الأسبوع.
     ["الويك اند", "عطله نهايه الاسبوع"], ["ويك اند", "عطله نهايه الاسبوع"],
-    ["الويكند", "عطله نهايه الاسبوع"]
+    ["الويكند", "عطله نهايه الاسبوع"],
+    ["توقعات الجو", "توقعات"], ["نشرة الجو", "توقعات"]
   ];
   var AR_STOP = { "في": 1, "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
     "لن": 1, "هو": 1, "هي": 1, "انا": 1, "انت": 1, "انتي": 1, "نحن": 1, "هم": 1, "هن": 1,
@@ -3048,13 +3055,13 @@
   function loadData() {
     return Promise.all([
       fetch("data/content.json?v=5.53").then(function (r) { return r.json(); }),
-      fetch("data/content2.json?v=5.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/content2.json?v=6.04").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/media.json").then(function (r) { return r.json(); }),
       // Exam bank split in two files (v4.17): pte.json + pte2.json
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=5.84").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=6.02").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=6.06").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),
