@@ -54,7 +54,7 @@
   // yse/yze, gue/g, contractions, number words <-> digits). Exclusion
   // lists keep real words whose ending only looks like the pattern
   // (wise, tour, acre...) from folding into a different word.
-  var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, supervise: 1, tour: 1, contour: 1, detour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, devour: 1, scour: 1, acre: 1, massacre: 1, mediocre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
+  var FOLD_KEEP = { wise: 1, otherwise: 1, promise: 1, exercise: 1, surprise: 1, comprise: 1, disguise: 1, premises: 1, expertise: 1, revise: 1, advise: 1, devise: 1, supervise: 1, tour: 1, nour: 1, noor: 1, contour: 1, detour: 1, hour: 1, hours: 1, pour: 1, sour: 1, four: 1, your: 1, flour: 1, devour: 1, scour: 1, acre: 1, massacre: 1, mediocre: 1, skill: 1, still: 1, will: 1, ill: 1, full: 1, pull: 1, news: 1, series: 1, species: 1 };
   function foldWord(x) {
     if (SPELL_FOLD[x]) return SPELL_FOLD[x];
     // Run 52 P0: generic -ises->-izes mangled practises->"practizes"
@@ -312,6 +312,11 @@
               .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) ([a-z]+) player\b/g, "$1 plays $4 well")
               .replace(/\b(i am|you are|we are|they are) an? (very |really )?(good|excellent|great) ([a-z]+) players?\b/g, function (m, s, adv, adj, sport) { return s.split(" ")[0] + " play " + sport + " well"; })
               .replace(/\b(he|she) is an? (very |really )?(good|excellent|great) player of ([a-z]+)\b/g, "$1 plays $4 well")
+              // Run 76 P0 sibling: dummy-noun drop before where/when/why.
+              .replace(/\bthe place in which\b/g, "the place where")
+              .replace(/\b(this|that) (is|was) the place where\b/g, "$1 $2 where")
+              .replace(/\b(this|that) (is|was) the time when\b/g, "$1 $2 when")
+              .replace(/\b(this|that) (is|was) the reason why\b/g, "$1 $2 why")
           .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" }; return C[w] || w; })

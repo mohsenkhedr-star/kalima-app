@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=6.12").then(function (r) {
+    return fetch("data/training6.json?v=6.13").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -58,7 +58,11 @@
     w = w.replace(/isation(s)?$/, "ization$1").replace(/ised$/, "ized").replace(/ising$/, "izing").replace(/ises$/, "izes");
     if (w === x && /ise$/.test(w) && w.length >= 6) w = w.replace(/ise$/, "ize");
     w = w.replace(/ysed$/, "yzed").replace(/ysing$/, "yzing").replace(/yse$/, "yze");
-    w = w.replace(/([^aeiou])our(s|ed|ing|ite|ites|able|ably)?$/, "$1or$2");
+    // Bank audit 2026-12-29b: name Nour folded to "nor" and negated the
+    // next words ("Mrs Nour was my favourite" missed favourite); tour/
+    // your/pour/sour/flour are not our->or spellings either.
+    if (!/^(nour|noor|tour|your|pour|sour|flour|devour|scour|contour|detour)$/.test(w))
+      w = w.replace(/([^aeiou])our(s|ed|ing|ite|ites|able|ably)?$/, "$1or$2");
     w = w.replace(/(cent|theat|lit|met|fib|spect|lust|calib|sombr|manoeuv)re(s)?$/, "$1er$2");
     w = w.replace(/ll(ed|ing|er|ers|est)$/, "l$1");
     w = w.replace(/ogue(s)?$/, "og$1");
@@ -66,7 +70,7 @@
   }
   function norm(t) {
     var w = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'")
-      .replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
+      .replace(/([.!?;]+)/g, " sentbreak ").replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
       .join(" ").split(" ").filter(Boolean);
     // Run 74: dictation "for 1 hour" scored 89% vs "for an hour" —
     // a/an before a time unit is the number one (one hour = 1 hour).
@@ -554,23 +558,31 @@
     // Widen to 8, but a clause break (but/because/although/however/
     // so/then) between negation and word ends its scope.
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
-      if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
+      if (/^(but|because|although|however|so|then|yet|which|who|sentbreak)$/.test(toks[i])) return false; // bank audit 2026-12-29b: relative clause ends negation scope ("gave no clear information for hours, which angered passengers")
       // Bank audit 2026-12-29: negation scope ends at a new clause subject
       // ("Not completely. I need to revise…" / "…and she sleeps a lot" /
       // "had no job, few friends, and my English was weak" — models scored
       // 25-75% on their own groups). Pronoun/possessive subject between
       // negation and word = new clause.
-      if (/^(i|we|you|he|she|they|it)$/.test(toks[i]) && i < pos - 1) return false;
+      if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1) return false;
       if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
+      // Bank audit 2026-12-29b: sentence-initial answer particle "No,"
+      // ("No, one service is enough" / "No, drivers should watch signs")
+      // does not negate the clause after it; "no hot water" still does.
+      if (i === 0 && toks[0] === "no" && /^(i|we|you|he|she|they|it|my|every|sometimes|drivers|people|parents|adults|anyone|everyone|the|this|that|[0-9]+)$/.test(toks[1] || "")) return false;
+      // "without + gerund" scopes over the gerund phrase only
+      // ("listening without judging means a lot" / "without checking an
+      // original source" — the main-clause words after it still count).
+      if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
   }
-  function formPresent(t, f) {
+  function formPresent(t, f, exemptIn) {
     var toks = t.trim().split(" ").filter(Boolean);
     var ft = f.split(" ").filter(Boolean);
-    var exempt = ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
+    var exempt = exemptIn || ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
     for (var p = 0; p + ft.length <= toks.length; p++) {
       var ok = true;
       for (var j = 0; j < ft.length; j++)
@@ -604,22 +616,27 @@
       if (syn) forms = forms.concat(syn);
     });
     return forms.some(function (form) {
-      var f = norm(form).trim(); if (!f) return false;
+      var f = norm(form).trim().replace(/\b(\d) (?=\d\b)/g, "$1").replace(/\b(\d) (?=\d\b)/g, "$1"); // 3-2 score = 32 both sides if (!f) return false;
       if (f.indexOf(" ") !== -1) {
         if (formPresent(t, f)) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        // Bank audit 2026-12-29b: a negated form ("not want to break the
+        // chain") must not credit its affirmative opposite via content
+        // words alone — the negation itself must be in the answer.
+        var negForm = /\b(not|no|never|without|nor|cannot)\b/.test(f);
+        var negOk = !negForm || /\b(not|no|never|without|nor|cannot|nobody|nothing)\b/.test(t);
         // Run 52: phrase with one content word ("on the kerb") must
         // credit that word's synonyms (pavement), as ai-chat does.
-        if (toks.length === 1) {
+        if (toks.length === 1 && negOk) {
           return [toks[0]].concat(SYN[toks[0]] || []).some(function (f2) {
-            return formPresent(t, norm(f2).trim());
+            return formPresent(t, norm(f2).trim(), /\b(not|no|never|without|nor|cannot)\b/.test(f));
           });
         }
         // Run 38: phrase tokens must credit synonyms too ("arrange
         // for a rider" = "book a courier"), as ai-chat already did.
-        if (toks.length > 1 && toks.every(function (w) {
+        if (negOk && toks.length > 1 && toks.every(function (w) {
           return [w].concat(SYN[w] || []).some(function (f2) {
-            return formPresent(t, norm(f2).trim());
+            return formPresent(t, norm(f2).trim(), /\b(not|no|never|without|nor|cannot)\b/.test(f));
           });
         })) return true;
         // Phrase with a word inserted ("we'll both come" for "we will
@@ -840,6 +857,12 @@
     has(/\binside (room|house|building|kitchen|office)\b/, "نقول inside the room — لا نحذف the");
     has(/\b(speak|speaks|talk|talks) to (phone|computer|teacher|doctor)\b/, "قبل الاسم المفرد نحتاج a/the/my: speak to my phone — لا speak to phone");
     has(/\b(pronounces|pronounce|says|reads|say|read) (sentence|word|phrase|text)\b/, "قبل الاسم المفرد نحتاج the/a: pronounces the sentence — لا pronounces sentence");
+    // Run 77 sibling: AI-chat broken "The phone it is keep me awake
+    // very, so I stops ... the light it keeps me awake very" = 100%.
+    has(/\b(phone|light|screen|noise|music|computer|television|tv|car|book|coffee|tea|water|sun|rain|wind) (she|he|it) (is|was|are|were|keep|keeps|make|makes|help|helps|look|looks|seem|seems|feel|feels|work|works|start|starts)\b/, "فاعل واحد يكفي: The phone keeps me awake — لا نضيف it بعد الاسم");
+    has(/\b(is|are) (keep|make|take|give|help|wake) (me|him|her|us|them)\b/, "نقول it keeps me awake — لا is keep me");
+    has(/\b(i|you|we|they) (stops|keeps|sleeps|wakes|reads|drinks|eats|works|lives|speaks|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|likes|loves|wants|needs|goes|comes|walks|talks|looks|seems|cooks|sings|runs|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens|studies|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|pays|buys|sells|meets|visits|arrives|leaves|returns|wears|becomes|trains|records|tracks|counts|reviews|notes|follows|focuses|adds|spends)\b/, "مع I/you/we/they الفعل من غير s (I stop / they keep)");
+    has(/\b(awake|tired|hungry|thirsty|busy|happy|sad|angry|nervous|worried) very\b/, "very قبل الصفة: very awake / very tired — لا awake very");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -885,7 +908,12 @@
         // and because + bare noun at the end are broken order.
         /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so) \b/.test(joined) ||
         /\bbecause (job|work|money|time|school|family) $/.test(joined) ||
-        /\b(what|where|when|who|how|why) (do|does|did|is|are|was|were) $/.test(joined)) // run71 sibling
+        /\b(what|where|when|who|how|why) (do|does|did|is|are|was|were) $/.test(joined) || // run71 sibling
+        // Run 77 sibling: salad "book read herbal tea cup before bed
+        // drink I" scored 91% in AI chat — lone terminal pronoun
+        // (not "so do I" / "taller than I") is broken order.
+        (words.length >= 7 && /^(i|you|he|she|we|they)$/.test(words[words.length - 1] || "") &&
+         !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(words[words.length - 2] || "")))
       return "ترتيب الكلمات مكسور — الجملة الإنجليزية تبدأ بفاعل ثم فعل (The team has finished the first phase)، والكلمات الصحيحة بترتيب خاطئ لا تُحتسب إجابة صحيحة.";
     // Run 36: "salary less hundred pounds no payslip me not receive"
     // (phone, 44%) and "children me no sleep sound go bedroom them
@@ -1422,6 +1450,15 @@
               // future and completed/finished are the same correction.
               .replace(/\b(am|is|are) going to be\b/g, "will be")
               .replace(/\b(am|is|are) going to (finish|complete|start|begin|leave|arrive|come|go|visit|meet|buy|sell|study|work|travel|move|open|close|send|bring|take|make|do|help|call|write|read|speak|play|watch|rain|snow|stay|live|get|give|put|set|keep|let|show|tell|ask|try|use|find|pay|learn|teach|cook|clean|wash|drive|walk|run|swim|sing|dance|sleep|wake|eat|drink|see|hear|feel|look|wait|hope|need|want)\b/g, "will $2")
+              // Run 76 P0: "This is where I was born" scored 56% vs
+              // "This is the place where I was born" — dropping the
+              // dummy noun (place/time/reason) before where/when/why
+              // is the same correct correction. Unchanged "the place
+              // which..." does NOT fold (which stays wrong).
+              .replace(/\bthe place in which\b/g, "the place where")
+              .replace(/\b(this|that) (is|was) the place where\b/g, "$1 $2 where")
+              .replace(/\b(this|that) (is|was) the time when\b/g, "$1 $2 when")
+              .replace(/\b(this|that) (is|was) the reason why\b/g, "$1 $2 why")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };

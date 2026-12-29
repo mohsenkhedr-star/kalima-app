@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=6.12").then(function (r) {
+    return fetch("data/ai-chat.json?v=6.13").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -47,14 +47,18 @@
     if (/'m$/.test(x)) return x.slice(0, -2) + " am";
     var w = x;
     w = w.replace(/isation(s)?$/, "ization$1").replace(/ised$/, "ized").replace(/ising$/, "izing").replace(/ises$/, "izes");
-    w = w.replace(/([^aeiou])our(s|ed|ing|ite|ites|able|ably)?$/, "$1or$2");
+    // Bank audit 2026-12-29b: name Nour folded to "nor" and negated the
+    // next words ("Mrs Nour was my favourite" missed favourite); tour/
+    // your/pour/sour/flour are not our->or spellings either.
+    if (!/^(nour|noor|tour|your|pour|sour|flour|devour|scour|contour|detour)$/.test(w))
+      w = w.replace(/([^aeiou])our(s|ed|ing|ite|ites|able|ably)?$/, "$1or$2");
     w = w.replace(/(cent|theat|lit|met|fib|spect|lust|calib|sombr|manoeuv)re(s)?$/, "$1er$2");
     w = w.replace(/ll(ed|ing|er|ers|est)$/, "l$1");
     return w;
   }
   function norm(t) {
     var w = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'")
-      .replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
+      .replace(/([.!?;]+)/g, " sentbreak ").replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
       .join(" ").split(" ").filter(Boolean);
     return " " + w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot") + " ";
   }
@@ -236,23 +240,31 @@
     // Widen to 8, but a clause break (but/because/although/however/
     // so/then) between negation and word ends its scope.
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
-      if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
+      if (/^(but|because|although|however|so|then|yet|which|who|sentbreak)$/.test(toks[i])) return false; // bank audit 2026-12-29b: relative clause ends negation scope ("gave no clear information for hours, which angered passengers")
       // Bank audit 2026-12-29: negation scope ends at a new clause subject
       // ("Not completely. I need to revise…" / "…and she sleeps a lot" /
       // "had no job, few friends, and my English was weak" — models scored
       // 25-75% on their own groups). Pronoun/possessive subject between
       // negation and word = new clause.
-      if (/^(i|we|you|he|she|they|it)$/.test(toks[i]) && i < pos - 1) return false;
+      if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1) return false;
       if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
+      // Bank audit 2026-12-29b: sentence-initial answer particle "No,"
+      // ("No, one service is enough" / "No, drivers should watch signs")
+      // does not negate the clause after it; "no hot water" still does.
+      if (i === 0 && toks[0] === "no" && /^(i|we|you|he|she|they|it|my|every|sometimes|drivers|people|parents|adults|anyone|everyone|the|this|that|[0-9]+)$/.test(toks[1] || "")) return false;
+      // "without + gerund" scopes over the gerund phrase only
+      // ("listening without judging means a lot" / "without checking an
+      // original source" — the main-clause words after it still count).
+      if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
   }
-  function formPresent(t, f) {
+  function formPresent(t, f, exemptIn) {
     var toks = t.trim().split(" ").filter(Boolean);
     var ft = f.split(" ").filter(Boolean);
-    var exempt = ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
+    var exempt = exemptIn || ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
     for (var p = 0; p + ft.length <= toks.length; p++) {
       var ok = true;
       for (var j = 0; j < ft.length; j++)
@@ -265,21 +277,26 @@
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
     return forms.some(function (form) {
-      var f = norm(form).trim(); if (!f) return false;
+      var f = norm(form).trim().replace(/\b(\d) (?=\d\b)/g, "$1").replace(/\b(\d) (?=\d\b)/g, "$1"); // 3-2 score = 32 both sides if (!f) return false;
       if (f.indexOf(" ") !== -1) {
         if (formPresent(t, f)) return true;
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
+        // Bank audit 2026-12-29b: a negated form ("not want to break the
+        // chain") must not credit its affirmative opposite via content
+        // words alone — the negation itself must be in the answer.
+        var negForm = /\b(not|no|never|without|nor|cannot)\b/.test(f);
+        var negOk = !negForm || /\b(not|no|never|without|nor|cannot|nobody|nothing)\b/.test(t);
         // Run 14: "I want" group missed "I'd like" — a phrase with one
         // content word must still credit that word's synonyms.
-        if (toks.length === 1) {
+        if (toks.length === 1 && negOk) {
           var one = [toks[0]].concat(SYN[toks[0]] || []);
           return one.some(function (f2) {
-            return formPresent(t, norm(f2).trim());
+            return formPresent(t, norm(f2).trim(), /\b(not|no|never|without|nor|cannot)\b/.test(f));
           });
         }
-        return toks.length > 1 && toks.every(function (w) {
+        var f0 = f; return negOk && toks.length > 1 && toks.every(function (w) {
           var forms = [w].concat(SYN[w] || []);
-          return forms.some(function (f) { return formPresent(t, norm(f).trim()); });
+          return forms.some(function (f) { return formPresent(t, norm(f).trim(), /\b(not|no|never|without|nor|cannot)\b/.test(f0)); });
         });
       }
       return formPresent(t, f);
@@ -523,7 +540,16 @@
     [/\b(is|are) ([a-z]+) and concentrate\b/gi, "$1 $2 and concentrating", "she is calm and concentrating — لا is calm and concentrate"],
     [/\binside (room|house|building|kitchen|office)\b/gi, "inside the $1", "نقول inside the room — لا نحذف the"],
     [/\b(speak|talk) to phone\b/gi, "$1 into my phone", "نقول speak into my phone — لا speak to phone"],
-    [/\b(pronounces|pronounce|says|reads) (sentence|word|phrase|text)\b/gi, "$1 the $2", "نقول pronounces the sentence — لا pronounces sentence"]
+    [/\b(pronounces|pronounce|says|reads) (sentence|word|phrase|text)\b/gi, "$1 the $2", "نقول pronounces the sentence — لا pronounces sentence"],
+    // Run 77: broken "The phone it is keep me awake very, so I stops
+    // using my phone ... because the light it keeps me awake very"
+    // scored 100% = fluent, no correction. Double subject with
+    // thing-nouns (phone/light), is+base verb, I+verb-s and
+    // adjective+very are separate basic errors.
+    [/\b(phone|light|screen|noise|music|computer|television|tv|car|book|coffee|tea|water|sun|rain|wind) (she|he|it) (is|was|are|were|keep|keeps|make|makes|help|helps|look|looks|seem|seems|feel|feels|work|works|start|starts)\b/gi, "$1 $3", "فاعل واحد يكفي: The phone keeps me awake / the light is bright — لا نضيف it بعد الاسم"],
+    [/\b(is|are) (keep|make|take|give|help|wake) (me|him|her|us|them)\b/gi, function(m,a,v,o){return v+"s "+o;}, "نقول it keeps me awake — لا is keep me"],
+    [/\b(i|you|we|they) (stops|keeps|sleeps|wakes|reads|drinks|eats|works|lives|speaks|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|likes|loves|wants|needs|goes|comes|walks|talks|looks|seems|cooks|sings|runs|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens|studies|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|pays|buys|sells|meets|visits|arrives|leaves|returns|wears|becomes|trains|records|tracks|counts|reviews|notes|follows|focuses|adds|spends)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return p+" "+b;}, "مع I/you/we/they الفعل من غير s (I stop / they keep)"],
+    [/\b(awake|tired|hungry|thirsty|busy|happy|sad|angry|nervous|worried) very\b/gi, "very $1", "very قبل الصفة: very awake / very tired — لا awake very"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -703,9 +729,18 @@
             /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" ")) ||
             /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so)\b/.test(fragJoined) ||
             /\bbecause (job|work|money|time|school|family) $/.test(fragJoined) ||
-            /\b(what|where|when|who|how|why) (do|does|did|is|are|was|were) $/.test(fragJoined); // run71 salad "…good people what do" 91%
+            /\b(what|where|when|who|how|why) (do|does|did|is|are|was|were) $/.test(fragJoined) || // run71 salad "…good people what do" 91%
+            // Run 77: salad "book read herbal tea cup before bed
+            // drink I" scored 91% called correct — function ratio
+            // 2/9 = 0.222 sat just above the <0.22 gate and the lone
+            // terminal "I" counted as a subject. A bare pronoun at
+            // the very end (not "so do I" / "taller than I") is
+            // broken order, and the no-auxiliary gate aligns with
+            // training6's 0.26 line.
+            (fragWords.length >= 7 && /^(i|you|he|she|we|they)$/.test(fragWords[fragWords.length - 1] || "") &&
+             !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(fragWords[fragWords.length - 2] || ""));
           var frag = fragBrokenOrder || (fragWords.length >= 4 && fragWords.length < 7 && fragRatio === 0) || (fragWords.length >= 7 && fragSentences < 2 &&
-            fragRatio < 0.22 &&
+            fragRatio < 0.26 &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
             (fragWords.length >= 7 &&
             (fragRatio < 0.08 ||

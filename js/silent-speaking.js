@@ -45,7 +45,7 @@
   var LINKERS = ["because", "then", "while", "however", "although", "but", "so", "after", "before", "when", "first", "finally", "meanwhile", "suddenly", "instead", "also"];
   function norm(t) {
     return " " + String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/[’‘]/g, "'").replace(/([.!?;]+)/g, " sentbreak ").replace(/[^a-z0-9' ]+/g, " ")
       .replace(/\bcan't\b/g, "can not").replace(/\bdon't\b/g, "do not")
       .replace(/\bit's\b/g, "it is").replace(/\bthey're\b/g, "they are")
       .replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is")
@@ -228,6 +228,12 @@
     has(/\binside (room|house|building|kitchen|office)\b/, "نقول inside the room — لا نحذف the");
     has(/\b(speak|speaks|talk|talks) to (phone|computer|teacher|doctor)\b/, "قبل الاسم المفرد نحتاج a/the/my: speak to my phone — لا speak to phone");
     has(/\b(pronounces|pronounce|says|reads|say|read) (sentence|word|phrase|text)\b/, "قبل الاسم المفرد نحتاج the/a: pronounces the sentence — لا pronounces sentence");
+    // Run 77 sibling: AI-chat broken "The phone it is keep me awake
+    // very, so I stops ... the light it keeps me awake very" = 100%.
+    has(/\b(phone|light|screen|noise|music|computer|television|tv|car|book|coffee|tea|water|sun|rain|wind) (she|he|it) (is|was|are|were|keep|keeps|make|makes|help|helps|look|looks|seem|seems|feel|feels|work|works|start|starts)\b/, "فاعل واحد يكفي: The phone keeps me awake — لا نضيف it بعد الاسم");
+    has(/\b(is|are) (keep|make|take|give|help|wake) (me|him|her|us|them)\b/, "نقول it keeps me awake — لا is keep me");
+    has(/\b(i|you|we|they) (stops|keeps|sleeps|wakes|reads|drinks|eats|works|lives|speaks|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|likes|loves|wants|needs|goes|comes|walks|talks|looks|seems|cooks|sings|runs|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens|studies|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|pays|buys|sells|meets|visits|arrives|leaves|returns|wears|becomes|trains|records|tracks|counts|reviews|notes|follows|focuses|adds|spends)\b/, "مع I/you/we/they الفعل من غير s (I stop / they keep)");
+    has(/\b(awake|tired|hungry|thirsty|busy|happy|sad|angry|nervous|worried) very\b/, "very قبل الصفة: very awake / very tired — لا awake very");
     return notes;
   }
   // Token/word-boundary matching only: a keyword counts as a whole
@@ -250,23 +256,31 @@
     // Widen to 8, but a clause break (but/because/although/however/
     // so/then) between negation and word ends its scope.
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
-      if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
+      if (/^(but|because|although|however|so|then|yet|which|who|sentbreak)$/.test(toks[i])) return false; // bank audit 2026-12-29b: relative clause ends negation scope ("gave no clear information for hours, which angered passengers")
       // Bank audit 2026-12-29: negation scope ends at a new clause subject
       // ("Not completely. I need to revise…" / "…and she sleeps a lot" /
       // "had no job, few friends, and my English was weak" — models scored
       // 25-75% on their own groups). Pronoun/possessive subject between
       // negation and word = new clause.
-      if (/^(i|we|you|he|she|they|it)$/.test(toks[i]) && i < pos - 1) return false;
+      if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1) return false;
       if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
+      // Bank audit 2026-12-29b: sentence-initial answer particle "No,"
+      // ("No, one service is enough" / "No, drivers should watch signs")
+      // does not negate the clause after it; "no hot water" still does.
+      if (i === 0 && toks[0] === "no" && /^(i|we|you|he|she|they|it|my|every|sometimes|drivers|people|parents|adults|anyone|everyone|the|this|that|[0-9]+)$/.test(toks[1] || "")) return false;
+      // "without + gerund" scopes over the gerund phrase only
+      // ("listening without judging means a lot" / "without checking an
+      // original source" — the main-clause words after it still count).
+      if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
   }
-  function formPresent(t, f) {
+  function formPresent(t, f, exemptIn) {
     var toks = t.trim().split(" ").filter(Boolean);
     var ft = f.split(" ").filter(Boolean);
-    var exempt = ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
+    var exempt = exemptIn || ft.some(function (w) { return /^(not|no|never|without|nor|cannot)$/.test(w); });
     for (var p = 0; p + ft.length <= toks.length; p++) {
       var ok = true;
       for (var j = 0; j < ft.length; j++)
@@ -284,7 +298,7 @@
     });
     forms.slice().forEach(function (f) { var s = SYN[String(f).toLowerCase()]; if (s) forms = forms.concat(s); });
     return forms.find(function (form) {
-      var f = norm(form).trim();
+      var f = norm(form).trim().replace(/\b(\d) (?=\d\b)/g, "$1").replace(/\b(\d) (?=\d\b)/g, "$1"); // 3-2 score = 32 both sides
       if (!f) return false;
       if (f.indexOf(" ") !== -1) {
         if (formPresent(textNorm, f)) return true;
@@ -292,8 +306,13 @@
         // (any inflection/order): "man made of pins" ~ "a man made of
         // sharp pins", "asking to enter" ~ "asks to enter".
         var toks = f.split(" ").filter(function (w) { return !FUNC[w]; });
-        return toks.length > 1 && toks.every(function (w) {
-          return formPresent(textNorm, w);
+        // Bank audit 2026-12-29b: a negated form ("not want to break the
+        // chain") must not credit its affirmative opposite via content
+        // words alone — the negation itself must be in the answer.
+        var negForm = /\b(not|no|never|without|nor|cannot)\b/.test(f);
+        var negOk = !negForm || /\b(not|no|never|without|nor|cannot|nobody|nothing)\b/.test(textNorm);
+        return negOk && toks.length > 1 && toks.every(function (w) {
+          return formPresent(textNorm, w, /\b(not|no|never|without|nor|cannot)\b/.test(f));
         });
       }
       return formPresent(textNorm, f);
@@ -332,7 +351,12 @@
     // verb (is/are/was...) and ratio <0.22 is a fragment at any
     // length 8+; its total is capped like other sections.
     var hasAux = words.some(function (w) { return /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did|should|must)$/.test(w); });
-    var fragment = words.length >= 8 && ((funcRatio < 0.22 && !hasAux) || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22));
+    // Run 77 sibling: salad ending in a lone pronoun ("... drink I",
+    // ratio 0.222) scored 91% in AI chat; terminal pronoun (not
+    // "so do I" / "taller than I") is broken order here too.
+    var terminalPronoun = words.length >= 7 && /^(i|you|he|she|we|they)$/.test(words[words.length - 1] || "") &&
+      !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(words[words.length - 2] || "");
+    var fragment = terminalPronoun || (words.length >= 8 && ((funcRatio < 0.22 && !hasAux) || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22)));
     var effContent = fragment ? Math.min(content, 0.4) : content;
     var score = Math.round(100 * gate * (0.55 + 0.45 * effContent) * (0.60 * effContent + 0.25 * fluency + 0.15 * range));
     // Grammar gate (human test run 6): a description full of agreement
