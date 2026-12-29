@@ -947,7 +947,18 @@
     // (possibility, a stop word), خد/هات = أحضر, جاكيت = سترة.
     "ممكن": "قد", "ربما": "قد", "احتمال": "قد", "يمكن": "قد",
     "خد": "احضر", "فخد": "احضر", "خذ": "احضر", "هات": "احضر",
-    "جيب": "احضر", "جاكيت": "ستره", "الجاكيت": "ستره", "معطف": "ستره"
+    "جيب": "احضر", "جاكيت": "ستره", "الجاكيت": "ستره", "معطف": "ستره",
+    // Run 78: «الجو هيبرد الليلة ودرجة الحرارة هتنزل» rejected =
+    // opposite = salad for «من المتوقع أن تنخفض درجة الحرارة الليلة».
+    // Dialect temperature verbs: هتنزل/تنزل = تنخفض, هيبرد = برد,
+    // هترتفع/ترتفع = ارتفع (so the opposite pair can fire),
+    // المفروض = من المتوقع (supposed to).
+    "هتنزل": "تنخفض", "تنزل": "تنخفض", "نزلت": "تنخفض", "هتقل": "تنخفض",
+    "تقل": "تنخفض", "انخفاض": "تنخفض", "هينخفض": "تنخفض",
+    "هيبرد": "برد", "يبرد": "برد", "تبرد": "برد", "هتبرد": "برد",
+    "هترتفع": "ارتفع", "ترتفع": "ارتفع", "ارتفعت": "ارتفع",
+    "هتزيد": "ارتفع", "تزيد": "ارتفع", "هيسخن": "ساخن", "يسخن": "ساخن",
+    "مفروض": "متوقع", "المفروض": "متوقع"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1090,7 +1101,10 @@
       ["سوء","سيتحسن"],["سيزداد","سيتحسن"],["يزداد","سيتحسن"],
       ["يسوء","سيتحسن"],["سيتدهور","سيتحسن"],["تدهور","سيتحسن"],
       // Run 72: أصاب (got it right) is the opposite of أخطأ.
-      ["اصاب","اخطا"],["اصابت","اخطا"],["نجح","اخطا"],["صح","اخطا"]];
+      ["اصاب","اخطا"],["اصابت","اخطا"],["نجح","اخطا"],["صح","اخطا"],
+      // Run 78: stored verb is تنخفض (not انخفض), so ارتفع needs its
+      // own pair or «درجة الحرارة هترتفع الليلة» passes as correct.
+      ["ارتفع","تنخفض"],["ارتفعت","تنخفض"],["يزداد","تنخفض"]];
     function arHas(text, word) { return arContentWords(text).indexOf(arCanonWord(word)) !== -1; }
     for (var a = 0; a < answers.length; a++) {
       var seen = {}, total = 0, matched = 0;
@@ -1102,6 +1116,11 @@
       var storedNums = arNumbers(answers[a]);
       var numsOk = Object.keys(storedNums).every(function (n) { return guessNums[n]; });
       var opposite = AR_OPPOSITES.some(function (pair) {
+        // Run 78: حار here can come from درجة الحرارة (temperature),
+        // not "hot" — «درجة الحرارة هتبقى أبرد الليلة» is correct, not
+        // the opposite. Skip حار pairs when both sides name درجة.
+        if ((pair[0] === "حار" || pair[1] === "حار") &&
+            arHas(answers[a], "درجة") && arHas(guess, "درجة")) return false;
         return (arHas(answers[a], pair[1]) && arHas(guess, pair[0]) && !arHas(guess, pair[1])) ||
                (arHas(answers[a], pair[0]) && arHas(guess, pair[1]) && !arHas(guess, pair[0]));
       });
@@ -1130,6 +1149,15 @@
         // >= 3/4 in order: one moved word in 4 is natural Arabic, but
         // 2-of-3 («عرق جو أتصبب») is a shuffled keyword list.
         orderOkAr = bestLis / seq.length >= 0.75;
+        // Run 78: natural dialect «الجو هيبرد الليلة ودرجة الحرارة
+        // هتنزل» fronts the time word AND puts subject before verb
+        // (SVO), so LIS is only half although coverage is 4/5. A
+        // dialect-verb sentence covering >=80% with LIS >= half is a
+        // sentence, not a salad (reversed salads sit at LIS <= 2/5).
+        if (!orderOkAr && matched / total >= 0.8 && bestLis / seq.length >= 0.5 &&
+            String(guess || "").split(/[^ء-ي]+/).some(function (w) {
+              return /^(بت|بي|هي|ها|حا|هت|هن)/.test(w.replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه")) && w.length >= 4;
+            })) orderOkAr = true;
         // Run 32: natural topicalisation «البرد متغلغل… أشعر» swaps only
         // the first two matched words; a shuffled list does not become
         // ordered by that one swap, so it stays rejected.
@@ -1192,7 +1220,7 @@
       // stored meaning carries a function word, a 4+ word guess with
       // none at all is a keyword list, not a sentence.
       var rawToksOf = function (x) { return String(x || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").split(/[^ء-ي0-9]+/).filter(Boolean); };
-      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1,"خلاص":1,"اوي":1,"قوي":1,"يعني":1,"بقي":1,"لسه":1,"كده":1,"بدري":1,"بحب":1,"عايز":1,"عاوز":1,"ممكن":1,"يمكن":1,"ربما":1,"فخد":1,"خد":1,"هات":1,"معاك":1,"معايا":1,"بعدين":1 }; // run74: dialect possibility/imperative words are sentence structure, not a bare list
+      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1,"خلاص":1,"اوي":1,"قوي":1,"يعني":1,"بقي":1,"لسه":1,"كده":1,"بدري":1,"بحب":1,"عايز":1,"عاوز":1,"ممكن":1,"يمكن":1,"ربما":1,"فخد":1,"خد":1,"هات":1,"معاك":1,"معايا":1,"بعدين":1,"مفروض":1,"المفروض":1,"هيبقى":1,"هيبقي":1 }; // run74/78: dialect possibility/imperative/modal words are sentence structure, not a bare list
       var guessHasFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w]; });
       var storedHasFunc = rawToksOf(answers[a]).some(function (w) { return FUNC_AR[w]; });
       var guessHasVerb = rawToksOf(guess).some(function (w) {
@@ -1211,9 +1239,12 @@
       // verb prefix (بتقول/هيصفى) is a keyword list, not a sentence.
       var WEAK_FUNC = { "بعد":1, "قبل":1, "عند":1, "بين":1, "انا":1, "هو":1, "هي":1, "انت":1, "نحن":1 }; // run71: salad «توقعات قبل تحققت غادرت أنا الجو» passed — a lone pronoun is not sentence structure
       var guessHasStrongFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w] && !WEAK_FUNC[w]; });
-      var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا)/.test(w) && w.length >= 4; });
+      var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا|هت|هن)/.test(w) && w.length >= 4; });
       var bareListAr = gCount >= 4 && storedHasFunc && !guessHasStrongFunc && !guessHasDialectVerb && !verbNotStored;
-      var sentenceOk = !bareListAr && (gCount < 4 || guessHasFunc || !storedHasFunc || verbNotStored || (guessHasVerb && matched / gCount >= 0.75));
+      // Run 78: a dialect-verb sentence («الجو هيبرد الليلة...»)
+      // has sentence structure even with no function word — it was
+      // rejected identically to the opposite and the salad.
+      var sentenceOk = !bareListAr && (gCount < 4 || guessHasFunc || guessHasDialectVerb || !storedHasFunc || verbNotStored || (guessHasVerb && matched / gCount >= 0.75));
       if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
