@@ -7,7 +7,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/ai-chat.json?v=5.62").then(function (r) {
+    return fetch("data/ai-chat.json?v=6.12").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -65,10 +65,11 @@
     if (/ed$/.test(w)) out.push(w.slice(0, -2), w.slice(0, -1), w.slice(0, -2) + "ing");
     if (/e$/.test(w)) out.push(w.slice(0, -1) + "ing", w.slice(0, -1) + "ed");
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
-    if (/ies$/.test(w)) out.push(w.slice(0, -3) + "y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0, -2)); if (/s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0, -1)); // run67 singular = plural
+    if (/ies$/.test(w)) out.push(w.slice(0, -3) + "y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0, -2)); if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0, -1)); // run67 singular = plural; bank-audit 2026-12-29: as->a matched the article
     return out;
   }
-  var SYN = { "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], facial: ["facial treatment"], manicure: ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
+  var SYN = { travel: ["travelling", "traveling", "trip", "abroad", "overseas", "on holiday", "journey"], understand: ["make sense of", "work out", "figure out", "follow"], often: ["frequently", "how often", "how many times", "times a day"], // run75 AI paraphrase abroad/make sense of 47%
+    "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], facial: ["facial treatment"], manicure: ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
     friends: ["mates", "pals"], organised: ["arranged", "organized", "planned"],
     organized: ["arranged", "organised", "planned"], house: ["place", "home"],
     surprise: ["secretly", "secret"], cheaper: ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
@@ -236,8 +237,15 @@
     // so/then) between negation and word ends its scope.
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
       if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
+      // Bank audit 2026-12-29: negation scope ends at a new clause subject
+      // ("Not completely. I need to revise…" / "…and she sleeps a lot" /
+      // "had no job, few friends, and my English was weak" — models scored
+      // 25-75% on their own groups). Pronoun/possessive subject between
+      // negation and word = new clause.
+      if (/^(i|we|you|he|she|they|it)$/.test(toks[i]) && i < pos - 1) return false;
+      if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
-      if (toks[i] === "far" && toks[i + 1] === "from") return true; // run59: "far from any office" is not office coverage
+      if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
   }
@@ -402,6 +410,11 @@
     [/^me (plan|want|need|like|go|come|think)\b/gi, "I $1", "في أول الجملة نقول I لا me (I plan to come)"],
     // Run 64: broken "Me can increase... but me want finish..." scored 100% called correct.
     [/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am|prefer|say|tell|ask|hope|wish|believe|remember|forget|understand|agree)\b/gi, "I $1", "الفاعل I لا me (I can / I want)"],
+    // Bank audit 2026-12-29: broken "Me kitchen sink is block and water
+    // no go down since yesterday" scored content 100% with no grammar note.
+    [/^me ([a-z]+) (is|are|was|were|has|have)\b/gi, "My $1 $2", "الملكية my قبل الاسم: my kitchen sink — لا me"],
+    [/\b(water|it|he|she|this|that) no (go|come|work|drain|run|move|start|open|close)\b/gi, "$1 does not $2", "النفي does not go — لا نقول water no go"],
+    [/\bis (block|break|fix|close|open|damage|stop)\b/gi, function(m,v){return "is "+({block:"blocked",break:"broken",fix:"fixed",close:"closed",open:"open",damage:"damaged",stop:"stopped"})[v.toLowerCase()];}, "بعد is الصفة/اسم المفعول: is blocked — لا is block"],
     [/\bwant (finish|pay|buy|sell|go|come|start|stop|leave|stay|move|increase|reduce|do|sleep|rest|relax|learn|study|work|say|tell|ask|speak|talk|explain|describe)\b/gi, "want to $1", "نقول want to finish — لا نحذف to بعد want"],
     [/\bplan (come|go|visit|join|start)\b/gi, "plan to $1", "نقول plan to come — لا نحذف to"],
     [/\bafter work gym\b/gi, "after work", "نقول after work وحدها، أو at the gym بعدها بترتيب كامل"],
@@ -493,7 +506,24 @@
     [/\b(woman|girl|mother|sister|teacher) she (is|was|works|lives|speaks|smiles|looks)\b/gi, "the $1 $2", "فاعل واحد: The woman is — لا نضيف she بعدها"],
     [/\b(man|boy|father|brother) he (is|was|works|lives|speaks|smiles|looks)\b/gi, "the $1 $2", "فاعل واحد: The man is — لا نضيف he بعدها"],
     [/\b(safe|quiet|nice|beautiful|delicious|tasty|happy|busy|clean|big|small|good) very\b/gi, "very $1", "very قبل الصفة: very safe — لا safe very"],
-    [/\b(sleep|sleeps|slept) good\b/gi, "$1 well", "بعد الفعل نقول well لا good (sleep well)"]
+    [/\b(sleep|sleeps|slept) good\b/gi, "$1 well", "بعد الفعل نقول well لا good (sleep well)"],
+    // Run 73: correction line kept double subjects — "The nine
+    // o'clock tour it suits me more better because the weather she
+    // is cooler in morning and I she can walk good" only lost "more".
+    [/\b(tour|weather|area|place|street|house|room|city|town|park|school|food|price|hotel|flight|train|bus|job|work|life|time|day|morning|woman|man|girl|boy|teacher|student|mother|father|sister|brother) (she|he|it) (is|was|are|were|works|lives|speaks|looks|smiles|suits|starts|begins|seems|feels)\b/gi, "$1 $3", "فاعل واحد يكفي: The tour suits me / the weather is cooler — لا نضيف it/she بعد الاسم"],
+    [/\b(i|you|he|she|we|they) (she|he|it|they|we) (can|could|will|would|should|must|is|was|are|were)\b/gi, "$1 $3", "فاعل واحد يكفي: I can walk — لا نقول I she can"],
+    [/\b(walk|walks|run|runs|swim|swims|dance|dances|sing|sings|play|plays|work|works) good\b/gi, "$1 well", "بعد الفعل نقول well لا good (walk well)"],
+    [/\bin (morning|afternoon|evening)\b/gi, "in the $1", "نقول in the morning — لا نحذف the"],
+    [/\b(he|she|it) (stretch|breathe|relax|exercise|balance|practise|practice|meditate|concentrate|focus)\b/gi, function(m,p2,v){var b=v.toLowerCase(); return p2+" "+(/(s|sh|ch|x|z|o)$/.test(b)?b+"es":b+"s");}, "مع he/she/it الفعل يأخذ s (she stretches)"],
+    [/\b(is|are|am) (balance|stretch|breathe|relax|exercise|meditate)\b/gi, function(m,a,v){var b=v.toLowerCase(); b=/e$/.test(b)&&b!=="be"?b.slice(0,-1):b; return a+" "+b+"ing";}, "بعد is/are نحتاج -ing: she is balancing"],
+    // Run 75: broken variants scored above fluent paraphrases live.
+    [/\b(woman|man|girl|boy|teacher|student|mother|father|sister|brother) (she|he) do\b/gi, "the $1 does", "فاعل واحد: The woman does yoga — لا woman she do"],
+    [/\b(he|she|it) do\b/gi, "$1 does", "مع he/she/it نقول does لا do"],
+    [/\b(stretch|stretching|breathing|breathe|moving) (slow|calm|careful|quick)\b/gi, "$1 $2ly", "بعد الفعل حال بـ-ly: stretch slowly / breathing calmly"],
+    [/\b(is|are) ([a-z]+) and concentrate\b/gi, "$1 $2 and concentrating", "she is calm and concentrating — لا is calm and concentrate"],
+    [/\binside (room|house|building|kitchen|office)\b/gi, "inside the $1", "نقول inside the room — لا نحذف the"],
+    [/\b(speak|talk) to phone\b/gi, "$1 into my phone", "نقول speak into my phone — لا speak to phone"],
+    [/\b(pronounces|pronounce|says|reads) (sentence|word|phrase|text)\b/gi, "$1 the $2", "نقول pronounces the sentence — لا pronounces sentence"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

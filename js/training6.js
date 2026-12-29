@@ -9,7 +9,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/training6.json?v=6.10").then(function (r) {
+    return fetch("data/training6.json?v=6.12").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     }).then(function (d) { cache = d; return d; });
   }
@@ -68,7 +68,10 @@
     var w = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'")
       .replace(/[^a-z0-9' ]+/g, " ").split(" ").filter(Boolean).map(foldWord)
       .join(" ").split(" ").filter(Boolean);
-    return " " + w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot") + " ";
+    // Run 74: dictation "for 1 hour" scored 89% vs "for an hour" —
+    // a/an before a time unit is the number one (one hour = 1 hour).
+    return " " + w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot")
+      .replace(/\b(a|an) (hour|minute|second|day|week|month|year)\b/g, "1 $2") + " ";
   }
   function variants(w) {
     var out = [w]; if (!/^[a-z]+$/.test(w)) return out;
@@ -77,7 +80,7 @@
     if (/ed$/.test(w)) out.push(w.slice(0,-2), w.slice(0,-1), w.slice(0,-2)+"ing");
     if (/e$/.test(w)) out.push(w.slice(0,-1)+"ing", w.slice(0,-1)+"ed");
     if (/y$/.test(w)) out.push(w.slice(0,-1)+"ies", w.slice(0,-1)+"ied");
-    if (/ies$/.test(w)) out.push(w.slice(0,-3)+"y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0,-2)); if (/s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0,-1)); // run67 singular plate/dish = plates/dishes
+    if (/ies$/.test(w)) out.push(w.slice(0,-3)+"y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0,-2)); if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0,-1)); // bank-audit 2026-12-29: as->a matched the article // run67 singular plate/dish = plates/dishes
     return out;
   }
   // Synonym expansion (human test 2026-12-17): a paraphrase that covers
@@ -114,7 +117,9 @@
     "urgent": ["as soon as possible", "right away", "emergency", "today"],
     "food": ["meal", "eat", "restaurant", "hungry", "order"],
     "directions": ["where", "how to get", "ask the way", "find my way"],
-    "travel": ["travelling", "traveling", "trip", "abroad", "journey"],
+    "travel": ["travelling", "traveling", "trip", "abroad", "journey", "overseas", "on holiday"],
+    "often": ["frequently", "how often", "how many times", "times a day", "times each day"], // run75 phone "How many times a day should I feed the fish?" 68%
+    "understand": ["make sense of", "work out", "figure out", "follow"],
     "travelling": ["travel", "trip", "abroad", "journey"],
     "numbers": ["count", "money", "price", "prices"],
     "confidence": ["confident", "brave"],
@@ -550,8 +555,15 @@
     // so/then) between negation and word ends its scope.
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
       if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
+      // Bank audit 2026-12-29: negation scope ends at a new clause subject
+      // ("Not completely. I need to revise…" / "…and she sleeps a lot" /
+      // "had no job, few friends, and my English was weak" — models scored
+      // 25-75% on their own groups). Pronoun/possessive subject between
+      // negation and word = new clause.
+      if (/^(i|we|you|he|she|they|it)$/.test(toks[i]) && i < pos - 1) return false;
+      if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
-      if (toks[i] === "far" && toks[i + 1] === "from") return true; // run59: "far from any office" is not office coverage
+      if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
   }
@@ -783,6 +795,9 @@
     // Run 63 re-test: "Me plan retire... maybe work part-time before
     // that is good" 79%, correction still broken.
     has(/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am)\b/, "الفاعل I لا me (I can / I want)"); // run64 sibling
+    has(/^ me ([a-z]+) (is|are|was|were|has|have)\b/, "الملكية my قبل الاسم: my kitchen sink — لا me"); // bank-audit 2026-12-29 sibling
+    has(/\b(water|it|he|she|this|that) no (go|come|work|drain|run|move|start|open|close)\b/, "النفي does not go — لا نقول water no go"); // bank-audit 2026-12-29 sibling
+    has(/\bis (block|break|fix|close|damage|stop)\b/, "بعد is الصفة/اسم المفعول: is blocked — لا is block"); // bank-audit 2026-12-29 sibling
     has(/\bplan (retire|work|move|study|travel|save|buy|sell|leave|stay|come|go|visit|join|start)\b/, "نقول plan to retire — لا نحذف to بعد plan");
     has(/\band maybe (work|go|come|stay|move|study|travel)\b/, "نقول and I might work — maybe وحدها لا تكفي فاعلًا وفعلًا");
     has(/\b(man|woman|boy|girl) i (visit|see|help|meet) (he|she) \b/, "فاعل واحد: The man I visit smiles — لا نضيف he بعدها"); // run71
@@ -798,6 +813,33 @@
     has(/\b(man|boy|father|brother) he (is|was|works|lives|speaks|smiles|looks)\b/, "فاعل واحد: The man is — لا نضيف he بعدها");
     has(/\b(safe|quiet|nice|beautiful|delicious|tasty|happy|busy|clean|big|small|good) very\b/, "very قبل الصفة: very safe — لا safe very");
     has(/\b(sleep|sleeps|slept) good\b/, "بعد الفعل نقول well لا good (sleep well)");
+    // Run 73: silent broken yoga answer = fluent 93%, fluency 100% —
+    // "The woman she is doing yoga on mat and she stretch her body
+    // slow and breathe calm and she is balance ... room bright" had
+    // zero notes. General double-subject (noun+pronoun+verb, any noun
+    // class incl. tour/weather), pronoun+pronoun, adverb/adjective
+    // form and postposed adjective are separate basic errors.
+    has(/\b(woman|man|girl|boy|teacher|student|artist|worker|driver|mother|father|sister|brother|tour|weather|area|place|street|house|room|city|town|park|school|food|price|hotel|flight|train|bus|job|work|life|time|day|morning) (she|he|it) (is|was|are|were|works|lives|speaks|looks|smiles|suits|starts|begins|seems|feels|looks)\b/, "فاعل واحد يكفي: The woman is / The tour suits me — لا نضيف she/it بعد الاسم");
+    has(/\b(i|you|he|she|we|they) (she|he|it|they|we) (can|could|will|would|should|must|is|was|are|were)\b/, "فاعل واحد يكفي: I can walk — لا نقول I she can");
+    has(/\b(he|she|it) (stretch|breathe|relax|exercise|balance|practise|practice|meditate|concentrate|focus)\b/, "مع he/she/it الفعل يأخذ s (she stretches / she breathes)");
+    has(/\b(is|are|am) (balance|stretch|breathe|relax|exercise|meditate)\b/, "بعد is/are نحتاج -ing: she is balancing — لا is balance");
+    has(/\b(body|arms|legs|hands) (slow|quick|careful)\b/, "بعد الفعل/المفعول نقول slowly لا slow (stretch slowly)");
+    has(/\b(breathe|breathes|move|moves|walk|walks|run|runs|speak|speaks) (calm|slow|quick|careful|good)\b/, "بعد الفعل حال بـ-ly أو well: breathe calmly / walk well — لا breathe calm");
+    has(/\b(room|house|garden|park|street|city) (bright|quiet|busy|clean|beautiful|big|small)(?=[.,]| and| but|$)/, "الصفة قبل الاسم: a bright room — لا room bright");
+    has(/\bon (mat|floor|chair|table|bed|ground)\b/, "قبل الاسم المفرد نحتاج a/the: on a mat / on the floor");
+    has(/\bin (morning|afternoon|evening)\b/, "نقول in the morning — لا نحذف the");
+    // Run 75: silent broken yoga variant "Woman she do yoga body
+    // stretch slow and breathing calm on mat ... inside room ...
+    // she is calm and concentrate very much" scored 93% fluency 100
+    // live > fluent 73% — she do / stretch slow / breathing calm /
+    // inside room / is calm and concentrate were separate misses.
+    has(/\b(he|she|it) do\b/, "مع he/she/it نقول does لا do (she does yoga)");
+    has(/\b(woman|man|girl|boy|teacher|student|mother|father|sister|brother) (she|he) (do|does|go|goes|stretch|stretches|sit|sits|stand|stands)\b/, "فاعل واحد يكفي: The woman does yoga — لا نضيف she بعدها");
+    has(/\b(stretch|stretching|breathing|breathe|moving|move) (slow|calm|careful|quick)\b/, "بعد الفعل حال بـ-ly: stretch slowly / breathing calmly — لا stretch slow");
+    has(/\b(is|are|am) [a-z]+ and (concentrate|focus|balance|relax|stretch)\b/, "بعد is الصفة ثم -ing: she is calm and concentrating — لا is calm and concentrate");
+    has(/\binside (room|house|building|kitchen|office)\b/, "نقول inside the room — لا نحذف the");
+    has(/\b(speak|speaks|talk|talks) to (phone|computer|teacher|doctor)\b/, "قبل الاسم المفرد نحتاج a/the/my: speak to my phone — لا speak to phone");
+    has(/\b(pronounces|pronounce|says|reads|say|read) (sentence|word|phrase|text)\b/, "قبل الاسم المفرد نحتاج the/a: pronounces the sentence — لا pronounces sentence");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -1191,7 +1233,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "finished", complete: "finish", completes: "finishes", completing: "finishing", done: "finished", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" };
           var canonSyn = function (t) {
             // Optional "that" after reporting verbs and subjunctive
             // "should" after suggest/recommend/... are the same sentence
@@ -1375,6 +1417,11 @@
               .replace(/\b(her|his|their|my|your) ([a-z]+) made (her|him|them|me|you) famous\b/g, function (m, poss, noun, obj) { return ({ her: "she", him: "he", them: "they", me: "i", you: "you" })[obj] + " is famous for " + poss + " " + noun; })
               .replace(/\b(i|you|he|she|we|they) (became|becomes|become|got|gets) famous (through|because of|for) (her|his|their|my|your) ([a-z]+)\b/g, "$1 is famous for $4 $5")
               .replace(/\b(i|you|he|she|we|they) (am|is|are|was|were) famous because of (her|his|their|my|your) ([a-z]+)\b/g, "$1 is famous for $3 $4")
+              // Run 74 P0: "The work is going to be completed
+              // tomorrow" scored 39% vs "will be finished" — going-to
+              // future and completed/finished are the same correction.
+              .replace(/\b(am|is|are) going to be\b/g, "will be")
+              .replace(/\b(am|is|are) going to (finish|complete|start|begin|leave|arrive|come|go|visit|meet|buy|sell|study|work|travel|move|open|close|send|bring|take|make|do|help|call|write|read|speak|play|watch|rain|snow|stay|live|get|give|put|set|keep|let|show|tell|ask|try|use|find|pay|learn|teach|cook|clean|wash|drive|walk|run|swim|sing|dance|sleep|wake|eat|drink|see|hear|feel|look|wait|hope|need|want)\b/g, "will $2")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1536,6 +1583,11 @@
           // reported as "كتبتَ mine/come" (run 33).
           var litToks = norm(text).trim().split(" ").filter(Boolean);
           extraToks = extraToks.filter(function (w) { return litToks.indexOf(w) !== -1; });
+          // Run 74: unchanged "He reached to the station..." tip named
+          // canon pool words (come/at) not in the stored correction
+          // as the correct word — only name literal answer words.
+          var litAnsToks = norm(bestAns).trim().split(" ").filter(Boolean);
+          poolA = poolA.filter(function (w) { return litAnsToks.indexOf(w) !== -1; });
           var diffHtml = "";
           if (!exact && (extraToks.length || poolA.length)) {
             diffHtml = (extraToks.length > 2 || poolA.length > 2)

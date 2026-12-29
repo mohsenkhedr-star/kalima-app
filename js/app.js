@@ -941,7 +941,13 @@
     // الأرصاد مرة أخرى» — بتاع = the weather man/expert, غلط =
     // أخطأ, تاني = again.
     "بتاع": "خبير", "خطا": "اخطا", "غلطت": "اخطا", "تاني": "اخري",
-    "توقعاته": "توقعات", "توقعاتها": "توقعات"
+    "توقعاته": "توقعات", "توقعاتها": "توقعات",
+    // Run 74: «ممكن تمطر بعدين، فخد معاك جاكيت» rejected = opposite
+    // = salad for «قد تمطر لاحقًا، لذا أحضر سترة» — ممكن/ربما = قد
+    // (possibility, a stop word), خد/هات = أحضر, جاكيت = سترة.
+    "ممكن": "قد", "ربما": "قد", "احتمال": "قد", "يمكن": "قد",
+    "خد": "احضر", "فخد": "احضر", "خذ": "احضر", "هات": "احضر",
+    "جيب": "احضر", "جاكيت": "ستره", "الجاكيت": "ستره", "معطف": "ستره"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1186,7 +1192,7 @@
       // stored meaning carries a function word, a 4+ word guess with
       // none at all is a keyword list, not a sentence.
       var rawToksOf = function (x) { return String(x || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").split(/[^ء-ي0-9]+/).filter(Boolean); };
-      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1,"خلاص":1,"اوي":1,"قوي":1,"يعني":1,"بقي":1,"لسه":1,"كده":1,"بدري":1,"بحب":1,"عايز":1,"عاوز":1 };
+      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1,"خلاص":1,"اوي":1,"قوي":1,"يعني":1,"بقي":1,"لسه":1,"كده":1,"بدري":1,"بحب":1,"عايز":1,"عاوز":1,"ممكن":1,"يمكن":1,"ربما":1,"فخد":1,"خد":1,"هات":1,"معاك":1,"معايا":1,"بعدين":1 }; // run74: dialect possibility/imperative words are sentence structure, not a bare list
       var guessHasFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w]; });
       var storedHasFunc = rawToksOf(answers[a]).some(function (w) { return FUNC_AR[w]; });
       var guessHasVerb = rawToksOf(guess).some(function (w) {
@@ -3071,7 +3077,7 @@
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=5.84").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=6.10").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=6.12").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

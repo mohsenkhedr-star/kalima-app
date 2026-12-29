@@ -60,7 +60,7 @@
     if (/ed$/.test(w)) out.push(w.slice(0,-2), w.slice(0,-1), w.slice(0,-2)+"ing", w.slice(0,-2)+"s");
     if (/e$/.test(w)) out.push(w.slice(0, -1) + "ing", w.slice(0, -1) + "ed");
     if (/y$/.test(w)) out.push(w.slice(0, -1) + "ies", w.slice(0, -1) + "ied");
-    if (/ies$/.test(w)) out.push(w.slice(0,-3)+"y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0,-2)); if (/s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0,-1)); // run67 plate/dish = plates/dishes
+    if (/ies$/.test(w)) out.push(w.slice(0,-3)+"y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0,-2)); if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0,-1)); // bank-audit 2026-12-29: as->a matched the article // run67 plate/dish = plates/dishes
     // UK/US spelling folds
     if (/our$/.test(w)) out.push(w.replace(/our$/, "or"));
     if (/or$/.test(w)) out.push(w.replace(/or$/, "our"));
@@ -201,6 +201,33 @@
     has(/\b(sleep|sleeps|slept) good\b/, "بعد الفعل نقول well لا good (sleep well)");
     has(/\b(delicious|tasty|good|nice|beautiful|safe|quiet|happy|busy|clean) very\b/, "very قبل الصفة: very delicious — لا delicious very");
     has(/\bfood (delicious|tasty|good) (very|and)\b/, "نحتاج is: The food is delicious");
+    // Run 73: silent broken yoga answer = fluent 93%, fluency 100% —
+    // "The woman she is doing yoga on mat and she stretch her body
+    // slow and breathe calm and she is balance ... room bright" had
+    // zero notes. General double-subject (noun+pronoun+verb, any noun
+    // class incl. tour/weather), pronoun+pronoun, adverb/adjective
+    // form and postposed adjective are separate basic errors.
+    has(/\b(woman|man|girl|boy|teacher|student|artist|worker|driver|mother|father|sister|brother|tour|weather|area|place|street|house|room|city|town|park|school|food|price|hotel|flight|train|bus|job|work|life|time|day|morning) (she|he|it) (is|was|are|were|works|lives|speaks|looks|smiles|suits|starts|begins|seems|feels|looks)\b/, "فاعل واحد يكفي: The woman is / The tour suits me — لا نضيف she/it بعد الاسم");
+    has(/\b(i|you|he|she|we|they) (she|he|it|they|we) (can|could|will|would|should|must|is|was|are|were)\b/, "فاعل واحد يكفي: I can walk — لا نقول I she can");
+    has(/\b(he|she|it) (stretch|breathe|relax|exercise|balance|practise|practice|meditate|concentrate|focus)\b/, "مع he/she/it الفعل يأخذ s (she stretches / she breathes)");
+    has(/\b(is|are|am) (balance|stretch|breathe|relax|exercise|meditate)\b/, "بعد is/are نحتاج -ing: she is balancing — لا is balance");
+    has(/\b(body|arms|legs|hands) (slow|quick|careful)\b/, "بعد الفعل/المفعول نقول slowly لا slow (stretch slowly)");
+    has(/\b(breathe|breathes|move|moves|walk|walks|run|runs|speak|speaks) (calm|slow|quick|careful|good)\b/, "بعد الفعل حال بـ-ly أو well: breathe calmly / walk well — لا breathe calm");
+    has(/\b(room|house|garden|park|street|city) (bright|quiet|busy|clean|beautiful|big|small)(?=[.,]| and| but|$)/, "الصفة قبل الاسم: a bright room — لا room bright");
+    has(/\bon (mat|floor|chair|table|bed|ground)\b/, "قبل الاسم المفرد نحتاج a/the: on a mat / on the floor");
+    has(/\bin (morning|afternoon|evening)\b/, "نقول in the morning — لا نحذف the");
+    // Run 75: silent broken yoga variant "Woman she do yoga body
+    // stretch slow and breathing calm on mat ... inside room ...
+    // she is calm and concentrate very much" scored 93% fluency 100
+    // live > fluent 73% — she do / stretch slow / breathing calm /
+    // inside room / is calm and concentrate were separate misses.
+    has(/\b(he|she|it) do\b/, "مع he/she/it نقول does لا do (she does yoga)");
+    has(/\b(woman|man|girl|boy|teacher|student|mother|father|sister|brother) (she|he) (do|does|go|goes|stretch|stretches|sit|sits|stand|stands)\b/, "فاعل واحد يكفي: The woman does yoga — لا نضيف she بعدها");
+    has(/\b(stretch|stretching|breathing|breathe|moving|move) (slow|calm|careful|quick)\b/, "بعد الفعل حال بـ-ly: stretch slowly / breathing calmly — لا stretch slow");
+    has(/\b(is|are|am) [a-z]+ and (concentrate|focus|balance|relax|stretch)\b/, "بعد is الصفة ثم -ing: she is calm and concentrating — لا is calm and concentrate");
+    has(/\binside (room|house|building|kitchen|office)\b/, "نقول inside the room — لا نحذف the");
+    has(/\b(speak|speaks|talk|talks) to (phone|computer|teacher|doctor)\b/, "قبل الاسم المفرد نحتاج a/the/my: speak to my phone — لا speak to phone");
+    has(/\b(pronounces|pronounce|says|reads|say|read) (sentence|word|phrase|text)\b/, "قبل الاسم المفرد نحتاج the/a: pronounces the sentence — لا pronounces sentence");
     return notes;
   }
   // Token/word-boundary matching only: a keyword counts as a whole
@@ -224,8 +251,15 @@
     // so/then) between negation and word ends its scope.
     for (var i = pos - 1; i >= Math.max(0, pos - 8); i--) {
       if (/^(but|because|although|however|so|then|yet)$/.test(toks[i])) return false;
+      // Bank audit 2026-12-29: negation scope ends at a new clause subject
+      // ("Not completely. I need to revise…" / "…and she sleeps a lot" /
+      // "had no job, few friends, and my English was weak" — models scored
+      // 25-75% on their own groups). Pronoun/possessive subject between
+      // negation and word = new clause.
+      if (/^(i|we|you|he|she|they|it)$/.test(toks[i]) && i < pos - 1) return false;
+      if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
-      if (toks[i] === "far" && toks[i + 1] === "from") return true; // run59: "far from any office" is not office coverage
+      if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
   }
