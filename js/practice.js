@@ -337,6 +337,13 @@
               .replace(/\bin the past (i|he|she|we|they|you) (travelled|traveled|went)\b/g, "$1 used to go")
               .replace(/\b(smoking|parking) is (prohibited|forbidden|not allowed)\b/g, function (m, g) { return "you must not " + (g === "smoking" ? "smoke" : "park"); })
               .replace(/\bshall we ([a-z]+)\b/g, "let us $1").replace(/\blet us ([a-z]+) ([a-z ]*?) shall we\b/g, "let us $1 $2").replace(/\blet us\b/g, "let").replace(/ shall we( sentbreak)?$/, "")
+              // Run 81 alternatives 25%/41%: "Every student was present
+              // yesterday" = "All of the students were present
+              // yesterday"; "You'll be late unless you hurry" = "If
+              // you don't hurry, you will be late".
+              .replace(/\b(every|each) ([a-z]+) (was|is)\b/g, function (m, q, n, be) { var pl = /[^aeiou]y$/.test(n) ? n.slice(0, -1) + "ies" : /(s|x|z|ch|sh)$/.test(n) ? n + "es" : n + "s"; return "all " + pl + " " + (be === "was" ? "were" : "are"); })
+              .replace(/\ball the ([a-z]+) (were|are)\b/g, "all $1 $2")
+              .replace(/^ ?if (i|you|he|she|we|they) (do|does) not ([a-z]+)( sentbreak)? (.+?) sentbreak/, "$5 unless $1 $3").replace(/ sentbreak *$/, "")
           .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" }; return C[w] || w; })
