@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-30-01",
+  "date": "2026-12-30",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Australians warned of more bill shocks in 2027",
+  "headlineAr": "تحذير للأستراليين من صدمات جديدة في الفواتير عام 2027",
+  "summaryEn": "Australian families are being warned that more bill shocks could come in 2027. Cost-of-living pressures and a cash rate at an 18-year high have already hit family budgets hard, and experts say more pain could still be ahead while the central bank tries to avoid a recession.",
+  "summaryAr": "يُحذَّر الأستراليون من أن صدمات جديدة في الفواتير قد تأتي في عام 2027. فقد أثّرت ضغوط تكاليف المعيشة وسعر فائدة نقدي عند أعلى مستوى له منذ 18 عامًا بشدة في ميزانيات الأسر، ويقول خبراء إن مزيدًا من الأعباء قد يكون في الطريق بينما يحاول البنك المركزي تجنّب الركود.",
+  "phrases": [
+   {
+    "en": "bill shock",
+    "ar": "صدمة الفاتورة",
+    "note": "A surprisingly large bill that is hard to pay."
+   },
+   {
+    "en": "cost of living",
+    "ar": "تكاليف المعيشة",
+    "note": "The money needed for basic things like food, housing and transport."
+   },
+   {
+    "en": "to brace for",
+    "ar": "يستعدّ لمواجهة",
+    "note": "To prepare yourself for something difficult that may happen."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/business/finance/australians-warned-to-brace-for-more-bill-shocks-in-2027-as-rba-faces-recession-balancing-act-c-23350035"
+ },
+ {
+  "id": "NEWS-2026-12-30-02",
+  "date": "2026-12-30",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Cuba tensions threaten a key US energy shipping route",
+  "headlineAr": "التوترات حول كوبا تهدد طريقًا رئيسيًا لشحنات الطاقة الأمريكية",
+  "summaryEn": "Analysts say rising tensions in the waters around Cuba could make shipping more expensive for the United States. These waterways carry a large share of American oil and gas shipments, so insurance and freight costs could increase if the danger continues.",
+  "summaryAr": "يقول محللون إن تصاعد التوترات في المياه المحيطة بكوبا قد يجعل الشحن أكثر تكلفة بالنسبة للولايات المتحدة. فهذه الممرات المائية تحمل حصة كبيرة من شحنات النفط والغاز الأمريكية، ولذلك قد ترتفع تكاليف التأمين والشحن إذا استمر الخطر.",
+  "phrases": [
+   {
+    "en": "shipping route",
+    "ar": "طريق الشحن",
+    "note": "The path that ships use to travel between places."
+   },
+   {
+    "en": "freight costs",
+    "ar": "تكاليف الشحن",
+    "note": "The money paid to transport goods."
+   },
+   {
+    "en": "a large share of",
+    "ar": "حصة كبيرة من",
+    "note": "A big part of a total amount."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/29/business/trump-cuba-strikes-us-oil-gas-shipping.html"
+ },
+ {
+  "id": "NEWS-2026-12-30-03",
+  "date": "2026-12-30",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Spain's king asks conservative leader to form a government",
+  "headlineAr": "ملك إسبانيا يطلب من زعيم المحافظين تشكيل حكومة",
+  "summaryEn": "Spain's King Felipe has asked conservative opposition leader Alberto Nunez Feijoo to form a government. Feijoo is set to become the country's next prime minister after the far-right Vox party pledged its support for him.",
+  "summaryAr": "طلب ملك إسبانيا فيليبي من زعيم المعارضة المحافظة ألبرتو نونييث فيخو تشكيل حكومة. ومن المقرر أن يصبح فيخو رئيس الوزراء المقبل للبلاد بعد أن تعهّد حزب فوكس اليميني المتطرف بدعمه.",
+  "phrases": [
+   {
+    "en": "to form a government",
+    "ar": "يشكّل حكومة",
+    "note": "To create a new government after an election or political change."
+   },
+   {
+    "en": "opposition leader",
+    "ar": "زعيم المعارضة",
+    "note": "The leader of the main party that is not in government."
+   },
+   {
+    "en": "to pledge support",
+    "ar": "يتعهّد بالدعم",
+    "note": "To promise officially to support someone."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/spain-s-king-felipe-asks-conservative-leader-feijoo-to-form-government/a-80316036?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-30-04",
+  "date": "2026-12-30",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Security Council members argue over US strike on Cuba",
+  "headlineAr": "أعضاء مجلس الأمن يختلفون حول الضربة الأمريكية على كوبا",
+  "summaryEn": "Members of the United Nations Security Council have argued strongly over the United States strike on Cuba and what it means for international law. China and Russia were among those warning that the attack was destabilising the international order.",
+  "summaryAr": "اختلف أعضاء مجلس الأمن التابع للأمم المتحدة بشدة حول الضربة الأمريكية على كوبا وما تعنيه بالنسبة للقانون الدولي. وكانت الصين وروسيا من بين الدول التي حذّرت من أن الهجوم يزعزع استقرار النظام الدولي.",
+  "phrases": [
+   {
+    "en": "security council",
+    "ar": "مجلس الأمن",
+    "note": "The United Nations body responsible for international peace and security."
+   },
+   {
+    "en": "international law",
+    "ar": "القانون الدولي",
+    "note": "Rules that countries agree to follow in relations with each other."
+   },
+   {
+    "en": "to destabilise",
+    "ar": "يزعزع الاستقرار",
+    "note": "To make a situation or system less stable."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-30-05",
+  "date": "2026-12-30",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "New AI tool may spot hidden heart inflammation early",
+  "headlineAr": "أداة ذكاء اصطناعي جديدة قد تكشف التهاب القلب الخفي مبكرًا",
+  "summaryEn": "Scientists have developed an artificial intelligence tool that can spot hidden heart inflammation in routine scans years before it may cause a heart attack. The technology uses low-radiation CT heart scans and could become a game-changer for early treatment.",
+  "summaryAr": "طوّر علماء أداة ذكاء اصطناعي يمكنها اكتشاف التهاب القلب الخفي في الفحوصات الروتينية قبل سنوات من احتمال تسبّبه في نوبة قلبية. وتستخدم التقنية فحوصات قلب بالأشعة المقطعية منخفضة الإشعاع، وقد تُحدث تغييرًا كبيرًا في العلاج المبكر.",
+  "phrases": [
+   {
+    "en": "inflammation",
+    "ar": "الالتهاب",
+    "note": "Swelling and damage in a part of the body, often as a reaction to injury or illness."
+   },
+   {
+    "en": "routine scan",
+    "ar": "فحص روتيني",
+    "note": "A medical test done regularly as part of normal care."
+   },
+   {
+    "en": "a game-changer",
+    "ar": "عامل يُحدث تغييرًا كبيرًا",
+    "note": "Something that completely changes a situation."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+ },
+ {
+  "id": "NEWS-2026-12-30-06",
+  "date": "2026-12-30",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Alcohol-related liver disease rises sharply in over-60s",
+  "headlineAr": "ارتفاع حاد في أمراض الكبد المرتبطة بالكحول لدى من تجاوزوا الستين",
+  "summaryEn": "Alcohol-related liver disease is rising sharply among people over 60 in England, and more patients need hospital care. New NHS analysis shows treatment for this age group is up by more than a third since before the pandemic.",
+  "summaryAr": "ترتفع أمراض الكبد المرتبطة بالكحول ارتفاعًا حادًا بين الأشخاص الذين تجاوزوا الستين في إنجلترا، ويحتاج مزيد من المرضى إلى رعاية في المستشفيات. ويُظهر تحليل جديد لهيئة الخدمات الصحية أن العلاج لهذه الفئة العمرية ارتفع بأكثر من الثلث منذ ما قبل الجائحة.",
+  "phrases": [
+   {
+    "en": "liver disease",
+    "ar": "مرض الكبد",
+    "note": "Illness that damages the liver."
+   },
+   {
+    "en": "age group",
+    "ar": "الفئة العمرية",
+    "note": "People who are in the same range of ages."
+   },
+   {
+    "en": "up by more than a third",
+    "ar": "مرتفع بأكثر من الثلث",
+    "note": "Increased by more than one part in three."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-30-07",
+  "date": "2026-12-30",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "England cricket coach needs time to fix the batting",
+  "headlineAr": "مدرب الكريكيت الإنجليزي يحتاج إلى وقت لإصلاح الضرب",
+  "summaryEn": "Stephen Fleming is a coach, not a magician, and he will need time to fix England's top seven batters. The team's Test batting still depends heavily on Joe Root and Harry Brook, with the other players struggling to give enough support.",
+  "summaryAr": "ستيفن فليمنغ مدرب وليس ساحرًا، وسيحتاج إلى وقت لإصلاح أداء أفضل سبعة ضاربين في منتخب إنجلترا. فما يزال ضرب الفريق في مباريات الاختبار يعتمد كثيرًا على جو روت وهاري بروك، بينما يعاني بقية اللاعبين في تقديم دعم كافٍ.",
+  "phrases": [
+   {
+    "en": "top seven",
+    "ar": "السبعة الأوائل",
+    "note": "The first seven players in a batting order."
+   },
+   {
+    "en": "to depend heavily on",
+    "ar": "يعتمد كثيرًا على",
+    "note": "To need someone or something a lot."
+   },
+   {
+    "en": "not a magician",
+    "ar": "ليس ساحرًا",
+    "note": "Used to say someone cannot fix a problem instantly."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/cricket/articles/cmy44l71k8ezo?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2026-12-30-08",
+  "date": "2026-12-30",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Fielding drama on day four of the Boxing Day Test",
+  "headlineAr": "إثارة في الإمساك بالكرة في اليوم الرابع من اختبار يوم الصناديق",
+  "summaryEn": "Day four of the Boxing Day Test between Australia and New Zealand brought fielding drama for two of the world's best fielders. There was a graceful catch and a dropped chance, while Cam Green froze and Steve Smith hurt himself while marking centre.",
+  "summaryAr": "شهد اليوم الرابع من اختبار يوم الصناديق بين أستراليا ونيوزيلندا إثارة في الإمساك بالكرة لاثنين من أفضل اللاعبين في العالم في هذا الجانب. فقد كانت هناك إمساكة رشيقة وفرصة ضائعة، بينما تجمّد كام غرين وأصاب ستيف سميث نفسه أثناء تحديد علامة الوسط.",
+  "phrases": [
+   {
+    "en": "day four",
+    "ar": "اليوم الرابع",
+    "note": "The fourth day of a multi-day match."
+   },
+   {
+    "en": "a graceful catch",
+    "ar": "إمساكة رشيقة",
+    "note": "Catching the ball in a smooth and skilful way."
+   },
+   {
+    "en": "to hurt yourself",
+    "ar": "يؤذي نفسه",
+    "note": "To injure your own body."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-29/quick-hits-australia-new-zealand-boxing-day-test-day-four/107542802"
+ },
+ {
+  "id": "NEWS-2026-12-30-09",
+  "date": "2026-12-30",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Air China cancels its next flight to Havana",
+  "headlineAr": "طيران الصين يلغي رحلته المقبلة إلى هافانا",
+  "summaryEn": "Air China has cancelled its next flight to Havana because of airspace risks, a day after the United States carried out strikes on the Cuban capital. The airline listed both legs of flight CA865 as cancelled on its website.",
+  "summaryAr": "ألغت شركة طيران الصين رحلتها المقبلة إلى هافانا بسبب مخاطر المجال الجوي، بعد يوم من تنفيذ الولايات المتحدة ضربات على العاصمة الكوبية. وأدرجت الشركة على موقعها الإلكتروني إلغاء شطري الرحلة CA865.",
+  "phrases": [
+   {
+    "en": "airspace risks",
+    "ar": "مخاطر المجال الجوي",
+    "note": "Dangers in the area of sky where planes fly."
+   },
+   {
+    "en": "both legs of a flight",
+    "ar": "شطرا الرحلة",
+    "note": "The outward and return parts of a journey."
+   },
+   {
+    "en": "to carry out strikes",
+    "ar": "ينفّذ ضربات",
+    "note": "To perform military attacks."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/china/diplomacy/article/3379728/air-chinas-cuba-flight-will-not-take-after-all-following-us-strikes-havana"
+ },
+ {
+  "id": "NEWS-2026-12-30-10",
+  "date": "2026-12-30",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Cyberattack on Nature publisher disrupts research",
+  "headlineAr": "هجوم إلكتروني على ناشر مجلة نيتشر يعطّل البحث العلمي",
+  "summaryEn": "A cyberattack on Springer Nature, the publisher of the journal Nature, is disrupting scientific research. The academic publisher's websites have been down since a cybersecurity incident on December 24, making it harder for researchers to reach important work.",
+  "summaryAr": "يعطّل هجوم إلكتروني على دار شبرينغر نيتشر، ناشر مجلة نيتشر، البحث العلمي. فمواقع الناشر الأكاديمي متوقفة منذ حادث أمن إلكتروني في 24 ديسمبر، مما يجعل وصول الباحثين إلى أعمال مهمة أكثر صعوبة.",
+  "phrases": [
+   {
+    "en": "cyberattack",
+    "ar": "هجوم إلكتروني",
+    "note": "An attack on computer systems through the internet."
+   },
+   {
+    "en": "academic publisher",
+    "ar": "ناشر أكاديمي",
+    "note": "A company that publishes scientific and university work."
+   },
+   {
+    "en": "to be down",
+    "ar": "متوقف عن العمل",
+    "note": "For a website or system, not working."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/29/science/cyberattack-springer-nature-journal.html"
+ }
+]
