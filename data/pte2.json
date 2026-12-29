@@ -103813,26 +103813,47 @@
    [
     "yes",
     "i do",
-    "i have"
+    "i have",
+    "that's right",
+    "certainly",
+    "i've got one",
+    "there should be one",
+    "indeed"
    ],
    [
     "reservation",
     "booking",
     "booked",
-    "table"
+    "table",
+    "under my name",
+    "in my name",
+    "booked a table",
+    "i've booked",
+    "table booked",
+    "reservation in my name"
    ],
    [
     "two",
     "2",
-    "two people"
+    "two people",
+    "for two",
+    "party of two",
+    "the two of us",
+    "table for two",
+    "two of us"
    ],
    [
     "seven",
     "7",
-    "seven o'clock"
+    "seven o'clock",
+    "7pm",
+    "seven pm",
+    "7 o'clock",
+    "at seven",
+    "7.00"
    ]
   ],
-  "model": "Yes, I have a reservation for two people at seven o'clock.",
+  "model": "Yes, I have a reservation in my name for two people at seven o'clock.",
   "time": "2 دقيقة"
  },
  {
@@ -103842,8 +103863,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Job Interview",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: مقابلة عمل",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Thanks for coming in today. Could you tell me a little about yourself?",
   "promptAr": "عرّف بنفسك: خبرتك في خدمة العملاء لمدة خمس سنوات وحبك للعمل مع الناس.",
@@ -103857,18 +103878,33 @@
    [
     "five years",
     "5 years",
-    "experience"
+    "experience",
+    "half a decade",
+    "for five years",
+    "five-year",
+    "over five years",
+    "five years' experience"
    ],
    [
     "customer service",
     "customers",
-    "clients"
+    "clients",
+    "customer care",
+    "client service",
+    "serving customers",
+    "customer support",
+    "dealing with customers"
    ],
    [
     "work with people",
     "helping people",
     "team",
-    "people"
+    "people",
+    "dealing with people",
+    "being around people",
+    "serving people",
+    "interacting with people",
+    "meeting people"
    ]
   ],
   "model": "I have five years of experience in customer service, and I really enjoy working with people.",
@@ -103896,18 +103932,33 @@
    [
     "check in",
     "check-in",
-    "checking in"
+    "checking in",
+    "to check in",
+    "i'd like to check in",
+    "check into",
+    "checking-in",
+    "arriving to check in"
    ],
    [
     "reservation",
     "booking",
-    "booked"
+    "booked",
+    "i've booked",
+    "room booked",
+    "under my name",
+    "i've got a booking",
+    "in my name"
    ],
    [
     "three nights",
     "3 nights",
     "three",
-    "3"
+    "3",
+    "for three nights",
+    "3-night",
+    "staying three nights",
+    "three-night stay",
+    "three nights' stay"
    ]
   ],
   "model": "I would like to check in. I have a reservation for three nights.",
@@ -103935,22 +103986,42 @@
   "keywordGroups": [
    [
     "headache",
-    "head hurts"
+    "head hurts",
+    "my head is aching",
+    "head pain",
+    "sore head",
+    "pounding headache",
+    "head is pounding"
    ],
    [
     "fever",
     "temperature",
-    "hot"
+    "hot",
+    "high temperature",
+    "feverish",
+    "running a temperature",
+    "chills",
+    "burning up"
    ],
    [
     "two days",
     "2 days",
-    "since"
+    "since",
+    "for the past two days",
+    "since two days ago",
+    "over the last two days",
+    "48 hours",
+    "last two days"
    ],
    [
     "i have",
     "i've had",
-    "i feel"
+    "i feel",
+    "i've been",
+    "i've got",
+    "i'm suffering",
+    "suffering from",
+    "i'm feeling"
    ]
   ],
   "model": "I have had a headache and a fever for two days.",
@@ -103978,16 +104049,31 @@
    [
     "looking for",
     "i need",
-    "i want"
+    "i want",
+    "i'm after",
+    "trying to find",
+    "i'd like",
+    "could i see",
+    "do you have"
    ],
    [
     "blue shirt",
-    "shirt"
+    "shirt",
+    "shirt in blue",
+    "a shirt that's blue",
+    "blue dress shirt",
+    "blue one",
+    "blue collared shirt"
    ],
    [
     "job interview",
     "interview",
-    "work"
+    "work",
+    "for work",
+    "formal interview",
+    "to wear to an interview",
+    "interview outfit",
+    "for a job"
    ]
   ],
   "model": "Yes, I am looking for a blue shirt for a job interview.",
@@ -104013,19 +104099,34 @@
   ],
   "keywordGroups": [
    [
-    "london"
+    "london",
+    "to london",
+    "heading to london",
+    "london today",
+    "off to london",
+    "bound for london"
    ],
    [
     "flying",
     "travelling",
     "traveling",
-    "going"
+    "going",
+    "headed",
+    "heading",
+    "off to",
+    "bound for",
+    "departing for"
    ],
    [
     "reservation",
     "booking",
     "flight",
-    "ticket"
+    "ticket",
+    "morning flight",
+    "booked on",
+    "seat on",
+    "ticket for",
+    "booked a seat"
    ]
   ],
   "model": "I am flying to London today, and I have a booking on the morning flight.",
@@ -104054,22 +104155,42 @@
    [
     "bright",
     "light",
-    "sunny"
+    "sunny",
+    "full of light",
+    "lots of natural light",
+    "airy",
+    "well-lit",
+    "plenty of light"
    ],
    [
     "spacious",
     "big",
     "large",
-    "roomy"
+    "roomy",
+    "plenty of space",
+    "generous size",
+    "large rooms",
+    "spacious rooms",
+    "lots of space"
    ],
    [
     "living room",
-    "lounge"
+    "lounge",
+    "sitting room",
+    "front room",
+    "lounge room",
+    "living area",
+    "main living space"
    ],
    [
     "like",
     "love",
-    "nice"
+    "nice",
+    "really impressed",
+    "it's lovely",
+    "i love it",
+    "appeals to me",
+    "very nice"
    ]
   ],
   "model": "It is bright and spacious, and I really like the living room.",
@@ -104096,17 +104217,32 @@
   "keywordGroups": [
    [
     "open",
-    "opening"
+    "opening",
+    "set up",
+    "start",
+    "i'd like to open",
+    "opening up",
+    "set up a new"
    ],
    [
     "savings account",
-    "account"
+    "account",
+    "saving account",
+    "account for savings",
+    "savings",
+    "deposit account",
+    "savings account please"
    ],
    [
     "new",
     "please",
     "i would like",
-    "i'd like"
+    "i'd like",
+    "could i",
+    "i want to",
+    "i need to",
+    "thank you",
+    "could you help"
    ]
   ],
   "model": "Good morning, I would like to open a new savings account, please.",
@@ -104133,18 +104269,33 @@
   "keywordGroups": [
    [
     "train station",
-    "station"
+    "station",
+    "railway station",
+    "train terminal",
+    "the station",
+    "nearest station",
+    "main train station"
    ],
    [
     "go to",
     "take me",
-    "please"
+    "please",
+    "could you take me",
+    "drive me",
+    "head to",
+    "drop me at",
+    "take me to"
    ],
    [
     "i would like",
     "i'd like",
     "i want",
-    "to the"
+    "to the",
+    "could you",
+    "can you",
+    "i need to get",
+    "i'd like to go",
+    "i need to go"
    ]
   ],
   "model": "I would like to go to the train station, please.",
@@ -104172,18 +104323,33 @@
    [
     "first time",
     "first visit",
-    "yes"
+    "yes",
+    "it's my first time",
+    "never been before",
+    "first day",
+    "i'm new here",
+    "my first time here"
    ],
    [
     "stronger",
     "fit",
     "fitter",
-    "healthy"
+    "healthy",
+    "build strength",
+    "get in shape",
+    "improve my fitness",
+    "become fitter",
+    "build muscle"
    ],
    [
     "want",
     "would like",
-    "get"
+    "get",
+    "i'd like to",
+    "i'm hoping to",
+    "my goal is",
+    "i aim to",
+    "hoping to"
    ]
   ],
   "model": "Yes, it is my first visit. I want to get stronger and fitter.",
@@ -104211,19 +104377,34 @@
    [
     "business",
     "business management",
-    "management"
+    "management",
+    "business administration",
+    "management studies",
+    "business studies",
+    "business course",
+    "business degree"
    ],
    [
     "study",
     "studying",
     "course",
-    "interested"
+    "interested",
+    "i'm thinking of",
+    "i'd like to study",
+    "hoping to study",
+    "apply for",
+    "thinking of studying"
    ],
    [
     "own business",
     "start a business",
     "my business",
-    "company"
+    "company",
+    "run my own company",
+    "be my own boss",
+    "start my own company",
+    "launch a business",
+    "set up a business"
    ]
   ],
   "model": "I am interested in studying business management because I want to start my own business.",
@@ -104236,8 +104417,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Phone Complaint",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: شكوى عبر الهاتف",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Hello, customer service, how may I help you today?",
   "promptAr": "قل بأدب إنك تتصل بشأن فاتورة خاطئة وصلتك هذا الشهر.",
@@ -104252,23 +104433,43 @@
    [
     "calling about",
     "calling",
-    "phone"
+    "phone",
+    "i'm calling",
+    "ringing about",
+    "phoning about",
+    "i'd like to discuss",
+    "regarding"
    ],
    [
     "bill",
     "invoice",
-    "charge"
+    "charge",
+    "statement",
+    "monthly bill",
+    "amount charged",
+    "latest bill",
+    "billing"
    ],
    [
     "wrong",
     "incorrect",
     "mistake",
-    "error"
+    "error",
+    "overcharged",
+    "charged incorrectly",
+    "doesn't look right",
+    "incorrect amount",
+    "billing error"
    ],
    [
     "this month",
     "month",
-    "received"
+    "received",
+    "latest bill",
+    "recent bill",
+    "this month's",
+    "just received",
+    "arrived this month"
    ]
   ],
   "model": "Hello, I am calling about an incorrect bill I received this month.",
@@ -104295,16 +104496,31 @@
   "keywordGroups": [
    [
     "headache",
-    "head pain"
+    "head pain",
+    "head is aching",
+    "sore head",
+    "pounding head",
+    "head hurts",
+    "my head aches"
    ],
    [
     "two days",
-    "2 days"
+    "2 days",
+    "past two days",
+    "since two days ago",
+    "for 48 hours",
+    "last two days",
+    "over two days"
    ],
    [
     "medicine",
     "medication",
-    "tablets"
+    "tablets",
+    "painkillers",
+    "something for",
+    "remedy",
+    "pain relief",
+    "pills"
    ]
   ],
   "model": "I have had a headache for two days and I need some medicine.",
@@ -104333,19 +104549,39 @@
    [
     "send",
     "post",
-    "mail"
+    "mail",
+    "ship",
+    "dispatch",
+    "sending",
+    "i'd like to send",
+    "posting"
    ],
    [
     "parcel",
-    "package"
+    "package",
+    "box",
+    "this box",
+    "this item",
+    "parcel please",
+    "package please"
    ],
    [
     "egypt",
-    "to egypt"
+    "to egypt",
+    "in egypt",
+    "destination egypt",
+    "egypt please",
+    "over to egypt",
+    "address in egypt"
    ],
    [
     "please",
-    "thank you"
+    "thank you",
+    "could you",
+    "thanks very much",
+    "thank you very much",
+    "thanks",
+    "please help"
    ]
   ],
   "model": "I want to send this parcel to Egypt, please.",
@@ -104373,15 +104609,30 @@
    [
     "short",
     "shorter",
-    "not long"
+    "not long",
+    "quite short",
+    "cut short",
+    "short back and sides",
+    "keep it short",
+    "nice and short"
    ],
    [
     "haircut",
-    "hair cut"
+    "hair cut",
+    "trim",
+    "cut",
+    "get my hair cut",
+    "hair trimming",
+    "trim my hair"
    ],
    [
     "please",
-    "thank you"
+    "thank you",
+    "could i",
+    "i'd like",
+    "thank you very much",
+    "thanks",
+    "could i have"
    ]
   ],
   "model": "I would like a short haircut, please.",
@@ -104409,24 +104660,44 @@
   "keywordGroups": [
    [
     "sharp pain",
-    "pain"
+    "pain",
+    "severe pain",
+    "throbbing pain",
+    "intense pain",
+    "really hurts",
+    "acute pain"
    ],
    [
     "lower left",
     "bottom left",
-    "left side"
+    "left side",
+    "lower-left",
+    "left lower",
+    "on the lower left",
+    "bottom-left",
+    "lower left-hand"
    ],
    [
     "tooth",
     "my tooth",
-    "molar"
+    "molar",
+    "back tooth",
+    "toothache",
+    "lower tooth",
+    "one of my teeth",
+    "back teeth"
    ],
    [
     "since yesterday",
-    "yesterday"
+    "yesterday",
+    "started yesterday",
+    "from yesterday",
+    "all since yesterday",
+    "began yesterday",
+    "yesterday onwards"
    ]
   ],
-  "model": "I have a sharp pain in my lower left tooth since yesterday.",
+  "model": "I have had a sharp pain in my lower left tooth since yesterday.",
   "time": "2 دقيقة"
  },
  {
@@ -104452,20 +104723,40 @@
    [
     "budget",
     "can spend",
-    "price range"
+    "price range",
+    "i can afford",
+    "i'm looking to spend",
+    "my limit is",
+    "up to",
+    "around eight hundred"
    ],
    [
     "800",
-    "eight hundred"
+    "eight hundred",
+    "$800",
+    "eight-hundred",
+    "about eight hundred",
+    "800 dollars",
+    "eight hundred dollars"
    ],
    [
     "dollars",
     "dollar",
-    "aud"
+    "aud",
+    "bucks",
+    "us dollars",
+    "$",
+    "dollar budget",
+    "in dollars"
    ],
    [
     "good camera",
-    "camera"
+    "camera",
+    "great camera",
+    "decent camera",
+    "quality camera",
+    "good photos",
+    "takes good photos"
    ]
   ],
   "model": "My budget is about 800 dollars and I need a good camera.",
@@ -104493,15 +104784,30 @@
    [
     "ticket",
     "tickets",
-    "a ticket"
+    "a ticket",
+    "single ticket",
+    "one ticket",
+    "a train ticket",
+    "fare",
+    "ticket please"
    ],
    [
     "central station",
-    "central"
+    "central",
+    "city central",
+    "main station",
+    "the central",
+    "central please",
+    "to central"
    ],
    [
     "please",
-    "thank you"
+    "thank you",
+    "could i have",
+    "i'd like",
+    "thanks",
+    "thank you very much",
+    "could i get"
    ]
   ],
   "model": "I would like a ticket to Central Station, please.",
@@ -104528,15 +104834,30 @@
   "keywordGroups": [
    [
     "large",
-    "big"
+    "big",
+    "family size",
+    "largest",
+    "large-sized",
+    "big one",
+    "large one"
    ],
    [
     "cheese pizza",
-    "pizza"
+    "pizza",
+    "cheese one",
+    "pizza with cheese",
+    "mozzarella pizza",
+    "cheese topping",
+    "just cheese"
    ],
    [
     "please",
-    "thank you"
+    "thank you",
+    "could i order",
+    "i'd like to order",
+    "thanks",
+    "thank you very much",
+    "could i get"
    ]
   ],
   "model": "I would like a large cheese pizza, please.",
@@ -104563,16 +104884,31 @@
   "keywordGroups": [
    [
     "looking for",
-    "searching for"
+    "searching for",
+    "trying to find",
+    "hoping to find",
+    "do you have",
+    "i'm after",
+    "can you help me find"
    ],
    [
     "book",
     "the book",
-    "this book"
+    "this book",
+    "books",
+    "a title",
+    "book on",
+    "books about",
+    "volume"
    ],
    [
     "australian history",
-    "history"
+    "history",
+    "history of australia",
+    "australia's history",
+    "australian past",
+    "australia",
+    "australian"
    ]
   ],
   "model": "I am looking for a book about Australian history.",
@@ -104601,20 +104937,40 @@
    [
     "lost",
     "left",
-    "cannot find"
+    "cannot find",
+    "i've lost",
+    "missing",
+    "misplaced",
+    "i can't find",
+    "left behind"
    ],
    [
     "black backpack",
-    "backpack"
+    "backpack",
+    "black bag",
+    "black rucksack",
+    "rucksack",
+    "backpack that's black",
+    "my backpack"
    ],
    [
     "bus",
-    "on the bus"
+    "on the bus",
+    "on board the bus",
+    "in the bus",
+    "bus ride",
+    "public bus",
+    "the bus"
    ],
    [
     "this morning",
     "earlier today",
-    "in the morning"
+    "in the morning",
+    "earlier this morning",
+    "first thing today",
+    "on my way this morning",
+    "this morning's",
+    "during this morning"
    ]
   ],
   "model": "I lost my black backpack on the bus this morning.",
@@ -104642,15 +104998,30 @@
    [
     "car",
     "my car",
-    "vehicle"
+    "vehicle",
+    "my vehicle",
+    "the car",
+    "automobile",
+    "my car's",
+    "car's making"
    ],
    [
     "strange noise",
-    "noise"
+    "noise",
+    "weird sound",
+    "odd noise",
+    "unusual sound",
+    "funny noise",
+    "grinding noise"
    ],
    [
     "brake",
-    "braking"
+    "braking",
+    "when braking",
+    "press the brakes",
+    "apply the brakes",
+    "slowing down",
+    "use the brakes"
    ]
   ],
   "model": "My car makes a strange noise when I brake.",
@@ -104678,19 +105049,39 @@
   "keywordGroups": [
    [
     "son omar",
-    "omar"
+    "omar",
+    "my son",
+    "omar my son",
+    "my boy omar",
+    "omar's",
+    "my boy"
    ],
    [
     "doing",
-    "progress"
+    "progress",
+    "getting on",
+    "how is he",
+    "performing",
+    "getting along",
+    "progressing"
    ],
    [
     "maths",
-    "math"
+    "math",
+    "mathematics",
+    "math class",
+    "maths class",
+    "in mathematics",
+    "mathematics class"
    ],
    [
     "this term",
-    "term"
+    "term",
+    "this semester",
+    "current term",
+    "this school term",
+    "during this term",
+    "this term so far"
    ]
   ],
   "model": "How is my son Omar doing in maths this term?",
@@ -104719,20 +105110,40 @@
    [
     "fly",
     "take a flight",
-    "travel by plane"
+    "travel by plane",
+    "flight",
+    "flying",
+    "travel to",
+    "go by plane",
+    "book a flight"
    ],
    [
     "sydney",
-    "from sydney"
+    "from sydney",
+    "departing sydney",
+    "leaving sydney",
+    "out of sydney",
+    "sydney to",
+    "from sydney please"
    ],
    [
     "cairo",
     "to cairo",
-    "in cairo"
+    "in cairo",
+    "arriving in cairo",
+    "destination cairo",
+    "into cairo",
+    "cairo on",
+    "to cairo please"
    ],
    [
     "10 june",
-    "june 10"
+    "june 10",
+    "tenth of june",
+    "june the tenth",
+    "10th june",
+    "june 10th",
+    "10/6"
    ]
   ],
   "model": "I would like to fly from Sydney to Cairo on 10 June.",
@@ -104760,16 +105171,31 @@
    [
     "yes please",
     "yes, thank you",
-    "please do"
+    "please do",
+    "yes thanks",
+    "that would be great",
+    "please yes",
+    "i would thanks",
+    "yes please thanks"
    ],
    [
     "need",
     "require",
-    "want"
+    "want",
+    "could i have",
+    "i'd like",
+    "can i get",
+    "i'll take",
+    "i could use"
    ],
    [
     "two large bags",
-    "2 large bags"
+    "2 large bags",
+    "two big bags",
+    "2 big bags",
+    "a couple of large bags",
+    "two large ones",
+    "pair of large bags"
    ]
   ],
   "model": "Yes please, I need two large bags.",
@@ -104797,15 +105223,30 @@
    [
     "excuse me",
     "sorry",
-    "pardon me"
+    "pardon me",
+    "pardon",
+    "hi excuse me",
+    "could you help",
+    "excuse me please",
+    "sorry to bother you"
    ],
    [
     "how can i get",
-    "get to"
+    "get to",
+    "how do i get",
+    "which way",
+    "can you tell me the way",
+    "directions to",
+    "how to reach"
    ],
    [
     "train station",
-    "station"
+    "station",
+    "railway station",
+    "train terminal",
+    "nearest station",
+    "the station",
+    "main train station"
    ]
   ],
   "model": "Excuse me, how can I get to the train station?",
@@ -104833,19 +105274,46 @@
   "keywordGroups": [
    [
     "cat",
-    "my cat"
+    "my cat",
+    "she's",
+    "my pet cat",
+    "kitty",
+    "the cat",
+    "my cat's"
    ],
    [
     "has not eaten",
-    "not eaten"
+    "not eaten",
+    "hasn't eaten",
+    "hasn't been eating",
+    "won't eat",
+    "stopped eating",
+    "refusing food"
    ],
    [
     "two days",
-    "2 days"
+    "2 days",
+    "past two days",
+    "for 48 hours",
+    "since two days ago",
+    "last two days",
+    "over two days",
+    "not eaten for two days",
+    "has not eaten",
+    "haven't eaten",
+    "not eating"
    ],
    [
     "sleeps a lot",
-    "sleeps"
+    "sleeps",
+    "sleeping a lot",
+    "sleeping all the time",
+    "very sleepy",
+    "asleep most of the time",
+    "sleeping more than usual",
+    "she sleeps a lot",
+    "sleeps all day",
+    "sleeps most of the day"
    ]
   ],
   "model": "My cat has not eaten for two days and she sleeps a lot.",
@@ -104858,8 +105326,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Renting a Car",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: استئجار سيارة",
-  "cefr": "B1",
-  "difficulty": "medium",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Hello, what kind of car would you like?",
   "promptAr": "قل إنّك تريد سيارة أوتوماتيكية صغيرة لخمسة أيام.",
@@ -104873,15 +105341,30 @@
    [
     "small",
     "little",
-    "compact"
+    "compact",
+    "smaller",
+    "small-sized",
+    "economy car",
+    "hatchback",
+    "small one"
    ],
    [
     "automatic car",
-    "car"
+    "car",
+    "automatic",
+    "auto",
+    "automatic vehicle",
+    "small automatic",
+    "automatic transmission"
    ],
    [
     "five days",
-    "5 days"
+    "5 days",
+    "for five days",
+    "5-day",
+    "five-day rental",
+    "for the next five days",
+    "five days please"
    ]
   ],
   "model": "I would like a small automatic car for five days.",
@@ -104909,19 +105392,39 @@
   "keywordGroups": [
    [
     "two tickets",
-    "2 tickets"
+    "2 tickets",
+    "a pair of tickets",
+    "2 seats",
+    "two seats",
+    "couple of tickets",
+    "two please"
    ],
    [
     "seven o'clock",
-    "7 o'clock"
+    "7 o'clock",
+    "at seven",
+    "7pm",
+    "seven pm",
+    "seven o clock",
+    "7.00"
    ],
    [
     "film",
-    "movie"
+    "movie",
+    "showing",
+    "screening",
+    "session",
+    "film please",
+    "movie please"
    ],
    [
     "please",
-    "thank you"
+    "thank you",
+    "could i have",
+    "i'd like",
+    "thanks",
+    "thank you very much",
+    "could i get"
    ]
   ],
   "model": "I would like two tickets for the seven o'clock film, please.",
@@ -104949,15 +105452,30 @@
    [
     "calling",
     "phoning",
-    "ringing"
+    "ringing",
+    "i'm calling",
+    "phoning in",
+    "ringing in",
+    "calling in sick",
+    "i'm ringing"
    ],
    [
     "high fever",
-    "fever"
+    "fever",
+    "high temperature",
+    "temperature",
+    "feverish",
+    "running a fever",
+    "burning up"
    ],
    [
     "bad cough",
-    "cough"
+    "cough",
+    "coughing badly",
+    "severe cough",
+    "chesty cough",
+    "coughing a lot",
+    "terrible cough"
    ]
   ],
   "model": "I am calling because I have a high fever and a bad cough.",
@@ -104986,20 +105504,40 @@
    [
     "eyes",
     "my eyes",
-    "eye"
+    "eye",
+    "both eyes",
+    "my vision",
+    "eyesight",
+    "eye strain",
+    "vision"
    ],
    [
     "tired",
     "feel tired",
-    "sore"
+    "sore",
+    "strained",
+    "aching",
+    "fatigued",
+    "feel strained",
+    "get tired"
    ],
    [
     "read",
-    "reading"
+    "reading",
+    "when i read",
+    "books",
+    "reading books",
+    "while reading",
+    "reading for long"
    ],
    [
     "drive at night",
-    "at night"
+    "at night",
+    "driving at night",
+    "night driving",
+    "drive after dark",
+    "in the dark",
+    "after dark"
    ]
   ],
   "model": "My eyes feel tired when I read and drive at night.",
@@ -105027,20 +105565,40 @@
   "keywordGroups": [
    [
     "two",
-    "2"
+    "2",
+    "a pair of",
+    "two loaves",
+    "couple of",
+    "two of",
+    "two please"
    ],
    [
     "white",
-    "plain"
+    "plain",
+    "white bread",
+    "white loaves",
+    "not brown",
+    "white ones",
+    "plain white"
    ],
    [
     "loaves",
     "loaf",
-    "bread"
+    "bread",
+    "loaves of bread",
+    "bread loaves",
+    "loaf of bread",
+    "bread please",
+    "white bread"
    ],
    [
     "six",
-    "6"
+    "6",
+    "half a dozen",
+    "six rolls",
+    "six wholemeal rolls",
+    "six wholemeal",
+    "half dozen"
    ]
   ],
   "model": "I would like two white loaves and six wholemeal rolls, please.",
@@ -105068,22 +105626,42 @@
   "keywordGroups": [
    [
     "join",
-    "joining"
+    "joining",
+    "sign up",
+    "become a member",
+    "membership",
+    "enrol",
+    "signing up"
    ],
    [
     "swimming",
-    "swim"
+    "swim",
+    "swimming pool",
+    "go swimming",
+    "swim sessions",
+    "for swimming",
+    "swimming lessons"
    ],
    [
     "football",
-    "soccer"
+    "soccer",
+    "play football",
+    "football team",
+    "soccer team",
+    "for football",
+    "playing football"
    ],
    [
     "yes",
-    "yeah"
+    "yeah",
+    "yes please",
+    "absolutely",
+    "definitely",
+    "i would",
+    "yes i would"
    ]
   ],
-  "model": "Yes, I would like to join to do swimming and play football.",
+  "model": "Yes, I would like to join so I can swim and play football.",
   "time": "2 دقيقة"
  },
  {
@@ -105108,20 +105686,40 @@
   "keywordGroups": [
    [
     "renew",
-    "renewal"
+    "renewal",
+    "extend",
+    "extending",
+    "renewing",
+    "apply to renew",
+    "extension"
    ],
    [
     "residence",
-    "residency"
+    "residency",
+    "resident",
+    "residence card",
+    "residency permit",
+    "resident permit",
+    "living permit"
    ],
    [
     "permit",
-    "permission"
+    "permission",
+    "visa",
+    "residence permit",
+    "permit card",
+    "residency permit",
+    "stay permit"
    ],
    [
     "expires",
     "expiry",
-    "ends"
+    "ends",
+    "expiring",
+    "runs out",
+    "valid until",
+    "due to expire",
+    "is expiring"
    ]
   ],
   "model": "I have come to renew my residence permit before it expires next month.",
@@ -105149,19 +105747,39 @@
   "keywordGroups": [
    [
     "music",
-    "songs"
+    "songs",
+    "party music",
+    "noise from music",
+    "your music",
+    "stereo",
+    "music playing"
    ],
    [
     "loud",
-    "noisy"
+    "noisy",
+    "very loud",
+    "too loud",
+    "blaring",
+    "turned up",
+    "volume"
    ],
    [
     "midnight",
-    "12am"
+    "12am",
+    "after midnight",
+    "past midnight",
+    "twelve at night",
+    "12 am",
+    "after 12"
    ],
    [
     "last night",
-    "yesterday"
+    "yesterday",
+    "yesterday night",
+    "during the night",
+    "overnight",
+    "late last night",
+    "in the night"
    ]
   ],
   "model": "Hello, I wanted to mention that the music was very loud after midnight last night.",
@@ -105174,8 +105792,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: At the Furniture Store",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: في متجر الأثاث",
-  "cefr": "B1",
-  "difficulty": "medium",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Welcome! What are you looking for today?",
   "promptAr": "قل إنك تبحث عن أريكة لثلاثة أشخاص لغرفة المعيشة.",
@@ -105189,19 +105807,39 @@
   "keywordGroups": [
    [
     "looking",
-    "look"
+    "look",
+    "i'm after",
+    "searching for",
+    "hoping to find",
+    "i need",
+    "shopping for"
    ],
    [
     "three",
-    "3"
+    "3",
+    "three-seater",
+    "3-seater",
+    "three seater",
+    "seats three",
+    "for three people"
    ],
    [
     "sofa",
-    "couch"
+    "couch",
+    "settee",
+    "three-seater sofa",
+    "lounge suite",
+    "sofa please",
+    "couch please"
    ],
    [
     "living room",
-    "lounge"
+    "lounge",
+    "sitting room",
+    "front room",
+    "living area",
+    "main living space",
+    "lounge room"
    ]
   ],
   "model": "I am looking for a three-seater sofa for our living room.",
@@ -105229,20 +105867,40 @@
   "keywordGroups": [
    [
     "book",
-    "reserve"
+    "reserve",
+    "make a reservation",
+    "booking",
+    "reserve a table",
+    "book a table",
+    "i'd like to book"
    ],
    [
     "table",
-    "tables"
+    "tables",
+    "a table",
+    "table for",
+    "dining table",
+    "seating",
+    "table please"
    ],
    [
     "mother",
     "mum",
-    "mom"
+    "mom",
+    "mum's",
+    "mother's",
+    "my mother",
+    "my mum",
+    "my mom"
    ],
    [
     "birthday",
-    "birthdays"
+    "birthdays",
+    "birthday celebration",
+    "birthday dinner",
+    "birthday party",
+    "celebrating her birthday",
+    "her birthday"
    ]
   ],
   "model": "I would like to book a table for my mother's birthday on Friday.",
@@ -105270,19 +105928,46 @@
   "keywordGroups": [
    [
     "beginner",
-    "new"
+    "new",
+    "complete beginner",
+    "total beginner",
+    "absolute beginner",
+    "brand new",
+    "novice"
    ],
    [
     "never",
-    "not ever"
+    "not ever",
+    "never before",
+    "haven't ever",
+    "not driven",
+    "no experience",
+    "never driven"
    ],
    [
     "driven",
-    "drive"
+    "drive",
+    "driving",
+    "behind the wheel",
+    "driven before",
+    "driving experience",
+    "sat behind the wheel",
+    "never driven",
+    "never driven a car",
+    "no driving experience",
+    "never learned to drive"
    ],
    [
     "car",
-    "cars"
+    "cars",
+    "a car",
+    "any car",
+    "vehicle",
+    "a vehicle",
+    "car before",
+    "never driven a car",
+    "driven a car",
+    "a car before"
    ]
   ],
   "model": "I am a complete beginner and I have never driven a car before.",
@@ -105310,19 +105995,39 @@
   "keywordGroups": [
    [
     "contract",
-    "agreement"
+    "agreement",
+    "current contract",
+    "phone contract",
+    "deal",
+    "contract is",
+    "my contract"
    ],
    [
     "ends",
-    "finishes"
+    "finishes",
+    "ending",
+    "expires",
+    "runs out",
+    "finishing",
+    "is up"
    ],
    [
     "cheaper",
-    "cheap"
+    "cheap",
+    "more affordable",
+    "lower cost",
+    "less expensive",
+    "better deal",
+    "save money"
    ],
    [
     "plan",
-    "package"
+    "package",
+    "phone plan",
+    "monthly plan",
+    "tariff",
+    "deal",
+    "monthly deal"
    ]
   ],
   "model": "Yes, my current contract ends this week and I want a cheaper plan.",
@@ -105350,22 +106055,42 @@
   "keywordGroups": [
    [
     "appointment",
-    "booking"
+    "booking",
+    "booked in",
+    "seeing",
+    "consultation",
+    "visit",
+    "appointment today"
    ],
    [
     "heart",
-    "cardiac"
+    "cardiac",
+    "cardiologist",
+    "cardiology",
+    "heart specialist",
+    "heart doctor",
+    "cardiology doctor"
    ],
    [
     "doctor",
-    "specialist"
+    "specialist",
+    "cardiologist",
+    "physician",
+    "consultant",
+    "heart doctor",
+    "medical specialist"
    ],
    [
     "eleven",
-    "11"
+    "11",
+    "11am",
+    "eleven o'clock",
+    "11 o'clock",
+    "at eleven",
+    "11:00"
    ]
   ],
-  "model": "Yes, I have an appointment with the heart doctor at eleven.",
+  "model": "Yes, I have an appointment with the cardiologist at eleven.",
   "time": "2 دقيقة"
  },
  {
@@ -105390,19 +106115,39 @@
   "keywordGroups": [
    [
     "kitchen",
-    "kitchens"
+    "kitchens",
+    "kitchen sink",
+    "in the kitchen",
+    "kitchen's",
+    "kitchen drain",
+    "kitchen area"
    ],
    [
     "sink",
-    "basin"
+    "basin",
+    "kitchen sink",
+    "drain",
+    "sink drain",
+    "plughole",
+    "sink is"
    ],
    [
     "blocked",
-    "clogged"
+    "clogged",
+    "not draining",
+    "won't drain",
+    "blocked up",
+    "backed up",
+    "isn't draining"
    ],
    [
     "water",
-    "bottle of water"
+    "bottle of water",
+    "water won't go down",
+    "water not draining",
+    "standing water",
+    "water is stuck",
+    "water has not drained"
    ]
   ],
   "model": "The kitchen sink is blocked and the water has not drained since yesterday.",
@@ -105430,19 +106175,39 @@
   "keywordGroups": [
    [
     "kilo",
-    "kilogram"
+    "kilogram",
+    "one kilo",
+    "a kilo",
+    "kg",
+    "1kg",
+    "one kilogram"
    ],
    [
     "tomatoes",
-    "tomato"
+    "tomato",
+    "fresh tomatoes",
+    "kilo of tomatoes",
+    "tomatoes please",
+    "ripe tomatoes",
+    "tomatoes thanks"
    ],
    [
     "half",
-    "one half"
+    "one half",
+    "half a kilo",
+    "500 grams",
+    "half-kilo",
+    "0.5 kilo",
+    "five hundred grams"
    ],
    [
     "cucumbers",
-    "cucumber"
+    "cucumber",
+    "fresh cucumbers",
+    "cucumbers please",
+    "half kilo of cucumbers",
+    "cucumbers thanks",
+    "green cucumbers"
    ]
   ],
   "model": "I would like a kilo of tomatoes and half a kilo of cucumbers.",
@@ -105470,19 +106235,39 @@
   "keywordGroups": [
    [
     "help",
-    "volunteer"
+    "volunteer",
+    "helping",
+    "lend a hand",
+    "work at",
+    "volunteering",
+    "help out"
    ],
    [
     "food bank",
-    "food"
+    "food",
+    "foodbank",
+    "food-bank",
+    "at the food bank",
+    "food pantry",
+    "community food bank"
    ],
    [
     "meals",
-    "food"
+    "food",
+    "meal distribution",
+    "distribute meals",
+    "handing out meals",
+    "food parcels",
+    "meal parcels"
    ],
    [
     "families",
-    "family"
+    "family",
+    "local families",
+    "families in need",
+    "households",
+    "people in need",
+    "needy families"
    ]
   ],
   "model": "I would like to help at the food bank and distribute meals to families.",
@@ -105495,8 +106280,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: At the Travel Clinic / Vaccinations",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: في عيادة السفر والتطعيمات",
-  "cefr": "B1",
-  "difficulty": "medium",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Hello! Where are you travelling to, and when?",
   "promptAr": "قل إنك مسافر إلى كينيا بعد ثلاثة أسابيع لمدة شهر.",
@@ -105510,19 +106295,39 @@
   "keywordGroups": [
    [
     "kenya",
-    "kenyan"
+    "kenyan",
+    "to kenya",
+    "kenya trip",
+    "travelling to kenya",
+    "traveling to kenya",
+    "going to kenya"
    ],
    [
     "three",
-    "3"
+    "3",
+    "in three",
+    "three weeks' time",
+    "in about three",
+    "three weeks from now",
+    "in 3"
    ],
    [
     "weeks",
-    "week"
+    "week",
+    "three weeks",
+    "weeks' time",
+    "in three weeks",
+    "weeks from now",
+    "week's time"
    ],
    [
     "month",
-    "months"
+    "months",
+    "one month",
+    "a month",
+    "four weeks",
+    "4 weeks",
+    "for a month"
    ]
   ],
   "model": "I am travelling to Kenya in three weeks for one month.",
@@ -105535,8 +106340,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Negotiating Salary",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: التفاوض على الراتب",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "We are pleased to offer you the role. The salary is forty thousand pounds.",
   "promptAr": "اشكر المدير وقل إنك متحمس للوظيفة لكنك كنت تتوقع راتبًا أعلى.",
@@ -105550,20 +106355,40 @@
   "keywordGroups": [
    [
     "thank",
-    "thanks"
+    "thanks",
+    "thank you",
+    "grateful",
+    "appreciate",
+    "many thanks",
+    "thank you very much"
    ],
    [
     "excited",
-    "enthusiastic"
+    "enthusiastic",
+    "thrilled",
+    "delighted",
+    "really pleased",
+    "keen",
+    "looking forward"
    ],
    [
     "role",
     "job",
-    "position"
+    "position",
+    "opportunity",
+    "offer",
+    "joining the team",
+    "the role",
+    "this job"
    ],
    [
     "higher",
-    "more"
+    "more",
+    "higher salary",
+    "better salary",
+    "more money",
+    "increased salary",
+    "salary increase"
    ]
   ],
   "model": "Thank you. I am excited about the role, but I was expecting a higher salary.",
@@ -105591,19 +106416,39 @@
   "keywordGroups": [
    [
     "buy",
-    "get"
+    "get",
+    "purchase",
+    "buying",
+    "i'd like to buy",
+    "take",
+    "i want to buy"
    ],
    [
     "small",
-    "little"
+    "little",
+    "tiny",
+    "small-sized",
+    "small one",
+    "little one",
+    "small goldfish"
    ],
    [
     "goldfish",
-    "fish"
+    "fish",
+    "gold fish",
+    "a goldfish",
+    "goldfish please",
+    "pet fish",
+    "orange goldfish"
    ],
    [
     "daughter",
-    "girl"
+    "girl",
+    "my daughter",
+    "little girl",
+    "my little girl",
+    "for my daughter",
+    "daughter please"
    ]
   ],
   "model": "I would like to buy a small goldfish for my daughter.",
@@ -105631,19 +106476,44 @@
   "keywordGroups": [
    [
     "boiler",
-    "heater"
+    "heater",
+    "heating system",
+    "hot water system",
+    "central heating boiler",
+    "boiler unit",
+    "home boiler"
    ],
    [
     "stopped",
-    "broken"
+    "broken",
+    "stopped working",
+    "not working",
+    "packed up",
+    "faulty",
+    "isn't working"
    ],
    [
     "hot water",
-    "water"
+    "water",
+    "no hot water",
+    "without hot water",
+    "hot water supply",
+    "any hot water",
+    "hot water at all",
+    "not hot water"
    ],
    [
     "heating",
-    "heat"
+    "heat",
+    "no heating",
+    "without heating",
+    "radiators",
+    "central heating",
+    "any heating",
+    "or heating",
+    "no heat",
+    "no hot water or heating",
+    "without hot water or heating"
    ]
   ],
   "model": "The boiler has stopped working, so we have no hot water or heating.",
@@ -105671,19 +106541,39 @@
   "keywordGroups": [
    [
     "facial",
-    "face"
+    "face",
+    "facial treatment",
+    "facial cleansing",
+    "skin treatment",
+    "cleansing facial",
+    "face treatment"
    ],
    [
     "treatment",
-    "treatments"
+    "treatments",
+    "session",
+    "cleansing",
+    "facial session",
+    "skin cleansing",
+    "facial please"
    ],
    [
     "manicure",
-    "nails"
+    "nails",
+    "nail treatment",
+    "hands and nails",
+    "nail care",
+    "manicure treatment",
+    "trim my nails"
    ],
    [
     "please",
-    "thanks"
+    "thanks",
+    "could i have",
+    "i'd like",
+    "thank you",
+    "thanks very much",
+    "could i book"
    ]
   ],
   "model": "I would like a facial treatment and a manicure, please.",
@@ -105712,19 +106602,39 @@
    [
     "enrol",
     "enroll",
-    "register"
+    "register",
+    "sign up",
+    "enrolment",
+    "enrollment",
+    "enrolling",
+    "put his name down"
    ],
    [
     "son",
-    "boy"
+    "boy",
+    "my son",
+    "child",
+    "my boy",
+    "son yusuf",
+    "my child"
    ],
    [
     "yusuf",
-    "yousef"
+    "yousef",
+    "yusif",
+    "youssef",
+    "yusof",
+    "yusuf please",
+    "son yusuf"
    ],
    [
     "school",
-    "schools"
+    "schools",
+    "at this school",
+    "school place",
+    "place at the school",
+    "this school",
+    "school next year"
    ]
   ],
   "model": "I would like to enrol my son Yusuf at the school for next year.",
@@ -105737,8 +106647,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: At the Job Centre",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: في مركز التوظيف",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Hello. What kind of work are you looking for?",
   "promptAr": "قل إنك تبحث عن عمل إداري بدوام كامل في مجال خدمة العملاء.",
@@ -105752,19 +106662,39 @@
   "keywordGroups": [
    [
     "full-time",
-    "full time"
+    "full time",
+    "permanent full-time",
+    "full-time job",
+    "full-time role",
+    "fulltime",
+    "full-time position"
    ],
    [
     "administrative",
-    "admin"
+    "admin",
+    "office administration",
+    "administration",
+    "clerical",
+    "office-based",
+    "admin role"
    ],
    [
     "work",
-    "job"
+    "job",
+    "role",
+    "position",
+    "employment",
+    "vacancy",
+    "job role"
    ],
    [
     "customer service",
-    "customers"
+    "customers",
+    "customer support",
+    "customer care",
+    "serving customers",
+    "client service",
+    "customer-facing"
    ]
   ],
   "model": "I am looking for full-time administrative work in customer service.",
@@ -105792,16 +106722,30 @@
    [
     "wake up",
     "get up",
-    "awake"
+    "awake",
+    "wake",
+    "get out of bed",
+    "rise",
+    "am up",
+    "i'm up"
    ],
    [
     "six",
-    "6"
+    "6",
+    "6 o'clock",
+    "six o'clock",
+    "6:00",
+    "six am",
+    "6 am"
    ],
    [
     "morning",
     "am",
-    "a.m."
+    "a.m.",
+    "in the morning",
+    "early morning",
+    "in the mornings",
+    "early"
    ]
   ],
   "model": "I usually wake up at six in the morning.",
@@ -105829,21 +106773,37 @@
   "keywordGroups": [
    [
     "live",
-    "living"
+    "living",
+    "i live",
+    "i'm living",
+    "stay with",
+    "am living"
    ],
    [
     "parents",
     "mother and father",
-    "mum and dad"
+    "mum and dad",
+    "mom and dad",
+    "my mum and dad",
+    "my mother and father",
+    "both my parents"
    ],
    [
     "sister",
-    "brother"
+    "brother",
+    "my sister",
+    "little sister",
+    "younger sister",
+    "kid sister"
    ],
    [
     "younger",
     "little",
-    "small"
+    "small",
+    "young",
+    "youngest",
+    "baby",
+    "kid"
    ]
   ],
   "model": "I live with my parents and my younger sister.",
@@ -105870,15 +106830,27 @@
   "keywordGroups": [
    [
     "sunny",
-    "sun"
+    "sun",
+    "sunshine",
+    "bright",
+    "clear skies",
+    "sun's out"
    ],
    [
     "warm",
     "hot",
-    "nice"
+    "nice",
+    "mild",
+    "pleasantly warm",
+    "warmish",
+    "not cold"
    ],
    [
-    "today"
+    "today",
+    "this morning",
+    "this afternoon",
+    "right now",
+    "at the moment"
    ]
   ],
   "model": "It is sunny and warm today.",
@@ -105906,22 +106878,39 @@
   "keywordGroups": [
    [
     "free time",
-    "spare time"
+    "spare time",
+    "in my free time",
+    "when i'm free",
+    "in my spare time",
+    "outside work",
+    "on weekends"
    ],
    [
     "enjoy",
     "like",
-    "love"
+    "love",
+    "i enjoy",
+    "i like",
+    "i love",
+    "i'm into"
    ],
    [
     "reading",
     "read",
-    "books"
+    "books",
+    "read books",
+    "reading books",
+    "novels",
+    "a good book"
    ],
    [
     "football",
     "soccer",
-    "playing"
+    "playing",
+    "play football",
+    "playing soccer",
+    "play soccer",
+    "football matches"
    ]
   ],
   "model": "In my free time, I enjoy reading and playing football.",
@@ -105949,21 +106938,37 @@
   "keywordGroups": [
    [
     "yes",
-    "yeah"
+    "yeah",
+    "yep",
+    "sure",
+    "of course",
+    "i am"
    ],
    [
     "free",
-    "available"
+    "available",
+    "i'm free",
+    "i'm available",
+    "not busy",
+    "have time"
    ],
    [
     "after seven",
     "after 7",
     "seven",
-    "7"
+    "7",
+    "after 7pm",
+    "after seven pm",
+    "from seven",
+    "past seven"
    ],
    [
     "evening",
-    "tomorrow evening"
+    "tomorrow evening",
+    "tomorrow night",
+    "in the evening",
+    "tomorrow",
+    "that evening"
    ]
   ],
   "model": "Yes, I am free after seven in the evening.",
@@ -105991,15 +106996,28 @@
    [
     "looking for",
     "want",
-    "need"
+    "need",
+    "i'm looking for",
+    "searching for",
+    "i'd like",
+    "i want to buy"
    ],
    [
-    "blue"
+    "blue",
+    "dark blue",
+    "light blue",
+    "in blue",
+    "blue-coloured",
+    "blue-colored"
    ],
    [
     "shirt",
     "t-shirt",
-    "top"
+    "top",
+    "button-up shirt",
+    "dress shirt",
+    "blouse",
+    "tee"
    ]
   ],
   "model": "Yes, I am looking for a blue shirt.",
@@ -106026,18 +107044,34 @@
   ],
   "keywordGroups": [
    [
-    "where"
+    "where",
+    "where can i",
+    "where is",
+    "where are",
+    "where do i"
    ],
    [
     "find",
-    "get"
+    "get",
+    "find the",
+    "get the",
+    "buy",
+    "pick up"
    ],
    [
-    "milk"
+    "milk",
+    "the milk",
+    "some milk",
+    "milk aisle",
+    "dairy"
    ],
    [
     "eggs",
-    "egg"
+    "egg",
+    "the eggs",
+    "some eggs",
+    "a dozen eggs",
+    "egg aisle"
    ]
   ],
   "model": "Yes, where can I find milk and eggs?",
@@ -106050,8 +107084,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Buying a New Phone",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: شراء هاتف جديد",
-  "cefr": "B1",
-  "difficulty": "medium",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Good afternoon. What kind of phone are you interested in?",
   "promptAr": "قل إنك تريد هاتفًا بكاميرا جيدة وبطارية قوية",
@@ -106066,16 +107100,32 @@
    [
     "want",
     "looking for",
-    "need"
+    "need",
+    "i'd like",
+    "i'm after",
+    "i'm interested in",
+    "i would like"
    ],
    [
-    "phone"
+    "phone",
+    "smartphone",
+    "mobile phone",
+    "mobile",
+    "new phone"
    ],
    [
-    "camera"
+    "camera",
+    "great camera",
+    "good photos",
+    "takes good photos",
+    "camera quality"
    ],
    [
-    "battery"
+    "battery",
+    "battery life",
+    "long battery",
+    "lasts all day",
+    "powerful battery"
    ]
   ],
   "model": "I want a phone with a good camera and a strong battery.",
@@ -106104,18 +107154,34 @@
    [
     "return",
     "exchange",
-    "refund"
+    "refund",
+    "bring back",
+    "take back",
+    "get a refund",
+    "returning"
    ],
    [
     "shoes",
-    "shoe"
+    "shoe",
+    "these shoes",
+    "this pair",
+    "footwear",
+    "pair of shoes"
    ],
    [
     "bought",
-    "buy"
+    "buy",
+    "purchased",
+    "got",
+    "picked up",
+    "i bought"
    ],
    [
-    "yesterday"
+    "yesterday",
+    "yesterday afternoon",
+    "yesterday morning",
+    "last night",
+    "the day before"
    ]
   ],
   "model": "I would like to return these shoes. I bought them yesterday.",
@@ -106128,8 +107194,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Bargaining at the Market",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: المساومة في السوق",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Come and look! These handmade bags are beautiful, aren't they?",
   "promptAr": "قل إن الحقيبة جميلة واسأل عن سعرها",
@@ -106144,17 +107210,33 @@
    [
     "beautiful",
     "nice",
-    "lovely"
+    "lovely",
+    "gorgeous",
+    "pretty",
+    "stunning",
+    "attractive"
    ],
    [
-    "bag"
+    "bag",
+    "this bag",
+    "handbag",
+    "these bags",
+    "handmade bag"
    ],
    [
-    "how much"
+    "how much",
+    "what's the price",
+    "what is the price",
+    "how much is it",
+    "how much are they"
    ],
    [
     "cost",
-    "price"
+    "price",
+    "does this cost",
+    "how much is this",
+    "for this bag",
+    "priced at"
    ]
   ],
   "model": "Yes, this bag is beautiful. How much does it cost?",
@@ -106182,19 +107264,35 @@
   "keywordGroups": [
    [
     "here you are",
-    "here it is"
+    "here it is",
+    "here's my passport",
+    "there you go",
+    "here is my passport",
+    "of course"
    ],
    [
     "what time",
-    "when"
+    "when",
+    "when does",
+    "what time does",
+    "at what time",
+    "how soon"
    ],
    [
-    "flight"
+    "flight",
+    "plane",
+    "our flight",
+    "the plane",
+    "this flight"
    ],
    [
     "leave",
     "depart",
-    "take off"
+    "take off",
+    "leaves",
+    "departs",
+    "takes off",
+    "is leaving"
    ]
   ],
   "model": "Here you are. What time does the flight leave?",
@@ -106207,8 +107305,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Checking in at a Hotel",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: تسجيل الوصول في فندق",
-  "cefr": "B1",
-  "difficulty": "medium",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Welcome to our hotel. Do you have a reservation?",
   "promptAr": "قل نعم، حجزت غرفة لليلتين باسمك",
@@ -106221,20 +107319,36 @@
   ],
   "keywordGroups": [
    [
-    "yes"
+    "yes",
+    "yeah",
+    "yep",
+    "i do",
+    "of course"
    ],
    [
     "booked",
     "reserved",
-    "reservation"
+    "reservation",
+    "i booked",
+    "i reserved",
+    "have a booking",
+    "made a reservation"
    ],
    [
-    "room"
+    "room",
+    "a room",
+    "double room",
+    "single room",
+    "hotel room"
    ],
    [
     "two nights",
     "2 nights",
-    "name"
+    "name",
+    "for two nights",
+    "two-night",
+    "under the name",
+    "in my name"
    ]
   ],
   "model": "Yes, I booked a room for two nights under my name.",
@@ -106262,17 +107376,33 @@
   "keywordGroups": [
    [
     "yes",
-    "please"
+    "please",
+    "yes please",
+    "yeah",
+    "i do",
+    "thanks"
    ],
    [
     "looking for",
-    "find"
+    "find",
+    "trying to find",
+    "searching for",
+    "where is",
+    "how do i get to"
    ],
    [
-    "train"
+    "train",
+    "railway",
+    "rail",
+    "the train",
+    "trains"
    ],
    [
-    "station"
+    "station",
+    "train station",
+    "railway station",
+    "the station",
+    "station please"
    ]
   ],
   "model": "Yes, I am looking for the train station.",
@@ -106285,8 +107415,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: A Taxi Ride Across Town",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: رحلة تاكسي عبر المدينة",
-  "cefr": "B1",
-  "difficulty": "medium",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Where would you like to go?",
   "promptAr": "قل إنك تريد الذهاب إلى المطار من فضلك",
@@ -106298,10 +107428,18 @@
   "keywordGroups": [
    [
     "to the airport",
-    "airport"
+    "airport",
+    "airport please",
+    "take me to the airport",
+    "i need to go to the airport",
+    "heading to the airport"
    ],
    [
-    "please"
+    "please",
+    "thank you",
+    "thanks",
+    "if you would",
+    "please take me"
    ]
   ],
   "model": "To the airport, please.",
@@ -106314,8 +107452,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Booking a Guided Tour",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: حجز جولة سياحية",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Good morning. Are you interested in any of our tours?",
   "promptAr": "قل إنك مهتم بجولة في المدينة القديمة غدًا",
@@ -106329,18 +107467,34 @@
   "keywordGroups": [
    [
     "interested",
-    "interest"
+    "interest",
+    "i'd like",
+    "i want to join",
+    "sign me up",
+    "i'd love to join"
    ],
    [
     "old town",
-    "old city"
+    "old city",
+    "historic centre",
+    "historic center",
+    "old quarter",
+    "historic old town"
    ],
    [
     "tour",
-    "trip"
+    "trip",
+    "guided tour",
+    "walking tour",
+    "sightseeing tour",
+    "excursion"
    ],
    [
-    "tomorrow"
+    "tomorrow",
+    "tomorrow morning",
+    "tomorrow afternoon",
+    "the next day",
+    "tomorrow's"
    ]
   ],
   "model": "Yes, I am interested in the old town tour tomorrow.",
@@ -106367,16 +107521,28 @@
   "keywordGroups": [
    [
     "sore throat",
-    "throat"
+    "throat",
+    "throat hurts",
+    "painful throat",
+    "throat pain",
+    "my throat is sore"
    ],
    [
     "two days",
-    "2 days"
+    "2 days",
+    "for two days",
+    "past two days",
+    "last two days",
+    "a couple of days"
    ],
    [
     "have had",
     "had",
-    "since"
+    "since",
+    "i've had",
+    "has been",
+    "it's been",
+    "for the past"
    ]
   ],
   "model": "I have had a sore throat for two days.",
@@ -106403,16 +107569,34 @@
   "keywordGroups": [
    [
     "need",
-    "want"
+    "want",
+    "i need",
+    "i'm looking for",
+    "could i have",
+    "i'd like",
+    "could you recommend",
+    "recommend something",
+    "something for",
+    "can you recommend",
+    "i've got",
+    "i have got"
    ],
    [
     "medicine",
     "tablets",
-    "pills"
+    "pills",
+    "painkillers",
+    "pain relief",
+    "something for",
+    "remedy"
    ],
    [
     "headache",
-    "head"
+    "head",
+    "head hurts",
+    "migraine",
+    "pain in my head",
+    "head pain"
    ]
   ],
   "model": "I need some medicine for a headache.",
@@ -106441,20 +107625,36 @@
    [
     "pain",
     "ache",
-    "hurts"
+    "hurts",
+    "toothache",
+    "aching",
+    "sore",
+    "painful"
    ],
    [
     "tooth",
-    "teeth"
+    "teeth",
+    "molar",
+    "one of my teeth",
+    "back tooth",
+    "my tooth"
    ],
    [
-    "right"
+    "right",
+    "right-hand",
+    "on the right",
+    "right side",
+    "right-hand side"
    ],
    [
-    "side"
+    "side",
+    "on the right side",
+    "right-hand side",
+    "right side of my mouth",
+    "side of my mouth"
    ]
   ],
-  "model": "I have a pain in a tooth on the right side.",
+  "model": "I have a pain in one of my teeth on the right side.",
   "time": "2 دقيقة"
  },
  {
@@ -106479,19 +107679,35 @@
   "keywordGroups": [
    [
     "walk",
-    "walking"
+    "walking",
+    "go for a walk",
+    "walking for",
+    "i walk",
+    "take a walk"
    ],
    [
     "thirty",
-    "30"
+    "30",
+    "half an hour",
+    "half-hour",
+    "30-minute",
+    "thirty-minute"
    ],
    [
     "minutes",
-    "minute"
+    "minute",
+    "half an hour",
+    "mins",
+    "minute walk",
+    "thirty-minute walk"
    ],
    [
     "every day",
-    "daily"
+    "daily",
+    "each day",
+    "every single day",
+    "day after day",
+    "on a daily basis"
    ]
   ],
   "model": "I walk for thirty minutes every day.",
@@ -106519,14 +107735,34 @@
    [
     "did not sleep",
     "didn't sleep",
-    "not sleep"
+    "not sleep",
+    "couldn't sleep",
+    "could not sleep",
+    "hardly slept",
+    "slept badly"
    ],
    [
     "well",
-    "good"
+    "good",
+    "properly",
+    "much",
+    "at all",
+    "badly",
+    "not sleep well",
+    "did not sleep well",
+    "could not sleep",
+    "hardly slept",
+    "slept badly"
    ],
    [
-    "last night"
+    "last night",
+    "yesterday night",
+    "during the night",
+    "overnight",
+    "in the night",
+    "not sleep well last night",
+    "did not sleep well last night",
+    "slept badly last night"
    ]
   ],
   "model": "I did not sleep well last night.",
@@ -106555,18 +107791,34 @@
    [
     "my name is",
     "i am",
-    "i'm"
+    "i'm",
+    "i'm called",
+    "my name's",
+    "this is",
+    "name is"
    ],
    [
     "three years",
-    "3 years"
+    "3 years",
+    "three years'",
+    "3 years'",
+    "for three years",
+    "three-year"
    ],
    [
-    "experience"
+    "experience",
+    "worked for",
+    "background",
+    "experienced",
+    "years in"
    ],
    [
     "customer service",
-    "customers"
+    "customers",
+    "customer support",
+    "serving customers",
+    "helping customers",
+    "client service"
    ]
   ],
   "model": "My name is Ahmed, and I have three years of experience in customer service.",
@@ -106594,15 +107846,27 @@
    [
     "happy",
     "glad",
-    "excited"
+    "excited",
+    "pleased",
+    "delighted",
+    "really happy",
+    "feeling happy"
    ],
    [
     "little",
-    "bit"
+    "bit",
+    "slightly",
+    "a little bit",
+    "somewhat",
+    "a bit"
    ],
    [
     "nervous",
-    "worried"
+    "worried",
+    "anxious",
+    "tense",
+    "apprehensive",
+    "on edge"
    ]
   ],
   "model": "I am happy, but a little nervous.",
@@ -106630,14 +107894,26 @@
    [
     "going well",
     "well",
-    "good"
+    "good",
+    "going fine",
+    "going smoothly",
+    "going great",
+    "all good"
    ],
    [
-    "but"
+    "but",
+    "although",
+    "however",
+    "though",
+    "even though"
    ],
    [
     "very busy",
-    "busy"
+    "busy",
+    "really busy",
+    "so busy",
+    "swamped",
+    "packed schedule"
    ]
   ],
   "model": "It is going well, but I am very busy.",
@@ -106650,8 +107926,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Asking Your Manager for Leave",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: طلب إجازة من المدير",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "You wanted to speak to me. How can I help?",
   "promptAr": "قل بأدب إنك تريد طلب إجازة الأسبوع القادم",
@@ -106665,19 +107941,35 @@
   "keywordGroups": [
    [
     "would like",
-    "want"
+    "want",
+    "i'd like",
+    "i was hoping",
+    "i wish",
+    "i'd love"
    ],
    [
     "request",
-    "ask for"
+    "ask for",
+    "take",
+    "have",
+    "apply for",
+    "book"
    ],
    [
     "leave",
     "holiday",
-    "time off"
+    "time off",
+    "annual leave",
+    "days off",
+    "a holiday",
+    "vacation"
    ],
    [
-    "next week"
+    "next week",
+    "the coming week",
+    "next week's",
+    "during next week",
+    "for next week"
    ]
   ],
   "model": "Yes, I would like to request some leave next week.",
@@ -106690,8 +107982,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: A Phone Call with a Customer",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: مكالمة هاتفية مع عميل",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Hello, I am calling about my order.",
   "promptAr": "رحّب به واسأل عن رقم الطلب",
@@ -106705,18 +107997,34 @@
   "keywordGroups": [
    [
     "hello",
-    "hi"
+    "hi",
+    "good morning",
+    "good afternoon",
+    "welcome",
+    "hello there"
    ],
    [
     "thank you for calling",
-    "thanks for calling"
+    "thanks for calling",
+    "thanks for your call",
+    "thank you for your call",
+    "thanks for phoning",
+    "appreciate your call"
    ],
    [
     "order number",
-    "order"
+    "order",
+    "order reference",
+    "reference number",
+    "number of your order",
+    "your order"
    ],
    [
-    "please"
+    "please",
+    "could you",
+    "can you",
+    "would you",
+    "if you don't mind"
    ]
   ],
   "model": "Hello, thank you for calling. Can I have your order number, please?",
@@ -106729,8 +108037,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Your Opinion on Online Learning",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: رأيك في التعلم عبر الإنترنت",
-  "cefr": "A2",
-  "difficulty": "easy",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Hi! Do you prefer learning online or in a classroom?",
   "promptAr": "قل إنك تفضل التعلم عبر الإنترنت لأنه مريح، أو تفضل الفصل الدراسي",
@@ -106745,19 +108053,40 @@
     "prefer",
     "like",
     "love",
-    "choose"
+    "choose",
+    "i'd rather",
+    "rather",
+    "favour",
+    "favor"
    ],
    [
     "online",
     "internet",
     "at home",
-    "on my computer"
+    "on my computer",
+    "on the internet",
+    "remotely",
+    "from home",
+    "in a classroom",
+    "face to face",
+    "classroom",
+    "in class",
+    "at school",
+    "face-to-face"
    ],
    [
     "comfortable",
     "easy",
     "convenient",
-    "relaxing"
+    "relaxing",
+    "flexible",
+    "at my own pace",
+    "no travel",
+    "focus better",
+    "ask questions",
+    "see my teacher",
+    "more disciplined",
+    "ask the teacher"
    ]
   ],
   "model": "I prefer learning online because it is comfortable and I can study at home.",
@@ -106786,18 +108115,30 @@
     "good idea",
     "great idea",
     "i think",
-    "in my opinion"
+    "in my opinion",
+    "sounds great",
+    "excellent idea",
+    "sounds good",
+    "i agree"
    ],
    [
     "saves",
     "save",
-    "saving"
+    "saving",
+    "saving us",
+    "cut",
+    "reduce",
+    "saves us"
    ],
    [
     "time",
     "money",
     "travel",
-    "transport"
+    "transport",
+    "commuting",
+    "commute",
+    "transport costs",
+    "travel costs"
    ]
   ],
   "model": "I think it is a good idea because it saves time and money.",
@@ -106826,19 +108167,31 @@
     "partly agree",
     "agree",
     "disagree",
-    "in my opinion"
+    "in my opinion",
+    "partially agree",
+    "agree to some extent",
+    "agree in part",
+    "partly"
    ],
    [
     "waste time",
     "addictive",
     "distracting",
     "false news",
-    "fake news"
+    "fake news",
+    "wastes time",
+    "misinformation",
+    "spreads lies",
+    "harms mental health"
    ],
    [
     "time",
     "news",
-    "information"
+    "information",
+    "attention",
+    "mental health",
+    "misinformation",
+    "privacy"
    ]
   ],
   "model": "I partly agree, because it can waste a lot of time and spread false news.",
@@ -106868,22 +108221,38 @@
     "next year",
     "plan",
     "going to",
-    "want to"
+    "want to",
+    "i plan to",
+    "i intend to",
+    "my plan is",
+    "i'm planning to"
    ],
    [
     "learn english",
     "study english",
-    "improve my english"
+    "improve my english",
+    "learn the language",
+    "improve my english skills",
+    "study the language",
+    "english classes"
    ],
    [
     "travel",
     "visit",
-    "go to"
+    "go to",
+    "go abroad",
+    "travel abroad",
+    "take a trip",
+    "journey"
    ],
    [
     "country",
     "city",
-    "place"
+    "place",
+    "abroad",
+    "new places",
+    "another country",
+    "overseas"
    ]
   ],
   "model": "Next year, I plan to learn English and travel to a new country.",
@@ -106913,23 +108282,39 @@
     "let's",
     "suggest",
     "how about",
-    "we could"
+    "we could",
+    "why don't we",
+    "what about",
+    "i recommend",
+    "we should"
    ],
    [
     "coastal",
     "beach",
     "sea",
-    "seaside"
+    "seaside",
+    "by the sea",
+    "on the coast",
+    "beach town",
+    "coastal town"
    ],
    [
     "city",
     "town",
-    "place"
+    "place",
+    "destination",
+    "spot",
+    "location",
+    "resort"
    ],
    [
     "love",
     "like",
-    "enjoy"
+    "enjoy",
+    "beautiful beaches",
+    "great weather",
+    "we can swim",
+    "fresh seafood"
    ]
   ],
   "model": "Let's go to a coastal city because we both love the sea.",
@@ -106957,24 +108342,40 @@
   "keywordGroups": [
    [
     "five years",
-    "in the future"
+    "in the future",
+    "in 5 years",
+    "five years from now",
+    "by then",
+    "in five years' time"
    ],
    [
     "see myself",
     "hope to be",
-    "plan to be"
+    "plan to be",
+    "i hope to",
+    "i aim to be",
+    "i expect to be",
+    "my goal is to be"
    ],
    [
     "leadership",
     "manager",
     "senior",
-    "leading"
+    "leading",
+    "in charge",
+    "team leader",
+    "director",
+    "head of"
    ],
    [
     "role",
     "position",
     "job",
-    "field"
+    "field",
+    "leadership role",
+    "senior position",
+    "management role",
+    "my industry"
    ]
   ],
   "model": "In five years, I see myself in a leadership role in my field.",
@@ -107004,13 +108405,21 @@
     "favourite",
     "favorite",
     "liked",
-    "loved"
+    "loved",
+    "favourite game",
+    "favorite game",
+    "best game",
+    "i loved playing"
    ],
    [
     "football",
     "soccer",
     "hide and seek",
-    "game"
+    "game",
+    "hide-and-seek",
+    "tag",
+    "marbles",
+    "video games"
    ],
    [
     "cousins",
@@ -107018,12 +108427,20 @@
     "brothers",
     "sisters",
     "neighbours",
-    "neighbors"
+    "neighbors",
+    "my cousins",
+    "neighbourhood kids",
+    "neighborhood kids",
+    "classmates"
    ],
    [
     "every day",
     "often",
-    "after school"
+    "after school",
+    "all the time",
+    "most days",
+    "in the evenings",
+    "at weekends"
    ]
   ],
   "model": "My favourite game was football, and I played with my cousins every day.",
@@ -107045,8 +108462,7 @@
   "keywords": [
    "last summer",
    "travelled",
-   "malaysia",
-   "brother"
+   "malaysia"
   ],
   "keywordGroups": [
    [
@@ -107054,13 +108470,32 @@
     "last year",
     "two years ago",
     "in 2023",
-    "in 2024"
+    "in 2024",
+    "a few years ago",
+    "in 2019",
+    "in 2022",
+    "in 2025",
+    "last winter",
+    "last spring",
+    "last autumn",
+    "last month",
+    "in 2018",
+    "in 2020",
+    "in 2021",
+    "in 2026",
+    "three years ago",
+    "a year ago",
+    "when i was younger"
    ],
    [
     "travelled",
     "traveled",
     "went",
-    "visited"
+    "visited",
+    "took a trip to",
+    "flew to",
+    "journeyed to",
+    "holidayed in"
    ],
    [
     "malaysia",
@@ -107068,14 +108503,37 @@
     "egypt",
     "thailand",
     "england",
-    "australia"
-   ],
-   [
-    "brother",
-    "sister",
-    "family",
-    "friends",
-    "alone"
+    "australia",
+    "japan",
+    "italy",
+    "spain",
+    "france",
+    "greece",
+    "germany",
+    "china",
+    "india",
+    "saudi arabia",
+    "the uae",
+    "dubai",
+    "morocco",
+    "tunisia",
+    "jordan",
+    "lebanon",
+    "kuwait",
+    "qatar",
+    "canada",
+    "america",
+    "the usa",
+    "new zealand",
+    "singapore",
+    "korea",
+    "vietnam",
+    "indonesia",
+    "the mountains",
+    "the seaside",
+    "the countryside",
+    "a small village",
+    "another city"
    ]
   ],
   "model": "Last summer, I travelled to Malaysia with my brother, and it was unforgettable.",
@@ -107104,7 +108562,11 @@
    [
     "first job",
     "job",
-    "worked"
+    "worked",
+    "my first job",
+    "first worked",
+    "started working",
+    "first role"
    ],
    [
     "shop",
@@ -107112,17 +108574,29 @@
     "restaurant",
     "office",
     "factory",
-    "cafe"
+    "cafe",
+    "school",
+    "hospital",
+    "company",
+    "supermarket"
    ],
    [
     "helped",
     "served",
-    "assisted"
+    "assisted",
+    "taught",
+    "sold",
+    "cooked",
+    "worked with"
    ],
    [
     "customers",
     "products",
-    "clients"
+    "clients",
+    "students",
+    "patients",
+    "people",
+    "food"
    ]
   ],
   "model": "My first job was in a small shop, where I helped customers and arranged products.",
@@ -107151,24 +108625,77 @@
    [
     "moved",
     "new country",
-    "new city"
+    "new city",
+    "relocated",
+    "emigrated",
+    "left my country",
+    "arrived in",
+    "lost my job",
+    "was ill",
+    "was sick",
+    "had an accident",
+    "went through",
+    "a difficult period",
+    "a hard time",
+    "my father died",
+    "my mother died",
+    "failed my exams",
+    "started a new job"
    ],
    [
     "no job",
     "unemployed",
-    "without work"
+    "without work",
+    "jobless",
+    "couldn't find work",
+    "out of work",
+    "no work",
+    "no money",
+    "stressed",
+    "worried",
+    "under pressure",
+    "could not pay",
+    "in debt",
+    "no income",
+    "very ill",
+    "in hospital"
    ],
    [
     "friends",
     "alone",
-    "lonely"
+    "lonely",
+    "few friends",
+    "no friends",
+    "isolated",
+    "on my own",
+    "no one to help",
+    "far from family",
+    "missed my family",
+    "felt alone",
+    "nobody knew me",
+    "without my family",
+    "hardly any friends",
+    "no job few friends",
+    "had no job",
+    "few friends and"
    ],
    [
     "english was weak",
     "weak english",
     "english",
     "language",
-    "difficult"
+    "difficult",
+    "language barrier",
+    "couldn't speak",
+    "poor english",
+    "struggled with the language",
+    "struggled",
+    "it was hard",
+    "very difficult",
+    "kept going",
+    "did not give up",
+    "learned a lot",
+    "slowly got better"
    ]
   ],
   "model": "When I moved to a new country, I had no job, few friends, and my English was weak.",
@@ -107196,19 +108723,31 @@
    [
     "excuse me",
     "sorry",
-    "i'm afraid"
+    "i'm afraid",
+    "excuse me waiter",
+    "pardon me",
+    "sorry to bother you",
+    "i'm sorry but"
    ],
    [
     "food",
     "meal",
     "soup",
     "chicken",
-    "rice"
+    "rice",
+    "dish",
+    "dinner",
+    "lunch",
+    "plate"
    ],
    [
     "cold",
     "not hot",
-    "warm"
+    "warm",
+    "gone cold",
+    "stone cold",
+    "lukewarm",
+    "not warm enough"
    ]
   ],
   "model": "Excuse me, I'm afraid my food is cold.",
@@ -107236,7 +108775,11 @@
   "keywordGroups": [
    [
     "bought",
-    "purchased"
+    "purchased",
+    "i bought",
+    "got",
+    "picked up",
+    "purchased yesterday"
    ],
    [
     "headphones",
@@ -107244,18 +108787,30 @@
     "watch",
     "shoes",
     "jacket",
-    "kettle"
+    "kettle",
+    "earbuds",
+    "earphones",
+    "headset",
+    "these headphones"
    ],
    [
     "yesterday",
     "last week",
-    "two days ago"
+    "two days ago",
+    "yesterday afternoon",
+    "yesterday morning",
+    "just yesterday",
+    "the other day"
    ],
    [
     "don't work",
     "not working",
     "broken",
-    "faulty"
+    "faulty",
+    "stopped working",
+    "won't turn on",
+    "not working properly",
+    "are faulty"
    ]
   ],
   "model": "Hello, I bought these headphones yesterday, but they don't work.",
@@ -107284,22 +108839,38 @@
    [
     "water leak",
     "leak",
-    "leaking"
+    "leaking",
+    "leaking water",
+    "water is leaking",
+    "burst pipe",
+    "dripping tap"
    ],
    [
     "bathroom",
     "kitchen",
-    "bedroom"
+    "bedroom",
+    "the bathroom",
+    "bathroom ceiling",
+    "bathroom floor",
+    "in the bathroom"
    ],
    [
     "floor",
     "wall",
-    "ceiling"
+    "ceiling",
+    "tiles",
+    "ground",
+    "bathroom floor",
+    "floorboards"
    ],
    [
     "wet",
     "water",
-    "dripping"
+    "dripping",
+    "soaked",
+    "damp",
+    "puddles",
+    "flooding"
    ]
   ],
   "model": "There is a water leak in the bathroom, and the floor is always wet.",
@@ -107327,23 +108898,49 @@
   "keywordGroups": [
    [
     "flight",
-    "plane"
+    "plane",
+    "my flight",
+    "the flight",
+    "our flight",
+    "flight yesterday"
    ],
    [
     "cancelled",
-    "canceled"
+    "canceled",
+    "was cancelled",
+    "was canceled",
+    "got cancelled",
+    "was called off"
    ],
    [
     "yesterday",
     "last night",
-    "this morning"
+    "this morning",
+    "yesterday evening",
+    "yesterday afternoon",
+    "earlier today",
+    "last evening",
+    "cancelled yesterday",
+    "canceled yesterday",
+    "flight was cancelled",
+    "was cancelled"
    ],
    [
     "without notice",
     "no notice",
     "without warning",
     "notice",
-    "warning"
+    "warning",
+    "without any notice",
+    "with no warning",
+    "without prior notice",
+    "without being told",
+    "without any advance notice",
+    "without advance notice",
+    "no advance notice",
+    "nobody told me",
+    "without telling me",
+    "no warning at all"
    ]
   ],
   "model": "My flight was cancelled yesterday without any advance notice.",
@@ -107372,22 +108969,38 @@
    [
     "welcome",
     "hello",
-    "hi"
+    "hi",
+    "welcome to",
+    "nice to see you",
+    "pleased to meet you",
+    "great to meet you"
    ],
    [
     "building",
     "neighbourhood",
     "neighborhood",
-    "area"
+    "area",
+    "next door",
+    "the neighbourhood",
+    "our building",
+    "the area"
    ],
    [
     "glad",
     "happy",
-    "nice"
+    "nice",
+    "pleased",
+    "delighted",
+    "great",
+    "lovely"
    ],
    [
     "meet you",
-    "to meet you"
+    "to meet you",
+    "meeting you",
+    "to meet you too",
+    "meet you too",
+    "making your acquaintance"
    ]
   ],
   "model": "Welcome to the building, Emma! I'm glad to meet you.",
@@ -107417,17 +109030,29 @@
     "colleagues",
     "university",
     "school",
-    "friends"
+    "friends",
+    "same office",
+    "same company",
+    "met at work",
+    "met at university"
    ],
    [
     "together",
     "colleagues",
-    "classmates"
+    "classmates",
+    "workmates",
+    "coworkers",
+    "co-workers",
+    "study together"
    ],
    [
     "two years",
     "years",
-    "long time"
+    "long time",
+    "a couple of years",
+    "since university",
+    "for ages",
+    "a few years"
    ]
   ],
   "model": "We work together. We have been colleagues for two years.",
@@ -107459,20 +109084,36 @@
     "christmas",
     "new year",
     "celebration",
-    "festival"
+    "festival",
+    "eid al-fitr",
+    "eid al-adha",
+    "diwali",
+    "lunar new year"
    ],
    [
     "important",
-    "special"
+    "special",
+    "most important",
+    "very special",
+    "means a lot",
+    "biggest celebration"
    ],
    [
     "visit",
     "gather with",
-    "see"
+    "see",
+    "pray together",
+    "cook together",
+    "share meals",
+    "exchange gifts"
    ],
    [
     "family",
-    "relatives"
+    "relatives",
+    "loved ones",
+    "whole family",
+    "extended family",
+    "friends and family"
    ]
   ],
   "model": "Eid is very important to us. We visit family, share special food, and give gifts to children.",
@@ -107502,21 +109143,44 @@
     "not completely",
     "not yet",
     "almost",
-    "a little"
+    "a little",
+    "not quite",
+    "not really",
+    "not fully",
+    "still preparing"
    ],
    [
     "revise",
     "review",
-    "study"
+    "study",
+    "go over",
+    "brush up on",
+    "practise",
+    "practice",
+    "need to revise",
+    "revise grammar",
+    "review grammar",
+    "study grammar"
    ],
    [
     "grammar",
     "vocabulary",
-    "words"
+    "words",
+    "grammar rules",
+    "verb tenses",
+    "vocabulary list",
+    "new words",
+    "grammar and vocabulary"
    ],
    [
     "need to",
-    "have to"
+    "have to",
+    "still need to",
+    "want to",
+    "should",
+    "must",
+    "must revise",
+    "i need"
    ]
   ],
   "model": "Not completely. I need to revise grammar and vocabulary.",
@@ -107545,23 +109209,43 @@
    [
     "goal",
     "aim",
-    "want"
+    "want",
+    "main goal",
+    "my aim",
+    "i hope",
+    "objective"
    ],
    [
     "use english",
     "speak english",
-    "learn english"
+    "learn english",
+    "speak it",
+    "use it",
+    "communicate in english",
+    "english at work"
    ],
    [
     "confidently",
     "fluently",
-    "well"
+    "well",
+    "work",
+    "travel",
+    "study",
+    "university",
+    "with confidence",
+    "without fear",
+    "easily",
+    "comfortably"
    ],
    [
     "work",
     "travel",
     "study",
-    "university"
+    "university",
+    "my job",
+    "abroad",
+    "career",
+    "travelling"
    ]
   ],
   "model": "My main goal is to use English confidently at work.",
@@ -107589,24 +109273,40 @@
   "keywordGroups": [
    [
     "university",
-    "college"
+    "college",
+    "your university",
+    "this university",
+    "institution",
+    "your institution"
    ],
    [
     "excellent",
     "strong",
     "great",
-    "good"
+    "good",
+    "outstanding",
+    "top",
+    "highly regarded",
+    "renowned"
    ],
    [
     "reputation",
     "programme",
     "program",
-    "course"
+    "course",
+    "reputation for",
+    "degree programme",
+    "degree program",
+    "courses"
    ],
    [
     "field",
     "subject",
-    "area"
+    "area",
+    "my subject area",
+    "my discipline",
+    "my chosen field",
+    "area of study"
    ]
   ],
   "model": "Your university has an excellent reputation and a strong programme in my field.",
@@ -107635,23 +109335,39 @@
    [
     "yes",
     "i am",
-    "looking for"
+    "looking for",
+    "yeah",
+    "yep",
+    "that's right",
+    "i do"
    ],
    [
     "old phone",
-    "phone"
+    "phone",
+    "current phone",
+    "this phone",
+    "my phone",
+    "present phone"
    ],
    [
     "slow",
     "broken",
-    "old"
+    "old",
+    "very slow",
+    "freezes",
+    "laggy",
+    "keeps freezing"
    ],
    [
     "battery is weak",
     "weak battery",
     "battery",
     "doesn't last",
-    "dies quickly"
+    "dies quickly",
+    "battery drains",
+    "battery is poor",
+    "poor battery",
+    "battery doesn't last"
    ]
   ],
   "model": "Yes, my old phone is slow and the battery is weak.",
@@ -107679,19 +109395,31 @@
    [
     "yes",
     "use it",
-    "i use"
+    "i use",
+    "yeah",
+    "i do use it",
+    "every day",
+    "all the time"
    ],
    [
     "translation",
     "translate",
     "writing",
-    "emails"
+    "emails",
+    "translating",
+    "drafting emails",
+    "writing texts",
+    "checking grammar"
    ],
    [
     "learning",
     "studying",
     "english",
-    "work"
+    "work",
+    "practising english",
+    "practicing english",
+    "studying english",
+    "learning new words"
    ]
   ],
   "model": "Yes, I use it for translation, writing emails, and learning English.",
@@ -107719,23 +109447,39 @@
   "keywordGroups": [
    [
     "concerned",
-    "worried"
+    "worried",
+    "anxious",
+    "uneasy",
+    "bothered",
+    "concerned about"
    ],
    [
     "quite",
     "very",
-    "really"
+    "really",
+    "somewhat",
+    "fairly",
+    "a bit",
+    "rather"
    ],
    [
     "hearing",
     "heard",
-    "reading"
+    "reading",
+    "after hearing",
+    "since hearing",
+    "after reading",
+    "following reports"
    ],
    [
     "data leaks",
     "data leak",
     "hackers",
-    "breaches"
+    "breaches",
+    "data breaches",
+    "leaked data",
+    "personal data",
+    "privacy breaches"
    ]
   ],
   "model": "I'm quite concerned, especially after hearing about recent data leaks.",
@@ -107764,20 +109508,36 @@
    [
     "yes",
     "would love",
-    "love to"
+    "love to",
+    "sure",
+    "of course",
+    "i'd love to",
+    "count me in"
    ],
    [
     "join",
     "help",
-    "come"
+    "come",
+    "join you",
+    "come along",
+    "take part",
+    "be there"
    ],
    [
     "what time",
-    "when"
+    "when",
+    "at what time",
+    "what time do",
+    "when do we",
+    "when should i"
    ],
    [
     "start",
-    "meet"
+    "meet",
+    "begin",
+    "meeting",
+    "get there",
+    "arrive"
    ]
   ],
   "model": "Yes, I would love to join. What time do we start?",
@@ -107797,31 +109557,35 @@
   "promptAr": "اذكر موجات الحر أو نقص الماء أو الفيضانات",
   "character": "Dr Silva, an environmental scientist",
   "keywords": [
-   "hotter",
-   "summers",
-   "water shortages",
-   "floods"
+   "heatwaves",
+   "climate"
   ],
   "keywordGroups": [
    [
-    "hotter",
-    "heat",
     "heatwaves",
-    "heat waves"
-   ],
-   [
-    "summers",
-    "weather"
-   ],
-   [
+    "heat waves",
+    "heatwave",
+    "extreme heat",
+    "hotter summers",
     "water shortages",
+    "water shortage",
     "drought",
-    "less rain"
-   ],
-   [
     "floods",
     "flooding",
-    "severe"
+    "severe floods",
+    "less rain",
+    "rising temperatures"
+   ],
+   [
+    "climate",
+    "weather",
+    "summers",
+    "we face",
+    "experiencing",
+    "getting worse",
+    "more common",
+    "every year",
+    "in my country"
    ]
   ],
   "model": "We face hotter summers, water shortages, and occasional severe floods.",
@@ -107850,18 +109614,33 @@
     "love this neighbourhood",
     "like this neighbourhood",
     "love living here",
-    "like living here"
+    "like living here",
+    "i love it here",
+    "i really like it here",
+    "i enjoy living here",
+    "it's a lovely neighbourhood",
+    "i'm happy living here"
    ],
    [
     "quiet",
     "peaceful",
-    "calm"
+    "calm",
+    "very quiet",
+    "nice and quiet",
+    "tranquil",
+    "not noisy",
+    "peace and quiet"
    ],
    [
     "near the market",
     "close to the market",
     "near the shops",
-    "close to the shops"
+    "close to the shops",
+    "near a market",
+    "close to a market",
+    "market is nearby",
+    "shops nearby",
+    "the market is close"
    ]
   ],
   "model": "Yes, I love this neighbourhood because it is quiet and near the market.",
@@ -107889,16 +109668,29 @@
    [
     "cook at home",
     "cook meals at home",
-    "make food at home"
+    "make food at home",
+    "prepare meals at home",
+    "make meals at home",
+    "cook for myself at home",
+    "do my own cooking",
+    "cook my own meals"
    ],
    [
     "four times",
-    "4 times"
+    "4 times",
+    "four times weekly",
+    "four days a week",
+    "four evenings a week",
+    "4 days a week"
    ],
    [
     "a week",
     "every week",
-    "each week"
+    "each week",
+    "weekly",
+    "in a week",
+    "per week",
+    "over a week"
    ]
   ],
   "model": "Yes, I cook at home four times a week.",
@@ -107909,8 +109701,8 @@
   "category": "ai-chat",
   "section": "Speaking",
   "type": "AI Chat & Correction",
-  "titleEn": "AI chat: Your Bedroom and Desk",
-  "titleAr": "دردشة وتصحيح مع مساعد ذكي: غرفة نومك ومكتبك",
+  "titleEn": "AI chat: Your Bedroom",
+  "titleAr": "دردشة وتصحيح مع مساعد ذكي: غرفة نومك",
   "cefr": "A2",
   "difficulty": "easy",
   "skill": "Speaking",
@@ -107926,16 +109718,35 @@
    [
     "small bedroom",
     "bedroom is small",
-    "small room"
+    "small room",
+    "my room is small",
+    "bedroom is quite small",
+    "it's a small bedroom",
+    "my bedroom is not big",
+    "quite small",
+    "it is small",
+    "it's small",
+    "small but bright",
+    "small but"
    ],
    [
     "bright",
     "full of light",
-    "sunny"
+    "sunny",
+    "lots of light",
+    "very light",
+    "light and airy",
+    "well lit",
+    "filled with light"
    ],
    [
     "big window",
-    "large window"
+    "large window",
+    "huge window",
+    "wide window",
+    "big windows",
+    "large windows",
+    "window is big"
    ]
   ],
   "model": "My bedroom is small but bright, with a big window.",
@@ -107963,16 +109774,30 @@
    [
     "buy groceries",
     "do the grocery shopping",
-    "shop for groceries"
+    "shop for groceries",
+    "buy my groceries",
+    "get my groceries",
+    "do my grocery shopping",
+    "get the shopping in",
+    "buy the groceries"
    ],
    [
     "on Saturday",
-    "on Saturdays"
+    "on Saturdays",
+    "on a saturday",
+    "saturdays",
+    "every saturday",
+    "saturday mornings"
    ],
    [
     "less crowded",
     "not crowded",
-    "quieter"
+    "quieter",
+    "less busy",
+    "not as busy",
+    "not too busy",
+    "fewer people",
+    "not so crowded"
    ]
   ],
   "model": "I buy groceries on Saturday because the market is less crowded.",
@@ -107999,17 +109824,32 @@
   "keywordGroups": [
    [
     "by train",
-    "take the train"
+    "take the train",
+    "catch the train",
+    "get the train",
+    "travel by train",
+    "train to work",
+    "commute by train"
    ],
    [
     "faster than driving",
     "faster than the car",
-    "quicker than driving"
+    "quicker than driving",
+    "faster than a car",
+    "quicker than the car",
+    "faster than driving a car",
+    "beats driving",
+    "quicker than a car"
    ],
    [
     "go to work",
     "get to work",
-    "travel to work"
+    "travel to work",
+    "commute to work",
+    "go into work",
+    "get into work",
+    "head to work",
+    "my commute"
    ]
   ],
   "model": "I go to work by train because it is faster than driving.",
@@ -108037,15 +109877,28 @@
    [
     "wash clothes",
     "do the laundry",
-    "wash my clothes"
+    "wash my clothes",
+    "do the washing",
+    "wash the clothes",
+    "laundry",
+    "washing clothes",
+    "put the washing on"
    ],
    [
     "clean the bathroom",
-    "cleaning the bathroom"
+    "cleaning the bathroom",
+    "scrub the bathroom",
+    "clean my bathroom",
+    "tidy the bathroom",
+    "bathroom cleaning"
    ],
    [
     "water the plants",
-    "watering the plants"
+    "watering the plants",
+    "water my plants",
+    "watering my plants",
+    "give the plants water",
+    "water all the plants"
    ]
   ],
   "model": "At the weekend I wash clothes, clean the bathroom and water the plants.",
@@ -108072,16 +109925,30 @@
   "keywordGroups": [
    [
     "three hours",
-    "3 hours"
+    "3 hours",
+    "around three hours",
+    "about 3 hours",
+    "roughly three hours",
+    "three hours or so",
+    "nearly three hours"
    ],
    [
     "a day",
     "every day",
-    "per day"
+    "per day",
+    "daily",
+    "each day",
+    "in a day",
+    "every single day"
    ],
    [
     "on my phone",
-    "using my phone"
+    "using my phone",
+    "on the phone",
+    "on my mobile",
+    "using my mobile",
+    "scrolling on my phone",
+    "looking at my phone"
    ]
   ],
   "model": "I spend about three hours a day on my phone.",
@@ -108109,16 +109976,31 @@
    [
     "go to bed at eleven",
     "go to bed at 11",
-    "sleep at eleven"
+    "sleep at eleven",
+    "in bed by eleven",
+    "go to sleep at eleven",
+    "bed at eleven",
+    "sleep at 11",
+    "go to bed around eleven"
    ],
    [
     "wake up at seven",
     "wake up at 7",
-    "get up at seven"
+    "get up at seven",
+    "wake at seven",
+    "get up at 7",
+    "wake up around seven",
+    "up at seven",
+    "wake at 7"
    ],
    [
     "usually",
-    "normally"
+    "normally",
+    "generally",
+    "most days",
+    "most nights",
+    "as a rule",
+    "typically"
    ]
   ],
   "model": "I usually go to bed at eleven and wake up at seven.",
@@ -108145,17 +110027,31 @@
   "keywordGroups": [
    [
     "eat breakfast",
-    "have breakfast"
+    "have breakfast",
+    "eat my breakfast",
+    "have my breakfast",
+    "eat breakfast in the morning",
+    "breakfast every morning",
+    "never skip breakfast"
    ],
    [
     "every day",
     "daily",
-    "each day"
+    "each day",
+    "every morning",
+    "each morning",
+    "every single day",
+    "without fail"
    ],
    [
     "gives me energy",
     "give me energy",
-    "gives energy"
+    "gives energy",
+    "gives me lots of energy",
+    "keeps me going",
+    "gives me strength",
+    "helps me start the day",
+    "more energy"
    ]
   ],
   "model": "Yes, I eat breakfast every day because it gives me energy.",
@@ -108182,16 +110078,30 @@
   "keywordGroups": [
    [
     "small balcony",
-    "little balcony"
+    "little balcony",
+    "tiny balcony",
+    "balcony is small",
+    "my balcony is small",
+    "not a big balcony"
    ],
    [
     "full of plants",
     "with many plants",
-    "lots of plants"
+    "lots of plants",
+    "covered in plants",
+    "filled with plants",
+    "many plants",
+    "plants everywhere",
+    "full of green plants"
    ],
    [
     "I have",
-    "we have"
+    "we have",
+    "i've got",
+    "we've got",
+    "there is",
+    "there's",
+    "my balcony"
    ]
   ],
   "model": "I have a small balcony full of plants.",
@@ -108219,15 +110129,30 @@
    [
     "get on well",
     "get along well",
-    "have a good relationship"
+    "have a good relationship",
+    "we get on well",
+    "get along with my neighbours",
+    "get on with my neighbours",
+    "friendly with my neighbours",
+    "we are friendly"
    ],
    [
     "greet each other",
-    "say hello"
+    "say hello",
+    "say hi to each other",
+    "exchange greetings",
+    "wave to each other",
+    "chat when we meet",
+    "say hello to each other"
    ],
    [
     "help each other",
-    "help one another"
+    "help one another",
+    "lend each other a hand",
+    "help out",
+    "support each other",
+    "do favours for each other",
+    "help when needed"
    ]
   ],
   "model": "I get on well with my neighbours; we greet each other and sometimes help each other.",
@@ -108254,17 +110179,32 @@
   "keywordGroups": [
    [
     "cooking at home",
-    "cook at home"
+    "cook at home",
+    "cook my own meals",
+    "make meals at home",
+    "prepare food at home",
+    "eat at home",
+    "home cooking"
    ],
    [
     "turning off",
     "switching off",
-    "turn off"
+    "turn off",
+    "switch off",
+    "turn lights off",
+    "switch lights off",
+    "turning lights off",
+    "switching lights off"
    ],
    [
     "unnecessary lights",
     "lights I do not need",
-    "extra lights"
+    "extra lights",
+    "lights i don't need",
+    "lights not in use",
+    "unneeded lights",
+    "lights in empty rooms",
+    "any lights i am not using"
    ]
   ],
   "model": "I save money by cooking at home and turning off unnecessary lights.",
@@ -108291,15 +110231,29 @@
   "keywordGroups": [
    [
     "light cleaning",
-    "clean a little"
+    "clean a little",
+    "a quick clean",
+    "tidy up a little",
+    "clean lightly",
+    "light tidy",
+    "a little cleaning"
    ],
    [
     "daily",
-    "every day"
+    "every day",
+    "each day",
+    "every single day",
+    "day to day",
+    "on a daily basis"
    ],
    [
     "deep clean",
-    "thorough clean"
+    "thorough clean",
+    "deep cleaning",
+    "thorough cleaning",
+    "clean thoroughly",
+    "big clean",
+    "proper clean"
    ]
   ],
   "model": "I do light cleaning daily and a deep clean on Saturday.",
@@ -108326,17 +110280,32 @@
   "keywordGroups": [
    [
     "living room",
-    "sitting room"
+    "sitting room",
+    "lounge room",
+    "front room",
+    "living area",
+    "main room",
+    "lounge"
    ],
    [
     "spacious",
     "roomy",
-    "large"
+    "large",
+    "very spacious",
+    "lots of space",
+    "big and spacious",
+    "wide open",
+    "generous size"
    ],
    [
     "sunny",
     "full of sunlight",
-    "bright"
+    "bright",
+    "lots of sunlight",
+    "sunlight all day",
+    "very bright",
+    "sun-filled",
+    "gets lots of sun"
    ]
   ],
   "model": "The living room is my favourite because it is spacious and sunny.",
@@ -108364,15 +110333,29 @@
    [
     "about an hour",
     "around an hour",
-    "roughly an hour"
+    "roughly an hour",
+    "about one hour",
+    "around one hour",
+    "an hour or so",
+    "roughly one hour",
+    "about 60 minutes"
    ],
    [
     "in the evening",
-    "at night"
+    "at night",
+    "in the evenings",
+    "each evening",
+    "evenings",
+    "every evening"
    ],
    [
     "after dinner",
-    "after supper"
+    "after supper",
+    "after eating dinner",
+    "after my evening meal",
+    "once dinner is over",
+    "after we eat",
+    "after the evening meal"
    ]
   ],
   "model": "I watch about an hour of TV in the evening after dinner.",
@@ -108399,19 +110382,34 @@
   "keywordGroups": [
    [
     "historical novels",
-    "history novels"
+    "history novels",
+    "historical fiction",
+    "history books",
+    "novels about history",
+    "historical stories",
+    "books about history"
    ],
    [
     "self-development books",
-    "personal development books"
+    "personal development books",
+    "self-help books",
+    "self improvement books",
+    "books on personal growth",
+    "personal growth books",
+    "self-development titles"
    ],
    [
     "like reading",
     "enjoy reading",
-    "love reading"
+    "love reading",
+    "i am into reading",
+    "reading is my hobby",
+    "i love to read",
+    "i enjoy books",
+    "keen reader"
    ]
   ],
-  "model": "I like reading historical novels and self-development books.",
+  "model": "I like reading historical novels and self-help books.",
   "time": "2 دقيقة"
  },
  {
@@ -108435,17 +110433,31 @@
   "keywordGroups": [
    [
     "classical Arabic music",
-    "Arabic classical music"
+    "Arabic classical music",
+    "classic arabic music",
+    "traditional arabic music",
+    "old arabic songs",
+    "arabic classics",
+    "classical music from the arab world"
    ],
    [
     "calm jazz",
     "quiet jazz",
-    "soft jazz"
+    "soft jazz",
+    "smooth jazz",
+    "mellow jazz",
+    "relaxing jazz",
+    "gentle jazz",
+    "easy jazz"
    ],
    [
     "in the evening",
     "in the evenings",
-    "at night"
+    "at night",
+    "each evening",
+    "every evening",
+    "evenings",
+    "after dark"
    ]
   ],
   "model": "At home in the evening I listen to classical Arabic music and calm jazz.",
@@ -108472,15 +110484,30 @@
   "keywordGroups": [
    [
     "grey cat",
-    "gray cat"
+    "gray cat",
+    "gray kitty",
+    "little grey cat",
+    "cat is grey",
+    "cat is gray",
+    "grey kitty"
    ],
    [
     "called Lulu",
-    "named Lulu"
+    "named Lulu",
+    "her name is lulu",
+    "she is called lulu",
+    "lulu is her name",
+    "named her lulu",
+    "we call her lulu"
    ],
    [
     "for three years",
-    "for 3 years"
+    "for 3 years",
+    "three years now",
+    "since three years ago",
+    "for the past three years",
+    "3 years now",
+    "over the last three years"
    ]
   ],
   "model": "I have had a grey cat called Lulu for three years.",
@@ -108507,16 +110534,30 @@
   "keywordGroups": [
    [
     "hot and dry",
-    "hot, dry"
+    "hot, dry",
+    "hot and very dry",
+    "summers are hot",
+    "hot summers",
+    "dry summers",
+    "very hot in summer"
    ],
    [
     "in summer",
-    "in the summer"
+    "in the summer",
+    "during summer",
+    "in summertime",
+    "over the summer",
+    "summertime"
    ],
    [
     "mild in winter",
     "mild winters",
-    "gentle in winter"
+    "gentle in winter",
+    "mild during winter",
+    "winters are mild",
+    "not too cold in winter",
+    "winter is mild",
+    "pleasant in winter"
    ]
   ],
   "model": "The weather is hot and dry in summer and mild in winter.",
@@ -108544,15 +110585,33 @@
    [
     "spring most",
     "spring the most",
-    "favourite season is spring"
+    "favourite season is spring",
+    "spring is my favourite",
+    "my favourite season is spring",
+    "spring is my favorite season",
+    "my favourite is spring",
+    "i love spring",
+    "i prefer spring",
+    "favourite season is the spring"
    ],
    [
     "mild",
-    "pleasant"
+    "pleasant",
+    "not too hot or cold",
+    "gentle weather",
+    "comfortable weather",
+    "nice and mild",
+    "moderate"
    ],
    [
     "full of flowers",
-    "with many flowers"
+    "with many flowers",
+    "flowers everywhere",
+    "lots of flowers",
+    "flowers all around",
+    "blooming flowers",
+    "flowers in bloom",
+    "full of blossom"
    ]
   ],
   "model": "I like spring most because it is mild and full of flowers.",
@@ -108565,8 +110624,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Your Hometown",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: مدينتك الأصلية",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Tell me about your hometown.",
   "promptAr": "قل إن مدينتك متوسطة الحجم، مشهورة بسوقها القديم ونهرها.",
@@ -108580,16 +110639,31 @@
    [
     "medium-sized",
     "medium size",
-    "mid-sized"
+    "mid-sized",
+    "average-sized",
+    "not too big or small",
+    "medium in size",
+    "middle-sized",
+    "not big and not small"
    ],
    [
     "famous for its old market",
     "known for its old market",
-    "old market"
+    "old market",
+    "famous old market",
+    "well-known old market",
+    "historic market",
+    "ancient market",
+    "old bazaar"
    ],
    [
     "river",
-    "its river"
+    "its river",
+    "by a river",
+    "on a river",
+    "beautiful river",
+    "river running through it",
+    "a river flows through it"
    ]
   ],
   "model": "My hometown is medium-sized, famous for its old market and its river.",
@@ -108602,8 +110676,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Flat or House?",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: شقة أم بيت؟",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Do you prefer living in a flat or a house?",
   "promptAr": "قل إنك تفضل شقة الآن لأنها أسهل في الصيانة وأقرب إلى العمل.",
@@ -108616,15 +110690,30 @@
   "keywordGroups": [
    [
     "prefer a flat",
-    "prefer an apartment"
+    "prefer an apartment",
+    "prefer living in a flat",
+    "prefer flats",
+    "rather live in a flat",
+    "flat is better for me",
+    "choose a flat"
    ],
    [
     "easier to maintain",
-    "less maintenance"
+    "less maintenance",
+    "easier to look after",
+    "less upkeep",
+    "simple to maintain",
+    "not much maintenance",
+    "easy to maintain"
    ],
    [
     "closer to work",
-    "nearer to work"
+    "nearer to work",
+    "near my work",
+    "close to my job",
+    "nearer my workplace",
+    "short commute to work",
+    "closer to my workplace"
    ]
   ],
   "model": "I prefer a flat at the moment because it is easier to maintain and closer to work.",
@@ -108637,8 +110726,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Sharing a House",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: السكن المشترك",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "What is it like sharing a house?",
   "promptAr": "قل إن السكن المشترك ممتع واقتصادي إذا احترم الجميع القواعد.",
@@ -108651,15 +110740,30 @@
   "keywordGroups": [
    [
     "sharing a house",
-    "sharing a home"
+    "sharing a home",
+    "house sharing",
+    "sharing with others",
+    "living with housemates",
+    "shared house",
+    "house share"
    ],
    [
     "enjoyable and economical",
-    "fun and cheaper"
+    "fun and cheaper",
+    "enjoyable and cheaper",
+    "fun and economical",
+    "enjoyable and affordable",
+    "fun and affordable",
+    "enjoyable and saves money"
    ],
    [
     "respects the rules",
-    "follows the rules"
+    "follows the rules",
+    "everyone follows the rules",
+    "all respect the rules",
+    "people respect the rules",
+    "stick to the rules",
+    "obey the house rules"
    ]
   ],
   "model": "Sharing a house is enjoyable and economical if everyone respects the rules.",
@@ -108672,8 +110776,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Your Daily Budget",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: ميزانيتك اليومية",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Do you set a daily budget?",
   "promptAr": "قل إنك تحدد حدًا يوميًا للطعام والمواصلات وتلتزم به غالبًا.",
@@ -108686,15 +110790,30 @@
   "keywordGroups": [
    [
     "daily limit",
-    "daily budget"
+    "daily budget",
+    "daily spending limit",
+    "limit each day",
+    "budget for each day",
+    "set amount each day",
+    "daily cap"
    ],
    [
     "food and transport",
-    "food and travel"
+    "food and travel",
+    "food and transportation",
+    "meals and transport",
+    "food and commuting",
+    "eating and transport",
+    "food and bus fares"
    ],
    [
     "stick to it",
-    "keep to it"
+    "keep to it",
+    "stick to that",
+    "keep within it",
+    "stay within it",
+    "follow it",
+    "rarely go over it"
    ]
   ],
   "model": "I set a daily limit for food and transport and mostly stick to it.",
@@ -108707,8 +110826,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Small Talk at the Bus Stop",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: حديث قصير عند موقف الحافلة",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "A2",
+  "difficulty": "easy",
   "skill": "Speaking",
   "promptEn": "Lovely day, isn't it?",
   "promptAr": "وافق وقل إن الشمس مشرقة والهواء منعش بعد المطر.",
@@ -108721,15 +110840,30 @@
   "keywordGroups": [
    [
     "sun is shining",
-    "sunshine"
+    "sunshine",
+    "sun is out",
+    "bright sunshine",
+    "sunny",
+    "sun shining",
+    "beautiful sunshine"
    ],
    [
     "air feels fresh",
-    "fresh air"
+    "fresh air",
+    "air is fresh",
+    "crisp air",
+    "air smells fresh",
+    "fresh and clean air",
+    "cool fresh air"
    ],
    [
     "after the rain",
-    "after raining"
+    "after raining",
+    "since the rain",
+    "after the rainfall",
+    "now the rain has stopped",
+    "after it rained",
+    "following the rain"
    ]
   ],
   "model": "Yes, it is lovely; the sun is shining and the air feels fresh after the rain.",
@@ -108760,23 +110894,51 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "living in the city is better",
+    "city is better",
+    "prefer the city",
+    "prefer living in the city"
    ],
    [
     "city",
     "city life",
-    "in the city"
+    "in the city",
+    "urban living",
+    "city living",
+    "living in town",
+    "a big city",
+    "living in a city"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "job opportunities",
     "more jobs",
     "work opportunities",
-    "jobs"
+    "jobs",
+    "better job opportunities",
+    "more career opportunities",
+    "more work",
+    "better jobs",
+    "employment opportunities"
    ]
   ],
   "model": "In my opinion, living in the city is better because there are more job opportunities.",
@@ -108789,8 +110951,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Renting or Buying a Home?",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: الإيجار أم شراء بيت؟",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Many young couples ask me whether they should rent or buy. What is your view?",
   "promptAr": "اذكر رأيك: قل إنّ الشراء أفضل على المدى الطويل لأنّ الإيجار مال يضيع.",
@@ -108807,21 +110969,49 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "buying is better",
+    "buying makes more sense",
+    "better to buy",
+    "makes more sense"
    ],
    [
     "buying",
     "buy",
-    "owning"
+    "owning",
+    "buying a home",
+    "buying a house",
+    "owning a home",
+    "purchasing a house",
+    "buy your own place"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "rent",
-    "renting"
+    "renting",
+    "renting is wasted money",
+    "rent money is wasted",
+    "money down the drain",
+    "rent is wasted",
+    "paying rent"
    ]
   ],
   "model": "In my view, buying is better in the long term because rent is money you never get back.",
@@ -108852,22 +111042,49 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "public transport is better",
+    "buses and trains are better",
+    "better than cars"
    ],
    [
     "public transport",
     "buses and trains",
-    "bus and train"
+    "bus and train",
+    "public transportation",
+    "buses",
+    "trains and buses",
+    "using the bus",
+    "taking the train"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "traffic",
     "congestion",
-    "traffic jams"
+    "traffic jams",
+    "less traffic",
+    "reduce traffic",
+    "cut congestion",
+    "ease traffic",
+    "fewer cars on the road"
    ]
   ],
   "model": "I think public transport is better because it reduces traffic.",
@@ -108898,22 +111115,50 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "paying by card is better",
+    "prefer paying by card",
+    "card is better",
+    "prefer card"
    ],
    [
     "by card",
     "card",
-    "credit card"
+    "credit card",
+    "pay by card",
+    "using a card",
+    "debit card",
+    "paying with a card",
+    "card payment"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "faster",
     "quicker",
-    "more convenient"
+    "more convenient",
+    "much faster",
+    "so much quicker",
+    "saves time",
+    "quick and easy",
+    "speedier"
    ]
   ],
   "model": "I think paying by card is better because it is faster.",
@@ -108944,21 +111189,48 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "short homework is useful",
+    "homework is useful",
+    "homework helps"
    ],
    [
     "homework",
-    "home work"
+    "home work",
+    "short homework",
+    "a little homework",
+    "homework tasks",
+    "set homework",
+    "school homework"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "remember",
     "revise",
-    "practise"
+    "practise",
+    "remember what they learned",
+    "retain lessons",
+    "remember their lessons",
+    "not forget lessons",
+    "learn better"
    ]
   ],
   "model": "I believe short homework is useful because it helps children remember lessons.",
@@ -108989,21 +111261,49 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "uniforms are good",
+    "support school uniforms",
+    "in favour of uniforms",
+    "in favor of uniforms"
    ],
    [
     "uniforms",
-    "uniform"
+    "uniform",
+    "school uniforms",
+    "wearing a uniform",
+    "uniform policy",
+    "same uniform",
+    "school uniform"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "equal",
     "the same",
-    "fair"
+    "fair",
+    "all equal",
+    "on an equal footing",
+    "no one stands out",
+    "look the same",
+    "treated equally"
    ]
   ],
   "model": "I think school uniforms are good because they make all students equal.",
@@ -109034,20 +111334,47 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "learning online is useful",
+    "online learning is useful",
+    "online learning helps"
    ],
    [
     "online",
-    "on the internet"
+    "on the internet",
+    "learning online",
+    "online learning",
+    "studying online",
+    "lessons online",
+    "internet learning"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "flexible",
-    "convenient"
+    "convenient",
+    "flexibility",
+    "learn at their own pace",
+    "fits around family life",
+    "study anytime",
+    "more freedom"
    ]
   ],
   "model": "I believe learning online is useful for children because it is flexible.",
@@ -109078,25 +111405,48 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "can have a smartphone",
+    "should be allowed a phone",
+    "allowed to have a phone"
    ],
    [
     "teenager",
     "teenagers",
-    "teen"
+    "teen",
+    "young teenager",
+    "a thirteen-year-old",
+    "thirteen year old",
+    "young teen",
+    "adolescent"
    ],
    [
     "smartphone",
     "phone",
-    "mobile"
+    "mobile",
+    "mobile phone",
+    "cell phone",
+    "smart phone",
+    "own phone",
+    "a phone"
    ],
    [
     "responsible",
     "mature",
-    "careful"
+    "careful",
+    "responsible enough",
+    "sensible",
+    "trustworthy",
+    "shows responsibility",
+    "mature enough"
    ]
   ],
-  "model": "I think a teenager can have a smartphone if he is responsible.",
+  "model": "I think a teenager can have a smartphone if they are responsible.",
   "time": "2 دقيقة"
  },
  {
@@ -109106,8 +111456,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Working Four Days a Week",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: العمل أربعة أيام في الأسبوع",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Our company is thinking about a four-day week. What is your opinion?",
   "promptAr": "اذكر رأيك: قل إنّ العمل أربعة أيام يجعل الموظفين أكثر إنتاجية.",
@@ -109124,22 +111474,45 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "four days makes",
+    "working four days",
+    "four-day week"
    ],
    [
     "four days",
     "4 days",
-    "four-day"
+    "four-day",
+    "four-day week",
+    "working four days",
+    "4-day week",
+    "four working days",
+    "a shorter week"
    ],
    [
     "employees",
     "workers",
-    "staff"
+    "staff",
+    "people at work",
+    "the team",
+    "company staff",
+    "our employees",
+    "everyone at work"
    ],
    [
     "productive",
     "productivity",
-    "efficient"
+    "efficient",
+    "get more done",
+    "more focused",
+    "work better",
+    "higher productivity",
+    "more productive at work"
    ]
   ],
   "model": "In my opinion, working four days a week makes employees more productive.",
@@ -109170,22 +111543,49 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "hybrid work is ideal",
+    "hybrid working is ideal",
+    "hybrid work helps"
    ],
    [
     "hybrid work",
     "hybrid",
-    "partly at home"
+    "partly at home",
+    "working from home part of the week",
+    "mix of home and office",
+    "split between home and office",
+    "working hybrid",
+    "part home part office"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "balances",
     "balance",
-    "balancing"
+    "balancing",
+    "work-life balance",
+    "balance work and family life",
+    "juggle work and family",
+    "better balance",
+    "fit work around family"
    ]
   ],
   "model": "I believe hybrid work is ideal for parents because it balances work and family.",
@@ -109216,21 +111616,49 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "banning plastic bags is right",
+    "support banning",
+    "ban plastic bags",
+    "should ban"
    ],
    [
     "plastic bags",
-    "plastic bag"
+    "plastic bag",
+    "ban plastic bags",
+    "banning bags",
+    "plastic carrier bags",
+    "single-use plastic bags",
+    "disposable plastic bags"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "pollute",
     "pollution",
-    "harm"
+    "harm",
+    "pollute the ocean",
+    "harm sea life",
+    "damage the sea",
+    "end up in the sea",
+    "polluting the oceans"
    ]
   ],
   "model": "I think banning plastic bags is right because they pollute the sea.",
@@ -109243,8 +111671,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Are Zoos a Good Thing?",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: هل حدائق الحيوان فكرة جيدة؟",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Some people want to close all zoos. What is your view?",
   "promptAr": "اذكر رأيك: قل إنّ حدائق الحيوان الحديثة تساعد في حماية الحيوانات النادرة.",
@@ -109261,21 +111689,45 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "zoos help",
+    "modern zoos help",
+    "zoos protect",
+    "zoos are good"
    ],
    [
     "zoos",
-    "zoo"
+    "zoo",
+    "modern zoos",
+    "good zoos",
+    "wildlife parks",
+    "zoological gardens",
+    "animal parks"
    ],
    [
     "protect",
     "save",
-    "conserve"
+    "conserve",
+    "help protect",
+    "keep safe",
+    "preserve",
+    "look after",
+    "safeguard"
    ],
    [
     "rare animals",
     "endangered animals",
-    "rare species"
+    "rare species",
+    "endangered species",
+    "animals at risk",
+    "rare wildlife",
+    "species in danger",
+    "animals in danger"
    ]
   ],
   "model": "In my view, modern zoos help protect rare animals.",
@@ -109306,19 +111758,42 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "cat is suitable",
+    "cat would be fine",
+    "cat is better",
+    "big dog needs"
    ],
    [
     "dog",
-    "dogs"
+    "dogs",
+    "large dog",
+    "big dogs",
+    "a large breed",
+    "a big dog"
    ],
    [
     "space",
-    "room"
+    "room",
+    "a lot of space",
+    "plenty of room",
+    "space to run",
+    "room to move",
+    "lots of space"
    ],
    [
     "cat",
-    "cats"
+    "cats",
+    "a cat",
+    "cats are better",
+    "small cat",
+    "cat is more suitable",
+    "kitten"
    ]
   ],
   "model": "I think a big dog needs space, but a cat is suitable for a flat.",
@@ -109349,21 +111824,44 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "fast food is tasty",
+    "fast food tastes",
+    "not healthy every day"
    ],
    [
     "fast food",
-    "burgers"
+    "burgers",
+    "junk food",
+    "takeaway food",
+    "fried food",
+    "fast foods",
+    "burgers and fries"
    ],
    [
     "tasty",
     "delicious",
-    "nice"
+    "nice",
+    "really tasty",
+    "so tasty",
+    "very delicious",
+    "tastes great",
+    "yummy"
    ],
    [
     "not healthy",
     "unhealthy",
-    "bad for health"
+    "bad for health",
+    "bad for you",
+    "not good for your health",
+    "unhealthy to eat daily",
+    "too unhealthy",
+    "harms your health"
    ]
   ],
   "model": "I think fast food is tasty, but it is not healthy every day.",
@@ -109376,8 +111874,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: A Tax on Sugar",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: ضريبة على السكر",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "The government wants a tax on sugary drinks. Do you support it?",
   "promptAr": "اذكر رأيك: قل إنّك تؤيد ضريبة السكر لأنّها تقلل شرب المشروبات الغازية.",
@@ -109394,21 +111892,49 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "sugar tax is wise",
+    "support a sugar tax",
+    "sugar tax helps",
+    "in favour of a sugar tax"
    ],
    [
     "sugar tax",
-    "tax on sugar"
+    "tax on sugar",
+    "tax on sugary drinks",
+    "sugary drink tax",
+    "taxing sugar",
+    "soda tax",
+    "tax on fizzy drinks"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "reduces",
     "reduce",
-    "cuts"
+    "cuts",
+    "drink less soda",
+    "fewer fizzy drinks",
+    "cut down on fizzy drinks",
+    "reduce consumption",
+    "people drink less"
    ]
   ],
   "model": "In my opinion, a sugar tax is wise because it reduces fizzy drink consumption.",
@@ -109439,22 +111965,45 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "video games are enjoyable",
+    "video games are fun",
+    "games teach"
    ],
    [
     "video games",
     "games",
-    "gaming"
+    "gaming",
+    "computer games",
+    "playing games",
+    "video gaming",
+    "games consoles",
+    "electronic games"
    ],
    [
     "enjoyable",
     "fun",
-    "entertaining"
+    "entertaining",
+    "great fun",
+    "lots of fun",
+    "really enjoyable",
+    "very entertaining",
+    "a lot of fun"
    ],
    [
     "problem-solving",
     "solving problems",
-    "thinking"
+    "thinking",
+    "solve problems",
+    "problem solving skills",
+    "think strategically",
+    "use their brains",
+    "logical thinking"
    ]
   ],
   "model": "I think video games are enjoyable and teach problem-solving.",
@@ -109485,21 +112034,48 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "paper books are nicer",
+    "prefer paper books",
+    "paper books are better"
    ],
    [
     "paper books",
     "printed books",
-    "real books"
+    "real books",
+    "physical books",
+    "books made of paper",
+    "printed book",
+    "paper book",
+    "hard copies"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "smell",
-    "scent"
+    "scent",
+    "smell of the pages",
+    "scent of paper",
+    "smell of a new book",
+    "paper smell",
+    "smell the pages"
    ]
   ],
   "model": "I think paper books are nicer because I love the smell of paper.",
@@ -109530,25 +112106,48 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "learning a second language",
+    "learning another language",
+    "starting young",
+    "learn young"
    ],
    [
     "second language",
     "another language",
-    "two languages"
+    "two languages",
+    "learning languages",
+    "a foreign language",
+    "second languages",
+    "new language"
    ],
    [
     "young",
     "early",
-    "as a child"
+    "as a child",
+    "from a young age",
+    "when they are young",
+    "in childhood",
+    "at an early age",
+    "while they are children"
    ],
    [
     "pronunciation",
     "accent",
-    "speaking"
+    "speaking",
+    "pronounce words naturally",
+    "sound natural",
+    "natural accent",
+    "speak without an accent",
+    "better pronunciation"
    ]
   ],
-  "model": "I believe learning a second language young makes pronunciation natural.",
+  "model": "I believe learning a second language at a young age makes pronunciation natural.",
   "time": "2 دقيقة"
  },
  {
@@ -109576,22 +112175,46 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "travelling alone gives",
+    "traveling alone gives",
+    "solo travel gives",
+    "travelling on your own"
    ],
    [
     "travelling alone",
     "traveling alone",
-    "solo travel"
+    "solo travel",
+    "travel alone",
+    "travelling by yourself",
+    "traveling by yourself",
+    "going alone",
+    "travelling solo"
    ],
    [
     "freedom",
     "free",
-    "independence"
+    "independence",
+    "complete freedom",
+    "total freedom",
+    "free to choose",
+    "freedom to decide",
+    "do what you want"
    ],
    [
     "decisions",
     "choices",
-    "plans"
+    "plans",
+    "make your own decisions",
+    "decide for yourself",
+    "choose your own plans",
+    "change plans anytime",
+    "your own choices"
    ]
   ],
   "model": "I think travelling alone gives you complete freedom in your decisions.",
@@ -109622,22 +112245,50 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "independent travel is better",
+    "travelling independently is better",
+    "traveling independently is better",
+    "prefer independent travel"
    ],
    [
     "independent travel",
     "travelling independently",
-    "traveling independently"
+    "traveling independently",
+    "travel independently",
+    "independent travelling",
+    "travelling on your own",
+    "going independently",
+    "self-organised travel"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "schedule",
     "timetable",
-    "plan"
+    "plan",
+    "choose my own schedule",
+    "make my own plans",
+    "decide my own timetable",
+    "plan my own days",
+    "set my own itinerary"
    ]
   ],
   "model": "In my opinion, independent travel is better because you choose your own schedule.",
@@ -109650,8 +112301,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Tipping Culture",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: ثقافة الإكرامية",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "In some countries, tipping is almost compulsory. What is your view?",
   "promptAr": "اذكر رأيك: قل إنّ الإكرامية يجب أن تكون مكافأة على خدمة ممتازة.",
@@ -109660,7 +112311,8 @@
    "i think",
    "tip",
    "should",
-   "excellent service"
+   "excellent service",
+   "reward"
   ],
   "keywordGroups": [
    [
@@ -109668,23 +112320,52 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "tip should be",
+    "tipping should be",
+    "tips should be"
    ],
    [
     "tip",
     "tipping",
-    "tips"
+    "tips",
+    "leaving a tip",
+    "giving a tip",
+    "tips for service",
+    "tip should be",
+    "gratuity"
    ],
    [
     "should",
     "ought to",
     "need to",
-    "must"
+    "must",
+    "has to be",
+    "needs to be",
+    "deserves to be",
+    "is meant to be",
+    "should only be"
    ],
    [
     "excellent service",
     "great service",
-    "good service"
+    "good service",
+    "outstanding service",
+    "superb service",
+    "exceptional service",
+    "really good service",
+    "first-class service"
+   ],
+   [
+    "reward",
+    "rewards",
+    "thank you for",
+    "in return for"
    ]
   ],
   "model": "In my view, a tip should be a reward for excellent service.",
@@ -109697,8 +112378,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Social Media for Business",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: وسائل التواصل الاجتماعي للأعمال",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "You run a small shop. Does social media really help your business?",
   "promptAr": "اذكر رأيك: قل إنّ وسائل التواصل تساعد المحلات الصغيرة لأنّها إعلان رخيص.",
@@ -109715,21 +112396,47 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "social media helps",
+    "social media can help"
    ],
    [
     "social media",
-    "social networks"
+    "social networks",
+    "social platforms",
+    "instagram and facebook",
+    "online platforms",
+    "social media marketing",
+    "being on social media"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "advertising",
     "advertisement",
-    "marketing"
+    "marketing",
+    "cheap way to advertise",
+    "low-cost advertising",
+    "affordable marketing",
+    "advertise cheaply",
+    "promote the shop cheaply"
    ]
   ],
   "model": "I believe social media helps small shops because it is cheap advertising.",
@@ -109742,8 +112449,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: AI in Schools",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: الذكاء الاصطناعي في المدارس",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Schools are starting to use artificial intelligence. Are you optimistic?",
   "promptAr": "اذكر رأيك: قل إنّ الذكاء الاصطناعي يساعد المعلمين على تصحيح الواجب بسرعة.",
@@ -109760,20 +112467,43 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "artificial intelligence helps",
+    "ai helps",
+    "ai can help"
    ],
    [
     "artificial intelligence",
-    "ai"
+    "ai",
+    "ai tools",
+    "artificial intelligence tools",
+    "using ai",
+    "ai in the classroom",
+    "technology like ai"
    ],
    [
     "teachers",
-    "teacher"
+    "teacher",
+    "help teachers",
+    "support teachers",
+    "teachers can",
+    "for teachers",
+    "school teachers"
    ],
    [
     "homework",
     "assignments",
-    "work"
+    "work",
+    "marking homework",
+    "grade assignments",
+    "check homework",
+    "mark assignments",
+    "correct homework"
    ]
   ],
   "model": "In my opinion, artificial intelligence helps teachers mark homework quickly.",
@@ -109796,7 +112526,8 @@
    "i think",
    "robots",
    "factories",
-   "faster"
+   "faster",
+   "safer"
   ],
   "keywordGroups": [
    [
@@ -109804,20 +112535,62 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "robots make",
+    "robots help",
+    "robots are good news",
+    "good news"
    ],
    [
     "robots",
-    "robot"
+    "robot",
+    "factory robots",
+    "robots in factories",
+    "using robots",
+    "robot workers",
+    "automated robots",
+    "machines",
+    "machine",
+    "automation"
    ],
    [
     "factories",
-    "factory"
+    "factory",
+    "in factories",
+    "factory work",
+    "manufacturing plants",
+    "production lines",
+    "industrial plants",
+    "production",
+    "workplace",
+    "manufacturing",
+    "industry"
    ],
    [
     "faster",
     "quicker",
-    "more efficient"
+    "more efficient",
+    "much faster",
+    "speed up production",
+    "work faster",
+    "more productive",
+    "safer and faster"
+   ],
+   [
+    "safer",
+    "more safety",
+    "safer for workers",
+    "safety",
+    "less dangerous",
+    "fewer accidents",
+    "safer for people",
+    "workplace safer",
+    "safer workplace"
    ]
   ],
   "model": "I think robots make factories faster and safer.",
@@ -109830,8 +112603,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Spending Money on Space",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: إنفاق المال على الفضاء",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Governments spend billions on space exploration. Is it worth it?",
   "promptAr": "اذكر رأيك: قل إنّ استكشاف الفضاء يستحق المال لأنّه يطور العلم.",
@@ -109848,22 +112621,50 @@
     "in my opinion",
     "i believe",
     "in my view",
-    "i feel"
+    "i feel",
+    "personally",
+    "for me",
+    "from my point of view",
+    "if you ask me",
+    "i would say",
+    "space exploration is worth",
+    "exploring space is worth",
+    "worth the money",
+    "worth spending"
    ],
    [
     "space exploration",
     "exploring space",
-    "space"
+    "space",
+    "exploring the universe",
+    "space travel",
+    "space missions",
+    "going into space",
+    "space research"
    ],
    [
     "because",
     "since",
-    "as"
+    "as",
+    "the reason is",
+    "that is why",
+    "that's why",
+    "given that",
+    "for the simple reason that",
+    "so",
+    "therefore",
+    "for this reason",
+    "this means"
    ],
    [
     "science",
     "scientific knowledge",
-    "technology"
+    "technology",
+    "advance science",
+    "scientific progress",
+    "new discoveries",
+    "develop technology",
+    "push science forward"
    ]
   ],
   "model": "In my opinion, space exploration is worth the money because it advances science.",
@@ -109892,21 +112693,37 @@
    [
     "accountant",
     "accounts officer",
-    "bookkeeper"
+    "bookkeeper",
+    "i'm an accountant",
+    "work in accounting",
+    "in accounting",
+    "accounting officer"
    ],
    [
     "small company",
     "little company",
-    "small firm"
+    "small firm",
+    "small business",
+    "small organisation",
+    "small organization",
+    "tiny company"
    ],
    [
     "three years",
-    "3 years"
+    "3 years",
+    "for three years",
+    "three years ago",
+    "36 months",
+    "3 yrs"
    ],
    [
     "city centre",
     "downtown",
-    "centre of the city"
+    "centre of the city",
+    "in the centre of town",
+    "in the center of the city",
+    "city center",
+    "central part of the city"
    ]
   ],
   "model": "I work as an accountant for a small company, and I started three years ago. My office is in the city centre.",
@@ -109934,17 +112751,30 @@
    [
     "discuss my workload",
     "talk about my workload",
-    "discuss the workload"
+    "discuss the workload",
+    "talk about how much work i have",
+    "discuss the amount of work",
+    "my workload is too much",
+    "discuss my work load",
+    "raise the issue of my workload"
    ],
    [
     "respect your decisions",
     "respect your judgement",
-    "value your decisions"
+    "value your decisions",
+    "i value your judgement",
+    "i value your judgment",
+    "respect your judgment",
+    "trust your judgement"
    ],
    [
     "fair solution",
     "reasonable solution",
-    "fair answer"
+    "fair answer",
+    "fair outcome",
+    "balanced solution",
+    "solution that works for both of us",
+    "fair way forward"
    ]
   ],
   "model": "Could we discuss my workload, please? I respect your decisions, and I would like a fair solution.",
@@ -109973,22 +112803,38 @@
    [
     "communicates well",
     "talks openly",
-    "communicates clearly"
+    "communicates clearly",
+    "we communicate well",
+    "communicate well",
+    "good communication",
+    "keep each other informed"
    ],
    [
     "everyone knows",
     "each person knows",
-    "everybody knows"
+    "everybody knows",
+    "each of us knows",
+    "we all know",
+    "every member knows",
+    "everyone is clear"
    ],
    [
     "task",
     "role",
-    "job"
+    "job",
+    "what to do",
+    "their responsibilities",
+    "their duties",
+    "what they are responsible for"
    ],
    [
     "help each other",
     "support each other",
-    "assist one another"
+    "assist one another",
+    "help one another",
+    "support one another",
+    "look out for each other",
+    "give each other a hand"
    ]
   ],
   "model": "Our team communicates well, everyone knows their task, and we help each other.",
@@ -110017,20 +112863,36 @@
    [
     "spreadsheet software",
     "spreadsheet program",
-    "spreadsheets"
+    "spreadsheets",
+    "using spreadsheets",
+    "spreadsheet app",
+    "a spreadsheet",
+    "excel",
+    "spreadsheet tools"
    ],
    [
     "started the course",
-    "began the course"
+    "began the course",
+    "joined the course",
+    "signed up for the course",
+    "course began",
+    "started studying"
    ],
    [
     "last month",
-    "a month ago"
+    "a month ago",
+    "in the past month",
+    "four weeks ago",
+    "a month back"
    ],
    [
     "online",
     "on the internet",
-    "remotely"
+    "remotely",
+    "over the internet",
+    "via the internet",
+    "on the web",
+    "virtual course"
    ]
   ],
   "model": "I am learning to use new spreadsheet software. I started the course last month, and it is online.",
@@ -110059,20 +112921,35 @@
    [
     "saving for a deposit",
     "saving a deposit",
-    "putting money aside for a deposit"
+    "putting money aside for a deposit",
+    "down payment",
+    "saving for a down payment",
+    "saving up for a deposit",
+    "saving towards a deposit",
+    "house deposit"
    ],
    [
     "small house",
-    "modest house"
+    "modest house",
+    "little house",
+    "small home",
+    "modest home"
    ],
    [
     "three years",
-    "3 years"
+    "3 years",
+    "36 months",
+    "3 yrs",
+    "within three years"
    ],
    [
     "rent a flat",
     "rent an apartment",
-    "live in a rented flat"
+    "live in a rented flat",
+    "renting a flat",
+    "renting an apartment",
+    "living in a rented apartment",
+    "currently renting"
    ]
   ],
   "model": "I am saving for a deposit on a small house. I want to buy in three years, and I currently rent a flat.",
@@ -110100,21 +112977,36 @@
   "keywordGroups": [
    [
     "yes",
-    "i do"
+    "i do",
+    "yeah",
+    "of course",
+    "absolutely",
+    "i certainly do"
    ],
    [
     "income and expenses",
     "salary and expenses",
-    "earnings and spending"
+    "earnings and spending",
+    "what i earn and spend",
+    "my earnings and expenses",
+    "income and spending",
+    "money coming in and going out"
    ],
    [
     "small notebook",
     "little notebook",
-    "notebook"
+    "notebook",
+    "small notepad",
+    "little notepad",
+    "pocket notebook"
    ],
    [
     "start of the month",
-    "beginning of the month"
+    "beginning of the month",
+    "start of each month",
+    "first day of the month",
+    "when the month begins",
+    "beginning of each month"
    ]
   ],
   "model": "Yes, I write my income and expenses in a small notebook at the start of the month.",
@@ -110125,8 +113017,8 @@
   "category": "ai-chat",
   "section": "Speaking",
   "type": "AI Chat & Correction",
-  "titleEn": "AI chat: Borrowing Money from a Friend",
-  "titleAr": "دردشة وتصحيح مع مساعد ذكي: اقتراض المال من صديق",
+  "titleEn": "AI chat: A Car Repair and Salary",
+  "titleAr": "دردشة وتصحيح مع مساعد ذكي: إصلاح السيارة والراتب",
   "cefr": "B1",
   "difficulty": "medium",
   "skill": "Speaking",
@@ -110143,22 +113035,38 @@
    [
     "car broke down",
     "car has broken down",
-    "car stopped working"
+    "car stopped working",
+    "car's broken down",
+    "car is broken",
+    "car isn't working",
+    "car died"
    ],
    [
     "repair",
     "repairs",
-    "fixing it"
+    "fixing it",
+    "get it fixed",
+    "fix it",
+    "repair bill",
+    "cost of the repair"
    ],
    [
     "six hundred dollars",
     "600 dollars",
-    "$600"
+    "$600",
+    "600 bucks",
+    "six hundred bucks",
+    "six-hundred dollars",
+    "600"
    ],
    [
     "two weeks",
     "a fortnight",
-    "14 days"
+    "14 days",
+    "2 weeks",
+    "a couple of weeks",
+    "fourteen days",
+    "in a fortnight"
    ]
   ],
   "model": "My car broke down, the repair costs six hundred dollars, and my salary arrives in two weeks.",
@@ -110171,8 +113079,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Starting a Small Business",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: بدء مشروع صغير",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Tell me about the business you want to start.",
   "promptAr": "قُلْ إنّك تريد افتتاح مخبز صغير يبيع خبزًا صحّيًا، وإنّ الحيّ يفتقر إلى خيار جيّد، وإنّ لديك خبرة عشر سنوات في الخبز.",
@@ -110187,22 +113095,38 @@
    [
     "small bakery selling healthy bread",
     "modest bakery selling nutritious bread",
-    "small bakery selling wholegrain bread"
+    "small bakery selling wholegrain bread",
+    "small bakery",
+    "open a bakery",
+    "healthy bread",
+    "bakery that sells healthy bread",
+    "bakery selling healthy bread"
    ],
    [
     "neighbourhood",
     "neighborhood",
-    "local area"
+    "local area",
+    "our area",
+    "this area",
+    "the district",
+    "around here"
    ],
    [
     "ten years",
     "10 years",
-    "a decade"
+    "a decade",
+    "10 yrs",
+    "ten-year",
+    "for ten years"
    ],
    [
     "baking experience",
     "experience in baking",
-    "experience as a baker"
+    "experience as a baker",
+    "experience baking",
+    "worked as a baker",
+    "years of baking",
+    "baking background"
    ]
   ],
   "model": "I want to open a small bakery selling healthy bread. The neighbourhood lacks a good option, and I have ten years of baking experience.",
@@ -110230,17 +113154,30 @@
    [
     "handmade bags",
     "bags made by hand",
-    "hand-made bags"
+    "hand-made bags",
+    "handcrafted bags",
+    "bags i make by hand",
+    "handmade handbags",
+    "handmade purses"
    ],
    [
     "make them at home",
-    "make them myself at home"
+    "make them myself at home",
+    "make them in my home",
+    "sew them at home",
+    "produce them at home",
+    "make everything at home"
    ],
    [
     "colours are bright",
     "colors are bright",
     "bright colours",
-    "bright colors"
+    "bright colors",
+    "colours are vivid",
+    "brightly coloured",
+    "vivid colours",
+    "brightly colored",
+    "very colourful"
    ]
   ],
   "model": "I sell handmade bags. I make them at home, and their colours are bright.",
@@ -110269,21 +113206,36 @@
    [
     "tutor children in maths",
     "teach children mathematics",
-    "give maths lessons"
+    "give maths lessons",
+    "teach maths to children",
+    "tutor kids in maths",
+    "maths tutor for children",
+    "teach mathematics to kids",
+    "give children maths lessons"
    ],
    [
     "weekends",
     "weekend",
-    "on saturdays and sundays"
+    "on saturdays and sundays",
+    "on the weekend",
+    "every weekend",
+    "saturdays and sundays"
    ],
    [
     "six students",
-    "6 students"
+    "6 students",
+    "six pupils",
+    "6 pupils",
+    "half a dozen students"
    ],
    [
     "at my home",
     "in my home",
-    "at home"
+    "at home",
+    "in my house",
+    "at my house",
+    "from home",
+    "at my place"
    ]
   ],
   "model": "I tutor neighbourhood children in maths at weekends. I have six students, and the lessons are at my home.",
@@ -110312,21 +113264,37 @@
    [
     "after dinner",
     "after eating",
-    "after my evening meal"
+    "after my evening meal",
+    "after supper",
+    "once i've eaten",
+    "after i eat",
+    "following dinner"
    ],
    [
     "eight",
-    "8"
+    "8",
+    "8pm",
+    "eight o'clock",
+    "8:00",
+    "at eight"
    ],
    [
     "nine thirty",
     "9:30",
-    "half past nine"
+    "half past nine",
+    "9.30",
+    "half nine",
+    "nine-thirty",
+    "9.30pm"
    ],
    [
     "quiet room",
     "silent room",
-    "peaceful room"
+    "peaceful room",
+    "calm room",
+    "room where it's quiet",
+    "quiet space",
+    "silent space"
    ]
   ],
   "model": "I study after dinner, from eight to nine thirty, in a quiet room.",
@@ -110354,22 +113322,37 @@
   "keywordGroups": [
    [
     "meetings",
-    "business meetings"
+    "business meetings",
+    "meeting foreign clients",
+    "client meetings",
+    "meetings at work"
    ],
    [
     "foreign clients",
     "international clients",
-    "overseas clients"
+    "overseas clients",
+    "clients from abroad",
+    "overseas customers",
+    "foreign customers",
+    "international customers"
    ],
    [
     "reading reports",
     "read reports",
-    "understanding reports"
+    "understanding reports",
+    "read the reports",
+    "go through reports",
+    "understand reports",
+    "reading work reports"
    ],
    [
     "better opportunities",
     "more opportunities",
-    "better chances"
+    "better chances",
+    "better job opportunities",
+    "better career opportunities",
+    "improve my career prospects",
+    "advance my career"
    ]
   ],
   "model": "I need English for meetings with foreign clients, for reading reports, and for better opportunities.",
@@ -110382,8 +113365,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Getting a Promotion",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: الحصول على ترقية",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "Congratulations on your promotion. How do you feel?",
   "promptAr": "قُلْ إنّك فخور وممتنّ، وإنّ الترقية تعني مسؤولية أكبر، وإنّك متحمّس لقيادة فريق صغير.",
@@ -110397,22 +113380,38 @@
   "keywordGroups": [
    [
     "proud",
-    "pleased and proud"
+    "pleased and proud",
+    "feel proud",
+    "proud of myself",
+    "full of pride",
+    "really proud"
    ],
    [
     "grateful",
     "thankful",
-    "appreciative"
+    "appreciative",
+    "i appreciate it",
+    "full of gratitude",
+    "thank you so much",
+    "i'm so grateful"
    ],
    [
     "greater responsibility",
     "more responsibility",
-    "bigger responsibility"
+    "bigger responsibility",
+    "more responsibilities",
+    "extra responsibility",
+    "increased responsibility",
+    "a bigger role"
    ],
    [
     "lead a small team",
     "manage a small team",
-    "head a small team"
+    "head a small team",
+    "leading a small team",
+    "be in charge of a small team",
+    "run a small team",
+    "lead a team"
    ]
   ],
   "model": "I feel proud and grateful. The promotion means greater responsibility, and I am excited to lead a small team.",
@@ -110440,21 +113439,37 @@
   "keywordGroups": [
    [
     "sales",
-    "selling"
+    "selling",
+    "as a salesperson",
+    "salesperson",
+    "selling products",
+    "sales job"
    ],
    [
     "twelve years",
-    "12 years"
+    "12 years",
+    "12 yrs",
+    "a dozen years",
+    "dozen years"
    ],
    [
     "no longer inspires me",
     "does not inspire me anymore",
-    "lost its meaning"
+    "lost its meaning",
+    "doesn't inspire me anymore",
+    "no longer excites me",
+    "doesn't excite me anymore",
+    "no longer motivates me",
+    "i've lost interest in it"
    ],
    [
     "helps people directly",
     "help people directly",
-    "makes a direct difference"
+    "makes a direct difference",
+    "helping people directly",
+    "work directly with people",
+    "make a real difference to people",
+    "support people face to face"
    ]
   ],
   "model": "I have worked in sales for twelve years. The work no longer inspires me, and I want a career that helps people directly.",
@@ -110481,16 +113496,27 @@
   "keywordGroups": [
    [
     "retire at sixty-five",
-    "retire at 65"
+    "retire at 65",
+    "retire when i'm sixty-five",
+    "retire at age 65",
+    "retiring at 65",
+    "retirement at sixty-five"
    ],
    [
     "seven years",
-    "7 years"
+    "7 years",
+    "7 yrs",
+    "in seven years",
+    "seven years from now"
    ],
    [
     "work part-time",
     "work part time",
-    "reduce my hours"
+    "reduce my hours",
+    "go part-time",
+    "work fewer hours",
+    "cut down my hours",
+    "part-time work"
    ]
   ],
   "model": "I plan to retire at sixty-five, in seven years, and I may work part-time before that.",
@@ -110519,22 +113545,38 @@
    [
     "how much i will receive",
     "what i will get",
-    "how much i will get"
+    "how much i will get",
+    "how much i'll receive",
+    "how much i'll get",
+    "what my pension will be",
+    "how much my pension will be"
    ],
    [
     "monthly",
     "each month",
-    "per month"
+    "per month",
+    "a month",
+    "every month",
+    "on a monthly basis"
    ],
    [
     "when i can start",
     "when it can begin",
-    "the earliest start date"
+    "the earliest start date",
+    "when i can begin",
+    "when i can claim it",
+    "earliest i can start",
+    "when payments can start"
    ],
    [
     "extra contributions",
     "additional contributions",
-    "paying in extra"
+    "paying in extra",
+    "additional payments",
+    "extra payments",
+    "contributing more",
+    "topping up my pension",
+    "paying in more"
    ]
   ],
   "model": "I want to know how much I will receive monthly, when I can start, and how extra contributions affect it.",
@@ -110563,22 +113605,41 @@
    [
     "bank savings",
     "savings in the bank",
-    "money in the bank"
+    "money in the bank",
+    "savings account",
+    "money saved in the bank",
+    "my savings at the bank",
+    "cash in the bank"
    ],
    [
     "grow slowly",
     "grow very slowly",
-    "earn little interest"
+    "earn little interest",
+    "growing slowly",
+    "barely grow",
+    "hardly grow",
+    "interest is low",
+    "returns are low"
    ],
    [
     "long term",
     "long-term",
-    "over many years"
+    "over many years",
+    "for the long run",
+    "over the long run",
+    "over a long period",
+    "longer term"
    ],
    [
     "ten years",
     "10 years",
-    "a decade"
+    "a decade",
+    "10 yrs",
+    "for a decade",
+    "next ten years",
+    "for ten years",
+    "for 10 years",
+    "not need the money"
    ]
   ],
   "model": "My bank savings grow slowly. I want to build wealth over the long term, and I will not need the money for ten years.",
@@ -110606,17 +113667,29 @@
    [
     "side job",
     "second job",
-    "extra work"
+    "extra work",
+    "side hustle",
+    "work on the side",
+    "side business",
+    "extra job"
    ],
    [
     "unsure what to report",
     "not sure what to declare",
-    "unsure what to declare"
+    "unsure what to declare",
+    "don't know what to declare",
+    "not sure what i need to report",
+    "unsure what i have to declare",
+    "don't know what to report"
    ],
    [
     "avoid penalties",
     "avoid fines",
-    "stay out of trouble"
+    "stay out of trouble",
+    "avoid getting fined",
+    "avoid a penalty",
+    "do everything legally",
+    "avoid trouble with the tax office"
    ]
   ],
   "model": "I started a side job, I am unsure what to report, and I want to avoid penalties.",
@@ -110645,22 +113718,38 @@
    [
     "university student",
     "student at university",
-    "college student"
+    "college student",
+    "uni student",
+    "student at uni",
+    "i'm at university",
+    "studying at university"
    ],
    [
     "studying business",
     "study business",
-    "business student"
+    "business student",
+    "study commerce",
+    "doing a business degree",
+    "business studies",
+    "majoring in business"
    ],
    [
     "part-time work",
     "part time work",
-    "a part-time job"
+    "a part-time job",
+    "part-time job",
+    "work part-time",
+    "casual work",
+    "part time job"
    ],
    [
     "weekends",
     "at the weekend",
-    "on weekends"
+    "on weekends",
+    "on the weekend",
+    "every weekend",
+    "weekend work",
+    "saturdays and sundays"
    ]
   ],
   "model": "I am a university student studying business, and I am looking for part-time work at weekends.",
@@ -110688,20 +113777,33 @@
   "keywordGroups": [
    [
     "volunteer",
-    "do voluntary work"
+    "do voluntary work",
+    "volunteering",
+    "i'm a volunteer",
+    "do volunteer work",
+    "help out as a volunteer"
    ],
    [
     "local food bank",
-    "food bank"
+    "food bank",
+    "local foodbank",
+    "foodbank",
+    "community food bank"
    ],
    [
     "saturday",
-    "every saturday"
+    "every saturday",
+    "on saturdays",
+    "each saturday",
+    "every single saturday"
    ],
    [
     "six months ago",
     "6 months ago",
-    "half a year ago"
+    "half a year ago",
+    "6 months back",
+    "six months back",
+    "started half a year ago"
    ]
   ],
   "model": "I volunteer at a local food bank. I go every Saturday, and I started six months ago.",
@@ -110730,21 +113832,36 @@
    [
     "daily work",
     "day-to-day work",
-    "everyday work"
+    "everyday work",
+    "day to day running",
+    "daily tasks",
+    "everyday tasks",
+    "what the job involves day to day"
    ],
    [
     "marketing",
-    "the marketing field"
+    "the marketing field",
+    "marketing work",
+    "marketing department",
+    "field of marketing"
    ],
    [
     "practical skills",
     "hands-on skills",
-    "real skills"
+    "real skills",
+    "real-world skills",
+    "useful skills",
+    "job skills",
+    "skills i can use"
    ],
    [
     "career suits me",
     "career is right for me",
-    "job suits me"
+    "job suits me",
+    "career is for me",
+    "marketing is right for me",
+    "whether it suits me",
+    "right path for me"
    ]
   ],
   "model": "I hope to understand daily work in marketing, build practical skills, and decide if the career suits me.",
@@ -110772,17 +113889,29 @@
    [
     "weekly video calls",
     "video calls each week",
-    "weekly calls"
+    "weekly calls",
+    "video call every week",
+    "weekly video meetings",
+    "video meetings each week",
+    "call on video every week"
    ],
    [
     "daily messages",
     "messages every day",
-    "daily updates"
+    "daily updates",
+    "short messages every day",
+    "message each other daily",
+    "daily chat messages",
+    "messages daily"
    ],
    [
     "shared documents",
     "shared files",
-    "common documents"
+    "common documents",
+    "shared docs",
+    "documents we share",
+    "shared online documents",
+    "collaborate on documents"
    ]
   ],
   "model": "We use weekly video calls, short daily messages, and shared documents for every project.",
@@ -110811,22 +113940,38 @@
    [
     "three important tasks",
     "3 important tasks",
-    "three main tasks"
+    "three main tasks",
+    "three key tasks",
+    "three priorities",
+    "top three tasks",
+    "three most important things"
    ],
    [
     "morning",
     "each morning",
-    "every morning"
+    "every morning",
+    "first thing",
+    "when i get up",
+    "at the beginning of the day",
+    "when i wake up"
    ],
    [
     "phone",
     "mobile",
-    "calendar"
+    "calendar",
+    "smartphone",
+    "to-do app",
+    "in an app",
+    "on my mobile"
    ],
    [
     "hardest",
     "most difficult",
-    "hardest one"
+    "hardest one",
+    "hardest task",
+    "toughest one",
+    "most demanding task",
+    "one that needs most effort"
    ]
   ],
   "model": "I write three important tasks in the morning, put them in my phone, and start with the hardest.",
@@ -110854,17 +113999,29 @@
    [
     "many deadlines",
     "several deadlines",
-    "lots of deadlines"
+    "lots of deadlines",
+    "too many deadlines",
+    "deadline after deadline",
+    "a lot of deadlines",
+    "several tight deadlines"
    ],
    [
     "short-staffed",
     "short staffed",
-    "missing a team member"
+    "missing a team member",
+    "understaffed",
+    "one person short",
+    "down one person",
+    "not enough staff"
    ],
    [
     "sleeping badly",
     "not sleeping well",
-    "poor sleep"
+    "poor sleep",
+    "can't sleep well",
+    "sleep is terrible",
+    "not getting enough sleep",
+    "sleep poorly"
    ]
   ],
   "model": "I have many deadlines, my team is short-staffed, and I am sleeping badly.",
@@ -110892,22 +114049,37 @@
   "keywordGroups": [
    [
     "dream job",
-    "ideal job"
+    "ideal job",
+    "dream career",
+    "job of my dreams",
+    "perfect job"
    ],
    [
     "wildlife photographer",
     "nature photographer",
-    "animal photographer"
+    "animal photographer",
+    "photograph wildlife",
+    "photographer of wildlife",
+    "photograph wild animals",
+    "wildlife photography"
    ],
    [
     "love animals",
     "adore animals",
-    "love wildlife"
+    "love wildlife",
+    "passionate about animals",
+    "crazy about animals",
+    "love wild animals",
+    "animals fascinate me"
    ],
    [
     "travel to africa",
     "visit africa",
-    "go to africa"
+    "go to africa",
+    "travel around africa",
+    "work in africa",
+    "photograph animals in africa",
+    "trip to africa"
    ]
   ],
   "model": "My dream job is to be a wildlife photographer. I love animals, and I want to travel to Africa.",
@@ -110937,18 +114109,29 @@
     "favorite city is cairo",
     "love cairo most",
     "cairo is my favourite",
-    "cairo is my favorite"
+    "cairo is my favorite",
+    "cairo is my favourite city",
+    "my favourite is cairo",
+    "i love cairo",
+    "cairo's my favourite"
    ],
    [
     "born there",
     "born in cairo",
-    "birthplace is cairo"
+    "birthplace is cairo",
+    "cairo is where i was born",
+    "born and raised in cairo",
+    "originally from cairo"
    ],
    [
     "live there now",
     "live in cairo now",
     "still live there",
-    "live there today"
+    "live there today",
+    "i live in cairo",
+    "currently live in cairo",
+    "living in cairo now",
+    "still living there"
    ]
   ],
   "model": "My favourite city is Cairo. I was born there, and I live there now.",
@@ -110977,16 +114160,27 @@
     "enjoyed it very much",
     "enjoyed it a lot",
     "loved it",
-    "had a great time"
+    "had a great time",
+    "really enjoyed it",
+    "enjoyed every minute",
+    "had a wonderful time",
+    "it was great fun"
    ],
    [
     "five days",
-    "5 days"
+    "5 days",
+    "5-day",
+    "five-day",
+    "for five days"
    ],
    [
     "with my family",
     "with my wife and children",
-    "with my parents"
+    "with my parents",
+    "with the family",
+    "family holiday",
+    "travelled as a family",
+    "with my whole family"
    ]
   ],
   "model": "Yes, I enjoyed it very much. We stayed for five days, and I travelled with my family.",
@@ -111015,21 +114209,35 @@
    [
     "went camping",
     "camped",
-    "been camping"
+    "been camping",
+    "went on a camping trip",
+    "slept in a tent",
+    "camping trip",
+    "i camped"
    ],
    [
     "last month",
-    "a month ago"
+    "a month ago",
+    "in the past month",
+    "four weeks ago",
+    "only last month"
    ],
    [
     "near a lake",
     "by a lake",
-    "beside a lake"
+    "beside a lake",
+    "next to a lake",
+    "at a lake",
+    "lakeside",
+    "close to a lake"
    ],
    [
     "two friends",
     "2 friends",
-    "a couple of friends"
+    "a couple of friends",
+    "two mates",
+    "2 mates",
+    "with a pair of friends"
    ]
   ],
   "model": "Yes, I went camping last month near a lake with two friends.",
@@ -111057,16 +114265,27 @@
    [
     "love museums",
     "like museums",
-    "enjoy museums"
+    "enjoy museums",
+    "fond of museums",
+    "big fan of museums",
+    "enjoy visiting museums",
+    "visiting museums is something i love"
    ],
    [
     "every month",
     "once a month",
-    "each month"
+    "each month",
+    "monthly",
+    "one a month",
+    "a museum a month"
    ],
    [
     "learn something new",
-    "discover something new"
+    "discover something new",
+    "always learn something",
+    "find out something new",
+    "learn new things",
+    "come away having learned something"
    ]
   ],
   "model": "Yes, I love museums. I visit one every month, and I learn something new each time.",
@@ -111095,20 +114314,35 @@
    [
     "try local food",
     "eat local food",
-    "taste local dishes"
+    "taste local dishes",
+    "try the local food",
+    "eat what locals eat",
+    "try local dishes",
+    "always eat local"
    ],
    [
     "ask local people",
-    "ask locals"
+    "ask locals",
+    "ask people who live there",
+    "ask the locals",
+    "get advice from locals"
    ],
    [
     "recommendations",
     "advice",
-    "suggestions"
+    "suggestions",
+    "what they recommend",
+    "tips on where to eat",
+    "best places to eat",
+    "their recommendations"
    ],
    [
     "avoid tourist restaurants",
-    "skip tourist restaurants"
+    "skip tourist restaurants",
+    "stay away from tourist restaurants",
+    "avoid places for tourists",
+    "don't eat in tourist restaurants",
+    "avoid touristy restaurants"
    ]
   ],
   "model": "I always try local food, ask local people for recommendations, and avoid tourist restaurants.",
@@ -111136,16 +114370,36 @@
    [
     "local customs",
     "local traditions",
-    "local habits"
+    "local habits",
+    "customs of the place",
+    "how locals do things",
+    "local culture",
+    "the customs there",
+    "learning them",
+    "learn them",
+    "local ways",
+    "customs",
+    "traditions",
+    "it matters",
+    "it is important",
+    "it's important",
+    "learning local customs"
    ],
    [
     "shows respect",
-    "is respectful"
+    "is respectful",
+    "shows you respect",
+    "a sign of respect",
+    "respectful to local people"
    ],
    [
     "avoid embarrassment",
     "avoid awkward moments",
-    "avoid mistakes"
+    "avoid mistakes",
+    "not embarrass yourself",
+    "avoid embarrassing yourself",
+    "avoid uncomfortable situations",
+    "avoid offending people"
    ]
   ],
   "model": "Learning local customs is important because it shows respect and helps you avoid embarrassment.",
@@ -111172,16 +114426,26 @@
   "keywordGroups": [
    [
     "ten hours",
-    "10 hours"
+    "10 hours",
+    "10-hour",
+    "ten-hour",
+    "for 10 hrs"
    ],
    [
     "to the south",
-    "south"
+    "south",
+    "southwards",
+    "down south",
+    "headed south",
+    "southbound"
    ],
    [
     "sat by the window",
     "seat by the window",
-    "sat near the window"
+    "sat near the window",
+    "window seat",
+    "sat next to the window",
+    "seat next to the window"
    ]
   ],
   "model": "I travelled by train for ten hours from my city to the south, and I sat by the window.",
@@ -111209,20 +114473,33 @@
   "keywordGroups": [
    [
     "drove to the coast",
-    "drove to the seaside"
+    "drove to the seaside",
+    "drove down to the coast",
+    "road trip to the coast",
+    "went to the coast by car",
+    "drove to the beach"
    ],
    [
     "three friends",
-    "3 friends"
+    "3 friends",
+    "three mates",
+    "3 mates",
+    "with three of my friends"
    ],
    [
     "two towns",
     "2 towns",
-    "two cities"
+    "two cities",
+    "a couple of towns",
+    "two places",
+    "2 small towns"
    ],
    [
     "four days",
-    "4 days"
+    "4 days",
+    "4-day",
+    "four-day",
+    "for four days"
    ]
   ],
   "model": "I drove to the coast with three friends, stopped in two towns, and stayed for four days.",
@@ -111251,22 +114528,38 @@
    [
     "tiring sometimes",
     "exhausting at times",
-    "hard sometimes"
+    "hard sometimes",
+    "can be tiring",
+    "sometimes tiring",
+    "tiring at times",
+    "hard work at times"
    ],
    [
     "it is fun",
     "it is enjoyable",
-    "it is rewarding"
+    "it is rewarding",
+    "it's fun",
+    "it's enjoyable",
+    "lots of fun",
+    "really enjoyable"
    ],
    [
     "plan well",
     "plan carefully",
-    "prepare well"
+    "prepare well",
+    "plan ahead",
+    "good planning",
+    "be organised",
+    "be organized"
    ],
    [
     "carry snacks",
     "bring snacks",
-    "pack snacks"
+    "pack snacks",
+    "take snacks",
+    "have snacks with you",
+    "snacks in your bag",
+    "bring plenty of snacks"
    ]
   ],
   "model": "It can be tiring sometimes, but it is fun if you plan well and carry snacks.",
@@ -111295,16 +114588,28 @@
     "outside the busy season",
     "off-season",
     "in low season",
-    "out of season"
+    "out of season",
+    "outside peak season",
+    "in the off season",
+    "when it's quiet",
+    "low-season"
    ],
    [
     "book early",
-    "book in advance"
+    "book in advance",
+    "book ahead",
+    "reserve early",
+    "book months ahead",
+    "buy tickets early"
    ],
    [
     "compare prices",
     "check prices",
-    "shop around"
+    "shop around",
+    "compare costs",
+    "look for the best price",
+    "check different prices",
+    "price comparison"
    ]
   ],
   "model": "I travel outside the busy season, book early, and compare prices before I pay.",
@@ -111333,20 +114638,34 @@
    [
     "handmade things",
     "handmade items",
-    "handcrafted goods"
+    "handcrafted goods",
+    "handmade souvenirs",
+    "things made by hand",
+    "handcrafted items",
+    "handmade products"
    ],
    [
     "scarves",
-    "scarf"
+    "scarf",
+    "headscarves",
+    "shawls",
+    "buy scarves"
    ],
    [
     "ceramics",
-    "pottery"
+    "pottery",
+    "ceramic items",
+    "clay pottery",
+    "pottery items"
    ],
    [
     "story of the place",
     "spirit of the place",
-    "memory of the place"
+    "memory of the place",
+    "tell the story of the place",
+    "remind me of the place",
+    "carry a story",
+    "story behind them"
    ]
   ],
   "model": "I buy handmade things like scarves and ceramics because they carry the story of the place.",
@@ -111374,17 +114693,29 @@
    [
     "lots of photos",
     "many photos",
-    "plenty of photos"
+    "plenty of photos",
+    "take a lot of photos",
+    "loads of photos",
+    "many pictures",
+    "tons of photos"
    ],
    [
     "put my phone away",
     "put the phone down",
-    "leave my phone in my pocket"
+    "leave my phone in my pocket",
+    "put my phone down",
+    "switch my phone off",
+    "leave my phone alone",
+    "phone stays in my pocket"
    ],
    [
     "enjoy the moment",
     "live in the moment",
-    "be present"
+    "be present",
+    "enjoy being there",
+    "take it all in",
+    "experience it properly",
+    "savour the moment"
    ]
   ],
   "model": "I take lots of photos, but sometimes I put my phone away to enjoy the moment.",
@@ -111411,16 +114742,26 @@
   "keywordGroups": [
    [
     "outdoor music festival",
-    "music festival outdoors"
+    "music festival outdoors",
+    "open-air music festival",
+    "outdoor festival",
+    "open air festival",
+    "music festival in the open air"
    ],
    [
     "last summer",
-    "the summer before last"
+    "this past summer",
+    "over the summer",
+    "in summer last year"
    ],
    [
     "thousands of people",
     "a huge crowd",
-    "a big crowd"
+    "a big crowd",
+    "thousands of others",
+    "crowds of people",
+    "packed with people",
+    "huge crowds"
    ]
   ],
   "model": "I attended an outdoor music festival last summer with thousands of people.",
@@ -111448,16 +114789,28 @@
    [
     "big and joyful",
     "large and joyful",
-    "big celebrations"
+    "big celebrations",
+    "huge and joyful",
+    "big and happy",
+    "large, happy celebrations",
+    "full of joy"
    ],
    [
     "music and dancing",
-    "dancing and music"
+    "dancing and music",
+    "dancing to music",
+    "people dance to music",
+    "music with everyone dancing",
+    "lots of music and dancing"
    ],
    [
     "late at night",
     "until midnight",
-    "into the night"
+    "into the night",
+    "till late",
+    "until the early hours",
+    "late into the night",
+    "go on late"
    ]
   ],
   "model": "Weddings are big and joyful, with music and dancing, and they last until late at night.",
@@ -111468,8 +114821,8 @@
   "category": "ai-chat",
   "section": "Speaking",
   "type": "AI Chat & Correction",
-  "titleEn": "AI chat: Ramadan and Eid Explained",
-  "titleAr": "دردشة وتصحيح مع مساعد ذكي: شرح رمضان والعيد لصديق",
+  "titleEn": "AI chat: Ramadan Explained",
+  "titleAr": "دردشة وتصحيح مع مساعد ذكي: شرح رمضان لصديق",
   "cefr": "B1",
   "difficulty": "medium",
   "skill": "Speaking",
@@ -111485,21 +114838,40 @@
   "keywordGroups": [
    [
     "month of fasting",
-    "fasting month"
+    "fasting month",
+    "they fast for a month",
+    "fasting for a month",
+    "a whole month of fasting"
    ],
    [
     "do not eat or drink",
     "abstain from food and drink",
-    "go without food and drink"
+    "go without food and drink",
+    "don't eat or drink",
+    "no food or drink",
+    "neither eat nor drink",
+    "fast from food and drink"
    ],
    [
     "dawn to sunset",
-    "sunrise to sunset"
+    "sunrise to sunset",
+    "from dawn until sunset",
+    "dawn until dusk",
+    "first light to sunset",
+    "from sunrise until sunset",
+    "from dawn to sunset",
+    "from dawn",
+    "until sunset",
+    "do not eat or drink"
    ],
    [
     "prayer and generosity",
     "prayer",
-    "generosity"
+    "generosity",
+    "prayer and giving",
+    "worship and generosity",
+    "giving to others",
+    "charity and prayer"
    ]
   ],
   "model": "Ramadan is a month of fasting when Muslims do not eat or drink from dawn to sunset, and they focus on prayer and generosity.",
@@ -111527,16 +114899,28 @@
    [
     "core value",
     "central value",
-    "important value"
+    "important value",
+    "fundamental value",
+    "at the heart of our culture",
+    "deeply valued",
+    "basic value"
    ],
    [
     "treated like family",
     "like one of the family",
-    "as family"
+    "as family",
+    "treated as one of the family",
+    "welcome like family",
+    "part of the family"
    ],
    [
     "never leaves hungry",
-    "never goes hungry"
+    "never goes hungry",
+    "no guest leaves hungry",
+    "never leave hungry",
+    "always fed",
+    "won't leave hungry",
+    "guests never leave hungry"
    ]
   ],
   "model": "Welcoming guests is a core value; a guest is treated like family and never leaves hungry.",
@@ -111547,8 +114931,8 @@
   "category": "ai-chat",
   "section": "Speaking",
   "type": "AI Chat & Correction",
-  "titleEn": "AI chat: Tea and Coffee Culture",
-  "titleAr": "دردشة وتصحيح مع مساعد ذكي: ثقافة الشاي والقهوة",
+  "titleEn": "AI chat: Tea Culture",
+  "titleAr": "دردشة وتصحيح مع مساعد ذكي: ثقافة الشاي",
   "cefr": "B1",
   "difficulty": "medium",
   "skill": "Speaking",
@@ -111563,16 +114947,27 @@
   "keywordGroups": [
    [
     "part of daily life",
-    "part of everyday life"
+    "part of everyday life",
+    "woven into daily life",
+    "central to daily life",
+    "everyday ritual",
+    "daily ritual"
    ],
    [
     "served to guests",
-    "offered to guests"
+    "offered to guests",
+    "serve it to guests",
+    "offer guests tea",
+    "given to guests",
+    "pour tea for guests"
    ],
    [
     "after every meal",
     "after each meal",
-    "after meals"
+    "after meals",
+    "following every meal",
+    "after each and every meal",
+    "after lunch and dinner"
    ]
   ],
   "model": "Tea is part of daily life; it is served to guests, and people drink it after every meal.",
@@ -111601,16 +114996,28 @@
     "busy and colourful",
     "busy and colorful",
     "crowded and colourful",
-    "crowded and colorful"
+    "crowded and colorful",
+    "full of life and colour",
+    "lively and colourful",
+    "bustling and colourful",
+    "packed and colourful"
    ],
    [
     "smell of spices",
-    "scent of spices"
+    "scent of spices",
+    "aroma of spices",
+    "spices in the air",
+    "smell of spice",
+    "fragrance of spices"
    ],
    [
     "calling out to customers",
     "calling to shoppers",
-    "shouting their prices"
+    "shouting their prices",
+    "sellers calling out",
+    "vendors calling to customers",
+    "traders shouting to shoppers",
+    "stallholders calling out"
    ]
   ],
   "model": "Markets are busy and colourful, with the smell of spices and sellers calling out to customers.",
@@ -111638,19 +115045,33 @@
   "keywordGroups": [
    [
     "old city",
-    "historic old town"
+    "historic old town",
+    "old town",
+    "historic centre",
+    "ancient city",
+    "old quarter"
    ],
    [
     "stone walls",
-    "city walls"
+    "city walls",
+    "walls made of stone",
+    "old city walls",
+    "fortified walls"
    ],
    [
     "mosques and churches",
-    "churches and mosques"
+    "churches and mosques",
+    "mosques next to churches",
+    "ancient mosques",
+    "mosques and old churches"
    ],
    [
     "side by side",
-    "next to each other"
+    "next to each other",
+    "right next to each other",
+    "standing together",
+    "shoulder to shoulder",
+    "beside one another"
    ]
   ],
   "model": "Visit the old city, where stone walls and ancient mosques and churches stand side by side.",
@@ -111678,21 +115099,36 @@
   "keywordGroups": [
    [
     "love nature",
-    "enjoy nature"
+    "enjoy nature",
+    "nature lover",
+    "love being outdoors",
+    "enjoy being outdoors"
    ],
    [
     "especially the mountains",
-    "particularly mountains"
+    "particularly mountains",
+    "mountains especially",
+    "above all the mountains",
+    "mountains in particular",
+    "particularly the mountains"
    ],
    [
     "air is clean",
     "fresh air",
-    "pure air"
+    "pure air",
+    "clean air",
+    "air is fresh",
+    "fresh mountain air",
+    "crisp air"
    ],
    [
     "views are wide",
     "wide views",
-    "open views"
+    "open views",
+    "views are vast",
+    "vast views",
+    "panoramic views",
+    "views stretch for miles"
    ]
   ],
   "model": "I love nature, especially the mountains, because the air is clean and the views are wide.",
@@ -111721,21 +115157,39 @@
    [
     "far from empty",
     "not empty at all",
-    "anything but empty"
+    "anything but empty",
+    "not empty",
+    "isn't empty",
+    "not at all empty",
+    "teeming with life"
    ],
    [
     "hidden life",
-    "secret life"
+    "secret life",
+    "hidden creatures",
+    "secret world of life",
+    "life you don't see at first",
+    "life hidden",
+    "full of hidden life",
+    "full of life"
    ],
    [
     "patient plants",
     "hardy plants",
-    "resilient plants"
+    "resilient plants",
+    "tough plants",
+    "plants built to survive",
+    "drought-resistant plants",
+    "plants that wait for rain"
    ],
    [
     "ancient stories",
     "old stories",
-    "age-old tales"
+    "age-old tales",
+    "stories from long ago",
+    "tales from the past",
+    "ancient tales",
+    "history and stories"
    ]
   ],
   "model": "The desert is far from empty; it is full of hidden life, patient plants, and ancient stories.",
@@ -111764,20 +115218,39 @@
    [
     "source of livelihood",
     "means of living",
-    "provides a living"
+    "provides a living",
+    "source of income",
+    "how people earn a living",
+    "supports people's livelihoods",
+    "way of earning a living",
+    "earn a living",
+    "earns a living",
+    "families earn",
+    "how families live",
+    "living from the sea"
    ],
    [
     "memory",
-    "memories"
+    "memories",
+    "collective memory",
+    "shared memories",
+    "part of our identity"
    ],
    [
     "fishermen",
-    "fishers"
+    "fishers",
+    "fishing families",
+    "people fish",
+    "those who fish"
    ],
    [
     "gather on its shore",
     "meet on the beach",
-    "gather by the sea"
+    "gather by the sea",
+    "meet by the shore",
+    "sit on the beach in the evening",
+    "families gather there in the evening",
+    "come together on the shore"
    ]
   ],
   "model": "The sea is a source of livelihood and memory; fishermen work on it, and families gather on its shore in the evening.",
@@ -111806,21 +115279,39 @@
    [
     "far from family",
     "away from family",
-    "distance from family"
+    "distance from family",
+    "separated from family",
+    "away from my family",
+    "distance from my family"
    ],
    [
     "new system",
     "new way of life",
-    "unfamiliar system"
+    "unfamiliar system",
+    "how everything works",
+    "new rules and systems",
+    "unfamiliar way of doing things",
+    "different system",
+    "understanding a new system",
+    "a new system"
    ],
    [
     "expressing myself",
-    "express myself"
+    "express myself",
+    "expressing my thoughts",
+    "saying what i mean",
+    "getting my point across",
+    "communicating clearly",
+    "expressing yourself",
+    "say what i mean"
    ],
    [
     "second language",
     "another language",
-    "foreign language"
+    "foreign language",
+    "language that isn't my own",
+    "not my first language",
+    "a language i'm still learning"
    ]
   ],
   "model": "The hardest part was being far from family, understanding a new system, and expressing myself in a second language.",
@@ -111833,8 +115324,8 @@
   "type": "AI Chat & Correction",
   "titleEn": "AI chat: Missing Home",
   "titleAr": "دردشة وتصحيح مع مساعد ذكي: الحنين إلى الوطن",
-  "cefr": "B2",
-  "difficulty": "hard",
+  "cefr": "B1",
+  "difficulty": "medium",
   "skill": "Speaking",
   "promptEn": "When do you miss home most?",
   "promptAr": "قل إنك تفتقد الوطن في الأعياد، وعندما تمرض، وفي أمسيات الشتاء الطويلة.",
@@ -111848,21 +115339,37 @@
   "keywordGroups": [
    [
     "miss home most",
-    "miss home"
+    "miss home",
+    "homesick",
+    "feel homesick",
+    "long for home",
+    "miss my home"
    ],
    [
     "at festivals",
     "during celebrations",
-    "on holidays"
+    "on holidays",
+    "on eid",
+    "during eid",
+    "at family celebrations",
+    "special occasions"
    ],
    [
     "when I am ill",
     "when I am sick",
-    "when I feel unwell"
+    "when I feel unwell",
+    "when i'm ill",
+    "when i'm sick",
+    "when i fall ill",
+    "if i'm unwell"
    ],
    [
     "long winter evenings",
-    "winter evenings"
+    "winter evenings",
+    "dark winter evenings",
+    "long evenings in winter",
+    "cold winter nights",
+    "winter nights are long"
    ]
   ],
   "model": "I miss home most at festivals, when I am ill, and on long winter evenings.",
@@ -111891,20 +115398,36 @@
    [
     "hard at first",
     "difficult at first",
-    "hard in the beginning"
+    "hard in the beginning",
+    "tough at first",
+    "hard to begin with",
+    "difficult in the beginning",
+    "not easy at first"
    ],
    [
     "already have their circles",
     "have their own friends",
-    "established circles"
+    "established circles",
+    "people have their own circles",
+    "everyone has their group",
+    "their own social circles",
+    "closed circles"
    ],
    [
     "taking the initiative",
-    "making the first move"
+    "making the first move",
+    "take the initiative",
+    "being proactive",
+    "reaching out first",
+    "introducing yourself"
    ],
    [
     "open doors",
-    "make a difference"
+    "make a difference",
+    "opens doors",
+    "a smile helps",
+    "breaks the ice",
+    "makes people welcome you"
    ]
   ],
   "model": "It is hard at first because people already have their circles, but a smile and taking the initiative open doors.",
