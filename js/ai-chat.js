@@ -246,7 +246,13 @@
       // "had no job, few friends, and my English was weak" — models scored
       // 25-75% on their own groups). Pronoun/possessive subject between
       // negation and word = new clause.
-      if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1) return false;
+      // Run 79: object pronoun is not a clause subject — phone "should
+      // not collect it from my office in Market Street" scored 100%
+      // because "it" (object of collect) ended negation scope before
+      // office/Market. Pronoun breaks scope only as subject: next
+      // token a verb/aux/modal (I need / she sleeps / it is).
+      if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1 &&
+          /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did|should|must|may|might|need|needs|want|wants|go|goes|went|come|comes|came|get|gets|got|make|makes|take|takes|give|gives|keep|keeps|feel|feels|look|looks|seem|seems|work|works|live|lives|sleep|sleeps|eat|eats|drink|drinks|read|reads|write|writes|speak|speaks|play|plays|walk|walks|run|runs|help|helps|start|starts|finish|finishes|change|changes|happen|happens|matter|matters|cost|costs|mean|means|stay|stays|sit|sits|stand|stands|bring|brings|send|sends|pay|pays|buy|buys|sell|sells|meet|meets|visit|visits|call|calls|try|tries|like|likes|love|loves|know|knows|think|thinks|believe|believes|hope|hopes|wish|wishes|remember|remembers|forget|forgets|understand|understands|choose|chooses|decide|decides|learn|learns|teach|teaches|study|studies|watch|watches|listen|listens|wait|waits|arrive|arrives|leave|leaves|return|returns|travel|travels|drive|drives|sing|sings|dance|dances|swim|swims|cook|cooks|clean|cleans|wash|washes|open|opens|close|closes|begin|begins|end|ends|grow|grows|become|becomes|show|shows|tell|tells|ask|asks|answer|answers|says|said|took|gave|kept|felt|looked|seemed|worked|lived|slept|ate|drank|wrote|spoke|played|walked|ran|helped|started|finished|changed|happened|stayed|sat|stood|brought|sent|paid|bought|sold|met|visited|called|tried|liked|loved|knew|thought|believed|hoped|wished|remembered|forgot|understood|chose|decided|learned|taught|studied|watched|listened|waited|arrived|left|returned|travelled|traveled|drove|sang|danced|swam|cooked|cleaned|washed|opened|closed|began|ended|grew|became|showed|told|asked|answered)$/.test(toks[i + 1] || "")) return false;
       if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
       // Bank audit 2026-12-29b: sentence-initial answer particle "No,"
       // ("No, one service is enough" / "No, drivers should watch signs")
@@ -274,6 +280,12 @@
     return false;
   }
   function groupHit(t, group) {
+    // Run 79: phone paraphrase "Good afternoon, I'd like to arrange
+    // for a package..." lost the greeting group (hello/good morning/
+    // hi) — any time-of-day greeting is the same greeting.
+    var GREET = ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"];
+    if ((group || []).some(function (f) { return GREET.indexOf(String(f).toLowerCase()) !== -1; }) &&
+        GREET.some(function (g) { return t.indexOf(" " + g + " ") !== -1 || t.trim().indexOf(g + " ") === 0; })) return true;
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
     return forms.some(function (form) {
@@ -546,10 +558,18 @@
     // scored 100% = fluent, no correction. Double subject with
     // thing-nouns (phone/light), is+base verb, I+verb-s and
     // adjective+very are separate basic errors.
-    [/\b(phone|light|screen|noise|music|computer|television|tv|car|book|coffee|tea|water|sun|rain|wind) (she|he|it) (is|was|are|were|keep|keeps|make|makes|help|helps|look|looks|seem|seems|feel|feels|work|works|start|starts)\b/gi, "$1 $3", "فاعل واحد يكفي: The phone keeps me awake / the light is bright — لا نضيف it بعد الاسم"],
+    [/\b(phone|light|screen|noise|music|computer|television|tv|car|book|coffee|tea|water|sun|rain|wind|decision|choice|idea|plan|problem|question|answer|result|reason|story|example|goal|dream|habit|lesson|advice|influence|experience|memory|opportunity|challenge|mistake|success|failure|change|difference|future|past|present|health|money|education|knowledge|information|language|english|arabic|history|science|art|sport|football|food|price|weather|traffic|noise) (she|he|it) (is|was|are|were|keep|keeps|make|makes|help|helps|look|looks|seem|seems|feel|feels|work|works|start|starts|has|had|changed|changes|helped|influenced|influences|gave|gives|taught|teaches|showed|shows|brought|brings|caused|causes|meant|means|cost|costs|took|takes|became|becomes|grew|grows|happened|happens|mattered|matters|affected|affects|improved|improves|saved|saves|created|creates|opened|opens|closed|closes|ended|ends|began|begins)\b/gi, "$1 $3", "فاعل واحد يكفي: The phone keeps me awake / the light is bright — لا نضيف it بعد الاسم"],
     [/\b(is|are) (keep|make|take|give|help|wake) (me|him|her|us|them)\b/gi, function(m,a,v,o){return v+"s "+o;}, "نقول it keeps me awake — لا is keep me"],
     [/\b(i|you|we|they) (stops|keeps|sleeps|wakes|reads|drinks|eats|works|lives|speaks|plays|watches|teaches|knows|thinks|feels|gets|makes|takes|drives|writes|learns|helps|starts|finishes|uses|tries|likes|loves|wants|needs|goes|comes|walks|talks|looks|seems|cooks|sings|runs|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens|studies|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|pays|buys|sells|meets|visits|arrives|leaves|returns|wears|becomes|trains|records|tracks|counts|reviews|notes|follows|focuses|adds|spends)\b/gi, function(m,p,v){var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return p+" "+b;}, "مع I/you/we/they الفعل من غير s (I stop / they keep)"],
-    [/\b(awake|tired|hungry|thirsty|busy|happy|sad|angry|nervous|worried) very\b/gi, "very $1", "very قبل الصفة: very awake / very tired — لا awake very"]
+    [/\b(awake|tired|hungry|thirsty|busy|happy|sad|angry|nervous|worried) very\b/gi, "very $1", "very قبل الصفة: very awake / very tired — لا awake very"],
+    // Run 79: broken "The decision it was influenced by her, she
+    // encouraged me finish university when I thought leave it..."
+    // scored 100% = fluent, no correction. Missing "to" after
+    // encourage/ask/tell/want + object, and thought + bare verb,
+    // are separate basic errors (let/make/help bare infinitive is
+    // correct and stays untouched).
+    [/\b(encourage|encouraged|encourages|ask|asked|asks|tell|told|tells|want|wanted|wants|need|needed|needs|expect|expected|expects|allow|allowed|allows|force|forced|forces|remind|reminded|reminds|advise|advised|advises|persuade|persuaded|persuades|invite|invited|invites|warn|warned|warns|teach|taught|teaches|order|ordered|orders|require|required|requires) (me|him|her|us|them|you) (finish|leave|go|come|study|work|try|do|take|make|keep|start|stop|continue|join|apply|read|write|learn|speak|eat|drink|sleep|wake|stay|wait|help|pay|buy|sell|visit|call|send|bring|change|improve|practise|practice|exercise|save|spend|quit|give|get|become|follow|listen|watch|play|run|walk|drive|travel|move|live|think|believe|remember|forget|understand|choose|decide|be|have|see|meet|arrive|return|open|close|begin|end|grow|show|tell|ask|answer|sing|dance|swim|cook|clean|wash|check|book|order|cancel|confirm|sign|fill|complete|submit|attend|pass|fail|win|lose|reach|enter|cross|climb|jump|sit|stand|lie|fall|rise|grow|build|create|prepare|plan|organise|organize|arrange|collect|deliver|pick|drop|carry|hold|wear|use|find|keep|put|set|cut|break|fix|repair|paint|draw|count|measure|weigh|lift|push|pull|kick|throw|catch|hit|beat|fight|hide|seek|search|look|hear|smell|taste|touch|feel|sound|seem|appear|remain|stay|turn|become|grow|fall|rise|die|live|breathe|smile|laugh|cry|shout|whisper|scream|nod|wave|bow|kneel|pray|hope|wish|dream|imagine|wonder|guess|suppose|assume|expect|intend|plan|promise|agree|refuse|offer|manage|afford|pretend|tend|happen|seem|appear|fail|hesitate|rush|hurry|bother|care|dare|need|ought|used|supposed)\b/gi, "$1 $2 to $3", "بعد encouraged/asked/told me نحتاج to قبل الفعل: encouraged me to finish — لا encouraged me finish"],
+    [/\b(thought|think|thinking) (leave|quit|stop|move|change|start|go|come|study|work|apply|join|try|take|do|give|sell|buy|travel|live|become|be|have|get|make|keep|continue|finish|begin|end|return|arrive|meet|see|visit|call|send|bring|pay|save|spend|exercise|practise|practice|learn|speak|read|write|eat|drink|sleep|wake|stay|wait|help|follow|listen|watch|play|run|walk|drive|choose|decide|understand|remember|forget|believe|hope|wish|open|close|sign|book|cancel|confirm|complete|submit|attend|pass|reach|enter|build|create|prepare|plan|arrange|collect|deliver|carry|wear|use|find|put|set|cut|break|fix|paint|draw|count|lift|push|pull|throw|catch|hide|search|hear|feel|die|breathe|smile|laugh|cry|pray|dream|imagine|wonder|guess|promise|agree|refuse|offer|manage|pretend|hesitate|hurry|care|dare)\b/gi, function(m,a,v){var b=v.toLowerCase(); var ing=/ie$/.test(b)?b.slice(0,-2)+"ying":/[^aeiou][aeiou][^aeiouwxy]$/.test(b)&&b.length<=4?b+b.slice(-1)+"ing":/e$/.test(b)&&b!=="be"&&b!=="see"?b.slice(0,-1)+"ing":b+"ing"; return a+" about "+ing;}, "بعد thought about نحتاج -ing: I thought about leaving — لا I thought leave"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
