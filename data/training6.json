@@ -31132,17 +31132,39 @@
       [
        "hello",
        "good morning",
-       "hi"
+       "hi",
+       "good afternoon",
+       "good evening",
+       "hey"
       ],
       [
        "book a courier",
        "arrange a courier",
-       "order a courier"
+       "order a courier",
+       "arrange for a package",
+       "arrange a package",
+       "arrange for a parcel",
+       "arrange a parcel",
+       "have a parcel delivered",
+       "have a package delivered",
+       "send a parcel",
+       "send a package",
+       "book a delivery",
+       "arrange a delivery",
+       "order a delivery"
       ],
       [
        "deliver a parcel",
        "take a parcel",
-       "collect and deliver a parcel"
+       "collect and deliver a parcel",
+       "package delivered",
+       "parcel delivered",
+       "picked up and delivered",
+       "deliver a package",
+       "take a package",
+       "collect and deliver a package",
+       "delivered today",
+       "delivered later today"
       ],
       [
        "today",
