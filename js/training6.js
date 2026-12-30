@@ -1563,6 +1563,11 @@
               .replace(/\blet (him|her|them|me|us|you) know\b/g, "tell $1")
               .replace(/\b([a-z]+ [a-z]+) (was|were) (bought|sold|built|made|sent|given|told|shown|written|brought|taught|paid|done|seen|chosen|spoken|broken|stolen|driven|eaten|forgotten|begun|sung|caught|thought|met|kept|left|held|won|lost|found|[a-z]+ed) by the ([a-z]+)\b/g, "the $4 $3 $1")
               .replace(/\bfor its ([a-z]+)\b/g, "for the $1")
+              // Live re-test 2026-12-30: "Her sad story made me cry"
+              // scored 14% vs stored "She made me cry with her sad
+              // story" — possessor-NP subject = pronoun subject +
+              // with-phrase, same correction.
+              .replace(/\b(her|his|their|my|your) ((?:[a-z]+ )?[a-z]+) made (me|him|her|us|them|you) ([a-z]+)\b/g, function (m, poss, np, obj, v) { return ({ her: "she", his: "he", their: "they", my: "i", your: "you" })[poss] + " made " + obj + " " + v + " with " + poss + " " + np; })
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
