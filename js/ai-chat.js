@@ -773,7 +773,7 @@
           // Run 44 sibling: terminal is/are after a subordinate
           // clause ("what my rights are") is correct, not broken order.
           var fragJoined = " " + fragWords.join(" ") + " ";
-          var fragBrokenOrder = (/( the| a| an| to| of| in| on| and| about| for| with| from| at| by) $/.test(fragJoined) ||
+          var fragBrokenOrder = (/( the| a| an| to| of| in| on| and| about| for| with| from| at| by| because| but| so| if| when| while| although| though| unless| since) $/.test(fragJoined) ||
             (!/\b(what|where|when|who|whom|which|how|as) [a-z]+( [a-z]+){0,3} (is|are) $/.test(fragJoined) && /( is| are) $/.test(fragJoined))) ||
             /\b(hour|minute|day|week|month|year) (one|two|three|four|five|six|seven|eight|nine|ten)\b/.test(fragWords.join(" ")) ||
             /\b[a-z]+ (can|could|would|will|should) (i|you|he|she|we|they) (because|and|but|so)\b/.test(fragJoined) ||

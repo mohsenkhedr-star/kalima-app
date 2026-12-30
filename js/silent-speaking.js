@@ -407,7 +407,8 @@
     // "so do I" / "taller than I") is broken order here too.
     var terminalPronoun = words.length >= 7 && /^(i|you|he|she|we|they)$/.test(words[words.length - 1] || "") &&
       !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(words[words.length - 2] || "");
-    var fragment = terminalPronoun || (words.length >= 8 && ((funcRatio < 0.22 && !hasAux) || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22)));
+    var terminalConj = words.length >= 7 && /^(because|but|so|if|when|while|although|though|unless|since|and)$/.test(words[words.length - 1] || "");
+    var fragment = terminalPronoun || terminalConj || (words.length >= 8 && ((funcRatio < 0.22 && !hasAux) || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22)));
     var effContent = fragment ? Math.min(content, 0.4) : content;
     var score = Math.round(100 * gate * (0.55 + 0.45 * effContent) * (0.60 * effContent + 0.25 * fluency + 0.15 * range));
     // Grammar gate (human test run 6): a description full of agreement

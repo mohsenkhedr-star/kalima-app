@@ -1029,7 +1029,7 @@
     "منه": 1, "منها": 1, "به": 1, "بها": 1, "له": 1, "لها": 1, "لي": 1, "لك": 1,
     "لنا": 1, "لكم": 1, "ذو": 1, "ذات": 1, "اذا": 1, "لو": 1, "حتي": 1, "منذ": 1,
     "عندما": 1, "بينما": 1, "اما": 1, "بل": 1, "لكن": 1, "سوف": 1,
-    "خلين": 1, "انن": 1, "لاي": 1, "ظرف": 1, "دنيا": 1,
+    "خلين": 1, "انن": 1, "لاي": 1, "ظرف": 1, "دنيا": 1, "دني": 1,
     "لان": 1, "عشان": 1, "ظروف": 1, "اتغيرت": 1, "تتغير": 1, "حصل": 1, "حاجة": 1 };
   function arCanonWord(w) {
     if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
@@ -1268,7 +1268,13 @@
       // has sentence structure even with no function word — it was
       // rejected identically to the opposite and the salad.
       var sentenceOk = !bareListAr && (gCount < 4 || guessHasFunc || guessHasDialectVerb || !storedHasFunc || verbNotStored || (guessHasVerb && matched / gCount >= 0.75));
-      if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      // Run 84: salad «مطر حفلة داخل سننقل أمطرت إذا إلى» accepted —
+      // stored words near-order with function words dumped at the end.
+      // A sentence never ends in a preposition/conditional particle.
+      var rawGuessToks = rawToksOf(guess);
+      var trailingFunc = rawGuessToks.length >= 4 &&
+        ["الي","في","من","علي","اذا","لو","ان","لان","عشان","علشان","حتي","عندما","لكن","او","ثم","مع","بعد","قبل"].indexOf(rawGuessToks[rawGuessToks.length - 1]) !== -1;
+      if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && !trailingFunc && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }
