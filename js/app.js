@@ -969,7 +969,12 @@
     // rejected = opposite = salad (precision gate: filler خلينا/إننا/
     // لأي ظرف counted as unrelated content; البيت=منزل never matched
     // داخلية). منزل = داخلي on both sides, filler words are stops.
-    "منزل": "داخلي", "بيت": "داخلي"
+    "منزل": "داخلي", "بيت": "داخلي",
+    // Run 82: «خلينا نجهّز خطة للقعدة جوه البيت احتياطي، عشان لو
+    // الظروف اتغيرت» rejected = opposite = salad — نجهّز (prepare)
+    // = لنخطط, القعدة (staying in) = لأنشطة داخلية's activity word.
+    "نجهز": "لنخطط", "نجهّز": "لنخطط", "اجهز": "لنخطط", "يجهز": "لنخطط",
+    "قعد": "لانشط", "قعدة": "لانشط", "القعدة": "لانشط"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1020,7 +1025,8 @@
     "منه": 1, "منها": 1, "به": 1, "بها": 1, "له": 1, "لها": 1, "لي": 1, "لك": 1,
     "لنا": 1, "لكم": 1, "ذو": 1, "ذات": 1, "اذا": 1, "لو": 1, "حتي": 1, "منذ": 1,
     "عندما": 1, "بينما": 1, "اما": 1, "بل": 1, "لكن": 1, "سوف": 1,
-    "خلين": 1, "انن": 1, "لاي": 1, "ظرف": 1 };
+    "خلين": 1, "انن": 1, "لاي": 1, "ظرف": 1,
+    "لان": 1, "عشان": 1, "ظروف": 1, "اتغيرت": 1, "تتغير": 1, "حصل": 1, "حاجة": 1 };
   function arCanonWord(w) {
     if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
     // Run 36 re-test: MSA tanwin «أحتاج مشروباً ساخناً كي أشعر
@@ -3121,7 +3127,7 @@
       // (the NEW-section types), merged below into KALIMA.pte.
       Promise.all([
         fetch("data/pte.json?v=5.84").then(function (r) { return r.json(); }),
-        fetch("data/pte2.json?v=6.16").then(function (r) { return r.json(); }).catch(function () { return []; })
+        fetch("data/pte2.json?v=6.19").then(function (r) { return r.json(); }).catch(function () { return []; })
       ]).then(function (parts) { return parts[0].concat(parts[1] || []); }),
       fetch("data/plan.json").then(function (r) { return r.json(); }),
       fetch("data/phrasals-extra.json?v=4.96").then(function (r) { return r.json(); }).catch(function () { return []; }),

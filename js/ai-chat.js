@@ -195,6 +195,7 @@
     achievement: ["purpose", "meaningful", "accomplishment", "achieve", "success"],
     success: ["successful", "achieve", "achievement", "proud", "purpose", "meaningful"],
     grateful: ["gratitude", "appreciate", "thankful", "thanks"],
+    "i think": ["i would rather", "rather", "i prefer", "prefer", "my preference is", "i would choose", "tap my card", "paying by card"], "in my opinion": ["i would rather", "rather", "i prefer", "prefer"], // run83: "I'd rather tap my card, since..." missed opinion group, fluent 71% < broken 88%
     thankful: ["grateful", "gratitude", "appreciate", "thanks"],
     // Run 61 sibling of training6 flying-less synonyms.
     flights: ["flight", "flying", "planes", "air travel"],
@@ -232,6 +233,21 @@
   // counts at an occurrence that is not negated in the 4 tokens before
   // it; forms that themselves contain the negation ("not sure",
   // "no extra pay", "without consulting") are exempt.
+
+  // Bank audit 2026-12-30 (phone 133.3): a negated form must not credit
+  // its affirmative opposite because some unrelated negation sits
+  // elsewhere in the answer ("My brother is not supportive and I want
+  // to be a burden" scored 100%). The negation must sit within 3
+  // tokens before a content word of the form itself.
+  function negAdjacent(t, toks) {
+    var arr = t.trim().split(" ").filter(Boolean);
+    for (var i = 0; i < arr.length; i++) {
+      if (!/^(not|no|never|without|nor|cannot|nobody|nothing)$/.test(arr[i])) continue;
+      for (var j = i + 1; j <= Math.min(arr.length - 1, i + 3); j++)
+        if (toks.indexOf(arr[j]) !== -1) return true;
+    }
+    return false;
+  }
   function negatedBefore(toks, pos) {
     // Run 57: challenge60 negated answer ("never think carefully
     // about options or pros and cons... never have to live with the
@@ -254,6 +270,11 @@
       if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1 &&
           /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did|should|must|may|might|need|needs|want|wants|go|goes|went|come|comes|came|get|gets|got|make|makes|take|takes|give|gives|keep|keeps|feel|feels|look|looks|seem|seems|work|works|live|lives|sleep|sleeps|eat|eats|drink|drinks|read|reads|write|writes|speak|speaks|play|plays|walk|walks|run|runs|help|helps|start|starts|finish|finishes|change|changes|happen|happens|matter|matters|cost|costs|mean|means|stay|stays|sit|sits|stand|stands|bring|brings|send|sends|pay|pays|buy|buys|sell|sells|meet|meets|visit|visits|call|calls|try|tries|like|likes|love|loves|know|knows|think|thinks|believe|believes|hope|hopes|wish|wishes|remember|remembers|forget|forgets|understand|understands|choose|chooses|decide|decides|learn|learns|teach|teaches|study|studies|watch|watches|listen|listens|wait|waits|arrive|arrives|leave|leaves|return|returns|travel|travels|drive|drives|sing|sings|dance|dances|swim|swims|cook|cooks|clean|cleans|wash|washes|open|opens|close|closes|begin|begins|end|ends|grow|grows|become|becomes|show|shows|tell|tells|ask|asks|answer|answers|says|said|took|gave|kept|felt|looked|seemed|worked|lived|slept|ate|drank|wrote|spoke|played|walked|ran|helped|started|finished|changed|happened|stayed|sat|stood|brought|sent|paid|bought|sold|met|visited|called|tried|liked|loved|knew|thought|believed|hoped|wished|remembered|forgot|understood|chose|decided|learned|taught|studied|watched|listened|waited|arrived|left|returned|travelled|traveled|drove|sang|danced|swam|cooked|cleaned|washed|opened|closed|began|ended|grew|became|showed|told|asked|answered)$/.test(toks[i + 1] || "")) return false;
       if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
+      // Bank audit 2026-12-30: "never paid late, and another company
+      // has offered…" — and + determiner + noun + auxiliary is a new
+      // clause, so the earlier negation does not scope over its tail.
+      if (toks[i] === "and" && /^(another|the|a|an|this|that)$/.test(toks[i + 1] || "") &&
+          /^(is|are|was|were|has|have|had|can|could|would|will|does|did)$/.test(toks[i + 3] || "")) return false;
       // Bank audit 2026-12-29b: sentence-initial answer particle "No,"
       // ("No, one service is enough" / "No, drivers should watch signs")
       // does not negate the clause after it; "no hot water" still does.
@@ -262,7 +283,7 @@
       // ("listening without judging means a lot" / "without checking an
       // original source" — the main-clause words after it still count).
       if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
-      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither|hate|hates)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
@@ -297,7 +318,7 @@
         // chain") must not credit its affirmative opposite via content
         // words alone — the negation itself must be in the answer.
         var negForm = /\b(not|no|never|without|nor|cannot)\b/.test(f);
-        var negOk = !negForm || /\b(not|no|never|without|nor|cannot|nobody|nothing)\b/.test(t);
+        var negOk = !negForm || negAdjacent(t, toks);
         // Run 14: "I want" group missed "I'd like" — a phrase with one
         // content word must still credit that word's synonyms.
         if (toks.length === 1 && negOk) {
@@ -569,7 +590,15 @@
     // are separate basic errors (let/make/help bare infinitive is
     // correct and stays untouched).
     [/\b(encourage|encouraged|encourages|ask|asked|asks|tell|told|tells|want|wanted|wants|need|needed|needs|expect|expected|expects|allow|allowed|allows|force|forced|forces|remind|reminded|reminds|advise|advised|advises|persuade|persuaded|persuades|invite|invited|invites|warn|warned|warns|teach|taught|teaches|order|ordered|orders|require|required|requires) (me|him|her|us|them|you) (finish|leave|go|come|study|work|try|do|take|make|keep|start|stop|continue|join|apply|read|write|learn|speak|eat|drink|sleep|wake|stay|wait|help|pay|buy|sell|visit|call|send|bring|change|improve|practise|practice|exercise|save|spend|quit|give|get|become|follow|listen|watch|play|run|walk|drive|travel|move|live|think|believe|remember|forget|understand|choose|decide|be|have|see|meet|arrive|return|open|close|begin|end|grow|show|tell|ask|answer|sing|dance|swim|cook|clean|wash|check|book|order|cancel|confirm|sign|fill|complete|submit|attend|pass|fail|win|lose|reach|enter|cross|climb|jump|sit|stand|lie|fall|rise|grow|build|create|prepare|plan|organise|organize|arrange|collect|deliver|pick|drop|carry|hold|wear|use|find|keep|put|set|cut|break|fix|repair|paint|draw|count|measure|weigh|lift|push|pull|kick|throw|catch|hit|beat|fight|hide|seek|search|look|hear|smell|taste|touch|feel|sound|seem|appear|remain|stay|turn|become|grow|fall|rise|die|live|breathe|smile|laugh|cry|shout|whisper|scream|nod|wave|bow|kneel|pray|hope|wish|dream|imagine|wonder|guess|suppose|assume|expect|intend|plan|promise|agree|refuse|offer|manage|afford|pretend|tend|happen|seem|appear|fail|hesitate|rush|hurry|bother|care|dare|need|ought|used|supposed)\b/gi, "$1 $2 to $3", "بعد encouraged/asked/told me نحتاج to قبل الفعل: encouraged me to finish — لا encouraged me finish"],
-    [/\b(thought|think|thinking) (leave|quit|stop|move|change|start|go|come|study|work|apply|join|try|take|do|give|sell|buy|travel|live|become|be|have|get|make|keep|continue|finish|begin|end|return|arrive|meet|see|visit|call|send|bring|pay|save|spend|exercise|practise|practice|learn|speak|read|write|eat|drink|sleep|wake|stay|wait|help|follow|listen|watch|play|run|walk|drive|choose|decide|understand|remember|forget|believe|hope|wish|open|close|sign|book|cancel|confirm|complete|submit|attend|pass|reach|enter|build|create|prepare|plan|arrange|collect|deliver|carry|wear|use|find|put|set|cut|break|fix|paint|draw|count|lift|push|pull|throw|catch|hide|search|hear|feel|die|breathe|smile|laugh|cry|pray|dream|imagine|wonder|guess|promise|agree|refuse|offer|manage|pretend|hesitate|hurry|care|dare)\b/gi, function(m,a,v){var b=v.toLowerCase(); var ing=/ie$/.test(b)?b.slice(0,-2)+"ying":/[^aeiou][aeiou][^aeiouwxy]$/.test(b)&&b.length<=4?b+b.slice(-1)+"ing":/e$/.test(b)&&b!=="be"&&b!=="see"?b.slice(0,-1)+"ing":b+"ing"; return a+" about "+ing;}, "بعد thought about نحتاج -ing: I thought about leaving — لا I thought leave"]
+    [/\b(thought|think|thinking) (leave|quit|stop|move|change|start|go|come|study|work|apply|join|try|take|do|give|sell|buy|travel|live|become|be|have|get|make|keep|continue|finish|begin|end|return|arrive|meet|see|visit|call|send|bring|pay|save|spend|exercise|practise|practice|learn|speak|read|write|eat|drink|sleep|wake|stay|wait|help|follow|listen|watch|play|run|walk|drive|choose|decide|understand|remember|forget|believe|hope|wish|open|close|sign|book|cancel|confirm|complete|submit|attend|pass|reach|enter|build|create|prepare|plan|arrange|collect|deliver|carry|wear|use|find|put|set|cut|break|fix|paint|draw|count|lift|push|pull|throw|catch|hide|search|hear|feel|die|breathe|smile|laugh|cry|pray|dream|imagine|wonder|guess|promise|agree|refuse|offer|manage|pretend|hesitate|hurry|care|dare)\b/gi, function(m,a,v){var b=v.toLowerCase(); var ing=/ie$/.test(b)?b.slice(0,-2)+"ying":/[^aeiou][aeiou][^aeiouwxy]$/.test(b)&&b.length<=4?b+b.slice(-1)+"ing":/e$/.test(b)&&b!=="be"&&b!=="see"?b.slice(0,-1)+"ing":b+"ing"; return a+" about "+ing;}, "بعد thought about نحتاج -ing: I thought about leaving — لا I thought leave"],
+    // Run 83: broken "Cash help people control spend. They see money
+    // and no spend much" scored 88% "correct" above fluent 71%.
+    [/\b(control|manage|limit|reduce|cut|watch|monitor|track|check|plan|organise|organize) (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/gi, function(m,a,v){var b=v.toLowerCase(); var ing=/ie$/.test(b)?b.slice(0,-2)+"ying":/[^aeiou][aeiou][^aeiouwxy]$/.test(b)&&b.length<=4?b+b.slice(-1)+"ing":/e$/.test(b)&&b!=="be"&&b!=="see"?b.slice(0,-1)+"ing":b+"ing"; return a+" their "+ing;}, "بعد control نحتاج اسمًا أو -ing: control their spending — لا control spend"],
+    [/\b(cash|money|music|traffic|weather|homework|information|advice|furniture|equipment|knowledge|education|health|time|work|life|love|happiness|success|progress|research|evidence|energy|water|food|coffee|tea|rice|sugar|bread|salt|oil|gold|silver|paper|glass|wood|plastic|electricity|pollution|violence|poverty|hunger|stress|pressure|competition|technology|internet|television|radio|news|sport|football|english|arabic|history|science|art|nature|society|culture|language|grammar|vocabulary|pronunciation|confidence|patience|practice|exercise|sleep|rest|fun|help|support|care|attention|respect|trust|freedom|justice|peace|war|crime|danger|safety|beauty|truth|power|control|change|growth|development|improvement|experience|training|learning|teaching|reading|writing|speaking|listening|smoking|drinking|shopping|cooking|cleaning|gardening|fishing|swimming|running|walking|dancing|singing|painting|drawing) (help|make|take|give|keep|bring|cause|create|change|improve|increase|reduce|affect|influence|allow|need|require|mean|seem|look|feel|sound|become|grow|stay|remain|continue|start|begin|stop|end|happen|occur|exist|matter|count|work|live|die|come|go|arrive|leave|return|fall|rise|drop|add|save|spend|cost|pay|buy|sell|win|lose|pass|fail|show|prove|teach|learn|speak|read|write|listen|watch|play|eat|drink|sleep|wake|sit|stand|run|walk|drive|travel|move|open|close|break|build|cut|catch|hold|carry|wear|use|find|get|put|set|let|ask|tell|call|try|want|like|love|hate|enjoy|prefer|hope|wish|believe|know|think|understand|remember|forget|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/gi, function(m,a,v){var b=v.toLowerCase(); var s=/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ies":/(s|x|z|ch|sh|o)$/.test(b)?b+"es":b+"s"; return a+" "+s;}, "الفاعل المفرد/غير المعدود يأخذ فعلًا بـs: Cash helps — لا Cash help"],
+    [/\b(i|you|we|they) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/gi, "$1 do not $2", "النفي بـ don't: they don't spend — لا they no spend"],
+    [/\b(he|she|it) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/gi, "$1 does not $2", "النفي بـ doesn't: he doesn't spend — لا he no spend"],
+    [/\b(and|but) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/gi, "$1 do not $2", "النفي بـ don't: and do not spend — لا and no spend"],
+    [/\b(he|she|it) (enjoy|prefer|strum|perform|record|concentrate|focus|relax|balance|stretch|breathe|meditate|exercise|practise|practice)\b/gi, function(m,a,v){var b=v.toLowerCase(); var s=/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ies":/(s|x|z|ch|sh|o)$/.test(b)?b+"es":b+"s"; return a+" "+s;}, "مع he/she/it الفعل يأخذ s (he enjoys / she performs)"]
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

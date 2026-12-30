@@ -28,7 +28,7 @@
   var cache = null;
   function load() {
     if (cache) return Promise.resolve(cache);
-    return fetch("data/silent-videos.json?v=6.16").then(function (r) {
+    return fetch("data/silent-videos.json?v=6.19").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (d) { cache = d; return d; });
@@ -50,6 +50,7 @@
       .replace(/\bit's\b/g, "it is").replace(/\bthey're\b/g, "they are")
       .replace(/\bhe's\b/g, "he is").replace(/\bshe's\b/g, "she is")
       .replace(/\bi'm\b/g, "i am").replace(/\bthere's\b/g, "there is")
+      .replace(/\b([a-z]+)'s\b/g, "$1") // bank audit 2026-12-30: guy's/lady's/builder's never matched the subject form
       .replace(/\s+/g, " ").trim() + " ";
   }
   function variants(w) {
@@ -240,6 +241,24 @@
     // want + object and thought + bare verb are basic errors.
     has(/\b(encourage|encouraged|encourages|ask|asked|asks|tell|told|tells|want|wanted|wants|need|needed|needs|expect|expected|expects|allow|allowed|allows|force|forced|forces|remind|reminded|reminds|advise|advised|advises|persuade|persuaded|persuades|invite|invited|invites|warn|warned|warns|teach|taught|teaches|order|ordered|orders|require|required|requires) (me|him|her|us|them|you) (finish|leave|go|come|study|work|try|do|take|make|keep|start|stop|continue|join|apply|read|write|learn|speak|eat|drink|sleep|wake|stay|wait|help|pay|buy|sell|visit|call|send|bring|change|improve|practise|practice|exercise|save|spend|quit|give|get|become|follow|listen|watch|play|run|walk|drive|travel|move|live|think|believe|remember|forget|understand|choose|decide|be|have|see|meet|arrive|return|open|close|begin|end|grow|show|sing|dance|swim|cook|clean|wash|check|book|cancel|confirm|sign|fill|complete|submit|attend|pass|fail|win|lose|reach|enter|build|create|prepare|plan|arrange|collect|deliver|carry|hold|wear|use|find|put|set|cut|break|fix|repair|paint|draw|count|measure|weigh|lift|push|pull|kick|throw|catch|hit|beat|fight|hide|seek|search|look|hear|smell|taste|touch|feel|sound|seem|appear|remain|turn|die|breathe|smile|laugh|cry|shout|whisper|scream|nod|wave|pray|hope|wish|dream|imagine|wonder|guess|suppose|assume|intend|promise|agree|refuse|offer|manage|afford|pretend|tend|happen|hesitate|rush|hurry|bother|care|dare)\b/, "بعد encouraged/asked/told me نحتاج to قبل الفعل: encouraged me to finish — لا encouraged me finish");
     has(/\b(thought|think|thinking) (leave|quit|stop|move|change|start|go|come|study|work|apply|join|try|take|do|give|sell|buy|travel|live|become|be|have|get|make|keep|continue|finish|begin|end|return|arrive|meet|see|visit|call|send|bring|pay|save|spend|exercise|practise|practice|learn|speak|read|write|eat|drink|sleep|wake|stay|wait|help|follow|listen|watch|play|run|walk|drive|choose|decide|understand|remember|forget|believe|hope|wish|open|close|sign|book|cancel|confirm|complete|submit|attend|pass|reach|enter|build|create|prepare|plan|arrange|collect|deliver|carry|wear|use|find|put|set|cut|break|fix|paint|draw|count|lift|push|pull|throw|catch|hide|search|hear|feel|die|breathe|smile|laugh|cry|pray|dream|imagine|wonder|guess|promise|agree|refuse|offer|manage|pretend|hesitate|hurry|care|dare)\b/, "بعد thought about نحتاج -ing: I thought about leaving — لا I thought leave");
+    // Bank audit 2026-12-30: broken describe answers ("Family eat
+    // dinner home together they sharing food and enjoy time is happy
+    // yesterday") scored content 100%, totals 74-80, above every
+    // fluent paraphrase, with zero grammar notes on 4/6 scenes.
+    has(/\b(woman|man|girl|boy|teacher|student|artist|worker|driver|mother|father) (eat|exercise|choose|pick|buy|sell|stretch|breathe|relax|balance|meditate|concentrate|focus)\b/, "مع الفاعل المفرد الفعل يأخذ s (a woman exercises)");
+    has(/\b(i|you|he|she|we|they) (sharing|eating|exercising|choosing|training|stretching|breathing|playing|working|buying|cooking|reading|writing|walking|running|swimming|dancing|singing|painting|drawing|looking|watching|listening|talking|sleeping|sitting|standing)\b/, "نحتاج is/are قبل -ing: they are sharing / she is training — لا نقول they sharing");
+    has(/\b(is|are|am) (happy|sad|tired|busy|ready|hungry|angry|worried) yesterday\b/, "مع yesterday نقول was/were: they were happy yesterday — لا is happy yesterday");
+    has(/\btime is (happy|good|nice|great)\b/, "نقول having a good time / enjoying their time — لا time is happy");
+    // Run 83: AI-chat broken "Cash help people control spend. They
+    // see money and no spend much" scored 88% "correct" above fluent
+    // paraphrase 71%; silent "he enjoy" unflagged. Uncountable
+    // subject + base verb, control + bare verb, pronoun + no + verb
+    // and he/she + enjoy are separate basic errors.
+    has(/\b(cash|money|music|traffic|weather|homework|information|advice|furniture|equipment|knowledge|education|health|time|work|life|love|happiness|success|progress|research|evidence|energy|water|food|coffee|tea|rice|sugar|bread|salt|oil|gold|silver|paper|glass|wood|plastic|electricity|pollution|violence|poverty|hunger|stress|pressure|competition|technology|internet|television|radio|news|sport|football|english|arabic|history|science|art|nature|society|culture|language|grammar|vocabulary|pronunciation|confidence|patience|practice|exercise|sleep|rest|fun|help|support|care|attention|respect|trust|freedom|justice|peace|war|crime|danger|safety|beauty|truth|power|control|change|growth|development|improvement|experience|training|learning|teaching|reading|writing|speaking|listening|smoking|drinking|shopping|cooking|cleaning|gardening|fishing|swimming|running|walking|dancing|singing|painting|drawing) (help|make|take|give|keep|bring|cause|create|change|improve|increase|reduce|affect|influence|allow|need|require|mean|seem|look|feel|sound|become|grow|stay|remain|continue|start|begin|stop|end|happen|occur|exist|matter|count|work|live|die|come|go|arrive|leave|return|fall|rise|drop|add|save|spend|cost|pay|buy|sell|win|lose|pass|fail|show|prove|teach|learn|speak|read|write|listen|watch|play|eat|drink|sleep|wake|sit|stand|run|walk|drive|travel|move|open|close|break|build|cut|catch|hold|carry|wear|use|find|get|put|set|let|ask|tell|call|try|want|like|love|hate|enjoy|prefer|hope|wish|believe|know|think|understand|remember|forget|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/, "الفاعل المفرد/غير المعدود يأخذ فعلًا بـs: Cash helps — لا Cash help");
+    has(/\b(control|manage|limit|reduce|cut|watch|monitor|track|check|plan|organise|organize) (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/, "بعد control نحتاج اسمًا أو -ing: control their spending — لا control spend");
+    has(/\b(i|you|we|they|he|she) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare|tired|give|go|like|want|know|have|feel|get|understand)\b/, "النفي بـ don't/doesn't: they don't spend — لا they no spend");
+    has(/\b(and|but) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/, "النفي بـ don't: and do not spend — لا and no spend");
+    has(/\b(he|she|it) (enjoy|prefer|strum|perform|record|concentrate|focus|relax|balance|stretch|breathe|meditate|exercise|practise|practice)\b/, "مع he/she/it الفعل يأخذ s (he enjoys / she performs)");
     return notes;
   }
   // Token/word-boundary matching only: a keyword counts as a whole
@@ -254,6 +273,21 @@
   // counts at an occurrence that is not negated in the 4 tokens before
   // it; forms that themselves contain the negation ("not sure",
   // "no extra pay", "without consulting") are exempt.
+
+  // Bank audit 2026-12-30 (phone 133.3): a negated form must not credit
+  // its affirmative opposite because some unrelated negation sits
+  // elsewhere in the answer ("My brother is not supportive and I want
+  // to be a burden" scored 100%). The negation must sit within 3
+  // tokens before a content word of the form itself.
+  function negAdjacent(t, toks) {
+    var arr = t.trim().split(" ").filter(Boolean);
+    for (var i = 0; i < arr.length; i++) {
+      if (!/^(not|no|never|without|nor|cannot|nobody|nothing)$/.test(arr[i])) continue;
+      for (var j = i + 1; j <= Math.min(arr.length - 1, i + 3); j++)
+        if (toks.indexOf(arr[j]) !== -1) return true;
+    }
+    return false;
+  }
   function negatedBefore(toks, pos) {
     // Run 57: challenge60 negated answer ("never think carefully
     // about options or pros and cons... never have to live with the
@@ -276,6 +310,11 @@
       if (/^(i|we|you|he|she|they|it|that|this)$/.test(toks[i]) && i < pos - 1 &&
           /^(is|are|was|were|am|has|have|had|can|could|would|will|do|does|did|should|must|may|might|need|needs|want|wants|go|goes|went|come|comes|came|get|gets|got|make|makes|take|takes|give|gives|keep|keeps|feel|feels|look|looks|seem|seems|work|works|live|lives|sleep|sleeps|eat|eats|drink|drinks|read|reads|write|writes|speak|speaks|play|plays|walk|walks|run|runs|help|helps|start|starts|finish|finishes|change|changes|happen|happens|matter|matters|cost|costs|mean|means|stay|stays|sit|sits|stand|stands|bring|brings|send|sends|pay|pays|buy|buys|sell|sells|meet|meets|visit|visits|call|calls|try|tries|like|likes|love|loves|know|knows|think|thinks|believe|believes|hope|hopes|wish|wishes|remember|remembers|forget|forgets|understand|understands|choose|chooses|decide|decides|learn|learns|teach|teaches|study|studies|watch|watches|listen|listens|wait|waits|arrive|arrives|leave|leaves|return|returns|travel|travels|drive|drives|sing|sings|dance|dances|swim|swims|cook|cooks|clean|cleans|wash|washes|open|opens|close|closes|begin|begins|end|ends|grow|grows|become|becomes|show|shows|tell|tells|ask|asks|answer|answers|says|said|took|gave|kept|felt|looked|seemed|worked|lived|slept|ate|drank|wrote|spoke|played|walked|ran|helped|started|finished|changed|happened|stayed|sat|stood|brought|sent|paid|bought|sold|met|visited|called|tried|liked|loved|knew|thought|believed|hoped|wished|remembered|forgot|understood|chose|decided|learned|taught|studied|watched|listened|waited|arrived|left|returned|travelled|traveled|drove|sang|danced|swam|cooked|cleaned|washed|opened|closed|began|ended|grew|became|showed|told|asked|answered)$/.test(toks[i + 1] || "")) return false;
       if (toks[i] === "and" && /^(i|we|you|he|she|they|it|my|his|her|their|our|your)$/.test(toks[i + 1] || "")) return false;
+      // Bank audit 2026-12-30: "never paid late, and another company
+      // has offered…" — and + determiner + noun + auxiliary is a new
+      // clause, so the earlier negation does not scope over its tail.
+      if (toks[i] === "and" && /^(another|the|a|an|this|that)$/.test(toks[i + 1] || "") &&
+          /^(is|are|was|were|has|have|had|can|could|would|will|does|did)$/.test(toks[i + 3] || "")) return false;
       // Bank audit 2026-12-29b: sentence-initial answer particle "No,"
       // ("No, one service is enough" / "No, drivers should watch signs")
       // does not negate the clause after it; "no hot water" still does.
@@ -284,7 +323,7 @@
       // ("listening without judging means a lot" / "without checking an
       // original source" — the main-clause words after it still count).
       if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
-      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither)$/.test(toks[i])) return true;
+      if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither|hate|hates)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
     return false;
@@ -322,7 +361,7 @@
         // chain") must not credit its affirmative opposite via content
         // words alone — the negation itself must be in the answer.
         var negForm = /\b(not|no|never|without|nor|cannot)\b/.test(f);
-        var negOk = !negForm || /\b(not|no|never|without|nor|cannot|nobody|nothing)\b/.test(textNorm);
+        var negOk = !negForm || negAdjacent(textNorm, toks);
         return negOk && toks.length > 1 && toks.every(function (w) {
           return formPresent(textNorm, w, /\b(not|no|never|without|nor|cannot)\b/.test(f));
         });
