@@ -91,6 +91,7 @@
   // the point in different words must count — "hello / gratitude /
   // residents / meal" covers greetings / thank you / local / food.
   var SYN = {
+    "interested": ["leaning towards", "leaning toward", "considering", "keen on", "planning to study", "thinking of studying"], "study": ["leaning towards", "leaning toward", "considering", "planning to study"], "studying": ["leaning towards", "leaning toward", "considering"], // run87 phone paraphrase 59%
     // Run 63: phone "a table for a pair of us" scored 68% — pair of us = two.
     "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], "facial": ["facial treatment"], "manicure": ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], // run66 salon paraphrase 47%
     "two": ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"],
@@ -851,7 +852,9 @@
     has(/\bme (can|could|will|would|should|must|want|need|plan|like|think|walk|go|come|work|study|live|play|read|write|speak|listen|watch|cook|drive|travel|feel|get|take|make|do|have|am)\b/, "الفاعل I لا me (I can / I want)"); // run64 sibling
     has(/^ me ([a-z]+) (is|are|was|were|has|have)\b/, "الملكية my قبل الاسم: my kitchen sink — لا me"); // bank-audit 2026-12-29 sibling
     has(/\b(water|it|he|she|this|that) no (go|come|work|drain|run|move|start|open|close)\b/, "النفي does not go — لا نقول water no go"); // bank-audit 2026-12-29 sibling
-    has(/\bis (block|break|fix|close|damage|stop)\b/, "بعد is الصفة/اسم المفعول: is blocked — لا is block"); // bank-audit 2026-12-29 sibling
+    has(/\bis (block|break|fix|damage|stop)\b/, "بعد is الصفة/اسم المفعول: is blocked — لا is block"); // bank-audit 2026-12-29 sibling; run87: is close/open correct adjectives
+    has(/\bme ((also|really|just|always) )?(enjoy|enjoys|like|likes|love|loves|prefer|prefers|hate|hates)\b/, "الفاعل I لا me (I also enjoy / I like)"); // run87 sibling
+    has(/\b(sister|brother|mother|father|friend|teacher|doctor|neighbour|neighbor|wife|husband|daughter|son) (live|work|play|stay|study|teach|help|cook|drive|travel|speak|read|write|sleep|eat|drink|walk|run|sing|dance|swim|watch|listen|visit|call|meet|look|seem|feel|come|go|take|make|get|keep|start|finish|love|like|enjoy|prefer|want|need|hope|wish|think|know|believe|remember|forget|understand|choose|decide|learn|try|use|buy|sell|pay|send|bring|change|open|close|begin|end|grow|become|show|tell|ask|answer)\b/, "الفاعل المفرد يأخذ فعلًا بـs: my sister lives — لا my sister live"); // run87 sibling
     has(/\bplan (retire|work|move|study|travel|save|buy|sell|leave|stay|come|go|visit|join|start)\b/, "نقول plan to retire — لا نحذف to بعد plan");
     has(/\band maybe (work|go|come|stay|move|study|travel)\b/, "نقول and I might work — maybe وحدها لا تكفي فاعلًا وفعلًا");
     has(/\b(man|woman|boy|girl) i (visit|see|help|meet) (he|she) \b/, "فاعل واحد: The man I visit smiles — لا نضيف he بعدها"); // run71
@@ -916,6 +919,12 @@
     has(/\b(i|you|we|they|he|she) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare|tired|give|go|like|want|know|have|feel|get|understand)\b/, "النفي بـ don't/doesn't: they don't spend — لا they no spend");
     has(/\b(and|but) no (spend|save|eat|drink|smoke|work|study|sleep|exercise|shop|cook|clean|travel|drive|play|watch|read|write|speak|listen|talk|walk|run|swim|dance|sing|paint|draw|buy|sell|pay|use|waste|lose|gain|earn|borrow|lend|invest|donate|share|give|take|make|do|get|keep|hold|carry|wear|find|choose|decide|agree|refuse|offer|promise|manage|afford|pretend|tend|hesitate|rush|hurry|bother|care|dare)\b/, "النفي بـ don't: and do not spend — لا and no spend");
     has(/\b(he|she|it) (enjoy|prefer|strum|perform|record|concentrate|focus|relax|balance|stretch|breathe|meditate|exercise|practise|practice)\b/, "مع he/she/it الفعل يأخذ s (he enjoys / she performs)");
+    // Run 85: "He sometimes forget his homework" (AI 88% labelled
+    // correct) and silent "he care" — adverb between subject and
+    // verb hid the missing -s; forget/care etc. were unlisted.
+    has(/\b(he|she|it) ((sometimes|often|usually|always|never|rarely|frequently|generally|normally|occasionally) )?(forget|care|remember|understand|believe|hope|wish|agree|decide|choose|improve|check|travel|build|grow|change|dare|mind|matter|count|exist|occur|remain|tend|refuse|offer|promise|manage|afford|pretend|hesitate|rush|hurry|bother|fix|repair|carry|collect|deliver|attend|pass|fail|win|lose|reach|enter|cross|climb|jump|fall|rise|die|breathe|shout|whisper|scream|nod|wave|pray|dream|imagine|wonder|guess|suppose|assume|expect|intend|plan|practise|practice|exercise|save|spend|cost|produce|provide|include|contain|consist|depend|belong|consist|seem|appear|sound|smell|taste|touch|hear|see|notice|realise|realize|recognise|recognize|admit|deny|avoid|consider|discuss|describe|explain|mention|prepare|protect|prevent|reduce|increase|develop|design|create|discover|invent)\b/, "مع he/she/it الفعل يأخذ s حتى مع sometimes/often (he sometimes forgets / he cares)");
+    has(/\b(i|you|we|they) (lets|has|does|goes|comes) \b/, "مع I/you/we/they الفعل من غير s (I let / I take)");
+    has(/\b(let|lets|make|makes|made) (me|him|her|us|them|you) to [a-z]+/, "بعد let/make + مفعول يأتي الفعل الأساسي من غير to (let them watch)");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -1574,6 +1583,33 @@
               // story" — possessor-NP subject = pronoun subject +
               // with-phrase, same correction.
               .replace(/\b(her|his|their|my|your) ((?:[a-z]+ )?[a-z]+) made (me|him|her|us|them|you) ([a-z]+)\b/g, function (m, poss, np, obj, v) { return ({ her: "she", his: "he", their: "they", my: "i", your: "you" })[poss] + " made " + obj + " " + v + " with " + poss + " " + np; })
+
+              // Run 86 P0 (live 2026-12-31): 8/8 correct alternative
+              // corrections scored 6-51%, opposite worst 77% > correct
+              // 20%. General equivalence classes, not item patches:
+              // mentioned/felt, stands+comparative, no-X-better-than =
+              // superlative, is never late = never comes late, pouring
+              // down = raining, work as = be, construction completed =
+              // was built, manage to = be able to.
+              .replace(/\bmentioned that\b/g, "said").replace(/\bmentions that\b/g, "says")
+              .replace(/\b(she|he|it) felt (very |really )?(happy|sad|tired|ill|sick|angry|proud|glad|sorry|afraid|nervous|worried|excited|pleased|delighted)\b/g, "$1 was $2$3")
+              .replace(/\b(i|you|we|they) felt (very |really )?(happy|sad|tired|ill|sick|angry|proud|glad|sorry|afraid|nervous|worried|excited|pleased|delighted)\b/g, function (m, p, adv, adj) { return p + " " + (p === "i" ? "was" : "were") + " " + (adv || "") + adj; })
+              .replace(/\b(he|she|it) stands ([a-z]+er|more [a-z]+) than\b/g, "$1 is $2 than")
+              .replace(/\bthan (his|her|their|my|your) ([a-z]+) does\b/g, "than $1 $2")
+              .replace(/\bthan (he|she|it) does\b/g, "than $1")
+              .replace(/^ ?no ([a-z]+) (in|on) the ([a-z]+) is better than (him|her|me|them|us|you)\b/g, function (m, noun, prep, group, obj) { var S = { him: "he is", her: "she is", me: "i am", them: "they are", us: "we are", you: "you are" }; return S[obj] + " the best " + noun + " " + prep + " the " + group; })
+              .replace(/^ ?no ([a-z]+) (in|on) the ([a-z]+) is worse than (him|her|me|them|us|you)\b/g, function (m, noun, prep, group, obj) { var S = { him: "he is", her: "she is", me: "i am", them: "they are", us: "we are", you: "you are" }; return S[obj] + " the worst " + noun + " " + prep + " the " + group; })
+              .replace(/\b(he|she|it) is never late\b/g, "$1 never comes late")
+              .replace(/\b(i|you|we|they) (am|are) never late\b/g, "$1 never come late")
+              .replace(/\bnever comes late is (she|he|it)\b/g, "never comes late does $1").replace(/\bnever come late (am|are) (i|you|we|they)\b/g, "never come late do $2").replace(/\bnever arrives late\b/g, "never comes late").replace(/\bnever arrive late\b/g, "never come late")
+              .replace(/\b(is|are|was|were) (pouring|poring)( down)?\b/g, "$1 raining heavily")
+              .replace(/\b(it) is raining heavily\b/g, "$1 is raining")
+              .replace(/\b(both )?(work|works|worked) as (a |an )?([a-z]+s)\b/g, function (m, both, v, art, noun) { return (v === "works" ? "is" : v === "worked" ? "were" : "are") + " " + noun; })
+              .replace(/\bconstruction of the ([a-z]+) was (completed|finished)\b/g, "the $1 was built")
+              .replace(/\bbuilding of the ([a-z]+) was (completed|finished)\b/g, "the $1 was built").replace(/\bthe ([a-z]+) was (?:finished|completed) (in )?(\d+)\b/g, "the $1 was built $3")
+              .replace(/\b(will|would|can|could|shall|should) manage to ([a-z]+)\b/g, "$1 be able to $2")
+              .replace(/\bmanaged to ([a-z]+)\b/g, "was able to $1")
+              .replace(/^ ?(tomorrow|yesterday|today) (.+?) ?$/g, "$2 $1")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1684,14 +1720,14 @@
             if (/\b(know|tell me|ask|wonder|remember|say) (when|where|why|how|what|who|whether|if) (does|do|did)\b/.test(nt)) gramWarn.push("في السؤال غير المباشر لا نستخدم does/do بعد when/where — الترتيب فاعل ثم فعل: when the train leaves.");
             // Run 42: opposite meaning ("is not mine" for "is mine")
             // scored 69% on word overlap. Polarity flip caps low.
-            var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)) && !/^no [a-z]+ (in|on|at) [a-z]+ is [a-z]+er than\b/.test(norm(x).trim()); };
+            var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)) && !/^no [a-z]+ (in|on|at) (the )?[a-z]+ is ([a-z]+er|better|worse) than\b/.test(norm(x).trim()); };
             if (negOf(text) && !item.answers.some(function (a) { return negOf(a); })) {
               gramWarn.push("انتبه: نفيتَ المعنى (not/never) بينما الجملة الصحيحة مثبتة — المعنى انعكس.");
               score = Math.min(score, 25);
             }
             // Run 43: opposite adjective ("sad" for "happy") scored
             // 56% on overlap, above a correct paraphrase.
-            var ANT = { happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always", taller: "shorter", shorter: "taller", older: "younger", younger: "older", bigger: "smaller", smaller: "bigger", faster: "slower", slower: "faster", stronger: "weaker", weaker: "stronger", richer: "poorer", poorer: "richer", hotter: "colder", colder: "hotter", bought: "sold", sold: "bought", admitted: "denied", denied: "admitted", finished: "started", started: "finished" };
+            var ANT = { happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always", taller: "shorter", shorter: "taller", older: "younger", younger: "older", bigger: "smaller", smaller: "bigger", faster: "slower", slower: "faster", stronger: "weaker", weaker: "stronger", richer: "poorer", poorer: "richer", hotter: "colder", colder: "hotter", bought: "sold", sold: "bought", admitted: "denied", denied: "admitted", finished: "started", started: "finished", best: "worst", worst: "best", better: "worse", worse: "better", most: "least", least: "most", first: "last", last: "first", more: "less", less: "more", always: "never" };
             var ansWords = {};
             item.answers.forEach(function (a) { norm(a).split(" ").forEach(function (w) { ansWords[w] = 1; }); });
             var antHit = norm(text).split(" ").some(function (w) { return ANT[w] && ansWords[ANT[w]] && !ansWords[w]; });

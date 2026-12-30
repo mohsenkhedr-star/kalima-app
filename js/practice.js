@@ -366,6 +366,33 @@
               // story" — possessor-NP subject = pronoun subject +
               // with-phrase, same correction.
               .replace(/\b(her|his|their|my|your) ((?:[a-z]+ )?[a-z]+) made (me|him|her|us|them|you) ([a-z]+)\b/g, function (m, poss, np, obj, v) { return ({ her: "she", his: "he", their: "they", my: "i", your: "you" })[poss] + " made " + obj + " " + v + " with " + poss + " " + np; })
+
+          // Run 86 P0 (live 2026-12-31): 8/8 correct alternative
+          // corrections scored 6-51%, opposite worst 77% > correct
+          // 20%. General equivalence classes, not item patches:
+          // mentioned/felt, stands+comparative, no-X-better-than =
+          // superlative, is never late = never comes late, pouring
+          // down = raining, work as = be, construction completed =
+          // was built, manage to = be able to.
+          .replace(/\bmentioned that\b/g, "said").replace(/\bmentions that\b/g, "says")
+          .replace(/\b(she|he|it) felt (very |really )?(happy|sad|tired|ill|sick|angry|proud|glad|sorry|afraid|nervous|worried|excited|pleased|delighted)\b/g, "$1 was $2$3")
+          .replace(/\b(i|you|we|they) felt (very |really )?(happy|sad|tired|ill|sick|angry|proud|glad|sorry|afraid|nervous|worried|excited|pleased|delighted)\b/g, function (m, p, adv, adj) { return p + " " + (p === "i" ? "was" : "were") + " " + (adv || "") + adj; })
+          .replace(/\b(he|she|it) stands ([a-z]+er|more [a-z]+) than\b/g, "$1 is $2 than")
+          .replace(/\bthan (his|her|their|my|your) ([a-z]+) does\b/g, "than $1 $2")
+          .replace(/\bthan (he|she|it) does\b/g, "than $1")
+          .replace(/^ ?no ([a-z]+) (in|on) the ([a-z]+) is better than (him|her|me|them|us|you)\b/g, function (m, noun, prep, group, obj) { var S = { him: "he is", her: "she is", me: "i am", them: "they are", us: "we are", you: "you are" }; return S[obj] + " the best " + noun + " " + prep + " the " + group; })
+          .replace(/^ ?no ([a-z]+) (in|on) the ([a-z]+) is worse than (him|her|me|them|us|you)\b/g, function (m, noun, prep, group, obj) { var S = { him: "he is", her: "she is", me: "i am", them: "they are", us: "we are", you: "you are" }; return S[obj] + " the worst " + noun + " " + prep + " the " + group; })
+          .replace(/\b(he|she|it) is never late\b/g, "$1 never comes late")
+          .replace(/\b(i|you|we|they) (am|are) never late\b/g, "$1 never come late")
+          .replace(/\bnever comes late is (she|he|it)\b/g, "never comes late does $1").replace(/\bnever come late (am|are) (i|you|we|they)\b/g, "never come late do $2").replace(/\bnever arrives late\b/g, "never comes late").replace(/\bnever arrive late\b/g, "never come late")
+          .replace(/\b(is|are|was|were) (pouring|poring)( down)?\b/g, "$1 raining heavily")
+          .replace(/\b(it) is raining heavily\b/g, "$1 is raining")
+          .replace(/\b(both )?(work|works|worked) as (a |an )?([a-z]+s)\b/g, function (m, both, v, art, noun) { return (v === "works" ? "is" : v === "worked" ? "were" : "are") + " " + noun; })
+          .replace(/\bconstruction of the ([a-z]+) was (completed|finished)\b/g, "the $1 was built")
+          .replace(/\bbuilding of the ([a-z]+) was (completed|finished)\b/g, "the $1 was built").replace(/\bthe ([a-z]+) was (?:finished|completed) (in )?(\d+)\b/g, "the $1 was built $3")
+          .replace(/\b(will|would|can|could|shall|should) manage to ([a-z]+)\b/g, "$1 be able to $2")
+          .replace(/\bmanaged to ([a-z]+)\b/g, "was able to $1")
+          .replace(/^ ?(tomorrow|yesterday|today) (.+?) ?$/g, "$2 $1")
           .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" }; return C[w] || w; })
