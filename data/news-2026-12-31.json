@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2026-12-31-01",
+  "date": "2026-12-31",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Centrelink payments to rise for more than a million Australians",
+  "headlineAr": "زيادة مدفوعات سنترلينك لأكثر من مليون أسترالي خلال أيام",
+  "summaryEn": "Centrelink payment increases are only days away for more than one million Australians. The change will affect a very large number of people who receive government support, so recipients are being told that it is important to understand exactly how the increase will affect their own payments.",
+  "summaryAr": "لم يتبقَّ سوى أيام على زيادة مدفوعات سنترلينك لأكثر من مليون أسترالي. وسيؤثر هذا التغيير في عدد كبير جدًا من الأشخاص الذين يتلقون دعمًا حكوميًا، ولذلك يُنصح المستفيدون بفهم كيفية تأثير الزيادة في مدفوعاتهم الخاصة على وجه الدقة.",
+  "phrases": [
+   {
+    "ar": "زيادة في المدفوعات",
+    "en": "payment increase",
+    "note": "An amount of money that becomes larger than before."
+   },
+   {
+    "ar": "على بُعد أيام",
+    "en": "days away",
+    "note": "Happening very soon, in only a few days."
+   },
+   {
+    "ar": "يؤثر في شخص ما",
+    "en": "to affect someone",
+    "note": "To change or influence a person or their situation."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/business/centrelink/centrelink-payment-increases-days-away-for-more-than-one-million-australians-c-23351895"
+ },
+ {
+  "id": "NEWS-2026-12-31-02",
+  "date": "2026-12-31",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Snap to pay $350 million and limit teen time on Snapchat",
+  "headlineAr": "سناب ستدفع 350 مليون دولار وتحدّ من وقت المراهقين على سناب شات",
+  "summaryEn": "Snap has agreed to pay $350 million and change the Snapchat app in response to claims about social media addiction. The company says it will introduce limits on how much time teenagers can spend on Snapchat as it tries to prevent more lawsuits.",
+  "summaryAr": "وافقت شركة سناب على دفع 350 مليون دولار وتغيير تطبيق سناب شات ردًا على ادعاءات تتعلق بإدمان وسائل التواصل الاجتماعي. وتقول الشركة إنها ستفرض حدودًا على الوقت الذي يمكن للمراهقين قضاؤه على سناب شات في محاولة لمنع مزيد من الدعاوى القضائية.",
+  "phrases": [
+   {
+    "ar": "يفرض حدودًا",
+    "en": "to introduce limits",
+    "note": "To start new rules that control how much of something is allowed."
+   },
+   {
+    "ar": "إدمان وسائل التواصل الاجتماعي",
+    "en": "social media addiction",
+    "note": "Using social media so much that it becomes hard to stop."
+   },
+   {
+    "ar": "دعوى قضائية",
+    "en": "a lawsuit",
+    "note": "A legal case in which someone asks a court to decide a disagreement."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/30/technology/snapchat-child-safety-claims-penalties.html"
+ },
+ {
+  "id": "NEWS-2026-12-31-03",
+  "date": "2026-12-31",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Russia and Ukraine exchange prisoners before New Year ceasefire",
+  "headlineAr": "روسيا وأوكرانيا تتبادلان الأسرى قبل وقف إطلاق النار في رأس السنة",
+  "summaryEn": "Russia and Ukraine have each exchanged 350 prisoners of war ahead of a planned New Year ceasefire, according to the Russian defence ministry. The exchange comes as both sides prepare for the holiday pause in fighting, although the wider war between the two countries continues.",
+  "summaryAr": "تبادلت روسيا وأوكرانيا 350 أسير حرب من كل جانب قبل وقف إطلاق نار مخطط له في رأس السنة، وفقًا لوزارة الدفاع الروسية. ويأتي هذا التبادل بينما يستعد الطرفان لهدنة العطلة في القتال، رغم استمرار الحرب الأوسع بين البلدين.",
+  "phrases": [
+   {
+    "ar": "أسرى الحرب",
+    "en": "prisoners of war",
+    "note": "Soldiers who are captured by the enemy during a war."
+   },
+   {
+    "ar": "وقف إطلاق النار",
+    "en": "a ceasefire",
+    "note": "An agreement to stop fighting for a period of time."
+   },
+   {
+    "ar": "قبل / تمهيدًا لـ",
+    "en": "ahead of",
+    "note": "Before a planned event or time."
+   }
+  ],
+  "sourceName": "Sky News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://news.sky.com/story/russia-and-ukraine-exchange-prisoners-ahead-of-new-year-ceasefires-13628635"
+ },
+ {
+  "id": "NEWS-2026-12-31-04",
+  "date": "2026-12-31",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Netanyahu denies knowledge of intelligence sharing on Iran drones in Cuba",
+  "headlineAr": "نتنياهو ينفي علمه بتبادل معلومات استخبارية عن مسيّرات إيرانية في كوبا",
+  "summaryEn": "Israeli Prime Minister Benjamin Netanyahu has denied knowing about intelligence sharing on Iranian drones in Cuba. A report says Israel shared intelligence with US President Donald Trump in June 2025 indicating that Iran had provided drones to Cuba, a claim that is now being publicly disputed.",
+  "summaryAr": "نفى رئيس الوزراء الإسرائيلي بنيامين نتنياهو علمه بتبادل معلومات استخبارية عن مسيّرات إيرانية في كوبا. ويقول تقرير إن إسرائيل شاركت معلومات استخبارية مع الرئيس الأمريكي دونالد ترامب في يونيو 2025 تشير إلى أن إيران زوّدت كوبا بمسيّرات، وهو ادعاء يُنازع فيه علنًا الآن.",
+  "phrases": [
+   {
+    "ar": "ينفي علمه بـ",
+    "en": "to deny knowledge of",
+    "note": "To say that you did not know about something."
+   },
+   {
+    "ar": "تبادل المعلومات الاستخبارية",
+    "en": "intelligence sharing",
+    "note": "Giving secret information to another government or organisation."
+   },
+   {
+    "ar": "يزوّد جهة ما بشيء",
+    "en": "to provide something to",
+    "note": "To give or supply something that is needed."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2026-12-31-05",
+  "date": "2026-12-31",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "NHS uses private ambulance firms for millions of emergency calls",
+  "headlineAr": "خدمة الصحة البريطانية تستعين بشركات إسعاف خاصة لملايين مكالمات الطوارئ",
+  "summaryEn": "Britain's NHS has used private ambulance firms to respond to millions of emergency 999 calls because its own services are short of crews. Politicians, unions and campaigners warn that the health service has become dangerously dependent on for-profit providers, which are sent to hundreds of thousands of emergency calls every year.",
+  "summaryAr": "استعانت خدمة الصحة الوطنية البريطانية بشركات إسعاف خاصة للاستجابة لملايين مكالمات الطوارئ على الرقم 999 لأن خدماتها تعاني نقصًا في الطواقم. ويحذّر سياسيون ونقابات وناشطون من أن الخدمة الصحية أصبحت تعتمد بشكل خطير على مقدمي خدمات ربحيين يُرسَلون إلى مئات الآلاف من مكالمات الطوارئ كل عام.",
+  "phrases": [
+   {
+    "ar": "مكالمات الطوارئ",
+    "en": "emergency calls",
+    "note": "Phone calls asking for urgent help, for example from an ambulance."
+   },
+   {
+    "ar": "يعاني نقصًا في الطواقم",
+    "en": "short of crews",
+    "note": "Not having enough workers to do the job."
+   },
+   {
+    "ar": "يعتمد على",
+    "en": "dependent on",
+    "note": "Needing someone or something in order to work or continue."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/society/2026/dec/30/nhs-ambulance-services-private-firms-emergency-999-calls"
+ },
+ {
+  "id": "NEWS-2026-12-31-06",
+  "date": "2026-12-31",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Australian men urged to see a doctor as prostate cancer cases rise",
+  "headlineAr": "دعوة الرجال الأستراليين لمراجعة الطبيب مع ارتفاع حالات سرطان البروستاتا",
+  "summaryEn": "Australian men are being urged to make a GP check-up a priority as prostate cancer cases rise. Health experts are concerned because two in three men delay visiting a doctor even when something feels wrong, which can mean that serious problems are found later than they should be.",
+  "summaryAr": "يُدعى الرجال الأستراليون إلى جعل الفحص لدى الطبيب العام أولوية مع ارتفاع حالات سرطان البروستاتا. ويشعر خبراء الصحة بالقلق لأن رجلين من كل ثلاثة يؤجلان زيارة الطبيب حتى عندما يشعران بأن شيئًا ما ليس على ما يرام، مما قد يعني اكتشاف المشكلات الخطيرة في وقت متأخر عما ينبغي.",
+  "phrases": [
+   {
+    "ar": "فحص طبي دوري",
+    "en": "a check-up",
+    "note": "A medical examination to check your health."
+   },
+   {
+    "ar": "يجعل شيئًا أولوية",
+    "en": "to make something a priority",
+    "note": "To treat something as very important and do it first."
+   },
+   {
+    "ar": "يؤجل زيارة",
+    "en": "to delay a visit",
+    "note": "To wait and do something later than planned."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/news/public-health/australian-men-urged-to-prioritise-gp-check-up-as-prostate-cancer-cases-rise-c-23353307"
+ },
+ {
+  "id": "NEWS-2026-12-31-07",
+  "date": "2026-12-31",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Captain Cummins says Australia has momentum before final Test in Sydney",
+  "headlineAr": "القائد كامينز يقول إن أستراليا تملك الزخم قبل الاختبار الأخير في سيدني",
+  "summaryEn": "Australia may have been saved by the rain in Melbourne, but captain Pat Cummins believes his team has momentum going into next week's final Test in Sydney. Cummins said the Melbourne Test ended with the best two days of the series for his side.",
+  "summaryAr": "ربما أنقذ المطر أستراليا في ملبورن، لكن القائد بات كامينز يعتقد أن فريقه يملك الزخم قبل مباراة الاختبار الأخيرة في سيدني الأسبوع المقبل. وقال كامينز إن مباراة ملبورن انتهت بأفضل يومين في السلسلة بالنسبة لفريقه.",
+  "phrases": [
+   {
+    "ar": "ينقذه المطر",
+    "en": "to be saved by the rain",
+    "note": "In cricket, rain stops play and helps a team avoid losing."
+   },
+   {
+    "ar": "الزخم",
+    "en": "momentum",
+    "note": "Energy and confidence that keep growing after good results."
+   },
+   {
+    "ar": "قبل الدخول في / استعدادًا لـ",
+    "en": "going into",
+    "note": "Just before starting an event or period."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2026-12-31/pat-cummins-confident-in-australia-after-boxing-day-test/107546310"
+ },
+ {
+  "id": "NEWS-2026-12-31-08",
+  "date": "2026-12-31",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Hijab-wearing referee inspires young women in German football",
+  "headlineAr": "حكمة ترتدي الحجاب تُلهم الشابات في كرة القدم الألمانية",
+  "summaryEn": "Miray-Selin Kutlu is one of only a few women who referee men's football matches in the German city of Bremen, and the first to wear a hijab while doing so. She wants to inspire other young women and show that they also have a place in football.",
+  "summaryAr": "ميراي سيلين كوتلو هي واحدة من نساء قليلات يُحكّمن مباريات كرة قدم للرجال في مدينة بريمن الألمانية، وأول من ترتدي الحجاب أثناء التحكيم. وهي تريد إلهام شابات أخريات وإظهار أن لهن أيضًا مكانًا في كرة القدم.",
+  "phrases": [
+   {
+    "ar": "يُحكّم مباراة",
+    "en": "to referee a match",
+    "note": "To control a sports game and make sure players follow the rules."
+   },
+   {
+    "ar": "واحدة من قليلات فقط",
+    "en": "one of only a few",
+    "note": "Part of a very small group of people."
+   },
+   {
+    "ar": "يُلهم شخصًا ما",
+    "en": "to inspire someone",
+    "note": "To give someone confidence or a reason to try something."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/the-battles-of-a-female-hijab-wearing-referee-in-germany/a-80316027?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2026-12-31-09",
+  "date": "2026-12-31",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Philomena Lee, whose search for her son inspired a famous film, dies at 93",
+  "headlineAr": "وفاة فيلومينا لي عن 93 عامًا، التي ألهم بحثها عن ابنها فيلمًا شهيرًا",
+  "summaryEn": "Philomena Lee, the Irish mother whose long search for her son became the inspiration for an Oscar-nominated film, has died at the age of 93. She died on Tuesday at her home, bringing to an end a life story that moved audiences around the world.",
+  "summaryAr": "توفيت فيلومينا لي، الأم الأيرلندية التي أصبح بحثها الطويل عن ابنها مصدر إلهام لفيلم رُشّح لجائزة الأوسكار، عن عمر ناهز 93 عامًا. وقد توفيت يوم الثلاثاء في منزلها، لتنتهي بذلك قصة حياة أثّرت في جماهير حول العالم.",
+  "phrases": [
+   {
+    "ar": "بحث عن شخص ما",
+    "en": "a search for someone",
+    "note": "Trying to find a person who is missing or lost."
+   },
+   {
+    "ar": "مرشح لجائزة الأوسكار",
+    "en": "Oscar-nominated",
+    "note": "Chosen as one of the possible winners of an Oscar film award."
+   },
+   {
+    "ar": "عن عمر ناهز 93 عامًا",
+    "en": "at the age of 93",
+    "note": "When someone was 93 years old."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/world/europe/article/3379861/philomena-lee-irish-mother-whose-search-son-inspired-oscar-nominated-film-dies-93"
+ },
+ {
+  "id": "NEWS-2026-12-31-10",
+  "date": "2026-12-31",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "California faces another winter storm and flood watch",
+  "headlineAr": "كاليفورنيا تواجه عاصفة شتوية أخرى وتحذيرًا من الفيضانات",
+  "summaryEn": "Much of southern California is on flood watch as another winter storm is expected to bring excessive rain and powerful winds. The bad weather has also created uncertainty about a New Year's parade, showing how strongly winter storms can affect daily life and public events.",
+  "summaryAr": "وُضعت أجزاء كبيرة من جنوب كاليفورنيا تحت مراقبة الفيضانات إذ يُتوقع أن تجلب عاصفة شتوية أخرى أمطارًا غزيرة ورياحًا قوية. كما خلق الطقس السيئ حالة من عدم اليقين بشأن موكب رأس السنة، مما يُظهر مدى تأثير العواصف الشتوية في الحياة اليومية والفعاليات العامة.",
+  "phrases": [
+   {
+    "ar": "مراقبة الفيضانات / تحذير من فيضان محتمل",
+    "en": "flood watch",
+    "note": "A warning that flooding is possible in an area."
+   },
+   {
+    "ar": "أمطار غزيرة / مفرطة",
+    "en": "excessive rain",
+    "note": "Much more rain than is normal or safe."
+   },
+   {
+    "ar": "عدم يقين بشأن",
+    "en": "uncertainty about",
+    "note": "Not knowing for sure what will happen."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss"
+ }
+]
