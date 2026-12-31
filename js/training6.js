@@ -786,6 +786,11 @@
     // save… people is… workers is" — only 2 notes, cap 64 > paraphrase 40.
     has(/\bi doesn't\b/, "مع I نقول I don't لا I doesn't");
     has(/\bme (prefer|say|tell|ask|hope|wish|believe|remember|forget|understand|agree)\b/, "الفاعل I لا me (I prefer / I say)"); // run66
+    // Run 88 sibling: "Me passport ... keys was inside bag" passed
+    // with only sister-live flagged in AI chat.
+    has(/\bme (passport|wallet|keys|bag|phone|house|car|book|name|family|mother|father|sister|brother|friend|job|home|room|ticket|money|card|watch|computer|bike|dog|cat|husband|wife|son|daughter|backpack|handbag|suitcase|glasses|shoes|clothes)\b/, "الملكية my لا me (my passport)");
+    has(/\b(keys|books|shoes|clothes|glasses|tickets|cards|bags|items|things|documents|papers|photos|pictures|children|people|students|teachers|parents|friends|workers|drivers|visitors|guests|expenses|problems|bills|prices|products|goods|stories|results|companies|machines|repairs|details|emotions|ideas|goals) was\b/, "مع الجمع نقول were لا was (the keys were)");
+    has(/\binside (bag|box|car|house|room|pocket|drawer|fridge|oven|wardrobe|suitcase|backpack|handbag)\b/, "قبل الاسم المفرد نحتاج the (inside the bag)");
     has(/\bwant (say|tell|ask|speak|talk|explain|describe)\b/, "نقول want to say — لا نحذف to بعد want");
     has(/\b(is|are) little (sensitive|tired|hungry|busy|nervous|worried)\b/, "نقول is a little sensitive — نحتاج a قبل little");
     has(/\bi [a-z]+s?\b[^.!?]*\b(and|,) (walks|talks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries)\b/, "مع I الفعل من غير s في الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
@@ -1338,7 +1343,8 @@
             // "should" after suggest/recommend/... are the same sentence
             // (human test 2026-12-18: "She told me she'd been living…"
             // for "…that she had been living…" = 40%).
-            return norm(t).replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
+            return norm(t).replace(/\bno (1|one)\b/g, "nobody").replace(/\bevery (1|one)\b/g, "everyone").replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone")
+              .replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
               .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
               .replace(/\bbetween (\d+) and (\d+)\b/g, "from $1 to $2").replace(/\b(takes|take|took|catches|catch|caught) the (bus|train|tram)\b/g, function (m, v, t) { return ({ takes: "goes", take: "go", took: "went", catches: "goes", catch: "go", caught: "went" })[v] + " by " + t; }).replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
               .replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to")
@@ -1720,7 +1726,7 @@
             if (/\b(know|tell me|ask|wonder|remember|say) (when|where|why|how|what|who|whether|if) (does|do|did)\b/.test(nt)) gramWarn.push("في السؤال غير المباشر لا نستخدم does/do بعد when/where — الترتيب فاعل ثم فعل: when the train leaves.");
             // Run 42: opposite meaning ("is not mine" for "is mine")
             // scored 69% on word overlap. Polarity flip caps low.
-            var negOf = function (x) { return /\b(not|never|cannot|no)\b/.test(norm(x)) && !/^no [a-z]+ (in|on|at) (the )?[a-z]+ is ([a-z]+er|better|worse) than\b/.test(norm(x).trim()); };
+            var negOf = function (x) { return /\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(x)) && !/^no [a-z]+ (in|on|at) (the )?[a-z]+ is ([a-z]+er|better|worse) than\b/.test(norm(x).trim()); };
             if (negOf(text) && !item.answers.some(function (a) { return negOf(a); })) {
               gramWarn.push("انتبه: نفيتَ المعنى (not/never) بينما الجملة الصحيحة مثبتة — المعنى انعكس.");
               score = Math.min(score, 25);
@@ -1739,7 +1745,7 @@
             // for "should not") scored 64% — polarity removal is the
             // same reversal as adding not. Canon folds (prohibited ->
             // must not) keep their negation, so compare canon forms.
-            var negCanon = function (x) { return /\b(not|never|cannot|no)\b/.test(canonSyn(x)); };
+            var negCanon = function (x) { return /\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(canonSyn(x)); };
             if (!negCanon(text) && item.answers.every(function (a) { return negCanon(a); })) {
               gramWarn.push("انتبه: حذفتَ النفي (not) فانعكس المعنى — الجملة الصحيحة منفية.");
               score = Math.min(score, 25);

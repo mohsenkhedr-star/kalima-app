@@ -613,6 +613,13 @@
     // unlisted; singular noun subject missing -s.
     [/\bme ((also|really|just|always) )?(enjoy|enjoys|like|likes|love|loves|prefer|prefers|hate|hates|want|wants|need|needs)\b/gi, function(m,adv,advWord,v){var b=v.toLowerCase(); b=/s$/.test(b)?b.slice(0,-1):b; return "I "+(adv||"")+b;}, "الفاعل I لا me (I also enjoy / I like)"],
     [/\b(sister|brother|mother|father|friend|teacher|doctor|neighbour|neighbor|wife|husband|daughter|son) (live|work|play|stay|study|teach|help|cook|drive|travel|speak|read|write|sleep|eat|drink|walk|run|sing|dance|swim|watch|listen|visit|call|meet|look|seem|feel|come|go|take|make|get|keep|start|finish|love|like|enjoy|prefer|want|need|hope|wish|think|know|believe|remember|forget|understand|choose|decide|learn|try|use|buy|sell|pay|send|bring|change|open|close|begin|end|grow|become|show|tell|ask|answer)\b/gi, function(m,n,v){var b=v.toLowerCase(); var s=/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ies":/(s|x|z|ch|sh|o)$/.test(b)?b+"es":b+"s"; return n+" "+s;}, "الفاعل المفرد يأخذ فعلًا بـs: my sister lives — لا my sister live"],
+    // run88: "Me passport and my wallet and house keys was inside bag
+    // and my sister live near me" 67% labelled good, correction kept
+    // Me passport / keys was / inside bag. Possessive me->my, plural
+    // subject + was->were, inside + singular noun needs the.
+    [/\bme (passport|wallet|keys|bag|phone|house|car|book|name|family|mother|father|sister|brother|friend|job|home|room|ticket|money|card|watch|computer|bike|dog|cat|husband|wife|son|daughter|backpack|handbag|suitcase|glasses|shoes|clothes)\b/gi, "my $1", "الملكية my لا me (my passport — لا me passport)"],
+    [/\b(keys|books|shoes|clothes|glasses|tickets|cards|bags|items|things|documents|papers|photos|pictures|children|people|students|teachers|parents|friends|workers|drivers|visitors|guests|expenses|problems|bills|prices|products|goods|stories|results|companies|machines|repairs|details|emotions|ideas|goals) was\b/gi, "$1 were", "مع الجمع نقول were لا was (the keys were)"],
+    [/\binside (bag|box|car|house|room|pocket|drawer|fridge|oven|wardrobe|suitcase|backpack|handbag)\b/gi, "inside the $1", "قبل الاسم المفرد نحتاج the (inside the bag)"],
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];

@@ -96,7 +96,13 @@
       .replace(/\bper cent\b/gi, "percent");
     var w = wordsOf(s).map(foldWord).join(" ").split(" ").filter(Boolean);
     // "can not" = "cannot" (and a stray split "can t" from dictation).
-    var joined = w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot");
+    var joined = w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot")
+      // Run 88: "No one called yesterday, did they?" scored 25% for
+      // "Nobody called..." — one folds to 1, so no one became "no 1"
+      // and never matched nobody. Negative/quantifier pronouns fold
+      // to one form both sides (sibling: training6 canonSyn).
+      .replace(/\bno (1|one)\b/g, "nobody").replace(/\bevery (1|one)\b/g, "everyone")
+      .replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone");
     w = joined.split(" ").filter(Boolean);
     while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
     return w.join(" ");
@@ -5621,8 +5627,8 @@ var WRITING_HARD = [
             // Run 43: opposite "She never goes to school" scored
             // 62% on overlap. Negation flip caps at 25.
             if (q.category === "correct-sentence" && sc < 100 &&
-                /\b(not|never|cannot|no)\b/.test(norm(v)) &&
-                !/\b(not|never|cannot|no)\b/.test(norm(item.answer || ""))) sc = Math.min(sc, 25);
+                /\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(v)) &&
+                !/\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(item.answer || ""))) sc = Math.min(sc, 25);
             // Run 45: exam keyword salad "bus school every she day
             // goes" scored 43% with no word-order flag. A 5+ word
             // answer with almost no function words is a word list,
@@ -6778,8 +6784,8 @@ var WRITING_HARD = [
             var csT = norm(v);
             GRAMMAR_ERRORS.forEach(function (e) { if (e.re.test(csT)) csGrammar.push(e); });
             if (!ok && item.type === "Correct the Sentence" &&
-                /\b(not|never|cannot|no)\b/.test(norm(v)) &&
-                !/\b(not|never|cannot|no)\b/.test(norm(item.answer || "")))
+                /\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(v)) &&
+                !/\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(item.answer || "")))
               simScore = Math.min(simScore, 25);
             if (csGrammar.length >= 2) simScore = Math.min(simScore, 25);
             else if (csGrammar.length === 1) simScore = Math.min(simScore, 40);
