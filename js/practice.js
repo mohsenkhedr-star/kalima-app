@@ -89,11 +89,66 @@
     w = w.replace(/ogue(s)?$/, "og$1"); // catalogue/dialogue
     return w;
   }
+  // Run 89 sibling of training6 voiceCanon: active voice and
+  // contracted passive are the same correction as stored passive
+  // ("My mum cooks dinner every day" / "Dinner's cooked by my mum..."
+  // for "Dinner is cooked by my mother every day", scored 14%/56%
+  // live). Canonicalise to agent + participle + patient, tense-tagged.
+  function voiceCanon(s) {
+    var PP = { made:1, taken:1, written:1, built:1, taught:1, brought:1, bought:1, sent:1, given:1, told:1, shown:1, paid:1, seen:1, chosen:1, spoken:1, broken:1, forgotten:1, stolen:1, driven:1, eaten:1, sung:1, begun:1, won:1, lost:1, found:1, left:1, kept:1, held:1, sold:1, caught:1, thought:1, met:1, known:1, grown:1, drawn:1, worn:1, read:1, done:1, heard:1, felt:1 };
+    var isPP = function (w) { return PP[w] || /ed$/.test(w); };
+    var TO_PP = { makes:"made", make:"made", takes:"taken", take:"taken", writes:"written", write:"written", builds:"built", build:"built", teaches:"taught", teach:"taught", brings:"brought", bring:"brought", buys:"bought", buy:"bought", sends:"sent", send:"sent", gives:"given", give:"given", tells:"told", tell:"told", shows:"shown", show:"shown", pays:"paid", pay:"paid", sees:"seen", see:"seen", chooses:"chosen", choose:"chosen", speaks:"spoken", speak:"spoken", breaks:"broken", break:"broken", steals:"stolen", steal:"stolen", drives:"driven", drive:"driven", eats:"eaten", eat:"eaten", sings:"sung", sing:"sung", wins:"won", win:"won", loses:"lost", lose:"lost", finds:"found", find:"found", leaves:"left", leave:"left", keeps:"kept", keep:"kept", holds:"held", hold:"held", sells:"sold", sell:"sold", catches:"caught", catch:"caught", thinks:"thought", think:"thought", meets:"met", meet:"met", knows:"known", know:"known", grows:"grown", grow:"grown", draws:"drawn", draw:"drawn", wears:"worn", wear:"worn", reads:"read", does:"done", do:"done", hears:"heard", hear:"heard", feels:"felt", feel:"felt", forgets:"forgotten", forget:"forgotten" };
+    var toPP = function (v) {
+      if (TO_PP[v]) return TO_PP[v];
+      if (/ies$/.test(v)) return v.slice(0, -3) + "ied";
+      if (/(ches|shes|sses|xes|zes)$/.test(v)) return v.slice(0, -2) + "ed";
+      if (/s$/.test(v) && !/ss$/.test(v)) { var stem = v.slice(0, -1); return /e$/.test(stem) ? stem + "d" : stem + "ed"; }
+      if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + "ied";
+      return /e$/.test(v) ? v + "d" : v + "ed";
+    };
+    var badVoice = function (verb, patient) {
+      // Intransitive/linking verbs and non-object complements are not
+      // voice alternations ("stands taller", "never comes late",
+      // "work as nurses", "felt tired" — run86 regressions).
+      if (/^(stands|stand|lives|live|works|work|comes|come|goes|go|arrives|arrive|stays|stay|sits|sit|sleeps|sleep|feels|feel|felt|seems|seem|looks|look|becomes|become|became|remains|remain|remained|mentioned|mentions|said|says|thought|thinks)$/.test(verb)) return true;
+      var first = patient.split(" ")[0];
+      if (/^(as|in|on|to|for|with|at|by|from|about|into|over|under|after|before|late|early|home|there|here|very|really|more|most|tired|happy|sad|ill|sick|angry|proud|glad|sorry|afraid|nervous|worried|excited|pleased|delighted|ready|busy|free|sure|aware|able|unable|married|famous|taller|taler|shorter|bigger|smaller|faster|slower|better|worse|older|younger|higher|lower|longer|stronger|weaker|richer|poorer|hotter|colder|happier|easier|harder)$/.test(first)) return true;
+      if (/^(this|that) (i|you|he|she|it|we|they)$/.test(patient)) return true;
+      return false;
+    };
+    var NP = "(?:(?:the|a|an|this|that|my|your|his|her|their|our) [a-z]+(?: [a-z]+)?|[a-z]+)";
+    var out = String(s || "").replace(new RegExp("^ ?(" + NP + ") (is|are|was|were)( (?:usually|often|always|never))? ([a-z]+) by ((?:the|a|an|my|your|his|her|their|our) (?!(?:every|each|next|last)\\b)[a-z]+|him|her|them|us|me|many [a-z]+|[a-z]+)( .*)?$"),
+      function (m, patient, be, adv, pp, agent, rest) {
+        if (!isPP(pp)) return m;
+        var subj = ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[agent] || agent;
+        return subj + (adv || "") + " " + pp + " " + patient + (rest || "") + ((be === "is" || be === "are") ? " presvoice" : " pastvoice");
+      });
+    if (out !== s) return out;
+    out = String(s || "").replace(new RegExp("^ ?((?:my|your|his|her|their|our|the|a|an) [a-z]+|he|she|it)( (?:usually|often|always|never))? ([a-z]+s) (" + NP + ")( .*)?$"),
+      function (m, subj, adv, verb, patient, rest) {
+        if (/^(is|has|was|were|this|his|hers|its)$/.test(verb) || badVoice(verb, patient)) return m;
+        return subj + (adv || "") + " " + toPP(verb) + " " + patient + (rest || "") + " presvoice";
+      });
+    if (out !== s) return out;
+    out = String(s || "").replace(new RegExp("^ ?(they|we|you|i)( (?:usually|often|always|never))? ([a-z]+) (" + NP + ")( .*)?$"),
+      function (m, subj, adv, verb, patient, rest) {
+        if (/^(is|are|was|were|have|has|had|will|would|can|could|should|must|am)$/.test(verb) || isPP(verb) || badVoice(verb, patient)) return m;
+        return subj + (adv || "") + " " + toPP(verb) + " " + patient + (rest || "") + " presvoice";
+      });
+    if (out !== s) return out;
+    return String(s || "").replace(new RegExp("^ ?((?:my|your|his|her|their|our|the|a|an) [a-z]+|he|she|it|they|we|you|i) ([a-z]+) (" + NP + ")( .*)?$"),
+      function (m, subj, verb, patient, rest) {
+        if (!isPP(verb) || badVoice(verb, patient)) return m;
+        return subj + " " + verb + " " + patient + (rest || "") + " pastvoice";
+      });
+  }
   function canonAnswer(s) {
     // Bank audit 2026-12-26: "%" / "per cent" for the heard word
     // "percent" was stripped by norm() and could never be accepted.
     s = String(s == null ? "" : s).replace(/%/g, " percent ")
-      .replace(/\bper cent\b/gi, "percent");
+      .replace(/\bper cent\b/gi, "percent")
+      // "Dinner's cooked by..." is noun + is, not a possessive.
+      .replace(/\b([a-z]+)'s ([a-z]+(?:ed|en)|built|made|taken|written|taught|brought|bought|sent|given|told|shown|paid|seen|chosen|spoken|broken|stolen|driven|eaten|sung|begun|won|lost|found|left|kept|held|sold|caught|thought|met|known|grown|drawn|worn|done|heard|felt|forgotten) by\b/gi, "$1 is $2 by");
     var w = wordsOf(s).map(foldWord).join(" ").split(" ").filter(Boolean);
     // "can not" = "cannot" (and a stray split "can t" from dictation).
     var joined = w.join(" ").replace(/\bcan not\b/g, "cannot").replace(/\bcan t\b/g, "cannot")
@@ -102,7 +157,9 @@
       // and never matched nobody. Negative/quantifier pronouns fold
       // to one form both sides (sibling: training6 canonSyn).
       .replace(/\bno (1|one)\b/g, "nobody").replace(/\bevery (1|one)\b/g, "everyone")
-      .replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone");
+      .replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone")
+      .replace(/\b(mum|mom)\b/g, "mother").replace(/\bdad\b/g, "father");
+    joined = voiceCanon(joined);
     w = joined.split(" ").filter(Boolean);
     while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
     return w.join(" ");

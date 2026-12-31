@@ -307,6 +307,9 @@
     var GREET = ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"];
     if ((group || []).some(function (f) { return GREET.indexOf(String(f).toLowerCase()) !== -1; }) &&
         GREET.some(function (g) { return t.indexOf(" " + g + " ") !== -1 || t.trim().indexOf(g + " ") === 0; })) return true;
+    // Run 89 sibling: bare "Morning!" at the start is a greeting.
+    if ((group || []).some(function (f) { return GREET.indexOf(String(f).toLowerCase()) !== -1; }) &&
+        /^(morning|afternoon|evening)\b/.test(t.trim())) return true;
     var forms = (group || []).slice();
     forms.slice().forEach(function (f) { var syn = SYN[String(f).toLowerCase()]; if (syn) forms = forms.concat(syn); });
     return forms.some(function (form) {
