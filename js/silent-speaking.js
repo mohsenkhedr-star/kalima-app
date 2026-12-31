@@ -141,7 +141,16 @@
     desk: ["table", "computer", "laptop"],
     laptop: ["computer", "screen"], computer: ["laptop", "screen"],
     typing: ["types", "type", "working on a computer", "working on a laptop"],
-    tired: ["exhausted", "sleepy", "worried", "stressed"] };
+    tired: ["exhausted", "sleepy", "worried", "stressed"],
+    // Run 90: fluent paraphrase "carefully prepares a meal, tossing
+    // greens in a hot pan" scored content 60% — prepares was not
+    // credited for cooking and greens/meal not for food.
+    cooking: ["preparing", "prepares", "prepare", "prepared", "making a meal", "preparing a meal", "stir-frying", "stir frying", "frying"],
+    cook: ["prepare", "prepares", "preparing", "make a meal", "fry"],
+    preparing: ["prepares", "prepare", "cooking", "making"],
+    making: ["makes", "preparing", "prepares", "cooking"],
+    food: ["meal", "greens", "vegetables", "dish", "ingredients"],
+    kitchen: ["stove", "wok", "cooker"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");

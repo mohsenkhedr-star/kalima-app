@@ -1677,6 +1677,16 @@
               .replace(/\b(will|would|can|could|shall|should) manage to ([a-z]+)\b/g, "$1 be able to $2")
               .replace(/\bmanaged to ([a-z]+)\b/g, "was able to $1")
               .replace(/^ ?(tomorrow|yesterday|today) (.+?) ?$/g, "$2 $1")
+              // Run 90 P0 (live): "There's plenty of time before our
+              // train departs" 31% and "We have a lot of time before
+              // the train leaves" 64% rejected for stored "We have
+              // plenty of time before the train leaves" — quantity
+              // phrases (plenty of = a lot of = lots of) and the
+              // existential there-is form are the same correction.
+              .replace(/\b(a lot of|lots of|a great deal of|plenty of)\b/g, "plenty of")
+              .replace(/\bthere (is|are) (plenty of [a-z]+)\b/g, "we have $2")
+              .replace(/\bthere (was|were) (plenty of [a-z]+)\b/g, "we had $2")
+              .replace(/\bbefore (our|my|your|his|her|their) (train|bus|flight|plane|boat|ferry|tram)\b/g, "before the $2")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };

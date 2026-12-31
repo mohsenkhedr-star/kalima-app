@@ -158,7 +158,13 @@
       // to one form both sides (sibling: training6 canonSyn).
       .replace(/\bno (1|one)\b/g, "nobody").replace(/\bevery (1|one)\b/g, "everyone")
       .replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone")
-      .replace(/\b(mum|mom)\b/g, "mother").replace(/\bdad\b/g, "father");
+      .replace(/\b(mum|mom)\b/g, "mother").replace(/\bdad\b/g, "father")
+      // Run 90 sibling: plenty of = a lot of = lots of, existential
+      // there-is quantity = we have (see training6 canonSyn).
+      .replace(/\b(a lot of|lots of|a great deal of|plenty of)\b/g, "plenty of")
+      .replace(/\bthere (is|are) (plenty of [a-z]+)\b/g, "we have $2")
+      .replace(/\bthere (was|were) (plenty of [a-z]+)\b/g, "we had $2")
+      .replace(/\bbefore (our|my|your|his|her|their) (train|bus|flight|plane|boat|ferry|tram)\b/g, "before the $2");
     joined = voiceCanon(joined);
     w = joined.split(" ").filter(Boolean);
     while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
