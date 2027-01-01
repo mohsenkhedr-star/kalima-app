@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2027-01-01-01",
+  "date": "2027-01-01",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Australian drivers warned about fuel prices after record year",
+  "headlineAr": "تحذير للسائقين الأستراليين بشأن أسعار الوقود بعد عام قياسي",
+  "summaryEn": "Australian drivers have received a serious warning about fuel prices after the most expensive year on record at petrol stations. The report describes the past year for motorists as extremely difficult, and it suggests that filling a car may remain costly for households.",
+  "summaryAr": "تلقّى السائقون الأستراليون تحذيرًا جديًا بشأن أسعار الوقود بعد أغلى عام على الإطلاق في محطات البنزين. ويصف التقرير العام الماضي بأنه كان صعبًا للغاية على السائقين، ويشير إلى أن تزويد السيارة بالوقود قد يظل مكلفًا للأسر.",
+  "phrases": [
+   {
+    "en": "fuel prices",
+    "ar": "أسعار الوقود",
+    "note": "The amount of money people pay for petrol or diesel."
+   },
+   {
+    "en": "on record",
+    "ar": "على الإطلاق / في السجلات",
+    "note": "The highest or most extreme ever officially known."
+   },
+   {
+    "en": "a serious warning",
+    "ar": "تحذير جدي",
+    "note": "A strong message that something bad may happen."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/business/economy/grim-fuel-price-warning-for-aussies-after-most-expensive-year-on-record-c-23356271"
+ },
+ {
+  "id": "NEWS-2027-01-01-02",
+  "date": "2027-01-01",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Oil prices jump as reports raise fears over Iran",
+  "headlineAr": "قفزة في أسعار النفط مع تقارير تثير المخاوف بشأن إيران",
+  "summaryEn": "Oil prices have jumped after reports that President Trump is considering renewed attacks connected with Iran. The movement in the market reminded traders of the economic cost of war, because fears about future fighting can quickly push energy prices higher.",
+  "summaryAr": "قفزت أسعار النفط بعد تقارير تفيد بأن الرئيس ترامب يدرس هجمات متجددة مرتبطة بإيران. وقد ذكّرت حركة السوق المتداولين بالتكلفة الاقتصادية للحرب، لأن المخاوف من قتال مستقبلي يمكن أن تدفع أسعار الطاقة إلى الارتفاع بسرعة.",
+  "phrases": [
+   {
+    "en": "oil prices jump",
+    "ar": "تقفز أسعار النفط",
+    "note": "Oil prices rise suddenly and quickly."
+   },
+   {
+    "en": "economic cost",
+    "ar": "التكلفة الاقتصادية",
+    "note": "The money and business damage caused by an event."
+   },
+   {
+    "en": "renewed attacks",
+    "ar": "هجمات متجددة",
+    "note": "Attacks that start again after a pause."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/31/business/oil-prices-iran-war.html"
+ },
+ {
+  "id": "NEWS-2027-01-01-03",
+  "date": "2027-01-01",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "New Year ceasefire between Russia and Ukraine takes effect",
+  "headlineAr": "دخول وقف إطلاق نار رأس السنة بين روسيا وأوكرانيا حيز التنفيذ",
+  "summaryEn": "A planned New Year ceasefire between Russia and Ukraine has come into effect. It began after the two countries exchanged prisoners of war for the second time in two days, giving families and soldiers a short pause in the fighting.",
+  "summaryAr": "دخل وقف إطلاق نار مخطط له بمناسبة رأس السنة بين روسيا وأوكرانيا حيز التنفيذ. وقد بدأ بعد أن تبادل البلدان أسرى الحرب للمرة الثانية خلال يومين، مما منح الأسر والجنود فترة توقف قصيرة في القتال.",
+  "phrases": [
+   {
+    "en": "a ceasefire takes effect",
+    "ar": "يدخل وقف إطلاق النار حيز التنفيذ",
+    "note": "An agreement to stop fighting officially begins."
+   },
+   {
+    "en": "prisoners of war",
+    "ar": "أسرى الحرب",
+    "note": "Soldiers who are captured by the enemy during a war."
+   },
+   {
+    "en": "a pause in the fighting",
+    "ar": "توقف في القتال",
+    "note": "A short period when fighting stops."
+   }
+  ],
+  "sourceName": "Sky News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815"
+ },
+ {
+  "id": "NEWS-2027-01-01-04",
+  "date": "2027-01-01",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "Pressure grows on Lebanon's army over Hezbollah and civil peace",
+  "headlineAr": "تزايد الضغط على الجيش اللبناني بشأن حزب الله والسلم الأهلي",
+  "summaryEn": "Pressure is growing on Lebanon's army to confront Hezbollah while also protecting civil peace inside the country. The report says American and Israeli pressure is increasing, and calls from inside Lebanon are also becoming stronger.",
+  "summaryAr": "يتزايد الضغط على الجيش اللبناني لمواجهة حزب الله مع حماية السلم الأهلي داخل البلاد في الوقت نفسه. ويقول التقرير إن الضغط الأمريكي والإسرائيلي يتزايد، وإن الدعوات من داخل لبنان أصبحت أقوى أيضًا.",
+  "phrases": [
+   {
+    "en": "pressure grows",
+    "ar": "يتزايد الضغط",
+    "note": "People or governments demand action more strongly."
+   },
+   {
+    "en": "civil peace",
+    "ar": "السلم الأهلي",
+    "note": "Peace and safety between groups inside one country."
+   },
+   {
+    "en": "to confront someone",
+    "ar": "يواجه شخصًا أو جماعة",
+    "note": "To face and challenge someone directly."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/news/2026/12/31/pressure-piles-on-lebanons-army-to-confront-hezbollah-keep-civil-peace?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2027-01-01-05",
+  "date": "2027-01-01",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Flu cases in England could rise again after Christmas gatherings",
+  "headlineAr": "إصابات الإنفلونزا في إنجلترا قد ترتفع مجددًا بعد تجمعات عيد الميلاد",
+  "summaryEn": "Experts say flu cases in England could rise again after Christmas gatherings, even though fewer people were in hospital with flu last week. They warn that festive meetings may help the virus spread, so health services are watching the numbers closely.",
+  "summaryAr": "يقول الخبراء إن إصابات الإنفلونزا في إنجلترا قد ترتفع مجددًا بعد تجمعات عيد الميلاد، رغم أن عدد الأشخاص في المستشفيات بسبب الإنفلونزا كان أقل في الأسبوع الماضي. ويحذرون من أن اللقاءات الاحتفالية قد تساعد الفيروس على الانتشار، ولذلك تراقب الخدمات الصحية الأرقام عن قرب.",
+  "phrases": [
+   {
+    "en": "flu cases",
+    "ar": "إصابات الإنفلونزا",
+    "note": "People who are ill with influenza."
+   },
+   {
+    "en": "gatherings",
+    "ar": "تجمعات",
+    "note": "Meetings of people in one place."
+   },
+   {
+    "en": "to spread a virus",
+    "ar": "ينشر فيروسًا",
+    "note": "To pass an illness from person to person."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cqx220kzwj7ro?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2027-01-01-06",
+  "date": "2027-01-01",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Report questions New York hospital deals for overseas organ patients",
+  "headlineAr": "تقرير يثير تساؤلات حول صفقات مستشفى في نيويورك لمرضى زراعة أعضاء من الخارج",
+  "summaryEn": "A congressional report has questioned deals made by a New York hospital to provide organ transplants to overseas patients. It says Montefiore Medical Center agreed to provide transplants to people from Abu Dhabi and negotiated other deals with Middle Eastern nations.",
+  "summaryAr": "أثار تقرير صادر عن الكونغرس تساؤلات حول صفقات أبرمها مستشفى في نيويورك لتوفير عمليات زراعة أعضاء لمرضى من الخارج. ويقول التقرير إن مركز مونتيفيوري الطبي وافق على إجراء عمليات زراعة لأشخاص من أبوظبي وتفاوض على صفقات أخرى مع دول في الشرق الأوسط.",
+  "phrases": [
+   {
+    "en": "organ transplant",
+    "ar": "زراعة عضو",
+    "note": "An operation to put a healthy organ into a patient."
+   },
+   {
+    "en": "overseas patients",
+    "ar": "مرضى من الخارج",
+    "note": "Patients who come from another country."
+   },
+   {
+    "en": "a congressional report",
+    "ar": "تقرير صادر عن الكونغرس",
+    "note": "An official report from the United States Congress."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2026/12/31/us/organ-transplants-tourism-foreign.html"
+ },
+ {
+  "id": "NEWS-2027-01-01-07",
+  "date": "2027-01-01",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Iga Swiatek begins Brisbane challenge in search of career grand slam",
+  "headlineAr": "إيغا شفيونتيك تبدأ تحدي بريزبين بحثًا عن إنجاز البطولات الكبرى الكامل",
+  "summaryEn": "Former world number one Iga Swiatek will play the Brisbane International for the first time as she prepares for the Australian Open. She is aiming to add one elusive major title to her collection and complete a career grand slam.",
+  "summaryAr": "ستلعب المصنفة الأولى عالميًا سابقًا إيغا شفيونتيك بطولة بريزبين الدولية للمرة الأولى استعدادًا لبطولة أستراليا المفتوحة. وتسعى إلى إضافة لقب كبير واحد صعب المنال إلى مجموعتها وإكمال إنجاز الفوز بجميع البطولات الكبرى خلال مسيرتها.",
+  "phrases": [
+   {
+    "en": "former world number one",
+    "ar": "المصنفة الأولى عالميًا سابقًا",
+    "note": "A player who was previously ranked first in the world."
+   },
+   {
+    "en": "an elusive title",
+    "ar": "لقب صعب المنال",
+    "note": "A championship that is difficult to win or achieve."
+   },
+   {
+    "en": "career grand slam",
+    "ar": "إنجاز البطولات الكبرى الكامل في المسيرة",
+    "note": "Winning all four major tennis titles during a career."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2027-01-01/iga-%C5%9Bwi%C4%85tek-begins-australian-open-preparation-brisbane/107548596"
+ },
+ {
+  "id": "NEWS-2027-01-01-08",
+  "date": "2027-01-01",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Real Madrid agree deal to sign 16-year-old JJ Gabriel",
+  "headlineAr": "ريال مدريد يتفق على التعاقد مع جي جي غابرييل البالغ 16 عامًا",
+  "summaryEn": "Real Madrid have agreed to sign highly rated young forward JJ Gabriel from Manchester United on a three-year contract. The 16-year-old is seen as a promising talent, and the move gives him a chance to develop at one of Europe's biggest clubs.",
+  "summaryAr": "اتفق ريال مدريد على التعاقد مع المهاجم الشاب الواعد جي جي غابرييل من مانشستر يونايتد بعقد لمدة ثلاث سنوات. ويُعد اللاعب البالغ 16 عامًا موهبة واعدة، وتمنحه هذه الخطوة فرصة للتطور في أحد أكبر أندية أوروبا.",
+  "phrases": [
+   {
+    "en": "to sign a player",
+    "ar": "يتعاقد مع لاعب",
+    "note": "To make an official agreement for a player to join a club."
+   },
+   {
+    "en": "highly rated",
+    "ar": "يحظى بتقدير كبير",
+    "note": "Considered very good by experts or observers."
+   },
+   {
+    "en": "a three-year contract",
+    "ar": "عقد لمدة ثلاث سنوات",
+    "note": "An agreement that lasts for three years."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2027-01-01-09",
+  "date": "2027-01-01",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "Sydney and Auckland welcome 2027 with spectacular fireworks",
+  "headlineAr": "سيدني وأوكلاند تستقبلان عام 2027 بعروض ألعاب نارية مذهلة",
+  "summaryEn": "Auckland in New Zealand and Sydney in Australia welcomed 2027 with spectacular fireworks, starting New Year celebrations around the world. Sydney held its biggest-ever harbour fireworks display amid heightened security and hopes for a more peaceful year.",
+  "summaryAr": "استقبلت أوكلاند في نيوزيلندا وسيدني في أستراليا عام 2027 بعروض ألعاب نارية مذهلة، لتبدأ احتفالات رأس السنة حول العالم. وأقامت سيدني أكبر عرض ألعاب نارية في تاريخ مينائها وسط إجراءات أمنية مشددة وآمال بعام أكثر سلامًا.",
+  "phrases": [
+   {
+    "en": "spectacular fireworks",
+    "ar": "ألعاب نارية مذهلة",
+    "note": "Very impressive fireworks that people watch for celebration."
+   },
+   {
+    "en": "heightened security",
+    "ar": "إجراءات أمنية مشددة",
+    "note": "Stronger safety measures than usual."
+   },
+   {
+    "en": "biggest-ever display",
+    "ar": "أكبر عرض على الإطلاق",
+    "note": "The largest show of its kind in history."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/world/article/3379995/fireworks-australia-and-new-zealand-world-welcomes-2027"
+ },
+ {
+  "id": "NEWS-2027-01-01-10",
+  "date": "2027-01-01",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "India's space start-ups grow but face commercial challenges",
+  "headlineAr": "شركات الفضاء الناشئة في الهند تنمو لكنها تواجه تحديات تجارية",
+  "summaryEn": "India's space start-up sector is growing, and investment in new companies is rising. However, the report says these businesses have not yet made India a major force in the global space market, so they still face important commercial challenges.",
+  "summaryAr": "ينمو قطاع شركات الفضاء الناشئة في الهند، ويرتفع الاستثمار في الشركات الجديدة. ومع ذلك، يقول التقرير إن هذه الشركات لم تجعل الهند بعد قوة رئيسية في سوق الفضاء العالمية، ولذلك ما تزال تواجه تحديات تجارية مهمة.",
+  "phrases": [
+   {
+    "en": "space start-ups",
+    "ar": "شركات فضاء ناشئة",
+    "note": "New companies working in space technology or services."
+   },
+   {
+    "en": "rising investment",
+    "ar": "استثمار متزايد",
+    "note": "More money being put into a business or sector."
+   },
+   {
+    "en": "a major force",
+    "ar": "قوة رئيسية",
+    "note": "A powerful and important player in an area."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/india-s-space-start-ups-struggle-to-lift-off-commercially/a-80325929?maca=en-rss-en-all-1573-rdf"
+ }
+]
