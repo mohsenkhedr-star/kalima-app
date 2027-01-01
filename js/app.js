@@ -1000,7 +1000,40 @@
     "نقلق": "قلق", "قلقان": "قلق", "قلقانه": "قلق", "مقلق": "قلق",
     "مقلقه": "قلق", "بيقلقنا": "قلق", "تقلقنا": "قلق", "مقلقنا": "قلق",
     // trailing-ا strip turns بتقلقنا into بتقلقن before suffix rules
-    "بتقلقن": "قلق", "بيقلقن": "قلق", "تقلقن": "قلق", "مقلقن": "قلق"
+    "بتقلقن": "قلق", "بيقلقن": "قلق", "تقلقن": "قلق", "مقلقن": "قلق",
+    // Run 91: dialect «النهر فاض بعد كذا يوم من المطر الشديد» rejected
+    // = opposite for stored «غمر النهر بعد أيام من الأمطار الغزيرة»
+    // (model itself unnatural; data fixed to فاض النهر...). Flood
+    // verb family فاض/فيضان = غمر, أمطار = مطر, غزيرة = شديدة
+    // (intensifier, folds with شديد to جدا), كذا يوم = أيام.
+    "فاض": "غمر", "فاضت": "غمر", "فيضان": "غمر", "غمرت": "غمر",
+    "امطار": "مطر", "غزير": "جدا", "غزيره": "جدا", "غزيرة": "جدا",
+    // Run 92: «مستوى البحر بيزيد على مهله بس أكيد» (dialect) and
+    // «منسوب مياه البحار يزداد ببطء واطراد» (formal) both rejected =
+    // opposite = salad for «مستويات البحر ترتفع ببطء ولكن بثبات» —
+    // rise family بيزيد/يزداد = ترتفع, level مستوى/منسوب = مستويات,
+    // بحار = بحر, steadiness أكيد/اطراد/استمرار = بثبات, على مهله =
+    // ببطء (phrase below). Opposite تنخفض still rejected via the
+    // ارتفع/تنخفض pair; salad still held by the order gate.
+    "بيزيد": "ارتفع", "يزيد": "ارتفع", "يزداد": "ارتفع", "ازداد": "ارتفع",
+    "تزايد": "ارتفع", "يرتفع": "ارتفع", "ارتفاع": "ارتفع", "زياده": "ارتفع",
+    "بيعلي": "ارتفع", "يعلي": "ارتفع", "بيقل": "تنخفض", "يقل": "تنخفض",
+    "بينخفض": "تنخفض", "ينخفض": "تنخفض", "انخفض": "تنخفض",
+    "مستوي": "مستويات", "منسوب": "مستويات", "بحار": "بحر", "مياه": "ماء",
+    "اطراد": "بثبات", "ثبات": "بثبات", "تاكيد": "بثبات",
+    "باستمرار": "بثبات", "استمرار": "بثبات", "بانتظام": "بثبات",
+    "مهله": "ببطء", "مهل": "ببطء", "بطء": "ببطء",
+    // Run 94: fresh dialect «منسوب البحر عمال يعلى على مهله بس
+    // أكيد» — ترتفع/بتزيد/تزيد/بتعلى/تعلى join the rise family so
+    // stored ترتفع matches learner ارتفع forms; عمال (continuous
+    // marker) is a stop word below.
+    "ترتفع": "ارتفع", "بتزيد": "ارتفع", "تزيد": "ارتفع",
+    "بتعلى": "ارتفع", "تعلى": "ارتفع", "بيعلى": "ارتفع",
+    // Run 95: dialect «كان عندنا أحرّ يوم اتسجّل على الإطلاق» rejected
+    // for «كان لدينا أحر يوم مسجل» (عندن/لدين + اتسجل/مسجل never
+    // matched, only 2/4) while opposite أبرد was accepted.
+    "عندن": "لدين", "اتسجل": "مسجل", "تسجل": "مسجل",
+    "اسخن": "احر", "اطلاق": "مسجل"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1040,7 +1073,9 @@
     ["توقعات الجو", "توقعات"], ["نشرة الجو", "توقعات"],
     ["مره اخري", "اخري"], ["مرة اخرى", "اخري"],
     ["راجل النشره", "خبير الارصاد"], ["بتاع النشره", "خبير الارصاد"], ["رجل الارصاد", "خبير الارصاد"],
-    ["علي سبيل الاحتياط", "تحسبا"], ["على سبيل الاحتياط", "تحسبا"], ["سبيل الاحتياط", "تحسبا"]
+    ["علي سبيل الاحتياط", "تحسبا"], ["على سبيل الاحتياط", "تحسبا"], ["سبيل الاحتياط", "تحسبا"],
+    ["كذا يوم", "ايام"], ["كام يوم", "ايام"], ["عدة ايام", "ايام"], ["عده ايام", "ايام"],
+    ["علي مهله", "ببطء"], ["علي مهل", "ببطء"]
   ];
   var AR_STOP = { "في": 1, "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
     "لن": 1, "هو": 1, "هي": 1, "انا": 1, "انت": 1, "انتي": 1, "نحن": 1, "هم": 1, "هن": 1,
@@ -1052,7 +1087,7 @@
     "لنا": 1, "لكم": 1, "ذو": 1, "ذات": 1, "اذا": 1, "لو": 1, "حتي": 1, "منذ": 1,
     "عندما": 1, "بينما": 1, "اما": 1, "بل": 1, "لكن": 1, "سوف": 1,
     "خلين": 1, "انن": 1, "لاي": 1, "ظرف": 1, "دنيا": 1, "دني": 1,
-    "لان": 1, "عشان": 1, "ظروف": 1, "اتغيرت": 1, "تتغير": 1, "حصل": 1, "حاجة": 1 };
+    "لان": 1, "عشان": 1, "ظروف": 1, "اتغيرت": 1, "تتغير": 1, "حصل": 1, "حاجة": 1, "عمال": 1, "عماله": 1 };
   function arCanonWord(w) {
     if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
     // Run 36 re-test: MSA tanwin «أحتاج مشروباً ساخناً كي أشعر
@@ -1151,7 +1186,12 @@
       // own pair or «درجة الحرارة هترتفع الليلة» passes as correct.
       ["ارتفع","تنخفض"],["ارتفعت","تنخفض"],["يزداد","تنخفض"],
       // Run 87: «لازم نتجاهل الجفاف» must not pass for address-the-drought.
-      ["نتجاهل","نعالج"],["تجاهل","نعالج"],["نهمل","نعالج"]];
+      ["نتجاهل","نعالج"],["تجاهل","نعالج"],["نهمل","نعالج"],
+      // Run 91: جفّ (dried up) is the opposite of فاض/غمر (flooded).
+      ["جف","غمر"],["جفت","غمر"],["جفاف","غمر"],["نشف","غمر"],
+      // Run 95: أبرد (coldest) accepted for أحر (hottest) on shared
+      // لدينا/يوم/مسجل — superlative antonyms need their own pairs.
+      ["ابرد","احر"],["ابرد","اسخن"],["احر","ابرد"],["اسخن","ابرد"]];
     function arHas(text, word) { return arContentWords(text).indexOf(arCanonWord(word)) !== -1; }
     for (var a = 0; a < answers.length; a++) {
       var seen = {}, total = 0, matched = 0;
@@ -1205,6 +1245,12 @@
             String(guess || "").split(/[^ء-ي]+/).some(function (w) {
               return /^(بت|بي|هي|ها|حا|هت|هن)/.test(w.replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه")) && w.length >= 4;
             })) orderOkAr = true;
+        // Run 95: fronted time word + possessive at end («النهارده كان
+        // أسخن يوم اتسجل عندنا», full coverage, LIS half) is a natural
+        // sentence; a reversed salad sits at LIS 1/4 and stays out.
+        if (!orderOkAr && matched / total >= 0.8 && bestLis / seq.length >= 0.5 &&
+            /(^|\s)(كان|كانت|عندنا|لدينا)(\s|$)/.test(String(guess || "").replace(/[إأآٱ]/g, "ا")))
+          orderOkAr = true;
         // Run 32: natural topicalisation «البرد متغلغل… أشعر» swaps only
         // the first two matched words; a shuffled list does not become
         // ordered by that one swap, so it stays rejected.
@@ -3168,7 +3214,7 @@
       // Daily phrases (round 3.8): the 10,100-phrase bank. The meta file
       // carries the Volume 4 transliteration + voice tag per phrase ID;
       // a missing file degrades to no transliteration / default voice.
-      fetch("data/phrases.json?v=5.85").then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch("data/phrases.json?v=6.26").then(function (r) { return r.json(); }).catch(function () { return []; }),
       fetch("data/phrases-meta.json?v=3.21").then(function (r) { return r.json(); }).catch(function () { return []; }),
       // Extra original idioms (2026-12-14): same pattern as phrasalsExtra.
       fetch("data/idioms-extra.json?v=3.35").then(function (r) { return r.json(); }).catch(function () { return []; }),

@@ -220,7 +220,52 @@
     card: ["id", "uni id", "student id"], every: ["everyone", "each", "all"],
     // Run 69 P0: "I've got a sore tooth... it's been bothering me" scored 71% < broken 78%.
     pain: ["sore", "ache", "aching", "hurts", "hurting", "bothering me", "bothering", "throbbing", "toothache"],
-    ache: ["sore", "pain", "hurts"], hurt: ["sore", "pain", "bothering me"] }; // run67+69 paraphrases
+    ache: ["sore", "pain", "hurts"], hurt: ["sore", "pain", "bothering me"],
+    // Run 91 sibling of training6: elliptical "By card, please",
+    // anaphoric "haven't got one yet" (one folds to 1), and bare
+    // "withdraw fifty dollars" must credit their groups.
+    "pay by card": ["by card", "with card", "with my card", "using my card", "tap my card", "card please", "by credit card", "by debit card"],
+    "pay with card": ["by card", "with card", "with my card", "using my card", "tap my card", "card please", "by credit card", "by debit card"],
+    "will pay": ["by card", "with my card", "tap my card", "card please"],
+    pay: ["by card", "card please", "tap my card"],
+    "cash out": ["withdraw", "take out cash", "get cash", "cashback", "cash back"],
+    "withdraw cash": ["withdraw", "take out", "get cash"],
+    "do not have": ["have not got", "have not got 1", "not got 1", "do not have 1"],
+    "loyalty card": ["not got 1", "have not got 1", "no card yet"],
+    // Run 93 P0: challenge60 tea paraphrase ("more of a tea person,
+    // especially first thing... a couple of cups daily... later on
+    // at home... a splash of milk... I don't take sugar") content
+    // 50% vs keyword-matching answer 100%, total 31% near salad 25%.
+    morning: ["first thing", "first thing in the morning", "early"],
+    afternoon: ["later on", "later in the day", "later"],
+    family: ["at home", "home", "with my family"],
+    prefer: ["tea person", "coffee person", "more of a tea person", "more of a coffee person"],
+    "two cups": ["a couple of cups", "couple of cups", "2 cups"],
+    cups: ["a couple of cups", "couple of cups"],
+    "a day": ["daily", "each day", "every day", "per day"],
+    daily: ["a day", "each day", "every day"],
+    usually: ["normally", "generally", "normally have"],
+    "wake up": ["wakes me up", "wake me up", "wakes up", "helps me wake"],
+    strong: ["harsh", "a bit much", "too strong", "bit much"],
+    "little milk": ["splash of milk", "a splash of milk", "bit of milk", "a little milk"],
+    "no sugar": ["do not take sugar", "do not have sugar", "without sugar", "no sugar at all"],
+    "without sugar": ["do not take sugar", "no sugar"],
+    // Run 97 P0: AI paraphrase "Early mornings used to be difficult
+    // for me, but changing my routine has completely turned that
+    // around" scored 34% < salad 40%; phone elliptical "How much?
+    // Safe for five? Gift wrap?" scored 17% < salad 25%.
+    "never used to be a morning person": ["used to be difficult", "mornings used to be difficult", "early mornings used to be difficult", "mornings were difficult", "used to struggle in the morning", "used to find mornings hard", "not a morning person"],
+    "was not a morning person": ["used to be difficult", "mornings were difficult", "not a morning person"],
+    "my new habits": ["changing my routine", "changed my routine", "changing my habits", "my routine"],
+    "new routine": ["changing my routine", "changed my routine", "my routine"],
+    "have changed that": ["turned that around", "completely turned that around", "turned it around", "made all the difference"],
+    "how much is the building set": ["how much", "what is the price"],
+    "how much does it cost": ["how much", "what is the price"],
+    "price of the building set": ["how much", "what is the price", "the price"],
+    "safe for a five-year-old": ["safe for five", "safe for 5", "safe at five", "ok for a five year old", "okay for five"],
+    "safe for five years old": ["safe for five", "safe for 5"],
+    "suitable for a five year old": ["safe for five", "ok for a five year old", "right for his age"],
+    "gift wrapping": ["gift wrap", "wrap it as a gift", "wrap it"] }; // run67+69+91+93 paraphrases
   // Token/word-boundary matching only: a keyword counts as a whole
   // token (or consecutive phrase), never as a substring of a longer
   // word — "man" does not credit "woman", "cat" does not credit
@@ -401,6 +446,11 @@
     [/\byesterday i buy\b/gi, "yesterday I bought", "مع yesterday نستخدم الماضي"],
     [/\byesterday i see\b/gi, "yesterday I saw", "مع yesterday نستخدم الماضي"],
     [/\bi live here since\b/gi, "I have lived here since", "مع since نستخدم المضارع التام"],
+    // Run 95: correction itself read "since five years" + "love local
+    // market" — since + duration needs for (since 2020/since yesterday
+    // untouched), and a specific local place takes the.
+    [/\bsince (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty) (years?|months?|weeks?|days?|hours?)\b/gi, "for $1 $2", "مع مدة زمنية نقول for five years — وsince مع نقطة بداية: since 2020"],
+    [/\b(love|loves|like|likes|enjoy|enjoys|visit|visits|prefer|prefers) (local|nearest) (market|shop|store|park|cafe|bakery|library|beach)\b/gi, "$1 the $2 $3", "قبل المكان المحدد نقول the: love the local market"],
     [/\bhe go to\b/gi, "he goes to", "مع he الفعل يأخذ s"],
     [/\bshe go to\b/gi, "she goes to", "مع she الفعل يأخذ s"],
     [/\bhe work\b/gi, "he works", "مع he الفعل يأخذ s"],
@@ -623,6 +673,14 @@
     [/\bme (passport|wallet|keys|bag|phone|house|car|book|name|family|mother|father|sister|brother|friend|job|home|room|ticket|money|card|watch|computer|bike|dog|cat|husband|wife|son|daughter|backpack|handbag|suitcase|glasses|shoes|clothes)\b/gi, "my $1", "الملكية my لا me (my passport — لا me passport)"],
     [/\b(keys|books|shoes|clothes|glasses|tickets|cards|bags|items|things|documents|papers|photos|pictures|children|people|students|teachers|parents|friends|workers|drivers|visitors|guests|expenses|problems|bills|prices|products|goods|stories|results|companies|machines|repairs|details|emotions|ideas|goals) was\b/gi, "$1 were", "مع الجمع نقول were لا was (the keys were)"],
     [/\binside (bag|box|car|house|room|pocket|drawer|fridge|oven|wardrobe|suitcase|backpack|handbag)\b/gi, "inside the $1", "قبل الاسم المفرد نحتاج the (inside the bag)"],
+    // Run 91: broken "It fits me very good but it is a little too
+    // much long for my arms and I wants a shorter one" scored 79%
+    // and the correction kept "very good" + "too much long".
+    // Verb + very good -> very well (looks/tastes/smells/feels very
+    // good is correct, untouched); too much + adjective -> too +
+    // adjective (too much money, a noun, stays correct).
+    [/\b(fit|fits|fitted|work|works|worked|sleep|sleeps|slept|walk|walks|run|runs|swim|swims|drive|drives|speak|speaks|play|plays|sing|sings|dance|dances|cook|cooks|write|writes|read|reads) ((?:me|him|her|us|them|you) )?(very|really|quite|so) good\b/gi, "$1 $2$3 well", "بعد الفعل نقول well لا good (it fits me very well — لا fits very good)"],
+    [/\btoo (much|many) (long|short|big|small|tight|loose|expensive|cheap|hot|cold|warm|cool|fast|slow|hard|easy|difficult|heavy|light|wide|narrow|high|low|old|young|busy|tired|hungry|dark|bright|loud|quiet|far|late|early|soon|often|strong|weak|rich|poor|happy|sad|angry|careful|dangerous|important|serious|simple|beautiful|ugly|clean|dirty|wet|dry|full|empty|soft|rough|smooth|sharp|thick|thin|deep|shallow|steep|flat|round|straight|curly|noisy|crowded|salty|sweet|sour|bitter|spicy|fresh|stale|raw|rare)\b/gi, "too $2", "قبل الصفة نقول too وحدها: too long — لا too much long (too much قبل الاسم: too much money)"],
   ];
   function correctSentence(text) {
     var out = String(text || "").trim(), notes = [];
@@ -775,7 +833,7 @@
           stopRec(); status.innerHTML = "";
           var t = sc.turns[turn];
           bubble("ai-me", "You", text);
-          var g = scoreGroups(text, t.groups), f = fluencyOf(text, 14);
+          var g = scoreGroups(text, t.groups), f = fluencyOf(text, Math.min(14, Math.max(6, norm(t.model).trim().split(" ").filter(Boolean).length))); // run93: exact short model scored 87% on length alone
           var corr = correctSentence(text);
           var fragWords = norm(text).trim().split(" ").filter(Boolean);
           var fragRatio = fragWords.length ? fragWords.filter(function (w) { return FUNC[w]; }).length / fragWords.length : 0;
@@ -810,8 +868,14 @@
             // the very end (not "so do I" / "taller than I") is
             // broken order, and the no-auxiliary gate aligns with
             // training6's 0.26 line.
+            // Run 97: salad "breakfast before walk short stretching
+            // light do I" scored 40% > correct paraphrase 34% — aux+
+            // pronoun ending exempted it as "so do I" without the so.
             (fragWords.length >= 7 && /^(i|you|he|she|we|they)$/.test(fragWords[fragWords.length - 1] || "") &&
-             !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(fragWords[fragWords.length - 2] || ""));
+             !/^(than|as|so)$/.test(fragWords[fragWords.length - 2] || "") &&
+             !(/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had)$/.test(fragWords[fragWords.length - 2] || "") &&
+               (/^(so|neither|nor)$/.test(fragWords[fragWords.length - 3] || "") ||
+                /,\s*(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had)\s+(i|you|he|she|we|they)\?\s*$/i.test(String(text || "")))));
           var frag = fragBrokenOrder || (fragWords.length >= 4 && fragWords.length < 7 && fragRatio === 0) || (fragWords.length >= 7 && fragSentences < 2 &&
             fragRatio < 0.26 &&
             !fragWords.some(function (w) { return /^(is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); })) ||
@@ -854,8 +918,23 @@
           var oppNeed = /\b(i|we) need\b/i.test(t.model) &&
             /\b(do not|don't|dont|does not|doesn't) need\b/i.test(text) &&
             !/\b(do not|don't|dont) need\b/i.test(t.model); // run71 sibling
-          if (stanceNo && !oppPain && !oppNeed) s = Math.max(s, 60);
+          // Run 93 P0: opposite "The basics are very difficult, but
+          // strong wind makes it easier to control" scored 100%
+          // "correct" above paraphrase 88 / exact model 87 — "easier"
+          // credited the easy group. Antonym in the first clause
+          // against the model's easy/difficult pole caps the turn;
+          // "basics easy, wind makes control difficult" stays clean
+          // (easy present / difficult after but).
+          var firstClause = String(text).split(/\b(but|however|although|though)\b/i)[0];
+          var oppEasy = ((/\b(easy|simple|straightforward)\b/i.test(t.model) && !/\b(difficult|hard)\b/i.test(t.model) &&
+              /\b(difficult|hard)\b/i.test(firstClause) && !/\b(not|never|no longer) (very )?(difficult|hard)\b/i.test(firstClause) &&
+              !/\b(easy|simple|straightforward)\b/i.test(text)) ||
+            (/\b(difficult|hard)\b/i.test(t.model) && !/\b(easy|simple)\b/i.test(t.model) &&
+              /\b(easy|simple)\b/i.test(firstClause) && !/\b(not|never) (easy|simple)\b/i.test(firstClause) &&
+              !/\b(difficult|hard)\b/i.test(text)));
+          if (stanceNo && !oppPain && !oppNeed && !oppEasy) s = Math.max(s, 60);
           if (oppNeed) s = Math.min(s, 25);
+          if (oppEasy) s = Math.min(s, 35);
           if (oppPain) s = Math.min(s, 35);
           else if (oppSeat) s = Math.min(s, 25);
           else if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
@@ -863,7 +942,7 @@
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";
-          fb.innerHTML = "<p>" + (oppPain ? "⚠️ إجابتك عكس المطلوب في هذا الموقف: المطلوب تأكيد الألم لا نفيه. الأفضل تقول:" : oppSeat ? "⚠️ إجابتك عكس المطلوب: الأمام قريب من الشاشة، والمطلوب المنتصف. الأفضل تقول:" : negIntent ? "⚠️ إجابتك تنفي المطلوب بدل إتمامه — النقاط المنفية لا تُحتسب. الأفضل تقول:" : frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : stanceNo ? "👍 إجابتك صحيحة لغويًا ومفهومة — لكن المطلوب في هذا التمرين أن تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
+          fb.innerHTML = "<p>" + (oppEasy ? "⚠️ إجابتك عكس المطلوب: عكستَ سهولة/صعوبة الشيء عن المطلوب في هذا الموقف. الأفضل تقول:" : oppPain ? "⚠️ إجابتك عكس المطلوب في هذا الموقف: المطلوب تأكيد الألم لا نفيه. الأفضل تقول:" : oppSeat ? "⚠️ إجابتك عكس المطلوب: الأمام قريب من الشاشة، والمطلوب المنتصف. الأفضل تقول:" : negIntent ? "⚠️ إجابتك تنفي المطلوب بدل إتمامه — النقاط المنفية لا تُحتسب. الأفضل تقول:" : frag ? "⚠️ إجابتك قائمة كلمات لا جملة كاملة — اكتب جملة بفاعل وفعل. الأفضل تقول:" : corr.notes.length ? "⚠️ معناك مفهوم، لكن فيه خطأ قواعد — شوف التصحيح تحت. الأفضل تقول:" : stanceNo ? "👍 إجابتك صحيحة لغويًا ومفهومة — لكن المطلوب في هذا التمرين أن تقول:" : s >= 80 ? "✅ إجابتك صحيحة، أحسنت!" : s >= 55 ? "👍 إجابتك مفهومة وصحيحة في المعنى، بس الأفضل تقولها كده:" : "⚠️ إجابتك ناقصة — الأفضل تقول:") +
             ' <b class="ltr" dir="ltr">' + esc(t.model) + "</b></p>" +
             (corr.notes.length ? "<p><b>جملتك بعد التصحيح:</b> <span class='ltr' dir='ltr'>" + esc(corr.corrected) + "</span><br><span class='muted'>" + esc(corr.notes.join(" · ")) + "</span></p>" : "") +
             (g.missed.length ? "<p><b>كلمات كان يجب أن تستخدمها:</b> <span class='ltr'>" + esc(g.missed.map(function (x) { return x.slice(0, 3).join(" / "); }).join(" · ")) + "</span></p>" : "") +

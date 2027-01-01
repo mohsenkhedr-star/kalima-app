@@ -285,11 +285,19 @@
     });
     var ordered = lcsLen(a, t);
     var denom = Math.max(a.length, t.length);
+    // Run 97: scrambled salad "town funny name that is for a a"
+    // scored 4/8 = correct paraphrase 4/8. All the words in broken
+    // order is a word list, not half the phrase: cap it below any
+    // in-order attempt. A paraphrase keeps most matched words in
+    // order, so it is untouched.
+    var matchedN = t.length - missing.length;
+    var scrambled = matchedN >= 5 && ordered < matchedN * 0.75;
+    var rawScore = denom ? Math.round((ordered / denom) * 100) : 100;
     return { missing: missing, extra: extra, opposite: opposite,
-             matched: t.length - missing.length, total: t.length,
-             ordered: ordered,
-             score: opposite.length ? Math.min(49, denom ? Math.round((ordered / denom) * 100) : 100)
-                   : (denom ? Math.round((ordered / denom) * 100) : 100),
+             matched: matchedN, total: t.length,
+             ordered: ordered, scrambled: scrambled,
+             score: opposite.length ? Math.min(49, rawScore)
+                   : scrambled ? Math.min(35, rawScore) : rawScore,
              exact: a.join(" ") === t.join(" ") };
   }
   // Fisher-Yates order of 0..n-1. MCQ options render in this order with
@@ -1004,6 +1012,8 @@
         html += '<p class="clip-fb-bad">⚠️ انتبه: كلمة في إجابتك عكست المعنى (' +
           esc(d.opposite.map(function (p) { return p.join(" ≠ "); }).join(" · ")) +
           ') — أعد الاستماع وركّز على الكلمة الأساسية.</p>';
+      } else if (d.scrambled) {
+        html += '<p class="clip-fb-bad">⚠️ كلماتك موجودة لكن ترتيبها مكسور — الجملة الإنجليزية لها ترتيب محدد. استمع مرة أخرى ورتّب الكلمات كما سمعتها.</p>';
       } else if (pct >= 70) {
         html += '<p class="clip-fb-near">👏 قريب جدًا! أصبت ' + d.ordered + ' من ' + d.total + ' كلمات بالترتيب الصحيح.</p>';
       } else {

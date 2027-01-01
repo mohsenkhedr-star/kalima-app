@@ -150,7 +150,20 @@
     preparing: ["prepares", "prepare", "cooking", "making"],
     making: ["makes", "preparing", "prepares", "cooking"],
     food: ["meal", "greens", "vegetables", "dish", "ingredients"],
-    kitchen: ["stove", "wok", "cooker"] };
+    kitchen: ["stove", "wok", "cooker"],
+    // Run 94 P0 (live): synonym paraphrase "A guy is sprinting
+    // through green public grounds, keeping in shape outside and
+    // appearing athletic, lively and driven" scored content 13%
+    // (36% total) vs keyword wording 92% — same situation, every
+    // content word a synonym. Widen the whole class.
+    running: ["jogging", "sprinting", "jog", "sprint", "run", "chasing"],
+    park: ["green public grounds", "public grounds", "green space", "open green space", "grounds"],
+    exercising: ["working out", "workout", "training", "keeping in shape", "staying in shape", "getting exercise", "pushing herself", "pushing himself"],
+    fit: ["athletic", "in shape", "healthy", "strong"],
+    active: ["lively", "energetic", "full of energy"],
+    determined: ["refusing to give up", "not giving up", "keeps going", "pushing herself", "pushing himself", "persistent", "will not give up", "driven", "focused"],
+    energetic: ["lively", "active", "full of energy"],
+    looks: ["appearing", "appears", "seems", "seeming"] };
   function grammarNotes(text) {
     var t = " " + String(text || "").toLowerCase().replace(/[’‘]/g, "'") + " ", notes = [];
     t = t.replace(/\b(does|did|can|could|will|would|should|must|may|might) (he|she|it) /g, " auxpron ");
@@ -419,7 +432,10 @@
     // ratio 0.222) scored 91% in AI chat; terminal pronoun (not
     // "so do I" / "taller than I") is broken order here too.
     var terminalPronoun = words.length >= 7 && /^(i|you|he|she|we|they)$/.test(words[words.length - 1] || "") &&
-      !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(words[words.length - 2] || "");
+      !/^(than|as|so)$/.test(words[words.length - 2] || "") &&
+      !(/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had)$/.test(words[words.length - 2] || "") &&
+        (/^(so|neither|nor)$/.test(words[words.length - 3] || "") ||
+         /,\s*(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had)\s+(i|you|he|she|we|they)\?\s*$/i.test(String(text || "")))); // run97 sibling: "...light do I" salad
     var terminalConj = words.length >= 7 && /^(because|but|so|if|when|while|although|though|unless|since|and)$/.test(words[words.length - 1] || "");
     var fragment = terminalPronoun || terminalConj || (words.length >= 8 && ((funcRatio < 0.22 && !hasAux) || (words.length >= 12 && distinctRatio < 0.68 && funcRatio < 0.22)));
     var effContent = fragment ? Math.min(content, 0.4) : content;

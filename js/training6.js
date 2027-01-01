@@ -99,7 +99,7 @@
     "want": ["would like", "like", "need", "looking for", "would be great", "would be lovely"], "need": ["want", "would like", "looking for", "would be great", "would be lovely"], "bags": ["ones", "bag"], // run64 supermarket paraphrase 27%
     "broken": ["snapped", "broke", "damaged", "cracked"], "repairing": ["mended", "mending", "fixing", "mend"], "repair": ["mend", "mended", "mending", "fix", "fixing"],
     // Run 42: broadband paraphrase 28%, surprise-party paraphrase 28%.
-    "friends": ["mates", "pals"], "organised": ["arranged", "organized", "planned"],
+    "friends": ["mates", "pals", "people i trust", "trusted people", "close people", "people close to me"], "organised": ["arranged", "organized", "planned"],
     "organized": ["arranged", "organised", "planned"], "house": ["place", "home"],
     "surprise": ["secretly", "secret"], "cheaper": ["less expensive", "lower price", "cheaper deal", "better deal", "discount"],
     "discount": ["cheaper", "better deal", "lower price", "reduce", "reduction"],
@@ -131,6 +131,7 @@
     "learn": ["learning", "pick up", "study", "memorise", "memorize"],
     "language": ["speak", "speaking", "tongue"],
     "happy": ["glad", "pleased", "delighted"],
+    "running": ["jogging", "sprinting", "jog", "sprint", "run"], "park": ["green public grounds", "public grounds", "green space", "open green space"], "exercising": ["keeping in shape", "staying in shape", "getting exercise", "working out"], "fit": ["athletic", "in shape", "healthy"], "active": ["lively", "energetic"], "determined": ["driven", "persistent", "focused"],
     "important": ["essential", "vital", "crucial"],
     "difficult": ["hard", "challenging", "tough"],
     "easy": ["simple", "straightforward"],
@@ -223,7 +224,7 @@
     "hero": ["character", "protagonist", "fox", "rabbit", "animal"],
     "character": ["hero", "protagonist", "person in the story"],
     "ending": ["ended", "in the end", "finally", "outwitted", "escaped", "won"],
-    "read": ["reading", "told", "telling", "bedtime"], "listen": ["listening", "heard"],
+    "read": ["reading", "told", "telling", "bedtime"], "listen": ["listening", "heard", "hears me out", "hear me out", "hearing me out", "without judging"],
     "tell": ["told", "telling", "narrated"], "imagine": ["imagined", "pictured", "in my mind"],
     "magic": ["magical", "enchanted", "talking animals"],
     // Run 53: phone prompt «طفلًا صغيرًا» but group only "baby at
@@ -254,7 +255,12 @@
     // Run 56: "I'm after a three-seater sofa" missed looking group (67% < broken 79%).
     "looking": ["i am after", "after a", "after an", "in the market for"], "looking for": ["i am after", "after a", "after an"],
     "identity": ["who i am", "roots", "belonging"],
-    "share": ["sharing", "give", "post", "tell"],
+    "share": ["sharing", "give", "post", "tell", "open up", "opening up", "reveal", "talk honestly", "talk about"],
+    // Run 95: feelings paraphrase (open up / weighing on me / hears me
+    // out / encouragement / personal matters) content 75 tied opposite.
+    "feelings": ["emotions", "emotion", "what i feel", "how i feel"], "problems": ["weighing on me", "difficult day", "troubles", "worries", "matters", "what is wrong"],
+    "support": ["encouragement", "encourage", "encourages", "fresh perspective", "comfort", "understanding"],
+    "private": ["personal", "keep to myself", "choose carefully what to reveal", "small circle", "stay between"],
     "freedom": ["free", "choice", "independent", "liberty"],
     "relax": ["relaxing", "rest", "unwind", "calm"],
     "chat": ["talk", "conversation", "speak", "discuss"],
@@ -424,7 +430,7 @@
     "treatment": ["hospital care", "care", "treating", "proper care"],
     "hospitals": ["hospital"], "reactive system": ["only reacts", "reacts to emergencies", "waiting until"],
     // Run 36: pay = salary = wages in payroll contexts.
-    "salary": ["pay", "wages", "wage"], "pay": ["salary", "wages", "wage"], "wages": ["pay", "salary"],
+    "salary": ["pay", "wages", "wage"], "pay": ["salary", "wages", "wage", "by card", "card please", "tap my card"], "wages": ["pay", "salary"],
     // Run 38: phone "arrange for a rider to collect and deliver a
     // parcel" scored 56% for missing exact "book a courier".
     "book": ["reserve", "arrange", "organise", "organize", "schedule"],
@@ -542,8 +548,56 @@
     "meeting room": ["meeting space"], "conference room": ["meeting room", "meeting space"],
     "two tickets": ["pair of tickets", "a pair of tickets"], "2 tickets": ["pair of tickets"],
     "film": ["screening", "movie"], "movie": ["screening", "film"], "university": ["uni"],
-    "card": ["id", "uni id", "student id"], "every": ["everyone", "each", "all"]
-  }; // run67 pair/screening/uni paraphrases
+    "card": ["id", "uni id", "student id"], "every": ["everyone", "each", "all"],
+    // Run 91 P0: elliptical phone answers scored below salad —
+    // "By card, please" 14% < salad 25% (pay groups demanded the
+    // verb "pay"); "No, I haven't got one yet" 53% (anaphoric one
+    // for loyalty card uncredited; note one folds to 1 in norm);
+    // "Could I also withdraw fifty dollars?" 51% (withdraw alone
+    // is cash out). Payment-method / anaphoric-one / withdraw
+    // forms credit their groups; cash does NOT credit card groups.
+    "pay by card": ["by card", "with card", "with my card", "using my card", "tap my card", "card please", "by credit card", "by debit card"],
+    "pay with card": ["by card", "with card", "with my card", "using my card", "tap my card", "card please", "by credit card", "by debit card"],
+    "will pay": ["by card", "with my card", "tap my card", "card please"],
+    "cash out": ["withdraw", "take out cash", "get cash", "cashback", "cash back"],
+    "withdraw cash": ["withdraw", "take out", "get cash"],
+    "do not have": ["have not got", "have not got 1", "not got 1", "do not have 1"],
+    "loyalty card": ["not got 1", "have not got 1", "no card yet"],
+    // Run 93 P0: challenge60 tea paraphrase ("more of a tea person,
+    // especially first thing... a couple of cups daily... later on
+    // at home... a splash of milk... I don't take sugar") content
+    // 50% vs keyword-matching answer 100%, total 31% near salad 25%.
+    morning: ["first thing", "first thing in the morning", "early"],
+    afternoon: ["later on", "later in the day", "later"],
+    family: ["at home", "home", "with my family"],
+    prefer: ["tea person", "coffee person", "more of a tea person", "more of a coffee person"],
+    "two cups": ["a couple of cups", "couple of cups", "2 cups"],
+    cups: ["a couple of cups", "couple of cups"],
+    "a day": ["daily", "each day", "every day", "per day"],
+    daily: ["a day", "each day", "every day"],
+    usually: ["normally", "generally", "normally have"],
+    "wake up": ["wakes me up", "wake me up", "wakes up", "helps me wake"],
+    strong: ["harsh", "a bit much", "too strong", "bit much"],
+    "little milk": ["splash of milk", "a splash of milk", "bit of milk", "a little milk"],
+    "no sugar": ["do not take sugar", "do not have sugar", "without sugar", "no sugar at all"],
+    "without sugar": ["do not take sugar", "no sugar"],
+    // Run 97 P0: AI paraphrase "Early mornings used to be difficult
+    // for me, but changing my routine has completely turned that
+    // around" scored 34% < salad 40%; phone elliptical "How much?
+    // Safe for five? Gift wrap?" scored 17% < salad 25%.
+    "never used to be a morning person": ["used to be difficult", "mornings used to be difficult", "early mornings used to be difficult", "mornings were difficult", "used to struggle in the morning", "used to find mornings hard", "not a morning person"],
+    "was not a morning person": ["used to be difficult", "mornings were difficult", "not a morning person"],
+    "my new habits": ["changing my routine", "changed my routine", "changing my habits", "my routine"],
+    "new routine": ["changing my routine", "changed my routine", "my routine"],
+    "have changed that": ["turned that around", "completely turned that around", "turned it around", "made all the difference"],
+    "how much is the building set": ["how much", "what is the price"],
+    "how much does it cost": ["how much", "what is the price"],
+    "price of the building set": ["how much", "what is the price", "the price"],
+    "safe for a five-year-old": ["safe for five", "safe for 5", "safe at five", "ok for a five year old", "okay for five"],
+    "safe for five years old": ["safe for five", "safe for 5"],
+    "suitable for a five year old": ["safe for five", "ok for a five year old", "right for his age"],
+    "gift wrapping": ["gift wrap", "wrap it as a gift", "wrap it"]
+  }; // run67+93 paraphrases
 
   // Run 49 P0: keyword matching was negation-blind — phone "I don't
   // want express delivery because it is not urgent" scored 100%,
@@ -935,6 +989,19 @@
     has(/\b(he|she|it) ((sometimes|often|usually|always|never|rarely|frequently|generally|normally|occasionally) )?(forget|care|remember|understand|believe|hope|wish|agree|decide|choose|improve|check|travel|build|grow|change|dare|mind|matter|count|exist|occur|remain|tend|refuse|offer|promise|manage|afford|pretend|hesitate|rush|hurry|bother|fix|repair|carry|collect|deliver|attend|pass|fail|win|lose|reach|enter|cross|climb|jump|fall|rise|die|breathe|shout|whisper|scream|nod|wave|pray|dream|imagine|wonder|guess|suppose|assume|expect|intend|plan|practise|practice|exercise|save|spend|cost|produce|provide|include|contain|consist|depend|belong|consist|seem|appear|sound|smell|taste|touch|hear|see|notice|realise|realize|recognise|recognize|admit|deny|avoid|consider|discuss|describe|explain|mention|prepare|protect|prevent|reduce|increase|develop|design|create|discover|invent)\b/, "مع he/she/it الفعل يأخذ s حتى مع sometimes/often (he sometimes forgets / he cares)");
     has(/\b(i|you|we|they) (lets|has|does|goes|comes) \b/, "مع I/you/we/they الفعل من غير s (I let / I take)");
     has(/\b(let|lets|make|makes|made) (me|him|her|us|them|you) to [a-z]+/, "بعد let/make + مفعول يأتي الفعل الأساسي من غير to (let them watch)");
+    // Run 91 sibling: AI-chat broken "It fits me very good but it is
+    // a little too much long..." scored 79% and correction kept both
+    // errors. Verb + very good (fits/works/sleeps...) needs well —
+    // looks/tastes/smells very good is correct and untouched — and
+    // too much + adjective needs too + adjective (too much money,
+    // a noun, stays correct).
+    has(/\b(fit|fits|fitted|work|works|worked|sleep|sleeps|slept|walk|walks|run|runs|swim|swims|drive|drives|speak|speaks|play|plays|sing|sings|dance|dances|cook|cooks|write|writes|read|reads) ((me|him|her|us|them|you) )?(very|really|quite|so) good\b/, "بعد الفعل نقول well لا good (it fits me very well — لا fits very good)");
+    has(/\btoo (much|many) (long|short|big|small|tight|loose|expensive|cheap|hot|cold|warm|cool|fast|slow|hard|easy|difficult|heavy|light|wide|narrow|high|low|old|young|busy|tired|hungry|dark|bright|loud|quiet|far|late|early|soon|often|strong|weak|rich|poor|happy|sad|angry|careful|dangerous|important|serious|simple|beautiful|ugly|clean|dirty|wet|dry|full|empty|soft|rough|smooth|sharp|thick|thin|deep|shallow|steep|flat|round|straight|curly|noisy|crowded|empty|salty|sweet|sour|bitter|spicy|fresh|stale|raw|rare)\b/, "قبل الصفة نقول too وحدها: too long — لا too much long (too much قبل الاسم: too much money)");
+    // Run 95 sibling: AI-chat correction kept "since five years" +
+    // "love local market" — since + duration is for, specific local
+    // place takes the (since 2020 stays correct, unflagged).
+    has(/\bsince (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty) (years?|months?|weeks?|days?|hours?)\b/, "مع مدة زمنية نقول for five years — وsince مع نقطة بداية: since 2020");
+    has(/\b(love|like|enjoy|visit|visits|prefer) (local|nearest) (market|shop|store|park|cafe|bakery|library|beach)\b/, "قبل المكان المحدد نقول the: love the local market");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -961,6 +1028,14 @@
         !words.some(function (w) { return FUNC[w]; }))
       return "إجابتك قائمة كلمات لا جُمل — في الامتحان الحقيقي لازم جمل كاملة بفاعل وفعل (I would like to send this parcel, please)، والكلمات وحدها لا تكفي مهما كانت صحيحة.";
     if (words.length < 7) return "";
+    // Run 97: elliptical shop questions "How much? Safe for five?
+    // Gift wrap?" (7 words, 1 function word) were labelled a word
+    // list at 17% < salad 25%. Short question segments are real
+    // elliptical English, not a keyword list.
+    var qSegs = String(text || "").split("?").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (qSegs.length >= 2 && qSegs.every(function (x) { return x.split(/\s+/).length <= 7; }) &&
+        /^(how|what|where|when|who|which|why|is|are|do|does|did|can|could|would|will|safe|gift|please)\b/i.test(qSegs[0]))
+      return "";
     var funcRatio = words.filter(function (w) { return FUNC[w]; }).length / words.length;
     var hasSubject = words.some(function (w) { return /^(i|we|you|he|she|they|it|is|are|was|were|am|have|has|had|can|could|would|will|do|does|did|should|must|may|might|ought)$/.test(w); });
     // Run 20: an 88-word keyword-stuffed family answer (content 100%)
@@ -993,8 +1068,14 @@
         // Run 77 sibling: salad "book read herbal tea cup before bed
         // drink I" scored 91% in AI chat — lone terminal pronoun
         // (not "so do I" / "taller than I") is broken order.
+        // Run 97: salad "...light do I" escaped because aux+pronoun
+        // was exempt as "so do I" — that exemption needs so/neither/
+        // nor before the aux, or a comma tag question ("..., do I?").
         (words.length >= 7 && /^(i|you|he|she|we|they)$/.test(words[words.length - 1] || "") &&
-         !/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had|than|as|so)$/.test(words[words.length - 2] || "")))
+         !/^(than|as|so)$/.test(words[words.length - 2] || "") &&
+         !(/^(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had)$/.test(words[words.length - 2] || "") &&
+           (/^(so|neither|nor)$/.test(words[words.length - 3] || "") ||
+            /,\s*(do|does|did|can|could|will|would|should|must|is|are|was|were|am|have|has|had)\s+(i|you|he|she|we|they)\?\s*$/i.test(String(text || ""))))))
       return "ترتيب الكلمات مكسور — الجملة الإنجليزية تبدأ بفاعل ثم فعل (The team has finished the first phase)، والكلمات الصحيحة بترتيب خاطئ لا تُحتسب إجابة صحيحة.";
     // Run 36: "salary less hundred pounds no payslip me not receive"
     // (phone, 44%) and "children me no sleep sound go bedroom them
@@ -1141,7 +1222,7 @@
           if (!String(text || "").trim()) return;
           var t = sc.turns[turn];
           bubble("t6-me", "You", text);
-          var g = scoreGroups(text, t.groups), f = fluencyOf(text, 12);
+          var g = scoreGroups(text, t.groups), f = fluencyOf(text, Math.min(12, Math.max(6, norm(t.model).trim().split(" ").filter(Boolean).length))); // run93 sibling: short exact model length penalty
           var s = Math.round(100 * (0.7 * g.ratio + 0.3 * f.ratio) * (0.3 + 0.7 * g.ratio)); // off-topic floor ~8%, not 15%
           var gNotes = grammarNotes(text), frag = fragmentNote(text);
           // Run 51 P0: opposite "I do not want to order a birthday
@@ -1165,13 +1246,28 @@
           var oppNeed = /\b(i|we) need\b/i.test(t.model) &&
             /\b(do not|don't|dont|does not|doesn't) need\b|\balready have\b[^.]*\b(do not|don't|dont) need\b/i.test(text) &&
             !/\b(do not|don't|dont) need\b/i.test(t.model);
+          // Run 93 P0: opposite "The basics are very difficult, but
+          // strong wind makes it easier to control" scored 100%
+          // "correct" above paraphrase 88 / exact model 87 — "easier"
+          // credited the easy group. Antonym in the first clause
+          // against the model's easy/difficult pole caps the turn;
+          // "basics easy, wind makes control difficult" stays clean
+          // (easy present / difficult after but).
+          var firstClause = String(text).split(/\b(but|however|although|though)\b/i)[0];
+          var oppEasy = ((/\b(easy|simple|straightforward)\b/i.test(t.model) && !/\b(difficult|hard)\b/i.test(t.model) &&
+              /\b(difficult|hard)\b/i.test(firstClause) && !/\b(not|never|no longer) (very )?(difficult|hard)\b/i.test(firstClause) &&
+              !/\b(easy|simple|straightforward)\b/i.test(text)) ||
+            (/\b(difficult|hard)\b/i.test(t.model) && !/\b(easy|simple)\b/i.test(t.model) &&
+              /\b(easy|simple)\b/i.test(firstClause) && !/\b(not|never) (easy|simple)\b/i.test(firstClause) &&
+              !/\b(difficult|hard)\b/i.test(text)));
+          if (oppEasy) s = Math.min(s, 35);
           if (oppNeed) s = Math.min(s, 25);
           if (oppPain) s = Math.min(s, 35);
           if (oppSeat) s = Math.min(s, 25);
           if (negIntent) s = Math.min(s, 25);
           else if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
-          else if (g.ratio === 1 && !oppPain && !oppSeat) s = Math.max(s, 95); // whole task done cleanly
+          else if (g.ratio === 1 && !oppPain && !oppSeat && !oppEasy) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
           // Run 61: a low score said "could you say it another way?"
           // then advanced anyway, skipping the failed step. Give one
@@ -1180,7 +1276,7 @@
           if (!retrying) scores.push(s); else retried[turn] = true;
           var fb = el.querySelector("#cv-fb");
           fb.innerHTML = '<p>درجة هذا الرد: <b>' + pct(s) + '</b>' +
-            (oppNeed ? ' — ⚠️ إجابتك عكس المطلوب: المهمة أنك تحتاج الشيء، وأنت قلت إن عندك ولا تحتاج شيئًا' : oppSeat ? ' — ⚠️ إجابتك عكس المطلوب: طلبتَ مقاعد في الأمام قريبة من الشاشة، والمطلوب في المنتصف ليست قريبة جدًّا' : negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : (turn < sc.turns.length - 1 ? " — أحسنت، أكملتَ هذه الخطوة! كمّل الحوار." : " — أكملتَ المهمة كلها، أحسنت!")) +
+            (oppEasy ? ' — ⚠️ إجابتك عكس المطلوب: عكستَ سهولة/صعوبة الشيء عن المطلوب' : oppNeed ? ' — ⚠️ إجابتك عكس المطلوب: المهمة أنك تحتاج الشيء، وأنت قلت إن عندك ولا تحتاج شيئًا' : oppSeat ? ' — ⚠️ إجابتك عكس المطلوب: طلبتَ مقاعد في الأمام قريبة من الشاشة، والمطلوب في المنتصف ليست قريبة جدًّا' : negIntent ? ' — ⚠️ إجابتك عكس المطلوب: أنت تنفي/تلغي بدل إتمام المهمة' : frag ? ' — ⚠️ ' + esc(frag) : gNotes.length ? ' — ⚠️ معناك مفهوم، لكن فيه خطأ قواعد: ' + esc(gNotes.join(" · ")) : g.missed.length ? ' — نقاط لم تُحتسب بعد (اذكرها بصياغة مثبتة كما في المهمة): <span class="ltr">' + esc(g.missed.map(function (x) { return x.slice(0,3).join(" / "); }).join(" · ")) + "</span>" : (turn < sc.turns.length - 1 ? " — أحسنت، أكملتَ هذه الخطوة! كمّل الحوار." : " — أكملتَ المهمة كلها، أحسنت!")) +
             '<br><b>رد نموذجي:</b> <span class="ltr" dir="ltr">' + esc(t.model) + "</span></p>";
           el.querySelector("#cv-text").value = "";
           if (retrying) {
@@ -1342,7 +1438,7 @@
           // Genuine synonym rewrites are correct, not partial (human test
           // 2026-12-18: "purchased … lab" for "bought … laboratory" = 56%
           // despite "أي صياغة صحيحة تُحتسب"). Canonicalise safe pairs.
-          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "finished", complete: "finish", completes: "finishes", completing: "finishing", done: "finished", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" };
+          var CANON_SYN = { purchased: "bought", purchase: "buy", purchases: "buys", purchasing: "buying", lab: "laboratory", labs: "laboratories", bike: "bicycle", tv: "television", photo: "photograph", picture: "photograph", film: "movie", kids: "children", kid: "child", glad: "happy", large: "big", quick: "fast", start: "begin", started: "began", end: "finish", ended: "finished", assist: "help", assisted: "helped", require: "need", inquire: "ask", utilize: "use", utilise: "use", numerous: "many", significant: "important", really: "very", automobile: "car", tale: "story", reply: "answer", mobile: "phone", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", hard: "difficult", challenging: "difficult", simple: "easy", rapid: "fast", huge: "big", tiny: "small", pleased: "happy", delighted: "happy", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", instructor: "teacher", tutor: "teacher", pupils: "students", pupil: "student", store: "shop", starts: "begins", starting: "beginning", finishes: "ends", helps: "assists", needs: "requires", asks: "inquires", utilizing: "using", utilising: "using", poorer: "worse", wealthy: "rich", novel: "book", top: "best", powerful: "strong", feeble: "weak", swift: "fast", gladly: "happily", nearly: "almost", almost: "nearly", often: "frequently", frequently: "often", usually: "normally", normally: "usually", perhaps: "maybe", maybe: "perhaps", certainly: "definitely", definitely: "certainly", concerned: "worried", anxious: "worried", everybody: "everyone", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "finished", complete: "finish", completes: "finishes", completing: "finishing", done: "finished", constructed: "built", arrived: "come", arrive: "come", arrives: "comes", arriving: "coming", cheerful: "happy", joyful: "happy", every: "each", suppose: "if", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill", soccer: "football", enjoys: "likes", enjoy: "like", enjoyed: "liked", enjoying: "liking" };
           // Run 89 P0: active voice scored 14% and contracted passive
           // 56% for stored passive "Dinner is cooked by my mother every
           // day" ("My mum cooks dinner every day" / "Dinner's cooked by
@@ -1381,7 +1477,7 @@
             if (out !== s) return out;
             out = String(s || "").replace(new RegExp("^ ?((?:my|your|his|her|their|our|the|a|an) [a-z]+|he|she|it)( (?:usually|often|always|never))? ([a-z]+s) (" + NP + ")( .*)?$"),
               function (m, subj, adv, verb, patient, rest) {
-                if (/^(is|has|was|were|this|his|hers|its)$/.test(verb) || badVoice(verb, patient)) return m;
+                if (/^(is|has|have|had|does|do|did|was|were|this|his|hers|its)$/.test(verb) || badVoice(verb, patient)) return m;
                 return subj + (adv || "") + " " + toPP(verb) + " " + patient + (rest || "") + " presvoice";
               });
             if (out !== s) return out;
@@ -1404,7 +1500,7 @@
             // for "…that she had been living…" = 40%).
             // "Dinner's cooked by..." — noun + 's + participle + by is
             // noun + is, not a possessive (run 89, scored 56%).
-            return voiceCanon(norm(String(t || "").replace(/\b([a-z]+)'s ([a-z]+(?:ed|en)|built|made|taken|written|taught|brought|bought|sent|given|told|shown|paid|seen|chosen|spoken|broken|stolen|driven|eaten|sung|begun|won|lost|found|left|kept|held|sold|caught|thought|met|known|grown|drawn|worn|done|heard|felt|forgotten) by\b/gi, "$1 is $2 by"))).replace(/\bno (1|one)\b/g, "nobody").replace(/\bevery (1|one)\b/g, "everyone").replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone")
+            return voiceCanon(norm(String(t || "").replace(/^every (monday|tuesday|wednesday|thursday|friday|saturday|sunday|day|week|morning|evening|night|month|year),?\s+(.+?)\.?$/i, "$2 every $1").replace(/\b([a-z]+)'s ([a-z]+(?:ed|en)|built|made|taken|written|taught|brought|bought|sent|given|told|shown|paid|seen|chosen|spoken|broken|stolen|driven|eaten|sung|begun|won|lost|found|left|kept|held|sold|caught|thought|met|known|grown|drawn|worn|done|heard|felt|forgotten) by\b/gi, "$1 is $2 by"))).replace(/\bno (1|one)\b/g, "nobody").replace(/\bevery (1|one)\b/g, "everyone").replace(/\bsome (1|one)\b/g, "someone").replace(/\bany (1|one)\b/g, "anyone")
               .replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
               .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
               .replace(/\bbetween (\d+) and (\d+)\b/g, "from $1 to $2").replace(/\b(takes|take|took|catches|catch|caught) the (bus|train|tram)\b/g, function (m, v, t) { return ({ takes: "goes", take: "go", took: "went", catches: "goes", catch: "go", caught: "went" })[v] + " by " + t; }).replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3")
@@ -1687,6 +1783,31 @@
               .replace(/\bthere (is|are) (plenty of [a-z]+)\b/g, "we have $2")
               .replace(/\bthere (was|were) (plenty of [a-z]+)\b/g, "we had $2")
               .replace(/\bbefore (our|my|your|his|her|their) (train|bus|flight|plane|boat|ferry|tram)\b/g, "before the $2")
+              // Run 92 P0 (live 2027-01-01): correct alternatives
+              // 31%/16%/56%, opposite 51% > correct 31% (inversion).
+              // Quantity phrases (a huge number of = so many = plenty
+              // of), fronted every-Friday adverbial, soccer = football
+              // (CANON_SYN), and concessive connectors (although /
+              // though / even though = but / yet / however) are the
+              // same correction. Unchanged wrong sentence still 0%
+              // via the unchanged override.
+              .replace(/\b(a|an) (huge|large|great|enormous|big) (number|amount) of\b/g, "plenty of")
+              .replace(/\bso (many|much)\b/g, "plenty of")
+              .replace(/^ ?every (monday|tuesday|wednesday|thursday|friday|saturday|sunday|day|week|morning|evening|night|month|year) (.+?) ?(sentbreak)?$/g, "$2 every $1 $3")
+              .replace(/\b(even though|although|though|but|yet|however|nevertheless)\b/g, " ")
+              // Run 94 P0 (live 2027-01-01): correct alternatives
+              // 25%/49% < opposite 69% — growing taller = becoming
+              // taller, "Coffee isn't something my brother enjoys" =
+              // doesn't like coffee, waiting-duration fronting
+              // ("waiting two hours for the bus") = waiting for the
+              // bus for two hours. Same classes in practice foldSeq.
+              .replace(/\b(growing|grows|grow) ([a-z]+er|more [a-z]+)\b/g, function (m, v, c) { return ({ growing: "becoming", grows: "becomes", grow: "become" })[v] + " " + c; })
+              .replace(/^ ?(.+?) is not (something|anything)( that)? (my|your|his|her|their|our) ([a-z]+) (enjoys|likes|loves|hates|wants|needs|prefers)\b/g, function (m, obj, s2, that, poss, noun, v) { return poss + " " + noun + " does not " + ({ enjoys: "enjoy", likes: "like", loves: "love", hates: "hate", wants: "want", needs: "need", prefers: "prefer" })[v] + " " + obj; })
+              .replace(/^ ?(.+?) is not (something|anything)( that)? (i|you|we|they) (enjoy|like|love|hate|want|need|prefer)\b/g, function (m, obj, s2, that, subj, v) { return subj + " do not " + v + " " + obj; })
+              .replace(/^ ?(.+?) is not (something|anything)( that)? (he|she|it) (enjoys|likes|loves|hates|wants|needs|prefers)\b/g, function (m, obj, s2, that, subj, v) { return subj + " does not " + ({ enjoys: "enjoy", likes: "like", loves: "love", hates: "hate", wants: "want", needs: "need", prefers: "prefer" })[v] + " " + obj; })
+              .replace(/\bwaiting (\d+) (hours|hour|minutes|minute|days|day|weeks|week|months|month|years|year) for (the|a|an) ([a-z]+)\b/g, "waiting for $3 $4 for $1 $2")
+              .replace(/\bwaiting for (\d+) (hours|hour|minutes|minute|days|day|weeks|week|months|month|years|year) for (the|a|an) ([a-z]+)\b/g, "waiting for $3 $4 for $1 $2")
+              .replace(/\bsentbreak\b/g, " ")
               .trim().split(" ").filter(Boolean)
               .map(function (w) { return CANON_SYN[w] || w; }).join(" ");
           };
@@ -1804,7 +1925,7 @@
             }
             // Run 43: opposite adjective ("sad" for "happy") scored
             // 56% on overlap, above a correct paraphrase.
-            var ANT = { happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always", taller: "shorter", shorter: "taller", older: "younger", younger: "older", bigger: "smaller", smaller: "bigger", faster: "slower", slower: "faster", stronger: "weaker", weaker: "stronger", richer: "poorer", poorer: "richer", hotter: "colder", colder: "hotter", bought: "sold", sold: "bought", admitted: "denied", denied: "admitted", finished: "started", started: "finished", best: "worst", worst: "best", better: "worse", worse: "better", most: "least", least: "most", first: "last", last: "first", more: "less", less: "more", always: "never" };
+            var ANT = { unhappy: "happy", displeased: "happy", happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always", taller: "shorter", shorter: "taller", older: "younger", younger: "older", bigger: "smaller", smaller: "bigger", faster: "slower", slower: "faster", stronger: "weaker", weaker: "stronger", richer: "poorer", poorer: "richer", hotter: "colder", colder: "hotter", bought: "sold", sold: "bought", admitted: "denied", denied: "admitted", finished: "started", started: "finished", best: "worst", worst: "best", better: "worse", worse: "better", most: "least", least: "most", first: "last", last: "first", more: "less", less: "more", many: "few", few: "many", always: "never" };
             var ansWords = {};
             item.answers.forEach(function (a) { norm(a).split(" ").forEach(function (w) { ansWords[w] = 1; }); });
             var antHit = norm(text).split(" ").some(function (w) { return ANT[w] && ansWords[ANT[w]] && !ansWords[w]; });
@@ -1829,7 +1950,7 @@
               var nx = toks50[i + 1];
               return (PREP50[w] && /^(i|he|she|we|they)$/.test(nx || "")) ||
                 (PREP50[w] && PREP50[nx]) ||
-                (i === toks50.length - 1 && (PREP50[w] || /^(a|an|the|and|or|but|is|are|was|were|has|have)$/.test(w))) ||
+                (i === toks50.length - 1 && (PREP50[w] || /^(a|an|the|and|or|but|is|are|was|were|has|have|my|your|his|her|their|our)$/.test(w))) ||
                 (/^(a|an|the)$/.test(w) && /^(is|are|was|were)$/.test(nx || ""));
             });
             // Run 68: salad "she famous for songs her" scored 44% above
@@ -1856,12 +1977,12 @@
           // (belongs to me -> mine, arrived -> come) must not be
           // reported as "كتبتَ mine/come" (run 33).
           var litToks = norm(text).trim().split(" ").filter(Boolean);
-          extraToks = extraToks.filter(function (w) { return litToks.indexOf(w) !== -1; });
+          extraToks = extraToks.filter(function (w) { return w !== "sentbreak" && litToks.indexOf(w) !== -1; });
           // Run 74: unchanged "He reached to the station..." tip named
           // canon pool words (come/at) not in the stored correction
           // as the correct word — only name literal answer words.
           var litAnsToks = norm(bestAns).trim().split(" ").filter(Boolean);
-          poolA = poolA.filter(function (w) { return litAnsToks.indexOf(w) !== -1; });
+          poolA = poolA.filter(function (w) { return w !== "sentbreak" && litAnsToks.indexOf(w) !== -1; });
           var diffHtml = "";
           if (!exact && (extraToks.length || poolA.length)) {
             diffHtml = (extraToks.length > 2 || poolA.length > 2)

@@ -126,7 +126,7 @@
     if (out !== s) return out;
     out = String(s || "").replace(new RegExp("^ ?((?:my|your|his|her|their|our|the|a|an) [a-z]+|he|she|it)( (?:usually|often|always|never))? ([a-z]+s) (" + NP + ")( .*)?$"),
       function (m, subj, adv, verb, patient, rest) {
-        if (/^(is|has|was|were|this|his|hers|its)$/.test(verb) || badVoice(verb, patient)) return m;
+        if (/^(is|has|have|had|does|do|did|was|were|this|his|hers|its)$/.test(verb) || badVoice(verb, patient)) return m;
         return subj + (adv || "") + " " + toPP(verb) + " " + patient + (rest || "") + " presvoice";
       });
     if (out !== s) return out;
@@ -164,7 +164,15 @@
       .replace(/\b(a lot of|lots of|a great deal of|plenty of)\b/g, "plenty of")
       .replace(/\bthere (is|are) (plenty of [a-z]+)\b/g, "we have $2")
       .replace(/\bthere (was|were) (plenty of [a-z]+)\b/g, "we had $2")
-      .replace(/\bbefore (our|my|your|his|her|their) (train|bus|flight|plane|boat|ferry|tram)\b/g, "before the $2");
+      .replace(/\bbefore (our|my|your|his|her|their) (train|bus|flight|plane|boat|ferry|tram)\b/g, "before the $2")
+      // Run 92 sibling folds (see training6 canonSyn): quantity
+      // phrases, fronted every-Friday, soccer = football,
+      // completed = finished, concessive connectors.
+      .replace(/\bsoccer\b/g, "football").replace(/\bcompleted\b/g, "finished")
+      .replace(/\b(a|an) (huge|large|great|enormous|big) (number|amount) of\b/g, "plenty of")
+      .replace(/\bso (many|much)\b/g, "plenty of")
+      .replace(/^ ?every (monday|tuesday|wednesday|thursday|friday|saturday|sunday|day|week|morning|evening|night|month|year) (.+?)$/g, "$2 every $1")
+      .replace(/\b(even though|although|though|but|yet|however|nevertheless)\b/g, " ");
     joined = voiceCanon(joined);
     w = joined.split(" ").filter(Boolean);
     while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
@@ -264,7 +272,7 @@
       if (cv.indexOf(" ") === -1 && ca.indexOf(" ") === -1 && pluralCanon(cv) === pluralCanon(ca)) return true;
       // Same-length sentence with a genuine synonym swapped in (very ->
       // really) is a correct answer, not an 80% similarity score.
-      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad", "cheerful", "joyful"], glad: ["happy"], cheerful: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"], bought: ["purchased"], purchased: ["bought"], laboratory: ["lab"], lab: ["laboratory"], bicycle: ["bike"], bike: ["bicycle"], movie: ["film"], film: ["movie"], children: ["kids"], kids: ["children"], photograph: ["photo", "picture"], photo: ["photograph"], picture: ["photograph"], students: ["pupils"], pupils: ["students"], student: ["pupil"], pupil: ["student"], teacher: ["instructor"], instructor: ["teacher"], worried: ["concerned", "anxious"], concerned: ["worried"], anxious: ["worried"], everyone: ["everybody"], everybody: ["everyone"], mother: ["mum", "mom"], mum: ["mother"], mom: ["mother"], father: ["dad"], dad: ["father"], built: ["completed", "constructed"], completed: ["built"], constructed: ["built"], difficult: ["hard", "challenging"], hard: ["difficult"], easy: ["simple"], simple: ["easy"], suppose: ["if"], if: ["suppose"] };
+      var SYN_EQ = { very: ["really"], really: ["very"], big: ["large"], large: ["big"], happy: ["glad", "cheerful", "joyful", "pleased", "delighted"], glad: ["happy"], cheerful: ["happy"], pleased: ["happy"], delighted: ["happy"], fast: ["quick"], quick: ["fast"], begin: ["start"], start: ["begin"], finish: ["end"], end: ["finish"], buy: ["purchase"], purchase: ["buy"], ask: ["inquire"], need: ["require"], require: ["need"], help: ["assist"], assist: ["help"], show: ["demonstrate"], get: ["receive"], receive: ["get"], make: ["create"], create: ["make"], use: ["utilize", "utilise"], many: ["numerous"], numerous: ["many"], important: ["significant"], significant: ["important"], bought: ["purchased"], purchased: ["bought"], laboratory: ["lab"], lab: ["laboratory"], bicycle: ["bike"], bike: ["bicycle"], movie: ["film"], film: ["movie"], children: ["kids"], kids: ["children"], photograph: ["photo", "picture"], photo: ["photograph"], picture: ["photograph"], students: ["pupils"], pupils: ["students"], student: ["pupil"], pupil: ["student"], teacher: ["instructor"], instructor: ["teacher"], worried: ["concerned", "anxious"], concerned: ["worried"], anxious: ["worried"], everyone: ["everybody"], everybody: ["everyone"], mother: ["mum", "mom"], mum: ["mother"], mom: ["mother"], father: ["dad"], dad: ["father"], built: ["completed", "constructed"], completed: ["built"], constructed: ["built"], difficult: ["hard", "challenging"], hard: ["difficult"], easy: ["simple"], simple: ["easy"], suppose: ["if"], if: ["suppose"] };
       var vw = cv.split(" "), aw2 = ca.split(" ");
       if (vw.length === aw2.length && vw.length > 1 && vw.every(function (w, i) {
         return w === aw2[i] || (SYN_EQ[w] || []).indexOf(aw2[i]) !== -1 || (SYN_EQ[aw2[i]] || []).indexOf(w) !== -1;
@@ -462,6 +470,19 @@
           .replace(/\b(will|would|can|could|shall|should) manage to ([a-z]+)\b/g, "$1 be able to $2")
           .replace(/\bmanaged to ([a-z]+)\b/g, "was able to $1")
           .replace(/^ ?(tomorrow|yesterday|today) (.+?) ?$/g, "$2 $1")
+          // Run 94 P0 sibling (see training6 canonSyn): growing
+          // taller = becoming taller, "Coffee isn't something my
+          // brother enjoys" = doesn't like coffee, waiting-duration
+          // fronting, enjoy = like, pleased/delighted = happy
+          // ("Yesterday, they felt really pleased" scored 20% live).
+          .replace(/\b(growing|grows|grow) ([a-z]+er|more [a-z]+)\b/g, function (m, v, c) { return ({ growing: "becoming", grows: "becomes", grow: "become" })[v] + " " + c; })
+          .replace(/^ ?(.+?) is not (something|anything)( that)? (my|your|his|her|their|our) ([a-z]+) (enjoys|likes|loves|hates|wants|needs|prefers)\b/g, function (m, obj, s2, that, poss, noun, v) { return poss + " " + noun + " does not " + ({ enjoys: "enjoy", likes: "like", loves: "love", hates: "hate", wants: "want", needs: "need", prefers: "prefer" })[v] + " " + obj; })
+          .replace(/^ ?(.+?) is not (something|anything)( that)? (i|you|we|they) (enjoy|like|love|hate|want|need|prefer)\b/g, function (m, obj, s2, that, subj, v) { return subj + " do not " + v + " " + obj; })
+          .replace(/^ ?(.+?) is not (something|anything)( that)? (he|she|it) (enjoys|likes|loves|hates|wants|needs|prefers)\b/g, function (m, obj, s2, that, subj, v) { return subj + " does not " + ({ enjoys: "enjoy", likes: "like", loves: "love", hates: "hate", wants: "want", needs: "need", prefers: "prefer" })[v] + " " + obj; })
+          .replace(/\bwaiting (\d+) (hours|hour|minutes|minute|days|day|weeks|week|months|month|years|year) for (the|a|an) ([a-z]+)\b/g, "waiting for $3 $4 for $1 $2")
+          .replace(/\bwaiting for (\d+) (hours|hour|minutes|minute|days|day|weeks|week|months|month|years|year) for (the|a|an) ([a-z]+)\b/g, "waiting for $3 $4 for $1 $2")
+          .replace(/\b(enjoys|enjoy|enjoyed|enjoying)\b/g, function (m, v) { return ({ enjoys: "likes", enjoy: "like", enjoyed: "liked", enjoying: "liking" })[v]; })
+          .replace(/\b(pleased|delighted|glad|cheerful|joyful)\b/g, "happy")
           .replace(/^the /, "")
           .split(" ").filter(function (w) { return w && w !== "together"; })
           .map(function (w) { var C = { pupils: "students", pupil: "student", instructor: "teacher", really: "very", large: "big", glad: "happy", quick: "fast", start: "begin", end: "finish", purchase: "buy", purchased: "bought", lab: "laboratory", bike: "bicycle", film: "movie", kids: "children", photo: "photograph", picture: "photograph", everybody: "everyone", concerned: "worried", anxious: "worried", mum: "mother", mom: "mother", dad: "father", travels: "goes", travel: "go", travelled: "went", traveled: "went", completed: "built", constructed: "built", hard: "difficult", challenging: "difficult", simple: "easy", large: "big", huge: "big", tiny: "small", essential: "important", vital: "important", crucial: "important", inexpensive: "cheap", affordable: "cheap", costly: "expensive", pricey: "expensive", numerous: "many", significant: "important", utilize: "use", utilise: "use", require: "need", assist: "help", inquire: "ask", automobile: "car", mobile: "phone", tale: "story", reply: "answer", seeing: "meeting", great: "good", excellent: "good", getting: "becoming", harder: "more difficult", poorer: "worse", wealthy: "rich", novel: "book", top: "best", cheerful: "happy", joyful: "happy", every: "each", firm: "company", departs: "leaves", depart: "leave", departed: "left", remained: "stayed", remain: "stay", remains: "stays", unwell: "ill", sick: "ill" }; return C[w] || w; })
@@ -3365,7 +3386,7 @@ var WRITING_HARD = [
         }
         return false;
       }).length;
-      if (negHits >= 3 && negHits / topicHits.length >= 0.5) score = Math.min(score, 45);
+      if (negHits >= 3 && negHits / topicHits.length >= 0.5) score = Math.min(score, 35); // run96: reversed meaning = weak band, was 45
     }
     // Bank audit 2026-12-23: a reversed summary ("Years recent in
     // deal great a changed have libraries public...") scored 90 —
@@ -3408,7 +3429,7 @@ var WRITING_HARD = [
                (srcSet[pr[1]] && ansSet[pr[0]] && !ansSet[pr[1]]);
       });
       if (reversed) {
-        score = Math.min(score, 45);
+        score = Math.min(score, 35); // run96: live opposite summary scored 45, too generous for reversed content
         contentScore = Math.min(contentScore, 30);
         if (!errors.some(function (e) { return /انعكس/.test(e.ar); }))
           errors.push({ ar: "انتبه: عكستَ اتجاه المعنى في النص (مثل rising بدل falling) — راجع اتجاه الفكرة الرئيسية.", en: "You reversed the direction of the text's meaning (e.g. falling for rising) — check the main idea's direction." });
@@ -5689,16 +5710,26 @@ var WRITING_HARD = [
             if (q.category === "correct-sentence" && sc < 100 && answerAccepted(v, item)) sc = 100;
             // Run 43: opposite "She never goes to school" scored
             // 62% on overlap. Negation flip caps at 25.
+            // Run 94 sibling of exam card: contraction negation
+            // ("doesn't" has no "not"), dropped negation and
+            // antonym opposites cap at 25 in placement too.
+            var _negReP = /(not|never|cannot|nobody|nothing|nowhere|none)\b|\bno\b|n't\b/;
             if (q.category === "correct-sentence" && sc < 100 &&
-                /\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(v)) &&
-                !/\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(item.answer || ""))) sc = Math.min(sc, 25);
+                ((_negReP.test(norm(v)) && !_negReP.test(norm([item.answer].concat(item.accept || []).join(" ")))) ||
+                 (!_negReP.test(norm(v)) && _negReP.test(norm(item.answer || "")) &&
+                  !(item.accept || []).some(function (a) { return !_negReP.test(norm(a)); })))) sc = Math.min(sc, 25);
+            if (q.category === "correct-sentence" && sc < 100) {
+              var _ANTP = { unhappy: "happy", displeased: "happy", happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always", taller: "shorter", shorter: "taller", older: "younger", younger: "older", bigger: "smaller", smaller: "bigger", faster: "slower", slower: "faster", stronger: "weaker", weaker: "stronger", richer: "poorer", poorer: "richer", hotter: "colder", colder: "hotter", bought: "sold", sold: "bought", best: "worst", worst: "best", better: "worse", worse: "better", most: "least", least: "most", first: "last", last: "first", more: "less", less: "more", many: "few", few: "many" };
+              var _ansWP = {}; canonAnswer([item.answer].concat(item.accept || []).join(" ")).split(" ").forEach(function (w) { _ansWP[w] = 1; });
+              if (canonAnswer(v).split(" ").some(function (w) { return _ANTP[w] && _ansWP[_ANTP[w]] && !_ansWP[w]; })) sc = Math.min(sc, 25);
+            }
             // Run 45: exam keyword salad "bus school every she day
             // goes" scored 43% with no word-order flag. A 5+ word
             // answer with almost no function words is a word list,
             // not a sentence — cap it below any real paraphrase.
             if (q.category === "correct-sentence" && sc < 100) {
               var _w = norm(v).split(" ").filter(Boolean);
-              var _f = _w.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since)$/.test(w); }).length;
+              var _f = _w.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since|my|your|his|her|their|our|me|him|them|us|mine|yours|hers|ours|theirs|something|anything|every|all|both)$/.test(w) || /n't$/.test(w); }).length; // run94: possessives/contractions are function words, not a word list
               if (_w.length >= 5 && _f / _w.length < 0.15) sc = Math.min(sc, 25);
             }
             tFinish(sc, v, false);
@@ -6846,16 +6877,30 @@ var WRITING_HARD = [
           if (!ok && item.type === "Correct the Sentence") {
             var csT = norm(v);
             GRAMMAR_ERRORS.forEach(function (e) { if (e.re.test(csT)) csGrammar.push(e); });
+            // Run 94 P0 (live): opposite answers scored 78/80/60% —
+            // the negation check looked for "not" but "doesn't"
+            // never contains it, dropped negation ("likes coffee"
+            // for "doesn't like") was uncapped, and there was no
+            // antonym cap ("very unhappy" for "very happy" = 80%).
+            var _negRe = /(not|never|cannot|nobody|nothing|nowhere|none)\b|\bno\b|n't\b/;
+            var _ansAll = [item.answer].concat(item.accept || []).join(" ");
             if (!ok && item.type === "Correct the Sentence" &&
-                /\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(v)) &&
-                !/\b(not|never|cannot|no|nobody|nothing|nowhere|none)\b/.test(norm(item.answer || "")))
+                ((_negRe.test(norm(v)) && !_negRe.test(norm(_ansAll))) ||
+                 (!_negRe.test(norm(v)) && _negRe.test(norm(item.answer || "")) &&
+                  !(item.accept || []).some(function (a) { return !_negRe.test(norm(a)); }))))
               simScore = Math.min(simScore, 25);
+            if (!ok && item.type === "Correct the Sentence") {
+              var _ANT = { unhappy: "happy", displeased: "happy", happy: "sad", sad: "happy", good: "bad", bad: "good", big: "small", small: "big", hot: "cold", cold: "hot", fast: "slow", slow: "fast", easy: "difficult", difficult: "easy", rich: "poor", poor: "rich", young: "old", old: "young", open: "closed", closed: "open", love: "hate", hate: "love", always: "never", never: "always", taller: "shorter", shorter: "taller", older: "younger", younger: "older", bigger: "smaller", smaller: "bigger", faster: "slower", slower: "faster", stronger: "weaker", weaker: "stronger", richer: "poorer", poorer: "richer", hotter: "colder", colder: "hotter", bought: "sold", sold: "bought", best: "worst", worst: "best", better: "worse", worse: "better", most: "least", least: "most", first: "last", last: "first", more: "less", less: "more", many: "few", few: "many" };
+              var _ansW = {}; canonAnswer(_ansAll).split(" ").forEach(function (w) { _ansW[w] = 1; });
+              if (canonAnswer(v).split(" ").some(function (w) { return _ANT[w] && _ansW[_ANT[w]] && !_ansW[w]; }))
+                simScore = Math.min(simScore, 25);
+            }
             if (csGrammar.length >= 2) simScore = Math.min(simScore, 25);
             else if (csGrammar.length === 1) simScore = Math.min(simScore, 40);
             // Run 45: exam-card salad "bus school every she day goes"
             // scored 43% (placement path cap did not cover this card).
             var _w2 = norm(v).split(" ").filter(Boolean);
-            var _f2 = _w2.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since)$/.test(w); }).length;
+            var _f2 = _w2.filter(function (w) { return /^(the|a|an|is|are|was|were|be|been|am|to|of|in|on|for|with|and|but|or|if|this|that|it|they|we|you|i|he|she|as|at|by|from|not|can|could|should|would|will|have|has|had|do|does|did|than|when|while|because|since|my|your|his|her|their|our|me|him|them|us|mine|yours|hers|ours|theirs|something|anything|every|all|both)$/.test(w) || /n't$/.test(w); }).length; // run94: possessives/contractions are function words, not a word list
             // Run 50: exam salad "married doctor she with a is" = 33%
             // (function-word ratio high, so the gate above missed it).
             // Structural scramble signs cap at 25 + warning, sibling
@@ -6863,7 +6908,7 @@ var WRITING_HARD = [
             var _scr = _w2.length >= 4 && _w2.some(function (w, i) {
               var nx = _w2[i + 1] || "";
               return (/^(in|on|at|to|from|by|of|for|with|about|into|over|under)$/.test(w) && /^(i|he|she|we|they)$/.test(nx)) ||
-                (i === _w2.length - 1 && /^(a|an|the|and|or|but|is|are|was|were|has|have|in|on|at|to|from|by|of|for|with)$/.test(w)) ||
+                (i === _w2.length - 1 && /^(a|an|the|and|or|but|is|are|was|were|has|have|in|on|at|to|from|by|of|for|with|my|your|his|her|their|our)$/.test(w)) ||
                 (/^(a|an|the)$/.test(w) && /^(is|are|was|were)$/.test(nx));
             });
             // Run 68 sibling: salad "she famous for songs her" — pronoun
