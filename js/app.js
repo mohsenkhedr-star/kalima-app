@@ -827,7 +827,7 @@
     // hat and put on some sunscreen" (stored «أحتاج أن ألبس قبعة وأضع
     // بعض واقي الشمس») — same meaning in Egyptian dialect.
     "طاقيه": "قبعه", "احط": "اضع", "حط": "اضع", "بحط": "اضع",
-    "البس": "البس", "واقي": "واقي", "كريم": "واقي", "احطي": "اضع",
+    "البس": "ارتد", "البسي": "ارتد", "ارتدي": "ارتد", "واقي": "واقي", "كريم": "واقي", "احطي": "اضع",
     // Run 24: «يلا ندور على مكان فيه تكييف» / «خلينا نلاقي مكان مكيف»
     // rejected for "Let's find somewhere air-conditioned" (stored
     // «لنجد مكانًا مكيف الهواء») — same meaning in Egyptian dialect.
@@ -992,6 +992,8 @@
     // الظروف اتغيرت» rejected = opposite = salad — نجهّز (prepare)
     // = لنخطط, القعدة (staying in) = لأنشطة داخلية's activity word.
     "نجهز": "لنخطط", "نجهّز": "لنخطط", "اجهز": "لنخطط", "يجهز": "لنخطط",
+    "نتجهز": "نستعد", "اتجهز": "نستعد", "يستعد": "نستعد", "استعد": "نستعد", // run101 prepare family
+    "للطقس": "جو", "لطقس": "جو", "الطقس": "جو", "لجو": "جو", "للجو": "جو", // run101 ل-prefixed weather
     "قعد": "لانشط", "قعدة": "لانشط", "القعدة": "لانشط",
     // Run 90: «حرايق الغابات بتقلقنا كل صيف» rejected = opposite =
     // salad for «حرائق الغابات مصدر قلق حقيقي كل صيف» — the worry
@@ -1033,7 +1035,17 @@
     // for «كان لدينا أحر يوم مسجل» (عندن/لدين + اتسجل/مسجل never
     // matched, only 2/4) while opposite أبرد was accepted.
     "عندن": "لدين", "اتسجل": "مسجل", "تسجل": "مسجل",
-    "اسخن": "احر", "اطلاق": "مسجل"
+    "اسخن": "احر", "اطلاق": "مسجل",
+    // Run 99: dialect «ده أجف شتا من سنين طويلة» rejected for
+    // «كان هذا أجف شتاء منذ سنوات» (شتا/سنين never matched) while
+    // opposite «أكثر شتاء ممطر» was accepted. شتا = شتاء, سنين =
+    // سنوات, ناشف = جاف/أجف, ده = هذا (stop word).
+    "شتا": "شتاء", "سنين": "سنوات", "ناشف": "اجف", "ناشفه": "اجف",
+    "بيبرد": "يبرد", "بتبرد": "يبرد", "هيبرد": "يبرد", "هتبرد": "يبرد", "برد": "يبرد", // run103
+    // Run100: fresh dialect «الشتا ده أنشف شتا عدى علينا من سنين»
+    // still rejected — أنشف (superlative of ناشف) = أجف.
+    "انشف": "اجف", "أنشف": "اجف", "انشفه": "اجف", "الشتا": "شتاء", "الشت": "شتاء",
+    "ده": "هذا", "دي": "هذه", "دول": "هولاء"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1052,6 +1064,11 @@
     ["كل سنه وانت طيب", "عيد ميلاد سعيد"],
     ["كريم شمس", "واقي الشمس"], ["كريم الشمس", "واقي الشمس"],
     ["لازم البس", "احتاج ان البس"], ["لازم احط", "احتاج ان اضع"],
+    // Run 101: «لازم نجهّز نفسنا لجو قاسي جدًا» rejected for prepare
+    // for extreme weather (نجهز alone maps to لنخطط from an older item).
+    ["نجهز نفسنا", "نستعد"], ["نجهّز نفسنا", "نستعد"], ["نتجهز", "نستعد"],
+    ["نحضر نفسنا", "نستعد"], ["لازم نجهز", "يجب ان نستعد"], ["لازم نتجهز", "يجب ان نستعد"],
+    ["طقس شديد", "طقس قاسي"], ["جو شديد", "جو قاسي"], ["طقس قاسي جدا", "طقس قاسي"],
     ["مش حاسس", "مخدر"], ["مش حاسه", "مخدر"], ["لا اشعر", "مخدر"],
     // Run 43: «الجو هوا جامد النهاردة» still rejected live — the
     // run-42 هوا=عاصف entry is overwritten by later duplicate keys
@@ -1075,9 +1092,12 @@
     ["راجل النشره", "خبير الارصاد"], ["بتاع النشره", "خبير الارصاد"], ["رجل الارصاد", "خبير الارصاد"],
     ["علي سبيل الاحتياط", "تحسبا"], ["على سبيل الاحتياط", "تحسبا"], ["سبيل الاحتياط", "تحسبا"],
     ["كذا يوم", "ايام"], ["كام يوم", "ايام"], ["عدة ايام", "ايام"], ["عده ايام", "ايام"],
-    ["علي مهله", "ببطء"], ["علي مهل", "ببطء"]
+    ["علي مهله", "ببطء"], ["علي مهل", "ببطء"],
+    // Run103: «البس هدوم فوق بعض عشان الجو بيبرد بالليل» rejected for
+    // «ارتدِ طبقات — يبرد الجو ليلًا» (dress in layers) = opposite/salad.
+    ["هدوم فوق بعض", "طبقات"], ["ملابس فوق بعض", "طبقات"], ["لبس فوق بعض", "طبقات"], ["هدوم علي بعض", "طبقات"]
   ];
-  var AR_STOP = { "في": 1, "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
+  var AR_STOP = { "مافيش": 1, "مفيش": 1, "علين": 1, "في": 1, // run100: negation particle + علينا are structure, not content "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
     "لن": 1, "هو": 1, "هي": 1, "انا": 1, "انت": 1, "انتي": 1, "نحن": 1, "هم": 1, "هن": 1,
     "كان": 1, "كانت": 1, "يكون": 1, "مع": 1, "عند": 1, "بعد": 1, "قبل": 1, "بين": 1,
     "عن": 1, "او": 1, "ام": 1, "ثم": 1, "قد": 1, "لقد": 1, "كل": 1, "اي": 1, "غير": 1,
@@ -1086,7 +1106,7 @@
     "منه": 1, "منها": 1, "به": 1, "بها": 1, "له": 1, "لها": 1, "لي": 1, "لك": 1,
     "لنا": 1, "لكم": 1, "ذو": 1, "ذات": 1, "اذا": 1, "لو": 1, "حتي": 1, "منذ": 1,
     "عندما": 1, "بينما": 1, "اما": 1, "بل": 1, "لكن": 1, "سوف": 1,
-    "خلين": 1, "انن": 1, "لاي": 1, "ظرف": 1, "دنيا": 1, "دني": 1,
+    "خلين": 1, "انن": 1, "نفسنا": 1, "نفسن": 1, "نفسك": 1, "نفسي": 1, // run101 reflexive structure, not content "لاي": 1, "ظرف": 1, "دنيا": 1, "دني": 1,
     "لان": 1, "عشان": 1, "ظروف": 1, "اتغيرت": 1, "تتغير": 1, "حصل": 1, "حاجة": 1, "عمال": 1, "عماله": 1 };
   function arCanonWord(w) {
     if (AR_SYNONYMS[w]) w = AR_SYNONYMS[w];
@@ -1191,7 +1211,12 @@
       ["جف","غمر"],["جفت","غمر"],["جفاف","غمر"],["نشف","غمر"],
       // Run 95: أبرد (coldest) accepted for أحر (hottest) on shared
       // لدينا/يوم/مسجل — superlative antonyms need their own pairs.
-      ["ابرد","احر"],["ابرد","اسخن"],["احر","ابرد"],["اسخن","ابرد"]];
+      ["ابرد","احر"],["ابرد","اسخن"],["احر","ابرد"],["اسخن","ابرد"],
+      // Run 99: أجف (driest) vs ممطر/ماطر/مطر (rainiest) — opposite
+      // «أكثر شتاء ممطر منذ سنوات» was accepted for driest winter.
+      ["ممطر","اجف"],["ماطر","اجف"],["مطر","اجف"],["ممطر","جاف"],["ماطر","جاف"],
+      // Run103: light clothes / hot night is the opposite of layers/cold.
+      ["خفيف","طبقات"],["حر","يبرد"],["حار","يبرد"]];
     function arHas(text, word) { return arContentWords(text).indexOf(arCanonWord(word)) !== -1; }
     for (var a = 0; a < answers.length; a++) {
       var seen = {}, total = 0, matched = 0;
@@ -1299,6 +1324,23 @@
           .split(/[^ء-ي]+/).some(function (w) { return NEG[w] || NEG[arCanonWord(w)]; });
       }
       var negOk = hasNeg(guess) === hasNeg(answers[a]);
+      // Run100: «مافيش مطر خالص» (no rain at all) REINFORCES driest —
+      // negating the opposite of a stored word is not a meaning flip.
+      // Exempt when every negation in the guess directly precedes an
+      // opposite-of-stored word.
+      if (!negOk && hasNeg(guess) && !hasNeg(answers[a])) {
+        var gToks = String(guess || "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").split(/[^ء-ي]+/).filter(Boolean);
+        var oppOfStored = {};
+        AR_OPPOSITES.forEach(function (pair) {
+          if (arHas(answers[a], pair[1])) oppOfStored[arCanonWord(pair[0])] = 1;
+          if (arHas(answers[a], pair[0])) oppOfStored[arCanonWord(pair[1])] = 1;
+        });
+        var negs = gToks.filter(function (w) { return NEG[w] || NEG[arCanonWord(w)]; });
+        if (negs.length && gToks.every(function (w, i) {
+          return !(NEG[w] || NEG[arCanonWord(w)]) ||
+            (gToks[i + 1] && oppOfStored[arCanonWord(gToks[i + 1])]);
+        })) negOk = true;
+      }
       // Repetition salad: «عرق عرق عرق جو جو» — distinct words are
       // under 60% of content tokens. Natural emphasis («جدا جدا»)
       // stays above that.
@@ -1313,7 +1355,7 @@
       // stored meaning carries a function word, a 4+ word guess with
       // none at all is a keyword list, not a sentence.
       var rawToksOf = function (x) { return String(x || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").split(/[^ء-ي0-9]+/).filter(Boolean); };
-      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1,"خلاص":1,"اوي":1,"قوي":1,"يعني":1,"بقي":1,"لسه":1,"كده":1,"بدري":1,"بحب":1,"عايز":1,"عاوز":1,"ممكن":1,"يمكن":1,"ربما":1,"فخد":1,"خد":1,"هات":1,"معاك":1,"معايا":1,"بعدين":1,"مفروض":1,"المفروض":1,"هيبقى":1,"هيبقي":1 }; // run74/78: dialect possibility/imperative/modal words are sentence structure, not a bare list
+      var FUNC_AR = { "في":1,"من":1,"الي":1,"علي":1,"ان":1,"أن":1,"إن":1,"ما":1,"لا":1,"لم":1,"لن":1,"هو":1,"هي":1,"انا":1,"انت":1,"نحن":1,"كان":1,"مع":1,"عند":1,"بعد":1,"قبل":1,"بين":1,"عن":1,"او":1,"ثم":1,"قد":1,"كل":1,"هذا":1,"هذه":1,"ذلك":1,"الذي":1,"التي":1,"فيه":1,"فيها":1,"هناك":1,"يوجد":1,"لان":1,"لأن":1,"علشان":1,"عشان":1,"اذا":1,"لو":1,"حتي":1,"عندما":1,"لكن":1,"سوف":1,"هل":1,"يا":1,"خلاص":1,"اوي":1,"قوي":1,"يعني":1,"بقي":1,"لسه":1,"كده":1,"بدري":1,"بحب":1,"عايز":1,"عاوز":1,"ممكن":1,"يمكن":1,"ربما":1,"فخد":1,"خد":1,"هات":1,"معاك":1,"معايا":1,"بعدين":1,"مفروض":1,"المفروض":1,"هيبقى":1,"هيبقي":1,"لازم":1,"يجب":1,"ينبغي":1,"نستعد":1,"نتجهز":1,"نجهز":1 }; // run74/78 + run101 modal/prepare verbs are sentence structure: dialect possibility/imperative/modal words are sentence structure, not a bare list
       var guessHasFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w]; });
       var storedHasFunc = rawToksOf(answers[a]).some(function (w) { return FUNC_AR[w]; });
       var guessHasVerb = rawToksOf(guess).some(function (w) {
@@ -1333,7 +1375,17 @@
       var WEAK_FUNC = { "بعد":1, "قبل":1, "عند":1, "بين":1, "انا":1, "هو":1, "هي":1, "انت":1, "نحن":1 }; // run71: salad «توقعات قبل تحققت غادرت أنا الجو» passed — a lone pronoun is not sentence structure
       var guessHasStrongFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w] && !WEAK_FUNC[w]; });
       var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا|هت|هن)/.test(w) && w.length >= 4; });
-      var bareListAr = gCount >= 4 && storedHasFunc && !guessHasStrongFunc && !guessHasDialectVerb && !verbNotStored;
+      // Run104: salad «طبقات بارد ليل ملابس ارتد» passed for stored
+      // «ارتدِ طبقات — يبرد الجو ليلًا» — the stored meaning itself
+      // has no function word, so the bare-list gate never fired and
+      // LIS 3/4 cleared the order gate. A 4+ word guess with no
+      // sentence structure whose matched words are NOT in stored
+      // order is a keyword list even then; repeating the stored
+      // order (or a real sentence with عشان/لأن/بيبرد) still passes.
+      var seqOrderedAr = typeof seq !== "undefined" && seq && seq.length >= 2 &&
+        seq.every(function (v, i) { return i === 0 || v > seq[i - 1]; });
+      var bareListAr = gCount >= 4 && !guessHasStrongFunc && !guessHasDialectVerb && !verbNotStored &&
+        (storedHasFunc || !seqOrderedAr);
       // Run 78: a dialect-verb sentence («الجو هيبرد الليلة...»)
       // has sentence structure even with no function word — it was
       // rejected identically to the opposite and the salad.

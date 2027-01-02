@@ -111,12 +111,21 @@
       // voice alternations ("stands taller", "never comes late",
       // "work as nurses", "felt tired" — run86 regressions).
       if (/^(stands|stand|lives|live|works|work|comes|come|goes|go|arrives|arrive|stays|stay|sits|sit|sleeps|sleep|feels|feel|felt|seems|seem|looks|look|becomes|become|became|remains|remain|remained|mentioned|mentions|said|says|thought|thinks)$/.test(verb)) return true;
+      // Run104: "she takes/catches/rides the bus to school" is a
+      // transport paraphrase of "goes to school by bus", not a
+      // voice alternation — voiceCanon mangled it to "she taken
+      // the bus ... presvoice" so the correct paraphrase scored
+      // 38% below the unchanged error. Leave transport intact;
+      // the take/catch/ride fold below canonicalises it.
+      if (/^(takes|take|took|catches|catch|caught|rides|ride|rode|gets|get|got|drives|drive|drove)$/.test(verb) &&
+          /^(the|a|an|my|your|his|her|their|our) ([a-z]+ )?(bus|train|tram|car|ferry|boat|taxi|plane|bicycle|bike|motorbike|motorcycle|subway|underground|coach)( to| from)?$/.test(patient)) return true;
       var first = patient.split(" ")[0];
       if (/^(as|in|on|to|for|with|at|by|from|about|into|over|under|after|before|late|early|home|there|here|very|really|more|most|tired|happy|sad|ill|sick|angry|proud|glad|sorry|afraid|nervous|worried|excited|pleased|delighted|ready|busy|free|sure|aware|able|unable|married|famous|taller|taler|shorter|bigger|smaller|faster|slower|better|worse|older|younger|higher|lower|longer|stronger|weaker|richer|poorer|hotter|colder|happier|easier|harder)$/.test(first)) return true;
       if (/^(this|that) (i|you|he|she|it|we|they)$/.test(patient)) return true;
       return false;
     };
-    var NP = "(?:(?:the|a|an|this|that|my|your|his|her|their|our) [a-z]+(?: [a-z]+)?|[a-z]+)";
+    var pat = function (p) { return ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[p] || p; }; // run102: "The news surprised him" = "He was surprised by the news" (11% live)
+    var NP = "(?:(?:her|his|their|my|your|our) (?:bus|train|tram|car|ferry|boat|taxi|plane|bicycle|bike|motorbike|motorcycle|subway|underground|coach)|him|her|them|us|me|he|she|they|we|i|(?:the|a|an|this|that|my|your|his|her|their|our) [a-z]+(?: [a-z]+)?|[a-z]+)"; // run102: bare pronoun patient first, else "her sentbreak"
     var out = String(s || "").replace(new RegExp("^ ?(" + NP + ") (is|are|was|were)( (?:usually|often|always|never))? ([a-z]+) by ((?:the|a|an|my|your|his|her|their|our) (?!(?:every|each|next|last)\\b)[a-z]+|him|her|them|us|me|many [a-z]+|[a-z]+)( .*)?$"),
       function (m, patient, be, adv, pp, agent, rest) {
         if (!isPP(pp)) return m;
@@ -127,19 +136,19 @@
     out = String(s || "").replace(new RegExp("^ ?((?:my|your|his|her|their|our|the|a|an) [a-z]+|he|she|it)( (?:usually|often|always|never))? ([a-z]+s) (" + NP + ")( .*)?$"),
       function (m, subj, adv, verb, patient, rest) {
         if (/^(is|has|have|had|does|do|did|was|were|this|his|hers|its)$/.test(verb) || badVoice(verb, patient)) return m;
-        return subj + (adv || "") + " " + toPP(verb) + " " + patient + (rest || "") + " presvoice";
+        return subj + (adv || "") + " " + toPP(verb) + " " + pat(patient) + (rest || "") + " presvoice";
       });
     if (out !== s) return out;
     out = String(s || "").replace(new RegExp("^ ?(they|we|you|i)( (?:usually|often|always|never))? ([a-z]+) (" + NP + ")( .*)?$"),
       function (m, subj, adv, verb, patient, rest) {
         if (/^(is|are|was|were|have|has|had|will|would|can|could|should|must|am)$/.test(verb) || isPP(verb) || badVoice(verb, patient)) return m;
-        return subj + (adv || "") + " " + toPP(verb) + " " + patient + (rest || "") + " presvoice";
+        return subj + (adv || "") + " " + toPP(verb) + " " + pat(patient) + (rest || "") + " presvoice";
       });
     if (out !== s) return out;
     return String(s || "").replace(new RegExp("^ ?((?:my|your|his|her|their|our|the|a|an) [a-z]+|he|she|it|they|we|you|i) ([a-z]+) (" + NP + ")( .*)?$"),
       function (m, subj, verb, patient, rest) {
         if (!isPP(verb) || badVoice(verb, patient)) return m;
-        return subj + " " + verb + " " + patient + (rest || "") + " pastvoice";
+        return subj + " " + verb + " " + pat(patient) + (rest || "") + " pastvoice";
       });
   }
   function canonAnswer(s) {
@@ -169,10 +178,14 @@
       // phrases, fronted every-Friday, soccer = football,
       // completed = finished, concessive connectors.
       .replace(/\bsoccer\b/g, "football").replace(/\bcompleted\b/g, "finished")
+      .replace(/\bcash\b/g, "money").replace(/\b(bus|train|tram|ferry) fare\b/g, "$1 ticket")
       .replace(/\b(a|an) (huge|large|great|enormous|big) (number|amount) of\b/g, "plenty of")
       .replace(/\bso (many|much)\b/g, "plenty of")
       .replace(/^ ?every (monday|tuesday|wednesday|thursday|friday|saturday|sunday|day|week|morning|evening|night|month|year) (.+?)$/g, "$2 every $1")
-      .replace(/\b(even though|although|though|but|yet|however|nevertheless)\b/g, " ");
+      .replace(/\b(even though|although|though|but|yet|however|nevertheless)\b/g, " ")
+      // Run100 sibling: reduced relative + works-as (see training6).
+      .replace(/\b(who|that) (lives|works|teaches|plays|stands|sits|waits|looks|comes|goes|runs|drives|speaks|writes|reads|sings|smiles|wears|carries|holds|owns|likes|loves|needs|wants|knows|helps|visits|travels|studies|cooks|cleans|walks|talks|listens|watches|sleeps|eats|drinks)\b/g, function (m, r, v) { return ({ lives: "living", works: "working", teaches: "teaching", plays: "playing", stands: "standing", sits: "sitting", waits: "waiting", looks: "looking", comes: "coming", goes: "going", runs: "running", drives: "driving", speaks: "speaking", writes: "writing", reads: "reading", sings: "singing", smiles: "smiling", wears: "wearing", carries: "carrying", holds: "holding", owns: "owning", likes: "liking", loves: "loving", needs: "needing", wants: "wanting", knows: "knowing", helps: "helping", visits: "visiting", travels: "travelling", studies: "studying", cooks: "cooking", cleans: "cleaning", walks: "walking", talks: "talking", listens: "listening", watches: "watching", sleeps: "sleeping", eats: "eating", drinks: "drinking" })[v]; })
+      .replace(/\bworks as (a|an)\b/g, "is $1").replace(/\bi work as\b/g, "i am").replace(/\b(they|we|you) work as\b/g, "$1 are");
     joined = voiceCanon(joined);
     w = joined.split(" ").filter(Boolean);
     while (w.length > 1 && (w[0] === "a" || w[0] === "an" || w[0] === "the")) w.shift();
@@ -254,6 +267,12 @@
     return hit / (lt.length - 1) >= 0.3;
   }
   function answerAccepted(v, item) {
+    // Run104: resubmitting the wrong prompt unchanged is never a
+    // correction, even if an accept list ever contained it (the UI
+    // paths also zero it; this keeps the scorer itself honest).
+    if (item && (item.promptEn || item.prompt) &&
+        canonAnswer(v) && canonAnswer(v) === canonAnswer(item.promptEn || item.prompt) &&
+        canonAnswer(item.promptEn || item.prompt) !== canonAnswer(item.answer || "")) return false;
     var vVars = contractionVariants(v).map(canonAnswer);
     var aVars = [item && item.answer].concat((item && item.accept) || [])
       .reduce(function (acc, a) { return acc.concat(contractionVariants(a).map(canonAnswer)); }, []);
@@ -290,7 +309,7 @@
         // we should leave early" = 55%).
         return t.replace(/\b(suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded|ask|asked|request|requested) (that )?(i|you|he|she|it|we|they) should\b/g, "$1 $3")
           .replace(/\b(told|said|say|says|thought|think|thinks|knew|know|knows|believed|believe|believes|hoped|hope|hopes|felt|feel|feels|heard|hear|hears|suggest|suggested|recommend|recommended|propose|proposed|insist|insisted|demand|demanded)( (me|him|her|us|them|you))? that\b/g, "$1$2")
-          .replace(/\bbetween (\d+) and (\d+)\b/g, "from $1 to $2").replace(/\b(takes|take|took|catches|catch|caught) the (bus|train|tram)\b/g, function (m, v, t) { return ({ takes: "goes", take: "go", took: "went", catches: "goes", catch: "go", caught: "went" })[v] + " by " + t; }).replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(the|a|an|my|your|his|her|their|our) ([a-z]+) (has|have) been ([a-z]+) by (someone|somebody)\b/g, "$5 $3 $4 $1 $2").replace(/\bnone of the ([a-z]+) is left\b/g, "there is no $1 left").replace(/\bno ([a-z]+) is left\b/g, "there is no $1 left").replace(/\b(both|all) of\b/g, "$1").replace(/\bconstruction of (the )?/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time").replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken").replace(/\b([a-z]+) (is|are) (my|your|her|our|their) \1\b/g, function (m, n, be, p) { return n + " " + be + " " + ({ my: "mine", your: "yours", her: "hers", our: "ours", their: "theirs" })[p]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+ed) by (them|him|her|us|me)( themselves| himself| herself| ourselves| myself)?\b/g, function (m, n, be, v, p, r) { return ({ them: "they", him: "he", her: "she", us: "we", me: "i" })[p] + " " + v + " the " + n + (r || ""); }).replace(/\b(i|he|she|we|they|you) (was|were) ([a-z]+) the ([a-z]+) by (her|him|them|us|me)\b/g, function (m, rec, be, v, n, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + ({ i: "me", he: "him", she: "her", we: "us", they: "them", you: "you" })[rec]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+) to (me|him|her|us|them|you) by (her|him|them|us|me)\b/g, function (m, n, be, v, rec, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + rec; }).replace(/\b(i|you|we|they) (have|need) to\b/g, "$1 must").replace(/\b(he|she|it) (has|needs) to\b/g, "$1 must").replace(/\bought to\b/g, "must").replace(/\b(is|are) unable to\b/g, "cannot").replace(/\bwas unable to\b/g, "could not").replace(/\bwere unable to\b/g, "could not").replace(/^ ?had (i|you|he|she|it|we|they) /, "if $1 had ").replace(/^ ?were (i|he|she|it) /, "if $1 were ").replace(/^ ?should (i|you|he|she|it|we|they) /, "if $1 should ").replace(/\bhad been aware of\b/g, "had known about").replace(/\bbeen aware of\b/g, "known about").replace(/\bis aware of\b/g, "knows about").replace(/\bare aware of\b/g, "know about").replace(/\bwas aware of\b/g, "knew about").replace(/\bhave gone to\b/g, "have attended").replace(/\bhas gone to\b/g, "has attended").replace(/\bwent to (the|a|an|it|that|this)\b/g, "attended $1").replace(/\bgo to (the|a|an|it|that|this)\b/g, "attend $1").replace(/\bgoes to (the|a|an|it|that|this)\b/g, "attends $1").replace(/\bgoing to (the|a|an)\b/g, "attending $1").replace(/\bwent to (school|work|university|college|hospital|church)\b/g, "attended $1").replace(/\b(someone|somebody) (is|are|was|were) ([a-z]+ing) (the|a|an) ([a-z]+)\b/g, function (m, s, be, v, art, n) { var PP = { writing: "written", making: "made", taking: "taken", building: "built", selling: "sold", buying: "bought", teaching: "taught", sending: "sent", reading: "read", speaking: "spoken", breaking: "broken", choosing: "chosen", driving: "driven", eating: "eaten", giving: "given", seeing: "seen", doing: "done", showing: "shown", paying: "paid", meeting: "met", keeping: "kept", leaving: "left", finding: "found", bringing: "brought", thinking: "thought", catching: "caught", winning: "won", losing: "lost", telling: "told", growing: "grown", knowing: "known", drawing: "drawn", wearing: "worn", forgetting: "forgotten", beginning: "begun", singing: "sung", stealing: "stolen", throwing: "thrown", holding: "held", running: "run", coming: "come", becoming: "become" }; var pp = PP[v] || (/ying$/.test(v) ? v.replace(/ying$/, "ied") : v.replace(/ing$/, "ed")); return "" + n + " " + be + " being " + pp; }).replace(/\b(someone|somebody) ([a-z]+) (the|a|an) ([a-z]+)\b/g, function (m, s, v, art, n) { return /^(is|are|was|were|has|have|had|will|would|can|could|likes|wants|needs|knows)$/.test(v) ? m : n + " was " + v; }).replace(/\b(i|we|they|you|he|she) (have|has) been ([a-z]+) ((?:his|her|my|your|their|the|a|an)(?: [a-z]+){1,2}) by (him|her|them|us|me)\b/g, function (m, rec, hv, v, obj, ag) { var subj = ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[ag]; return subj + " " + (subj === "he" || subj === "she" ? "has" : "have") + " " + v + " " + ({ i: "me", we: "us", they: "them", you: "you", he: "him", she: "her" })[rec] + " " + obj; })
+          .replace(/\bbetween (\d+) and (\d+)\b/g, "from $1 to $2").replace(/\b(takes|take|took|catches|catch|caught|rides|ride|rode|gets|get|got) (?:the|a|an) (bus|train|tram|car|ferry|boat|taxi|plane|bicycle|bike|motorbike|motorcycle|subway|underground|coach)\b/g, function (m, v, t) { return ({ takes: "goes", take: "go", took: "went", catches: "goes", catch: "go", caught: "went", rides: "goes", ride: "go", rode: "went", gets: "goes", get: "go", got: "went" })[v] + " by " + t; }).replace(/\b(taking|catching|riding) (?:the|a|an) (bus|train|tram|car|ferry|boat|taxi|plane|bicycle|bike|motorbike|motorcycle|subway|underground|coach)\b/g, "going by $2").replace(/\b(drives|drive|drove) (?:the|a|an|my|your|his|her|their|our) car\b/g, function (m, v) { return ({ drives: "goes", drive: "go", drove: "went" })[v] + " by car"; }).replace(/\b(gets|get|got) to\b/g, function (m, v) { return ({ gets: "goes", get: "go", got: "went" })[v] + " to"; }).replace(/\b(go|goes|went|going|travel|travels|travelled|traveled|commute|commutes|commuted) by car\b/g, "$1").replace(/\b(commutes|commute|commuted)\b/g, function (m, v) { return ({ commutes: "goes", commute: "go", commuted: "went" })[v]; }).replace(/\bon the (bus|train|tram|ferry|boat|plane|subway|underground)\b/g, "by $1").replace(/\bleft for home\b/g, "went home").replace(/\b(i|you|we|they)('d| would) like to\b/g, "$1 want to").replace(/\b(he|she)('d| would) like to\b/g, "$1 wants to").replace(/\b(went|go|goes|going) shopping (at|in)\b/g, "$1 to").replace(/\bhope (that )?(i|we) (see|meet)\b/g, "hope to $3").replace(/\b(the|a|an|my|your|his|her|their|our) ([a-z]+) (has|have) been ([a-z]+) by (someone|somebody)\b/g, "$5 $3 $4 $1 $2").replace(/\bnone of the ([a-z]+) is left\b/g, "there is no $1 left").replace(/\bno ([a-z]+) is left\b/g, "there is no $1 left").replace(/\b(both|all) of\b/g, "$1").replace(/\bconstruction of (the )?/g, "").replace(/\bin (\d{4})\b/g, "$1").replace(/\bthe last time\b/g, "last time").replace(/\b(people|they) speak ([a-z]+)\b/g, "$2 is spoken").replace(/\bis spoken by (people|everyone)\b/g, "is spoken").replace(/\b([a-z]+) (is|are) (my|your|her|our|their) \1\b/g, function (m, n, be, p) { return n + " " + be + " " + ({ my: "mine", your: "yours", her: "hers", our: "ours", their: "theirs" })[p]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+ed) by (them|him|her|us|me)( themselves| himself| herself| ourselves| myself)?\b/g, function (m, n, be, v, p, r) { return ({ them: "they", him: "he", her: "she", us: "we", me: "i" })[p] + " " + v + " the " + n + (r || ""); }).replace(/\b(i|he|she|we|they|you) (was|were) ([a-z]+) the ([a-z]+) by (her|him|them|us|me)\b/g, function (m, rec, be, v, n, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + ({ i: "me", he: "him", she: "her", we: "us", they: "them", you: "you" })[rec]; }).replace(/\bthe ([a-z]+) (was|were) ([a-z]+) to (me|him|her|us|them|you) by (her|him|them|us|me)\b/g, function (m, n, be, v, rec, ag) { var PP = { given: "gave", taken: "took", sent: "sent", told: "told", shown: "showed", written: "wrote", bought: "bought", brought: "brought", taught: "taught", paid: "paid", made: "made", done: "did", seen: "saw", chosen: "chose", spoken: "spoke", broken: "broke", forgotten: "forgot", stolen: "stole", driven: "drove", eaten: "ate", sung: "sang", begun: "began", won: "won", lost: "lost", found: "found", left: "left", kept: "kept", held: "held", sold: "sold", built: "built", caught: "caught", thought: "thought", met: "met" }; if (!PP[v] && !/ed$/.test(v)) return m; return ({ her: "she", him: "he", them: "they", us: "we", me: "i" })[ag] + " " + (PP[v] || v) + " the " + n + " to " + rec; }).replace(/\b(i|you|we|they) (have|need) to\b/g, "$1 must").replace(/\b(he|she|it) (has|needs) to\b/g, "$1 must").replace(/\bought to\b/g, "must").replace(/\b(is|are) unable to\b/g, "cannot").replace(/\bwas unable to\b/g, "could not").replace(/\bwere unable to\b/g, "could not").replace(/^ ?had (i|you|he|she|it|we|they) /, "if $1 had ").replace(/^ ?were (i|he|she|it) /, "if $1 were ").replace(/^ ?should (i|you|he|she|it|we|they) /, "if $1 should ").replace(/\bhad been aware of\b/g, "had known about").replace(/\bbeen aware of\b/g, "known about").replace(/\bis aware of\b/g, "knows about").replace(/\bare aware of\b/g, "know about").replace(/\bwas aware of\b/g, "knew about").replace(/\bhave gone to\b/g, "have attended").replace(/\bhas gone to\b/g, "has attended").replace(/\bwent to (the|a|an|it|that|this)\b/g, "attended $1").replace(/\bgo to (the|a|an|it|that|this)\b/g, "attend $1").replace(/\bgoes to (the|a|an|it|that|this)\b/g, "attends $1").replace(/\bgoing to (the|a|an)\b/g, "attending $1").replace(/\bwent by (bus|train|tram|car|ferry|boat|taxi|plane|bicycle|bike|motorbike|motorcycle|subway|underground|coach) to (school|work|university|college|hospital|church)\b/g, "attended $2 by $1").replace(/\bwent to (school|work|university|college|hospital|church)\b/g, "attended $1").replace(/\b(someone|somebody) (is|are|was|were) ([a-z]+ing) (the|a|an) ([a-z]+)\b/g, function (m, s, be, v, art, n) { var PP = { writing: "written", making: "made", taking: "taken", building: "built", selling: "sold", buying: "bought", teaching: "taught", sending: "sent", reading: "read", speaking: "spoken", breaking: "broken", choosing: "chosen", driving: "driven", eating: "eaten", giving: "given", seeing: "seen", doing: "done", showing: "shown", paying: "paid", meeting: "met", keeping: "kept", leaving: "left", finding: "found", bringing: "brought", thinking: "thought", catching: "caught", winning: "won", losing: "lost", telling: "told", growing: "grown", knowing: "known", drawing: "drawn", wearing: "worn", forgetting: "forgotten", beginning: "begun", singing: "sung", stealing: "stolen", throwing: "thrown", holding: "held", running: "run", coming: "come", becoming: "become" }; var pp = PP[v] || (/ying$/.test(v) ? v.replace(/ying$/, "ied") : v.replace(/ing$/, "ed")); return "" + n + " " + be + " being " + pp; }).replace(/\b(someone|somebody) ([a-z]+) (the|a|an) ([a-z]+)\b/g, function (m, s, v, art, n) { return /^(is|are|was|were|has|have|had|will|would|can|could|likes|wants|needs|knows)$/.test(v) ? m : n + " was " + v; }).replace(/\b(i|we|they|you|he|she) (have|has) been ([a-z]+) ((?:his|her|my|your|their|the|a|an)(?: [a-z]+){1,2}) by (him|her|them|us|me)\b/g, function (m, rec, hv, v, obj, ag) { var subj = ({ him: "he", her: "she", them: "they", us: "we", me: "i" })[ag]; return subj + " " + (subj === "he" || subj === "she" ? "has" : "have") + " " + v + " " + ({ i: "me", we: "us", they: "them", you: "you", he: "him", she: "her" })[rec] + " " + obj; })
           // Run 39 paraphrases rejected (2026-12-22): "Both bags
           // weigh the same" 0%, "She'll come to see us" 39%,
           // "Officers are on their way ... right now" 39%.
@@ -3372,21 +3391,39 @@ var WRITING_HARD = [
     // offer no classes, help nobody..."). "not only" is not a
     // negation of what follows.
     if (prompt.singleSentenceOk && topicHits && topicHits.length >= 4) {
-      var negHits = topicHits.filter(function (h) {
-        var hw = wordsOf(norm(h))[0];
-        if (!hw) return false;
+      // Run102: opposite bicycle summary scored 90 = paraphrase —
+      // "practice never helps" (negation AFTER the topic word) and
+      // "no freedom" were only 1 counted hit under the old window,
+      // and content stayed 100 ("content points good"). Count
+      // negation before OR just after a topic word, exempt words the
+      // SOURCE itself negates ("must not exclude", "never forget"),
+      // and cap content too so feedback never praises a reversal.
+      var srcArr = wordsOf(norm(promptText || ""));
+      var negatedIn = function (arr, hw) {
         var variants = [hw, hw + "s", hw.replace(/s$/, ""), hw.replace(/ies$/, "y"), hw.replace(/y$/, "ies")];
         for (var vi = 0; vi < variants.length; vi++) {
-          var at = wordsArr.indexOf(variants[vi]);
+          var at = arr.indexOf(variants[vi]);
           if (at === -1) continue;
-          var before = wordsArr.slice(Math.max(0, at - 3), at).join(" ");
+          var before = arr.slice(Math.max(0, at - 3), at).join(" ");
+          var after = arr.slice(at + 1, at + 3).join(" ");
           if (/\bnot only$/.test(before) || /\bnot only \w+$/.test(before)) return false;
           if (/\b(not|never|no|n't|nobody|nothing|none|cannot)\b( \w+){0,2}$/.test(before)) return true;
+          if (/^(never|not|no longer)\b/.test(after)) return true;
           return false;
         }
         return false;
+      };
+      var negHits = topicHits.filter(function (h) {
+        var hw = wordsOf(norm(h))[0];
+        if (!hw || /^(not|never|no|nobody|nothing|none|cannot)$/.test(hw)) return false;
+        return negatedIn(wordsArr, hw) && !negatedIn(srcArr, hw);
       }).length;
-      if (negHits >= 3 && negHits / topicHits.length >= 0.5) score = Math.min(score, 35); // run96: reversed meaning = weak band, was 45
+      if (negHits >= 3 || (negHits >= 2 && negHits / topicHits.length >= 0.4)) {
+        score = Math.min(score, 35); // run96: reversed meaning = weak band, was 45
+        contentScore = Math.min(contentScore, 30);
+        if (!errors.some(function (e) { return /انعكس/.test(e.ar); }))
+          errors.push({ ar: "انتبه: نفيتَ نقاطًا أساسية في النص فانعكس المعنى — راجع اتجاه الفكرة الرئيسية.", en: "You negated key points of the text, reversing its meaning — check the main idea's direction." });
+      }
     }
     // Bank audit 2026-12-23: a reversed summary ("Years recent in
     // deal great a changed have libraries public...") scored 90 —
@@ -3420,7 +3457,14 @@ var WRITING_HARD = [
         ["benefits","harms"],["safe","dangerous"],["healthy","unhealthy"],["clean","polluted"],
         ["cheap","expensive"],["popular","unpopular"],["common","rare"],["easy","difficult"],
         ["saves","wastes"],["save","waste"],["gains","loses"],["gain","loss"],["wins","loses"],
-        ["won","lost"],["available","unavailable"],["possible","impossible"]];
+        ["won","lost"],["available","unavailable"],["possible","impossible"],
+        // Run100: seaside-holiday opposite ("hated a boring mountain
+        // trip, never swimming, avoiding villages, losing friends")
+        // scored 90 = paraphrase; source relaxed/explored, answer
+        // boring/avoiding with source words absent.
+        ["enjoyed","hated"],["enjoy","hate"],["relaxing","boring"],["relaxed","boring"],
+        ["happy","unhappy"],["pleased","displeased"],["explored","avoided"],["exploring","avoiding"],
+        ["loved","hated"],["wonderful","terrible"],["beautiful","ugly"]];
       var srcSet = {}, ansSet = {};
       wordsOf(norm(promptText)).forEach(function (w) { srcSet[w] = 1; });
       wordsArr.forEach(function (w) { ansSet[w] = 1; });
