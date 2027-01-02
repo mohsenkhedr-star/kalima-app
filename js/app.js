@@ -33,24 +33,6 @@
   }
   window.addEventListener("hashchange", function () { setNavOpen(false); });
 
-  // Sticky mobile placement CTA (2026-12-21): hide while typing (mobile
-  // keyboard) or when a modal/dialog is open, so it never covers controls.
-  document.addEventListener("focusin", function (ev) {
-    var t = ev.target;
-    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
-      document.body.classList.add("sticky-cta-hidden");
-    }
-  });
-  document.addEventListener("focusout", function () {
-    setTimeout(function () {
-      var t = document.activeElement;
-      if (!t || !(t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
-        document.body.classList.remove("sticky-cta-hidden");
-      }
-    }, 80);
-  });
-
-
   window.KALIMA = window.KALIMA || {};
   KALIMA.config = CFG;
   KALIMA.subscription = CFG.SUBSCRIPTION;
