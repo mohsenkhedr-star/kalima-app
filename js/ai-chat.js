@@ -72,7 +72,42 @@
     if (/ies$/.test(w)) out.push(w.slice(0, -3) + "y"); if (/(s|x|z|ch|sh)es$/.test(w)) out.push(w.slice(0, -2)); if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) out.push(w.slice(0, -1)); // run67 singular = plural; bank-audit 2026-12-29: as->a matched the article
     return out;
   }
-  var SYN = { volunteer: ["unpaid work", "work for free", "give my free time", "give some of my free time"], kind: ["kindness", "acts of kindness"], rewarding: ["feel useful", "makes me feel useful", "worthwhile"], // run103 sibling
+  var SYN = {
+    // Run105: AI-chat fluent "tight deadlines at work get to me,
+    // inbox won't stop filling up" 34% < broken 49%; challenge60
+    // festival fluent (Eid/Ramadan/mosque/nicest clothes/relatives/
+    // meals/sweets/money/forgive) content 50%. Widen whole types:
+    // deadline pressure, inbox/email flood, get-to-me stress, and
+    // festival clothes/food/celebration activities.
+    "tight deadlines": ["deadlines piling up", "deadlines are looming", "looming deadlines", "deadline pressure", "deadlines at work", "work deadlines"],
+    "too many messages": ["inbox won't stop filling up", "inbox keeps filling up", "inbox is always full", "inbox overflowing", "endless inbox", "never ending inbox", "inbox never stops", "emails keep coming", "emails keep piling up", "messages keep coming", "messages piling up", "constant emails", "endless emails", "flood of emails", "emails all day"],
+    "many messages": ["inbox won't stop filling up", "inbox keeps filling up", "emails keep coming", "emails keep piling up", "endless emails", "constant emails"],
+    "lots of messages": ["inbox won't stop filling up", "emails keep piling up", "endless emails", "constant emails"],
+    "endless messages": ["endless emails", "inbox won't stop filling up", "inbox keeps filling up"],
+    "constant messages": ["constant emails", "emails keep coming", "inbox keeps filling up"],
+    "stressed at work": ["get to me", "gets to me", "getting to me", "stress me out", "stresses me out", "feeling tense", "feel tense", "under pressure", "feeling the pressure", "on edge at work", "tense at the office"],
+    "feel stressed at work": ["get to me", "gets to me", "getting to me", "stress me out", "feeling tense", "under pressure", "feeling the pressure"],
+    "pressure at work": ["get to me", "gets to me", "work pressure", "deadline pressure", "feeling the pressure", "under pressure"],
+    "anxious at work": ["get to me", "gets to me", "feeling tense", "on edge"],
+    "stressed": ["tense", "under pressure", "stressed out", "get to me", "gets to me", "feeling the pressure", "on edge"],
+    "work": ["office", "job", "workplace"], "messages": ["emails", "inbox"], "deadlines": ["deadline", "time limits"],
+    "best clothes": ["nicest clothes", "finest clothes", "smartest clothes", "prettiest clothes", "best outfit", "nicest outfit", "new outfit", "wear their best", "dressed in their best"],
+    "traditional clothes": ["traditional dress", "national dress", "galabeya", "thobe", "abaya", "traditional outfit"],
+    "dress up": ["dress in their nicest", "put on their best", "wear their nicest clothes", "dressed up"],
+    "new clothes": ["new outfit", "nicest clothes", "best clothes"], "clothes": ["outfit", "outfits"],
+    "delicious food": ["big meals", "large meals", "family meals", "family dinner", "reunion dinner", "shared meals", "feast", "banquet", "home cooking"],
+    "special dishes": ["traditional dishes", "special meals", "home cooking", "family meals"],
+    "special food": ["big meals", "family meals", "feast", "traditional food"],
+    "sweets": ["sweet treats", "pastries", "desserts", "cakes", "mithai", "sweet biscuits"],
+    "fireworks": ["mosque", "pray at the mosque", "prayers at the mosque", "visit relatives", "visiting relatives", "family visits", "children receive money", "money for children", "red envelopes", "dragon dance", "lion dance", "forgive each other", "forgive old arguments", "forgiving old arguments", "neighbours share", "neighbors share", "family gathering", "gather together", "celebrate together", "lamps", "oil lamps"],
+    "lights": ["lamps", "oil lamps", "candles", "diyas", "mosque", "visit relatives", "visiting relatives", "children receive money", "forgive each other", "family gathering"],
+    "decorations": ["lanterns", "lamps", "coloured lights", "colored lights", "mosque", "family gathering"],
+    "lanterns": ["lamps", "oil lamps", "decorations", "lights"],
+    "eid": ["eid al-fitr", "eid al-adha", "end of ramadan", "after ramadan", "marks the end of ramadan"],
+    "ramadan": ["fasting month", "month of fasting", "end of ramadan"],
+    "holiday": ["eid", "diwali", "christmas", "chinese new year", "lunar new year", "new year festival"],
+    "festival": ["celebration", "eid", "diwali", "date shifts", "date changes every year", "falls on a different date"],
+    volunteer: ["unpaid work", "work for free", "give my free time", "give some of my free time"], kind: ["kindness", "acts of kindness"], rewarding: ["feel useful", "makes me feel useful", "worthwhile"], // run103 sibling
     beginner: ["first time", "my first time", "first lesson", "new to this", "new to driving", "starting from scratch", "starting from zero", "never done this before", "never sat in the driver seat", "never sat in the drivers seat"], "complete beginner": ["first time", "my first time", "first lesson", "new to this", "starting from scratch", "starting from zero"], driven: ["never handled", "never handled a vehicle", "never handled a car", "handled a vehicle", "handled a car", "never driven a vehicle"], car: ["never handled a vehicle", "never handled a car"], vehicle: ["never handled a vehicle", "never handled a car"], // run101 AI paraphrase 47% < broken 79%
     interested: ["leaning towards", "leaning toward", "considering", "keen on", "planning to study", "thinking of studying"], study: ["leaning towards", "leaning toward", "considering", "planning to study"], studying: ["leaning towards", "leaning toward", "considering"], travel: ["travelling", "traveling", "trip", "abroad", "overseas", "on holiday", "journey"], understand: ["make sense of", "work out", "figure out", "follow"], often: ["frequently", "how often", "how many times", "times a day"], // run75 AI paraphrase abroad/make sense of 47%
     "facial treatment": ["facial", "cleanse my skin", "clean my skin", "cleanse the skin"], facial: ["facial treatment"], manicure: ["tidy up my fingernails", "tidy my nails", "fingernails", "do my nails", "nail care"], two: ["pair of us", "both of us", "the two of us", "couple", "a couple"], "2": ["pair of us", "both of us", "the two of us", "couple", "a couple"], broken: ["snapped", "broke", "damaged", "cracked"], repairing: ["mended", "mending", "fixing", "mend"], repair: ["mend", "mended", "mending", "fix", "fixing"], baby: ["child", "toddler", "infant"], child: ["baby", "toddler", "young", "little"],
@@ -330,6 +365,7 @@
       // ("listening without judging means a lot" / "without checking an
       // original source" — the main-clause words after it still count).
       if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
+      if (toks[i] === "never" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue; // run105: "never-ending inbox … feeling tense" — never scopes over ending only
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither|hate|hates)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
@@ -703,6 +739,19 @@
     // adjective (too much money, a noun, stays correct).
     [/\b(fit|fits|fitted|work|works|worked|sleep|sleeps|slept|walk|walks|run|runs|swim|swims|drive|drives|speak|speaks|play|plays|sing|sings|dance|dances|cook|cooks|write|writes|read|reads) ((?:me|him|her|us|them|you) )?(very|really|quite|so) good\b/gi, "$1 $2$3 well", "بعد الفعل نقول well لا good (it fits me very well — لا fits very good)"],
     [/\btoo (much|many) (long|short|big|small|tight|loose|expensive|cheap|hot|cold|warm|cool|fast|slow|hard|easy|difficult|heavy|light|wide|narrow|high|low|old|young|busy|tired|hungry|dark|bright|loud|quiet|far|late|early|soon|often|strong|weak|rich|poor|happy|sad|angry|careful|dangerous|important|serious|simple|beautiful|ugly|clean|dirty|wet|dry|full|empty|soft|rough|smooth|sharp|thick|thin|deep|shallow|steep|flat|round|straight|curly|noisy|crowded|salty|sweet|sour|bitter|spicy|fresh|stale|raw|rare)\b/gi, "too $2", "قبل الصفة نقول too وحدها: too long — لا too much long (too much قبل الاسم: too much money)"],
+    // Run105: correction itself read "Me shoulders become tight and
+    // I have difficulty sleep when me is stressed yesterday I buy
+    // medicine" — me+body-part possessive, difficulty+bare verb,
+    // me is, and yesterday+base verb (the yesterday rule above ran
+    // before me->I, so it never fired) were all uncorrected.
+    // Boundaries: "give me back my book" / "what matters for me is"
+    // / "difficulty sleeping" stay untouched.
+    [/(?<!\b(?:give|gives|gave|send|sends|sent|bring|brings|brought|hand|hands|handed|pass|passes|passed|take|takes|took|get|gets|got|pay|pays|paid|tell|tells|told|show|shows|showed|throw|throws|threw|kick|kicks|kicked) )\bme (shoulders|shoulder|neck|back|head|eyes|eye|ears|ear|hands|hand|arms|arm|legs|leg|feet|foot|teeth|tooth|stomach|chest|knees|knee|fingers|finger|hair|face|mouth|nose|throat|heart|mind|body|skin|muscles|muscle|ankles|ankle|wrists|wrist|elbows|elbow|hips|hip|waist|tongue|lips|lip|cheeks|cheek|forehead|chin|jaw|ribs|lungs|lung|brain|blood|bones|bone)\b/gi, "my $1", "الملكية my قبل أعضاء الجسم: my shoulders — لا me shoulders"],
+    [/\b(difficulty|trouble|problems?|hard time) (fall asleep|sleep|breathe|walk|run|talk|speak|eat|drink|read|write|concentrate|focus|remember|understand|hear|see|move|stand|sit|swim|swallow|wake|relax|study|work|drive|climb|bend|lift|carry|open|close|find|get)\b/gi, function (m, n, v) { var ing = { "fall asleep": "falling asleep", run: "running", sit: "sitting", swim: "swimming", get: "getting", breathe: "breathing", wake: "waking", move: "moving", concentrate: "concentrating", drive: "driving", close: "closing", write: "writing", make: "making" }[v.toLowerCase()] || v.toLowerCase() + "ing"; return n + " " + ing; }, "بعد difficulty/trouble الفعل بـ-ing: difficulty sleeping — لا difficulty sleep"],
+    [/(?<!\b(?:for|to|with|and|about|from|by|near|behind|beside|against|like|before|after) )\bme (is|are|was|were|has)\b/gi, function (m, v) { return { is: "I am", are: "I am", was: "I was", were: "I was", has: "I have" }[v.toLowerCase()]; }, "الفاعل I مع am/was: when I am stressed — لا me is"],
+    [/\byesterday (i|me|we|they|you|he|she) (buy|go|come|get|see|eat|drink|take|give|make|do|have|feel|sleep|meet|pay|visit|start|finish|pass|call|watch|play|work|study|travel|arrive|leave|return|stay|walk|talk|help|cook|clean|wash|open|close|begin|end|send|bring|find|lose|win|read|write|speak|listen|look|wait|ask|answer|try|use|keep|put|set|cut|break|fix|grow|fall|rise|sit|stand|run|swim|drive|teach|learn|forget|remember|understand|choose|decide|agree|hope|wish|want|need|like|love|hate|prefer|enjoy|relax|exercise|practise|practice|shop|dance|sing|laugh|cry|smile|rain|snow)\b/gi, function (m, s, v) { var past = { buy: "bought", go: "went", come: "came", get: "got", see: "saw", eat: "ate", drink: "drank", take: "took", give: "gave", make: "made", do: "did", have: "had", feel: "felt", sleep: "slept", meet: "met", pay: "paid", leave: "left", begin: "began", end: "ended", send: "sent", bring: "brought", find: "found", lose: "lost", win: "won", read: "read", write: "wrote", speak: "spoke", keep: "kept", put: "put", set: "set", cut: "cut", break: "broke", grow: "grew", fall: "fell", rise: "rose", sit: "sat", stand: "stood", run: "ran", swim: "swam", drive: "drove", teach: "taught", learn: "learned", forget: "forgot", choose: "chose" }[v.toLowerCase()]; if (!past) { var b = v.toLowerCase(); past = /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied" : /e$/.test(b) ? b + "d" : b + "ed"; } return "yesterday " + (s.toLowerCase() === "me" ? "I" : s) + " " + past; }, "مع yesterday نستخدم الماضي: yesterday I bought — لا yesterday I buy"],
+    [/\b(i|me|we|they|you|he|she) (buy|go|come|get|see|eat|drink|take|give|make|do|have|feel|sleep|meet|pay|visit|start|finish|pass|call|watch|play|work|study|travel|arrive|leave|return|stay|walk|talk|help|cook|clean|wash|open|close|begin|end|send|bring|find|lose|win|read|write|speak|listen|look|wait|ask|answer|try|use|keep|put|set|cut|break|fix|grow|fall|rise|sit|stand|run|swim|drive|teach|learn|forget|remember|understand|choose|decide) ((?:[a-z]+ ){0,4}?)yesterday\b/gi, function (m, s, v, mid) { var past = { buy: "bought", go: "went", come: "came", get: "got", see: "saw", eat: "ate", drink: "drank", take: "took", give: "gave", make: "made", do: "did", have: "had", feel: "felt", sleep: "slept", meet: "met", pay: "paid", leave: "left", begin: "began", send: "sent", bring: "brought", find: "found", lose: "lost", win: "won", read: "read", write: "wrote", speak: "spoke", keep: "kept", put: "put", set: "set", cut: "cut", break: "broke", grow: "grew", fall: "fell", rise: "rose", sit: "sat", stand: "stood", run: "ran", swim: "swam", drive: "drove", teach: "taught", learn: "learned", forget: "forgot", choose: "chose" }[v.toLowerCase()]; if (!past) { var b = v.toLowerCase(); past = /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ied" : /e$/.test(b) ? b + "d" : b + "ed"; } return (s.toLowerCase() === "me" ? "I" : s) + " " + past + " " + mid + "yesterday"; }, "مع yesterday نستخدم الماضي: I bought medicine yesterday — لا I buy"],
+    [/\b(stressed|tired|happy|sad|busy|ill|sick|hungry|angry|worried|excited|ready|free|late|early) yesterday (I|we|they|he|she|you)\b/g, "$1. Yesterday $2", "جملة جديدة تبدأ بعد yesterday: …stressed. Yesterday I bought…"],
     // Run 99: "What I should do? Does I need medicine?" scored 58%
     // with accuracy 100% in the final bars — question inversion and
     // does+I were undetected. Sentence-initial wh + pronoun + modal
@@ -732,7 +781,7 @@
     // with I as subject are the same error.
     if (/\bI\s+[a-z]+s\b/.test(out) || /^I\s/.test(out)) {
       var coordFixed = false;
-      out = out.replace(/(,|\band)\s+(walks|talks|looks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|wears|becomes|trains|sells|focuses|records|tracks|counts|reviews|notes|follows|studies|teaches|knows|thinks|feels|learns|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens)\b/gi,
+      out = out.replace(/(,|\band)\s+(walks|talks|looks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries|keeps|adds|spends|buys|pays|meets|visits|arrives|leaves|returns|wears|becomes|trains|sells|focuses|records|tracks|counts|reviews|notes|follows|studies|teaches|knows|thinks|feels|learns|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens)\b(?!\s+(?:are|is|were|was)\b)/gi, // run105: "and visits to relatives are…" is a noun subject, not I+verb-s
         function (m, sep, v) { coordFixed = true; var b=v.toLowerCase(); b=/ies$/.test(b)?b.slice(0,-3)+"y":/(sses|shes|ches|xes|zes|oes)$/.test(b)?b.slice(0,-2):b.slice(0,-1); return sep + " " + b; });
       if (coordFixed) notes.push("مع I الفعل من غير s في كل الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
     }
@@ -968,7 +1017,7 @@
           if (oppPain) s = Math.min(s, 35);
           else if (oppSeat) s = Math.min(s, 25);
           else if (negIntent) s = Math.min(s, 25); // run51 sibling of phone opposite-intent cap
-          else if (frag) s = Math.min(s, 25); // run46 align salad cap // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
+          else if (frag) s = Math.min(s, 20); // run105 sibling: salad caps below refusal/opposite (was 25, run46) // keyword fragment, not a sentence (run 12: verbless list scored 52% with no correction)
           else if (corr.notes.length) s = Math.min(s, corr.notes.length >= 3 ? 49 : corr.notes.length === 2 ? 64 : 79); // grammar errors cap below "correct"; several basic errors = below pass (run 8)
           scores.push({ s: s, task: g.ratio, fluency: f.ratio, accuracy: accuracy, words: f.words });
           var fb = document.createElement("div"); fb.className = "ai-fb";

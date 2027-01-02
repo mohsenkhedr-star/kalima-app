@@ -91,6 +91,40 @@
   // the point in different words must count — "hello / gratitude /
   // residents / meal" covers greetings / thank you / local / food.
   var SYN = {
+    // Run105: AI-chat fluent "tight deadlines at work get to me,
+    // inbox won't stop filling up" 34% < broken 49%; challenge60
+    // festival fluent (Eid/Ramadan/mosque/nicest clothes/relatives/
+    // meals/sweets/money/forgive) content 50%. Widen whole types:
+    // deadline pressure, inbox/email flood, get-to-me stress, and
+    // festival clothes/food/celebration activities.
+    "tight deadlines": ["deadlines piling up", "deadlines are looming", "looming deadlines", "deadline pressure", "deadlines at work", "work deadlines"],
+    "too many messages": ["inbox won't stop filling up", "inbox keeps filling up", "inbox is always full", "inbox overflowing", "endless inbox", "never ending inbox", "inbox never stops", "emails keep coming", "emails keep piling up", "messages keep coming", "messages piling up", "constant emails", "endless emails", "flood of emails", "emails all day"],
+    "many messages": ["inbox won't stop filling up", "inbox keeps filling up", "emails keep coming", "emails keep piling up", "endless emails", "constant emails"],
+    "lots of messages": ["inbox won't stop filling up", "emails keep piling up", "endless emails", "constant emails"],
+    "endless messages": ["endless emails", "inbox won't stop filling up", "inbox keeps filling up"],
+    "constant messages": ["constant emails", "emails keep coming", "inbox keeps filling up"],
+    "stressed at work": ["get to me", "gets to me", "getting to me", "stress me out", "stresses me out", "feeling tense", "feel tense", "under pressure", "feeling the pressure", "on edge at work", "tense at the office"],
+    "feel stressed at work": ["get to me", "gets to me", "getting to me", "stress me out", "feeling tense", "under pressure", "feeling the pressure"],
+    "pressure at work": ["get to me", "gets to me", "work pressure", "deadline pressure", "feeling the pressure", "under pressure"],
+    "anxious at work": ["get to me", "gets to me", "feeling tense", "on edge"],
+    "stressed": ["tense", "under pressure", "stressed out", "get to me", "gets to me", "feeling the pressure", "on edge"],
+    "work": ["office", "job", "workplace"], "messages": ["emails", "inbox"], "deadlines": ["deadline", "time limits"],
+    "best clothes": ["nicest clothes", "finest clothes", "smartest clothes", "prettiest clothes", "best outfit", "nicest outfit", "new outfit", "wear their best", "dressed in their best"],
+    "traditional clothes": ["traditional dress", "national dress", "galabeya", "thobe", "abaya", "traditional outfit"],
+    "dress up": ["dress in their nicest", "put on their best", "wear their nicest clothes", "dressed up"],
+    "new clothes": ["new outfit", "nicest clothes", "best clothes"], "clothes": ["outfit", "outfits"],
+    "delicious food": ["big meals", "large meals", "family meals", "family dinner", "reunion dinner", "shared meals", "feast", "banquet", "home cooking"],
+    "special dishes": ["traditional dishes", "special meals", "home cooking", "family meals"],
+    "special food": ["big meals", "family meals", "feast", "traditional food"],
+    "sweets": ["sweet treats", "pastries", "desserts", "cakes", "mithai", "sweet biscuits"],
+    "fireworks": ["mosque", "pray at the mosque", "prayers at the mosque", "visit relatives", "visiting relatives", "family visits", "children receive money", "money for children", "red envelopes", "dragon dance", "lion dance", "forgive each other", "forgive old arguments", "forgiving old arguments", "neighbours share", "neighbors share", "family gathering", "gather together", "celebrate together", "lamps", "oil lamps"],
+    "lights": ["lamps", "oil lamps", "candles", "diyas", "mosque", "visit relatives", "visiting relatives", "children receive money", "forgive each other", "family gathering"],
+    "decorations": ["lanterns", "lamps", "coloured lights", "colored lights", "mosque", "family gathering"],
+    "lanterns": ["lamps", "oil lamps", "decorations", "lights"],
+    "eid": ["eid al-fitr", "eid al-adha", "end of ramadan", "after ramadan", "marks the end of ramadan"],
+    "ramadan": ["fasting month", "month of fasting", "end of ramadan"],
+    "holiday": ["eid", "diwali", "christmas", "chinese new year", "lunar new year", "new year festival"],
+    "festival": ["celebration", "eid", "diwali", "date shifts", "date changes every year", "falls on a different date"],
     "volunteer": ["unpaid work", "work for free", "give my free time", "give some of my free time", "give up my time", "help without pay"], "kind": ["kindness", "acts of kindness", "small acts of kindness"], "rewarding": ["feel useful", "makes me feel useful", "worthwhile", "change someone day", "change someones day"], "community": ["my community", "local people", "elderly neighbour", "elderly neighbor"], // run103 challenge60 fluent 55/content75 < broken content100
     "beginner": ["first time", "my first time", "first lesson", "new to this", "new to driving", "starting from scratch", "starting from zero", "never done this before", "never sat in the driver seat", "never sat in the drivers seat"], "complete beginner": ["first time", "my first time", "first lesson", "new to this", "starting from scratch", "starting from zero"], "driven": ["never handled", "never handled a vehicle", "never handled a car", "handled a vehicle", "handled a car", "never driven a vehicle"], "car": ["never handled a vehicle", "never handled a car"], "vehicle": ["never handled a vehicle", "never handled a car"], // run101 AI paraphrase 47% < broken 79%
     "interested": ["leaning towards", "leaning toward", "considering", "keen on", "planning to study", "thinking of studying"], "study": ["leaning towards", "leaning toward", "considering", "planning to study"], "studying": ["leaning towards", "leaning toward", "considering"], // run87 phone paraphrase 59%
@@ -658,6 +692,7 @@
       // ("listening without judging means a lot" / "without checking an
       // original source" — the main-clause words after it still count).
       if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
+      if (toks[i] === "never" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue; // run105: "never-ending inbox … feeling tense" — never scopes over ending only
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither|hate|hates)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }
@@ -871,7 +906,7 @@
     has(/\binside (bag|box|car|house|room|pocket|drawer|fridge|oven|wardrobe|suitcase|backpack|handbag)\b/, "قبل الاسم المفرد نحتاج the (inside the bag)");
     has(/\bwant (say|tell|ask|speak|talk|explain|describe)\b/, "نقول want to say — لا نحذف to بعد want");
     has(/\b(is|are) little (sensitive|tired|hungry|busy|nervous|worried)\b/, "نقول is a little sensitive — نحتاج a قبل little");
-    has(/\bi [a-z]+s?\b[^.!?]*\b(and|,) (walks|talks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries)\b/, "مع I الفعل من غير s في الأفعال المعطوفة أيضًا (I walk, take photos, and eat)");
+    has(/\bi (walk|walks|talk|talks|take|takes|eat|eats|drink|drinks|go|goes|come|comes|make|makes|get|gets|like|likes|love|loves|want|wants|need|needs|work|works|live|lives|speak|speaks|play|plays|watch|watches|read|reads|write|writes|drive|drives|sleep|sleeps|cook|cooks|sing|sings|run|runs|help|helps|start|starts|finish|finishes|use|uses|try|tries|visit|visits|meet|meets|arrive|arrives|leave|leaves|return|returns|wear|wears|become|becomes|train|trains|sell|sells|focus|focuses|record|records|track|tracks|count|counts|review|reviews|note|notes|follow|follows|study|studies|teach|teaches|know|knows|think|thinks|feel|feels|learn|learns|carry|carries|miss|misses|wish|wishes|fix|fixes|pass|passes|see|sees|save|saves|trust|trusts|set|sets|check|checks|worry|worries|clean|cleans|wash|washes|paint|paints|dance|dances|plan|plans|swim|swims|move|moves|bring|brings|borrow|borrows|happen|happens)\b ?(?:(?!\b(?:which|that|who|but|because|although|when|while|if|so|my|his|her|their|our|your|he|she|they|we|you|it|is|are|was|were|am|be|been)\b)[a-z]+,? ){0,6}?(?:(?:and|,) )?(walks|talks|takes|eats|drinks|goes|comes|makes|gets|likes|loves|wants|needs|works|lives|speaks|plays|watches|reads|writes|drives|sleeps|cooks|sings|runs|helps|starts|finishes|uses|tries|visits|meets|arrives|leaves|returns|wears|becomes|trains|sells|focuses|records|tracks|counts|reviews|notes|follows|studies|teaches|knows|thinks|feels|learns|carries|misses|wishes|fixes|passes|sees|saves|trusts|sets|checks|worries|cleans|washes|paints|dances|plans|swims|moves|brings|borrows|happens)\b(?!\s+(?:are|is|were|was)\b)(?!\s+to\s+(?:[a-z]+\s+){0,3}?(?:are|is|were|was)\b)/, "مع I الفعل من غير s في الأفعال المعطوفة أيضًا (I walk, take photos, and eat)"); // run105: old rule crossed clause boundaries and flagged fluent festival answer ("…I love…, and visits to relatives are…") where no sentence starts with I
     has(/\bit (save|work|help|make|take|give|seem|look|feel|mean|cost|matter)\b/, "مع it الفعل يأخذ s (it saves)");
     has(/(?<!near )(?<!at )(?<!from )\b(work|noise|productivity|concentration|weather|crowd|morning|home|life|time) are\b/, "الفاعل المفرد/غير المعدود يأخذ is لا are (work is / noise is)");
     has(/\b(people|workers|students|children|families|colleagues|employees) is\b/, "مع الجمع نقول are لا is (people are)");
@@ -1034,6 +1069,17 @@
     has(/(^\s*|[.!?]\s+)(what|where|when|why|how|who|which) (i|you|he|she|we|they) (should|can|could|would|will|must|may)\b(?=[^.!?]*\?)/, "في السؤال الفعل المساعد قبل الفاعل: What should I do? — لا What I should do?");
     has(/(^\s*|[.!?]\s+)does (i|you|we|they)\b/, "مع I/you/we/they نقول Do: Do I need…? — وDoes مع he/she/it فقط");
     has(/(^\s*|[.!?]\s+)do (he|she|it)\b/, "مع he/she/it نقول Does: Does she need…? — لا Do she");
+    // Run105 sibling: broken "Me shoulders becomes tight and me have
+    // difficulty sleep when me is stressed yesterday me buy medicine"
+    // had only 2 notes here (cap 64) — me+body-part possessive,
+    // difficulty+bare verb, me is, plural body part + verb-s are
+    // separate basic errors. Boundaries: "give me back my book",
+    // "what matters for me is", "difficulty sleeping" untouched.
+    has(/(?<!\b(?:give|gives|gave|send|sends|sent|bring|brings|brought|hand|hands|handed|pass|passes|passed|take|takes|took|get|gets|got|pay|pays|paid|tell|tells|told|show|shows|showed|throw|throws|threw|kick|kicks|kicked) )\bme (shoulders|shoulder|neck|back|head|eyes|eye|ears|ear|hands|hand|arms|arm|legs|leg|feet|foot|teeth|tooth|stomach|chest|knees|knee|fingers|finger|hair|face|mouth|nose|throat|heart|mind|body|skin|muscles|muscle|ankles|ankle|wrists|wrist|elbows|elbow|hips|hip|waist|tongue|lips|lip|cheeks|cheek|forehead|chin|jaw|ribs|lungs|lung|brain|blood|bones|bone)\b/, "الملكية my قبل أعضاء الجسم: my shoulders — لا me shoulders");
+    has(/\b(difficulty|trouble|problems?|hard time) (fall asleep|sleep|breathe|walk|run|talk|speak|eat|drink|read|write|concentrate|focus|remember|understand|hear|see|move|stand|sit|swim|swallow|wake|relax|study|work|drive|climb|bend|lift|carry|open|close|find|get)\b/, "بعد difficulty/trouble الفعل بـ-ing: difficulty sleeping — لا difficulty sleep");
+    has(/(?<!\b(?:for|to|with|and|about|from|by|near|behind|beside|against|like|before|after) )\bme (is|are|was|were|has)\b/, "الفاعل I مع am/was: when I am stressed — لا me is");
+    has(/\b(shoulders|eyes|ears|hands|arms|legs|feet|teeth|knees|fingers|muscles|ankles|wrists|elbows|hips|lips|cheeks|ribs|lungs|bones) (becomes|gets|feels|hurts|looks|seems|works|moves|shakes|aches)\b/, "مع الجمع الفعل من غير s (my shoulders become tight)");
+    has(/\b(i|me|we|they|you|he|she) (buy|go|come|get|see|eat|drink|take|give|make|do|have|feel|sleep|meet|pay|visit|start|finish|pass|call|watch|play|work|study|travel|arrive|leave|return|stay|walk|talk|help|cook|clean|wash|open|close|begin|end|send|bring|find|lose|win|read|write|speak|listen|look|wait|ask|answer|try|use|keep|put|set|cut|break|fix|grow|fall|rise|sit|stand|run|swim|drive|teach|learn|forget|remember|understand|choose|decide) ((?:[a-z]+ ){0,4}?)yesterday\b/, "مع yesterday نستخدم الماضي: I bought medicine yesterday — لا I buy");
     return notes;
   }
   // Keyword salad / verbless fragment (run 12: phone keyword string
@@ -1303,7 +1349,7 @@
           if (oppPain) s = Math.min(s, 35);
           if (oppSeat) s = Math.min(s, 25);
           if (negIntent) s = Math.min(s, 25);
-          else if (frag) s = Math.min(s, 25); // run46: align salad cap with challenge60/exam (was 35, above wrong-answer band)
+          else if (frag) s = Math.min(s, 20); // run105: phone salad 25% beat refusal/opposite 23% — a keyword list caps below a refusal (was 25, run46)
           else if (gNotes.length) s = Math.min(s, gNotes.length >= 3 ? 49 : gNotes.length === 2 ? 64 : 79);
           else if (g.ratio === 1 && !oppPain && !oppSeat && !oppEasy) s = Math.max(s, 95); // whole task done cleanly
           if (!gNotes.length && norm(text) === norm(t.model)) s = 100;
@@ -1421,6 +1467,15 @@
           if (score < 100 && got.length === want.length &&
               got.join(" ") !== want.join(" ") &&
               got.slice().sort().join(" ") === want.slice().sort().join(" ")) score = Math.min(score, 40);
+          // Run105 sibling of clips dictation: an antonym substitution
+          // ("sensible" for "funny") reverses the heard meaning and
+          // must not score near-perfect on shared words alone.
+          var DT_ANT = [["funny","sensible"],["funny","ordinary"],["funny","serious"],["funny","normal"],["silly","sensible"],["silly","serious"],["strange","normal"],["big","small"],["large","small"],["hot","cold"],["warm","cold"],["good","bad"],["happy","sad"],["love","hate"],["always","never"],["more","less"],["first","last"],["open","closed"],["easy","hard"],["easy","difficult"],["fast","slow"],["early","late"],["right","wrong"],["true","false"],["alive","dead"],["safe","dangerous"],["rich","poor"],["young","old"],["new","old"],["same","different"],["before","after"],["win","lose"],["buy","sell"],["come","go"],["give","take"],["remember","forget"],["inside","outside"],["up","down"],["left","right"],["start","finish"],["beautiful","ugly"],["cheap","expensive"],["clean","dirty"],["dark","bright"],["deep","shallow"],["dry","wet"],["empty","full"],["far","near"],["hard","soft"],["heavy","light"],["high","low"],["kind","cruel"],["loud","quiet"],["polite","rude"],["strong","weak"],["tall","short"],["thick","thin"],["wide","narrow"],["interesting","boring"],["best","worst"],["better","worse"],["increase","decrease"],["arrive","leave"],["enter","exit"],["push","pull"],["sit","stand"],["laugh","cry"],["pass","fail"],["awake","asleep"],["busy","free"],["possible","impossible"],["comfortable","uncomfortable"],["healthy","unhealthy"],["fair","unfair"],["usual","unusual"],["common","rare"],["public","private"],["single","married"]];
+          var dtOpposite = DT_ANT.filter(function (pr) {
+            return (want.indexOf(pr[0]) !== -1 && got.indexOf(pr[1]) !== -1 && got.indexOf(pr[0]) === -1) ||
+                   (want.indexOf(pr[1]) !== -1 && got.indexOf(pr[0]) !== -1 && got.indexOf(pr[1]) === -1);
+          });
+          if (dtOpposite.length) score = Math.min(score, 49);
           var pool = got.slice(), missing = [];
           // Show the words as actually said/typed ("two", not folded "2")
           // when token counts line up with the folded forms.
@@ -1434,6 +1489,7 @@
             return gotOrig.length === got.length && gi !== -1 ? gotOrig[gi] : w;
           });
           el.querySelector("#dt-fb").innerHTML = '<hr><p class="t6-score">درجتك: ' + pct(score) + '</p>' +
+            (dtOpposite.length ? '<p>⚠️ انتبه: كلمة في إجابتك عكست المعنى (' + esc(dtOpposite.map(function (pr) { return pr.join(" ≠ "); }).join(" · ")) + ') — أعد الاستماع وركّز على الكلمة الأساسية.</p>' : "") +
             // Run 62: near-miss (91%) showed no encouragement — only 100% did.
             (score >= 100 ? "" : score >= 70 ? "<p>👍 أحسنت، اقتربت كثيرًا! راجع الكلمات التي فاتتك تحت.</p>" : score >= 40 ? "<p>👍 بداية طيبة — التقطتَ جزءًا جيدًا من الجملة. راجع الكلمات التي فاتتك تحت وحاول مرة أخرى.</p>" : score > 0 ? "<p>لا بأس، الإملاء يحتاج تدريبًا — اسمعها مرة أخرى وركّز على الكلمات الأساسية.</p>" : "") +
             '<p><b>الجملة الصحيحة:</b> <span class="ltr" dir="ltr">' + esc(item.en) + "</span></p>" +

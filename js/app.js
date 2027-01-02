@@ -1045,7 +1045,20 @@
     // Run100: fresh dialect «الشتا ده أنشف شتا عدى علينا من سنين»
     // still rejected — أنشف (superlative of ناشف) = أجف.
     "انشف": "اجف", "أنشف": "اجف", "انشفه": "اجف", "الشتا": "شتاء", "الشت": "شتاء",
-    "ده": "هذا", "دي": "هذه", "دول": "هولاء"
+    "ده": "هذا", "دي": "هذه", "دول": "هولاء",
+    // Run105: «هتحتاج بالطو مطر، الشمسية لوحدها مش هتكفي» rejected =
+    // opposite = salad for «ستحتاج إلى معطف مطر، وليس مظلة فقط» —
+    // dialect future-need family (هتحتاج/حتحتاج/ستحتاج + conjugations)
+    // is احتاج, بالطو/جاكت = معطف (ستره), لوحدها/وحدها = فقط,
+    // للمطر = مطر, ليست/ليس = وليس (stored form), شمسيتها = مظلة.
+    "ستحتاج": "احتاج", "هتحتاج": "احتاج", "حتحتاج": "احتاج",
+    "هتحتاجي": "احتاج", "حتحتاجي": "احتاج", "ستحتاجين": "احتاج",
+    "هتحتاجوا": "احتاج", "حتحتاجوا": "احتاج", "تحتاجوا": "احتاج",
+    "يحتاجوا": "احتاج", "محتاجين": "احتاج",
+    "بالطو": "ستره", "البالطو": "ستره", "جاكت": "ستره", "الجاكت": "ستره",
+    "لوحد": "فقط", "وحد": "فقط", "لوحدها": "فقط", "لوحده": "فقط",
+    "وحدها": "فقط", "وحده": "فقط", "للمطر": "مطر", "بالمطر": "مطر",
+    "ليست": "وليس", "ليس": "وليس", "شمسيت": "مظلت", "شمسيتها": "مظلت"
   };
   var AR_PHRASES = [
     ["صباح النور", "صباح الخير"], ["صباح الفل", "صباح الخير"], ["صباح الورد", "صباح الخير"],
@@ -1095,7 +1108,12 @@
     ["علي مهله", "ببطء"], ["علي مهل", "ببطء"],
     // Run103: «البس هدوم فوق بعض عشان الجو بيبرد بالليل» rejected for
     // «ارتدِ طبقات — يبرد الجو ليلًا» (dress in layers) = opposite/salad.
-    ["هدوم فوق بعض", "طبقات"], ["ملابس فوق بعض", "طبقات"], ["لبس فوق بعض", "طبقات"], ["هدوم علي بعض", "طبقات"]
+    ["هدوم فوق بعض", "طبقات"], ["ملابس فوق بعض", "طبقات"], ["لبس فوق بعض", "طبقات"], ["هدوم علي بعض", "طبقات"],
+    // Run105: negated sufficiency («مش هتكفي/مش كفاية/مش هتنفع/لا تكفي»)
+    // confirms «not just» — it is وليس فقط, not a meaning flip.
+    ["مش هتكفي", "وليس فقط"], ["مش كفايه", "وليس فقط"], ["مش هتنفع", "وليس فقط"],
+    ["لا تكفي", "وليس فقط"], ["لن تكفي", "وليس فقط"], ["ما تنفعش", "وليس فقط"],
+    ["مش كافي", "وليس فقط"], ["ليست كافيه", "وليس فقط"]
   ];
   var AR_STOP = { "مافيش": 1, "مفيش": 1, "علين": 1, "في": 1, // run100: negation particle + علينا are structure, not content "من": 1, "الي": 1, "علي": 1, "ان": 1, "ما": 1, "لا": 1, "لم": 1,
     "لن": 1, "هو": 1, "هي": 1, "انا": 1, "انت": 1, "انتي": 1, "نحن": 1, "هم": 1, "هن": 1,
@@ -1268,7 +1286,7 @@
         // sentence, not a salad (reversed salads sit at LIS <= 2/5).
         if (!orderOkAr && matched / total >= 0.8 && bestLis / seq.length >= 0.5 &&
             String(guess || "").split(/[^ء-ي]+/).some(function (w) {
-              return /^(بت|بي|هي|ها|حا|هت|هن)/.test(w.replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه")) && w.length >= 4;
+              return /^(بت|بي|هي|ها|حا|هت|هن|حت)/.test(w.replace(/[إأآٱ]/g, "ا").replace(/ة/g, "ه")) && w.length >= 4;
             })) orderOkAr = true;
         // Run 95: fronted time word + possessive at end («النهارده كان
         // أسخن يوم اتسجل عندنا», full coverage, LIS half) is a natural
@@ -1310,7 +1328,7 @@
       // Negation flips meaning: «أنا مش بعرق خالص والجو بارد» matched
       // عرقًا+جو and passed. Reject when the guess negates but the
       // stored meaning does not (and vice versa).
-      var NEG = { "مش": 1, "مو": 1, "ليس": 1, "ليست": 1, "لا": 1, "لم": 1, "لن": 1, "مفيش": 1, "مافيش": 1, "غير": 1, "بدون": 1, "منغير": 1, "ما": 1 };
+      var NEG = { "مش": 1, "مو": 1, "ليس": 1, "ليست": 1, "وليس": 1, "وليست": 1, "لا": 1, "لم": 1, "لن": 1, "مفيش": 1, "مافيش": 1, "غير": 1, "بدون": 1, "منغير": 1, "ما": 1 };
       function hasNeg(text) {
         // Run 34: «مش حاسس» (numb) is a lexicalised negative phrase for
         // a positive stored word (مخدرة) — not a meaning-flipping negation.
@@ -1341,6 +1359,44 @@
             (gToks[i + 1] && oppOfStored[arCanonWord(gToks[i + 1])]);
         })) negOk = true;
       }
+      // Run105: «المظلة فقط تكفي تمامًا» / «لن تحتاج إلى معطف مطر» is
+      // the opposite of «ستحتاج… وليس مظلة فقط», but shared words +
+      // a negation on both sides passed every gate. Unnegated
+      // sufficiency (تكفي/كفاية/كافية/تنفع) against a stored
+      // «ليس…فقط», or negating the need verb the stored meaning
+      // states positively (and vice versa), flips the meaning.
+      // Negated sufficiency («مش هتكفي/لا تكفي») confirms not-just.
+      var flipToksOf = function (x) { return String(x || "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه").replace(/ى/g, "ي").split(/[^ء-ي0-9]+/).filter(Boolean); };
+      var suffState = function (x) {
+        var toks = flipToksOf(x), out = { has: false, negated: false };
+        toks.forEach(function (w, i) {
+          if (/^(تكف|يكف|هتكف|كفاي|كافي|تنفع|ينفع|هتنفع|نافع)/.test(arCanonWord(w)) ||
+              /^(تكفي|يكفي|هتكفي|كفايه|كافيه|تنفع|ينفع|هتنفع|تنفعش|يكفيش)/.test(w)) {
+            out.has = true;
+            // «ليست المظلة وحدها كافية» — negation scopes over the
+            // clause, up to 3 tokens back; a distant لن in an earlier
+            // clause («لن تحتاج… المظلة فقط تكفي») does not.
+            for (var k = Math.max(0, i - 3); k < i; k++)
+              if (NEG[toks[k]]) out.negated = true;
+          }
+        });
+        return out;
+      };
+      var needState = function (x) {
+        var toks = flipToksOf(x), out = { has: false, negated: false };
+        toks.forEach(function (w, i) {
+          if (/^(تحتاج|يحتاج|نحتاج|هتحتاج|حتحتاج|ستحتاج|محتاج)/.test(w)) {
+            out.has = true;
+            if (i > 0 && NEG[toks[i - 1]]) out.negated = true;
+          }
+        });
+        return out;
+      };
+      var gSuff = suffState(guess), gNeed = needState(guess), sNeed = needState(answers[a]);
+      var meaningFlip =
+        (arHas(answers[a], "فقط") && hasNeg(answers[a]) && gSuff.has && !gSuff.negated) ||
+        (sNeed.has && !sNeed.negated && gNeed.has && gNeed.negated) ||
+        (sNeed.has && sNeed.negated && gNeed.has && !gNeed.negated);
       // Repetition salad: «عرق عرق عرق جو جو» — distinct words are
       // under 60% of content tokens. Natural emphasis («جدا جدا»)
       // stays above that.
@@ -1374,7 +1430,7 @@
       // verb prefix (بتقول/هيصفى) is a keyword list, not a sentence.
       var WEAK_FUNC = { "بعد":1, "قبل":1, "عند":1, "بين":1, "انا":1, "هو":1, "هي":1, "انت":1, "نحن":1 }; // run71: salad «توقعات قبل تحققت غادرت أنا الجو» passed — a lone pronoun is not sentence structure
       var guessHasStrongFunc = rawToksOf(guess).some(function (w) { return FUNC_AR[w] && !WEAK_FUNC[w]; });
-      var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا|هت|هن)/.test(w) && w.length >= 4; });
+      var guessHasDialectVerb = rawToksOf(guess).some(function (w) { return /^(بت|بي|هي|ها|حا|هت|هن|حت)/.test(w) && w.length >= 4; });
       // Run104: salad «طبقات بارد ليل ملابس ارتد» passed for stored
       // «ارتدِ طبقات — يبرد الجو ليلًا» — the stored meaning itself
       // has no function word, so the bare-list gate never fired and
@@ -1396,7 +1452,7 @@
       var rawGuessToks = rawToksOf(guess);
       var trailingFunc = rawGuessToks.length >= 4 &&
         ["الي","في","من","علي","اذا","لو","ان","لان","عشان","علشان","حتي","عندما","لكن","او","ثم","مع","بعد","قبل"].indexOf(rawGuessToks[rawGuessToks.length - 1]) !== -1;
-      if (numsOk && !opposite && negOk && dupOk && orderOkAr && shortOk && sentenceOk && !trailingFunc && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
+      if (numsOk && !opposite && !meaningFlip && negOk && dupOk && orderOkAr && shortOk && sentenceOk && !trailingFunc && total && matched / total >= 0.6 && matched / gCount >= 0.4) return true;
     }
     return false;
   }

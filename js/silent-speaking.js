@@ -286,6 +286,15 @@
     // correct) and silent "he care" — adverb between subject and
     // verb hid the missing -s; forget/care etc. were unlisted.
     has(/\b(he|she|it) ((sometimes|often|usually|always|never|rarely|frequently|generally|normally|occasionally) )?(forget|care|remember|understand|believe|hope|wish|agree|decide|choose|improve|check|travel|build|grow|change|dare|mind|matter|count|exist|occur|remain|tend|refuse|offer|promise|manage|afford|pretend|hesitate|rush|hurry|bother|fix|repair|carry|collect|deliver|attend|pass|fail|win|lose|reach|enter|cross|climb|jump|fall|rise|die|breathe|shout|whisper|scream|nod|wave|pray|dream|imagine|wonder|guess|suppose|assume|expect|intend|plan|practise|practice|exercise|save|spend|cost|produce|provide|include|contain|consist|depend|belong|consist|seem|appear|sound|smell|taste|touch|hear|see|notice|realise|realize|recognise|recognize|admit|deny|avoid|consider|discuss|describe|explain|mention|prepare|protect|prevent|reduce|increase|develop|design|create|discover|invent)\b/, "مع he/she/it الفعل يأخذ s حتى مع sometimes/often (he sometimes forgets / he cares)");
+    // Run105 sibling: me+body-part possessive, difficulty+bare verb,
+    // me is, plural body part + verb-s, yesterday+base verb.
+    // Boundaries: "give me back my book", "what matters for me is",
+    // "difficulty sleeping" untouched.
+    has(/(?<!\b(?:give|gives|gave|send|sends|sent|bring|brings|brought|hand|hands|handed|pass|passes|passed|take|takes|took|get|gets|got|pay|pays|paid|tell|tells|told|show|shows|showed|throw|throws|threw|kick|kicks|kicked) )\bme (shoulders|shoulder|neck|back|head|eyes|eye|ears|ear|hands|hand|arms|arm|legs|leg|feet|foot|teeth|tooth|stomach|chest|knees|knee|fingers|finger|hair|face|mouth|nose|throat|heart|mind|body|skin|muscles|muscle|ankles|ankle|wrists|wrist|elbows|elbow|hips|hip|waist|tongue|lips|lip|cheeks|cheek|forehead|chin|jaw|ribs|lungs|lung|brain|blood|bones|bone)\b/, "الملكية my قبل أعضاء الجسم: my shoulders — لا me shoulders");
+    has(/\b(difficulty|trouble|problems?|hard time) (fall asleep|sleep|breathe|walk|run|talk|speak|eat|drink|read|write|concentrate|focus|remember|understand|hear|see|move|stand|sit|swim|swallow|wake|relax|study|work|drive|climb|bend|lift|carry|open|close|find|get)\b/, "بعد difficulty/trouble الفعل بـ-ing: difficulty sleeping — لا difficulty sleep");
+    has(/(?<!\b(?:for|to|with|and|about|from|by|near|behind|beside|against|like|before|after) )\bme (is|are|was|were|has)\b/, "الفاعل I مع am/was: when I am stressed — لا me is");
+    has(/\b(shoulders|eyes|ears|hands|arms|legs|feet|teeth|knees|fingers|muscles|ankles|wrists|elbows|hips|lips|cheeks|ribs|lungs|bones) (becomes|gets|feels|hurts|looks|seems|works|moves|shakes|aches)\b/, "مع الجمع الفعل من غير s (my shoulders become tight)");
+    has(/\byesterday (me|i|we|they|you|he|she) (buy|go|come|get|see|eat|drink|take|give|make|do|have|feel|sleep|meet|pay|visit|start|finish|pass|call|watch|play|work|study|travel|arrive|leave|return|stay|walk|talk|help|cook|clean|wash|open|close|begin|end|send|bring|find|lose|win|read|write|speak|listen|look|wait|ask|answer|try|use|keep|put|set|cut|break|fix|grow|fall|rise|sit|stand|run|swim|drive|teach|learn|forget|remember|understand|choose|decide)\b/, "مع yesterday نستخدم الماضي: yesterday I bought");
     return notes;
   }
   // Token/word-boundary matching only: a keyword counts as a whole
@@ -350,6 +359,7 @@
       // ("listening without judging means a lot" / "without checking an
       // original source" — the main-clause words after it still count).
       if (toks[i] === "without" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue;
+      if (toks[i] === "never" && /ing$/.test(toks[i + 1] || "") && pos > i + 2) continue; // run105: "never-ending inbox … feeling tense" — never scopes over ending only
       if (/^(not|no|never|without|nor|cannot|nobody|nothing|none|neither|hate|hates)$/.test(toks[i])) return true;
       if (toks[i] === "far" && toks[i + 1] === "from" && pos - i <= 4) return true; // run59: "far from any office" is not office coverage; audit 2026-12-29: scope cap, "far from empty; it is full of hidden life"
     }

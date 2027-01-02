@@ -249,7 +249,8 @@
     fast: "quick", quick: "fast", happy: "glad", glad: "happy",
     difficult: "hard", hard: "difficult", easy: "simple", simple: "easy",
     buy: "purchase", purchase: "buy", start: "begin", begin: "start",
-    finish: "end", end: "finish", ask: "question", answer: "reply" };
+    finish: "end", end: "finish", ask: "question", answer: "reply",
+    village: "town", place: "town" }; // run105 paraphrase "silly name for a place"
   var DIFF_ANT = [["funny","serious"],["funny","normal"],["big","small"],
     ["large","small"],["hot","cold"],["warm","cold"],["good","bad"],
     ["happy","sad"],["love","hate"],["always","never"],["more","less"],
@@ -258,7 +259,45 @@
     ["alive","dead"],["safe","dangerous"],["rich","poor"],["young","old"],
     ["new","old"],["same","different"],["before","after"],["win","lose"],
     ["buy","sell"],["come","go"],["give","take"],["remember","forget"],
-    ["inside","outside"],["up","down"],["left","right"],["start","finish"]];
+    ["inside","outside"],["up","down"],["left","right"],["start","finish"],
+    // Run105: opposite "That's a perfectly sensible name for a town"
+    // scored 7/8 قريب جدًا above paraphrase 5/8 — sensible/ordinary
+    // were missing from funny's antonyms. Widen the whole set.
+    ["funny","sensible"],["silly","sensible"],["silly","serious"],
+    ["funny","ordinary"],["strange","normal"],["strange","ordinary"],
+    ["odd","normal"],["weird","normal"],["beautiful","ugly"],["pretty","ugly"],
+    ["big","tiny"],["large","tiny"],["hot","freezing"],["cold","boiling"],
+    ["happy","miserable"],["happy","unhappy"],["love","despise"],
+    ["always","rarely"],["more","fewer"],["first","final"],["open","shut"],
+    ["easy","tough"],["safe","risky"],["safe","unsafe"],["poor","wealthy"],
+    ["young","elderly"],["new","ancient"],["same","opposite"],
+    ["increase","decrease"],["rise","fall"],["arrive","leave"],
+    ["enter","exit"],["push","pull"],["sit","stand"],["wake","sleep"],
+    ["laugh","cry"],["smile","frown"],["pass","fail"],["awake","asleep"],
+    ["busy","free"],["cheap","expensive"],["clean","dirty"],["dark","bright"],
+    ["deep","shallow"],["dry","wet"],["empty","full"],["far","near"],
+    ["fat","thin"],["hard","soft"],["heavy","light"],["high","low"],
+    ["ill","healthy"],["kind","cruel"],["loud","quiet"],["noisy","silent"],
+    ["polite","rude"],["quick","slow"],["strong","weak"],["tall","short"],
+    ["thick","thin"],["wide","narrow"],["wonderful","awful"],
+    ["interesting","boring"],["exciting","boring"],["delicious","disgusting"],
+    ["friendly","unfriendly"],["careful","careless"],["brave","cowardly"],
+    ["famous","unknown"],["important","unimportant"],["possible","impossible"],
+    ["comfortable","uncomfortable"],["lucky","unlucky"],["healthy","unhealthy"],
+    ["fair","unfair"],["usual","unusual"],["common","rare"],["public","private"],
+    ["single","married"],["good","terrible"],["bad","excellent"],
+    ["best","worst"],["better","worse"],["most","least"],["many","few"],
+    ["everybody","nobody"],["everyone","no-one"],["everything","nothing"],
+    ["somewhere","nowhere"],["above","below"],["over","under"],
+    ["front","back"],["top","bottom"],["begin","end"],["borrow","lend"],
+    ["teach","learn"],["ask","answer"],["question","answer"],
+    ["husband","wife"],["man","woman"],["boy","girl"],["father","mother"],
+    ["brother","sister"],["son","daughter"],["king","queen"],
+    ["day","night"],["morning","evening"],["summer","winter"],
+    ["north","south"],["east","west"],["happy","angry"],["calm","nervous"],
+    ["hungry","full"],["thirsty","full"],["tired","energetic"],
+    ["boring","exciting"],["difficult","simple"],["hard","easy"],
+    ["win","lose"],["won","lost"],["buy","sell"],["bought","sold"]];
   function diffWords(attempt, target) {
     var aRaw = words(attempt), t = words(target);
     var a = aRaw.map(function (w) { return DIFF_SYN[w] && t.indexOf(DIFF_SYN[w]) !== -1 ? DIFF_SYN[w] : w; });
