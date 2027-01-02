@@ -1,0 +1,302 @@
+[
+ {
+  "id": "NEWS-2027-01-02-01",
+  "date": "2027-01-02",
+  "category": "economy",
+  "categoryAr": "اقتصاد",
+  "headlineEn": "Financial counsellors warn about signs of growing household debt",
+  "headlineAr": "مستشارون ماليون يحذّرون من علامات تزايد ديون الأسر",
+  "summaryEn": "Financial counsellors in Australia are warning people to watch for signs that household debt is growing. The report gives the example of a mother whose rising credit card balance left her too frightened to answer her phone.",
+  "summaryAr": "يحذّر المستشارون الماليون في أستراليا الناس من علامات تدل على تزايد ديون الأسر. ويقدّم التقرير مثال أمّ جعلها رصيد بطاقتها الائتمانية المتنامي خائفة جدًا من الرد على هاتفها.",
+  "phrases": [
+   {
+    "en": "household debt",
+    "ar": "ديون الأسر",
+    "note": "Money that families owe to banks or other lenders."
+   },
+   {
+    "en": "warning signs",
+    "ar": "علامات تحذيرية",
+    "note": "Early signals that a problem is developing."
+   },
+   {
+    "en": "credit card balance",
+    "ar": "رصيد البطاقة الائتمانية",
+    "note": "The amount of money owed on a credit card."
+   }
+  ],
+  "sourceName": "Seven News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://7news.com.au/lifestyle/personal-finance/financial-counsellors-reveal-warning-signs-of-growing-household-debt-c-23358053"
+ },
+ {
+  "id": "NEWS-2027-01-02-02",
+  "date": "2027-01-02",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "UN peacekeepers begin withdrawal from Lebanon",
+  "headlineAr": "قوات حفظ السلام التابعة للأمم المتحدة تبدأ الانسحاب من لبنان",
+  "summaryEn": "The United Nations peacekeeping force in Lebanon has begun its phased withdrawal after nearly five decades. Some operations will continue until the end of 2027, in order to prevent an abrupt and difficult security transition.",
+  "summaryAr": "بدأت قوات حفظ السلام التابعة للأمم المتحدة في لبنان انسحابها التدريجي بعد نحو خمسة عقود. وستستمر بعض العمليات حتى نهاية عام 2027، من أجل منع انتقال أمني مفاجئ وصعب.",
+  "phrases": [
+   {
+    "en": "peacekeepers",
+    "ar": "قوات حفظ السلام",
+    "note": "Soldiers sent to help keep peace in a place."
+   },
+   {
+    "en": "phased withdrawal",
+    "ar": "انسحاب تدريجي",
+    "note": "Leaving a place in stages, not all at once."
+   },
+   {
+    "en": "security transition",
+    "ar": "انتقال أمني",
+    "note": "A change in who is responsible for security."
+   }
+  ],
+  "sourceName": "DW News",
+  "sourceCountry": "ألمانيا",
+  "sourceUrl": "https://www.dw.com/en/un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-tensions/a-80332302?maca=en-rss-en-all-1573-rdf"
+ },
+ {
+  "id": "NEWS-2027-01-02-03",
+  "date": "2027-01-02",
+  "category": "politics",
+  "categoryAr": "سياسة",
+  "headlineEn": "What could happen if the cost of living crisis continues?",
+  "headlineAr": "ماذا قد يحدث إذا استمرت أزمة غلاء المعيشة؟",
+  "summaryEn": "A new discussion asks what might happen if the global cost of living crisis continues for a long time. Governments are trying to deal with the effects inside their own countries of crises that begin in other parts of the world.",
+  "summaryAr": "يناقش حوار جديد ما قد يحدث إذا استمرت أزمة غلاء المعيشة العالمية لفترة طويلة. وتحاول الحكومات التعامل داخل بلدانها مع آثار أزمات تبدأ في مناطق أخرى من العالم.",
+  "phrases": [
+   {
+    "en": "cost of living",
+    "ar": "غلاء المعيشة / تكلفة المعيشة",
+    "note": "The money needed for basic daily life."
+   },
+   {
+    "en": "global crisis",
+    "ar": "أزمة عالمية",
+    "note": "A serious problem affecting many countries."
+   },
+   {
+    "en": "grapple with",
+    "ar": "يواجه صعوبة في التعامل مع",
+    "note": "To try hard to deal with a difficult problem."
+   }
+  ],
+  "sourceName": "Al Jazeera",
+  "sourceCountry": "قطر",
+  "sourceUrl": "https://www.aljazeera.com/video/inside-story/2027/1/1/what-might-happen-if-the-global-cost-of-living-crisis-continues?traffic_source=rss"
+ },
+ {
+  "id": "NEWS-2027-01-02-04",
+  "date": "2027-01-02",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Early-onset cancer described as a medical mystery",
+  "headlineAr": "السرطان المبكر يُوصف بأنه لغز طبي",
+  "summaryEn": "Doctors are worried about a rise in some cancers among people below the age of fifty in developed countries. A recent report found that rates of bowel, uterine and kidney cancers in younger adults in England had more than doubled since 2001.",
+  "summaryAr": "يشعر الأطباء بالقلق من ارتفاع بعض أنواع السرطان بين الأشخاص دون سن الخمسين في البلدان المتقدمة. وقد وجد تقرير حديث أن معدلات سرطانات الأمعاء والرحم والكلى لدى البالغين الأصغر سنًا في إنجلترا تضاعفت أكثر من مرتين منذ عام 2001.",
+  "phrases": [
+   {
+    "en": "early-onset",
+    "ar": "مبكر الظهور",
+    "note": "Starting at a younger age than usual."
+   },
+   {
+    "en": "a wake-up call",
+    "ar": "جرس إنذار",
+    "note": "A warning that action is needed now."
+   },
+   {
+    "en": "rates have doubled",
+    "ar": "تضاعفت المعدلات",
+    "note": "The numbers have become twice as high."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/commentisfree/2027/jan/01/the-guardian-view-on-early-onset-cancer-a-medical-mystery-and-a-societal-wake-up-call"
+ },
+ {
+  "id": "NEWS-2027-01-02-05",
+  "date": "2027-01-02",
+  "category": "health",
+  "categoryAr": "صحة",
+  "headlineEn": "Campaigns encourage young Black people to give blood",
+  "headlineAr": "حملات تشجّع الشباب السود على التبرع بالدم",
+  "summaryEn": "Community campaigns in Britain are trying to inspire more young Black people to give blood. Organisers say community is fundamental, because health services face a chronic shortage of Black donors and some conditions affect Black communities more than others.",
+  "summaryAr": "تحاول حملات مجتمعية في بريطانيا تشجيع مزيد من الشباب السود على التبرع بالدم. ويقول المنظمون إن المجتمع أساسي، لأن الخدمات الصحية تواجه نقصًا مزمنًا في المتبرعين السود، ولأن بعض الحالات تؤثر في المجتمعات السوداء أكثر من غيرها.",
+  "phrases": [
+   {
+    "en": "give blood",
+    "ar": "يتبرع بالدم",
+    "note": "To donate blood to help sick people."
+   },
+   {
+    "en": "chronic shortage",
+    "ar": "نقص مزمن",
+    "note": "A lack that continues for a long time."
+   },
+   {
+    "en": "raise awareness",
+    "ar": "يرفع الوعي",
+    "note": "To help more people know about an issue."
+   }
+  ],
+  "sourceName": "The Guardian",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.theguardian.com/society/2027/jan/01/how-to-inspire-young-black-people-give-blood"
+ },
+ {
+  "id": "NEWS-2027-01-02-06",
+  "date": "2027-01-02",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Brazilian striker Arthur Sales dies at the age of 24",
+  "headlineAr": "وفاة المهاجم البرازيلي أرثر سيلز عن عمر 24 عامًا",
+  "summaryEn": "Brazilian striker Arthur Sales has died at the age of twenty-four. He suffered a serious head injury during a training session last month, and the news has shocked people in football who were hoping for his recovery.",
+  "summaryAr": "توفي المهاجم البرازيلي أرثر سيلز عن عمر أربعة وعشرين عامًا. وكان قد تعرّض لإصابة خطيرة في الرأس خلال حصة تدريبية الشهر الماضي، وقد صدم الخبر العاملين في كرة القدم الذين كانوا يأملون في شفائه.",
+  "phrases": [
+   {
+    "en": "striker",
+    "ar": "مهاجم",
+    "note": "A football player whose main job is to score goals."
+   },
+   {
+    "en": "head injury",
+    "ar": "إصابة في الرأس",
+    "note": "Damage to the head caused by an accident."
+   },
+   {
+    "en": "training session",
+    "ar": "حصة تدريبية",
+    "note": "A period of practice for sport."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss"
+ },
+ {
+  "id": "NEWS-2027-01-02-07",
+  "date": "2027-01-02",
+  "category": "sports",
+  "categoryAr": "رياضة",
+  "headlineEn": "Australian prime minister praises Pat Cummins after long press conference",
+  "headlineAr": "رئيس الوزراء الأسترالي يشيد ببات كامينز بعد مؤتمر صحفي طويل",
+  "summaryEn": "Australian Prime Minister Anthony Albanese has praised cricketer Pat Cummins for his handling of the ball-tampering controversy. He called Cummins's sixty-eight-minute press conference extraordinary and described his leadership as terrific.",
+  "summaryAr": "أشاد رئيس الوزراء الأسترالي أنتوني ألبانيز بلاعب الكريكيت بات كامينز لطريقة تعامله مع جدل العبث بالكرة. ووصف المؤتمر الصحفي الذي استمر ثماني وستين دقيقة بأنه استثنائي، ووصف قيادته بأنها رائعة.",
+  "phrases": [
+   {
+    "en": "press conference",
+    "ar": "مؤتمر صحفي",
+    "note": "A meeting where someone answers journalists' questions."
+   },
+   {
+    "en": "praise someone for",
+    "ar": "يشيد بشخص بسبب",
+    "note": "To say good things about what someone did."
+   },
+   {
+    "en": "leadership",
+    "ar": "قيادة",
+    "note": "The ability to lead and guide other people."
+   }
+  ],
+  "sourceName": "ABC News",
+  "sourceCountry": "أستراليا",
+  "sourceUrl": "https://www.abc.net.au/news/2027-01-01/anthony-albanese-praises-terrific-pat-cummins/107550476"
+ },
+ {
+  "id": "NEWS-2027-01-02-08",
+  "date": "2027-01-02",
+  "category": "social",
+  "categoryAr": "مجتمع",
+  "headlineEn": "US intelligence says Cuba and Nicaragua depend on China for drones",
+  "headlineAr": "المخابرات الأمريكية تقول إن كوبا ونيكاراغوا تعتمدان على الصين في الطائرات المسيّرة",
+  "summaryEn": "A declassified United States intelligence assessment says Cuba is relying heavily on China to develop military drone systems. It also says Cuba and Nicaragua depend on partners such as Russia for specialised components, training and technical support.",
+  "summaryAr": "يقول تقييم استخباراتي أمريكي رُفعت عنه السرية إن كوبا تعتمد اعتمادًا كبيرًا على الصين لتطوير أنظمة طائرات عسكرية مسيّرة. ويقول أيضًا إن كوبا ونيكاراغوا تعتمدان على شركاء مثل روسيا للحصول على مكوّنات متخصصة وتدريب ودعم فني.",
+  "phrases": [
+   {
+    "en": "rely heavily on",
+    "ar": "يعتمد اعتمادًا كبيرًا على",
+    "note": "To depend a lot on someone or something."
+   },
+   {
+    "en": "declassified",
+    "ar": "رُفعت عنه السرية",
+    "note": "Officially made public after being secret."
+   },
+   {
+    "en": "technical support",
+    "ar": "دعم فني",
+    "note": "Help with technology, equipment or systems."
+   }
+  ],
+  "sourceName": "South China Morning Post",
+  "sourceCountry": "هونغ كونغ",
+  "sourceUrl": "https://www.scmp.com/news/world/americas/article/3380098/cuba-and-nicaragua-depending-china-drone-systems-us-intelligence-says"
+ },
+ {
+  "id": "NEWS-2027-01-02-09",
+  "date": "2027-01-02",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Predicting the end of the world in a new year",
+  "headlineAr": "التنبؤ بنهاية العالم في عام جديد",
+  "summaryEn": "A science article looks at predictions about the destruction of humanity, including fears connected with artificial intelligence. It notes that a new year brings a new chance to predict disaster, but that people are usually bad at such predictions.",
+  "summaryAr": "ينظر مقال علمي في التنبؤات المتعلقة بدمار البشرية، بما في ذلك المخاوف المرتبطة بالذكاء الاصطناعي. ويشير إلى أن العام الجديد يمنح فرصة جديدة للتنبؤ بالكوارث، لكن الناس عادة لا يجيدون مثل هذه التنبؤات.",
+  "phrases": [
+   {
+    "en": "artificial intelligence",
+    "ar": "الذكاء الاصطناعي",
+    "note": "Computer systems that can perform tasks like learning."
+   },
+   {
+    "en": "predict disaster",
+    "ar": "يتنبأ بكارثة",
+    "note": "To say that a very bad event will happen."
+   },
+   {
+    "en": "humanity",
+    "ar": "البشرية",
+    "note": "All human beings together."
+   }
+  ],
+  "sourceName": "New York Times",
+  "sourceCountry": "أمريكا",
+  "sourceUrl": "https://www.nytimes.com/2027/01/01/science/doomsday-ai.html"
+ },
+ {
+  "id": "NEWS-2027-01-02-10",
+  "date": "2027-01-02",
+  "category": "science",
+  "categoryAr": "علوم",
+  "headlineEn": "Avalanches in Kashmir kill at least 72 people",
+  "headlineAr": "انهيارات ثلجية في كشمير تقتل 72 شخصًا على الأقل",
+  "summaryEn": "Avalanches in Kashmir have killed at least seventy-two people, according to reports from the region. The death toll is expected to rise as rescue operations continue at a remote village in Indian-administered Kashmir.",
+  "summaryAr": "قتلت انهيارات ثلجية في كشمير اثنين وسبعين شخصًا على الأقل، بحسب تقارير من المنطقة. ومن المتوقع أن ترتفع حصيلة القتلى مع استمرار عمليات الإنقاذ في قرية نائية في كشمير الخاضعة للإدارة الهندية.",
+  "phrases": [
+   {
+    "en": "avalanche",
+    "ar": "انهيار ثلجي",
+    "note": "A large mass of snow falling down a mountain."
+   },
+   {
+    "en": "death toll",
+    "ar": "حصيلة القتلى",
+    "note": "The number of people who have died."
+   },
+   {
+    "en": "rescue operations",
+    "ar": "عمليات الإنقاذ",
+    "note": "Work to save people who are in danger."
+   }
+  ],
+  "sourceName": "BBC News",
+  "sourceCountry": "بريطانيا",
+  "sourceUrl": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss"
+ }
+]
